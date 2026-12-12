@@ -15,7 +15,10 @@ I ran into a few problems on my phone: Shizuku did not start on its own after a 
 > [!IMPORTANT]
 > Tsuyu keeps the package name of Shizuku, so apps that support Shizuku work with it unchanged. It is signed with a different key, so uninstall Shizuku first. Pairing, settings and app permissions need to be set up again afterwards.
 
-<p align="center"><img src="docs/screenshot.png" alt="Tsuyu home screen" width="300"></p>
+<p align="center">
+  <img src="docs/screenshot-light.png" alt="Tsuyu home screen in light mode" width="280">
+  <img src="docs/screenshot-dark.png" alt="Tsuyu home screen in dark mode" width="280">
+</p>
 
 ## ✨ Features
 
