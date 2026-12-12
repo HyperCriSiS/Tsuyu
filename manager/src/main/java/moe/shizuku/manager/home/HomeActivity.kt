@@ -60,6 +60,7 @@ abstract class HomeActivity : AppBarActivity() {
         super.onCreate(savedInstanceState)
 
         val binding = HomeActivityBinding.inflate(layoutInflater, rootView, true)
+        supportActionBar?.setLogo(R.drawable.ic_toolbar_logo)
 
         homeModel.serviceStatus.observe(this) {
             if (it.status == Status.SUCCESS) {
