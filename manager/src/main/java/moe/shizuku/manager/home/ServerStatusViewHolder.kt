@@ -51,7 +51,10 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
             color(if (running) com.google.android.material.R.attr.colorPrimaryContainer else com.google.android.material.R.attr.colorSurfaceContainerLow)
         )
 
-        binding.title.setText(if (running) R.string.home_status_running else R.string.home_status_stopped)
+        binding.title.text = context.getString(
+            if (running) R.string.home_status_service_is_running else R.string.home_status_service_not_running,
+            context.getString(R.string.app_name)
+        )
         binding.badge.setText(if (running) R.string.home_status_badge_on else R.string.home_status_badge_off)
         binding.badge.backgroundTintList = ColorStateList.valueOf(
             color(if (running) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorSurfaceContainerHighest)

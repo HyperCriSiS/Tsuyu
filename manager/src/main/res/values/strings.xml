@@ -316,9 +316,8 @@
 
     <string name="tab_status">Status</string>
     <string name="tab_apps">Apps</string>
+    <string name="tab_log">Log</string>
     <string name="tab_tools">Tools</string>
-    <string name="home_status_running">Running</string>
-    <string name="home_status_stopped">Stopped</string>
     <string name="home_status_badge_on">Active</string>
     <string name="home_status_badge_off">Off</string>
     <string name="home_status_stopped_summary">Apps that use Tsuyu work only while it runs.</string>
@@ -359,7 +358,6 @@
     <string name="home_other_guide">Step-by-step guide</string>
     <string name="home_apps_summary">%1$d of %2$d allowed</string>
     <string name="home_apps_empty">No app has asked for Tsuyu yet.</string>
-    <string name="home_apps_show_all">Show all</string>
     <string name="home_apps_allowed">Allowed</string>
     <string name="home_apps_wants_access">Wants access</string>
     <string name="boot_log_title">Last automatic start</string>

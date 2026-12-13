@@ -5,9 +5,9 @@
         android:icon="@drawable/ic_tab_home_24"
         android:title="@string/tab_status" />
     <item
-        android:id="@+id/tab_apps"
-        android:icon="@drawable/ic_tab_apps_24"
-        android:title="@string/tab_apps" />
+        android:id="@+id/tab_log"
+        android:icon="@drawable/ic_tab_log_24"
+        android:title="@string/tab_log" />
     <item
         android:id="@+id/tab_tools"
         android:icon="@drawable/ic_terminal_24"

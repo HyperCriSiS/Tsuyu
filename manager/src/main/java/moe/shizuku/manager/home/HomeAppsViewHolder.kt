@@ -19,26 +19,21 @@ import rikka.recyclerview.BaseViewHolder.Creator
 class HomeAppsViewHolder(
     private val binding: HomeSectionBinding,
     root: View,
-    private val showAll: () -> Unit,
     private val onChanged: () -> Unit,
 ) : BaseViewHolder<List<PackageInfo>>(root) {
 
     companion object {
-        private const val MAX_ROWS = 5
-
-        fun creator(showAll: () -> Unit, onChanged: () -> Unit) = Creator<List<PackageInfo>> { inflater: LayoutInflater, parent: ViewGroup? ->
+        fun creator(onChanged: () -> Unit) = Creator<List<PackageInfo>> { inflater: LayoutInflater, parent: ViewGroup? ->
             val outer = HomeItemContainerBinding.inflate(inflater, parent, false)
             val inner = HomeSectionBinding.inflate(inflater, outer.root, true)
             outer.root.isClickable = false
             outer.root.isFocusable = false
-            HomeAppsViewHolder(inner, outer.root, showAll, onChanged)
+            HomeAppsViewHolder(inner, outer.root, onChanged)
         }
     }
 
     init {
         binding.title.setText(R.string.tab_apps)
-        binding.action.setText(R.string.home_apps_show_all)
-        binding.action.setOnClickListener { showAll() }
     }
 
     private fun granted(pi: PackageInfo) = AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)
@@ -50,10 +45,9 @@ class HomeAppsViewHolder(
         binding.summary.isVisible = true
         binding.summary.text = if (apps.isEmpty()) context.getString(R.string.home_apps_empty)
         else context.getString(R.string.home_apps_summary, count, apps.size)
-        binding.action.isVisible = apps.size > MAX_ROWS
         binding.rows.removeAllViews()
 
-        for (pi in apps.take(MAX_ROWS)) {
+        for (pi in apps) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             val ai = pi.applicationInfo!!
             row.title.text = ai.loadLabel(context.packageManager)
@@ -70,7 +64,7 @@ class HomeAppsViewHolder(
                     if (granted(pi)) AuthorizationManager.revoke(pi.packageName, ai.uid)
                     else AuthorizationManager.grant(pi.packageName, ai.uid)
                 } catch (ignored: SecurityException) {
-                    // adb without the needed permission; the Apps tab explains this.
+                    // adb without the needed permission; the card above explains this.
                 }
                 refresh()
                 onChanged()

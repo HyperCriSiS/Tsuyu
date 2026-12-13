@@ -7,7 +7,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Process
 import android.text.method.LinkMovementMethod
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
@@ -27,8 +26,6 @@ import moe.shizuku.manager.databinding.HomeActivityBinding
 import moe.shizuku.manager.home.showAccessibilityDialog
 import moe.shizuku.manager.ktx.toHtml
 import androidx.core.view.isVisible
-import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
-import moe.shizuku.manager.management.AppsAdapter
 import moe.shizuku.manager.management.AppsViewModel
 import moe.shizuku.manager.settings.SettingsFragment
 import moe.shizuku.manager.utils.AppIconCache
@@ -49,9 +46,8 @@ abstract class HomeActivity : AppBarActivity() {
     private val homeModel: HomeViewModel by viewModels()
     private val appsModel: AppsViewModel by viewModels()
     private val adapter by unsafeLazy {
-        HomeAdapter(homeModel, appsModel, lifecycleScope) { binding.bottomNav.selectedItemId = R.id.tab_apps }
+        HomeAdapter(homeModel, appsModel, lifecycleScope)
     }
-    private val appsAdapter = AppsAdapter()
     private lateinit var binding: HomeActivityBinding
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
@@ -111,14 +107,7 @@ abstract class HomeActivity : AppBarActivity() {
         }
 
         appsModel.packages.observe(this) {
-            when (it.status) {
-                Status.SUCCESS -> {
-                    appsAdapter.updateData(it.data)
-                    adapter.updateData()
-                }
-                Status.ERROR -> appsAdapter.updateData(emptyList())
-                else -> Unit
-            }
+            if (it.status == Status.SUCCESS) adapter.updateData()
         }
 
         lifecycleScope.launch {
@@ -154,16 +143,6 @@ abstract class HomeActivity : AppBarActivity() {
         recyclerView.addItemSpacing(top = itemSpacing, bottom = itemSpacing)
         recyclerView.addEdgeSpacing(top = edgeSpacingV, bottom = edgeSpacingV, left = edgeSpacingH, right = edgeSpacingH)
 
-        val appsList = binding.appsList
-        appsList.adapter = appsAdapter
-        appsList.fixEdgeEffect()
-        appsList.addEdgeSpacing(top = 8f, bottom = 8f, unit = TypedValue.COMPLEX_UNIT_DIP)
-        appsAdapter.registerAdapterDataObserver(object : AdapterDataObserver() {
-            override fun onItemRangeChanged(positionStart: Int, itemCount: Int, payload: Any?) {
-                appsModel.load(true)
-            }
-        })
-
         binding.bottomNav.setOnItemSelectedListener { item ->
             showTab(item.itemId)
             true
@@ -175,11 +154,10 @@ abstract class HomeActivity : AppBarActivity() {
     }
 
     private fun showTab(id: Int) {
-        val list = id == R.id.tab_status || id == R.id.tab_tools
+        val list = id != R.id.tab_settings
         binding.list.isVisible = list
-        binding.appsList.isVisible = id == R.id.tab_apps
-        binding.settingsContainer.isVisible = id == R.id.tab_settings
-        if (list) adapter.tools = id == R.id.tab_tools
+        binding.settingsContainer.isVisible = !list
+        if (list) adapter.page = id
 
         if (id == R.id.tab_settings && supportFragmentManager.findFragmentById(R.id.settings_container) == null) {
             supportFragmentManager.beginTransaction().add(R.id.settings_container, SettingsFragment()).commit()

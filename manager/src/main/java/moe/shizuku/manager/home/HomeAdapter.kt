@@ -1,25 +1,25 @@
 package moe.shizuku.manager.home
 
 import kotlinx.coroutines.CoroutineScope
+import moe.shizuku.manager.R
 import moe.shizuku.manager.management.AppsViewModel
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.IdBasedRecyclerViewAdapter
 import rikka.recyclerview.IndexCreatorPool
 
-/** The cards of the status tab, or of the tools tab when [tools] is set. */
+/** The cards of the status, log or tools tab, picked by [page]. */
 class HomeAdapter(
     private val homeModel: HomeViewModel,
     private val appsModel: AppsViewModel,
     scope: CoroutineScope,
-    showAllApps: () -> Unit,
 ) : IdBasedRecyclerViewAdapter(ArrayList()) {
 
     private val statusCreator = ServerStatusViewHolder.creator(scope)
     private val otherWaysCreator = OtherWaysViewHolder.creator(scope)
-    private val appsCreator = HomeAppsViewHolder.creator(showAllApps) { appsModel.load(true) }
+    private val appsCreator = HomeAppsViewHolder.creator { appsModel.load(true) }
 
-    var tools = false
+    var page = R.id.tab_status
         set(value) {
             field = value
             updateData()
@@ -52,10 +52,11 @@ class HomeAdapter(
         val running = status.isRunning
 
         clear()
-        if (tools) {
+        if (page == R.id.tab_log) {
+            addItem(BootLogViewHolder.CREATOR, null, ID_BOOT_LOG)
+        } else if (page == R.id.tab_tools) {
             if (status.permission) addItem(TerminalViewHolder.CREATOR, status, ID_TERMINAL)
             addItem(AutomationViewHolder.CREATOR, null, ID_AUTOMATION)
-            addItem(BootLogViewHolder.CREATOR, null, ID_BOOT_LOG)
             addItem(StealthViewHolder.CREATOR, null, ID_STEALTH)
             addItem(LearnMoreViewHolder.CREATOR, null, ID_LEARN_MORE)
         } else {

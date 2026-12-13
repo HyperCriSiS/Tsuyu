@@ -296,8 +296,7 @@
     <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku öffnen</string>
     <string name="wadb_notification_attempt_now">Jetzt versuchen</string>
     <string name="tab_tools">Werkzeuge</string>
-    <string name="home_status_running">Läuft</string>
-    <string name="home_status_stopped">Gestoppt</string>
+    <string name="tab_log">Protokoll</string>
     <string name="home_status_badge_on">Aktiv</string>
     <string name="home_status_badge_off">Aus</string>
     <string name="home_status_stopped_summary">Apps, die Tsuyu nutzen, funktionieren nur, solange es läuft.</string>
@@ -338,7 +337,6 @@
     <string name="home_other_guide">Anleitung</string>
     <string name="home_apps_summary">%1$d von %2$d freigegeben</string>
     <string name="home_apps_empty">Noch keine App hat Tsuyu angefragt.</string>
-    <string name="home_apps_show_all">Alle anzeigen</string>
     <string name="home_apps_allowed">Freigegeben</string>
     <string name="home_apps_wants_access">Möchte Zugriff</string>
     <string name="boot_log_title">Letzter automatischer Start</string>
