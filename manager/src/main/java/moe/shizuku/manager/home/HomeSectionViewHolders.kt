@@ -7,7 +7,6 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.provider.Settings
 import android.text.format.DateFormat
-import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -259,7 +258,9 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.PAIRING_FAILED -> Mark.WARN
                 else -> Mark.NONE
             }
-            val date = DateUtils.formatDateTime(context, e.time, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH)
+            // The app may use another language than the system, so format with the app's locale.
+            val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
+                context.resources.configuration.locales[0]).format(e.time)
             addRow(mark, text, date, icon = R.drawable.ic_outline_info_24)
         }
     }

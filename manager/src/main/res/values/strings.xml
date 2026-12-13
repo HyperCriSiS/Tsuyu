@@ -372,8 +372,9 @@
     <string name="log_request_denied">%1$s: request denied</string>
     <string name="log_access_granted">%1$s: access allowed</string>
     <string name="log_access_revoked">%1$s: access removed</string>
-    <string name="settings_activity_log">Record activity</string>
-    <string name="settings_activity_log_summary">Starts, stops and access requests, shown in the Log tab</string>
+    <string name="settings_log">Log</string>
+    <string name="settings_activity_log">Record events</string>
+    <string name="settings_activity_log_summary">Starts, stops and access for the Log tab</string>
     <string name="activity_log_filter_all">All</string>
     <string name="activity_log_filter_service">Service</string>
     <string name="activity_log_filter_boot">Boot</string>

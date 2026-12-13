@@ -101,6 +101,12 @@
             android:key="report_bug"
             android:title="@string/settings_report_bug" />
 
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_log"
+        android:title="@string/settings_log">
+
         <SwitchPreferenceCompat
             android:defaultValue="true"
             android:key="activity_log"
