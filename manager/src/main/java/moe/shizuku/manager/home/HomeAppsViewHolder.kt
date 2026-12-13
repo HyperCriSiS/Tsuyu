@@ -8,7 +8,7 @@ import android.widget.LinearLayout
 import androidx.core.view.isVisible
 import moe.shizuku.manager.R
 import moe.shizuku.manager.authorization.AuthorizationManager
-import moe.shizuku.manager.databinding.AppListItemBinding
+import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
 import moe.shizuku.manager.utils.AppIconCache
@@ -54,11 +54,9 @@ class HomeAppsViewHolder(
         binding.rows.removeAllViews()
 
         for (pi in apps.take(MAX_ROWS)) {
-            val row = AppListItemBinding.inflate(LayoutInflater.from(context), binding.rows, false)
-            row.root.setPadding(0, row.root.paddingTop, 0, row.root.paddingBottom)
+            val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             val ai = pi.applicationInfo!!
             row.title.text = ai.loadLabel(context.packageManager)
-            row.requiresRoot.isVisible = false
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
             fun refresh() {

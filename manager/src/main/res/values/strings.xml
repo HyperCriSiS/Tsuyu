@@ -327,6 +327,7 @@
     <string name="home_method_root">via root</string>
     <string name="home_method_computer">via a computer</string>
     <string name="home_button_start">Start</string>
+    <string name="home_button_restart">Restart</string>
     <string name="action_stop_short">Stop</string>
     <string name="home_setup_title">Set up Tsuyu</string>
     <string name="home_setup_summary">Needed only once.</string>

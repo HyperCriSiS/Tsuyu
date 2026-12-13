@@ -165,16 +165,16 @@ abstract class HomeActivity : AppBarActivity() {
         })
 
         binding.bottomNav.setOnItemSelectedListener { item ->
-            selectTab(item.itemId)
+            showTab(item.itemId)
             true
         }
-        selectTab(savedInstanceState?.getInt(KEY_TAB) ?: R.id.tab_status)
+        val tab = savedInstanceState?.getInt(KEY_TAB) ?: R.id.tab_status
+        if (tab == binding.bottomNav.selectedItemId) showTab(tab) else binding.bottomNav.selectedItemId = tab
 
         ShizukuStateMachine.addListener(stateListener)
     }
 
-    private fun selectTab(id: Int) {
-        if (binding.bottomNav.selectedItemId != id) binding.bottomNav.selectedItemId = id
+    private fun showTab(id: Int) {
         val list = id == R.id.tab_status || id == R.id.tab_tools
         binding.list.isVisible = list
         binding.appsList.isVisible = id == R.id.tab_apps

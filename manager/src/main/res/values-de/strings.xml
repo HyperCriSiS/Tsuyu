@@ -306,6 +306,7 @@
     <string name="home_method_root">über Root</string>
     <string name="home_method_computer">über einen Computer</string>
     <string name="home_button_start">Starten</string>
+    <string name="home_button_restart">Neu starten</string>
     <string name="action_stop_short">Stoppen</string>
     <string name="home_setup_title">Tsuyu einrichten</string>
     <string name="home_setup_summary">Nur einmal nötig.</string>
@@ -334,7 +335,7 @@
     <string name="home_other_pair">Erneut koppeln</string>
     <string name="home_other_computer">Über einen Computer starten</string>
     <string name="home_other_computer_summary">Einen adb-Befehl ausführen.</string>
-    <string name="home_other_guide">Schritt-für-Schritt-Anleitung</string>
+    <string name="home_other_guide">Anleitung</string>
     <string name="home_apps_summary">%1$d von %2$d freigegeben</string>
     <string name="home_apps_empty">Noch keine App hat Tsuyu angefragt.</string>
     <string name="home_apps_show_all">Alle anzeigen</string>
