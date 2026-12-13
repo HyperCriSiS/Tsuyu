@@ -332,7 +332,7 @@
     <string name="home_other_title">Andere Wege zum Start</string>
     <string name="home_other_root">Mit Root starten</string>
     <string name="home_other_wireless">Über Wireless-Debugging starten</string>
-    <string name="home_other_pair">Erneut koppeln</string>
+    <string name="home_other_pair">Für Wireless-Debugging koppeln</string>
     <string name="home_other_computer">Über einen Computer starten</string>
     <string name="home_other_computer_summary">Einen adb-Befehl ausführen.</string>
     <string name="home_other_guide">Anleitung</string>

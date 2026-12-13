@@ -119,7 +119,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
         } else {
             if (devOptions) addRow(Mark.DONE, context.getString(R.string.home_setup_dev_options_done))
             else addRow(Mark.WARN, context.getString(R.string.home_check_dev_options_off), button = R.string.button_open, onClick = openAbout)
-            if (EnvironmentUtils.isWifiRequired()) {
+            if (StartActions.isWirelessSupported() && EnvironmentUtils.isWifiRequired()) {
                 if (isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
                 else addRow(Mark.WARN, context.getString(R.string.home_check_no_wifi), context.getString(R.string.home_check_no_wifi_summary))
             }
@@ -162,8 +162,10 @@ class OtherWaysViewHolder(binding: HomeSectionBinding, root: View, private val s
             addRow(Mark.NONE, context.getString(R.string.home_other_pair), icon = R.drawable.ic_baseline_link_24,
                 button = R.string.button_pair) { StartActions.pair(it.context) }
         }
-        addRow(Mark.NONE, context.getString(R.string.home_other_computer), context.getString(R.string.home_other_computer_summary),
-            R.drawable.ic_adb_24dp, R.string.button_command) { StartActions.showAdbCommand(it.context) }
+        if (StartActions.isWirelessSupported() || root) {
+            addRow(Mark.NONE, context.getString(R.string.home_other_computer), context.getString(R.string.home_other_computer_summary),
+                R.drawable.ic_adb_24dp, R.string.button_command) { StartActions.showAdbCommand(it.context) }
+        }
         if (EnvironmentUtils.isTlsSupported()) {
             addRow(Mark.NONE, context.getString(R.string.home_other_guide), icon = R.drawable.ic_help_outline_24dp,
                 button = R.string.button_open) { CustomTabsHelper.launchUrlOrCopy(it.context, Helps.ADB_ANDROID11.get()) }

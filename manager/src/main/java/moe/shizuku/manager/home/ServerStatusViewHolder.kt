@@ -10,6 +10,7 @@ import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.CoroutineScope
 import moe.shizuku.manager.R
+import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeServerStatusBinding
 import moe.shizuku.manager.model.ServiceStatus
@@ -82,7 +83,9 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         }
 
         binding.button1.isVisible = !running && canStart
-        binding.button2.isVisible = running && canStart
+        // Without root or Wireless debugging the device cannot start Tsuyu itself.
+        binding.button2.isVisible = running && canStart &&
+            (StartActions.isWirelessSupported() || EnvironmentUtils.isRooted())
         binding.button3.isVisible = running
 
         binding.method.isVisible = !running && canStart

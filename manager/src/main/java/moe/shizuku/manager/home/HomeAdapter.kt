@@ -2,6 +2,7 @@ package moe.shizuku.manager.home
 
 import kotlinx.coroutines.CoroutineScope
 import moe.shizuku.manager.management.AppsViewModel
+import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.IdBasedRecyclerViewAdapter
 import rikka.recyclerview.IndexCreatorPool
@@ -64,7 +65,10 @@ class HomeAdapter(
             }
             if (!running && UserHandleCompat.myUserId() == 0) {
                 addItem(ChecklistViewHolder.CREATOR, null, ID_CHECKLIST)
-                addItem(otherWaysCreator, null, ID_OTHER_WAYS)
+                // Without root or Wireless debugging, the start button already shows the adb command.
+                if (StartActions.isWirelessSupported() || EnvironmentUtils.isRooted()) {
+                    addItem(otherWaysCreator, null, ID_OTHER_WAYS)
+                }
             }
             val apps = appsModel.packages.value?.data
             if (running && status.permission && apps != null) {

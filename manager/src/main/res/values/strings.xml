@@ -353,7 +353,7 @@
     <string name="home_other_title">Other ways to start</string>
     <string name="home_other_root">Start with root</string>
     <string name="home_other_wireless">Start via Wireless debugging</string>
-    <string name="home_other_pair">Pair again</string>
+    <string name="home_other_pair">Pair for Wireless debugging</string>
     <string name="home_other_computer">Start from a computer</string>
     <string name="home_other_computer_summary">Run one adb command.</string>
     <string name="home_other_guide">Step-by-step guide</string>
