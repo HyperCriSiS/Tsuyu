@@ -159,6 +159,9 @@ abstract class HomeActivity : AppBarActivity() {
         super.onResume()
         checkServerStatus()
         appsModel.load()
+        if (UpdateHelper.takePendingUpdate()) {
+            lifecycleScope.launch { UpdateHelper.update() }
+        }
     }
 
     override fun onPause() {
