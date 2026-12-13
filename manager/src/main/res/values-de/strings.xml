@@ -337,6 +337,8 @@
     <string name="home_other_guide">Anleitung</string>
     <string name="home_apps_summary">%1$d von %2$d freigegeben</string>
     <string name="home_apps_empty">Noch keine App hat Tsuyu angefragt.</string>
+    <string name="home_apps_allow_all">Alle erlauben</string>
+    <string name="home_apps_revoke_all">Allen entziehen</string>
     <string name="home_apps_allowed">Freigegeben</string>
     <string name="home_apps_wants_access">Möchte Zugriff</string>
     <string name="activity_log_title">Aktivität</string>

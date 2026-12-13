@@ -39,6 +39,22 @@ class HomeAppsViewHolder(
 
     private fun granted(pi: PackageInfo) = AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)
 
+    private fun setGranted(pi: PackageInfo, on: Boolean) {
+        val ai = pi.applicationInfo!!
+        val label = ai.loadLabel(itemView.context.packageManager).toString()
+        try {
+            if (on) {
+                AuthorizationManager.grant(pi.packageName, ai.uid)
+                ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
+            } else {
+                AuthorizationManager.revoke(pi.packageName, ai.uid)
+                ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
+            }
+        } catch (ignored: SecurityException) {
+            // adb without the needed permission; the card above explains this.
+        }
+    }
+
     override fun onBind() {
         val context = itemView.context
         val apps = data
@@ -48,11 +64,18 @@ class HomeAppsViewHolder(
         else context.getString(R.string.home_apps_summary, count, apps.size)
         binding.rows.removeAllViews()
 
+        val allGranted = count == apps.size
+        binding.action.isVisible = apps.size > 1
+        binding.action.setText(if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all)
+        binding.action.setOnClickListener {
+            apps.filter { granted(it) == allGranted }.forEach { setGranted(it, !allGranted) }
+            onChanged()
+        }
+
         for (pi in apps) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             val ai = pi.applicationInfo!!
-            val label = ai.loadLabel(context.packageManager).toString()
-            row.title.text = label
+            row.title.text = ai.loadLabel(context.packageManager)
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
             fun refresh() {
@@ -62,17 +85,7 @@ class HomeAppsViewHolder(
             }
             refresh()
             row.root.setOnClickListener {
-                try {
-                    if (granted(pi)) {
-                        AuthorizationManager.revoke(pi.packageName, ai.uid)
-                        ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
-                    } else {
-                        AuthorizationManager.grant(pi.packageName, ai.uid)
-                        ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
-                    }
-                } catch (ignored: SecurityException) {
-                    // adb without the needed permission; the card above explains this.
-                }
+                setGranted(pi, !granted(pi))
                 refresh()
                 onChanged()
             }
