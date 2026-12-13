@@ -1,5 +1,6 @@
 package moe.shizuku.manager.service
 
+import moe.shizuku.manager.utils.ActivityLog
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -40,6 +41,7 @@ class WatchdogService : Service() {
             AdbStartWorker.isPending(applicationContext)
         ) return@Runnable
         if (ShizukuStateMachine.update() != ShizukuStateMachine.State.RUNNING) {
+            ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
             ShizukuReceiverStarter.start(applicationContext)
         }
     }
@@ -47,6 +49,7 @@ class WatchdogService : Service() {
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (it == ShizukuStateMachine.State.CRASHED) {
             showCrashNotification()
+            ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
             ShizukuReceiverStarter.start(applicationContext)
         }
     }

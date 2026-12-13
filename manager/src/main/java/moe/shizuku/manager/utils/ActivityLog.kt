@@ -1,6 +1,7 @@
 package moe.shizuku.manager.utils
 
 import moe.shizuku.manager.ShizukuSettings
+import rikka.shizuku.Shizuku
 
 /**
  * What Tsuyu did, for the Log tab: starts and stops, start on boot, and access requests and changes.
@@ -10,15 +11,25 @@ object ActivityLog {
 
     enum class Event {
         DEVICE_BOOT, BOOT_ATTEMPT, BOOT_WAITING_WIFI, BOOT_PORT, BOOT_FAILED,
-        SERVICE_STARTED, SERVICE_STOPPED, SERVICE_CRASHED,
-        REQUEST_ALLOWED, REQUEST_DENIED, ACCESS_GRANTED, ACCESS_REVOKED,
+        SERVICE_STARTED, SERVICE_STOPPED, SERVICE_CRASHED, WATCHDOG_RESTART, PAIRED, PAIRING_FAILED, APP_UPDATED,
+        REQUEST_ALLOWED, REQUEST_DENIED, ACCESS_GRANTED, ACCESS_REVOKED;
+
+        val category: Category
+            get() = when (this) {
+                DEVICE_BOOT, BOOT_ATTEMPT, BOOT_WAITING_WIFI, BOOT_PORT, BOOT_FAILED -> Category.BOOT
+                REQUEST_ALLOWED, REQUEST_DENIED, ACCESS_GRANTED, ACCESS_REVOKED -> Category.APPS
+                else -> Category.SERVICE
+            }
     }
+
+    enum class Category { SERVICE, BOOT, APPS }
 
     data class Entry(val time: Long, val event: Event, val detail: String)
 
     const val KEY_ENABLED = "activity_log"
     private const val KEY = "activity_log_entries"
     private const val KEY_RUNNING = "activity_log_running"
+    private const val KEY_VERSION = "activity_log_version"
     private const val MAX_ENTRIES = 200
 
     private val prefs get() = ShizukuSettings.getPreferences()
@@ -52,13 +63,20 @@ object ActivityLog {
         }
         if (prefs.getBoolean(KEY_RUNNING, false) == running) return
         prefs.edit().putBoolean(KEY_RUNNING, running).apply()
-        add(
-            when (state) {
-                ShizukuStateMachine.State.RUNNING -> Event.SERVICE_STARTED
-                ShizukuStateMachine.State.CRASHED -> Event.SERVICE_CRASHED
-                else -> Event.SERVICE_STOPPED
-            }
-        )
+        when (state) {
+            ShizukuStateMachine.State.RUNNING ->
+                add(Event.SERVICE_STARTED, runCatching { if (Shizuku.getUid() == 0) "root" else "adb" }.getOrDefault(""))
+            ShizukuStateMachine.State.CRASHED -> add(Event.SERVICE_CRASHED)
+            else -> add(Event.SERVICE_STOPPED)
+        }
+    }
+
+    /** Called on every app start; records the first start after an update. */
+    fun onAppStart(version: String) {
+        val last = prefs.getString(KEY_VERSION, null)
+        if (last == version) return
+        prefs.edit().putString(KEY_VERSION, version).apply()
+        if (last != null) add(Event.APP_UPDATED, version)
     }
 
     fun clear() = prefs.edit().remove(KEY).apply()

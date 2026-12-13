@@ -358,8 +358,8 @@
     <string name="home_other_guide">Step-by-step guide</string>
     <string name="home_apps_summary">%1$d of %2$d allowed</string>
     <string name="home_apps_empty">No app has asked for Tsuyu yet.</string>
-    <string name="home_apps_allow_all">Allow all</string>
-    <string name="home_apps_revoke_all">Remove all</string>
+    <string name="home_apps_allow_all">Turn all on</string>
+    <string name="home_apps_revoke_all">Turn all off</string>
     <string name="home_apps_allowed">Allowed</string>
     <string name="home_apps_wants_access">Wants access</string>
     <string name="activity_log_title">Activity</string>
@@ -374,6 +374,16 @@
     <string name="log_access_revoked">%1$s: access removed</string>
     <string name="settings_activity_log">Record activity</string>
     <string name="settings_activity_log_summary">Starts, stops and access requests, shown in the Log tab</string>
+    <string name="activity_log_filter_all">All</string>
+    <string name="activity_log_filter_service">Service</string>
+    <string name="activity_log_filter_boot">Boot</string>
+    <string name="activity_log_filter_apps">Apps</string>
+    <string name="activity_log_filter_empty">Nothing recorded in this category.</string>
+    <string name="log_service_started_via">Tsuyu started via %1$s</string>
+    <string name="log_watchdog_restart">Watchdog is restarting Tsuyu</string>
+    <string name="log_paired">Paired with Wireless debugging</string>
+    <string name="log_pairing_failed">Pairing failed: %1$s</string>
+    <string name="log_app_updated">Tsuyu updated to %1$s</string>
     <string name="boot_log_boot">Device started</string>
     <string name="boot_log_attempt">Start on boot: attempt %1$s</string>
     <string name="boot_log_waiting_wifi">Start on boot: waiting for Wi-Fi</string>

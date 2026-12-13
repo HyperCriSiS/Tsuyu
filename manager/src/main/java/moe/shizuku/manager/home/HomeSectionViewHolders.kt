@@ -14,6 +14,9 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.annotation.DrawableRes
 import androidx.core.view.isVisible
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipDrawable
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.CoroutineScope
 import moe.shizuku.manager.Helps
@@ -180,18 +183,50 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
 
     companion object {
         val CREATOR = creator(::ActivityLogViewHolder)
+
+        /** The chosen filter, kept while the app runs; null shows everything. */
+        private var filter: ActivityLog.Category? = null
+    }
+
+    private fun addFilterChips(context: Context) {
+        val group = ChipGroup(context).apply {
+            isSingleSelection = true
+            isSelectionRequired = true
+        }
+        val choices = listOf(
+            null to R.string.activity_log_filter_all,
+            ActivityLog.Category.SERVICE to R.string.activity_log_filter_service,
+            ActivityLog.Category.BOOT to R.string.activity_log_filter_boot,
+            ActivityLog.Category.APPS to R.string.activity_log_filter_apps,
+        )
+        for ((category, label) in choices) {
+            val chip = Chip(context).apply {
+                setChipDrawable(ChipDrawable.createFromAttributes(context, null, 0, com.google.android.material.R.style.Widget_Material3_Chip_Filter))
+                setText(label)
+                isChecked = category == filter
+                setOnClickListener {
+                    filter = category
+                    onBind()
+                }
+            }
+            group.addView(chip)
+        }
+        binding.rows.addView(group, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
     }
 
     override fun onBind() {
         val context = itemView.context
-        val entries = ActivityLog.entries().asReversed()
+        val all = ActivityLog.entries().asReversed()
+        val entries = all.filter { filter == null || it.event.category == filter }
         val summary = when {
             !ActivityLog.isEnabled() -> context.getString(R.string.activity_log_off)
-            entries.isEmpty() -> context.getString(R.string.activity_log_empty)
+            all.isEmpty() -> context.getString(R.string.activity_log_empty)
+            entries.isEmpty() -> context.getString(R.string.activity_log_filter_empty)
             else -> null
         }
         setHeader(R.string.activity_log_title, summary)
-        binding.action.isVisible = entries.isNotEmpty()
+        if (all.isNotEmpty()) addFilterChips(context)
+        binding.action.isVisible = all.isNotEmpty()
         binding.action.setText(R.string.activity_log_clear)
         binding.action.setOnClickListener {
             ActivityLog.clear()
@@ -204,7 +239,13 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.BOOT_WAITING_WIFI -> context.getString(R.string.boot_log_waiting_wifi)
                 ActivityLog.Event.BOOT_PORT -> context.getString(R.string.boot_log_port, e.detail)
                 ActivityLog.Event.BOOT_FAILED -> context.getString(R.string.boot_log_failed, e.detail)
-                ActivityLog.Event.SERVICE_STARTED -> context.getString(R.string.boot_log_started)
+                ActivityLog.Event.SERVICE_STARTED ->
+                    if (e.detail.isEmpty()) context.getString(R.string.boot_log_started)
+                    else context.getString(R.string.log_service_started_via, e.detail)
+                ActivityLog.Event.WATCHDOG_RESTART -> context.getString(R.string.log_watchdog_restart)
+                ActivityLog.Event.PAIRED -> context.getString(R.string.log_paired)
+                ActivityLog.Event.PAIRING_FAILED -> context.getString(R.string.log_pairing_failed, e.detail)
+                ActivityLog.Event.APP_UPDATED -> context.getString(R.string.log_app_updated, e.detail)
                 ActivityLog.Event.SERVICE_STOPPED -> context.getString(R.string.log_service_stopped)
                 ActivityLog.Event.SERVICE_CRASHED -> context.getString(R.string.log_service_crashed)
                 ActivityLog.Event.REQUEST_ALLOWED -> context.getString(R.string.log_request_allowed, e.detail)
@@ -213,8 +254,9 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.ACCESS_REVOKED -> context.getString(R.string.log_access_revoked, e.detail)
             }
             val mark = when (e.event) {
-                ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
-                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED -> Mark.WARN
+                ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED,
+                ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
+                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.PAIRING_FAILED -> Mark.WARN
                 else -> Mark.NONE
             }
             val date = DateUtils.formatDateTime(context, e.time, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH)
