@@ -1,0 +1,33 @@
+package moe.shizuku.manager.utils
+
+import moe.shizuku.manager.utils.UpdateHelper.Version
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class VersionTest {
+    private fun v(tag: String) = Version.parse(tag)!!
+
+    @Test
+    fun stableIsNewerThanBetaOfSameVersion() {
+        assertTrue(v("v13.8.0-tsuyu") > v("v13.8.0-beta-tsuyu"))
+    }
+
+    @Test
+    fun betaIsNewerThanOlderStable() {
+        assertTrue(v("v13.8.0-beta-tsuyu") > v("v13.7.2-tsuyu"))
+    }
+
+    @Test
+    fun parsesVersionNameAndTag() {
+        assertEquals(v("13.8.0-beta-tsuyu"), v("v13.8.0-beta-tsuyu"))
+        assertEquals(Version(13, 7, 2), v("13.7.2-tsuyu"))
+    }
+
+    @Test
+    fun toStringRoundTrips() {
+        for (tag in listOf("13.8.0-beta-tsuyu", "13.7.2-tsuyu", "13.7.2.r5")) {
+            assertEquals(v(tag), v(v(tag).toString()))
+        }
+    }
+}

@@ -1,6 +1,10 @@
 package moe.shizuku.manager.utils
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import android.widget.Toast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -28,6 +32,7 @@ object UpdateHelper {
         val minor: Int,
         val patch: Int,
         val commit: Int = 0,
+        val beta: Boolean = false,
     ) : Comparable<Version> {
         override fun compareTo(other: Version): Int =
             compareValuesBy(
@@ -37,21 +42,25 @@ object UpdateHelper {
                 { it.minor },
                 { it.patch },
                 { it.commit },
+                // A beta comes before the stable release of the same version.
+                { !it.beta },
             )
 
         override fun toString(): String =
-            if (commit == 0)  "$major.$minor.$patch" else "$major.$minor.$patch.r$commit"
+            (if (commit == 0) "$major.$minor.$patch" else "$major.$minor.$patch.r$commit") +
+                if (beta) "-beta" else ""
 
         companion object {
             fun parse(tag: String): Version? {
-                val regex = Regex("""(\d+)\.(\d+)\.(\d+)(?:\.r(\d+))?""")
+                val regex = Regex("""(\d+)\.(\d+)\.(\d+)(?:\.r(\d+))?(-beta)?""")
                 val match = regex.find(tag) ?: return null
-                val (major, minor, patch, commit) = match.destructured
+                val (major, minor, patch, commit, beta) = match.destructured
                 return Version(
                     major.toInt(),
                     minor.toInt(),
                     patch.toInt(),
-                    commit.toIntOrNull() ?: 0
+                    commit.toIntOrNull() ?: 0,
+                    beta.isNotEmpty(),
                 )
             }
         }
@@ -121,8 +130,30 @@ object UpdateHelper {
 
     fun updateLastPromptedVersion() = ShizukuSettings.setLastPromptedVersion(latestRelease.version.toString())
 
+    private var pendingUpdate = false
+
+    private fun canInstall(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O || appContext.packageManager.canRequestPackageInstalls()
+
+    // The system drops the install when it has to ask for the "install unknown apps" permission
+    // first. Ask for it before downloading, and continue the update once the user returns.
+    fun takePendingUpdate(): Boolean {
+        if (!pendingUpdate) return false
+        pendingUpdate = false
+        return canInstall()
+    }
+
     suspend fun update() {
         if (!::latestRelease.isInitialized && !isUpdateAvailable()) return
+
+        if (!canInstall()) {
+            pendingUpdate = true
+            appContext.startActivity(
+                Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+            return
+        }
 
         Toast
             .makeText(
