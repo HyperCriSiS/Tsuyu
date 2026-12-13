@@ -40,6 +40,7 @@ import moe.shizuku.manager.receiver.ShizukuReceiverStarter.WorkerState
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.updateNotification
 import moe.shizuku.manager.settings.BugReportDialogActivity
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.SettingsHelper
@@ -48,6 +49,7 @@ import moe.shizuku.manager.utils.ShizukuStateMachine
 class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         try {
+            BootLog.add(BootLog.Event.ATTEMPT, (runAttemptCount + 1).toString())
             updateNotification(
                 applicationContext,
                 WorkerState.RUNNING
@@ -175,8 +177,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 }
             }.first()
             
+            BootLog.add(BootLog.Event.PORT_FOUND, port.toString())
             AdbStarter.startAdb(applicationContext, port)
             Starter.waitForBinder()
+            BootLog.add(BootLog.Event.STARTED)
 
             val nm = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
@@ -192,6 +196,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     else -> WorkerState.AWAITING_RETRY
                 }
             }
+            if (state == WorkerState.AWAITING_WIFI) BootLog.add(BootLog.Event.WAITING_WIFI)
             updateNotification(applicationContext, state)
 
             throw e
@@ -204,8 +209,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             if (ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
 
             if (ShizukuStateMachine.update() == ShizukuStateMachine.State.RUNNING) {
+                BootLog.add(BootLog.Event.STARTED)
                 return Result.success()
             } else {
+                BootLog.add(BootLog.Event.FAILED, e.message ?: e.javaClass.simpleName)
                 updateNotification(
                     applicationContext,
                     WorkerState.AWAITING_RETRY

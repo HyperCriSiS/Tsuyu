@@ -1,73 +1,97 @@
 package moe.shizuku.manager.home
 
-import android.text.TextUtils
+import android.content.res.ColorStateList
+import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.color.MaterialColors
+import kotlinx.coroutines.CoroutineScope
 import moe.shizuku.manager.R
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeServerStatusBinding
 import moe.shizuku.manager.model.ServiceStatus
-import rikka.html.text.HtmlCompat
-import rikka.html.text.toHtml
+import moe.shizuku.manager.utils.BootLog
+import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants
 
-class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root: View) :
+class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root: View, scope: CoroutineScope) :
     BaseViewHolder<ServiceStatus>(root) {
 
     companion object {
-        val CREATOR = Creator<ServiceStatus> { inflater: LayoutInflater, parent: ViewGroup? ->
+        fun creator(scope: CoroutineScope) = Creator<ServiceStatus> { inflater: LayoutInflater, parent: ViewGroup? ->
             val outer = HomeItemContainerBinding.inflate(inflater, parent, false)
             val inner = HomeServerStatusBinding.inflate(inflater, outer.root, true)
-            ServerStatusViewHolder(inner, outer.root)
+            ServerStatusViewHolder(inner, outer.root, scope)
         }
     }
 
-    private inline val textView get() = binding.text1
-    private inline val summaryView get() = binding.text2
-    private inline val iconView get() = binding.icon
+    init {
+        root.isClickable = false
+        root.isFocusable = false
+        binding.button1.setOnClickListener { StartActions.start(it.context, scope) }
+        binding.button2.setOnClickListener { StartActions.start(it.context, scope) }
+        binding.button3.setOnClickListener { StartActions.confirmStop(it.context) }
+    }
 
     override fun onBind() {
         val context = itemView.context
         val status = data
-        val ok = status.isRunning
-        val isRoot = status.uid == 0
-        val apiVersion = status.apiVersion
-        val patchVersion = status.patchVersion
-        if (ok) {
-            iconView.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_server_ok_24dp))
-        } else {
-            iconView.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_server_error_24dp))
-        }
-        val user = if (isRoot) "root" else "adb"
-        val title = if (ok) {
-            context.getString(R.string.home_status_service_is_running, context.getString(R.string.service_name))
-        } else {
-            context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
-        }
-        val summary = if (ok) {
-            if (apiVersion != Shizuku.getLatestServiceVersion() || status.patchVersion != ShizukuApiConstants.SERVER_PATCH_VERSION) {
+        val running = status.isRunning
+        val canStart = UserHandleCompat.myUserId() == 0
+
+        fun color(attr: Int) = MaterialColors.getColor(itemView, attr)
+        (itemView as MaterialCardView).setCardBackgroundColor(
+            color(if (running) com.google.android.material.R.attr.colorPrimaryContainer else com.google.android.material.R.attr.colorSurfaceContainerLow)
+        )
+
+        binding.title.setText(if (running) R.string.home_status_running else R.string.home_status_stopped)
+        binding.badge.setText(if (running) R.string.home_status_badge_on else R.string.home_status_badge_off)
+        binding.badge.backgroundTintList = ColorStateList.valueOf(
+            color(if (running) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorSurfaceContainerHighest)
+        )
+        binding.badge.setTextColor(
+            color(if (running) com.google.android.material.R.attr.colorOnPrimary else com.google.android.material.R.attr.colorOnSurfaceVariant)
+        )
+
+        binding.text1.text = if (running) {
+            val user = if (status.uid == 0) "root" else "adb"
+            val version = "${status.apiVersion}.${status.patchVersion}"
+            if (status.apiVersion != Shizuku.getLatestServiceVersion() || status.patchVersion != ShizukuApiConstants.SERVER_PATCH_VERSION) {
                 context.getString(
-                    R.string.home_status_service_version_update, user,
-                    "${apiVersion}.${patchVersion}",
+                    R.string.home_status_service_version_update, user, version,
                     "${Shizuku.getLatestServiceVersion()}.${ShizukuApiConstants.SERVER_PATCH_VERSION}"
                 )
             } else {
-                context.getString(R.string.home_status_service_version, user, "${apiVersion}.${patchVersion}")
+                context.getString(R.string.home_status_service_version, user, version)
             }
         } else {
-            ""
+            context.getString(R.string.home_status_stopped_summary)
         }
-        textView.text = title.toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
-        summaryView.text = summary.toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
-        if (TextUtils.isEmpty(summaryView.text)) {
-            summaryView.visibility = View.GONE
-        } else {
-            summaryView.visibility = View.VISIBLE
+
+        val log = BootLog.entries()
+        val bootStart = log.lastOrNull()?.takeIf { running && it.event == BootLog.Event.STARTED && log.first().event == BootLog.Event.BOOT }
+        binding.text2.isVisible = bootStart != null
+        if (bootStart != null) {
+            binding.text2.text = context.getString(R.string.home_status_boot_started, DateFormat.getTimeFormat(context).format(bootStart.time))
         }
+
+        binding.button1.isVisible = !running && canStart
+        binding.button2.isVisible = running && canStart
+        binding.button3.isVisible = running
+
+        binding.method.isVisible = !running && canStart
+        binding.method.setText(
+            when {
+                StartActions.isRootPreferred() -> R.string.home_method_root
+                StartActions.isWirelessSupported() -> R.string.home_method_wireless
+                else -> R.string.home_method_computer
+            }
+        )
     }
 }

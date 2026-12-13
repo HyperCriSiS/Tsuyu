@@ -6,11 +6,13 @@ import android.content.Intent
 import android.util.Log
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.service.WatchdogService
+import moe.shizuku.manager.utils.BootLog
 
 class BootCompleteReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
 
+        if (ShizukuSettings.getStartOnBoot(context)) BootLog.startBoot()
         ShizukuReceiverStarter.start(context)
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
     }

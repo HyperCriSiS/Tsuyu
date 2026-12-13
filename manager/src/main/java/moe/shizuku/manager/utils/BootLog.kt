@@ -1,0 +1,39 @@
+package moe.shizuku.manager.utils
+
+import moe.shizuku.manager.ShizukuSettings
+
+/**
+ * Records the steps of the last automatic start, so the app can show why a start on boot worked or failed.
+ * A new boot clears the log. Kept short: one line per step, at most [MAX_ENTRIES].
+ */
+object BootLog {
+
+    enum class Event { BOOT, ATTEMPT, WAITING_WIFI, PORT_FOUND, STARTED, FAILED }
+
+    data class Entry(val time: Long, val event: Event, val detail: String)
+
+    private const val KEY = "boot_log"
+    private const val MAX_ENTRIES = 30
+
+    fun startBoot() {
+        ShizukuSettings.getPreferences().edit().remove(KEY).apply()
+        add(Event.BOOT)
+    }
+
+    @Synchronized
+    fun add(event: Event, detail: String = "") {
+        val lines = raw().lines().filter { it.isNotEmpty() }.takeLast(MAX_ENTRIES - 1)
+        val line = "${System.currentTimeMillis()}\t${event.name}\t${detail.replace('\n', ' ').replace('\t', ' ')}"
+        ShizukuSettings.getPreferences().edit().putString(KEY, (lines + line).joinToString("\n")).apply()
+    }
+
+    fun entries(): List<Entry> = raw().lines().mapNotNull { line ->
+        val parts = line.split('\t', limit = 3)
+        if (parts.size < 2) return@mapNotNull null
+        val time = parts[0].toLongOrNull() ?: return@mapNotNull null
+        val event = runCatching { Event.valueOf(parts[1]) }.getOrNull() ?: return@mapNotNull null
+        Entry(time, event, parts.getOrElse(2) { "" })
+    }
+
+    private fun raw(): String = ShizukuSettings.getPreferences().getString(KEY, null) ?: ""
+}
