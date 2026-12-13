@@ -11,6 +11,7 @@ import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AppIconCache
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
@@ -50,7 +51,8 @@ class HomeAppsViewHolder(
         for (pi in apps) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             val ai = pi.applicationInfo!!
-            row.title.text = ai.loadLabel(context.packageManager)
+            val label = ai.loadLabel(context.packageManager).toString()
+            row.title.text = label
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
             fun refresh() {
@@ -61,8 +63,13 @@ class HomeAppsViewHolder(
             refresh()
             row.root.setOnClickListener {
                 try {
-                    if (granted(pi)) AuthorizationManager.revoke(pi.packageName, ai.uid)
-                    else AuthorizationManager.grant(pi.packageName, ai.uid)
+                    if (granted(pi)) {
+                        AuthorizationManager.revoke(pi.packageName, ai.uid)
+                        ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
+                    } else {
+                        AuthorizationManager.grant(pi.packageName, ai.uid)
+                        ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
+                    }
                 } catch (ignored: SecurityException) {
                     // adb without the needed permission; the card above explains this.
                 }

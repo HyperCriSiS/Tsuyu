@@ -7,6 +7,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.provider.Settings
 import android.text.format.DateFormat
+import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,6 +22,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeRowBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.EnvironmentUtils
@@ -173,32 +175,50 @@ class OtherWaysViewHolder(binding: HomeSectionBinding, root: View, private val s
     }
 }
 
-/** The steps of the last automatic start, for the tools tab. */
-class BootLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSectionViewHolder(binding, root) {
+/** Everything Tsuyu recorded, newest first, for the Log tab. */
+class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSectionViewHolder(binding, root) {
 
     companion object {
-        val CREATOR = creator(::BootLogViewHolder)
+        val CREATOR = creator(::ActivityLogViewHolder)
     }
 
     override fun onBind() {
         val context = itemView.context
-        val entries = BootLog.entries()
-        setHeader(R.string.boot_log_title, if (entries.isEmpty()) context.getString(R.string.boot_log_empty) else null)
+        val entries = ActivityLog.entries().asReversed()
+        val summary = when {
+            !ActivityLog.isEnabled() -> context.getString(R.string.activity_log_off)
+            entries.isEmpty() -> context.getString(R.string.activity_log_empty)
+            else -> null
+        }
+        setHeader(R.string.activity_log_title, summary)
+        binding.action.isVisible = entries.isNotEmpty()
+        binding.action.setText(R.string.activity_log_clear)
+        binding.action.setOnClickListener {
+            ActivityLog.clear()
+            onBind()
+        }
         for (e in entries) {
             val text = when (e.event) {
-                BootLog.Event.BOOT -> context.getString(R.string.boot_log_boot)
-                BootLog.Event.ATTEMPT -> context.getString(R.string.boot_log_attempt, e.detail)
-                BootLog.Event.WAITING_WIFI -> context.getString(R.string.boot_log_waiting_wifi)
-                BootLog.Event.PORT_FOUND -> context.getString(R.string.boot_log_port, e.detail)
-                BootLog.Event.STARTED -> context.getString(R.string.boot_log_started)
-                BootLog.Event.FAILED -> context.getString(R.string.boot_log_failed, e.detail)
+                ActivityLog.Event.DEVICE_BOOT -> context.getString(R.string.boot_log_boot)
+                ActivityLog.Event.BOOT_ATTEMPT -> context.getString(R.string.boot_log_attempt, e.detail)
+                ActivityLog.Event.BOOT_WAITING_WIFI -> context.getString(R.string.boot_log_waiting_wifi)
+                ActivityLog.Event.BOOT_PORT -> context.getString(R.string.boot_log_port, e.detail)
+                ActivityLog.Event.BOOT_FAILED -> context.getString(R.string.boot_log_failed, e.detail)
+                ActivityLog.Event.SERVICE_STARTED -> context.getString(R.string.boot_log_started)
+                ActivityLog.Event.SERVICE_STOPPED -> context.getString(R.string.log_service_stopped)
+                ActivityLog.Event.SERVICE_CRASHED -> context.getString(R.string.log_service_crashed)
+                ActivityLog.Event.REQUEST_ALLOWED -> context.getString(R.string.log_request_allowed, e.detail)
+                ActivityLog.Event.REQUEST_DENIED -> context.getString(R.string.log_request_denied, e.detail)
+                ActivityLog.Event.ACCESS_GRANTED -> context.getString(R.string.log_access_granted, e.detail)
+                ActivityLog.Event.ACCESS_REVOKED -> context.getString(R.string.log_access_revoked, e.detail)
             }
             val mark = when (e.event) {
-                BootLog.Event.STARTED -> Mark.DONE
-                BootLog.Event.FAILED -> Mark.WARN
+                ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
+                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED -> Mark.WARN
                 else -> Mark.NONE
             }
-            addRow(mark, "${time(e.time)}  $text", icon = R.drawable.ic_outline_info_24)
+            val date = DateUtils.formatDateTime(context, e.time, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH)
+            addRow(mark, text, date, icon = R.drawable.ic_outline_info_24)
         }
     }
 }

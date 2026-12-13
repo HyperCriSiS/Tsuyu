@@ -36,6 +36,7 @@ object ShizukuStateMachine {
     private fun transition(transform: (State) -> State) {
         val oldState = state.getAndUpdate(transform)
         val newState = transform(oldState)
+        ActivityLog.onServiceState(newState)
         if(oldState != newState) {
             if (newState == State.RUNNING) ShizukuSettings.setServerExpectedBoot(currentBoot())
             listeners.forEach { it(newState) }

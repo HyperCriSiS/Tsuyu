@@ -53,7 +53,7 @@ class HomeAdapter(
 
         clear()
         if (page == R.id.tab_log) {
-            addItem(BootLogViewHolder.CREATOR, null, ID_BOOT_LOG)
+            addItem(ActivityLogViewHolder.CREATOR, null, ID_BOOT_LOG)
         } else if (page == R.id.tab_tools) {
             if (status.permission) addItem(TerminalViewHolder.CREATOR, status, ID_TERMINAL)
             addItem(AutomationViewHolder.CREATOR, null, ID_AUTOMATION)

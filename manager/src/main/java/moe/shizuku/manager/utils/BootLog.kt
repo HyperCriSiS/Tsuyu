@@ -25,6 +25,14 @@ object BootLog {
         val lines = raw().lines().filter { it.isNotEmpty() }.takeLast(MAX_ENTRIES - 1)
         val line = "${System.currentTimeMillis()}\t${event.name}\t${detail.replace('\n', ' ').replace('\t', ' ')}"
         ShizukuSettings.getPreferences().edit().putString(KEY, (lines + line).joinToString("\n")).apply()
+        when (event) {
+            Event.ATTEMPT -> ActivityLog.Event.BOOT_ATTEMPT
+            Event.WAITING_WIFI -> ActivityLog.Event.BOOT_WAITING_WIFI
+            Event.PORT_FOUND -> ActivityLog.Event.BOOT_PORT
+            Event.FAILED -> ActivityLog.Event.BOOT_FAILED
+            // The boot and the start are recorded where they happen.
+            Event.BOOT, Event.STARTED -> null
+        }?.let { ActivityLog.add(it, detail) }
     }
 
     fun entries(): List<Entry> = raw().lines().mapNotNull { line ->
