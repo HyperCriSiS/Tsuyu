@@ -7,6 +7,7 @@
 [![CI](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/ci.yml/badge.svg)](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/HyperCriSiS/Tsuyu?label=Release)](https://github.com/HyperCriSiS/Tsuyu/releases/latest)
 [![License](https://img.shields.io/github/license/HyperCriSiS/Tsuyu)](LICENSE)
+[![Languages](https://img.shields.io/badge/Languages-56-blue)](manager/src/main/res)
 
 Tsuyu is a build of [Shizuku](https://github.com/RikkaApps/Shizuku), based on the fork by [thedjchi](https://github.com/thedjchi/Shizuku). Shizuku lets other apps use system APIs with ADB or root privileges.
 
