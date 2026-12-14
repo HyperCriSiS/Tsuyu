@@ -71,7 +71,7 @@ public class ShizukuConfigManager extends ConfigManager {
         return new ShizukuConfig();
     }
 
-    public static void write(ShizukuConfig config) {
+    public static void write(String json) {
         synchronized (ATOMIC_FILE) {
             FileOutputStream stream;
             try {
@@ -81,12 +81,8 @@ public class ShizukuConfigManager extends ConfigManager {
                 return;
             }
 
+            makePrivateToShell(stream);
             try {
-                // The umask of the starting shell decides the default mode. A root server hands the file
-                // to shell, so a later adb start can still read the grants.
-                Os.fchmod(stream.getFD(), 0600);
-                if (Os.getuid() == 0) Os.fchown(stream.getFD(), 2000, 2000);
-                String json = GSON_OUT.toJson(config);
                 stream.write(json.getBytes());
 
                 ATOMIC_FILE.finishWrite(stream);
@@ -98,14 +94,30 @@ public class ShizukuConfigManager extends ConfigManager {
         }
     }
 
+    /**
+     * The umask of the starting shell decides the default mode. A root server hands the file to shell, so a
+     * later adb start can still read the grants. Failing here must not cost the write.
+     */
+    private static void makePrivateToShell(FileOutputStream stream) {
+        try {
+            Os.fchmod(stream.getFD(), 0600);
+            if (Os.getuid() == 0) Os.fchown(stream.getFD(), 2000, 2000);
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "can't restrict %s", ATOMIC_FILE.getBaseFile());
+        }
+    }
+
     private final Runnable mWriteRunner = new Runnable() {
 
         @Override
         public void run() {
             // Binder threads change config while it is serialized here.
+            // Binder threads change config, so serialize under the lock but keep the slow write outside it.
+            String json;
             synchronized (ShizukuConfigManager.this) {
-                write(config);
+                json = GSON_OUT.toJson(config);
             }
+            write(json);
         }
     };
 
@@ -113,6 +125,15 @@ public class ShizukuConfigManager extends ConfigManager {
 
     public ShizukuConfigManager() {
         this.config = load();
+
+        // A file left by an older root server may be unreadable for shell; hand it over once.
+        if (Os.getuid() == 0) {
+            try {
+                Os.chown(FILE.getPath(), 2000, 2000);
+                Os.chmod(FILE.getPath(), 0600);
+            } catch (Throwable ignored) {
+            }
+        }
 
         boolean changed = false;
 

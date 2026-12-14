@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.text.TextUtils
+import androidx.core.text.BidiFormatter
 import android.text.method.LinkMovementMethod
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -135,7 +136,7 @@ class RequestPermissionActivity : AppActivity() {
                 dialog.dismiss()
             }
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
-                    TextUtils.htmlEncode(label), getString(R.string.permission_group_description)))
+                    TextUtils.htmlEncode(BidiFormatter.getInstance().unicodeWrap(label)), getString(R.string.permission_group_description)))
         }
 
         dialog = MaterialAlertDialogBuilder(this)
