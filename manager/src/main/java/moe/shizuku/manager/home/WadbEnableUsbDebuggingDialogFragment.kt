@@ -8,7 +8,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import android.provider.Settings
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.R
 import moe.shizuku.manager.utils.SettingsPage
 
@@ -16,7 +16,7 @@ class WadbEnableUsbDebuggingDialogFragment :DialogFragment() {
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val context = requireContext()
-        val dialog = MaterialAlertDialogBuilder(context)
+        val dialog = AppAlertDialogBuilder(context)
                 .setMessage(R.string.dialog_usb_debugging_not_enabled)
                 .setPositiveButton(R.string.development_settings, null)
                 .setNegativeButton(android.R.string.cancel, null)

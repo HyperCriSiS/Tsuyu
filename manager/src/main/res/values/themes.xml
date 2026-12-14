@@ -14,11 +14,12 @@
         <item name="appColorPrimary">@color/app_color_light</item>
 
         <!-- Golden Times shapes: rounded rectangles, no pills -->
-        <item name="shapeCornerSizeExtraSmall">6dp</item>
-        <item name="shapeCornerSizeSmall">6dp</item>
-        <item name="shapeCornerSizeMedium">10dp</item>
-        <item name="shapeCornerSizeLarge">10dp</item>
-        <item name="shapeCornerSizeExtraLarge">10dp</item>
+        <item name="shapeCornerSizeExtraSmall">10dp</item>
+        <item name="shapeCornerSizeSmall">10dp</item>
+        <item name="shapeCornerSizeMedium">16dp</item>
+        <item name="shapeCornerSizeLarge">16dp</item>
+        <item name="shapeCornerSizeExtraLarge">16dp</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.BottomSheetDialog</item>
         <item name="shapeAppearanceSmallComponent">?shapeAppearanceCornerSmall</item>
         <item name="materialButtonStyle">@style/PrimaryButton</item>
         <item name="materialSwitchStyle">@style/Switch</item>
@@ -100,11 +101,12 @@
         <item name="colorOnSecondaryContainer">#DFD0A3</item>
 
         <!-- Golden Times shapes: rounded rectangles, no pills -->
-        <item name="shapeCornerSizeExtraSmall">6dp</item>
-        <item name="shapeCornerSizeSmall">6dp</item>
-        <item name="shapeCornerSizeMedium">10dp</item>
-        <item name="shapeCornerSizeLarge">10dp</item>
-        <item name="shapeCornerSizeExtraLarge">10dp</item>
+        <item name="shapeCornerSizeExtraSmall">10dp</item>
+        <item name="shapeCornerSizeSmall">10dp</item>
+        <item name="shapeCornerSizeMedium">16dp</item>
+        <item name="shapeCornerSizeLarge">16dp</item>
+        <item name="shapeCornerSizeExtraLarge">16dp</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.BottomSheetDialog</item>
         <item name="shapeAppearanceSmallComponent">?shapeAppearanceCornerSmall</item>
         <item name="materialButtonStyle">@style/PrimaryButton</item>
         <item name="materialSwitchStyle">@style/Switch</item>

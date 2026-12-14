@@ -17,7 +17,7 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
@@ -228,7 +228,7 @@ abstract class HomeActivity : AppBarActivity() {
     }
 
     private fun showExitDialog(title: String, message: String) {
-        val dialog = MaterialAlertDialogBuilder(this)
+        val dialog = AppAlertDialogBuilder(this)
             .setTitle(title)
             .setMessage(message)
             .setPositiveButton(R.string.home_dialog_button_exit, null)
@@ -280,7 +280,7 @@ abstract class HomeActivity : AppBarActivity() {
                     }
                 }
 
-                val dialog = MaterialAlertDialogBuilder(this)
+                val dialog = AppAlertDialogBuilder(this)
                     .setView(binding.root)
                     .create()
 

@@ -7,7 +7,7 @@
             <size
                 android:width="52dp"
                 android:height="28dp" />
-            <corners android:radius="4dp" />
+            <corners android:radius="8dp" />
             <gradient
                 android:angle="315"
                 android:endColor="?goldColor"
@@ -22,7 +22,7 @@
             <size
                 android:width="52dp"
                 android:height="28dp" />
-            <corners android:radius="4dp" />
+            <corners android:radius="8dp" />
             <solid android:color="@color/switch_track_color" />
             <stroke
                 android:width="1dp"

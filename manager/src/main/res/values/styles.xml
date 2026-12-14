@@ -54,10 +54,10 @@
     </style>
 
     <style name="ShapeAppearance.SecondaryButton" parent="ShapeAppearance.Material3.Corner.Small">
-        <item name="cornerSize">6dp</item>
+        <item name="cornerSize">10dp</item>
     </style>
 
-    <!-- Rectangular switch: 4dp track, 2dp square thumb, gold gradient when on -->
+    <!-- Rectangular switch: 8dp track, 6dp square thumb, gold gradient when on -->
     <style name="Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
         <item name="android:thumb">@drawable/switch_thumb</item>
         <item name="thumbTint">@color/switch_thumb_color</item>
@@ -149,7 +149,18 @@
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="shapeCornerSizeExtraLarge">10dp</item>
+        <item name="shapeCornerSizeExtraLarge">16dp</item>
+    </style>
+
+    <!-- A drawable instead of the Material shape, so the sheet can carry the card border -->
+    <style name="ThemeOverlay.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/BottomSheet</item>
+    </style>
+
+    <style name="BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="android:background">@drawable/bottom_sheet_background</item>
+        <item name="backgroundTint">@null</item>
+        <item name="shapeAppearance">@null</item>
     </style>
 
     <style name="Preference.Rikka.Material3.Empty" parent="@style/Preference.Rikka.Material3">

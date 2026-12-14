@@ -8,7 +8,7 @@ import android.net.Uri;
 
 import androidx.browser.customtabs.CustomTabsIntent;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import moe.shizuku.manager.app.AppAlertDialogBuilder;
 
 import moe.shizuku.manager.R;
 import rikka.core.util.ClipboardUtils;
@@ -76,7 +76,7 @@ public class CustomTabsHelper {
                 try {
                     ClipboardUtils.put(context, url);
 
-                    new MaterialAlertDialogBuilder(context)
+                    new AppAlertDialogBuilder(context)
                         .setTitle(R.string.dialog_cannot_open_browser_title)
                         .setMessage(HtmlCompat.fromHtml(context.getString(R.string.toast_copied_to_clipboard)))
                         .setPositiveButton(android.R.string.ok, null)

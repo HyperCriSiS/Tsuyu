@@ -3,7 +3,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_activated="true">
         <shape>
-            <corners android:radius="6dp" />
+            <corners android:radius="8dp" />
             <gradient
                 android:angle="315"
                 android:endColor="?goldColor"
@@ -12,7 +12,7 @@
     </item>
     <item>
         <shape>
-            <corners android:radius="6dp" />
+            <corners android:radius="8dp" />
             <solid android:color="?colorSurfaceContainerHighest" />
         </shape>
     </item>
