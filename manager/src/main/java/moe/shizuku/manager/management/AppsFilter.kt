@@ -1,0 +1,56 @@
+package moe.shizuku.manager.management
+
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.databinding.AppsFilterBarBinding
+
+/** What the apps list knows about an app. */
+data class AppEntry(val packageName: String, val label: String, val granted: Boolean)
+
+enum class AppsSort { NAME, ALLOWED_FIRST }
+
+/** The search field only shows for lists longer than this. */
+const val APPS_SEARCH_MIN = 8
+
+/** The items whose label or package contains [query], in the order of [sort]. Equal items go by name. */
+fun <T> filterApps(items: List<T>, query: String, sort: AppsSort, entry: (T) -> AppEntry): List<T> {
+    val q = query.trim()
+    return items.map { it to entry(it) }
+        .filter { (_, e) -> e.label.contains(q, ignoreCase = true) || e.packageName.contains(q, ignoreCase = true) }
+        .sortedWith(
+            compareBy<Pair<T, AppEntry>> { sort == AppsSort.ALLOWED_FIRST && !it.second.granted }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.second.label }
+                .thenBy { it.second.packageName }
+        )
+        .map { it.first }
+}
+
+/** The search field and the sort choice above an apps list. The sort choice is remembered. */
+class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> Unit) {
+
+    var sort: AppsSort
+        get() = runCatching { AppsSort.valueOf(ShizukuSettings.getPreferences().getString("apps_sort", null)!!) }
+            .getOrDefault(AppsSort.NAME)
+        private set(value) = ShizukuSettings.getPreferences().edit().putString("apps_sort", value.name).apply()
+
+    val query get() = if (binding.search.isVisible) binding.search.text.toString() else ""
+
+    init {
+        binding.sort.check(if (sort == AppsSort.NAME) R.id.sort_name else R.id.sort_allowed_first)
+        binding.sort.setOnCheckedStateChangeListener { _, ids ->
+            sort = if (R.id.sort_allowed_first in ids) AppsSort.ALLOWED_FIRST else AppsSort.NAME
+            onChange()
+        }
+        binding.search.doAfterTextChanged { onChange() }
+    }
+
+    /** Shows what a list of [count] apps needs. */
+    fun show(count: Int) {
+        binding.search.isVisible = count > APPS_SEARCH_MIN
+        binding.sort.isVisible = count > 1
+    }
+
+    fun <T> apply(items: List<T>, entry: (T) -> AppEntry) = filterApps(items, query, sort, entry)
+}

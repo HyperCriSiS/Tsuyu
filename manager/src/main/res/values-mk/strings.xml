@@ -298,6 +298,9 @@
     <string name="home_apps_pause_all">Паузирај ги сите</string>
     <string name="home_apps_paused">Паузирано</string>
     <string name="home_apps_resume">Продолжи</string>
+    <string name="apps_search_hint">Пребарај апликации</string>
+    <string name="apps_sort_name">По име</string>
+    <string name="apps_sort_allowed_first">Прво дозволените</string>
     <string name="home_apps_allowed">Дозволени</string>
     <string name="home_apps_allowed_until">Дозволени до %1$s</string>
     <string name="home_apps_wants_access">Бара пристап</string>

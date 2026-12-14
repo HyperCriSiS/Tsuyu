@@ -9,9 +9,12 @@ import androidx.core.view.isVisible
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.databinding.AppsFilterBarBinding
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
+import moe.shizuku.manager.management.AppEntry
+import moe.shizuku.manager.management.AppsFilterBar
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AppIconCache
 import rikka.recyclerview.BaseViewHolder
@@ -35,6 +38,11 @@ class HomeAppsViewHolder(
             outer.root.isFocusable = false
             HomeAppsViewHolder(inner, outer.root, onChanged)
         }
+    }
+
+    private val filterBar = AppsFilterBarBinding.inflate(LayoutInflater.from(root.context), binding.root, false).let {
+        binding.root.addView(it.root, binding.root.indexOfChild(binding.rows))
+        AppsFilterBar(it, ::bindRows)
     }
 
     init {
@@ -88,7 +96,7 @@ class HomeAppsViewHolder(
             pausedApps.isEmpty() -> context.getString(R.string.home_apps_summary, count, apps.size)
             else -> context.getString(R.string.home_apps_paused) + "\n" + context.getString(R.string.home_apps_summary, count, apps.size)
         }
-        binding.rows.removeAllViews()
+        filterBar.show(apps.size)
 
         val allGranted = count == apps.size
         binding.action.isVisible = apps.size > 1
@@ -121,7 +129,16 @@ class HomeAppsViewHolder(
             onChanged()
         }
 
-        for (pi in apps) {
+        bindRows()
+    }
+
+    private fun bindRows() {
+        val context = itemView.context
+        binding.rows.removeAllViews()
+        val shown = filterBar.apply(data) {
+            AppEntry(it.packageName, it.applicationInfo!!.loadLabel(context.packageManager).toString(), isOn(it))
+        }
+        for (pi in shown) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             val ai = pi.applicationInfo!!
             row.title.text = ai.loadLabel(context.packageManager)

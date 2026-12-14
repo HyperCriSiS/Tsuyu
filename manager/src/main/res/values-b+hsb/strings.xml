@@ -298,6 +298,9 @@
     <string name="home_apps_pause_all">Wšě pawzować</string>
     <string name="home_apps_paused">Pawzowane</string>
     <string name="home_apps_resume">Pokročować</string>
+    <string name="apps_search_hint">Nałožki pytać</string>
+    <string name="apps_sort_name">Po mjenje</string>
+    <string name="apps_sort_allowed_first">Dowolene najprjedy</string>
     <string name="home_apps_allowed">Dowolene</string>
     <string name="home_apps_allowed_until">Dowolene hač do %1$s</string>
     <string name="home_apps_wants_access">Žada přistup</string>

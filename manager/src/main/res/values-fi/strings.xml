@@ -298,6 +298,9 @@
     <string name="home_apps_pause_all">Keskeytä kaikki</string>
     <string name="home_apps_paused">Keskeytetty</string>
     <string name="home_apps_resume">Jatka</string>
+    <string name="apps_search_hint">Hae sovelluksia</string>
+    <string name="apps_sort_name">Nimen mukaan</string>
+    <string name="apps_sort_allowed_first">Sallitut ensin</string>
     <string name="home_apps_allowed">Sallitut</string>
     <string name="home_apps_allowed_until">Sallitut %1$s asti</string>
     <string name="home_apps_wants_access">Pyytää käyttöoikeutta</string>

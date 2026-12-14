@@ -298,6 +298,9 @@
     <string name="home_apps_pause_all">Pauziraj sve</string>
     <string name="home_apps_paused">Pauzirano</string>
     <string name="home_apps_resume">Nastavi</string>
+    <string name="apps_search_hint">Pretraži aplikacije</string>
+    <string name="apps_sort_name">Po nazivu</string>
+    <string name="apps_sort_allowed_first">Prvo dozvoljene</string>
     <string name="home_apps_allowed">Dozvoljeno</string>
     <string name="home_apps_allowed_until">Dozvoljeno do %1$s</string>
     <string name="home_apps_wants_access">Traži pristup</string>

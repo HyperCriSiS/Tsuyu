@@ -298,6 +298,9 @@
     <string name="home_apps_pause_all">Pausar tudo</string>
     <string name="home_apps_paused">Em pausa</string>
     <string name="home_apps_resume">Retomar</string>
+    <string name="apps_search_hint">Pesquisar apps</string>
+    <string name="apps_sort_name">Por nome</string>
+    <string name="apps_sort_allowed_first">Permitidas primeiro</string>
     <string name="home_apps_allowed">Permitido</string>
     <string name="home_apps_allowed_until">Permitido até %1$s</string>
     <string name="home_apps_wants_access">Quer acesso</string>

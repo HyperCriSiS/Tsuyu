@@ -1,5 +1,6 @@
 package moe.shizuku.manager.management
 
+import android.content.pm.PackageInfo
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.MenuItem
@@ -9,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppBarActivity
+import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.databinding.AppsActivityBinding
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -22,6 +24,7 @@ class ApplicationManagementActivity : AppBarActivity() {
 
     private val viewModel: AppsViewModel by viewModels()
     private val adapter = AppsAdapter()
+    private var packages: List<PackageInfo> = emptyList()
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (ShizukuStateMachine.isDead() && !isFinishing)
@@ -40,10 +43,22 @@ class ApplicationManagementActivity : AppBarActivity() {
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
+        lateinit var filterBar: AppsFilterBar
+        fun showApps() {
+            filterBar.show(packages.size)
+            adapter.updateData(filterBar.apply(packages) {
+                val ai = it.applicationInfo!!
+                AppEntry(it.packageName, ai.loadLabel(packageManager).toString(),
+                    runCatching { AuthorizationManager.granted(it.packageName, ai.uid) }.getOrDefault(false))
+            })
+        }
+        filterBar = AppsFilterBar(binding.filterBar, ::showApps)
+
         viewModel.packages.observe(this) {
             when (it.status) {
                 Status.SUCCESS -> {
-                    adapter.updateData(it.data)
+                    packages = it.data!!
+                    showApps()
                 }
                 Status.ERROR -> {
                     finish()

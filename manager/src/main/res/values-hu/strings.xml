@@ -298,6 +298,9 @@
     <string name="home_apps_pause_all">Összes szüneteltetése</string>
     <string name="home_apps_paused">Szüneteltetve</string>
     <string name="home_apps_resume">Folytatás</string>
+    <string name="apps_search_hint">Alkalmazások keresése</string>
+    <string name="apps_sort_name">Név szerint</string>
+    <string name="apps_sort_allowed_first">Engedélyezettek elöl</string>
     <string name="home_apps_allowed">Engedélyezve</string>
     <string name="home_apps_allowed_until">Engedélyezve eddig: %1$s</string>
     <string name="home_apps_wants_access">Hozzáférést kér</string>

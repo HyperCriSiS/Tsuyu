@@ -298,6 +298,9 @@
     <string name="home_apps_pause_all">Posa-ho tot en pausa</string>
     <string name="home_apps_paused">En pausa</string>
     <string name="home_apps_resume">Reprèn</string>
+    <string name="apps_search_hint">Cerca aplicacions</string>
+    <string name="apps_sort_name">Per nom</string>
+    <string name="apps_sort_allowed_first">Primer les permeses</string>
     <string name="home_apps_allowed">Permeses</string>
     <string name="home_apps_allowed_until">Permeses fins a %1$s</string>
     <string name="home_apps_wants_access">Volen accés</string>
