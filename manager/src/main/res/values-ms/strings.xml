@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Jeda semua</string>
     <string name="home_apps_paused">Dijeda</string>
     <string name="home_apps_resume">Sambung semula</string>
+    <string name="apps_search_hint">Cari apl</string>
+    <string name="apps_sort_name">Mengikut nama</string>
+    <string name="apps_sort_allowed_first">Dibenarkan dahulu</string>
+    <string name="home_apps_stopped">Mulakan Tsuyu untuk menukar akses</string>
+    <string name="settings_apps_while_stopped">Tunjukkan senarai apl semasa berhenti</string>
     <string name="home_apps_allowed">Dibenarkan</string>
     <string name="home_apps_allowed_until">Dibenarkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>

@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Cuir gach ceann ar sos</string>
     <string name="home_apps_paused">Ar sos</string>
     <string name="home_apps_resume">Lean ar aghaidh</string>
+    <string name="apps_search_hint">Cuardaigh aipeanna</string>
+    <string name="apps_sort_name">De réir ainm</string>
+    <string name="apps_sort_allowed_first">Ceadaithe ar dtús</string>
+    <string name="home_apps_stopped">Tosaigh Tsuyu chun rochtain a athrú</string>
+    <string name="settings_apps_while_stopped">Taispeáin liosta na n-aipeanna agus é stoptha</string>
     <string name="home_apps_allowed">Ceadaithe</string>
     <string name="home_apps_allowed_until">Ceadaithe go dtí %1$s</string>
     <string name="home_apps_wants_access">Ag iarraidh rochtana</string>

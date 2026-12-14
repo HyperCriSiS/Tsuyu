@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Seḥbes akk</string>
     <string name="home_apps_paused">Yeḥbes</string>
     <string name="home_apps_resume">Kemmel</string>
+    <string name="apps_search_hint">Nadi isnasen</string>
+    <string name="apps_sort_name">S yisem</string>
+    <string name="apps_sort_allowed_first">Wid yettwasirgen d imezwura</string>
+    <string name="home_apps_stopped">Senker Tsuyu i ubeddel n unekcum</string>
+    <string name="settings_apps_while_stopped">Sken tabdart n yisnasen mi yeḥbes</string>
     <string name="home_apps_allowed">Yettwasireg</string>
     <string name="home_apps_allowed_until">Yettwasireg alamma d %1$s</string>
     <string name="home_apps_wants_access">Yebɣa anekcum</string>

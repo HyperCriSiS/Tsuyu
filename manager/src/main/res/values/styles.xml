@@ -35,14 +35,14 @@
         <item name="android:textFontWeight" tools:targetApi="p">600</item>
     </style>
 
-    <!-- Cards carry a thin border in the light theme only -->
+    <!-- Cards carry a thin border in the light theme only, and a gold one while focused -->
     <style name="FilledCard" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">?colorSurfaceContainerLow</item>
-        <item name="strokeColor">?colorOutlineVariant</item>
+        <item name="strokeColor">@color/card_stroke_color</item>
         <item name="strokeWidth">@dimen/card_stroke_width</item>
     </style>
 
-    <!-- Secondary action: field-colored fill, thin gold border that brightens when pressed -->
+    <!-- Secondary action: field-colored fill, thin gold border that brightens when pressed or focused -->
     <style name="SecondaryButton" parent="Widget.Material3Expressive.Button.OutlinedButton">
         <item name="backgroundTint">@color/secondary_button_background_color</item>
         <item name="android:textColor">@color/secondary_button_text_color</item>

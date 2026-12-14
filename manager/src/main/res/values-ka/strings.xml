@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">ყველას შეჩერება</string>
     <string name="home_apps_paused">შეჩერებულია</string>
     <string name="home_apps_resume">გაგრძელება</string>
+    <string name="apps_search_hint">აპების ძიება</string>
+    <string name="apps_sort_name">სახელით</string>
+    <string name="apps_sort_allowed_first">ჯერ დაშვებული</string>
+    <string name="home_apps_stopped">წვდომის შესაცვლელად გაუშვით Tsuyu</string>
+    <string name="settings_apps_while_stopped">აპების სიის ჩვენება გაჩერებისას</string>
     <string name="home_apps_allowed">დაშვებული</string>
     <string name="home_apps_allowed_until">დაშვებულია %1$s-მდე</string>
     <string name="home_apps_wants_access">ითხოვს წვდომას</string>

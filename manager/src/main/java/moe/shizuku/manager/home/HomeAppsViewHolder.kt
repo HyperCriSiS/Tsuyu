@@ -1,5 +1,6 @@
 package moe.shizuku.manager.home
 
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.view.LayoutInflater
 import android.view.View
@@ -12,9 +13,12 @@ import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
+import moe.shizuku.manager.management.AppEntry
+import moe.shizuku.manager.management.AppsFilterBar
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AppIconCache
 import rikka.recyclerview.BaseViewHolder
+import java.io.File
 import rikka.recyclerview.BaseViewHolder.Creator
 
 /** How "Pause all" remembers an app. A reinstalled app has another UID and is not turned on again. */
@@ -37,6 +41,8 @@ class HomeAppsViewHolder(
         }
     }
 
+    private val filterBar = AppsFilterBar.attach(binding, ::bindRows)
+
     init {
         binding.title.setText(R.string.tab_apps)
     }
@@ -51,6 +57,9 @@ class HomeAppsViewHolder(
 
     /** Allowed for good or for a limited time. */
     private fun isOn(pi: PackageInfo) = granted(pi) || timedRemaining(pi) > 0
+
+    /** Built once per bind: labels and grants cost a call each, typing only filters. */
+    private var entries: List<Pair<PackageInfo, AppEntry>> = emptyList()
 
     private fun entry(pi: PackageInfo) = pausedEntry(pi.packageName, pi.applicationInfo!!.uid)
 
@@ -80,7 +89,10 @@ class HomeAppsViewHolder(
     override fun onBind() {
         val context = itemView.context
         val apps = data
-        val count = apps.count { isOn(it) }
+        entries = apps.map {
+            it to AppEntry(it.packageName, it.applicationInfo!!.loadLabel(context.packageManager).toString(), isOn(it))
+        }
+        val count = entries.count { it.second.granted }
         binding.summary.isVisible = true
         val pausedApps = paused
         binding.summary.text = when {
@@ -88,7 +100,7 @@ class HomeAppsViewHolder(
             pausedApps.isEmpty() -> context.getString(R.string.home_apps_summary, count, apps.size)
             else -> context.getString(R.string.home_apps_paused) + "\n" + context.getString(R.string.home_apps_summary, count, apps.size)
         }
-        binding.rows.removeAllViews()
+        filterBar.show(apps.size)
 
         val allGranted = count == apps.size
         binding.action.isVisible = apps.size > 1
@@ -121,10 +133,18 @@ class HomeAppsViewHolder(
             onChanged()
         }
 
-        for (pi in apps) {
+        bindRows()
+    }
+
+    private fun bindRows() {
+        val context = itemView.context
+        // The rows are rebuilt after every change: hand the focus of a remote or keyboard to the new row of the same app.
+        val focused = binding.rows.focusedChild?.tag
+        binding.rows.removeAllViews()
+        for ((pi, app) in filterBar.apply(entries) { it.second }) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             val ai = pi.applicationInfo!!
-            row.title.text = ai.loadLabel(context.packageManager)
+            row.title.text = app.label
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
             fun refresh() {
@@ -147,6 +167,57 @@ class HomeAppsViewHolder(
                 refresh()
                 onChanged()
             }
+            row.root.tag = entry(pi)
+            binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        }
+        if (focused != null) binding.rows.post { binding.rows.findViewWithTag<View>(focused)?.requestFocus() }
+    }
+}
+
+/** The apps of the last run, read-only, while the service is stopped. */
+class CachedAppsViewHolder(binding: HomeSectionBinding, root: View) : HomeSectionViewHolder(binding, root) {
+
+    companion object {
+        val CREATOR = creator(::CachedAppsViewHolder)
+    }
+
+    private val filterBar = AppsFilterBar.attach(binding, ::bindRows)
+
+    private var apps: List<Pair<AppEntry, ApplicationInfo>> = emptyList()
+
+    /**
+     * The app as Android reports it. Tsuyu may not see the package, then the stored APK path stands in:
+     * it loads the icon and tells whether the app is still installed. Null once the app is gone.
+     */
+    private fun info(app: AppEntry): ApplicationInfo? =
+        runCatching { itemView.context.packageManager.getApplicationInfo(app.packageName, 0) }.getOrNull()
+            ?: ApplicationInfo().apply {
+                packageName = app.packageName
+                sourceDir = app.sourceDir
+                publicSourceDir = app.sourceDir
+                icon = app.icon
+                uid = app.uid
+            }.takeIf { File(app.sourceDir).exists() }
+
+    override fun onBind() {
+        @Suppress("UNCHECKED_CAST")
+        apps = (data as List<AppEntry>).mapNotNull { app -> info(app)?.let { app to it } }
+        setHeader(R.string.tab_apps, itemView.context.getString(R.string.home_apps_stopped))
+        filterBar.show(apps.size)
+        bindRows()
+    }
+
+    private fun bindRows() {
+        val context = itemView.context
+        binding.rows.removeAllViews()
+        for ((app, ai) in filterBar.apply(apps) { it.first }) {
+            val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
+            row.title.text = app.label
+            row.summary.isVisible = app.granted
+            row.summary.setText(R.string.home_apps_allowed)
+            AppIconCache.loadIconBitmapAsync(context, ai, app.uid / 100000, row.icon)
+            row.switchWidget.isChecked = app.granted
+            row.switchWidget.isEnabled = false
             binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
     }

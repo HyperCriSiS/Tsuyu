@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Tümünü duraklat</string>
     <string name="home_apps_paused">Duraklatıldı</string>
     <string name="home_apps_resume">Devam ettir</string>
+    <string name="apps_search_hint">Uygulamalarda ara</string>
+    <string name="apps_sort_name">Ada göre</string>
+    <string name="apps_sort_allowed_first">Önce izin verilenler</string>
+    <string name="home_apps_stopped">Erişimi değiştirmek için Tsuyu\'yu başlatın</string>
+    <string name="settings_apps_while_stopped">Durdurulmuşken uygulama listesini göster</string>
     <string name="home_apps_allowed">İzin verildi</string>
     <string name="home_apps_allowed_until">%1$s saatine kadar izin verildi</string>
     <string name="home_apps_wants_access">Erişim istiyor</string>

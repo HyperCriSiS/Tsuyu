@@ -8,6 +8,7 @@
     android:paddingHorizontal="32dp"
     android:paddingVertical="@dimen/list_item_spacing"
     android:background="?android:attr/selectableItemBackground"
+    android:focusable="true"
     android:gravity="center_vertical"
     android:minHeight="56dp"
     android:orientation="horizontal"

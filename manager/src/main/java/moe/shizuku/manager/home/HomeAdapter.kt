@@ -2,6 +2,7 @@ package moe.shizuku.manager.home
 
 import kotlinx.coroutines.CoroutineScope
 import moe.shizuku.manager.R
+import moe.shizuku.manager.management.AppsCache
 import moe.shizuku.manager.management.AppsViewModel
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.UserHandleCompat
@@ -41,6 +42,7 @@ class HomeAdapter(
         private const val ID_ADB_PERMISSION_LIMITED = 7L
         private const val ID_AUTOMATION = 8L
         private const val ID_STEALTH = 9L
+        private const val ID_APPS_CACHED = 10L
     }
 
     override fun onCreateCreatorPool(): IndexCreatorPool {
@@ -74,6 +76,8 @@ class HomeAdapter(
             val apps = appsModel.packages.value?.data
             if (running && status.permission && apps != null) {
                 addItem(appsCreator, apps, ID_APPS)
+            } else if (!running) {
+                AppsCache.load().takeIf { it.isNotEmpty() }?.let { addItem(CachedAppsViewHolder.CREATOR, it, ID_APPS_CACHED) }
             }
         }
         notifyDataSetChanged()

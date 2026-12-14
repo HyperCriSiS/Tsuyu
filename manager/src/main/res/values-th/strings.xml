@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">หยุดชั่วคราวทั้งหมด</string>
     <string name="home_apps_paused">หยุดชั่วคราวอยู่</string>
     <string name="home_apps_resume">ใช้งานต่อ</string>
+    <string name="apps_search_hint">ค้นหาแอป</string>
+    <string name="apps_sort_name">ตามชื่อ</string>
+    <string name="apps_sort_allowed_first">ที่อนุญาตก่อน</string>
+    <string name="home_apps_stopped">เริ่ม Tsuyu เพื่อเปลี่ยนการเข้าถึง</string>
+    <string name="settings_apps_while_stopped">แสดงรายการแอปขณะหยุดทำงาน</string>
     <string name="home_apps_allowed">อนุญาตแล้ว</string>
     <string name="home_apps_allowed_until">อนุญาตถึง %1$s</string>
     <string name="home_apps_wants_access">ขอเข้าถึง</string>

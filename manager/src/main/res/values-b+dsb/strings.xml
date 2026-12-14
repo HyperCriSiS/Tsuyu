@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Wšykne pawzěrowaś</string>
     <string name="home_apps_paused">Pawzěrowane</string>
     <string name="home_apps_resume">Pókšacowaś</string>
+    <string name="apps_search_hint">Aplikacije pytaś</string>
+    <string name="apps_sort_name">Pó mjenju</string>
+    <string name="apps_sort_allowed_first">Dowólone nejpjerwjej</string>
+    <string name="home_apps_stopped">Startujśo Tsuyu, aby pśistup změnił</string>
+    <string name="settings_apps_while_stopped">Lisćinu aplikacijow pokazaś, gaž jo zastajony</string>
     <string name="home_apps_allowed">Dowólone</string>
     <string name="home_apps_allowed_until">Dowólone až do %1$s</string>
     <string name="home_apps_wants_access">Žada sebje pśistup</string>

@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Întrerupe toate</string>
     <string name="home_apps_paused">Întrerupt</string>
     <string name="home_apps_resume">Reia</string>
+    <string name="apps_search_hint">Caută aplicații</string>
+    <string name="apps_sort_name">După nume</string>
+    <string name="apps_sort_allowed_first">Întâi cele permise</string>
+    <string name="home_apps_stopped">Pornește Tsuyu pentru a schimba accesul</string>
+    <string name="settings_apps_while_stopped">Afișează lista de aplicații cât timp este oprit</string>
     <string name="home_apps_allowed">Permisă</string>
     <string name="home_apps_allowed_until">Permisă până la %1$s</string>
     <string name="home_apps_wants_access">Solicită acces</string>

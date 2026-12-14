@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Пауза на всички</string>
     <string name="home_apps_paused">На пауза</string>
     <string name="home_apps_resume">Възобновяване</string>
+    <string name="apps_search_hint">Търсене на приложения</string>
+    <string name="apps_sort_name">По име</string>
+    <string name="apps_sort_allowed_first">Първо разрешените</string>
+    <string name="home_apps_stopped">Стартирайте Tsuyu, за да промените достъпа</string>
+    <string name="settings_apps_while_stopped">Показване на списъка с приложения при спряна услуга</string>
     <string name="home_apps_allowed">Разрешени</string>
     <string name="home_apps_allowed_until">Разрешени до %1$s</string>
     <string name="home_apps_wants_access">Искат достъп</string>

@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Začasno ustavi vse</string>
     <string name="home_apps_paused">Začasno ustavljeno</string>
     <string name="home_apps_resume">Nadaljuj</string>
+    <string name="apps_search_hint">Išči aplikacije</string>
+    <string name="apps_sort_name">Po imenu</string>
+    <string name="apps_sort_allowed_first">Najprej dovoljene</string>
+    <string name="home_apps_stopped">Zaženite Tsuyu za spremembo dostopa</string>
+    <string name="settings_apps_while_stopped">Pokaži seznam aplikacij, ko je ustavljeno</string>
     <string name="home_apps_allowed">Dovoljeno</string>
     <string name="home_apps_allowed_until">Dovoljeno do %1$s</string>
     <string name="home_apps_wants_access">Zahteva dostop</string>

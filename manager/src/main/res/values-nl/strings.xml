@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Alles pauzeren</string>
     <string name="home_apps_paused">Gepauzeerd</string>
     <string name="home_apps_resume">Hervatten</string>
+    <string name="apps_search_hint">Apps zoeken</string>
+    <string name="apps_sort_name">Op naam</string>
+    <string name="apps_sort_allowed_first">Toegestane eerst</string>
+    <string name="home_apps_stopped">Start Tsuyu om toegang te wijzigen</string>
+    <string name="settings_apps_while_stopped">Applijst tonen terwijl gestopt</string>
     <string name="home_apps_allowed">Toegestaan</string>
     <string name="home_apps_allowed_until">Toegestaan tot %1$s</string>
     <string name="home_apps_wants_access">Wil toegang</string>

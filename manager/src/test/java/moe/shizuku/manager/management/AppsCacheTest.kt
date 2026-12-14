@@ -1,0 +1,28 @@
+package moe.shizuku.manager.management
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class AppsCacheTest {
+
+    @Test
+    fun roundTripKeepsPackageLabelAndState() {
+        val apps = listOf(
+            AppEntry("com.example.app", "Example", true, "/data/app/example/base.apk", 2130837504, 10123),
+            AppEntry("org.sample.tool", "Tab\tin the label", false),
+        )
+        assertEquals(apps, AppsCache.decode(AppsCache.encode(apps)))
+    }
+
+    @Test
+    fun lineBreakInALabelDoesNotSplitTheEntry() {
+        val stored = AppsCache.decode(AppsCache.encode(listOf(AppEntry("com.example.app", "Two\nlines", true))))
+        assertEquals(listOf(AppEntry("com.example.app", "Two lines", true)), stored)
+    }
+
+    @Test
+    fun emptyAndBrokenTextGiveNoEntries() {
+        assertEquals(emptyList<AppEntry>(), AppsCache.decode(""))
+        assertEquals(emptyList<AppEntry>(), AppsCache.decode("garbage\n1\tonly.two\n1\tcom.example.app\t/base.apk\tno number\t10123\tExample"))
+    }
+}

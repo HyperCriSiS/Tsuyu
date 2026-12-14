@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Sett alle på pause</string>
     <string name="home_apps_paused">På pause</string>
     <string name="home_apps_resume">Gjenoppta</string>
+    <string name="apps_search_hint">Søk i apper</string>
+    <string name="apps_sort_name">Etter navn</string>
+    <string name="apps_sort_allowed_first">Tillatte først</string>
+    <string name="home_apps_stopped">Start Tsuyu for å endre tilgang</string>
+    <string name="settings_apps_while_stopped">Vis applisten mens tjenesten er stoppet</string>
     <string name="home_apps_allowed">Tillatt</string>
     <string name="home_apps_allowed_until">Tillatt til %1$s</string>
     <string name="home_apps_wants_access">Ber om tilgang</string>

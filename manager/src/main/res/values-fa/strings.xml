@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">توقف موقت همه</string>
     <string name="home_apps_paused">موقتاً متوقف شده</string>
     <string name="home_apps_resume">ازسرگیری</string>
+    <string name="apps_search_hint">جستجوی برنامه‌ها</string>
+    <string name="apps_sort_name">بر اساس نام</string>
+    <string name="apps_sort_allowed_first">ابتدا مجازها</string>
+    <string name="home_apps_stopped">برای تغییر دسترسی، Tsuyu را شروع کنید</string>
+    <string name="settings_apps_while_stopped">نمایش فهرست برنامه‌ها هنگام توقف</string>
     <string name="home_apps_allowed">مجاز</string>
     <string name="home_apps_allowed_until">مجاز تا %1$s</string>
     <string name="home_apps_wants_access">درخواست دسترسی</string>

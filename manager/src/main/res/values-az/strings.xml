@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">Hamısını dayandır</string>
     <string name="home_apps_paused">Dayandırılıb</string>
     <string name="home_apps_resume">Davam et</string>
+    <string name="apps_search_hint">Tətbiqlərdə axtar</string>
+    <string name="apps_sort_name">Ada görə</string>
+    <string name="apps_sort_allowed_first">İcazəlilər əvvəl</string>
+    <string name="home_apps_stopped">Girişi dəyişmək üçün Tsuyu-nu başladın</string>
+    <string name="settings_apps_while_stopped">Dayandırılmış halda tətbiq siyahısını göstər</string>
     <string name="home_apps_allowed">İcazəli</string>
     <string name="home_apps_allowed_until">%1$s vaxtınadək icazəli</string>
     <string name="home_apps_wants_access">Giriş istəyir</string>

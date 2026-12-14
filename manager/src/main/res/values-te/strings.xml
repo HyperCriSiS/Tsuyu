@@ -300,6 +300,11 @@
     <string name="home_apps_pause_all">అన్నింటినీ పాజ్ చేయి</string>
     <string name="home_apps_paused">పాజ్ చేయబడింది</string>
     <string name="home_apps_resume">కొనసాగించు</string>
+    <string name="apps_search_hint">యాప్‌లను వెతకండి</string>
+    <string name="apps_sort_name">పేరు ప్రకారం</string>
+    <string name="apps_sort_allowed_first">అనుమతించినవి ముందు</string>
+    <string name="home_apps_stopped">యాక్సెస్ మార్చడానికి Tsuyuను ప్రారంభించండి</string>
+    <string name="settings_apps_while_stopped">ఆపివేసినప్పుడు యాప్‌ల జాబితాను చూపు</string>
     <string name="home_apps_allowed">అనుమతించినవి</string>
     <string name="home_apps_allowed_until">%1$s వరకు అనుమతించినవి</string>
     <string name="home_apps_wants_access">యాక్సెస్ కోరుతున్నవి</string>
