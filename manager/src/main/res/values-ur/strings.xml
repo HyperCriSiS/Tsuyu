@@ -118,6 +118,12 @@
     <string name="stealth_unhide">ظاہر کریں</string>
     <string name="settings_title">ترتیبات</string>
     <string name="settings_behavior">رویہ</string>
+    <string name="settings_category_start">آغاز</string>
+    <string name="settings_category_on_demand">صرف ضرورت کے وقت چلائیں</string>
+    <string name="settings_category_on_demand_summary">مل کر، Tsuyu صرف اسی وقت تک چلتا ہے جب تک منتخب ایپ کو اس کی ضرورت ہو۔</string>
+    <string name="settings_category_reliability">اعتبار پذیری</string>
+    <string name="settings_category_connection">کنکشن</string>
+    <string name="settings_category_access">رسائی اور رازداری</string>
     <string name="settings_start_on_boot">بوٹ پر شروع کریں</string>
     <string name="settings_start_on_boot_summary">Android 11 یا نیا ورژن، یا root درکار ہے</string>
     <string name="settings_start_on_boot_bug">Android 11 اور 12 میں ایک خرابی کی وجہ سے وائرلیس ڈیبگنگ بھول جاتی ہے کہ آپ نے کن نیٹ ورکس کی اجازت دی تھی۔\n\nہر ری بوٹ کے بعد جب Android پوچھے کہ اس نیٹ ورک پر ڈیبگنگ کی اجازت دینی ہے یا نہیں تو “اجازت دیں” پر ٹیپ کریں۔</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. صرف TCP پورٹ کھولنے سے Tsuyu کے نہ چلنے کے دوران بھی USB ڈیبگنگ آن اور پورٹ کھلا رہتا ہے</string>
     <string name="settings_trusted_wifi_background_note">قابلِ اعتماد نیٹ ورک چھوڑنے کا پتا صرف تب چلتا ہے جب Tsuyu پس منظر میں چل رہا ہو، مثلاً Watchdog آن ہونے پر</string>
     <string name="settings_trusted_wifi">وائرلیس ڈیبگنگ صرف قابلِ اعتماد Wi-Fi پر</string>
+    <string name="settings_trusted_wifi_short">صرف قابلِ اعتماد نیٹ ورکس پر۔ مقام تک رسائی درکار ہے</string>
     <string name="settings_trusted_wifi_summary">خودکار آغاز وائرلیس ڈیبگنگ کو صرف اس وقت آن کرتے ہیں جب آلہ کسی قابلِ اعتماد نیٹ ورک سے منسلک ہو۔ آلہ اس نیٹ ورک سے نکلتے ہی یہ آف ہو جاتی ہے۔ نیٹ ورک کا نام پڑھنے کے لیے Tsuyu کو ہر وقت مقام تک رسائی درکار ہے</string>
     <string name="settings_trusted_networks">قابلِ اعتماد نیٹ ورکس</string>
     <string name="settings_trusted_networks_add">موجودہ نیٹ ورک شامل کریں</string>

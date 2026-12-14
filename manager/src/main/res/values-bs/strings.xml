@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Prikaži</string>
     <string name="settings_title">Postavke</string>
     <string name="settings_behavior">Ponašanje</string>
+    <string name="settings_category_start">Pokretanje</string>
+    <string name="settings_category_on_demand">Pokreni samo kada je potrebno</string>
+    <string name="settings_category_on_demand_summary">Zajedno, Tsuyu radi samo dok ga odabrana aplikacija treba.</string>
+    <string name="settings_category_reliability">Pouzdanost</string>
+    <string name="settings_category_connection">Veza</string>
+    <string name="settings_category_access">Pristup i privatnost</string>
     <string name="settings_start_on_boot">Pokreni pri podizanju sistema</string>
     <string name="settings_start_on_boot_summary">Zahtijeva Android 11 ili noviji, ili root</string>
     <string name="settings_start_on_boot_bug">Zbog greške u Androidu 11 i 12 bežično otklanjanje grešaka zaboravlja koje ste mreže dozvolili.\n\nNakon svakog ponovnog pokretanja dodirnite „Dozvoli“ kad Android pita želite li dozvoliti otklanjanje grešaka na ovoj mreži.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Otvaranje samo TCP porta ostavlja USB otklanjanje grešaka uključenim i port otvorenim dok Tsuyu nije pokrenut</string>
     <string name="settings_trusted_wifi_background_note">Napuštanje pouzdane mreže se primijeti samo dok Tsuyu radi u pozadini, na primjer uz uključen Watchdog</string>
     <string name="settings_trusted_wifi">Bežično otklanjanje grešaka samo na pouzdanoj Wi-Fi mreži</string>
+    <string name="settings_trusted_wifi_short">Samo na pouzdanim mrežama. Potreban je pristup lokaciji</string>
     <string name="settings_trusted_wifi_summary">Automatska pokretanja uključuju bežično otklanjanje grešaka samo dok je uređaj povezan s pouzdanom mrežom. Isključuje se kada uređaj napusti tu mrežu. Tsuyu stalno treba pristup lokaciji da bi pročitao naziv mreže</string>
     <string name="settings_trusted_networks">Pouzdane mreže</string>
     <string name="settings_trusted_networks_add">Dodaj trenutnu mrežu</string>

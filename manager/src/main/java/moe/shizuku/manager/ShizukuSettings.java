@@ -58,7 +58,6 @@ public class ShizukuSettings {
         public static final String KEY_LEGACY_PAIRING = "legacy_pairing";
         public static final String KEY_CONFIRM_GRANTS = "confirm_grants";
         public static final String KEY_ANNOUNCE_STATE = "announce_state";
-        public static final String KEY_CATEGORY_ADVANCED = "category_advanced";
     }
 
     public static class UpdateMode {

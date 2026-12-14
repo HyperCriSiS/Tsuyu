@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Afficher</string>
     <string name="settings_title">Paramètres</string>
     <string name="settings_behavior">Comportement</string>
+    <string name="settings_category_start">Démarrage</string>
+    <string name="settings_category_on_demand">Exécuter uniquement si nécessaire</string>
+    <string name="settings_category_on_demand_summary">Ensemble, Tsuyu ne fonctionne que tant qu\'une appli choisie en a besoin.</string>
+    <string name="settings_category_reliability">Fiabilité</string>
+    <string name="settings_category_connection">Connexion</string>
+    <string name="settings_category_access">Accès et confidentialité</string>
     <string name="settings_start_on_boot">Démarrer au lancement de l\'appareil</string>
     <string name="settings_start_on_boot_summary">Nécessite Android 11 ou version ultérieure, ou root</string>
     <string name="settings_start_on_boot_bug">À cause d\'un bug dans Android 11 et 12, le débogage sans fil oublie les réseaux que vous avez autorisés.\n\nAprès chaque redémarrage, appuyez sur « Autoriser » quand Android demande s\'il faut autoriser le débogage sur ce réseau.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Ouvrir uniquement le port TCP laisse le débogage USB activé et le port ouvert tant que Tsuyu n\'est pas en cours d\'exécution</string>
     <string name="settings_trusted_wifi_background_note">Quitter un réseau de confiance n\'est détecté que lorsque Tsuyu s\'exécute en arrière-plan, par exemple avec le Watchdog activé</string>
     <string name="settings_trusted_wifi">Débogage sans fil uniquement sur un Wi-Fi de confiance</string>
+    <string name="settings_trusted_wifi_short">Uniquement sur les réseaux de confiance. Nécessite l\'accès à la position</string>
     <string name="settings_trusted_wifi_summary">Les démarrages automatiques n\'activent le débogage sans fil que lorsque l\'appareil est connecté à un réseau de confiance. Il est désactivé quand l\'appareil quitte ce réseau. Tsuyu a besoin d\'un accès à la position en permanence pour lire le nom du réseau</string>
     <string name="settings_trusted_networks">Réseaux de confiance</string>
     <string name="settings_trusted_networks_add">Ajouter le réseau actuel</string>

@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Показать</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_behavior">Поведение</string>
+    <string name="settings_category_start">Запуск</string>
+    <string name="settings_category_on_demand">Работа только при необходимости</string>
+    <string name="settings_category_on_demand_summary">Вместе: Tsuyu работает, только пока он нужен выбранному приложению.</string>
+    <string name="settings_category_reliability">Надёжность</string>
+    <string name="settings_category_connection">Подключение</string>
+    <string name="settings_category_access">Доступ и конфиденциальность</string>
     <string name="settings_start_on_boot">Запуск при загрузке</string>
     <string name="settings_start_on_boot_summary">Нужен Android 11 или новее либо root</string>
     <string name="settings_start_on_boot_bug">Из-за ошибки в Android 11 и 12 отладка по Wi-Fi забывает разрешённые сети.\n\nПосле каждой перезагрузки нажимайте «Разрешить», когда Android спросит, разрешить ли отладку в этой сети.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Если открыть только порт TCP, отладка по USB остаётся включённой, а порт открытым, пока Tsuyu не запущен</string>
     <string name="settings_trusted_wifi_background_note">Выход из доверенной сети замечается, только пока Tsuyu работает в фоне, например при включённом Watchdog</string>
     <string name="settings_trusted_wifi">Беспроводная отладка только в доверенной сети Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Только в доверенных сетях. Требуется доступ к местоположению</string>
     <string name="settings_trusted_wifi_summary">Автоматический запуск включает беспроводную отладку, только пока устройство подключено к доверенной сети. Когда устройство покидает эту сеть, отладка отключается. Для чтения названия сети Tsuyu требуется постоянный доступ к местоположению</string>
     <string name="settings_trusted_networks">Доверенные сети</string>
     <string name="settings_trusted_networks_add">Добавить текущую сеть</string>

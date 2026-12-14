@@ -118,6 +118,12 @@
     <string name="stealth_unhide">نمایان کردن</string>
     <string name="settings_title">تنظیمات</string>
     <string name="settings_behavior">رفتار</string>
+    <string name="settings_category_start">شروع</string>
+    <string name="settings_category_on_demand">اجرا فقط هنگام نیاز</string>
+    <string name="settings_category_on_demand_summary">در کنار هم، Tsuyu فقط تا زمانی اجرا می‌شود که برنامه انتخاب‌شده به آن نیاز دارد.</string>
+    <string name="settings_category_reliability">قابلیت اطمینان</string>
+    <string name="settings_category_connection">اتصال</string>
+    <string name="settings_category_access">دسترسی و حریم خصوصی</string>
     <string name="settings_start_on_boot">شروع هنگام راه‌اندازی</string>
     <string name="settings_start_on_boot_summary">به Android 11 یا جدیدتر یا root نیاز دارد</string>
     <string name="settings_start_on_boot_bug">به دلیل یک اشکال در Android 11 و 12، اشکال‌زدایی بی‌سیم شبکه‌هایی را که مجاز کرده‌اید فراموش می‌کند.\n\nپس از هر راه‌اندازی مجدد، وقتی Android می‌پرسد اشکال‌زدایی در این شبکه مجاز باشد، روی «اجازه دادن» ضربه بزنید.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. باز کردن فقط TCP port باعث می‌شود اشکال‌زدایی USB روشن و port باز بماند، در حالی که Tsuyu اجرا نمی‌شود</string>
     <string name="settings_trusted_wifi_background_note">خروج از شبکه مطمئن فقط زمانی تشخیص داده می‌شود که Tsuyu در پس‌زمینه اجرا شود، مثلاً با روشن بودن Watchdog</string>
     <string name="settings_trusted_wifi">اشکال‌زدایی بی‌سیم فقط در Wi-Fi مطمئن</string>
+    <string name="settings_trusted_wifi_short">فقط در شبکه‌های مطمئن. به دسترسی مکان نیاز دارد</string>
     <string name="settings_trusted_wifi_summary">شروع‌های خودکار اشکال‌زدایی بی‌سیم را فقط تا زمانی روشن می‌کنند که دستگاه به یک شبکه مطمئن متصل است. با خروج دستگاه از آن شبکه خاموش می‌شود. Tsuyu برای خواندن نام شبکه همیشه به دسترسی به مکان نیاز دارد</string>
     <string name="settings_trusted_networks">شبکه‌های مطمئن</string>
     <string name="settings_trusted_networks_add">افزودن شبکه فعلی</string>

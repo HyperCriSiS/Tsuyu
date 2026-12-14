@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Desanubrir</string>
     <string name="settings_title">Axustes</string>
     <string name="settings_behavior">Comportamientu</string>
+    <string name="settings_category_start">Aniciu</string>
+    <string name="settings_category_on_demand">Executar namás cuando faiga falta</string>
+    <string name="settings_category_on_demand_summary">Xuntes, Tsuyu execútase namás mentes una aplicación escoyida lu precisa.</string>
+    <string name="settings_category_reliability">Fiabilidá</string>
+    <string name="settings_category_connection">Conexón</string>
+    <string name="settings_category_access">Accesu y privacidá</string>
     <string name="settings_start_on_boot">Aniciar al arrancar</string>
     <string name="settings_start_on_boot_summary">Requier Android 11 o postreru, o root</string>
     <string name="settings_start_on_boot_bug">Por un fallu d\'Android 11 y 12, la depuración inalámbrica escaez qué redes permitisti.\n\nTres cada reaniciu, toca \"Permitir\" cuando Android pregunte si se permite la depuración nesta rede.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Abrir namás el puertu TCP dexa activada la depuración USB y el puertu abiertu mentanto Tsuyu nun s\'executa</string>
     <string name="settings_trusted_wifi_background_note">Salir d\'una rede de confianza namás se detecta mentanto Tsuyu s\'executa en segundu planu, por exemplu col Watchdog activáu</string>
     <string name="settings_trusted_wifi">Depuración inalámbrica namás nuna Wi-Fi de confianza</string>
+    <string name="settings_trusted_wifi_short">Namás en redes de confianza. Precisa accesu a la ubicación</string>
     <string name="settings_trusted_wifi_summary">Los anicios automáticos activen la depuración inalámbrica namás mentres el preséu tea coneutáu a una rede de confianza. Desactívase cuando\'l preséu dexa esa rede. Tsuyu necesita accesu a la ubicación en tou momentu pa lleer el nome de la rede</string>
     <string name="settings_trusted_networks">Redes de confianza</string>
     <string name="settings_trusted_networks_add">Amestar la rede actual</string>

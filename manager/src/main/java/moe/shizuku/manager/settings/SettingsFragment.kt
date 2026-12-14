@@ -94,7 +94,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private lateinit var helpPreference: Preference
     private lateinit var reportBugPreference: Preference
     private lateinit var legacyPairingPreference: TwoStatePreference
-    private lateinit var advancedCategory: PreferenceCategory
 
     private lateinit var batteryOptimizationListener: ActivityResultLauncher<Intent>
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -133,7 +132,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         helpPreference = findPreference(KEY_HELP)!!
         reportBugPreference = findPreference(KEY_REPORT_BUG)!!
         legacyPairingPreference = findPreference(KEY_LEGACY_PAIRING)!!
-        advancedCategory = findPreference(KEY_CATEGORY_ADVANCED)!!
 
         batteryOptimizationListener = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             val accepted = SettingsHelper.isIgnoringBatteryOptimizations(requireContext())
@@ -263,10 +261,15 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         findPreference<Preference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
             isVisible = EnvironmentUtils.isTlsSupported()
-            summary = context.getString(R.string.settings_trusted_wifi_summary) + "\n" +
-                context.getString(R.string.settings_trusted_wifi_background_note)
             setOnPreferenceChangeListener { _, newValue ->
-                if (newValue == true) requestLocation()
+                // Explains why before Android asks for the location permission.
+                if (newValue == true) AppAlertDialogBuilder(context)
+                    .setTitle(R.string.settings_trusted_wifi)
+                    .setMessage(context.getString(R.string.settings_trusted_wifi_summary) + "\n\n" +
+                        context.getString(R.string.settings_trusted_wifi_background_note))
+                    .setPositiveButton(android.R.string.ok, null)
+                    .setOnDismissListener { if (isAdded) requestLocation() }
+                    .show()
                 true
             }
         }
@@ -434,8 +437,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         legacyPairingPreference.apply {
             isVisible = !EnvironmentUtils.isTelevision()
         }
-
-        advancedCategory.isVisible = legacyPairingPreference.isVisible
     }
 
     // Background search needs "Check for updates" to be on.

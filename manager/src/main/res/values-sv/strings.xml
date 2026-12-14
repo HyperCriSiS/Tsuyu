@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Visa</string>
     <string name="settings_title">Inställningar</string>
     <string name="settings_behavior">Beteende</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Kör bara vid behov</string>
+    <string name="settings_category_on_demand_summary">Tillsammans körs Tsuyu bara medan en vald app behöver det.</string>
+    <string name="settings_category_reliability">Tillförlitlighet</string>
+    <string name="settings_category_connection">Anslutning</string>
+    <string name="settings_category_access">Åtkomst och integritet</string>
     <string name="settings_start_on_boot">Starta vid uppstart</string>
     <string name="settings_start_on_boot_summary">Kräver Android 11 eller senare, eller root</string>
     <string name="settings_start_on_boot_bug">På grund av ett fel i Android 11 och 12 glömmer trådlös felsökning vilka nätverk du har tillåtit.\n\nEfter varje omstart trycker du på ”Tillåt” när Android frågar om felsökning ska tillåtas i det här nätverket.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Om bara TCP-porten öppnas ligger USB-felsökning kvar på och porten öppen medan Tsuyu inte körs</string>
     <string name="settings_trusted_wifi_background_note">Att lämna ett betrott nätverk märks bara medan Tsuyu körs i bakgrunden, till exempel med Watchdog påslagen</string>
     <string name="settings_trusted_wifi">Trådlös felsökning bara på betrott Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Endast på betrodda nätverk. Kräver åtkomst till plats</string>
     <string name="settings_trusted_wifi_summary">Automatiska starter aktiverar trådlös felsökning bara medan enheten är ansluten till ett betrott nätverk. Den inaktiveras när enheten lämnar nätverket. Tsuyu behöver åtkomst till plats hela tiden för att läsa nätverksnamnet</string>
     <string name="settings_trusted_networks">Betrodda nätverk</string>
     <string name="settings_trusted_networks_add">Lägg till aktuellt nätverk</string>

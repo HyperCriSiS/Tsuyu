@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Zobrazit</string>
     <string name="settings_title">Nastavení</string>
     <string name="settings_behavior">Chování</string>
+    <string name="settings_category_start">Spuštění</string>
+    <string name="settings_category_on_demand">Spouštět jen v případě potřeby</string>
+    <string name="settings_category_on_demand_summary">Společně: Tsuyu běží jen tehdy, když ho vybraná aplikace potřebuje.</string>
+    <string name="settings_category_reliability">Spolehlivost</string>
+    <string name="settings_category_connection">Připojení</string>
+    <string name="settings_category_access">Přístup a soukromí</string>
     <string name="settings_start_on_boot">Spustit při startu systému</string>
     <string name="settings_start_on_boot_summary">Vyžaduje Android 11 nebo novější, nebo root</string>
     <string name="settings_start_on_boot_bug">Kvůli chybě v Androidu 11 a 12 si bezdrátové ladění nepamatuje povolené sítě.\n\nPo každém restartu klepněte na „Povolit“, když se Android zeptá, zda povolit ladění v této síti.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Otevření pouze portu TCP nechá ladění přes USB zapnuté a port otevřený, když Tsuyu neběží</string>
     <string name="settings_trusted_wifi_background_note">Opuštění důvěryhodné sítě se zjistí jen tehdy, když Tsuyu běží na pozadí, například se zapnutým Watchdog</string>
     <string name="settings_trusted_wifi">Bezdrátové ladění jen na důvěryhodné Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Jen v důvěryhodných sítích. Vyžaduje přístup k poloze</string>
     <string name="settings_trusted_wifi_summary">Automatické starty zapnou bezdrátové ladění jen tehdy, když je zařízení připojeno k důvěryhodné síti. Po opuštění této sítě se vypne. Tsuyu potřebuje trvalý přístup k poloze, aby mohla přečíst název sítě</string>
     <string name="settings_trusted_networks">Důvěryhodné sítě</string>
     <string name="settings_trusted_networks_add">Přidat aktuální síť</string>

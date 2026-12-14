@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Εμφάνιση</string>
     <string name="settings_title">Ρυθμίσεις</string>
     <string name="settings_behavior">Συμπεριφορά</string>
+    <string name="settings_category_start">Έναρξη</string>
+    <string name="settings_category_on_demand">Εκτέλεση μόνο όταν χρειάζεται</string>
+    <string name="settings_category_on_demand_summary">Μαζί, το Tsuyu εκτελείται μόνο όσο το χρειάζεται μια επιλεγμένη εφαρμογή.</string>
+    <string name="settings_category_reliability">Αξιοπιστία</string>
+    <string name="settings_category_connection">Σύνδεση</string>
+    <string name="settings_category_access">Πρόσβαση και απόρρητο</string>
     <string name="settings_start_on_boot">Έναρξη κατά την εκκίνηση</string>
     <string name="settings_start_on_boot_summary">Απαιτεί Android 11 ή νεότερο, ή root</string>
     <string name="settings_start_on_boot_bug">Λόγω ενός σφάλματος στο Android 11 και 12, ο ασύρματος εντοπισμός σφαλμάτων ξεχνά ποια δίκτυα έχετε επιτρέψει.\n\nΜετά από κάθε επανεκκίνηση, πατήστε «Να επιτρέπεται» όταν το Android ρωτά αν να επιτρέπεται ο εντοπισμός σφαλμάτων σε αυτό το δίκτυο.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Το άνοιγμα μόνο του TCP port αφήνει ενεργό τον εντοπισμό σφαλμάτων USB και το port ανοιχτό όσο το Tsuyu δεν εκτελείται</string>
     <string name="settings_trusted_wifi_background_note">Η αποχώρηση από αξιόπιστο δίκτυο εντοπίζεται μόνο όσο το Tsuyu εκτελείται στο παρασκήνιο, για παράδειγμα με ενεργό Watchdog</string>
     <string name="settings_trusted_wifi">Ασύρματος εντοπισμός σφαλμάτων μόνο σε αξιόπιστο Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Μόνο σε αξιόπιστα δίκτυα. Απαιτείται πρόσβαση τοποθεσίας</string>
     <string name="settings_trusted_wifi_summary">Οι αυτόματες εκκινήσεις ενεργοποιούν τον ασύρματο εντοπισμό σφαλμάτων μόνο όσο η συσκευή είναι συνδεδεμένη σε αξιόπιστο δίκτυο. Απενεργοποιείται όταν η συσκευή φεύγει από αυτό το δίκτυο. Το Tsuyu χρειάζεται πρόσβαση τοποθεσίας συνεχώς για να διαβάζει το όνομα του δικτύου</string>
     <string name="settings_trusted_networks">Αξιόπιστα δίκτυα</string>
     <string name="settings_trusted_networks_add">Προσθήκη τρέχοντος δικτύου</string>

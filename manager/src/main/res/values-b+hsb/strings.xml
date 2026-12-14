@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Pokazać</string>
     <string name="settings_title">Nastajenja</string>
     <string name="settings_behavior">Zadźerženje</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Jenož při potrjebje wuwjesć</string>
+    <string name="settings_category_on_demand_summary">Hromadźe Tsuyu jenož běži, doniž wubrana aplikacija jón trjeba.</string>
+    <string name="settings_category_reliability">Spušćomnosć</string>
+    <string name="settings_category_connection">Zwisk</string>
+    <string name="settings_category_access">Přistup a priwatnosć</string>
     <string name="settings_start_on_boot">Při startowanju grata startować</string>
     <string name="settings_start_on_boot_summary">Trjeba Android 11 abo nowši, abo root</string>
     <string name="settings_start_on_boot_bug">Přez zmylk w Android 11 a 12 bjezdrótne debugowanje na dowolene syće zabywa.\n\nPo kóždym znowastartowanju tłóčće na „Dowolić“, hdyž so Android praša, hač ma so debugowanje na tutej syći dowolić.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Jenož port TCP wočinić wostaja USB-debugowanje zapnjene a port wotewrjeny, mjeztym zo Tsuyu njeběži</string>
     <string name="settings_trusted_wifi_background_note">Wopušćenje dowěriweje syće so jenož zawaža, mjeztym zo Tsuyu w pozadku běži, na přikład ze zapnjenym Watchdog</string>
     <string name="settings_trusted_wifi">Bjezdrótne debugowanje jenož na dowěrliwym WLAN</string>
+    <string name="settings_trusted_wifi_short">Jenož w dowěrliwych syćach. Trjeba přistup k městnu</string>
     <string name="settings_trusted_wifi_summary">Awtomatiske startowanja bjezdrótne debugowanje jenož zapinaja, mjeztym zo grat z dowěrliwej syću zwjazany je. Wupina so, hdyž grat tutu syć wopušći. Tsuyu přeco přistup k městnu trjeba, zo by mjeno syće čitał</string>
     <string name="settings_trusted_networks">Dowěrliwe syće</string>
     <string name="settings_trusted_networks_add">Aktualnu syć přidać</string>

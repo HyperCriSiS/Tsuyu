@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Vis</string>
     <string name="settings_title">Innstillinger</string>
     <string name="settings_behavior">Atferd</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Kjør bare ved behov</string>
+    <string name="settings_category_on_demand_summary">Sammen kjører Tsuyu bare mens en valgt app trenger det.</string>
+    <string name="settings_category_reliability">Pålitelighet</string>
+    <string name="settings_category_connection">Tilkobling</string>
+    <string name="settings_category_access">Tilgang og personvern</string>
     <string name="settings_start_on_boot">Start ved oppstart</string>
     <string name="settings_start_on_boot_summary">Krever Android 11 eller nyere, eller root</string>
     <string name="settings_start_on_boot_bug">På grunn av en feil i Android 11 og 12 glemmer trådløs feilsøking hvilke nettverk du har tillatt.\n\nEtter hver omstart trykker du «Tillat» når Android spør om feilsøking skal tillates på dette nettverket.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Hvis bare TCP-porten åpnes, blir USB-feilsøking stående på og porten åpen mens Tsuyu ikke kjører</string>
     <string name="settings_trusted_wifi_background_note">Det oppdages bare at du forlater et pålitelig nettverk mens Tsuyu kjører i bakgrunnen, for eksempel med Watchdog slått på</string>
     <string name="settings_trusted_wifi">Trådløs feilsøking bare på pålitelig Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Bare på pålitelige nettverk. Krever tilgang til posisjon</string>
     <string name="settings_trusted_wifi_summary">Automatiske starter slår på trådløs feilsøking bare mens enheten er koblet til et pålitelig nettverk. Den slås av når enheten forlater nettverket. Tsuyu trenger tilgang til posisjon hele tiden for å lese nettverksnavnet</string>
     <string name="settings_trusted_networks">Pålitelige nettverk</string>
     <string name="settings_trusted_networks_add">Legg til gjeldende nettverk</string>

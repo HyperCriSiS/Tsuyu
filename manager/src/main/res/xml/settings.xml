@@ -9,8 +9,8 @@
         style="@style/Preference.Rikka.Material3.Empty" />
 
     <PreferenceCategory
-        android:key="category_behavior"
-        android:title="@string/settings_behavior">
+        android:key="category_start"
+        android:title="@string/settings_category_start">
 
         <SwitchPreferenceCompat
             android:key="start_on_boot"
@@ -30,6 +30,18 @@
             android:title="@string/settings_remind_after_boot" />
 
         <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="restart_after_update"
+            android:summary="@string/settings_restart_after_update_summary"
+            android:title="@string/settings_restart_after_update" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_reliability"
+        android:title="@string/settings_category_reliability">
+
+        <SwitchPreferenceCompat
             android:key="watchdog"
             android:summary="@string/settings_watchdog_summary"
             android:title="@string/settings_watchdog" />
@@ -39,6 +51,20 @@
             android:key="liveness_probe"
             android:summary="@string/settings_liveness_probe_summary"
             android:title="@string/settings_liveness_probe" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_on_demand"
+        android:title="@string/settings_category_on_demand">
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:entries="@array/idle_stop"
+            android:entryValues="@array/idle_stop_value"
+            android:key="idle_stop"
+            android:summary="%s"
+            android:title="@string/settings_idle_stop" />
 
         <SwitchPreferenceCompat
             android:dependency="watchdog"
@@ -51,19 +77,15 @@
             android:key="start_on_app_packages"
             android:title="@string/settings_start_on_app_apps" />
 
-        <SwitchPreferenceCompat
-            android:defaultValue="true"
-            android:key="restart_after_update"
-            android:summary="@string/settings_restart_after_update_summary"
-            android:title="@string/settings_restart_after_update" />
+        <Preference
+            android:selectable="false"
+            android:summary="@string/settings_category_on_demand_summary" />
 
-        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
-            android:defaultValue="0"
-            android:entries="@array/idle_stop"
-            android:entryValues="@array/idle_stop_value"
-            android:key="idle_stop"
-            android:summary="%s"
-            android:title="@string/settings_idle_stop" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_connection"
+        android:title="@string/settings_category_connection">
 
         <SwitchPreferenceCompat
             android:key="tcp_mode"
@@ -83,7 +105,7 @@
         <SwitchPreferenceCompat
             android:key="trusted_wifi_only"
             android:title="@string/settings_trusted_wifi"
-            android:summary="@string/settings_trusted_wifi_summary" />
+            android:summary="@string/settings_trusted_wifi_short" />
 
         <Preference
             android:dependency="trusted_wifi_only"
@@ -95,19 +117,16 @@
             android:title="@string/settings_auto_disable_usb_debugging"
             android:summary="@string/settings_auto_disable_usb_debugging_summary" />
 
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_access"
+        android:title="@string/settings_category_access">
+
         <SwitchPreferenceCompat
             android:key="confirm_grants"
             android:title="@string/settings_confirm_grants"
             android:summary="@string/settings_confirm_grants_summary" />
-
-        <SwitchPreferenceCompat
-            android:key="announce_state"
-            android:title="@string/settings_announce_state" />
-
-        <SwitchPreferenceCompat
-            android:key="usage_indicator"
-            android:summary="@string/settings_usage_indicator_summary"
-            android:title="@string/settings_usage_indicator" />
 
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="0"
@@ -115,6 +134,16 @@
             android:key="revoke_unused"
             android:summary="%s"
             android:title="@string/settings_revoke_unused" />
+
+        <SwitchPreferenceCompat
+            android:key="usage_indicator"
+            android:summary="@string/settings_usage_indicator_summary"
+            android:title="@string/settings_usage_indicator" />
+
+        <SwitchPreferenceCompat
+            android:key="access_log"
+            android:summary="@string/settings_access_log_summary"
+            android:title="@string/settings_access_log" />
 
     </PreferenceCategory>
 
@@ -214,16 +243,15 @@
             android:summary="@string/settings_activity_log_summary"
             android:title="@string/settings_activity_log" />
 
-        <SwitchPreferenceCompat
-            android:key="access_log"
-            android:summary="@string/settings_access_log_summary"
-            android:title="@string/settings_access_log" />
-
     </PreferenceCategory>
 
     <PreferenceCategory
         android:key="category_advanced"
         android:title="@string/settings_advanced">
+
+        <SwitchPreferenceCompat
+            android:key="announce_state"
+            android:title="@string/settings_announce_state" />
 
         <SwitchPreferenceCompat
             android:key="legacy_pairing"

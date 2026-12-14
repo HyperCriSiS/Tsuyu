@@ -118,6 +118,12 @@
     <string name="stealth_unhide">ਦਿਖਾਓ</string>
     <string name="settings_title">ਸੈਟਿੰਗਾਂ</string>
     <string name="settings_behavior">ਵਰਤਾਓ</string>
+    <string name="settings_category_start">ਸ਼ੁਰੂਆਤ</string>
+    <string name="settings_category_on_demand">ਸਿਰਫ਼ ਲੋੜ ਪੈਣ ਉੱਤੇ ਚਲਾਓ</string>
+    <string name="settings_category_on_demand_summary">ਇਕੱਠੇ, Tsuyu ਸਿਰਫ਼ ਉਦੋਂ ਤੱਕ ਚੱਲਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਚੁਣੀ ਐਪ ਨੂੰ ਇਸ ਦੀ ਲੋੜ ਹੈ।</string>
+    <string name="settings_category_reliability">ਭਰੋਸੇਯੋਗਤਾ</string>
+    <string name="settings_category_connection">ਕਨੈਕਸ਼ਨ</string>
+    <string name="settings_category_access">ਪਹੁੰਚ ਅਤੇ ਪਰਦੇਦਾਰੀ</string>
     <string name="settings_start_on_boot">ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_start_on_boot_summary">Android 11 ਜਾਂ ਨਵਾਂ, ਜਾਂ root ਲੋੜੀਂਦਾ ਹੈ</string>
     <string name="settings_start_on_boot_bug">Android 11 ਅਤੇ 12 ਵਿੱਚ ਇੱਕ ਬੱਗ ਕਾਰਨ, ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਤੁਹਾਡੇ ਵੱਲੋਂ ਇਜਾਜ਼ਤ ਦਿੱਤੇ ਨੈੱਟਵਰਕ ਭੁੱਲ ਜਾਂਦੀ ਹੈ।\n\nਹਰ ਰੀਬੂਟ ਤੋਂ ਬਾਅਦ, ਜਦੋਂ Android ਪੁੱਛੇ ਕਿ ਇਸ ਨੈੱਟਵਰਕ ਉੱਤੇ ਡੀਬੱਗਿੰਗ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣੀ ਹੈ ਜਾਂ ਨਹੀਂ, ਤਾਂ “ਇਜਾਜ਼ਤ ਦਿਓ” ਉੱਤੇ ਟੈਪ ਕਰੋ।</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. ਸਿਰਫ਼ TCP ਪੋਰਟ ਖੋਲ੍ਹਣ ਨਾਲ Tsuyu ਦੇ ਨਾ ਚੱਲਣ ਦੌਰਾਨ ਵੀ USB ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਅਤੇ ਪੋਰਟ ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ</string>
     <string name="settings_trusted_wifi_background_note">ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਛੱਡਣ ਦਾ ਪਤਾ ਸਿਰਫ਼ ਉਦੋਂ ਲੱਗਦਾ ਹੈ ਜਦੋਂ Tsuyu ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਜਿਵੇਂ ਕਿ Watchdog ਚਾਲੂ ਹੋਣ ਵੇਲੇ</string>
     <string name="settings_trusted_wifi">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ Wi-Fi ਉੱਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ</string>
+    <string name="settings_trusted_wifi_short">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕਾਂ ਉੱਤੇ। ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਲੋੜੀਂਦੀ ਹੈ</string>
     <string name="settings_trusted_wifi_summary">ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਹੋਣ ਸਮੇਂ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਸਿਰਫ਼ ਉਦੋਂ ਚਾਲੂ ਹੁੰਦੀ ਹੈ ਜਦੋਂ ਡੀਵਾਈਸ ਕਿਸੇ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਨਾਲ ਕਨੈਕਟ ਹੋਵੇ। ਡੀਵਾਈਸ ਦੇ ਉਸ ਨੈੱਟਵਰਕ ਤੋਂ ਬਾਹਰ ਜਾਣ ਉੱਤੇ ਇਹ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ। ਨੈੱਟਵਰਕ ਦਾ ਨਾਮ ਪੜ੍ਹਨ ਲਈ Tsuyu ਨੂੰ ਹਰ ਸਮੇਂ ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</string>
     <string name="settings_trusted_networks">ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ</string>
     <string name="settings_trusted_networks_add">ਮੌਜੂਦਾ ਨੈੱਟਵਰਕ ਸ਼ਾਮਲ ਕਰੋ</string>

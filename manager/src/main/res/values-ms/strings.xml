@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Nyahsembunyi</string>
     <string name="settings_title">Tetapan</string>
     <string name="settings_behavior">Tingkah laku</string>
+    <string name="settings_category_start">Mula</string>
+    <string name="settings_category_on_demand">Jalankan hanya apabila diperlukan</string>
+    <string name="settings_category_on_demand_summary">Bersama-sama, Tsuyu hanya berjalan selagi apl pilihan memerlukannya.</string>
+    <string name="settings_category_reliability">Kebolehpercayaan</string>
+    <string name="settings_category_connection">Sambungan</string>
+    <string name="settings_category_access">Akses dan privasi</string>
     <string name="settings_start_on_boot">Mula semasa but</string>
     <string name="settings_start_on_boot_summary">Memerlukan Android 11 atau lebih baharu, atau root</string>
     <string name="settings_start_on_boot_bug">Disebabkan pepijat dalam Android 11 dan 12, Penyahpepijatan wayarles terlupa rangkaian yang anda benarkan.\n\nSelepas setiap mula semula, ketik \"Benarkan\" apabila Android bertanya sama ada untuk membenarkan penyahpepijatan pada rangkaian ini.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Membuka port TCP sahaja akan membiarkan Penyahpepijatan USB hidup dan port terbuka semasa Tsuyu tidak berjalan</string>
     <string name="settings_trusted_wifi_background_note">Keluar daripada rangkaian dipercayai hanya dikesan semasa Tsuyu berjalan di latar belakang, contohnya dengan Watchdog dihidupkan</string>
     <string name="settings_trusted_wifi">Penyahpepijatan wayarles hanya pada Wi-Fi dipercayai</string>
+    <string name="settings_trusted_wifi_short">Hanya pada rangkaian dipercayai. Memerlukan akses lokasi</string>
     <string name="settings_trusted_wifi_summary">Permulaan automatik hanya menghidupkan penyahpepijatan wayarles semasa peranti disambungkan ke rangkaian dipercayai. Ia dimatikan apabila peranti meninggalkan rangkaian itu. Tsuyu memerlukan akses lokasi sepanjang masa untuk membaca nama rangkaian</string>
     <string name="settings_trusted_networks">Rangkaian dipercayai</string>
     <string name="settings_trusted_networks_add">Tambah rangkaian semasa</string>

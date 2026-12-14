@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Mostrar de novo</string>
     <string name="settings_title">Definições</string>
     <string name="settings_behavior">Comportamento</string>
+    <string name="settings_category_start">Início</string>
+    <string name="settings_category_on_demand">Executar apenas quando necessário</string>
+    <string name="settings_category_on_demand_summary">Em conjunto, o Tsuyu só fica em execução enquanto uma app escolhida precisar dele.</string>
+    <string name="settings_category_reliability">Fiabilidade</string>
+    <string name="settings_category_connection">Ligação</string>
+    <string name="settings_category_access">Acesso e privacidade</string>
     <string name="settings_start_on_boot">Iniciar com o dispositivo</string>
     <string name="settings_start_on_boot_summary">Requer Android 11 ou mais recente, ou root</string>
     <string name="settings_start_on_boot_bug">Por causa de um erro no Android 11 e 12, a depuração sem fios esquece as redes permitidas.\n\nApós cada reinício, toque em “Permitir” quando o Android perguntar se deseja permitir a depuração nesta rede.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Abrir apenas a porta TCP mantém a depuração USB ativada e a porta aberta enquanto o Tsuyu não está em execução</string>
     <string name="settings_trusted_wifi_background_note">Sair de uma rede fiável só é detetado enquanto o Tsuyu é executado em segundo plano, por exemplo com o Watchdog ativado</string>
     <string name="settings_trusted_wifi">Depuração sem fios apenas em Wi-Fi fiável</string>
+    <string name="settings_trusted_wifi_short">Apenas em redes fiáveis. Requer acesso à localização</string>
     <string name="settings_trusted_wifi_summary">Os arranques automáticos ativam a depuração sem fios apenas enquanto o dispositivo estiver ligado a uma rede fiável. É desativada quando o dispositivo sai dessa rede. O Tsuyu precisa de acesso à localização o tempo todo para ler o nome da rede</string>
     <string name="settings_trusted_networks">Redes fiáveis</string>
     <string name="settings_trusted_networks_add">Adicionar rede atual</string>

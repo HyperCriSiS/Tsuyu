@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Показване</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_behavior">Поведение</string>
+    <string name="settings_category_start">Стартиране</string>
+    <string name="settings_category_on_demand">Работа само при нужда</string>
+    <string name="settings_category_on_demand_summary">Заедно: Tsuyu работи само докато избрано приложение има нужда от него.</string>
+    <string name="settings_category_reliability">Надеждност</string>
+    <string name="settings_category_connection">Връзка</string>
+    <string name="settings_category_access">Достъп и поверителност</string>
     <string name="settings_start_on_boot">Стартиране при включване</string>
     <string name="settings_start_on_boot_summary">Изисква Android 11 или по-нов, или root</string>
     <string name="settings_start_on_boot_bug">Поради грешка в Android 11 и 12 безжичното отстраняване на грешки забравя кои мрежи сте разрешили.\n\nСлед всяко рестартиране докоснете „Разрешаване“, когато Android попита дали да позволи отстраняване на грешки в тази мрежа.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Ако се отвори само TCP портът, USB отстраняването на грешки остава включено, а портът отворен, докато Tsuyu не работи</string>
     <string name="settings_trusted_wifi_background_note">Напускането на надеждна мрежа се забелязва само докато Tsuyu работи на заден план, например при включен Watchdog</string>
     <string name="settings_trusted_wifi">Безжично отстраняване на грешки само при надеждна Wi-Fi мрежа</string>
+    <string name="settings_trusted_wifi_short">Само в надеждни мрежи. Изисква достъп до местоположението</string>
     <string name="settings_trusted_wifi_summary">Автоматичното стартиране включва безжичното отстраняване на грешки само докато устройството е свързано с надеждна мрежа. То се изключва, когато устройството напусне тази мрежа. Tsuyu има нужда от постоянен достъп до местоположението, за да прочете името на мрежата</string>
     <string name="settings_trusted_networks">Надеждни мрежи</string>
     <string name="settings_trusted_networks_add">Добавяне на текущата мрежа</string>

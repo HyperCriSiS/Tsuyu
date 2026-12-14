@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Харуулах</string>
     <string name="settings_title">Тохиргоо</string>
     <string name="settings_behavior">Ажиллагаа</string>
+    <string name="settings_category_start">Эхлүүлэх</string>
+    <string name="settings_category_on_demand">Зөвхөн шаардлагатай үед ажиллуулах</string>
+    <string name="settings_category_on_demand_summary">Хамтдаа Tsuyu нь сонгосон аппад хэрэгтэй үед л ажиллана.</string>
+    <string name="settings_category_reliability">Найдвартай байдал</string>
+    <string name="settings_category_connection">Холболт</string>
+    <string name="settings_category_access">Хандалт ба нууцлал</string>
     <string name="settings_start_on_boot">Асахад эхлүүлэх</string>
     <string name="settings_start_on_boot_summary">Android 11 болон түүнээс дээш хувилбар, эсвэл root шаардлагатай</string>
     <string name="settings_start_on_boot_bug">Android 11 болон 12-ын алдаанаас болж утасгүй дебаг таны зөвшөөрсөн сүлжээнүүдийг мартдаг.\n\nДахин асаах бүрд Android энэ сүлжээнд дебаг зөвшөөрөх эсэхийг асуухад \"Зөвшөөрөх\"-ийг товшино уу.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Зөвхөн TCP портыг нээвэл Tsuyu ажиллаагүй үед USB дебаг асаалттай, порт нээлттэй хэвээр үлдэнэ</string>
     <string name="settings_trusted_wifi_background_note">Итгэмжлэгдсэн сүлжээнээс гарсныг зөвхөн Tsuyu дэвсгэрт ажиллаж байх үед, жишээ нь Watchdog асаалттай үед илрүүлнэ</string>
     <string name="settings_trusted_wifi">Утасгүй дебагийг зөвхөн итгэмжлэгдсэн Wi-Fi дээр</string>
+    <string name="settings_trusted_wifi_short">Зөвхөн итгэмжлэгдсэн сүлжээнд. Байршлын хандалт шаардлагатай</string>
     <string name="settings_trusted_wifi_summary">Автомат эхлүүлэлт нь төхөөрөмж итгэмжлэгдсэн сүлжээнд холбогдсон байх үед л утасгүй дебагийг асаана. Төхөөрөмж тэр сүлжээнээс гарахад унтарна. Сүлжээний нэрийг унших гэж Tsuyu-д байршлын хандалт байнга шаардлагатай</string>
     <string name="settings_trusted_networks">Итгэмжлэгдсэн сүлжээнүүд</string>
     <string name="settings_trusted_networks_add">Одоогийн сүлжээг нэмэх</string>

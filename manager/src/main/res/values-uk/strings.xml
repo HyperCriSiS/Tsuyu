@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Показати</string>
     <string name="settings_title">Налаштування</string>
     <string name="settings_behavior">Поведінка</string>
+    <string name="settings_category_start">Запуск</string>
+    <string name="settings_category_on_demand">Робота лише за потреби</string>
+    <string name="settings_category_on_demand_summary">Разом: Tsuyu працює, лише доки він потрібен вибраному застосунку.</string>
+    <string name="settings_category_reliability">Надійність</string>
+    <string name="settings_category_connection">Підключення</string>
+    <string name="settings_category_access">Доступ і конфіденційність</string>
     <string name="settings_start_on_boot">Запуск під час завантаження</string>
     <string name="settings_start_on_boot_summary">Потрібен Android 11 або новіший чи root</string>
     <string name="settings_start_on_boot_bug">Через помилку в Android 11 і 12 бездротове налагодження забуває, які мережі ви дозволили.\n\nПісля кожного перезавантаження торкайтеся «Дозволити», коли Android запитує, чи дозволити налагодження в цій мережі.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Якщо відкрити лише порт TCP, налагодження USB залишається ввімкненим, а порт відкритим, поки Tsuyu не запущено</string>
     <string name="settings_trusted_wifi_background_note">Вихід із довіреної мережі помічається, лише поки Tsuyu працює у фоновому режимі, наприклад за ввімкненого Watchdog</string>
     <string name="settings_trusted_wifi">Бездротове налагодження лише в довіреній мережі Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Лише в довірених мережах. Потрібен доступ до геоданих</string>
     <string name="settings_trusted_wifi_summary">Автоматичні запуски вмикають бездротове налагодження лише тоді, коли пристрій підключений до довіреної мережі. Коли пристрій залишає цю мережу, воно вимикається. Tsuyu потрібен постійний доступ до геоданих, щоб прочитати назву мережі</string>
     <string name="settings_trusted_networks">Довірені мережі</string>
     <string name="settings_trusted_networks_add">Додати поточну мережу</string>

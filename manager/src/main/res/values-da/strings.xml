@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Vis</string>
     <string name="settings_title">Indstillinger</string>
     <string name="settings_behavior">Adfærd</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Kør kun efter behov</string>
+    <string name="settings_category_on_demand_summary">Tilsammen kører Tsuyu kun, mens en valgt app har brug for det.</string>
+    <string name="settings_category_reliability">Pålidelighed</string>
+    <string name="settings_category_connection">Forbindelse</string>
+    <string name="settings_category_access">Adgang og privatliv</string>
     <string name="settings_start_on_boot">Start ved opstart</string>
     <string name="settings_start_on_boot_summary">Kræver Android 11 eller nyere, eller root</string>
     <string name="settings_start_on_boot_bug">På grund af en fejl i Android 11 og 12 glemmer trådløs fejlretning, hvilke netværk du har tilladt.\n\nEfter hver genstart skal du trykke på “Tillad”, når Android spørger, om fejlretning skal tillades på dette netværk.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Hvis kun TCP-porten åbnes, forbliver USB-fejlretning slået til og porten åben, mens Tsuyu ikke kører</string>
     <string name="settings_trusted_wifi_background_note">Det opdages kun, at du forlader et betroet netværk, mens Tsuyu kører i baggrunden, for eksempel med Watchdog slået til</string>
     <string name="settings_trusted_wifi">Trådløs fejlretning kun på betroet Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Kun på betroede netværk. Kræver adgang til placering</string>
     <string name="settings_trusted_wifi_summary">Automatiske starter slår trådløs fejlretning til, kun mens enheden er forbundet til et betroet netværk. Den slås fra, når enheden forlader det netværk. Tsuyu har altid brug for adgang til placering for at læse netværksnavnet</string>
     <string name="settings_trusted_networks">Betroede netværk</string>
     <string name="settings_trusted_networks_add">Tilføj nuværende netværk</string>

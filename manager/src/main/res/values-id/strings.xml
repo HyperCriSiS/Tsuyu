@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Tampilkan</string>
     <string name="settings_title">Setelan</string>
     <string name="settings_behavior">Perilaku</string>
+    <string name="settings_category_start">Mulai</string>
+    <string name="settings_category_on_demand">Jalankan hanya saat diperlukan</string>
+    <string name="settings_category_on_demand_summary">Bersama-sama, Tsuyu hanya berjalan selama aplikasi pilihan membutuhkannya.</string>
+    <string name="settings_category_reliability">Keandalan</string>
+    <string name="settings_category_connection">Koneksi</string>
+    <string name="settings_category_access">Akses dan privasi</string>
     <string name="settings_start_on_boot">Mulai saat perangkat dihidupkan</string>
     <string name="settings_start_on_boot_summary">Memerlukan Android 11 atau yang lebih baru, atau root</string>
     <string name="settings_start_on_boot_bug">Karena bug di Android 11 dan 12, Proses debug nirkabel lupa jaringan mana yang Anda izinkan.\n\nSetelah setiap kali perangkat dihidupkan ulang, ketuk \"Izinkan\" saat Android menanyakan apakah debug diizinkan di jaringan ini.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Membuka hanya port TCP membuat debug USB tetap aktif dan port tetap terbuka saat Tsuyu tidak berjalan</string>
     <string name="settings_trusted_wifi_background_note">Keluar dari jaringan tepercaya hanya terdeteksi saat Tsuyu berjalan di latar belakang, misalnya dengan Watchdog aktif</string>
     <string name="settings_trusted_wifi">Proses debug nirkabel hanya di Wi-Fi tepercaya</string>
+    <string name="settings_trusted_wifi_short">Hanya di jaringan tepercaya. Memerlukan akses lokasi</string>
     <string name="settings_trusted_wifi_summary">Mulai otomatis mengaktifkan proses debug nirkabel hanya saat perangkat terhubung ke jaringan tepercaya. Fitur ini dinonaktifkan saat perangkat meninggalkan jaringan tersebut. Tsuyu memerlukan akses lokasi setiap saat untuk membaca nama jaringan</string>
     <string name="settings_trusted_networks">Jaringan tepercaya</string>
     <string name="settings_trusted_networks_add">Tambahkan jaringan saat ini</string>

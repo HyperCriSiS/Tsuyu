@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Hiện</string>
     <string name="settings_title">Cài đặt</string>
     <string name="settings_behavior">Hành vi</string>
+    <string name="settings_category_start">Khởi động</string>
+    <string name="settings_category_on_demand">Chỉ chạy khi cần</string>
+    <string name="settings_category_on_demand_summary">Kết hợp lại, Tsuyu chỉ chạy khi ứng dụng đã chọn cần đến.</string>
+    <string name="settings_category_reliability">Độ tin cậy</string>
+    <string name="settings_category_connection">Kết nối</string>
+    <string name="settings_category_access">Quyền truy cập và quyền riêng tư</string>
     <string name="settings_start_on_boot">Khởi động cùng thiết bị</string>
     <string name="settings_start_on_boot_summary">Yêu cầu Android 11 trở lên hoặc root</string>
     <string name="settings_start_on_boot_bug">Do lỗi trong Android 11 và 12, tính năng gỡ lỗi không dây không nhớ các mạng bạn đã cho phép.\n\nSau mỗi lần khởi động lại, hãy nhấn “Cho phép” khi Android hỏi có cho phép gỡ lỗi trên mạng này hay không.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Chỉ mở cổng TCP sẽ để gỡ lỗi USB vẫn bật và cổng vẫn mở khi Tsuyu không chạy</string>
     <string name="settings_trusted_wifi_background_note">Việc rời khỏi mạng tin cậy chỉ được phát hiện khi Tsuyu chạy nền, ví dụ khi bật Watchdog</string>
     <string name="settings_trusted_wifi">Gỡ lỗi không dây chỉ trên Wi-Fi tin cậy</string>
+    <string name="settings_trusted_wifi_short">Chỉ trên mạng tin cậy. Cần quyền truy cập vị trí</string>
     <string name="settings_trusted_wifi_summary">Khởi động tự động chỉ bật gỡ lỗi không dây khi thiết bị được kết nối với mạng tin cậy. Tính năng này sẽ tắt khi thiết bị rời khỏi mạng đó. Tsuyu cần quyền truy cập vị trí mọi lúc để đọc tên mạng</string>
     <string name="settings_trusted_networks">Mạng tin cậy</string>
     <string name="settings_trusted_networks_add">Thêm mạng hiện tại</string>

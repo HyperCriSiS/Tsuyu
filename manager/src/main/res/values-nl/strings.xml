@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Zichtbaar maken</string>
     <string name="settings_title">Instellingen</string>
     <string name="settings_behavior">Gedrag</string>
+    <string name="settings_category_start">Starten</string>
+    <string name="settings_category_on_demand">Alleen uitvoeren wanneer nodig</string>
+    <string name="settings_category_on_demand_summary">Samen draait Tsuyu alleen zolang een gekozen app het nodig heeft.</string>
+    <string name="settings_category_reliability">Betrouwbaarheid</string>
+    <string name="settings_category_connection">Verbinding</string>
+    <string name="settings_category_access">Toegang en privacy</string>
     <string name="settings_start_on_boot">Starten bij opstarten</string>
     <string name="settings_start_on_boot_summary">Vereist Android 11 of nieuwer, of root</string>
     <string name="settings_start_on_boot_bug">Door een bug in Android 11 en 12 vergeet draadloze foutopsporing welke netwerken je hebt toegestaan.\n\nTik na elke herstart op \"Toestaan\" als Android vraagt of foutopsporing op dit netwerk is toegestaan.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Alleen de TCP-poort openen laat USB-foutopsporing ingeschakeld en de poort open zolang Tsuyu niet draait</string>
     <string name="settings_trusted_wifi_background_note">Het verlaten van een vertrouwd netwerk wordt alleen opgemerkt zolang Tsuyu op de achtergrond draait, bijvoorbeeld met de Watchdog ingeschakeld</string>
     <string name="settings_trusted_wifi">Draadloze foutopsporing alleen op vertrouwd wifi</string>
+    <string name="settings_trusted_wifi_short">Alleen op vertrouwde netwerken. Vereist toegang tot de locatie</string>
     <string name="settings_trusted_wifi_summary">Bij automatisch starten wordt draadloze foutopsporing alleen ingeschakeld zolang het apparaat is verbonden met een vertrouwd netwerk. Het wordt uitgeschakeld zodra het apparaat dat netwerk verlaat. Tsuyu heeft altijd toegang tot de locatie nodig om de netwerknaam te lezen</string>
     <string name="settings_trusted_networks">Vertrouwde netwerken</string>
     <string name="settings_trusted_networks_add">Huidig netwerk toevoegen</string>

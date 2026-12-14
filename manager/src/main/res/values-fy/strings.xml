@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Sichtber meitsje</string>
     <string name="settings_title">Ynstellingen</string>
     <string name="settings_behavior">Gedrach</string>
+    <string name="settings_category_start">Starte</string>
+    <string name="settings_category_on_demand">Allinnich útfiere wannear nedich</string>
+    <string name="settings_category_on_demand_summary">Tegearre draait Tsuyu allinnich salang\'t in keazen app it nedich hat.</string>
+    <string name="settings_category_reliability">Betrouberens</string>
+    <string name="settings_category_connection">Ferbining</string>
+    <string name="settings_category_access">Tagong en privacy</string>
     <string name="settings_start_on_boot">Starte by opstarten</string>
     <string name="settings_start_on_boot_summary">Fereasket Android 11 of nijer, of root</string>
     <string name="settings_start_on_boot_bug">Troch in flater yn Android 11 en 12 ûnthâldt draadloze debugging net hokker netwurken jo tastien hawwe.\n\nTik nei elke werstart op “Tastean” as Android freget oft debugging op dit netwurk tastien wurde moat.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. As allinnich de TCP-port iepene wurdt, bliuwt USB-debugging oan en de port iepen salang\'t Tsuyu net rint</string>
     <string name="settings_trusted_wifi_background_note">Ferlitte fan in fertroud netwurk wurdt allinnich opmurken salang\'t Tsuyu yn de efterground rint, bygelyks mei de Watchdog oan</string>
     <string name="settings_trusted_wifi">Draadloze debugging allinnich op fertroude wifi</string>
+    <string name="settings_trusted_wifi_short">Allinnich op fertroude netwurken. Hat tagong ta de lokaasje nedich</string>
     <string name="settings_trusted_wifi_summary">Automatyske starts sette draadloze debugging allinnich oan as it apparaat ferbûn is mei in fertroud netwurk. It wurdt útset as it apparaat dat netwurk ferlit. Tsuyu hat de hiele tiid tagong ta de lokaasje nedich om de netwurknamme te lêzen</string>
     <string name="settings_trusted_networks">Fertroude netwurken</string>
     <string name="settings_trusted_networks_add">Hjoeddeistich netwurk tafoegje</string>

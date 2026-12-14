@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Nocht</string>
     <string name="settings_title">Socruithe</string>
     <string name="settings_behavior">Iompar</string>
+    <string name="settings_category_start">Tosú</string>
+    <string name="settings_category_on_demand">Rith nuair is gá amháin</string>
+    <string name="settings_category_on_demand_summary">Le chéile, ní ritheann Tsuyu ach fad is a theastaíonn sé ó aip roghnaithe.</string>
+    <string name="settings_category_reliability">Iontaofacht</string>
+    <string name="settings_category_connection">Ceangal</string>
+    <string name="settings_category_access">Rochtain agus príobháideachas</string>
     <string name="settings_start_on_boot">Tosaigh ag an tosú</string>
     <string name="settings_start_on_boot_summary">Teastaíonn Android 11 nó níos nuaí, nó root</string>
     <string name="settings_start_on_boot_bug">Mar gheall ar fhabht in Android 11 agus 12, déanann dífhabhtú gan sreang dearmad ar na líonraí a cheadaigh tú.\n\nTar éis gach atosaithe, tapáil “Lig” nuair a fhiafraíonn Android an ligfear dífhabhtú ar an líonra seo.</string>
@@ -152,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Má osclaítear an port TCP amháin, fanann dífhabhtú USB ar siúl agus an port oscailte nuair nach bhfuil Tsuyu ag rith</string>
     <string name="settings_trusted_wifi_background_note">Ní thugtar faoi deara go bhfuil líonra iontaofa fágtha ach amháin nuair a bhíonn Tsuyu ag rith sa chúlra, mar shampla le Watchdog ar siúl</string>
     <string name="settings_trusted_wifi">Dífhabhtú gan sreang ar Wi-Fi iontaofa amháin</string>
+    <string name="settings_trusted_wifi_short">Ar líonraí iontaofa amháin. Teastaíonn rochtain ar shuíomh</string>
     <string name="settings_trusted_wifi_summary">Ní chuireann tosaithe uathoibríocha dífhabhtú gan sreang air ach amháin cé go bhfuil an gléas ceangailte le líonra iontaofa. Cuirtear as é nuair a fhágann an gléas an líonra sin. Teastaíonn rochtain ar shuíomh ó Tsuyu i gcónaí chun ainm an líonra a léamh</string>
     <string name="settings_trusted_networks">Líonraí iontaofa</string>
     <string name="settings_trusted_networks_add">Cuir an líonra reatha leis</string>
