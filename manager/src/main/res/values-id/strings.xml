@@ -361,4 +361,5 @@
     <string name="home_check_death_fix_usb_config">Di Opsi developer, setel Konfigurasi USB default ke Tidak ada transfer data.</string>
     <string name="home_check_death_fix_samsung">Di Setelan, pada Keamanan dan privasi, nonaktifkan Pemblokir Otomatis.</string>
     <string name="home_check_death_fix_xiaomi">Di Opsi developer, aktifkan Proses debug USB (Setelan keamanan).</string>
+    <string name="home_check_death_fix_screen_off">Di setelan Tsuyu, aktifkan \"%1$s\" dan nonaktifkan pengoptimalan baterai untuk Tsuyu.</string>
 </resources>

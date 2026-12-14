@@ -361,4 +361,5 @@
     <string name="home_check_death_fix_usb_config">ในตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ ให้ตั้งการกำหนดค่า USB เริ่มต้นเป็นไม่มีการโอนข้อมูล</string>
     <string name="home_check_death_fix_samsung">ในการตั้งค่า ใต้ความปลอดภัยและความเป็นส่วนตัว ให้ปิดตัวบล็อกอัตโนมัติ</string>
     <string name="home_check_death_fix_xiaomi">ในตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ ให้เปิดการแก้ไขข้อบกพร่องผ่าน USB (การตั้งค่าความปลอดภัย)</string>
+    <string name="home_check_death_fix_screen_off">ในการตั้งค่า Tsuyu ให้เปิด \"%1$s\" และปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ Tsuyu</string>
 </resources>

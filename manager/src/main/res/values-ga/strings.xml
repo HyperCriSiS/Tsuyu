@@ -365,4 +365,5 @@
     <string name="home_check_death_fix_usb_config">Faoi Roghanna forbróra, socraigh Cumraíocht réamhshocraithe USB go Gan aistriú sonraí.</string>
     <string name="home_check_death_fix_samsung">Sna Socruithe, faoi Slándáil agus príobháideachas, cas as an Bacadh uathoibríoch.</string>
     <string name="home_check_death_fix_xiaomi">Faoi Roghanna forbróra, cas air Dífhabhtú USB (Socruithe slándála).</string>
+    <string name="home_check_death_fix_screen_off">I socruithe Tsuyu, cas air “%1$s” agus cas as optamú ceallraí do Tsuyu.</string>
 </resources>

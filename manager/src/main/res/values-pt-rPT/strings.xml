@@ -363,4 +363,5 @@
     <string name="home_check_death_fix_usb_config">Nas opções de programador, defina Configuração USB predefinida como Sem transferência de dados.</string>
     <string name="home_check_death_fix_samsung">Nas Definições, em Segurança e privacidade, desative o Bloqueio automático.</string>
     <string name="home_check_death_fix_xiaomi">Nas opções de programador, ative Depuração USB (Definições de segurança).</string>
+    <string name="home_check_death_fix_screen_off">Nas definições do Tsuyu, ative “%1$s” e desative a otimização da bateria para o Tsuyu.</string>
 </resources>

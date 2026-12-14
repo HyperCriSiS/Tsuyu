@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">A les opcions per a desenvolupadors, defineix Configuració d\'USB predeterminada com a Sense transferència de dades.</string>
     <string name="home_check_death_fix_samsung">A Configuració, a Seguretat i privadesa, desactiva el Bloqueig automàtic.</string>
     <string name="home_check_death_fix_xiaomi">A les opcions per a desenvolupadors, activa Depuració per USB (Configuració de seguretat).</string>
+    <string name="home_check_death_fix_screen_off">A la configuració de Tsuyu, activa «%1$s» i desactiva l\'optimització de la bateria per a Tsuyu.</string>
 </resources>

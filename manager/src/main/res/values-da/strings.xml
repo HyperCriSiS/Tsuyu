@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Indstil Standardkonfiguration for USB til Ingen dataoverførsel under Udviklerindstillinger.</string>
     <string name="home_check_death_fix_samsung">Slå Automatisk blokering fra i Indstillinger under Sikkerhed og privatliv.</string>
     <string name="home_check_death_fix_xiaomi">Slå USB-fejlretning (Sikkerhedsindstillinger) til under Udviklerindstillinger.</string>
+    <string name="home_check_death_fix_screen_off">Slå “%1$s” til i Tsuyus indstillinger, og slå batterioptimering fra for Tsuyu.</string>
 </resources>

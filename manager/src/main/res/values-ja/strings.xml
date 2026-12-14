@@ -361,4 +361,5 @@
     <string name="home_check_death_fix_usb_config">開発者向けオプションで「デフォルトの USB 設定」を「データ転送なし」にしてください。</string>
     <string name="home_check_death_fix_samsung">設定の「セキュリティおよびプライバシー」で「オートブロッカー」をオフにしてください。</string>
     <string name="home_check_death_fix_xiaomi">開発者向けオプションで「USB デバッグ(セキュリティ設定)」をオンにしてください。</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu の設定で「%1$s」をオンにし、Tsuyu の電池の最適化をオフにしてください。</string>
 </resources>

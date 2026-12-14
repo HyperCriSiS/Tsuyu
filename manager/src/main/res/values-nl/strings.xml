@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Stel bij Ontwikkelaarsopties de Standaard USB-configuratie in op Geen gegevensoverdracht.</string>
     <string name="home_check_death_fix_samsung">Schakel in Instellingen onder Beveiliging en privacy Automatische blokkering uit.</string>
     <string name="home_check_death_fix_xiaomi">Schakel bij Ontwikkelaarsopties USB-foutopsporing (Beveiligingsinstellingen) in.</string>
+    <string name="home_check_death_fix_screen_off">Schakel in de instellingen van Tsuyu \"%1$s\" in en schakel batterijoptimalisatie voor Tsuyu uit.</string>
 </resources>

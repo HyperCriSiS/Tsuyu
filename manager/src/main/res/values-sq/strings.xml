@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Te Opsionet e zhvilluesit, caktoni Konfigurimin e parazgjedhur të USB-së në Asnjë transferim të dhënash.</string>
     <string name="home_check_death_fix_samsung">Te Cilësimet, nën Siguria dhe privatësia, çaktivizoni Bllokuesin automatik.</string>
     <string name="home_check_death_fix_xiaomi">Te Opsionet e zhvilluesit, aktivizoni Korrigjimin e USB-së (Cilësimet e sigurisë).</string>
+    <string name="home_check_death_fix_screen_off">Te cilësimet e Tsuyu, aktivizoni „%1$s“ dhe çaktivizoni optimizimin e baterisë për Tsuyu.</string>
 </resources>

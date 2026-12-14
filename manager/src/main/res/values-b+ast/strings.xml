@@ -363,4 +363,5 @@
     <string name="home_check_death_fix_usb_config">Nes opciones de desendolcador, configura Configuración USB predeterminada como Ensin tresferencia de datos.</string>
     <string name="home_check_death_fix_samsung">N\'Axustes, en Seguranza y privacidá, desactiva\'l Bloquéu automáticu.</string>
     <string name="home_check_death_fix_xiaomi">Nes opciones de desendolcador, activa Depuración USB (Axustes de seguranza).</string>
+    <string name="home_check_death_fix_screen_off">Nos axustes de Tsuyu, activa \"%1$s\" y desactiva la optimización de batería pa Tsuyu.</string>
 </resources>

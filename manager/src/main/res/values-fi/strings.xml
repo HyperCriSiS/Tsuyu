@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Valitse Kehittäjäasetuksissa USB-oletusmääritykseksi Ei datansiirtoa.</string>
     <string name="home_check_death_fix_samsung">Poista Automaattinen esto käytöstä Asetusten kohdassa Turvallisuus ja yksityisyys.</string>
     <string name="home_check_death_fix_xiaomi">Ota Kehittäjäasetuksissa käyttöön USB-vianetsintä (Suojausasetukset).</string>
+    <string name="home_check_death_fix_screen_off">Ota Tsuyun asetuksissa käyttöön \"%1$s\" ja poista akun optimointi käytöstä Tsuyulta.</string>
 </resources>

@@ -363,4 +363,5 @@
     <string name="home_check_death_fix_usb_config">Dans les options pour les développeurs, réglez Configuration USB par défaut sur Aucun transfert de données.</string>
     <string name="home_check_death_fix_samsung">Dans Paramètres, sous Sécurité et confidentialité, désactivez le Blocage automatique.</string>
     <string name="home_check_death_fix_xiaomi">Dans les options pour les développeurs, activez Débogage USB (Paramètres de sécurité).</string>
+    <string name="home_check_death_fix_screen_off">Dans les paramètres de Tsuyu, activez « %1$s » et désactivez l\'optimisation de la batterie pour Tsuyu.</string>
 </resources>

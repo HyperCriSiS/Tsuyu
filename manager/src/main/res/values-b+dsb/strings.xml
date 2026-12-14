@@ -364,4 +364,5 @@
     <string name="home_check_death_fix_usb_config">Stajśo we wuwijaŕskich opcijach Standardnu USB-konfiguraciju na Žedno pśenosowanje datow.</string>
     <string name="home_check_death_fix_samsung">Wótšaltujśo w nastajenjach pód Wěstota a priwatnosć Awtomatiske blokěrowanje.</string>
     <string name="home_check_death_fix_xiaomi">Zašaltujśo we wuwijaŕskich opcijach USB-debugowanje (Wěstotne nastajenja).</string>
+    <string name="home_check_death_fix_screen_off">Zašaltujśo w nastajenjach Tsuyu „%1$s“ a wótšaltujśo optiměrowanje baterije za Tsuyu.</string>
 </resources>

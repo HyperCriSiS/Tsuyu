@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">ਵਿਕਾਸਕਾਰ ਵਿਕਲਪਾਂ ਵਿੱਚ ਪੂਰਵ-ਨਿਰਧਾਰਤ USB ਸੰਰੂਪਣ ਨੂੰ ਕੋਈ ਡਾਟਾ ਟ੍ਰਾਂਸਫ਼ਰ ਨਹੀਂ ਉੱਤੇ ਸੈੱਟ ਕਰੋ।</string>
     <string name="home_check_death_fix_samsung">ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸੁਰੱਖਿਆ ਅਤੇ ਪਰਦੇਦਾਰੀ ਹੇਠ ਆਟੋ ਬਲੌਕਰ ਬੰਦ ਕਰੋ।</string>
     <string name="home_check_death_fix_xiaomi">ਵਿਕਾਸਕਾਰ ਵਿਕਲਪਾਂ ਵਿੱਚ USB ਡੀਬੱਗਿੰਗ (ਸੁਰੱਖਿਆ ਸੈਟਿੰਗਾਂ) ਚਾਲੂ ਕਰੋ।</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu ਸੈਟਿੰਗਾਂ ਵਿੱਚ “%1$s” ਚਾਲੂ ਕਰੋ ਅਤੇ Tsuyu ਲਈ ਬੈਟਰੀ ਸੁਯੋਗਤਾ ਬੰਦ ਕਰੋ।</string>
 </resources>

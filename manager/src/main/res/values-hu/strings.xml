@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">A fejlesztői beállítások között állítsa az Alapértelmezett USB-konfigurációt Nincs adatátvitel értékre.</string>
     <string name="home_check_death_fix_samsung">A Beállításokban, a Biztonság és adatvédelem alatt kapcsolja ki az Automatikus blokkolót.</string>
     <string name="home_check_death_fix_xiaomi">A fejlesztői beállítások között kapcsolja be az USB-hibakeresés (Biztonsági beállítások) lehetőséget.</string>
+    <string name="home_check_death_fix_screen_off">A Tsuyu beállításaiban kapcsolja be a(z) „%1$s” lehetőséget, és kapcsolja ki az akkumulátoroptimalizálást a Tsuyu számára.</string>
 </resources>

@@ -363,4 +363,5 @@
     <string name="home_check_death_fix_usb_config">În Opțiuni pentru dezvoltatori, setează Configurația USB prestabilită la Fără transfer de date.</string>
     <string name="home_check_death_fix_samsung">În Setări, la Securitate și confidențialitate, dezactivează Blocare automată.</string>
     <string name="home_check_death_fix_xiaomi">În Opțiuni pentru dezvoltatori, activează Depanare USB (Setări de securitate).</string>
+    <string name="home_check_death_fix_screen_off">În setările Tsuyu, activează „%1$s” și dezactivează optimizarea bateriei pentru Tsuyu.</string>
 </resources>

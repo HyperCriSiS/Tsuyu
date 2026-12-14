@@ -361,4 +361,5 @@
     <string name="home_check_death_fix_usb_config">在开发者选项中,将“默认 USB 配置”设为“不进行数据传输”。</string>
     <string name="home_check_death_fix_samsung">在设置的“安全和隐私”中关闭“自动阻止程序”。</string>
     <string name="home_check_death_fix_xiaomi">在开发者选项中开启“USB 调试(安全设置)”。</string>
+    <string name="home_check_death_fix_screen_off">在 Tsuyu 设置中开启“%1$s”,并为 Tsuyu 关闭电池优化。</string>
 </resources>

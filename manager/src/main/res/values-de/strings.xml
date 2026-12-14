@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">In den Entwickleroptionen die Standard-USB-Konfiguration auf Keine Datenübertragung stellen.</string>
     <string name="home_check_death_fix_samsung">In den Einstellungen unter Sicherheit und Datenschutz den Auto-Blocker ausschalten.</string>
     <string name="home_check_death_fix_xiaomi">In den Entwickleroptionen USB-Debugging (Sicherheitseinstellungen) einschalten.</string>
+    <string name="home_check_death_fix_screen_off">In den Tsuyu-Einstellungen „%1$s“ einschalten und die Akkuoptimierung für Tsuyu ausschalten.</string>
 </resources>

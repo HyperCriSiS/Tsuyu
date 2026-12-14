@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">డెవలపర్ ఎంపికలలో ఆటోమేటిక్ USB కాన్ఫిగరేషన్‌ను డేటా బదిలీ లేదు అని సెట్ చేయండి.</string>
     <string name="home_check_death_fix_samsung">సెట్టింగ్‌లలో సెక్యూరిటీ మరియు గోప్యత కింద ఆటో బ్లాకర్‌ను ఆఫ్ చేయండి.</string>
     <string name="home_check_death_fix_xiaomi">డెవలపర్ ఎంపికలలో USB డీబగ్గింగ్ (సెక్యూరిటీ సెట్టింగ్‌లు) ఆన్ చేయండి.</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu సెట్టింగ్‌లలో “%1$s”ను ఆన్ చేసి, Tsuyu కోసం బ్యాటరీ ఆప్టిమైజేషన్‌ను ఆఫ్ చేయండి.</string>
 </resources>

@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">ڈویلپر کے اختیارات میں ڈیفالٹ USB کنفیگریشن کو کوئی ڈیٹا منتقلی نہیں پر سیٹ کریں۔</string>
     <string name="home_check_death_fix_samsung">ترتیبات میں سیکیورٹی اور رازداری کے تحت آٹو بلاکر بند کریں۔</string>
     <string name="home_check_death_fix_xiaomi">ڈویلپر کے اختیارات میں USB ڈیبگنگ (سیکیورٹی ترتیبات) آن کریں۔</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu کی ترتیبات میں “%1$s” آن کریں اور Tsuyu کے لیے بیٹری کی اصلاح بند کریں۔</string>
 </resources>

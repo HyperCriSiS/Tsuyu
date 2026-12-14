@@ -364,4 +364,5 @@
     <string name="home_check_death_fix_usb_config">В разделе «Для разработчиков» выберите для параметра «Конфигурация USB по умолчанию» значение «Без передачи данных».</string>
     <string name="home_check_death_fix_samsung">В настройках в разделе «Безопасность и конфиденциальность» отключите автоблокировку.</string>
     <string name="home_check_death_fix_xiaomi">В разделе «Для разработчиков» включите «Отладка по USB (настройки безопасности)».</string>
+    <string name="home_check_death_fix_screen_off">В настройках Tsuyu включите «%1$s» и отключите оптимизацию батареи для Tsuyu.</string>
 </resources>

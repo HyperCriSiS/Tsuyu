@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Στις Επιλογές προγραμματιστή, ορίστε την Προεπιλεγμένη διαμόρφωση USB σε Χωρίς μεταφορά δεδομένων.</string>
     <string name="home_check_death_fix_samsung">Στις Ρυθμίσεις, στην ενότητα Ασφάλεια και απόρρητο, απενεργοποιήστε τον Αυτόματο αποκλεισμό.</string>
     <string name="home_check_death_fix_xiaomi">Στις Επιλογές προγραμματιστή, ενεργοποιήστε τον Εντοπισμό σφαλμάτων USB (Ρυθμίσεις ασφαλείας).</string>
+    <string name="home_check_death_fix_screen_off">Στις ρυθμίσεις του Tsuyu, ενεργοποιήστε το «%1$s» και απενεργοποιήστε τη βελτιστοποίηση μπαταρίας για το Tsuyu.</string>
 </resources>

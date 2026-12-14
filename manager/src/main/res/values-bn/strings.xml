@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">ডেভেলপার বিকল্পে ডিফল্ট USB কনফিগারেশন হিসেবে কোনও ডেটা ট্রান্সফার নয় বেছে নিন।</string>
     <string name="home_check_death_fix_samsung">সেটিংসে নিরাপত্তা এবং গোপনীয়তার অধীনে অটো ব্লকার বন্ধ করুন।</string>
     <string name="home_check_death_fix_xiaomi">ডেভেলপার বিকল্পে USB ডিবাগিং (নিরাপত্তা সেটিংস) চালু করুন।</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu-র সেটিংসে \"%1$s\" চালু করুন এবং Tsuyu-র জন্য ব্যাটারি অপ্টিমাইজেশন বন্ধ করুন।</string>
 </resources>

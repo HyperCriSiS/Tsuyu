@@ -364,4 +364,5 @@
     <string name="home_check_death_fix_usb_config">V možnostih za razvijalce nastavite Privzeto konfiguracijo USB na Brez prenosa podatkov.</string>
     <string name="home_check_death_fix_samsung">V nastavitvah v razdelku Varnost in zasebnost izklopite Samodejno blokiranje.</string>
     <string name="home_check_death_fix_xiaomi">V možnostih za razvijalce vklopite Odpravljanje napak prek USB (Varnostne nastavitve).</string>
+    <string name="home_check_death_fix_screen_off">V nastavitvah Tsuyu vklopite »%1$s« in izklopite optimizacijo baterije za Tsuyu.</string>
 </resources>

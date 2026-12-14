@@ -364,4 +364,5 @@
     <string name="home_check_death_fix_usb_config">V Možnostech pro vývojáře nastavte Výchozí konfiguraci USB na Žádný přenos dat.</string>
     <string name="home_check_death_fix_samsung">V Nastavení v části Zabezpečení a soukromí vypněte Automatické blokování.</string>
     <string name="home_check_death_fix_xiaomi">V Možnostech pro vývojáře zapněte Ladění přes USB (Nastavení zabezpečení).</string>
+    <string name="home_check_death_fix_screen_off">V nastavení Tsuyu zapněte „%1$s“ a vypněte optimalizaci baterie pro Tsuyu.</string>
 </resources>

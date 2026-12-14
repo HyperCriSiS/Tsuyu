@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Stel Verstek-USB-opstelling onder Ontwikkelaaropsies op Geen dataoordrag.</string>
     <string name="home_check_death_fix_samsung">Skakel Auto Blocker af in Instellings onder Sekuriteit en privaatheid.</string>
     <string name="home_check_death_fix_xiaomi">Skakel USB-ontfouting (Sekuriteitinstellings) aan onder Ontwikkelaaropsies.</string>
+    <string name="home_check_death_fix_screen_off">Skakel \"%1$s\" in Tsuyu se instellings aan en skakel batteryoptimering vir Tsuyu af.</string>
 </resources>

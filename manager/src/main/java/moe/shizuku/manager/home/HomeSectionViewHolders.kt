@@ -122,7 +122,8 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
 
         setHeader(R.string.home_check_title)
         DeathCause.last()?.let { cause ->
-            addRow(Mark.WARN, context.getString(cause.title), cause.fix(Build.MANUFACTURER)?.let(context::getString))
+            addRow(Mark.WARN, context.getString(cause.title), cause.fix(Build.MANUFACTURER, Build.VERSION.SDK_INT)
+                ?.let { context.getString(it, context.getString(R.string.settings_keep_wireless_debugging)) })
         }
         if (StartActions.isRootPreferred()) {
             addRow(Mark.DONE, context.getString(R.string.home_check_root))

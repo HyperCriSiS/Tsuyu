@@ -364,4 +364,5 @@
     <string name="home_check_death_fix_usb_config">У параметрах розробника встановіть для параметра «Конфігурація USB за умовчанням» значення «Без передавання даних».</string>
     <string name="home_check_death_fix_samsung">У налаштуваннях у розділі «Безпека й конфіденційність» вимкніть автоблокування.</string>
     <string name="home_check_death_fix_xiaomi">У параметрах розробника ввімкніть «Налагодження USB (налаштування безпеки)».</string>
+    <string name="home_check_death_fix_screen_off">У налаштуваннях Tsuyu ввімкніть «%1$s» і вимкніть оптимізацію заряду акумулятора для Tsuyu.</string>
 </resources>

@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Stel by Ûntwikkelaarsopsjes Standert USB-konfiguraasje yn op Gjin gegevensoerdracht.</string>
     <string name="home_check_death_fix_samsung">Skeakelje yn Ynstellingen ûnder Befeiliging en privacy Auto Blocker út.</string>
     <string name="home_check_death_fix_xiaomi">Skeakelje by Ûntwikkelaarsopsjes USB-debugging (Befeiligingsynstellingen) yn.</string>
+    <string name="home_check_death_fix_screen_off">Skeakelje yn de ynstellingen fan Tsuyu “%1$s” yn en skeakelje batterijoptimalisaasje foar Tsuyu út.</string>
 </resources>

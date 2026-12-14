@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">در گزینه‌های برنامه‌نویس، پیکربندی پیش‌فرض USB را روی بدون انتقال داده بگذارید.</string>
     <string name="home_check_death_fix_samsung">در تنظیمات، در بخش امنیت و حریم خصوصی، مسدودکننده خودکار را خاموش کنید.</string>
     <string name="home_check_death_fix_xiaomi">در گزینه‌های برنامه‌نویس، اشکال‌زدایی USB (تنظیمات امنیتی) را روشن کنید.</string>
+    <string name="home_check_death_fix_screen_off">در تنظیمات Tsuyu، «%1$s» را روشن و بهینه‌سازی باتری را برای Tsuyu خاموش کنید.</string>
 </resources>

@@ -363,4 +363,5 @@
     <string name="home_check_death_fix_usb_config">באפשרויות מפתחים, יש להגדיר את תצורת ברירת המחדל של USB ללא העברת נתונים.</string>
     <string name="home_check_death_fix_samsung">בהגדרות, תחת אבטחה ופרטיות, יש לכבות את החסימה האוטומטית.</string>
     <string name="home_check_death_fix_xiaomi">באפשרויות מפתחים, יש להפעיל את ניפוי באגים ב-USB (הגדרות אבטחה).</string>
+    <string name="home_check_death_fix_screen_off">בהגדרות Tsuyu, יש להפעיל את \"%1$s\" ולכבות את אופטימיזציית הסוללה עבור Tsuyu.</string>
 </resources>

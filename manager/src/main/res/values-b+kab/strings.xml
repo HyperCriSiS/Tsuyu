@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Deg Iɣewwaren n uneflay, sbadu Tawila USB tamezwert ɣer Ulac asiweḍ n yisefka.</string>
     <string name="home_check_death_fix_samsung">Deg Iɣewwaren, ddaw Taɣellist d tbaḍnit, sens Asewḥel awurman.</string>
     <string name="home_check_death_fix_xiaomi">Deg Iɣewwaren n uneflay, rmed Asefsad USB (Iɣewwaren n tɣellist).</string>
+    <string name="home_check_death_fix_screen_off">Deg yiɣewwaren n Tsuyu, rmed \"%1$s\" syen sens asefrek n uẓru i Tsuyu.</string>
 </resources>

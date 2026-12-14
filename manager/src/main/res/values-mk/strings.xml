@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Во Опции за програмери, поставете Стандардна USB-конфигурација на Без пренос на податоци.</string>
     <string name="home_check_death_fix_samsung">Во Поставки, под Безбедност и приватност, исклучете го Автоматското блокирање.</string>
     <string name="home_check_death_fix_xiaomi">Во Опции за програмери, вклучете Отстранување грешки преку USB (Безбедносни поставки).</string>
+    <string name="home_check_death_fix_screen_off">Во поставките на Tsuyu, вклучете „%1$s“ и исклучете ја оптимизацијата на батеријата за Tsuyu.</string>
 </resources>

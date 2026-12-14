@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Хөгжүүлэгчийн сонголтууд дотор Өгөгдмөл USB тохиргоог Өгөгдөл дамжуулахгүй болгоно уу.</string>
     <string name="home_check_death_fix_samsung">Тохиргооны Аюулгүй байдал ба нууцлал хэсэгт Автомат хориглогчийг унтраана уу.</string>
     <string name="home_check_death_fix_xiaomi">Хөгжүүлэгчийн сонголтууд дотор USB дебаг (Аюулгүй байдлын тохиргоо)-г асаана уу.</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu-гийн тохиргоонд \"%1$s\"-г асааж, Tsuyu-д батарейн оновчлолыг унтраана уу.</string>
 </resources>

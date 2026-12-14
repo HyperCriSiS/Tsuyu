@@ -8,6 +8,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import moe.shizuku.manager.R
+import moe.shizuku.manager.service.WatchdogService
 
 /**
  * Why a server started with adb likely died: the system restarts or stops adbd, and the server goes with it.
@@ -18,9 +19,12 @@ enum class DeathCause(val title: Int) {
     USB_CHANGED(R.string.home_check_death_usb_changed),
     SCREEN_OFF(R.string.home_check_death_screen_off);
 
-    /** The one setting to change on this device, or null when the title says it all. */
-    fun fix(manufacturer: String): Int? = when {
-        manufacturer.equals("samsung", true) -> R.string.home_check_death_fix_samsung
+    /** The one thing to change on this device, or null when the title says it all. */
+    fun fix(manufacturer: String, sdk: Int): Int? = when {
+        // The screen does not touch USB, so this is about wireless debugging and the background.
+        this == SCREEN_OFF -> R.string.home_check_death_fix_screen_off
+        // Auto Blocker came with One UI 6 (Android 14).
+        manufacturer.equals("samsung", true) && sdk >= 34 -> R.string.home_check_death_fix_samsung
         this == USB_DEBUGGING_OFF -> null
         manufacturer.lowercase() in XIAOMI -> R.string.home_check_death_fix_xiaomi
         else -> R.string.home_check_death_fix_usb_config
@@ -35,9 +39,14 @@ enum class DeathCause(val title: Int) {
         // Uptime of the last event, or a value far in the past. Only known while the app process lives.
         @Volatile private var usbChangedAt = Long.MIN_VALUE / 2
         @Volatile private var screenOffAt = Long.MIN_VALUE / 2
+        @Volatile private var watchedSince = Long.MAX_VALUE / 2
 
-        fun detect(adb: Boolean, adbEnabled: Boolean, now: Long, usbChangedAt: Long, screenOffAt: Long): DeathCause? = when {
-            !adb -> null
+        /**
+         * [watched] is whether the app process was kept alive up to the death. A cached process gets its
+         * broadcasts and the binder death late and together, which would look like a cause.
+         */
+        fun detect(adb: Boolean, watched: Boolean, adbEnabled: Boolean, now: Long, usbChangedAt: Long, screenOffAt: Long): DeathCause? = when {
+            !adb || !watched -> null
             !adbEnabled -> USB_DEBUGGING_OFF
             now - usbChangedAt in 0..WINDOW_MS -> USB_CHANGED
             now - screenOffAt in 0..WINDOW_MS -> SCREEN_OFF
@@ -46,6 +55,7 @@ enum class DeathCause(val title: Int) {
 
         /** Notes screen off and USB changes from now on. */
         fun watch(context: Context) {
+            watchedSince = SystemClock.elapsedRealtime()
             val receiver = object : BroadcastReceiver() {
                 override fun onReceive(context: Context, intent: Intent) {
                     val now = SystemClock.elapsedRealtime()
@@ -60,14 +70,23 @@ enum class DeathCause(val title: Int) {
             )
         }
 
-        fun now(context: Context, adb: Boolean): DeathCause? = detect(
-            adb,
-            Settings.Global.getInt(context.contentResolver, Settings.Global.ADB_ENABLED, 0) == 1,
-            SystemClock.elapsedRealtime(), usbChangedAt, screenOffAt,
-        )
+        fun now(context: Context, adb: Boolean): DeathCause? {
+            val now = SystemClock.elapsedRealtime()
+            return detect(
+                adb,
+                // Only the watchdog keeps the process alive, and a death right after its start is old news.
+                WatchdogService.isRunning() && now - watchedSince > WINDOW_MS,
+                // Wireless debugging alone leaves adb_enabled at 0, and Android 17 hides it (always "on" here).
+                SettingsHelper.isAdbEnabled(context) || Settings.Global.getInt(context.contentResolver, "adb_wifi_enabled", 0) == 1,
+                now, usbChangedAt, screenOffAt,
+            )
+        }
 
-        /** The cause of the last crash, unless the server started or the device rebooted since. */
-        fun last(): DeathCause? = ActivityLog.entries().lastOrNull {
+        /**
+         * The cause of the last crash, unless the server started or the device rebooted since.
+         * With the log off no start is recorded, so an old crash entry says nothing.
+         */
+        fun last(): DeathCause? = if (!ActivityLog.isEnabled() || ShizukuStateMachine.isRunning()) null else ActivityLog.entries().lastOrNull {
             it.event == ActivityLog.Event.SERVICE_CRASHED || it.event == ActivityLog.Event.SERVICE_STARTED ||
                 it.event == ActivityLog.Event.SERVICE_STOPPED || it.event == ActivityLog.Event.DEVICE_BOOT
         }?.takeIf { it.event == ActivityLog.Event.SERVICE_CRASHED }?.let { of(it.detail) }

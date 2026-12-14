@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Developer seçimlərində Defolt USB konfiqurasiyasını Data ötürülməsi yoxdur olaraq təyin edin.</string>
     <string name="home_check_death_fix_samsung">Ayarlarda Təhlükəsizlik və məxfilik bölməsində Avtomatik bloklayıcını söndürün.</string>
     <string name="home_check_death_fix_xiaomi">Developer seçimlərində USB sazlaması (Təhlükəsizlik ayarları) seçimini aktiv edin.</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu ayarlarında \"%1$s\" seçimini aktiv edin və Tsuyu üçün batareya optimallaşdırmasını söndürün.</string>
 </resources>

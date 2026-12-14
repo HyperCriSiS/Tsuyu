@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">დეველოპერის პარამეტრებში USB-ის ნაგულისხმევი კონფიგურაცია დააყენეთ მნიშვნელობაზე მონაცემთა გადაცემის გარეშე.</string>
     <string name="home_check_death_fix_samsung">პარამეტრებში, განყოფილებაში უსაფრთხოება და კონფიდენციალურობა, გამორთეთ ავტომატური ბლოკირება.</string>
     <string name="home_check_death_fix_xiaomi">დეველოპერის პარამეტრებში ჩართეთ USB გამართვა (უსაფრთხოების პარამეტრები).</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu-ს პარამეტრებში ჩართეთ „%1$s“ და გამორთეთ ბატარეის ოპტიმიზაცია Tsuyu-სთვის.</string>
 </resources>

@@ -362,4 +362,5 @@
     <string name="home_check_death_fix_usb_config">Pa Opciones para desarrolladores, tacha\' Sin transferencia de datos pa Configuración de USB predeterminada.</string>
     <string name="home_check_death_fix_samsung">Pa Ajustes, pa Seguridad y privacidad, tachupu\' ri Bloqueo automático.</string>
     <string name="home_check_death_fix_xiaomi">Pa Opciones para desarrolladores, tatzija\' ri Depuración por USB (Ajustes de seguridad).</string>
+    <string name="home_check_death_fix_screen_off">Pa ri runuk\'ulem Tsuyu, tatzija\' «%1$s» chuqa\' tachupu\' ri optimización de batería richin Tsuyu.</string>
 </resources>

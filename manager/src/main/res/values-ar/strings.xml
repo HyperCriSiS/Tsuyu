@@ -366,4 +366,5 @@
     <string name="home_check_death_fix_usb_config">في خيارات المطور، اضبط إعداد USB التلقائي على بدون نقل بيانات.</string>
     <string name="home_check_death_fix_samsung">في الإعدادات، ضمن الأمان والخصوصية، أوقف الحظر التلقائي.</string>
     <string name="home_check_death_fix_xiaomi">في خيارات المطور، فعّل تصحيح أخطاء USB (إعدادات الأمان).</string>
+    <string name="home_check_death_fix_screen_off">في إعدادات Tsuyu، فعّل «%1$s» وأوقف تحسين البطارية لـ Tsuyu.</string>
 </resources>
