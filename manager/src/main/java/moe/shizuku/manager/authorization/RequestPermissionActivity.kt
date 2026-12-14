@@ -4,6 +4,7 @@ import moe.shizuku.manager.utils.ActivityLog
 import android.app.Dialog
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.widget.TextView
@@ -25,6 +26,21 @@ import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
+
+private const val MAX_LABEL_LENGTH = 64
+private const val BIDI_CONTROLS = "\u061C\u200E\u200F\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2068\u2069"
+private val WHITESPACE = Regex("[\\s\\p{Z}]+")
+
+/** Makes an app label safe to show: it comes from the requesting app and may try to spoof the dialog. */
+internal fun sanitizeLabel(label: CharSequence): String {
+    val clean = label
+        .filterNot { it in BIDI_CONTROLS || (it.isISOControl() && !it.isWhitespace()) }
+        .replace(WHITESPACE, " ")
+        .trim()
+    if (clean.length <= MAX_LABEL_LENGTH) return clean
+    val cut = if (clean[MAX_LABEL_LENGTH - 1].isHighSurrogate()) MAX_LABEL_LENGTH - 1 else MAX_LABEL_LENGTH
+    return clean.take(cut).trimEnd() + "\u2026"
+}
 
 class RequestPermissionActivity : AppActivity() {
 
@@ -101,20 +117,20 @@ class RequestPermissionActivity : AppActivity() {
         }
 
         val label = try {
-            ai.loadLabel(packageManager)
+            sanitizeLabel(ai.loadLabel(packageManager))
         } catch (e: Exception) {
-            ai.packageName
-        }
+            ""
+        }.ifEmpty { ai.packageName }
 
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
             button1.setOnClickListener {
                 setResult(uid, pid, requestCode, allowed = true, onetime = false)
-                ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, label.toString())
+                ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, label)
                 dialog.dismiss()
             }
             button3.setOnClickListener {
                 setResult(uid, pid, requestCode, allowed = false, onetime = true)
-                ActivityLog.add(ActivityLog.Event.REQUEST_DENIED, label.toString())
+                ActivityLog.add(ActivityLog.Event.REQUEST_DENIED, label)
                 dialog.dismiss()
             }
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
@@ -127,6 +143,9 @@ class RequestPermissionActivity : AppActivity() {
                 .setOnDismissListener { finish() }
                 .create()
         dialog.setCanceledOnTouchOutside(false)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            dialog.window?.setHideOverlayWindows(true)
+        }
         dialog.show()
     }
 }
