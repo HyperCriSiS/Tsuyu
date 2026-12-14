@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Последний автоматический запуск не удался, %1$s</string>
     <string name="home_check_last_start_waiting">Автоматический запуск ждёт Wi-Fi</string>
     <string name="button_open">Открыть</string>
+    <string name="button_allow">Разрешить</string>
+    <string name="home_check_local_network">Доступ к локальной сети отключен</string>
+    <string name="home_check_local_network_summary">Без него Android запрашивает подтверждение при каждом запуске Tsuyu после перезагрузки.</string>
     <string name="button_pair">Подключить</string>
     <string name="button_command">Команда</string>
     <string name="home_other_title">Другие способы запуска</string>

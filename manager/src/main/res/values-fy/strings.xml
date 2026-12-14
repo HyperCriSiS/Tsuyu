@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Lêste automatyske start mislearre, %1$s</string>
     <string name="home_check_last_start_waiting">Automatysk starte wachtet op wifi</string>
     <string name="button_open">Iepenje</string>
+    <string name="button_allow">Tastean</string>
+    <string name="home_check_local_network">Tagong ta it lokale netwurk is út</string>
+    <string name="home_check_local_network_summary">Sûnder dizze tagong freget Android elke kear om befêstiging as Tsuyu nei in werstart start.</string>
     <string name="button_pair">Keppelje</string>
     <string name="button_command">Kommando</string>
     <string name="home_other_title">Oare manieren om te starten</string>

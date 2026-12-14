@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Le dernier démarrage automatique a échoué, %1$s</string>
     <string name="home_check_last_start_waiting">Le démarrage automatique attend le Wi-Fi</string>
     <string name="button_open">Ouvrir</string>
+    <string name="button_allow">Autoriser</string>
+    <string name="home_check_local_network">L\'accès au réseau local est désactivé</string>
+    <string name="home_check_local_network_summary">Sans cet accès, Android demande une confirmation chaque fois que Tsuyu démarre après un redémarrage.</string>
     <string name="button_pair">Associer</string>
     <string name="button_command">Commande</string>
     <string name="home_other_title">Autres façons de démarrer</string>

@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">చివరి ఆటోమేటిక్ ప్రారంభం విఫలమైంది, %1$s</string>
     <string name="home_check_last_start_waiting">ఆటోమేటిక్ ప్రారంభం Wi-Fi కోసం వేచి ఉంది</string>
     <string name="button_open">తెరువు</string>
+    <string name="button_allow">అనుమతించు</string>
+    <string name="home_check_local_network">స్థానిక నెట్‌వర్క్ యాక్సెస్ ఆఫ్‌లో ఉంది</string>
+    <string name="home_check_local_network_summary">ఇది లేకుండా, రీస్టార్ట్ తర్వాత Tsuyu ప్రారంభమైన ప్రతిసారీ Android నిర్ధారణ అడుగుతుంది.</string>
     <string name="button_pair">జత చేయి</string>
     <string name="button_command">కమాండ్</string>
     <string name="home_other_title">ప్రారంభించడానికి ఇతర మార్గాలు</string>

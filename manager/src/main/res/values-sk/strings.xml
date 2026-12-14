@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Posledné automatické spustenie zlyhalo, %1$s</string>
     <string name="home_check_last_start_waiting">Automatické spustenie čaká na Wi-Fi</string>
     <string name="button_open">Otvoriť</string>
+    <string name="button_allow">Povoliť</string>
+    <string name="home_check_local_network">Prístup k miestnej sieti je vypnutý</string>
+    <string name="home_check_local_network_summary">Bez neho Android pri každom spustení Tsuyu po reštarte žiada o potvrdenie.</string>
     <string name="button_pair">Spárovať</string>
     <string name="button_command">Príkaz</string>
     <string name="home_other_title">Iné spôsoby spustenia</string>

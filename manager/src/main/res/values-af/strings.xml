@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Laaste outomatiese begin het misluk, %1$s</string>
     <string name="home_check_last_start_waiting">Outomatiese begin wag vir Wi-Fi</string>
     <string name="button_open">Maak oop</string>
+    <string name="button_allow">Toestaan</string>
+    <string name="home_check_local_network">Toegang tot plaaslike netwerk is af</string>
+    <string name="home_check_local_network_summary">Daarsonder vra Android elke keer bevestiging wanneer Tsuyu ná \'n herbegin begin.</string>
     <string name="button_pair">Koppel</string>
     <string name="button_command">Opdrag</string>
     <string name="home_other_title">Ander maniere om te begin</string>

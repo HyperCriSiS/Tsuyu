@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Сүүлийн автомат эхлүүлэлт амжилтгүй болсон, %1$s</string>
     <string name="home_check_last_start_waiting">Автомат эхлүүлэлт Wi-Fi хүлээж байна</string>
     <string name="button_open">Нээх</string>
+    <string name="button_allow">Зөвшөөрөх</string>
+    <string name="home_check_local_network">Дотоод сүлжээний хандалт унтраалттай байна</string>
+    <string name="home_check_local_network_summary">Үүнгүйгээр дахин асаасны дараа Tsuyu эхлэх бүрд Android баталгаажуулалт асууна.</string>
     <string name="button_pair">Хослуулах</string>
     <string name="button_command">Тушаал</string>
     <string name="home_other_title">Эхлүүлэх бусад арга</string>

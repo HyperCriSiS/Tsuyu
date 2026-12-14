@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">শেষবার নিজে থেকে চালু হওয়া ব্যর্থ হয়েছিল, %1$s</string>
     <string name="home_check_last_start_waiting">নিজে থেকে চালু হওয়া Wi-Fi-র অপেক্ষায় আছে</string>
     <string name="button_open">খুলুন</string>
+    <string name="button_allow">অনুমতি দিন</string>
+    <string name="home_check_local_network">স্থানীয় নেটওয়ার্ক অ্যাক্সেস বন্ধ আছে</string>
+    <string name="home_check_local_network_summary">এটি ছাড়া রিস্টার্টের পরে Tsuyu চালু হলে প্রতিবার Android নিশ্চিতকরণ চায়।</string>
     <string name="button_pair">পেয়ার করুন</string>
     <string name="button_command">কমান্ড</string>
     <string name="home_other_title">চালু করার অন্য উপায়</string>

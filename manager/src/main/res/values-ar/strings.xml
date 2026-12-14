@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">تعذّر آخر تشغيل تلقائي، %1$s</string>
     <string name="home_check_last_start_waiting">التشغيل التلقائي في انتظار Wi-Fi</string>
     <string name="button_open">فتح</string>
+    <string name="button_allow">سماح</string>
+    <string name="home_check_local_network">الوصول إلى الشبكة المحلية متوقف</string>
+    <string name="home_check_local_network_summary">بدونه يطلب Android التأكيد في كل مرة يبدأ فيها Tsuyu بعد إعادة التشغيل.</string>
     <string name="button_pair">إقران</string>
     <string name="button_command">الأمر</string>
     <string name="home_other_title">طرق أخرى للتشغيل</string>

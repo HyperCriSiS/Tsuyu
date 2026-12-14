@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Senaste automatiska starten misslyckades, %1$s</string>
     <string name="home_check_last_start_waiting">Automatisk start väntar på Wi-Fi</string>
     <string name="button_open">Öppna</string>
+    <string name="button_allow">Tillåt</string>
+    <string name="home_check_local_network">Åtkomst till lokalt nätverk är av</string>
+    <string name="home_check_local_network_summary">Utan den ber Android om bekräftelse varje gång Tsuyu startar efter en omstart.</string>
     <string name="button_pair">Parkoppla</string>
     <string name="button_command">Kommando</string>
     <string name="home_other_title">Andra sätt att starta</string>

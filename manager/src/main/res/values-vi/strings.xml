@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Lần tự động khởi động gần nhất không thành công, %1$s</string>
     <string name="home_check_last_start_waiting">Tự động khởi động đang chờ Wi-Fi</string>
     <string name="button_open">Mở</string>
+    <string name="button_allow">Cho phép</string>
+    <string name="home_check_local_network">Quyền truy cập mạng cục bộ đang tắt</string>
+    <string name="home_check_local_network_summary">Nếu không có quyền này, Android sẽ yêu cầu xác nhận mỗi khi Tsuyu khởi động sau khi khởi động lại.</string>
     <string name="button_pair">Ghép nối</string>
     <string name="button_command">Lệnh</string>
     <string name="home_other_title">Các cách khởi động khác</string>

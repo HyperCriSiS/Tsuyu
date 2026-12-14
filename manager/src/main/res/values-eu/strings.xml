@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Azken hasiera automatikoak huts egin zuen, %1$s</string>
     <string name="home_check_last_start_waiting">Hasiera automatikoa Wi-Firen zain dago</string>
     <string name="button_open">Ireki</string>
+    <string name="button_allow">Baimendu</string>
+    <string name="home_check_local_network">Sare lokalerako sarbidea desaktibatuta dago</string>
+    <string name="home_check_local_network_summary">Hura gabe, Android-ek berrespena eskatzen du Tsuyu berrabiarazi ondoren abiarazten den bakoitzean.</string>
     <string name="button_pair">Parekatu</string>
     <string name="button_command">Komandoa</string>
     <string name="home_other_title">Hasteko beste modu batzuk</string>

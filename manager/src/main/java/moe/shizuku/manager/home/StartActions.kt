@@ -1,7 +1,9 @@
 package moe.shizuku.manager.home
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
@@ -31,6 +33,14 @@ object StartActions {
             EnvironmentUtils.getAdbTcpPort() > 0
 
     /** Root unless the user started with adb before on a device that supports wireless debugging. */
+    /**
+     * Android 17 shows a prompt for every local network search without this permission, so a start
+     * after a reboot would wait for the user. Not needed with root.
+     */
+    fun isLocalNetworkMissing(context: Context): Boolean =
+        Build.VERSION.SDK_INT >= 37 && !isRootPreferred() && isWirelessSupported() &&
+            context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
+
     fun isRootPreferred(): Boolean =
         EnvironmentUtils.isRooted() &&
             (ShizukuSettings.getLastLaunchMode() != ShizukuSettings.LaunchMethod.ADB || !isWirelessSupported())

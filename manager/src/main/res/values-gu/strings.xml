@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">છેલ્લું આપમેળે શરૂ કરવું નિષ્ફળ ગયું, %1$s</string>
     <string name="home_check_last_start_waiting">આપમેળે શરૂ કરવું Wi-Fi ની રાહ જુએ છે</string>
     <string name="button_open">ખોલો</string>
+    <string name="button_allow">મંજૂરી આપો</string>
+    <string name="home_check_local_network">સ્થાનિક નેટવર્ક ઍક્સેસ બંધ છે</string>
+    <string name="home_check_local_network_summary">તેના વિના, રીસ્ટાર્ટ પછી Tsuyu શરૂ થાય ત્યારે દર વખતે Android પુષ્ટિ માંગે છે.</string>
     <string name="button_pair">જોડો</string>
     <string name="button_command">આદેશ</string>
     <string name="home_other_title">શરૂ કરવાની અન્ય રીતો</string>

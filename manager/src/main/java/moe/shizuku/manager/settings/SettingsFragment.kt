@@ -38,6 +38,7 @@ import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.CancellableContinuation
 import moe.shizuku.manager.R
+import moe.shizuku.manager.home.HomeActivity
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.*
 import moe.shizuku.manager.adb.AdbStarter
@@ -134,6 +135,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                                 if (result) {
                                     ShizukuSettings.setStartOnBoot(context, newValue)
                                     isChecked = ShizukuSettings.getStartOnBoot(context)
+                                    if (newValue) (activity as? HomeActivity)?.requestLocalNetwork()
                                 }
                             }
                         }

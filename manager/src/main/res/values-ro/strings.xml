@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Ultima pornire automată a eșuat, %1$s</string>
     <string name="home_check_last_start_waiting">Pornirea automată așteaptă Wi-Fi</string>
     <string name="button_open">Deschide</string>
+    <string name="button_allow">Permite</string>
+    <string name="home_check_local_network">Accesul la rețeaua locală este dezactivat</string>
+    <string name="home_check_local_network_summary">Fără el, Android cere confirmarea de fiecare dată când Tsuyu pornește după o repornire.</string>
     <string name="button_pair">Asociază</string>
     <string name="button_command">Comandă</string>
     <string name="home_other_title">Alte moduri de pornire</string>

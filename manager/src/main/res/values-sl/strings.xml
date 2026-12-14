@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Zadnji samodejni zagon ni uspel, %1$s</string>
     <string name="home_check_last_start_waiting">Samodejni zagon čaka na Wi-Fi</string>
     <string name="button_open">Odpri</string>
+    <string name="button_allow">Dovoli</string>
+    <string name="home_check_local_network">Dostop do lokalnega omrežja je izklopljen</string>
+    <string name="home_check_local_network_summary">Brez njega Android vsakič zahteva potrditev, ko se Tsuyu zažene po vnovičnem zagonu.</string>
     <string name="button_pair">Seznani</string>
     <string name="button_command">Ukaz</string>
     <string name="home_other_title">Drugi načini zagona</string>

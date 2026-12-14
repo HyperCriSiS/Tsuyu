@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Theip ar an tosú uathoibríoch is déanaí, %1$s</string>
     <string name="home_check_last_start_waiting">Tá an tosú uathoibríoch ag fanacht le Wi-Fi</string>
     <string name="button_open">Oscail</string>
+    <string name="button_allow">Ceadaigh</string>
+    <string name="home_check_local_network">Tá rochtain ar an líonra áitiúil múchta</string>
+    <string name="home_check_local_network_summary">Gan í, iarrann Android dearbhú gach uair a thosaíonn Tsuyu tar éis atosú.</string>
     <string name="button_pair">Péireáil</string>
     <string name="button_command">Ordú</string>
     <string name="home_other_title">Bealaí eile le tosú</string>

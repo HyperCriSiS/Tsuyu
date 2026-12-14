@@ -28,6 +28,7 @@ import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.EnvironmentUtils
+import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 
@@ -127,6 +128,10 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
                 if (isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
                 else addRow(Mark.WARN, context.getString(R.string.home_check_no_wifi), context.getString(R.string.home_check_no_wifi_summary))
             }
+        }
+        if (ShizukuSettings.getStartOnBoot(context) && StartActions.isLocalNetworkMissing(context)) {
+            addRow(Mark.WARN, context.getString(R.string.home_check_local_network), context.getString(R.string.home_check_local_network_summary),
+                button = R.string.button_allow) { it.context.asActivity<HomeActivity>().requestLocalNetwork() }
         }
         val last = BootLog.entries().lastOrNull()
         when (last?.event) {

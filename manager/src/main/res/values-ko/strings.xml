@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">마지막 자동 시작 실패, %1$s</string>
     <string name="home_check_last_start_waiting">자동 시작이 Wi-Fi를 기다리는 중</string>
     <string name="button_open">열기</string>
+    <string name="button_allow">허용</string>
+    <string name="home_check_local_network">로컬 네트워크 액세스가 꺼져 있음</string>
+    <string name="home_check_local_network_summary">허용하지 않으면 재부팅 후 Tsuyu가 시작될 때마다 Android가 확인을 요청합니다.</string>
     <string name="button_pair">페어링</string>
     <string name="button_command">명령어</string>
     <string name="home_other_title">다른 시작 방법</string>

@@ -340,6 +340,9 @@
     <string name="home_check_last_start_failed">Last automatic start failed, %1$s</string>
     <string name="home_check_last_start_waiting">Automatic start is waiting for Wi-Fi</string>
     <string name="button_open">Open</string>
+    <string name="button_allow">Allow</string>
+    <string name="home_check_local_network">Local network access is off</string>
+    <string name="home_check_local_network_summary">Without it, Android asks for confirmation each time Tsuyu starts after a reboot.</string>
     <string name="button_pair">Pair</string>
     <string name="button_command">Command</string>
     <string name="home_other_title">Other ways to start</string>
