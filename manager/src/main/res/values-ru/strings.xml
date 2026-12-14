@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Действие при загрузке</string>
     <string name="settings_boot_mode_start">Запустить Tsuyu</string>
     <string name="settings_boot_mode_prepare">Только открыть порт TCP</string>
+    <string name="settings_start_on_app">Запуск при открытии выбранного приложения</string>
+    <string name="settings_start_on_app_summary">Запускает Tsuyu в фоне, когда открывается одно из выбранных приложений. Требуются Watchdog и доступ к данным об использовании</string>
+    <string name="settings_start_on_app_apps">Приложения, запускающие Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu не удалось самостоятельно получить доступ к данным об использовании. Разрешите его в настройках системы.</string>
     <string name="settings_keep_wireless_debugging_summary">Отладка по Wi-Fi остаётся включённой после запуска Tsuyu. Ранее подключённые компьютеры в той же сети смогут подключаться к ADB, поэтому используйте это только в доверенных сетях</string>
     <string name="settings_auto_disable_usb_debugging">Автоматически отключать отладку по USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Отключать отладку по USB, когда Tsuyu останавливается</string>

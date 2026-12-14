@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">การดำเนินการเมื่อเปิดเครื่อง</string>
     <string name="settings_boot_mode_start">เริ่ม Tsuyu</string>
     <string name="settings_boot_mode_prepare">เปิดเฉพาะพอร์ต TCP</string>
+    <string name="settings_start_on_app">เริ่มเมื่อเปิดแอปที่เลือก</string>
+    <string name="settings_start_on_app_summary">เริ่ม Tsuyu ในเบื้องหลังเมื่อเปิดแอปใดแอปหนึ่งที่เลือก ต้องใช้ Watchdog และสิทธิ์เข้าถึงข้อมูลการใช้งาน</string>
+    <string name="settings_start_on_app_apps">แอปที่เริ่ม Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu ให้สิทธิ์เข้าถึงข้อมูลการใช้งานแก่ตัวเองไม่ได้ โปรดอนุญาตในการตั้งค่าระบบ</string>
     <string name="settings_keep_wireless_debugging_summary">เปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายค้างไว้หลังเริ่ม Tsuyu คอมพิวเตอร์ที่เคยจับคู่ไว้ในเครือข่ายเดียวกันจะเชื่อมต่อ ADB ได้ จึงควรใช้เฉพาะในเครือข่ายที่เชื่อถือได้</string>
     <string name="settings_auto_disable_usb_debugging">ปิดการแก้ไขข้อบกพร่องผ่าน USB โดยอัตโนมัติ</string>
     <string name="settings_auto_disable_usb_debugging_summary">ปิดการแก้ไขข้อบกพร่องผ่าน USB เมื่อ Tsuyu หยุดทำงาน</string>

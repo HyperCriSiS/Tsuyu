@@ -182,6 +182,10 @@
     <string name="settings_boot_mode">Action on boot</string>
     <string name="settings_boot_mode_start">Start Tsuyu</string>
     <string name="settings_boot_mode_prepare">Only open the TCP port</string>
+    <string name="settings_start_on_app">Start when a chosen app opens</string>
+    <string name="settings_start_on_app_summary">Starts Tsuyu in the background when one of the chosen apps is opened. Needs the watchdog and usage access</string>
+    <string name="settings_start_on_app_apps">Apps that start Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu could not give itself usage access. Allow it in the system settings.</string>
     <string name="settings_keep_wireless_debugging_summary">Leave wireless debugging on after Tsuyu starts. Previously paired computers on the same network can then connect to ADB, so only use this on trusted networks</string>
     <string name="settings_auto_disable_usb_debugging">Turn off USB debugging automatically</string>
     <string name="settings_auto_disable_usb_debugging_summary">Turn off USB debugging when Tsuyu stops</string>

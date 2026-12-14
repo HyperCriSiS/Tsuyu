@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Dejanje ob zagonu</string>
     <string name="settings_boot_mode_start">Zaženi Tsuyu</string>
     <string name="settings_boot_mode_prepare">Samo odpri vrata TCP</string>
+    <string name="settings_start_on_app">Zaženi ob odprtju izbrane aplikacije</string>
+    <string name="settings_start_on_app_summary">Zažene Tsuyu v ozadju, ko se odpre ena od izbranih aplikacij. Potrebuje Watchdog in dostop do podatkov o uporabi</string>
+    <string name="settings_start_on_app_apps">Aplikacije, ki zaženejo Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu ni uspelo pridobiti dostopa do podatkov o uporabi. Dovolite ga v sistemskih nastavitvah.</string>
     <string name="settings_keep_wireless_debugging_summary">Brezžično odpravljanje napak ostane po zagonu Tsuyu vklopljeno. Prej seznanjeni računalniki v istem omrežju se lahko nato povežejo z ADB, zato to možnost uporabljajte samo v zaupanja vrednih omrežjih</string>
     <string name="settings_auto_disable_usb_debugging">Samodejno izklopi odpravljanje napak prek USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Izklopi odpravljanje napak prek USB, ko se Tsuyu ustavi</string>

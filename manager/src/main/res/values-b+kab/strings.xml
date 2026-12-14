@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Tigawt deg uselkem</string>
     <string name="settings_boot_mode_start">Bdu Tsuyu</string>
     <string name="settings_boot_mode_prepare">Ldi kan Port TCP</string>
+    <string name="settings_start_on_app">Bdu mi yettwaldi usnas yettwafernen</string>
+    <string name="settings_start_on_app_summary">Ibda Tsuyu deg ugilal mi yettwaldi yiwen seg yisnasen yettwafernen. Yesra Watchdog d unekcum ɣer useqdec</string>
+    <string name="settings_start_on_app_apps">Isnasen i ibedden Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu ur izmir ara ad yefk i yiman-is anekcum ɣer useqdec. Sireg-it deg yiɣewwaren n unagraw.</string>
     <string name="settings_keep_wireless_debugging_summary">Eǧǧ asefsad war ttawil yermed seld ma yebda Tsuyu. Iselkimen yettwazemlen send ɣef yiwen uzeṭṭa zemren ad qqnen ɣer ADB, ihi seqdec-it kan ɣef yizeṭṭa iɣef tettekleḍ</string>
     <string name="settings_auto_disable_usb_debugging">Sens asefsad USB s wudem awurman</string>
     <string name="settings_auto_disable_usb_debugging_summary">Sens asefsad USB mi yeḥbes Tsuyu</string>

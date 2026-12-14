@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Azione all\'accensione</string>
     <string name="settings_boot_mode_start">Avvia Tsuyu</string>
     <string name="settings_boot_mode_prepare">Apri solo la porta TCP</string>
+    <string name="settings_start_on_app">Avvia all\'apertura di un\'app scelta</string>
+    <string name="settings_start_on_app_summary">Avvia Tsuyu in background quando viene aperta una delle app scelte. Richiede il watchdog e l\'accesso ai dati di utilizzo</string>
+    <string name="settings_start_on_app_apps">App che avviano Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu non è riuscito a concedersi l\'accesso ai dati di utilizzo. Consentilo nelle impostazioni di sistema.</string>
     <string name="settings_keep_wireless_debugging_summary">Lascia attivo il debug wireless dopo l\'avvio di Tsuyu. I computer già accoppiati sulla stessa rete potranno quindi connettersi ad ADB, quindi usalo solo su reti attendibili</string>
     <string name="settings_auto_disable_usb_debugging">Disattiva automaticamente il debug USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Disattiva il debug USB quando Tsuyu si arresta</string>

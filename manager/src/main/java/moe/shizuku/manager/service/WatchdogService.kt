@@ -14,6 +14,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -23,6 +24,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.worker.AdbStartWorker
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -43,6 +45,26 @@ class WatchdogService : Service() {
         if (ShizukuStateMachine.update() != ShizukuStateMachine.State.RUNNING) {
             ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
             ShizukuReceiverStarter.start(applicationContext)
+        }
+    }
+
+    // Looks for a chosen app that came to the foreground. Scheduled only while the setting is on, and
+    // the usage events are read only while the screen is on and the server is down.
+    private var appOpenSince = 0L
+    private val appOpenCheck = object : Runnable {
+        override fun run() {
+            handler.postDelayed(this, APP_OPEN_CHECK_MS)
+            val since = appOpenSince
+            appOpenSince = System.currentTimeMillis()
+            if (!ShizukuStateMachine.isDead() || !getSystemService(PowerManager::class.java).isInteractive) return
+            val start = StartOnApp.shouldStart(
+                ShizukuSettings.getStartOnApp(),
+                serverDown = true,
+                ShizukuReceiverStarter.canStartInBackground(applicationContext),
+                StartOnApp.openedApps(applicationContext, since, appOpenSince),
+                ShizukuSettings.getStartOnAppPackages()
+            )
+            if (start && !AdbStartWorker.isPending(applicationContext)) ShizukuReceiverStarter.start(applicationContext)
         }
     }
 
@@ -82,11 +104,17 @@ class WatchdogService : Service() {
         }
         handler.removeCallbacks(startupCheck)
         handler.postDelayed(startupCheck, STARTUP_CHECK_DELAY_MS)
+        handler.removeCallbacks(appOpenCheck)
+        if (ShizukuSettings.getStartOnApp()) {
+            appOpenSince = System.currentTimeMillis()
+            handler.postDelayed(appOpenCheck, STARTUP_CHECK_DELAY_MS)
+        }
         return START_STICKY
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(startupCheck)
+        handler.removeCallbacks(appOpenCheck)
         ShizukuStateMachine.removeListener(stateListener)
         isRunning.set(false)
         super.onDestroy()
@@ -173,6 +201,7 @@ class WatchdogService : Service() {
         private const val TAG = "ShizukuWatchdog"
         // Gives the server time to hand its binder to a freshly started manager.
         private const val STARTUP_CHECK_DELAY_MS = 10_000L
+        private const val APP_OPEN_CHECK_MS = 2_000L
         private const val NOTIFICATION_ID_WATCHDOG = 1001
         private const val NOTIFICATION_ID_CRASH = 1002
         const val CRASH_CHANNEL_ID = "crash_reports"

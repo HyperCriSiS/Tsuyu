@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Művelet rendszerindításkor</string>
     <string name="settings_boot_mode_start">Tsuyu indítása</string>
     <string name="settings_boot_mode_prepare">Csak a TCP-port megnyitása</string>
+    <string name="settings_start_on_app">Indítás kiválasztott alkalmazás megnyitásakor</string>
+    <string name="settings_start_on_app_summary">Háttérben elindítja a Tsuyut, ha megnyílik valamelyik kiválasztott alkalmazás. Szükség van a watchdogra és a használati adatokhoz való hozzáférésre</string>
+    <string name="settings_start_on_app_apps">A Tsuyut indító alkalmazások</string>
+    <string name="settings_start_on_app_usage_access">A Tsuyu nem tudott magának használati adatokhoz való hozzáférést adni. Engedélyezze a rendszerbeállításokban.</string>
     <string name="settings_keep_wireless_debugging_summary">A vezeték nélküli hibakeresés a Tsuyu indítása után is bekapcsolva marad. Az ugyanazon a hálózaton lévő, korábban párosított számítógépek ekkor csatlakozhatnak az ADB-hez, ezért csak megbízható hálózaton használja</string>
     <string name="settings_auto_disable_usb_debugging">USB-hibakeresés automatikus kikapcsolása</string>
     <string name="settings_auto_disable_usb_debugging_summary">Az USB-hibakeresés kikapcsolása, amikor a Tsuyu leáll</string>

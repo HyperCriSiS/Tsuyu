@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Асахад хийх үйлдэл</string>
     <string name="settings_boot_mode_start">Tsuyu эхлүүлэх</string>
     <string name="settings_boot_mode_prepare">Зөвхөн TCP портыг нээх</string>
+    <string name="settings_start_on_app">Сонгосон апп нээгдэхэд эхлүүлэх</string>
+    <string name="settings_start_on_app_summary">Сонгосон аппуудын нэг нээгдэхэд Tsuyu-г далд ажиллуулан эхлүүлнэ. Watchdog болон ашиглалтын хандалт шаардлагатай</string>
+    <string name="settings_start_on_app_apps">Tsuyu-г эхлүүлэх аппууд</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu өөртөө ашиглалтын хандалт олгож чадсангүй. Системийн тохиргоонд зөвшөөрнө үү.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu эхэлсний дараа утасгүй дебагийг асаалттай үлдээнэ. Үүний дараа ижил сүлжээн дэх өмнө хослуулсан компьютерууд ADB-д холбогдож чадах тул зөвхөн итгэмжлэгдсэн сүлжээнд ашиглана уу</string>
     <string name="settings_auto_disable_usb_debugging">USB дебагийг автоматаар унтраах</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu зогсох үед USB дебагийг унтраана</string>

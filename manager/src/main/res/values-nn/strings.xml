@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Handling ved oppstart</string>
     <string name="settings_boot_mode_start">Start Tsuyu</string>
     <string name="settings_boot_mode_prepare">Berre opne TCP-porten</string>
+    <string name="settings_start_on_app">Start når ei vald app blir opna</string>
+    <string name="settings_start_on_app_summary">Startar Tsuyu i bakgrunnen når ei av dei valde appane blir opna. Krev Watchdog og tilgang til appbruk</string>
+    <string name="settings_start_on_app_apps">Appar som startar Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu kunne ikkje gi seg sjølv tilgang til appbruk. Tillat det i systeminnstillingane.</string>
     <string name="settings_keep_wireless_debugging_summary">La trådlaus feilsøking stå på etter at Tsuyu har starta. Tidlegare parde datamaskiner på same nettverk kan då kople til ADB, så bruk dette berre på pålitelege nettverk</string>
     <string name="settings_auto_disable_usb_debugging">Slå av USB-feilsøking automatisk</string>
     <string name="settings_auto_disable_usb_debugging_summary">Slå av USB-feilsøking når Tsuyu stoppar</string>

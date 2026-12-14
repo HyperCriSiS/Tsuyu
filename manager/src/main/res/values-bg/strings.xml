@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Действие при включване</string>
     <string name="settings_boot_mode_start">Стартиране на Tsuyu</string>
     <string name="settings_boot_mode_prepare">Само отваряне на TCP порта</string>
+    <string name="settings_start_on_app">Стартиране при отваряне на избрано приложение</string>
+    <string name="settings_start_on_app_summary">Стартира Tsuyu във фонов режим, когато бъде отворено някое от избраните приложения. Изисква Watchdog и достъп до използването</string>
+    <string name="settings_start_on_app_apps">Приложения, които стартират Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu не успя сам да си даде достъп до използването. Разрешете го в системните настройки.</string>
     <string name="settings_keep_wireless_debugging_summary">Оставя безжичното отстраняване на грешки включено, след като Tsuyu стартира. Преди това сдвоени компютри в същата мрежа могат да се свързват с ADB, затова използвайте това само в доверени мрежи</string>
     <string name="settings_auto_disable_usb_debugging">Автоматично изключване на USB отстраняването на грешки</string>
     <string name="settings_auto_disable_usb_debugging_summary">Изключва USB отстраняването на грешки, когато Tsuyu спре</string>

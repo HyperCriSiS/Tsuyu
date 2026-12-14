@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Дія під час завантаження</string>
     <string name="settings_boot_mode_start">Запустити Tsuyu</string>
     <string name="settings_boot_mode_prepare">Лише відкрити порт TCP</string>
+    <string name="settings_start_on_app">Запуск під час відкриття вибраного додатка</string>
+    <string name="settings_start_on_app_summary">Запускає Tsuyu у фоновому режимі, коли відкривається один із вибраних додатків. Потрібні Watchdog і доступ до даних про використання</string>
+    <string name="settings_start_on_app_apps">Додатки, що запускають Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu не вдалося самостійно отримати доступ до даних про використання. Дозвольте його в налаштуваннях системи.</string>
     <string name="settings_keep_wireless_debugging_summary">Залишає бездротове налагодження ввімкненим після запуску Tsuyu. Тоді раніше підключені комп’ютери в цій самій мережі зможуть підключатися до ADB, тому використовуйте це лише в надійних мережах</string>
     <string name="settings_auto_disable_usb_debugging">Автоматично вимикати налагодження USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Вимикати налагодження USB, коли Tsuyu зупиняється</string>

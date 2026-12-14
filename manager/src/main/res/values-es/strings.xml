@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Acción al arrancar</string>
     <string name="settings_boot_mode_start">Iniciar Tsuyu</string>
     <string name="settings_boot_mode_prepare">Solo abrir el puerto TCP</string>
+    <string name="settings_start_on_app">Iniciar al abrir una aplicación elegida</string>
+    <string name="settings_start_on_app_summary">Inicia Tsuyu en segundo plano cuando se abre una de las aplicaciones elegidas. Necesita el watchdog y acceso a datos de uso</string>
+    <string name="settings_start_on_app_apps">Aplicaciones que inician Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu no pudo concederse acceso a datos de uso. Permítelo en los ajustes del sistema.</string>
     <string name="settings_keep_wireless_debugging_summary">La depuración inalámbrica sigue activada después de que Tsuyu se inicie. Los ordenadores vinculados antes en la misma red podrán conectarse a ADB, así que úsala solo en redes de confianza</string>
     <string name="settings_auto_disable_usb_debugging">Desactivar la depuración por USB automáticamente</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuración por USB cuando Tsuyu se detenga</string>

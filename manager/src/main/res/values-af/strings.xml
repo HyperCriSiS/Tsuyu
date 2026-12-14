@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Aksie by selflaai</string>
     <string name="settings_boot_mode_start">Begin Tsuyu</string>
     <string name="settings_boot_mode_prepare">Maak net die TCP-poort oop</string>
+    <string name="settings_start_on_app">Begin wanneer \'n gekose program oopmaak</string>
+    <string name="settings_start_on_app_summary">Begin Tsuyu op die agtergrond wanneer een van die gekose programme oopgemaak word. Benodig die watchdog en gebruikstoegang</string>
+    <string name="settings_start_on_app_apps">Programme wat Tsuyu begin</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu kon nie self gebruikstoegang gee nie. Laat dit toe in die stelselinstellings.</string>
     <string name="settings_keep_wireless_debugging_summary">Laat draadlose ontfouting aan nadat Tsuyu begin het. Voorheen gekoppelde rekenaars op dieselfde netwerk kan dan aan ADB koppel, so gebruik dit net op vertroude netwerke</string>
     <string name="settings_auto_disable_usb_debugging">Skakel USB-ontfouting outomaties af</string>
     <string name="settings_auto_disable_usb_debugging_summary">Skakel USB-ontfouting af wanneer Tsuyu stop</string>

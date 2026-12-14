@@ -14,6 +14,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.provider.Settings
 import android.text.InputType
 import android.text.TextUtils
 import android.util.TypedValue
@@ -46,6 +47,8 @@ import moe.shizuku.manager.home.HomeActivity
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.*
 import moe.shizuku.manager.adb.AdbStarter
+import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.app.ThemeHelper
 import moe.shizuku.manager.ktx.isComponentEnabled
@@ -62,6 +65,7 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.ShizukuSystemApis
+import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.util.ResourceUtils
@@ -236,6 +240,23 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         // Wireless debugging only exists where Shizuku can start over TLS.
         findPreference<Preference>(ShizukuSettings.Keys.KEY_KEEP_WIRELESS_DEBUGGING)!!.isVisible =
             EnvironmentUtils.isTlsSupported()
+
+        findPreference<Preference>(KEY_START_ON_APP)!!.setOnPreferenceChangeListener { _, newValue ->
+            if (newValue == true && !StartOnApp.hasUsageAccess(context) && !StartOnApp.allowUsageAccess(context)) {
+                AppAlertDialogBuilder(context)
+                    .setMessage(R.string.settings_start_on_app_usage_access)
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        runCatching { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+            true
+        }
+        findPreference<Preference>(KEY_START_ON_APP_PACKAGES)!!.setOnPreferenceClickListener {
+            showStartOnAppPicker()
+            true
+        }
 
         findPreference<Preference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
             isVisible = EnvironmentUtils.isTlsSupported()
@@ -429,6 +450,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         when (key) {
             AppsCache.KEY_ENABLED -> if (!sharedPreferences.getBoolean(key, true)) AppsCache.clear()
             KEY_WATCHDOG -> watchdogPreference.isChecked = ShizukuSettings.isWatchdogRunning()
+            // The running watchdog picks the change up when it is started again.
+            KEY_START_ON_APP -> if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
             KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING -> TrustedWifi.updateWatch(requireContext())
             KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
             UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
@@ -479,6 +502,30 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         } else if (context.checkSelfPermission(ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
         }
+    }
+
+    // Only apps that asked for access are offered, and only the running server knows them.
+    private fun showStartOnAppPicker() {
+        val context = requireContext()
+        val packages = runCatching { AuthorizationManager.getPackages() }.getOrNull()?.distinctBy { it.packageName }
+        if (packages == null) {
+            val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
+            SnackbarHelper.show(context, requireView(), message)
+            return
+        }
+        val names = packages.map { it.packageName }
+        val labels = packages.map { it.applicationInfo?.loadLabel(context.packageManager) ?: it.packageName }
+        val chosen = ShizukuSettings.getStartOnAppPackages().toMutableSet()
+        AppAlertDialogBuilder(context)
+            .setTitle(R.string.settings_start_on_app_apps)
+            .setMultiChoiceItems(labels.toTypedArray(), BooleanArray(names.size) { names[it] in chosen }) { _, which, checked ->
+                if (checked) chosen += names[which] else chosen -= names[which]
+            }
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                ShizukuSettings.getPreferences().edit().putStringSet(KEY_START_ON_APP_PACKAGES, chosen).apply()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun showTrustedNetworks(preference: Preference) {

@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">عملکرد هنگام راه‌اندازی</string>
     <string name="settings_boot_mode_start">شروع Tsuyu</string>
     <string name="settings_boot_mode_prepare">فقط باز کردن TCP port</string>
+    <string name="settings_start_on_app">شروع هنگام باز شدن برنامه انتخاب‌شده</string>
+    <string name="settings_start_on_app_summary">وقتی یکی از برنامه‌های انتخاب‌شده باز شود، Tsuyu را در پس‌زمینه شروع می‌کند. به Watchdog و دسترسی به داده‌های استفاده نیاز دارد</string>
+    <string name="settings_start_on_app_apps">برنامه‌هایی که Tsuyu را شروع می‌کنند</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu نتوانست دسترسی به داده‌های استفاده را به خودش بدهد. آن را در تنظیمات سیستم مجاز کنید.</string>
     <string name="settings_keep_wireless_debugging_summary">اشکال‌زدایی بی‌سیم پس از شروع Tsuyu روشن می‌ماند. رایانه‌هایی که قبلاً جفت شده‌اند و در همان شبکه‌اند می‌توانند به ADB وصل شوند، پس فقط در شبکه‌های مطمئن استفاده کنید</string>
     <string name="settings_auto_disable_usb_debugging">خاموش شدن خودکار اشکال‌زدایی USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">هنگام توقف Tsuyu، اشکال‌زدایی USB را خاموش کن</string>

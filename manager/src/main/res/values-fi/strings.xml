@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Toiminto käynnistyksessä</string>
     <string name="settings_boot_mode_start">Käynnistä Tsuyu</string>
     <string name="settings_boot_mode_prepare">Avaa vain TCP-portti</string>
+    <string name="settings_start_on_app">Käynnistä, kun valittu sovellus avataan</string>
+    <string name="settings_start_on_app_summary">Käynnistää Tsuyun taustalla, kun jokin valituista sovelluksista avataan. Vaatii watchdogin ja käyttötietojen käyttöoikeuden</string>
+    <string name="settings_start_on_app_apps">Tsuyun käynnistävät sovellukset</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu ei voinut antaa itselleen käyttötietojen käyttöoikeutta. Salli se järjestelmäasetuksissa.</string>
     <string name="settings_keep_wireless_debugging_summary">Langaton vianetsintä pysyy käytössä Tsuyun käynnistymisen jälkeen. Aiemmin laiteparin muodostaneet tietokoneet samassa verkossa voivat silloin yhdistää ADB:hen, joten käytä tätä vain luotettavissa verkoissa</string>
     <string name="settings_auto_disable_usb_debugging">Poista USB-vianetsintä käytöstä automaattisesti</string>
     <string name="settings_auto_disable_usb_debugging_summary">Poista USB-vianetsintä käytöstä, kun Tsuyu pysähtyy</string>

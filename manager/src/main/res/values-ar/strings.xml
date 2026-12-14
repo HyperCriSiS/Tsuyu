@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">الإجراء عند بدء النظام</string>
     <string name="settings_boot_mode_start">تشغيل Tsuyu</string>
     <string name="settings_boot_mode_prepare">فتح منفذ TCP فقط</string>
+    <string name="settings_start_on_app">التشغيل عند فتح تطبيق محدد</string>
+    <string name="settings_start_on_app_summary">يشغّل Tsuyu في الخلفية عند فتح أحد التطبيقات المحددة. يتطلب Watchdog والوصول إلى بيانات الاستخدام</string>
+    <string name="settings_start_on_app_apps">التطبيقات التي تشغّل Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">لم يتمكن Tsuyu من منح نفسه الوصول إلى بيانات الاستخدام. اسمح بذلك من إعدادات النظام.</string>
     <string name="settings_keep_wireless_debugging_summary">يبقى التصحيح اللاسلكي قيد التشغيل بعد بدء Tsuyu. عندها يمكن لأجهزة الكمبيوتر التي تم إقرانها سابقًا على الشبكة نفسها الاتصال بـ ADB، لذا استخدم هذا الخيار على الشبكات الموثوقة فقط</string>
     <string name="settings_auto_disable_usb_debugging">إيقاف تصحيح أخطاء USB تلقائيًا</string>
     <string name="settings_auto_disable_usb_debugging_summary">إيقاف تصحيح أخطاء USB عند توقف Tsuyu</string>

@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Action au démarrage</string>
     <string name="settings_boot_mode_start">Démarrer Tsuyu</string>
     <string name="settings_boot_mode_prepare">Ouvrir uniquement le port TCP</string>
+    <string name="settings_start_on_app">Démarrer à l\'ouverture d\'une appli choisie</string>
+    <string name="settings_start_on_app_summary">Démarre Tsuyu en arrière-plan à l\'ouverture d\'une des applis choisies. Nécessite le watchdog et l\'accès aux données d\'utilisation</string>
+    <string name="settings_start_on_app_apps">Applis qui démarrent Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu n\'a pas pu s\'accorder l\'accès aux données d\'utilisation. Autorisez-le dans les paramètres système.</string>
     <string name="settings_keep_wireless_debugging_summary">Le débogage sans fil reste activé après le démarrage de Tsuyu. Les ordinateurs déjà associés sur le même réseau peuvent alors se connecter à ADB, à n\'utiliser donc que sur des réseaux de confiance</string>
     <string name="settings_auto_disable_usb_debugging">Désactiver automatiquement le débogage USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Désactive le débogage USB quand Tsuyu s\'arrête</string>

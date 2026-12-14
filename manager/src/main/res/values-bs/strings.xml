@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Radnja pri podizanju sistema</string>
     <string name="settings_boot_mode_start">Pokreni Tsuyu</string>
     <string name="settings_boot_mode_prepare">Samo otvori TCP port</string>
+    <string name="settings_start_on_app">Pokreni kada se otvori odabrana aplikacija</string>
+    <string name="settings_start_on_app_summary">Pokreće Tsuyu u pozadini kada se otvori jedna od odabranih aplikacija. Potreban je watchdog i pristup korištenju</string>
+    <string name="settings_start_on_app_apps">Aplikacije koje pokreću Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu sebi nije mogao dati pristup korištenju. Dozvolite ga u postavkama sistema.</string>
     <string name="settings_keep_wireless_debugging_summary">Bežično otklanjanje grešaka ostaje uključeno nakon pokretanja aplikacije Tsuyu. Ranije upareni računari na istoj mreži tada se mogu povezati na ADB, zato to koristite samo na pouzdanim mrežama</string>
     <string name="settings_auto_disable_usb_debugging">Automatski isključi USB otklanjanje grešaka</string>
     <string name="settings_auto_disable_usb_debugging_summary">Isključi USB otklanjanje grešaka kad se Tsuyu zaustavi</string>

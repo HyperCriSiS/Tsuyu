@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Akcija pśi startowanju systema</string>
     <string name="settings_boot_mode_start">Tsuyu startowaś</string>
     <string name="settings_boot_mode_prepare">Jano TCP-port wócyniś</string>
+    <string name="settings_start_on_app">Startowaś, gaž se wubrana nałoženje wócynijo</string>
+    <string name="settings_start_on_app_summary">Startujo Tsuyu w pozadku, gaž se jadno z wubranych nałoženjow wócynijo. Trjeba watchdog a pśistup k wužywanju</string>
+    <string name="settings_start_on_app_apps">Nałoženja, kótarež Tsuyu startuju</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu njejo mógał sam sebje pśistup k wužywanju dowóliś. Dowólśo to w systemowych nastajenjach.</string>
     <string name="settings_keep_wireless_debugging_summary">Bźezdrotowe debugowanje wóstanjo pó startowanju Tsuyu zašaltowane. Do togo parowane licadła we samsnej seśi se mógu pótom z ADB zwězaś, a togodla wužywajśo to jano w dowěry gódnych seśach</string>
     <string name="settings_auto_disable_usb_debugging">USB-debugowanje awtomatiski wótšaltowaś</string>
     <string name="settings_auto_disable_usb_debugging_summary">USB-debugowanje wótšaltowaś, gaž se Tsuyu zastajijo</string>

@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Yükləmə zamanı əməliyyat</string>
     <string name="settings_boot_mode_start">Tsuyu-nu başlat</string>
     <string name="settings_boot_mode_prepare">Yalnız TCP portunu aç</string>
+    <string name="settings_start_on_app">Seçilmiş tətbiq açıldıqda başlat</string>
+    <string name="settings_start_on_app_summary">Seçilmiş tətbiqlərdən biri açıldıqda Tsuyu-nu arxa planda başladır. Watchdog və istifadə girişi tələb olunur</string>
+    <string name="settings_start_on_app_apps">Tsuyu-nu başladan tətbiqlər</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu özünə istifadə girişi verə bilmədi. Sistem ayarlarında icazə verin.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu başladıqdan sonra simsiz sazlamanı aktiv saxlayır. Eyni şəbəkədə əvvəl cütləşdirilmiş kompüterlər ADB-yə qoşula bilər, ona görə bunu yalnız etibarlı şəbəkələrdə istifadə edin</string>
     <string name="settings_auto_disable_usb_debugging">USB sazlamasını avtomatik söndür</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu dayananda USB sazlamasını söndürür</string>

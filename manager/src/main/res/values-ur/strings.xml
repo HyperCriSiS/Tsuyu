@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">بوٹ پر عمل</string>
     <string name="settings_boot_mode_start">Tsuyu شروع کریں</string>
     <string name="settings_boot_mode_prepare">صرف TCP پورٹ کھولیں</string>
+    <string name="settings_start_on_app">منتخب ایپ کھلنے پر شروع کریں</string>
+    <string name="settings_start_on_app_summary">منتخب ایپس میں سے کسی ایک کے کھلنے پر Tsuyu کو پس منظر میں شروع کرتا ہے۔ Watchdog اور استعمال کی رسائی درکار ہے</string>
+    <string name="settings_start_on_app_apps">Tsuyu شروع کرنے والی ایپس</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu خود کو استعمال کی رسائی نہیں دے سکی۔ سسٹم کی ترتیبات میں اس کی اجازت دیں۔</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu شروع ہونے کے بعد وائرلیس ڈیبگنگ آن رہنے دیں۔ پھر اسی نیٹ ورک پر پہلے سے جوڑے گئے کمپیوٹر ADB سے منسلک ہو سکتے ہیں، اس لیے اسے صرف قابل اعتماد نیٹ ورکس پر استعمال کریں</string>
     <string name="settings_auto_disable_usb_debugging">USB ڈیبگنگ خود بخود بند کریں</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu رکنے پر USB ڈیبگنگ بند کریں</string>

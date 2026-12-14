@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Samaj toq nikirisäx ri samajib\'äl</string>
     <string name="settings_boot_mode_start">Tikirisaj Tsuyu</string>
     <string name="settings_boot_mode_prepare">Xa xe tijaq ri puerto TCP</string>
+    <string name="settings_start_on_app">Tikirisaj toq nijaq jun aplicación</string>
+    <string name="settings_start_on_app_summary">Nikirisaj Tsuyu chuxe\' toq nijaq jun chike ri aplicaciones. Nrajo\' Watchdog y acceso richin rokib\'äl</string>
+    <string name="settings_start_on_app_apps">Aplicaciones ri nikirisan Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu man xkowin ta xuya\' acceso richin rokib\'äl chi ri rib\'. Taya\' pa ri rutzijoxik ri samajib\'äl.</string>
     <string name="settings_keep_wireless_debugging_summary">Taya\' kan yakon ri depuración inalámbrica chi rij nikirisäx Tsuyu. Ri kematz\'ib\' junamatäl chik pa junan ch\'akulaj nikitikïr nikijunamaj rik\'in ADB, rma ri\' xa xe tawokisaj pa ch\'akulaj chi nawojb\'ej</string>
     <string name="settings_auto_disable_usb_debugging">Tachupu\' rakän ri depuración por USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tachupu\' ri depuración por USB toq nik\'is Tsuyu</string>

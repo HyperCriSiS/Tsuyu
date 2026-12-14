@@ -41,6 +41,8 @@ public class ShizukuSettings {
         public static final String KEY_KEEP_WIRELESS_DEBUGGING = "keep_wireless_debugging";
         public static final String KEY_TRUSTED_WIFI_ONLY = "trusted_wifi_only";
         public static final String KEY_TRUSTED_NETWORKS = "trusted_networks";
+        public static final String KEY_START_ON_APP = "start_on_app";
+        public static final String KEY_START_ON_APP_PACKAGES = "start_on_app_packages";
         public static final String KEY_LANGUAGE = "language";
         public static final String KEY_TRANSLATION = "translation";
         public static final String KEY_TRANSLATION_CONTRIBUTORS = "translation_contributors";
@@ -139,6 +141,14 @@ public class ShizukuSettings {
 
     public static Set<String> getTrustedNetworks() {
         return getPreferences().getStringSet(Keys.KEY_TRUSTED_NETWORKS, Collections.emptySet());
+    }
+
+    public static boolean getStartOnApp() {
+        return getPreferences().getBoolean(Keys.KEY_START_ON_APP, false);
+    }
+
+    public static Set<String> getStartOnAppPackages() {
+        return getPreferences().getStringSet(Keys.KEY_START_ON_APP_PACKAGES, Collections.emptySet());
     }
 
     public static String getLastPromptedVersion() {

@@ -35,6 +35,17 @@
             android:title="@string/settings_watchdog" />
 
         <SwitchPreferenceCompat
+            android:dependency="watchdog"
+            android:key="start_on_app"
+            android:summary="@string/settings_start_on_app_summary"
+            android:title="@string/settings_start_on_app" />
+
+        <Preference
+            android:dependency="start_on_app"
+            android:key="start_on_app_packages"
+            android:title="@string/settings_start_on_app_apps" />
+
+        <SwitchPreferenceCompat
             android:defaultValue="true"
             android:key="restart_after_update"
             android:summary="@string/settings_restart_after_update_summary"

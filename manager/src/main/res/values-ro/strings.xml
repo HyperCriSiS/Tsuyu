@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Acțiune la boot</string>
     <string name="settings_boot_mode_start">Pornește Tsuyu</string>
     <string name="settings_boot_mode_prepare">Deschide doar portul TCP</string>
+    <string name="settings_start_on_app">Pornește când se deschide o aplicație aleasă</string>
+    <string name="settings_start_on_app_summary">Pornește Tsuyu în fundal când se deschide una dintre aplicațiile alese. Necesită Watchdog și acces la utilizare</string>
+    <string name="settings_start_on_app_apps">Aplicații care pornesc Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Tsuyu nu și-a putut acorda singură accesul la utilizare. Permite-l din setările sistemului.</string>
     <string name="settings_keep_wireless_debugging_summary">Lasă depanarea wireless activată după pornirea Tsuyu. Computerele asociate anterior din aceeași rețea se pot conecta atunci la ADB, așa că folosește această opțiune doar în rețele de încredere</string>
     <string name="settings_auto_disable_usb_debugging">Dezactivează automat depanarea USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Dezactivează depanarea USB când Tsuyu se oprește</string>

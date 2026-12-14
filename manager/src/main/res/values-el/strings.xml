@@ -148,6 +148,10 @@
     <string name="settings_boot_mode">Ενέργεια κατά την εκκίνηση</string>
     <string name="settings_boot_mode_start">Έναρξη του Tsuyu</string>
     <string name="settings_boot_mode_prepare">Άνοιγμα μόνο του TCP port</string>
+    <string name="settings_start_on_app">Έναρξη όταν ανοίγει επιλεγμένη εφαρμογή</string>
+    <string name="settings_start_on_app_summary">Ξεκινά το Tsuyu στο παρασκήνιο όταν ανοίγει μία από τις επιλεγμένες εφαρμογές. Απαιτεί το watchdog και πρόσβαση χρήσης</string>
+    <string name="settings_start_on_app_apps">Εφαρμογές που ξεκινούν το Tsuyu</string>
+    <string name="settings_start_on_app_usage_access">Το Tsuyu δεν μπόρεσε να δώσει στον εαυτό του πρόσβαση χρήσης. Επιτρέψτε την στις ρυθμίσεις συστήματος.</string>
     <string name="settings_keep_wireless_debugging_summary">Ο ασύρματος εντοπισμός σφαλμάτων μένει ενεργός μετά την έναρξη του Tsuyu. Υπολογιστές που έχουν ήδη συζευχθεί στο ίδιο δίκτυο μπορούν τότε να συνδεθούν στο ADB, γι\' αυτό χρησιμοποιήστε το μόνο σε αξιόπιστα δίκτυα</string>
     <string name="settings_auto_disable_usb_debugging">Αυτόματη απενεργοποίηση εντοπισμού σφαλμάτων USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Απενεργοποίηση του εντοπισμού σφαλμάτων USB όταν σταματά το Tsuyu</string>
