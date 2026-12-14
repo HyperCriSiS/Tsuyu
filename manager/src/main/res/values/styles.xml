@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="AppTheme" parent="Theme.Light" />
 
@@ -20,13 +20,26 @@
         <item name="android:divider">@drawable/spacing_list_item_vertical</item>
     </style>
 
-    <style name="CardButton" parent="Widget.Material3.Button">
+    <style name="CardButton" parent="PrimaryButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:backgroundTint">@color/button_background_color</item>
-        <item name="android:textColor">@color/button_text_color</item>
-        <item name="iconTint">@color/button_text_color</item>
         <item name="iconPadding">12dp</item>
+    </style>
+
+    <!-- Primary action: gold gradient with dark ink, the same in dark and light -->
+    <style name="PrimaryButton" parent="Widget.Material3Expressive.Button">
+        <item name="android:background">@drawable/primary_button_background</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/primary_button_text_color</item>
+        <item name="iconTint">@color/primary_button_text_color</item>
+        <item name="android:textFontWeight" tools:targetApi="p">600</item>
+    </style>
+
+    <!-- Cards carry a thin border in the light theme only -->
+    <style name="FilledCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?colorSurfaceContainerLow</item>
+        <item name="strokeColor">?colorOutlineVariant</item>
+        <item name="strokeWidth">@dimen/card_stroke_width</item>
     </style>
 
     <!-- Secondary action: field-colored fill, thin gold border that brightens when pressed -->
@@ -41,7 +54,16 @@
     </style>
 
     <style name="ShapeAppearance.SecondaryButton" parent="ShapeAppearance.Material3.Corner.Small">
-        <item name="cornerSize">6dp</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <!-- Rectangular switch: 8dp track, 6dp square thumb, gold gradient when on -->
+    <style name="Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:thumb">@drawable/switch_thumb</item>
+        <item name="thumbTint">@color/switch_thumb_color</item>
+        <item name="track">@drawable/switch_track</item>
+        <item name="trackTint">@null</item>
+        <item name="trackDecoration">@null</item>
     </style>
 
     <style name="CardTitle">
@@ -62,7 +84,7 @@
     <style name="CardIcon">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:background">@drawable/shape_circle_icon_background</item>
+        <item name="android:background">@drawable/shape_icon_background</item>
         <item name="android:tint">?colorOnPrimaryContainer</item>
         <item name="android:tintMode">src_in</item>
         <item name="android:backgroundTint">?colorPrimaryContainer</item>
@@ -85,7 +107,7 @@
         <item name="android:gravity">center_vertical</item>
     </style>
 
-    <style name="DialogCard" parent="@style/Widget.Material3.CardView.Filled">
+    <style name="DialogCard" parent="FilledCard">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:checkable">true</item>
@@ -93,7 +115,6 @@
         <item name="android:focusable">true</item>
         <item name="android:clipChildren">false</item>
         <item name="android:clipToPadding">false</item>
-        <item name="cardCornerRadius">28dp</item>
         <item name="contentPadding">24dp</item>
         <item name="cardBackgroundColor">?colorSecondaryContainer</item>
     </style>
@@ -108,39 +129,38 @@
         <item name="prefixTextColor">?colorOnSurfaceVariant</item>
     </style>
 
-    <style name="GrantPermissionsButtons">
+    <!-- Choices of the permission dialog: secondary by default, one primary -->
+    <style name="GrantPermissionsButtons" parent="SecondaryButton">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginStart">24dp</item>
         <item name="android:layout_marginEnd">24dp</item>
-        <item name="android:minHeight">56dp</item>
-        <item name="android:padding">16dp</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">?textColorOnPrimaryContainer</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:gravity">center</item>
+        <item name="android:layout_marginTop">4dp</item>
     </style>
 
-    <style name="GrantPermissionsButtons.Top">
-        <item name="android:background">@drawable/grant_permissions_buttons_top</item>
-        <item name="android:layout_marginBottom">2dp</item>
-    </style>
-
-    <style name="GrantPermissionsButtons.Middle">
-        <item name="android:background">@drawable/grant_permissions_buttons_middle</item>
-        <item name="android:layout_marginTop">2dp</item>
-        <item name="android:layout_marginBottom">2dp</item>
-    </style>
-
-    <style name="GrantPermissionsButtons.Bottom">
-        <item name="android:background">@drawable/grant_permissions_buttons_bottom</item>
-        <item name="android:layout_marginTop">2dp</item>
+    <style name="GrantPermissionsButtons.Primary">
+        <item name="android:background">@drawable/primary_button_background</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/primary_button_text_color</item>
+        <item name="android:textFontWeight" tools:targetApi="p">600</item>
     </style>
 
     <style name="Theme.App.DialogHost" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
+        <item name="shapeCornerSizeExtraLarge">16dp</item>
+    </style>
+
+    <!-- A drawable instead of the Material shape, so the sheet can carry the card border -->
+    <style name="ThemeOverlay.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/BottomSheet</item>
+    </style>
+
+    <style name="BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="android:background">@drawable/bottom_sheet_background</item>
+        <item name="backgroundTint">@null</item>
+        <item name="shapeAppearance">@null</item>
     </style>
 
     <style name="Preference.Rikka.Material3.Empty" parent="@style/Preference.Rikka.Material3">

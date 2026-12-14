@@ -34,6 +34,7 @@
             android:paddingHorizontal="12dp"
             android:paddingVertical="4dp"
             android:textAppearance="?textAppearanceLabelMedium"
+            android:textColor="@color/badge_text_color"
             tools:text="Active" />
 
     </LinearLayout>

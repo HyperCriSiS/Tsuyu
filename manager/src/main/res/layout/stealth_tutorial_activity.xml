@@ -231,6 +231,7 @@
         android:layout_marginEnd="@dimen/margin_horizontal"
         app:backgroundTint="@color/fab_background_color"
         app:iconTint="@color/fab_icon_color"
+        app:shapeAppearance="@style/ShapeAppearance.SecondaryButton"
         app:layout_constraintBottom_toTopOf="@id/packageNameContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_fitsSystemWindowsInsets="start|end" />

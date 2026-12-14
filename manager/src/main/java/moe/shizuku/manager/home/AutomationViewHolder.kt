@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import com.google.android.material.textfield.TextInputEditText
 import moe.shizuku.manager.BuildConfig
@@ -91,7 +91,7 @@ class AutomationViewHolder(
                     }
                 }
                 extrasLayout.setStartIconOnClickListener {
-                    MaterialAlertDialogBuilder(context)
+                    AppAlertDialogBuilder(context)
                         .setTitle(R.string.home_automation_regenerate_token)
                         .setMessage(R.string.home_automation_regenerate_token_message)
                         .setNegativeButton(android.R.string.cancel, null)

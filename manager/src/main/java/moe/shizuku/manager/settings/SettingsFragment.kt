@@ -28,7 +28,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.*
 import androidx.preference.Preference.SummaryProvider
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -146,7 +146,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                             !EnvironmentUtils.isTelevision() &&
                             Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
                         ) {
-                            MaterialAlertDialogBuilder(context)
+                            AppAlertDialogBuilder(context)
                                 .setTitle(android.R.string.dialog_alert_title)
                                 .setMessage(R.string.settings_start_on_boot_bug)
                                 .setPositiveButton(android.R.string.ok) { _, _ -> doToggle() }
@@ -328,7 +328,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     inputType = InputType.TYPE_CLASS_NUMBER
                     setText(UpdateCheckWorker.intervalHours().toString())
                 }
-                MaterialAlertDialogBuilder(context)
+                AppAlertDialogBuilder(context)
                     .setTitle(R.string.update_interval_custom_title)
                     .setView(FrameLayout(context).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
                     .setPositiveButton(android.R.string.ok) { _, _ ->
@@ -451,7 +451,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
     private fun promptStopTcp (applyChange: () -> Unit) {
         val context = requireContext()
-        MaterialAlertDialogBuilder(context)
+        AppAlertDialogBuilder(context)
             .setTitle(android.R.string.dialog_alert_title)
             .setMessage(context.getString(R.string.settings_tcp_mode_dialog_close_port))
             .setPositiveButton(android.R.string.ok) { _, _ ->
@@ -480,7 +480,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     append(context.getString(R.string.settings_restart_dialog_message_wifi_required))
             }
 
-            MaterialAlertDialogBuilder(context)
+            AppAlertDialogBuilder(context)
             .setTitle(R.string.settings_restart_dialog_title)
             .setMessage(HtmlCompat.fromHtml(message))
             .setPositiveButton(android.R.string.ok) { _, _ ->

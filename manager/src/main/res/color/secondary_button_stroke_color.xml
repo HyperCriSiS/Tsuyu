@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_enabled="false" android:alpha="0.38" android:color="?colorPrimary"/>
+    <item android:state_enabled="false" android:alpha="0.38" android:color="?goldColor"/>
     <item android:state_pressed="true" android:color="?colorOnPrimaryContainer"/>
-    <item android:color="?colorPrimary"/>
+    <item android:color="?goldColor"/>
 </selector>

@@ -75,7 +75,7 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
         if (iconRes != 0) {
             row.icon.setImageResource(iconRes)
             val attr = if (mark == Mark.TODO || mark == Mark.NONE) com.google.android.material.R.attr.colorOnSurfaceVariant
-            else androidx.appcompat.R.attr.colorPrimary
+            else R.attr.goldColor
             row.icon.imageTintList = ColorStateList.valueOf(MaterialColors.getColor(itemView, attr))
         }
         row.title.text = title

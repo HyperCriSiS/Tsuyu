@@ -21,7 +21,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import java.io.File
 import moe.shizuku.manager.R
@@ -162,7 +162,7 @@ class StealthTutorialActivity : AppBarActivity() {
     }
 
     private fun showChooseFolderDialog() {
-        MaterialAlertDialogBuilder(this)
+        AppAlertDialogBuilder(this)
             .setTitle(R.string.choose_folder)
             .setMessage(R.string.stealth_choose_folder_message)
             .setNegativeButton(android.R.string.cancel) { _, _ -> }
@@ -204,7 +204,7 @@ class StealthTutorialActivity : AppBarActivity() {
     }
 
     private fun showUninstallDialog() {
-        MaterialAlertDialogBuilder(this)
+        AppAlertDialogBuilder(this)
             .setTitle(R.string.stealth_uninstall_required)
             .setMessage(R.string.stealth_uninstall_message)
             .setPositiveButton(R.string.stealth_uninstall) { _, _ ->
@@ -225,7 +225,7 @@ class StealthTutorialActivity : AppBarActivity() {
     }
 
     private fun showErrorDialog(error: Exception) {
-        MaterialAlertDialogBuilder(this)
+        AppAlertDialogBuilder(this)
             .setTitle(R.string.error)
             .setMessage(error.message)
             .setPositiveButton(android.R.string.ok, null)
@@ -250,7 +250,7 @@ class StealthTutorialActivity : AppBarActivity() {
                     finish()
                     return
                 }
-                MaterialAlertDialogBuilder(this@StealthTutorialActivity)
+                AppAlertDialogBuilder(this@StealthTutorialActivity)
                     .setTitle("${getString(android.R.string.cancel)}?")
                     .setPositiveButton("Yes") { _, _ -> finish() }
                     .setNegativeButton("No", null)

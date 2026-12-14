@@ -14,7 +14,7 @@ import androidx.core.text.BidiFormatter
 import android.text.method.LinkMovementMethod
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -71,9 +71,9 @@ class RequestPermissionActivity : AppActivity() {
         if (permission) return true
 
         val icon = getDrawable(R.drawable.ic_system_icon)
-        icon?.setTint(theme.resolveColor(android.R.attr.colorAccent))
+        icon?.setTint(theme.resolveColor(R.attr.goldColor))
 
-        val dialog = MaterialAlertDialogBuilder(this)
+        val dialog = AppAlertDialogBuilder(this)
                 .setIcon(icon)
                 .setTitle("${getString(R.string.service_name)}: ${getString(R.string.app_management_dialog_adb_is_limited_title)}")
                 .setMessage(getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()).toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
@@ -188,7 +188,7 @@ class RequestPermissionActivity : AppActivity() {
                     TextUtils.htmlEncode(BidiFormatter.getInstance().unicodeWrap(label)), getString(R.string.permission_group_description)))
         }
 
-        dialog = MaterialAlertDialogBuilder(this)
+        dialog = AppAlertDialogBuilder(this)
                 .setView(binding.root)
                 .setCancelable(false)
                 .setOnDismissListener { finish() }

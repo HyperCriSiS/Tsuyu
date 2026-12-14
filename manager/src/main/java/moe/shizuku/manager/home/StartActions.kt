@@ -7,7 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
@@ -114,7 +114,7 @@ object StartActions {
     }
 
     fun showAdbCommand(context: Context) {
-        MaterialAlertDialogBuilder(context)
+        AppAlertDialogBuilder(context)
             .setTitle(R.string.home_adb_button_view_command)
             .setMessage(
                 HtmlCompat.fromHtml(
@@ -139,7 +139,7 @@ object StartActions {
 
     fun confirmStop(context: Context) {
         if (!ShizukuStateMachine.isRunning()) return
-        MaterialAlertDialogBuilder(context)
+        AppAlertDialogBuilder(context)
             .setMessage(R.string.dialog_stop_message)
             .setPositiveButton(android.R.string.ok) { _, _ -> ShizukuStateMachine.stopByUser() }
             .setNegativeButton(android.R.string.cancel, null)

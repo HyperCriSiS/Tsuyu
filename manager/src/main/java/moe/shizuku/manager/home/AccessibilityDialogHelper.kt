@@ -9,7 +9,7 @@ import android.text.Spannable
 import android.text.SpannableString
 import android.text.TextUtils
 import android.text.style.TypefaceSpan
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.R
 import moe.shizuku.manager.adb.AdbPairingAccessibilityService
 import moe.shizuku.manager.utils.SettingsHelper
@@ -42,7 +42,7 @@ private fun Context.showPermissionDialog() {
             setSpan(TypefaceSpan("monospace"), 0, length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
 
-    MaterialAlertDialogBuilder(this)
+    AppAlertDialogBuilder(this)
         .setTitle(android.R.string.dialog_alert_title)
         .setMessage(
             TextUtils.expandTemplate(
@@ -56,7 +56,7 @@ private fun Context.showPermissionDialog() {
 }
 
 private fun Context.showEnableDialog() {
-    MaterialAlertDialogBuilder(this)
+    AppAlertDialogBuilder(this)
         .setTitle(R.string.dialog_adb_pairing_title)
         .setMessage(R.string.dialog_adb_pairing_accessibility_enable)
         .setPositiveButton(R.string.enable) { _, _ ->
@@ -66,7 +66,7 @@ private fun Context.showEnableDialog() {
 }
 
 private fun Context.showNavigateDialog() {
-    MaterialAlertDialogBuilder(this)
+    AppAlertDialogBuilder(this)
         .setTitle(R.string.dialog_adb_pairing_title)
         .setMessage(R.string.dialog_adb_pairing_accessibility_navigate)
         .setPositiveButton(R.string.development_settings) { _, _ ->

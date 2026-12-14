@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.os.Bundle
 import androidx.fragment.app.DialogFragment
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.R
 import moe.shizuku.manager.databinding.BugReportDialogBinding
 import moe.shizuku.manager.ktx.asLink
@@ -38,7 +38,7 @@ class BugReportDialog : DialogFragment() {
             methodText.applyTemplateArgs("GitHub")
         }
 
-        return MaterialAlertDialogBuilder(context)
+        return AppAlertDialogBuilder(context)
             .setTitle(R.string.settings_report_bug)
             .setView(binding.root)
             .setPositiveButton("GitHub") { _, _ ->
