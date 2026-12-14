@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import androidx.core.content.ContextCompat
 import kotlin.concurrent.thread
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
@@ -41,11 +42,16 @@ class StateTileService : TileService() {
         val deadline = SystemClock.elapsedRealtime() + BINDER_WAIT_MS
         while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(100)
 
+        val state = ShizukuStateMachine.get()
+        if (state == ShizukuStateMachine.State.STARTING || state == ShizukuStateMachine.State.STOPPING) {
+            // A second tap must not interrupt a start or stop that is still running.
+            return
+        }
         if (ShizukuStateMachine.isRunning()) {
             ShizukuStateMachine.stopByUser()
         } else if (ShizukuReceiverStarter.canStartInBackground(context)) {
-            ShizukuReceiverStarter.start(context, true)
-        } else mainExecutor.execute {
+            ShizukuReceiverStarter.start(context)
+        } else ContextCompat.getMainExecutor(this).execute {
             val intent = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE))

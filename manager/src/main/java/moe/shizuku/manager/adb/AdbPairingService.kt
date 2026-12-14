@@ -1,12 +1,10 @@
 package moe.shizuku.manager.adb
 
 import moe.shizuku.manager.utils.ActivityLog
-import android.Manifest
 import android.annotation.TargetApi
 import android.app.*
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -187,6 +185,7 @@ class AdbPairingService : Service() {
         val title: String
         val text: String?
 
+        var autoStarted = false
         if (success) {
             Log.i(tag, "Pair succeed")
             ActivityLog.add(ActivityLog.Event.PAIRED)
@@ -197,12 +196,10 @@ class AdbPairingService : Service() {
             stopSearch()
 
             // Start right away where the app can do so on its own; otherwise the notification offers it.
-            if (!ShizukuStateMachine.isRunning() &&
+            autoStarted = !ShizukuStateMachine.isRunning() &&
                 ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ADB &&
-                checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
-            ) {
-                ShizukuReceiverStarter.start(applicationContext, true)
-            }
+                ShizukuReceiverStarter.canStartInBackground(this)
+            if (autoStarted) ShizukuReceiverStarter.start(applicationContext)
         } else {
             title = getString(R.string.notification_adb_pairing_failed_title)
             ActivityLog.add(ActivityLog.Event.PAIRING_FAILED, exception?.message ?: exception?.javaClass?.simpleName ?: "")
@@ -241,7 +238,7 @@ class AdbPairingService : Service() {
                         addAction(retryNotificationAction)
                     } else {
                         setContentIntent(launchPendingIntent)
-                        addAction(startNotificationAction)
+                        if (!autoStarted) addAction(startNotificationAction)
                         setAutoCancel(true)
                     }
                 }
