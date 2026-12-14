@@ -111,8 +111,6 @@ All credit goes to the people who built this app:
 
 </details>
 
-If upstream picks up these fixes, please use the upstream releases.
-
 ## 📄 License
 
 Apache 2.0, like upstream. See [LICENSE](LICENSE).
