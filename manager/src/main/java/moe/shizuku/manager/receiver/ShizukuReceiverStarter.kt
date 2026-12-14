@@ -32,6 +32,7 @@ object ShizukuReceiverStarter {
 
     const val NOTIFICATION_ID = 1447
     const val REMINDER_ID = 1449
+    private const val REMINDER_CHANNEL_ID = "start_reminder"
     private const val CHANNEL_ID = "AdbStartWorker"
 
     enum class WorkerState {
@@ -76,7 +77,7 @@ object ShizukuReceiverStarter {
 
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(REMINDER_CHANNEL_ID, context.getString(R.string.settings_remind_after_boot), NotificationManager.IMPORTANCE_DEFAULT)
         )
         fun activity(intent: Intent) = PendingIntent.getActivity(
             context, 0, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE
@@ -85,7 +86,7 @@ object ShizukuReceiverStarter {
 
         nm.notify(
             REMINDER_ID,
-            NotificationCompat.Builder(context, CHANNEL_ID)
+            NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_system_icon)
                 .setContentTitle(context.getString(R.string.home_status_service_not_running, context.getString(R.string.app_name)))
                 .setContentIntent(activity(Intent(context, MainActivity::class.java)))

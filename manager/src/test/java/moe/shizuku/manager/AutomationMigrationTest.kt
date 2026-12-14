@@ -11,18 +11,25 @@ class AutomationMigrationTest {
 
     @Test
     fun aTokenKeepsTheIntentsOn() {
-        assertEquals(true, ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DEFAULT, "token"))
+        assertEquals(true, ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DEFAULT, "token", false))
     }
 
     @Test
     fun withoutATokenTheIntentsAreOff() {
-        assertEquals(false, ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DEFAULT, null))
-        assertEquals(false, ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DEFAULT, ""))
+        assertEquals(false, ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DEFAULT, null, false))
+        assertEquals(false, ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DEFAULT, "", false))
     }
 
     @Test
     fun aStoredChoiceIsNeverOverwritten() {
-        assertNull(ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DISABLED, "token"))
-        assertNull(ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_ENABLED, null))
+        assertNull(ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DISABLED, "token", false))
+        assertNull(ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_ENABLED, null, false))
+        assertNull(ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_ENABLED, null, true))
+    }
+
+    @Test
+    fun aRestoredTokenSwitchesTheIntentsOnAfterTheMigrationSwitchedThemOff() {
+        assertEquals(true, ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DISABLED, "token", true))
+        assertNull(ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DISABLED, null, true))
     }
 }

@@ -14,13 +14,14 @@ class ShortcutActivity : Activity() {
         super.onCreate(savedInstanceState)
         val start = intent.action == ACTION_START
         val context = applicationContext
-        // Opening the app has to happen now: once this activity is gone, the app may no longer start one.
         if (start && !ShizukuReceiverStarter.canStartInBackground(context)) {
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } else {
-            thread { StateTileService.switchServer(context, start) {} }
+            finish()
+        } else thread {
+            // Stay until the work is done: a process without an activity may be frozen in the middle of a root start.
+            StateTileService.switchServer(context, start) {}
+            runOnUiThread { finish() }
         }
-        finish()
     }
 
     companion object {
