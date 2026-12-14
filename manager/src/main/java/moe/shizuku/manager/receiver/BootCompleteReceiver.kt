@@ -15,7 +15,7 @@ class BootCompleteReceiver : BroadcastReceiver() {
 
         ActivityLog.onBoot()
         if (ShizukuSettings.getStartOnBoot(context)) BootLog.startBoot()
-        ShizukuReceiverStarter.start(context)
+        ShizukuReceiverStarter.start(context, prepareOnly = ShizukuSettings.getBootPrepareOnly())
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
     }
 }

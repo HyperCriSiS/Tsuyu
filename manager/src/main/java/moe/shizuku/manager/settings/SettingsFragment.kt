@@ -79,6 +79,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private lateinit var watchdogPreference: TwoStatePreference
     private lateinit var tcpModePreference: TwoStatePreference
     private lateinit var tcpPortPreference: EditTextPreference
+    private lateinit var bootModePreference: Preference
     private lateinit var languagePreference: ListPreference
     private lateinit var translationContributorsPreference: Preference
     private lateinit var nightModePreference: IntegerSimpleMenuPreference
@@ -215,6 +216,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                             summary = context.getString(R.string.settings_tcp_mode_summary)
                             icon = maybeGetRestartIcon(KEY_TCP_MODE)
                             tcpPortPreference.isVisible = newValue
+                            bootModePreference.isVisible = newValue
                         }
                         
                         if (!newValue && !ShizukuStateMachine.isRunning() && needsRestart(KEY_TCP_MODE, newValue)) {
@@ -256,6 +258,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         findPreference<Preference>(KEY_ANNOUNCE_STATE)!!.summary =
             context.getString(R.string.settings_announce_state_summary, ShizukuStateMachine.ACTION_STATE_CHANGED)
+
+        // Opening the TCP port at boot only makes sense where TCP mode can be chosen and is on.
+        bootModePreference = findPreference(KEY_BOOT_MODE)!!
+        bootModePreference.isVisible = EnvironmentUtils.isTlsSupported() && tcpModePreference.isChecked
 
         tcpPortPreference.apply {
             isVisible = tcpModePreference.isVisible && tcpModePreference.isChecked

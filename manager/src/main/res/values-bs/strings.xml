@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Dodaj trenutnu mrežu</string>
     <string name="settings_trusted_networks_unknown">Nije moguće pročitati naziv mreže. Povežite se na Wi-Fi, uključite lokaciju i dozvolite pristup lokaciji cijelo vrijeme.</string>
     <string name="wadb_notification_trusted_wifi_required">Čekanje na pouzdanu Wi-Fi mrežu</string>
+    <string name="settings_boot_mode">Radnja pri podizanju sistema</string>
+    <string name="settings_boot_mode_start">Pokreni Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Samo otvori TCP port</string>
     <string name="settings_keep_wireless_debugging_summary">Bežično otklanjanje grešaka ostaje uključeno nakon pokretanja aplikacije Tsuyu. Ranije upareni računari na istoj mreži tada se mogu povezati na ADB, zato to koristite samo na pouzdanim mrežama</string>
     <string name="settings_auto_disable_usb_debugging">Automatski isključi USB otklanjanje grešaka</string>
     <string name="settings_auto_disable_usb_debugging_summary">Isključi USB otklanjanje grešaka kad se Tsuyu zaustavi</string>

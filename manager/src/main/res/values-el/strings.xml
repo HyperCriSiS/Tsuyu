@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Προσθήκη τρέχοντος δικτύου</string>
     <string name="settings_trusted_networks_unknown">Δεν είναι δυνατή η ανάγνωση του ονόματος δικτύου. Συνδεθείτε σε Wi-Fi, ενεργοποιήστε την τοποθεσία και επιτρέψτε την πρόσβαση τοποθεσίας συνεχώς.</string>
     <string name="wadb_notification_trusted_wifi_required">Αναμονή για αξιόπιστο δίκτυο Wi-Fi</string>
+    <string name="settings_boot_mode">Ενέργεια κατά την εκκίνηση</string>
+    <string name="settings_boot_mode_start">Έναρξη του Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Άνοιγμα μόνο του TCP port</string>
     <string name="settings_keep_wireless_debugging_summary">Ο ασύρματος εντοπισμός σφαλμάτων μένει ενεργός μετά την έναρξη του Tsuyu. Υπολογιστές που έχουν ήδη συζευχθεί στο ίδιο δίκτυο μπορούν τότε να συνδεθούν στο ADB, γι\' αυτό χρησιμοποιήστε το μόνο σε αξιόπιστα δίκτυα</string>
     <string name="settings_auto_disable_usb_debugging">Αυτόματη απενεργοποίηση εντοπισμού σφαλμάτων USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Απενεργοποίηση του εντοπισμού σφαλμάτων USB όταν σταματά το Tsuyu</string>

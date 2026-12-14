@@ -16,6 +16,15 @@
             android:key="start_on_boot"
             android:title="@string/settings_start_on_boot" />
 
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:dependency="start_on_boot"
+            android:entries="@array/boot_mode"
+            android:entryValues="@array/boot_mode_value"
+            android:key="boot_mode"
+            android:summary="%s"
+            android:title="@string/settings_boot_mode" />
+
         <SwitchPreferenceCompat
             android:key="remind_after_boot"
             android:title="@string/settings_remind_after_boot" />

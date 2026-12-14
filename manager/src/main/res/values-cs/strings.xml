@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Přidat aktuální síť</string>
     <string name="settings_trusted_networks_unknown">Název sítě nelze přečíst. Připojte se k Wi-Fi, zapněte polohu a povolte trvalý přístup k poloze.</string>
     <string name="wadb_notification_trusted_wifi_required">Čekání na důvěryhodnou síť Wi-Fi</string>
+    <string name="settings_boot_mode">Akce při startu systému</string>
+    <string name="settings_boot_mode_start">Spustit Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Pouze otevřít port TCP</string>
     <string name="settings_keep_wireless_debugging_summary">Po spuštění Tsuyu ponechá bezdrátové ladění zapnuté. Dříve spárované počítače ve stejné síti se pak mohou připojit k ADB, proto tuto volbu používejte jen v důvěryhodných sítích</string>
     <string name="settings_auto_disable_usb_debugging">Automaticky vypnout ladění přes USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Vypnout ladění přes USB, když se Tsuyu zastaví</string>

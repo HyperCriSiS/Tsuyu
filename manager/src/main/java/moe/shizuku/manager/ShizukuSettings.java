@@ -30,6 +30,7 @@ public class ShizukuSettings {
     public static class Keys {
         public static final String KEY_START_ON_BOOT = "start_on_boot";
         public static final String KEY_REMIND_AFTER_BOOT = "remind_after_boot";
+        public static final String KEY_BOOT_MODE = "boot_mode";
         public static final String KEY_WATCHDOG = "watchdog";
         public static final String KEY_RESTART_AFTER_UPDATE = "restart_after_update";
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
@@ -222,6 +223,11 @@ public class ShizukuSettings {
     
     public static boolean getRemindAfterBoot() {
         return getPreferences().getBoolean(Keys.KEY_REMIND_AFTER_BOOT, false);
+    }
+
+    // At boot only open the TCP port and leave the server down. Needs TCP mode.
+    public static boolean getBootPrepareOnly() {
+        return getPreferences().getInt(Keys.KEY_BOOT_MODE, 0) == 1 && getTcpMode();
     }
 
     public static boolean getWatchdog() {

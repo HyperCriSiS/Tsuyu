@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Lägg till aktuellt nätverk</string>
     <string name="settings_trusted_networks_unknown">Det går inte att läsa nätverksnamnet. Anslut till Wi-Fi, aktivera plats och tillåt åtkomst till plats hela tiden.</string>
     <string name="wadb_notification_trusted_wifi_required">Väntar på ett betrott Wi-Fi-nätverk</string>
+    <string name="settings_boot_mode">Åtgärd vid uppstart</string>
+    <string name="settings_boot_mode_start">Starta Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Öppna bara TCP-porten</string>
     <string name="settings_keep_wireless_debugging_summary">Låt trådlös felsökning vara aktiverad efter att Tsuyu har startat. Tidigare parkopplade datorer i samma nätverk kan då ansluta till ADB, så använd detta bara i pålitliga nätverk</string>
     <string name="settings_auto_disable_usb_debugging">Stäng av USB-felsökning automatiskt</string>
     <string name="settings_auto_disable_usb_debugging_summary">Stäng av USB-felsökning när Tsuyu stoppas</string>

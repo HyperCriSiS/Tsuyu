@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Adaugă rețeaua curentă</string>
     <string name="settings_trusted_networks_unknown">Numele rețelei nu poate fi citit. Conectează-te la Wi-Fi, activează locația și permite accesul la locație tot timpul.</string>
     <string name="wadb_notification_trusted_wifi_required">Se așteaptă o rețea Wi-Fi de încredere</string>
+    <string name="settings_boot_mode">Acțiune la boot</string>
+    <string name="settings_boot_mode_start">Pornește Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Deschide doar portul TCP</string>
     <string name="settings_keep_wireless_debugging_summary">Lasă depanarea wireless activată după pornirea Tsuyu. Computerele asociate anterior din aceeași rețea se pot conecta atunci la ADB, așa că folosește această opțiune doar în rețele de încredere</string>
     <string name="settings_auto_disable_usb_debugging">Dezactivează automat depanarea USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Dezactivează depanarea USB când Tsuyu se oprește</string>

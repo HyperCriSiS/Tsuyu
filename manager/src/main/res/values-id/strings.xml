@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Tambahkan jaringan saat ini</string>
     <string name="settings_trusted_networks_unknown">Tidak dapat membaca nama jaringan. Hubungkan ke Wi-Fi, aktifkan lokasi, dan izinkan akses lokasi setiap saat.</string>
     <string name="wadb_notification_trusted_wifi_required">Menunggu jaringan Wi-Fi tepercaya</string>
+    <string name="settings_boot_mode">Tindakan saat perangkat dihidupkan</string>
+    <string name="settings_boot_mode_start">Mulai Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Hanya buka port TCP</string>
     <string name="settings_keep_wireless_debugging_summary">Biarkan proses debug nirkabel tetap aktif setelah Tsuyu dimulai. Komputer yang pernah disambungkan di jaringan yang sama kemudian dapat terhubung ke ADB, jadi gunakan hanya di jaringan tepercaya</string>
     <string name="settings_auto_disable_usb_debugging">Nonaktifkan Proses debug USB otomatis</string>
     <string name="settings_auto_disable_usb_debugging_summary">Nonaktifkan Proses debug USB saat Tsuyu berhenti</string>

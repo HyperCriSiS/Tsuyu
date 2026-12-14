@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">添加当前网络</string>
     <string name="settings_trusted_networks_unknown">无法读取网络名称。请连接 WLAN，开启位置信息，并始终允许访问位置信息。</string>
     <string name="wadb_notification_trusted_wifi_required">正在等待受信任的 WLAN 网络</string>
+    <string name="settings_boot_mode">开机时的操作</string>
+    <string name="settings_boot_mode_start">启动 Tsuyu</string>
+    <string name="settings_boot_mode_prepare">仅开放 TCP 端口</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu 启动后保持无线调试开启。之后同一网络中已配对过的电脑都可以连接 ADB，因此请仅在可信网络中使用</string>
     <string name="settings_auto_disable_usb_debugging">自动关闭 USB 调试</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu 停止时关闭 USB 调试</string>

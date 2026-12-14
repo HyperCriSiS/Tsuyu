@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Hjoeddeistich netwurk tafoegje</string>
     <string name="settings_trusted_networks_unknown">De netwurknamme kin net lêzen wurde. Ferbyn mei wifi, set de lokaasje oan en lit tagong ta de lokaasje altyd ta.</string>
     <string name="wadb_notification_trusted_wifi_required">Wachtsje op fertroud wifi-netwurk</string>
+    <string name="settings_boot_mode">Aksje by opstarten</string>
+    <string name="settings_boot_mode_start">Tsuyu starte</string>
+    <string name="settings_boot_mode_prepare">Allinnich de TCP-port iepenje</string>
     <string name="settings_keep_wireless_debugging_summary">Lit draadloze debugging oan nei it starten fan Tsuyu. Earder keppele kompjûters op itselde netwurk kinne dan ferbine mei ADB, brûk dit dus allinnich op betroubere netwurken</string>
     <string name="settings_auto_disable_usb_debugging">USB-debugging automatysk útskeakelje</string>
     <string name="settings_auto_disable_usb_debugging_summary">USB-debugging útskeakelje as Tsuyu stopt</string>

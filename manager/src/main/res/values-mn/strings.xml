@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Одоогийн сүлжээг нэмэх</string>
     <string name="settings_trusted_networks_unknown">Сүлжээний нэрийг уншиж чадсангүй. Wi-Fi-д холбогдож, байршлыг асааж, байршлын хандалтыг үргэлж зөвшөөрнө үү.</string>
     <string name="wadb_notification_trusted_wifi_required">Итгэмжлэгдсэн Wi-Fi сүлжээг хүлээж байна</string>
+    <string name="settings_boot_mode">Асахад хийх үйлдэл</string>
+    <string name="settings_boot_mode_start">Tsuyu эхлүүлэх</string>
+    <string name="settings_boot_mode_prepare">Зөвхөн TCP портыг нээх</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu эхэлсний дараа утасгүй дебагийг асаалттай үлдээнэ. Үүний дараа ижил сүлжээн дэх өмнө хослуулсан компьютерууд ADB-д холбогдож чадах тул зөвхөн итгэмжлэгдсэн сүлжээнд ашиглана уу</string>
     <string name="settings_auto_disable_usb_debugging">USB дебагийг автоматаар унтраах</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu зогсох үед USB дебагийг унтраана</string>

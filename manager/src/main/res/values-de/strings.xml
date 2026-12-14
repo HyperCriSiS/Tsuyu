@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Aktuelles Netzwerk hinzufügen</string>
     <string name="settings_trusted_networks_unknown">Der Netzwerkname kann nicht gelesen werden. Mit WLAN verbinden, Standort einschalten und Standortzugriff immer zulassen.</string>
     <string name="wadb_notification_trusted_wifi_required">Wartet auf vertrauenswürdiges WLAN</string>
+    <string name="settings_boot_mode">Aktion beim Booten</string>
+    <string name="settings_boot_mode_start">Tsuyu starten</string>
+    <string name="settings_boot_mode_prepare">Nur TCP-Port öffnen</string>
     <string name="settings_keep_wireless_debugging_summary">Wireless-Debugging bleibt nach dem Start von Tsuyu an. Früher gekoppelte Computer im selben Netz können sich dann mit ADB verbinden, deshalb nur in vertrauenswürdigen Netzen nutzen</string>
     <string name="settings_auto_disable_usb_debugging">USB-Debugging automatisch ausschalten</string>
     <string name="settings_auto_disable_usb_debugging_summary">USB-Debugging ausschalten, wenn Tsuyu gestoppt wird</string>

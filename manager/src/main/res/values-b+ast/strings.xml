@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Amestar la rede actual</string>
     <string name="settings_trusted_networks_unknown">Nun se pue lleer el nome de la rede. Coneuta a una Wi-Fi, activa la ubicación y permite l\'accesu a la ubicación en tou momentu.</string>
     <string name="wadb_notification_trusted_wifi_required">Esperando por una rede Wi-Fi de confianza</string>
+    <string name="settings_boot_mode">Aición al arrancar</string>
+    <string name="settings_boot_mode_start">Aniciar Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Abrir namás el puertu TCP</string>
     <string name="settings_keep_wireless_debugging_summary">Dexa activada la depuración inalámbrica dempués d\'aniciar Tsuyu. Los ordenadores enllazaos enantes na mesma rede puen conectase entós a ADB, polo que usa esto namás en redes de confianza</string>
     <string name="settings_auto_disable_usb_debugging">Desactivar la depuración USB automáticamente</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuración USB cuando Tsuyu pare</string>

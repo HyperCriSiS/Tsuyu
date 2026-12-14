@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">ਮੌਜੂਦਾ ਨੈੱਟਵਰਕ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="settings_trusted_networks_unknown">ਨੈੱਟਵਰਕ ਦਾ ਨਾਮ ਨਹੀਂ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ। Wi-Fi ਨਾਲ ਕਨੈਕਟ ਕਰੋ, ਟਿਕਾਣਾ ਚਾਲੂ ਕਰੋ ਅਤੇ ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਹਮੇਸ਼ਾ ਲਈ ਮਨਜ਼ੂਰ ਕਰੋ।</string>
     <string name="wadb_notification_trusted_wifi_required">ਭਰੋਸੇਯੋਗ Wi-Fi ਨੈੱਟਵਰਕ ਦੀ ਉਡੀਕ ਹੈ</string>
+    <string name="settings_boot_mode">ਬੂਟ ਹੋਣ ਉੱਤੇ ਕਾਰਵਾਈ</string>
+    <string name="settings_boot_mode_start">Tsuyu ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="settings_boot_mode_prepare">ਸਿਰਫ਼ TCP ਪੋਰਟ ਖੋਲ੍ਹੋ</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਰੱਖੋ। ਇਸ ਤਰ੍ਹਾਂ ਇੱਕੋ ਨੈੱਟਵਰਕ ਉੱਤੇ ਪਹਿਲਾਂ ਜੋੜਾਬੱਧ ਕੰਪਿਊਟਰ ADB ਨਾਲ ਕਨੈਕਟ ਹੋ ਸਕਦੇ ਹਨ, ਇਸ ਲਈ ਇਸਨੂੰ ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕਾਂ ਉੱਤੇ ਵਰਤੋ</string>
     <string name="settings_auto_disable_usb_debugging">USB ਡੀਬੱਗਿੰਗ ਆਪਣੇ-ਆਪ ਬੰਦ ਕਰੋ</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu ਬੰਦ ਹੋਣ ਉੱਤੇ USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰੋ</string>

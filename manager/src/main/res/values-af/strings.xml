@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Voeg huidige netwerk by</string>
     <string name="settings_trusted_networks_unknown">Kan nie die netwerknaam lees nie. Koppel aan Wi-Fi, skakel ligging aan en laat ligging toegang te alle tye toe.</string>
     <string name="wadb_notification_trusted_wifi_required">Wag vir \'n vertroude Wi-Fi-netwerk</string>
+    <string name="settings_boot_mode">Aksie by selflaai</string>
+    <string name="settings_boot_mode_start">Begin Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Maak net die TCP-poort oop</string>
     <string name="settings_keep_wireless_debugging_summary">Laat draadlose ontfouting aan nadat Tsuyu begin het. Voorheen gekoppelde rekenaars op dieselfde netwerk kan dan aan ADB koppel, so gebruik dit net op vertroude netwerke</string>
     <string name="settings_auto_disable_usb_debugging">Skakel USB-ontfouting outomaties af</string>
     <string name="settings_auto_disable_usb_debugging_summary">Skakel USB-ontfouting af wanneer Tsuyu stop</string>

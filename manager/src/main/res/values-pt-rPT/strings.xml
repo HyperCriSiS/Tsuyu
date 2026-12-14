@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Adicionar rede atual</string>
     <string name="settings_trusted_networks_unknown">Não é possível ler o nome da rede. Ligue-se ao Wi-Fi, ative a localização e permita o acesso à localização o tempo todo.</string>
     <string name="wadb_notification_trusted_wifi_required">A aguardar uma rede Wi-Fi fiável</string>
+    <string name="settings_boot_mode">Ação no arranque</string>
+    <string name="settings_boot_mode_start">Iniciar o Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Apenas abrir a porta TCP</string>
     <string name="settings_keep_wireless_debugging_summary">Mantém a depuração sem fios ativada depois de o Tsuyu iniciar. Computadores já sincronizados na mesma rede poderão ligar-se ao ADB, por isso utilize apenas em redes de confiança</string>
     <string name="settings_auto_disable_usb_debugging">Desativar a depuração USB automaticamente</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desativa a depuração USB quando o Tsuyu for parado</string>

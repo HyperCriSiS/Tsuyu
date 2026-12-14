@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">현재 네트워크 추가</string>
     <string name="settings_trusted_networks_unknown">네트워크 이름을 읽을 수 없습니다. Wi-Fi에 연결하고 위치를 켠 다음 위치 정보 접근을 항상 허용하세요.</string>
     <string name="wadb_notification_trusted_wifi_required">신뢰할 수 있는 Wi-Fi 네트워크를 기다리는 중</string>
+    <string name="settings_boot_mode">부팅 시 동작</string>
+    <string name="settings_boot_mode_start">Tsuyu 시작</string>
+    <string name="settings_boot_mode_prepare">TCP 포트만 열기</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu가 시작된 뒤에도 무선 디버깅을 켜 둬요. 같은 네트워크에서 이전에 페어링한 컴퓨터가 ADB에 연결할 수 있으므로 신뢰할 수 있는 네트워크에서만 사용하세요</string>
     <string name="settings_auto_disable_usb_debugging">USB 디버깅 자동으로 끄기</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu가 중지되면 USB 디버깅 끄기</string>

@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Thêm mạng hiện tại</string>
     <string name="settings_trusted_networks_unknown">Không đọc được tên mạng. Hãy kết nối Wi-Fi, bật vị trí và cho phép truy cập vị trí mọi lúc.</string>
     <string name="wadb_notification_trusted_wifi_required">Đang chờ mạng Wi-Fi tin cậy</string>
+    <string name="settings_boot_mode">Hành động khi khởi động</string>
+    <string name="settings_boot_mode_start">Khởi động Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Chỉ mở cổng TCP</string>
     <string name="settings_keep_wireless_debugging_summary">Giữ bật gỡ lỗi không dây sau khi Tsuyu khởi động. Khi đó các máy tính đã ghép nối trước đó trên cùng mạng có thể kết nối với ADB, vì vậy chỉ dùng trên các mạng đáng tin cậy</string>
     <string name="settings_auto_disable_usb_debugging">Tự động tắt gỡ lỗi USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tắt gỡ lỗi USB khi Tsuyu dừng</string>

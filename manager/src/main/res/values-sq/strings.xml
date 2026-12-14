@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Shto rrjetin aktual</string>
     <string name="settings_trusted_networks_unknown">Emri i rrjetit nuk mund të lexohet. Lidhu me Wi-Fi, aktivizo vendndodhjen dhe lejo qasjen e vazhdueshme në vendndodhje.</string>
     <string name="wadb_notification_trusted_wifi_required">Po pritet për një rrjet të besuar Wi-Fi</string>
+    <string name="settings_boot_mode">Veprimi gjatë ndezjes</string>
+    <string name="settings_boot_mode_start">Nise Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Hap vetëm portën TCP</string>
     <string name="settings_keep_wireless_debugging_summary">Korrigjimi me valë mbetet i aktivizuar pasi niset Tsuyu. Kompjuterët e çiftuar më parë në të njëjtin rrjet mund të lidhen atëherë me ADB, ndaj përdoreni vetëm në rrjete të besuara</string>
     <string name="settings_auto_disable_usb_debugging">Çaktivizo automatikisht korrigjimin e USB-së</string>
     <string name="settings_auto_disable_usb_debugging_summary">Çaktivizo korrigjimin e USB-së kur ndalon Tsuyu</string>

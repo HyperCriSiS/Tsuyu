@@ -145,6 +145,9 @@
     <string name="settings_trusted_networks_add">Tambah rangkaian semasa</string>
     <string name="settings_trusted_networks_unknown">Tidak dapat membaca nama rangkaian. Sambung ke Wi-Fi, hidupkan lokasi dan benarkan akses lokasi sepanjang masa.</string>
     <string name="wadb_notification_trusted_wifi_required">Menunggu rangkaian Wi-Fi dipercayai</string>
+    <string name="settings_boot_mode">Tindakan semasa but</string>
+    <string name="settings_boot_mode_start">Mulakan Tsuyu</string>
+    <string name="settings_boot_mode_prepare">Buka port TCP sahaja</string>
     <string name="settings_keep_wireless_debugging_summary">Biarkan penyahpepijatan wayarles hidup selepas Tsuyu dimulakan. Komputer yang telah digandingkan pada rangkaian yang sama kemudian boleh menyambung ke ADB, jadi gunakan ini pada rangkaian yang dipercayai sahaja</string>
     <string name="settings_auto_disable_usb_debugging">Matikan Penyahpepijatan USB secara automatik</string>
     <string name="settings_auto_disable_usb_debugging_summary">Matikan Penyahpepijatan USB apabila Tsuyu berhenti</string>
