@@ -1,26 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 32dp touch area like the Material thumb: 24dp square when checked, 16dp otherwise -->
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_checked="true">
-        <inset android:inset="4dp">
-            <shape>
-                <size
-                    android:width="24dp"
-                    android:height="24dp" />
-                <corners android:radius="2dp" />
-                <solid android:color="@android:color/white" />
-            </shape>
-        </inset>
+<!-- 20dp square inside the 28dp track height. Layer insets, unlike an inset drawable,
+     report no padding, so the switch does not move or resize the thumb. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp">
+        <shape>
+            <size
+                android:width="20dp"
+                android:height="20dp" />
+            <corners android:radius="2dp" />
+            <solid android:color="@android:color/white" />
+        </shape>
     </item>
-    <item>
-        <inset android:inset="8dp">
-            <shape>
-                <size
-                    android:width="16dp"
-                    android:height="16dp" />
-                <corners android:radius="2dp" />
-                <solid android:color="@android:color/white" />
-            </shape>
-        </inset>
-    </item>
-</selector>
+</layer-list>

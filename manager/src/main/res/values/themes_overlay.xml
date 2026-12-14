@@ -25,6 +25,8 @@
         <!-- With system colors the secondary button fill follows the dynamic palette -->
         <item name="secondaryButtonBackgroundColor">?colorSurface</item>
         <item name="goldHighlightColor">?colorPrimary</item>
+        <item name="switchTrackColor">?colorSurfaceContainerHighest</item>
+        <item name="switchThumbColor">?colorOutline</item>
     </style>
 
 </resources>

@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Not tinted, so the checked track can carry the gradient; the rest keeps the Material colors -->
-<selector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:ignore="PrivateResource">
+<!-- Not tinted, so the checked track can carry the gradient -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true" android:state_enabled="true">
         <shape>
             <size
                 android:width="52dp"
-                android:height="32dp" />
+                android:height="28dp" />
             <corners android:radius="4dp" />
             <gradient
                 android:angle="315"
@@ -19,9 +17,9 @@
         <shape>
             <size
                 android:width="52dp"
-                android:height="32dp" />
+                android:height="28dp" />
             <corners android:radius="4dp" />
-            <solid android:color="@color/mtrl_switch_track_tint" />
+            <solid android:color="@color/switch_track_color" />
         </shape>
     </item>
 </selector>

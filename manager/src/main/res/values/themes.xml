@@ -50,6 +50,8 @@
         <item name="goldHighlightColor">#DFD0A3</item>
         <item name="goldInkColor">#17130B</item>
         <item name="switchCheckedStrokeColor">#8A6F3A</item>
+        <item name="switchTrackColor">?colorSurfaceContainerHighest</item>
+        <item name="switchThumbColor">?colorOutline</item>
         <item name="statusCardColor">?colorSurfaceContainerLow</item>
 
         <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>
@@ -111,6 +113,8 @@
         <item name="goldHighlightColor">#DFD0A3</item>
         <item name="goldInkColor">?colorOnPrimary</item>
         <item name="switchCheckedStrokeColor">?colorPrimary</item>
+        <item name="switchTrackColor">#11161D</item>
+        <item name="switchThumbColor">#9AA3AE</item>
         <item name="statusCardColor">?colorSecondaryContainer</item>
 
         <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>

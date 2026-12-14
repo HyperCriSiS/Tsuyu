@@ -7,5 +7,7 @@
     <attr name="goldHighlightColor" format="color" />
     <attr name="goldInkColor" format="color" />
     <attr name="switchCheckedStrokeColor" format="color" />
+    <attr name="switchTrackColor" format="color" />
+    <attr name="switchThumbColor" format="color" />
     <attr name="statusCardColor" format="color" />
 </resources>
