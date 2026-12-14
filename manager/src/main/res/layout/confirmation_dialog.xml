@@ -16,9 +16,7 @@
         android:layout_height="24dp"
         android:layout_gravity="center"
         android:importantForAccessibility="no"
-        android:src="@drawable/ic_system_icon"
-        android:tint="?goldColor"
-        android:tintMode="src_in" />
+        android:src="@drawable/ic_logo" />
 
     <TextView
         android:id="@android:id/title"
