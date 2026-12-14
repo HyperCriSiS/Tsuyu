@@ -259,8 +259,8 @@ public class ShizukuConfigManager extends ConfigManager {
     public ShizukuConfig.PackageEntry find(int uid) {
         synchronized (this) {
             ShizukuConfig.PackageEntry entry = findLocked(uid);
-            if (entry != null && entry.isAllowed()) {
-                verifySignersLocked(entry);
+            if (entry != null && entry.isAllowed() && !verifySignersLocked(entry)) {
+                return null;
             }
             return entry;
         }
@@ -268,30 +268,40 @@ public class ShizukuConfigManager extends ConfigManager {
 
     /**
      * A grant belongs to the signing certificate it was given to. An app with the same UID or package name
-     * but another signer loses the allowed flag and is asked again.
+     * but another signer loses the grant and is asked again.
+     *
+     * @return false if the entry was removed
      */
-    private void verifySignersLocked(ShizukuConfig.PackageEntry entry) {
+    private boolean verifySignersLocked(ShizukuConfig.PackageEntry entry) {
         Set<String> current = new LinkedHashSet<>();
         Set<String> history = new LinkedHashSet<>();
         if (!readSigners(entry.uid, current, history)) {
             // Never drop a grant because the package manager did not answer.
             LOGGER.w("can't read the signers for uid %d, keeping the grant unchecked", entry.uid);
-            return;
+            return true;
         }
 
         switch (SignerCheck.check(entry.signers, current, history)) {
             case MATCH:
-                return;
+                return true;
             case ADOPT:
                 entry.signers = new ArrayList<>(current);
-                break;
-            case MISMATCH:
+                scheduleWriteLocked();
+                return true;
+            default:
+                // Also take the runtime permission back, or the next server start would restore the grant.
                 LOGGER.w("remove the grant for uid %d since the signing certificate changed", entry.uid);
-                entry.flags &= ~ConfigManager.FLAG_ALLOWED;
-                entry.signers = null;
-                break;
+                int userId = UserHandleCompat.getUserId(entry.uid);
+                for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(entry.uid)) {
+                    try {
+                        Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    } catch (Throwable tr) {
+                        LOGGER.w(tr, "revokeRuntimePermission");
+                    }
+                }
+                removeLocked(entry.uid);
+                return false;
         }
-        scheduleWriteLocked();
     }
 
     /**
@@ -370,7 +380,7 @@ public class ShizukuConfigManager extends ConfigManager {
             entry.flags = newValue;
         }
         if ((mask & ConfigManager.MASK_PERMISSION) != 0) {
-            // Bind a new grant to the current signers. If they can't be read, the first check adopts them.
+            // Bind a changed grant to the current signers. If they can't be read, the first check adopts them.
             Set<String> current = new LinkedHashSet<>();
             entry.signers = entry.isAllowed() && readSigners(uid, current, new LinkedHashSet<>())
                     ? new ArrayList<>(current) : null;
