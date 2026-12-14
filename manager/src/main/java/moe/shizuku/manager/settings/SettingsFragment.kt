@@ -50,6 +50,8 @@ import moe.shizuku.manager.receiver.BootCompleteReceiver
 import moe.shizuku.manager.receiver.NotifCancelReceiver
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.CustomTabsHelper
+import moe.shizuku.manager.worker.UpdateCheckWorker
+import android.widget.EditText
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -69,7 +71,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private lateinit var tcpModePreference: TwoStatePreference
     private lateinit var tcpPortPreference: EditTextPreference
     private lateinit var languagePreference: ListPreference
-    private lateinit var translationPreference: Preference
     private lateinit var translationContributorsPreference: Preference
     private lateinit var nightModePreference: IntegerSimpleMenuPreference
     private lateinit var blackNightThemePreference: TwoStatePreference
@@ -103,7 +104,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         tcpModePreference = findPreference(KEY_TCP_MODE)!!
         tcpPortPreference = findPreference(KEY_TCP_PORT)!!
         languagePreference = findPreference(KEY_LANGUAGE)!!
-        translationPreference = findPreference(KEY_TRANSLATION)!!
         translationContributorsPreference = findPreference(KEY_TRANSLATION_CONTRIBUTORS)!!
         nightModePreference = findPreference(KEY_NIGHT_MODE)!!
         blackNightThemePreference = findPreference(KEY_BLACK_NIGHT_THEME)!!
@@ -293,14 +293,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             } else isVisible = false
         }
 
-        translationPreference.apply {
-            summary = context.getString(R.string.settings_translation_summary, context.getString(R.string.app_name))
-            setOnPreferenceClickListener {
-                CustomTabsHelper.launchUrlOrCopy(context, context.getString(R.string.translation_url))
-                true
-            }
-        }
-
         translationContributorsPreference.apply {
             val contributors = context.getString(R.string.translation_contributors).toHtml().toString()
             if (contributors.isNotBlank()) {
@@ -309,6 +301,41 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
 
         updateModePreference.value = ShizukuSettings.getUpdateMode()
+        updateBackgroundState()
+
+        findPreference<IntegerSimpleMenuPreference>(UpdateCheckWorker.KEY_INTERVAL)!!.apply {
+            fun showSummary(value: Int) {
+                val hours = UpdateCheckWorker.intervalHours()
+                summary = if (value == UpdateCheckWorker.CUSTOM)
+                    resources.getQuantityString(R.plurals.update_interval_hours, hours, hours) else "%s"
+            }
+            showSummary(value)
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != UpdateCheckWorker.CUSTOM) {
+                    showSummary(newValue as Int)
+                    return@setOnPreferenceChangeListener true
+                }
+                val pad = (24 * resources.displayMetrics.density).toInt()
+                val input = EditText(context).apply {
+                    inputType = InputType.TYPE_CLASS_NUMBER
+                    setText(UpdateCheckWorker.intervalHours().toString())
+                }
+                MaterialAlertDialogBuilder(context)
+                    .setTitle(R.string.update_interval_custom_title)
+                    .setView(FrameLayout(context).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        val hours = input.text.toString().toIntOrNull()?.coerceIn(1, 24 * 30)
+                            ?: return@setPositiveButton
+                        ShizukuSettings.getPreferences().edit()
+                            .putInt(UpdateCheckWorker.KEY_INTERVAL_CUSTOM, hours).apply()
+                        value = UpdateCheckWorker.CUSTOM
+                        showSummary(value)
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+                false
+            }
+        }
 
         helpPreference.setOnPreferenceClickListener {
             CustomTabsHelper.launchUrlOrCopy(context, context.getString(R.string.help_url))
@@ -327,6 +354,12 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         advancedCategory.isVisible = legacyPairingPreference.isVisible
     }
 
+    // Background search needs "Check for updates" to be on.
+    private fun updateBackgroundState() {
+        findPreference<Preference>(UpdateCheckWorker.KEY_ENABLED)!!.isEnabled =
+            ShizukuSettings.getUpdateMode() != ShizukuSettings.UpdateMode.OFF
+    }
+
     override fun onResume() {
         super.onResume()
         preferenceScreen.sharedPreferences?.registerOnSharedPreferenceChangeListener(this)
@@ -342,6 +375,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
         when (key) {
             KEY_WATCHDOG -> watchdogPreference.isChecked = ShizukuSettings.isWatchdogRunning()
+            KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
+            UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
+                updateBackgroundState()
+                UpdateCheckWorker.schedule(requireContext())
+            }
         }
     }
 

@@ -1,16 +1,29 @@
 package moe.shizuku.manager.home
 
-import android.os.Build
 import kotlinx.coroutines.CoroutineScope
+import moe.shizuku.manager.R
 import moe.shizuku.manager.management.AppsViewModel
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.IdBasedRecyclerViewAdapter
 import rikka.recyclerview.IndexCreatorPool
-import rikka.shizuku.Shizuku
 
-class HomeAdapter(private val homeModel: HomeViewModel, private val appsModel: AppsViewModel, private val scope: CoroutineScope) :
-    IdBasedRecyclerViewAdapter(ArrayList()) {
+/** The cards of the status, log or tools tab, picked by [page]. */
+class HomeAdapter(
+    private val homeModel: HomeViewModel,
+    private val appsModel: AppsViewModel,
+    scope: CoroutineScope,
+) : IdBasedRecyclerViewAdapter(ArrayList()) {
+
+    private val statusCreator = ServerStatusViewHolder.creator(scope)
+    private val otherWaysCreator = OtherWaysViewHolder.creator(scope)
+    private val appsCreator = HomeAppsViewHolder.creator { appsModel.load(true) }
+
+    var page = R.id.tab_status
+        set(value) {
+            field = value
+            updateData()
+        }
 
     init {
         updateData()
@@ -18,13 +31,12 @@ class HomeAdapter(private val homeModel: HomeViewModel, private val appsModel: A
     }
 
     companion object {
-
         private const val ID_STATUS = 0L
         private const val ID_APPS = 1L
         private const val ID_TERMINAL = 2L
-        private const val ID_START_ROOT = 3L
-        private const val ID_START_WADB = 4L
-        private const val ID_START_ADB = 5L
+        private const val ID_CHECKLIST = 3L
+        private const val ID_OTHER_WAYS = 4L
+        private const val ID_BOOT_LOG = 5L
         private const val ID_LEARN_MORE = 6L
         private const val ID_ADB_PERMISSION_LIMITED = 7L
         private const val ID_AUTOMATION = 8L
@@ -37,40 +49,33 @@ class HomeAdapter(private val homeModel: HomeViewModel, private val appsModel: A
 
     fun updateData() {
         val status = homeModel.serviceStatus.value?.data ?: return
-        val grantedCount = appsModel.grantedCount.value?.data ?: 0
-        val adbPermission = status.permission
         val running = status.isRunning
-        val isPrimaryUser = UserHandleCompat.myUserId() == 0
 
         clear()
-        addItem(ServerStatusViewHolder.CREATOR, status, ID_STATUS)
-
-        if (adbPermission) {
-            addItem(ManageAppsViewHolder.CREATOR, status to grantedCount, ID_APPS)
-            addItem(TerminalViewHolder.CREATOR, status, ID_TERMINAL)
+        if (page == R.id.tab_log) {
+            addItem(ActivityLogViewHolder.CREATOR, null, ID_BOOT_LOG)
+        } else if (page == R.id.tab_tools) {
+            if (status.permission) addItem(TerminalViewHolder.CREATOR, status, ID_TERMINAL)
+            addItem(AutomationViewHolder.CREATOR, null, ID_AUTOMATION)
+            addItem(StealthViewHolder.CREATOR, null, ID_STEALTH)
+            addItem(LearnMoreViewHolder.CREATOR, null, ID_LEARN_MORE)
+        } else {
+            addItem(statusCreator, status, ID_STATUS)
+            if (running && !status.permission) {
+                addItem(AdbPermissionLimitedViewHolder.CREATOR, status, ID_ADB_PERMISSION_LIMITED)
+            }
+            if (!running && UserHandleCompat.myUserId() == 0) {
+                addItem(ChecklistViewHolder.CREATOR, null, ID_CHECKLIST)
+                // Without root or Wireless debugging, the start button already shows the adb command.
+                if (StartActions.isWirelessSupported() || EnvironmentUtils.isRooted()) {
+                    addItem(otherWaysCreator, null, ID_OTHER_WAYS)
+                }
+            }
+            val apps = appsModel.packages.value?.data
+            if (running && status.permission && apps != null) {
+                addItem(appsCreator, apps, ID_APPS)
+            }
         }
-
-        if (running && !adbPermission) {
-            addItem(AdbPermissionLimitedViewHolder.CREATOR, status, ID_ADB_PERMISSION_LIMITED)
-        }
-
-        if (isPrimaryUser) {
-            val rootRestart = running && status.uid == 0
-
-            if (EnvironmentUtils.isRooted()) addItem(StartRootViewHolder.CREATOR, rootRestart, ID_START_ROOT)
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R ||
-                EnvironmentUtils.isTelevision() ||
-                EnvironmentUtils.getAdbTcpPort() > 0
-            ) addItem(StartWirelessAdbViewHolder.creator(scope), null, ID_START_WADB)
-
-            addItem(StartAdbViewHolder.CREATOR, null, ID_START_ADB)
-        }
-        addItem(AutomationViewHolder.CREATOR, null, ID_AUTOMATION)
-
-        addItem(StealthViewHolder.CREATOR, null, ID_STEALTH)
-
-        addItem(LearnMoreViewHolder.CREATOR, null, ID_LEARN_MORE)
         notifyDataSetChanged()
     }
 }

@@ -1,280 +1,341 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- To translators: you can leave your here -->
-    <!-- Home - Status -->
-    <string name="home_status_service_is_running">%1$s در حال اجرا است</string>
+    <string name="home_status_service_is_running">%1$s در حال اجراست</string>
     <string name="home_status_service_not_running">%1$s در حال اجرا نیست</string>
     <string name="home_status_service_version">نسخه %2$s، %1$s</string>
-    <string name="home_status_service_version_update"><![CDATA[نسخه %2$s، %1$s<br>برای به‌روزرسانی به نسخه %3$s برنامه را راه‌اندازی مجدد نمایید]]></string>
-    <!-- Home - Adb -->
-    <string name="home_adb_title"><![CDATA[با اتصال به رایانه شروع کنید]]></string>
-    <string name="home_adb_description"><![CDATA[برای دستگاه‌های بدون دسترسی ریشه (روت)، باید از adb برای راه‌اندازی Tsuyu استفاده کنید (نیاز به اتصال به رایانه دارد). این فرآیند باید هر بار که دستگاه راه اندازی مجدد می شود تکرار شود. لطفاً <b><a href=\"%1$s\">راهنما را بخوانید</a></b>.]]></string>
+    <string name="home_status_service_version_update"><![CDATA[نسخه %2$s، %1$s<br>برای به‌روزرسانی به نسخه %3$s دوباره شروع کنید]]></string>
+    <string name="home_adb_title"><![CDATA[شروع از طریق رایانه]]></string>
+    <string name="home_adb_description"><![CDATA[بدون root، Tsuyu با adb از یک رایانه شروع می‌شود. این کار پس از هر راه‌اندازی مجدد دستگاه دوباره لازم است. برای جزئیات، <b><a href="%1$s">راهنما</a></b> را ببینید.]]></string>
     <string name="home_adb_button_view_help">خواندن راهنما</string>
-    <string name="home_adb_button_view_command">مشاهده دستور</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* ملاحظات دیگری نیز وجود دارد، لطفاً تأیید کنید که ابتدا راهنما را خوانده اید.]]></string>
-    <string name="home_adb_dialog_view_command_copy_button">رونوشت</string>
+    <string name="home_adb_button_view_command">نمایش فرمان</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* لطفاً ابتدا راهنما را بخوانید، جزئیات بیشتری دارد.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">کپی</string>
     <string name="home_adb_dialog_view_command_button_send">ارسال</string>
-    <!-- Home - Wireless Adb -->
-    <string name="home_wireless_adb_title"><![CDATA[از طریق اشکال زدایی بی‌سیم شروع کنید]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[در اندروید ۱۱ یا بالاتر، می‌توانید اشکال‌زدایی بی‌سیم را فعال کنید و Tsuyu را مستقیماً از دستگاه خود بدون اتصال به رایانه شروع کنید.<p>لطفاً ابتدا راهنمای گام به گام را مطالعه کنید.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[قبل از اندروید ۱۱، برای فعال کردن اشکال‌زدایی بی‌سیم، اتصال به رایانه لازم است.]]></string>
-    <string name="home_wireless_adb_view_guide_button">راهنمای گام به گام</string>
-    <!-- Adb -->
-    <string name="dialog_adb_discovery">جستجوی خدمات اشکال زدایی بی‌سیم</string>
-    <string name="dialog_adb_discovery_message">لطفاً \"اشکال‌زدایی بی‌سیم\" را در \"گزینه‌های توسعه
-        دهنده\" فعال کنید. وقتی شبکه تغییر می‌کند، \"اشکال‌زدایی بی‌سیم\" به‌طور خودکار غیرفعال
-        می‌شود.\n\nتوجه داشته باشید، \"گزینه‌های توسعه دهنده\" یا \"اشکال‌زدایی USB\" را غیرفعال
-        نکنید، در غیر این صورت Tsuyu متوقف خواهد شد.</string>
-    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">لطفاً در صورتی که به جستجو
-        ادامه داد \"اشکال‌زدایی بی‌سیم\" را غیرفعال و فعال کنید.</string>
-    <string name="dialog_adb_port">درگاه</string>
-    <string name="dialog_adb_invalid_port">درگاه یک عدد صحیح از ۱ تا ۶۵۵۳۵ است.</string>
-    <string name="adb_pairing">مرتبط کردن</string>
-    <string name="dialog_adb_pairing_title">مرتبط کردن با دستگاه</string>
-    <string name="dialog_adb_pairing_discovery">جستجوی خدمات مرتبط کردن</string>
-    <string name="dialog_adb_pairing_paring_code">رمز مرتبط کردن</string>
-    <string name="paring_code_is_wrong">رمز مرتبط کردن اشتباه است.</string>
-    <string name="cannot_connect_port">نمی توانم به سرویس اشکال زدایی بی سیم وصل شوم.\n\nلطفا مطمئن
-        شوید که شیزوکو در تمام برنامه های فایروال، مسدودسازی تبلیغات، VPN یا برنامه های مشابه که
-        دسترسی به شبکه را محدود می کنند، در لیست سفید قرار دارد.</string>
-    <string name="dialog_wireless_adb_not_enabled">اشکال‌زدایی بی‌سیم فعال نیست.\nتوجه داشته باشید،
-        قبل از اندروید ۱۱، برای فعال کردن اشکال‌زدایی بی‌سیم، اتصال به رایانه ضروری است.</string>
-    <string name="dialog_usb_debugging_not_enabled">اشکال‌زدایی USB فعال نیست.\nلطفاً آن را در
-        «گزینه‌های توسعه‌دهنده» فعال کنید.</string>
-    <string name="dialog_adb_pairing_message">لطفاً با انجام مراحل زیر، جفت‌سازی را شروع کنید:\n- به
-        «گزینه‌های توسعه‌دهنده» بروید\n- «اشکال‌زدایی USB» و «اشکال‌زدایی بی‌سیم» را فعال کنید\n-
-        روی سمت چپ «اشکال‌زدایی بی‌سیم» ضربه بزنید\n- روی «جفت کردن دستگاه با کد جفت‌سازی» ضربه
-        بزنید\n- کد جفت‌سازی را در اعلان وارد کنید</string>
-    <string name="dialog_adb_pairing_accessibility_permission">در اندروید ۱۴، نصب/به‌روزرسانی
-        Shizuku با استفاده از Package Installer، مجوز ^1 را که برای فعال کردن سرویس دسترسی برای
-        جفت‌سازی لازم است، لغو می‌کند.\n\nبرای اعطای آن، دستور ADB زیر را اجرا کنید:\n\n^2\n\nپس از
-        اجرای دستور، می‌توانید فرآیند جفت‌سازی را ادامه دهید.\n\nتوجه: می‌توانید با نصب/به‌روزرسانی
-        Shizuku با ADB، از این مرحله عبور کنید.</string>
-    <string name="dialog_adb_pairing_accessibility_enable">لطفاً برای شروع فرآیند جفت‌سازی، سرویس
-        دسترسی را فعال کنید. این به شیزوکو اجازه می‌دهد تا کد جفت‌سازی را تشخیص دهد.\n\nسرویس دسترسی
-        هنگام یافتن کد یا پس از ۱ دقیقه برای صرفه‌جویی در مصرف انرژی خاموش می‌شود.</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">لطفاً با انجام مراحل زیر، جفت‌سازی را
-        شروع کنید:\n- به «گزینه‌های توسعه‌دهنده» بروید\n- «اشکال‌زدایی USB» و «اشکال‌زدایی بی‌سیم»
-        را فعال کنید\n- روی سمت چپ «اشکال‌زدایی بی‌سیم» ضربه بزنید\n- روی «جفت‌سازی دستگاه با کد
-        جفت‌سازی» ضربه بزنید. شیزوکو به‌طور خودکار کد جفت‌سازی را تشخیص می‌دهد.</string>
-    <string name="adb_pairing_requires_multi_window">لطفاً ابتدا وارد حالت تقسیم صفحه (چند پنجره)
-        شوید.</string>
-    <string name="adb_pairing_requires_multi_window_reason">سیستم نیاز دارد که دیالوگ جفت سازی همیشه
-        قابل مشاهده باشد. استفاده از حالت تقسیم صفحه تنها راهی است که این برنامه و دیالوگ سیستم
-        همزمان قابل مشاهده باشند.</string>
-    <string name="adb_error_key_store">امکان تولید کلید برای اشکال زدایی بی سیم وجود ندارد.\nاین
-        ممکن است به این دلیل باشد که مکانیزم KeyStore این دستگاه خراب شده است.</string>
-    <string name="adb_stopping_tcp">بستن پورت TCP</string>
-    <string name="adb_error_stop_tcp">متوقف کردن ADB روی TCP ناموفق بود</string>
-    <string name="adb_pair_required">لطفاً ابتدا مرحله مرتبط کردن را طی کنید.</string>
-    <string name="enable">فعال کردن</string>
-    <string name="development_settings">گزینه های توسعه دهنده</string>
-    <string name="notification_settings">گزینه های اعلان</string>
-    <string name="adb_pairing_tutorial_title">برنامه Shizuku را با دستگاه خود مرتبط کنید</string>
-    <string name="adb_pairing_tutorial_content_notification">یک اعلان از Shizuku به شما امکان می دهد
-        مرتبط کردن را تکمیل کنید.</string>
-    <string name="adb_pairing_tutorial_content_steps">به «گزینه‌های توسعه‌دهنده» بروید، سپس
-        «اشکال‌زدایی USB» و «اشکال‌زدایی بی‌سیم» را فعال کنید.</string>
-    <string name="adb_pairing_tutorial_content_enter_pairing_code">روی سمت چپ «اشکال‌زدایی بی‌سیم»
-        ضربه بزنید، سپس روی «جفت کردن دستگاه با کد جفت‌سازی» ضربه بزنید. کد را در اعلان وارد کنید تا
-        جفت‌سازی تکمیل شود.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">فرآیند مرتبط شدن به شما نیاز
-        دارد که با اعلان Shizuku تعامل داشته باشید. لطفاً به Shizuku اجازه دهید تا اعلان‌ها را ارسال
-        کند.</string>
-    <string name="adb_pairing_tutorial_content_miui">کاربران MIUI ممکن است نیاز داشته باشند که در
-        تنظیمات دستگاه، سبک اعلان را به \"اندروید\" از \"اعلان ها\" - \"سایه اعلان\" تغییر دهند.</string>
-    <string name="adb_pairing_tutorial_content_miui_2">در غیر این صورت، ممکن است نتوانید کد جفت سازی
-        را از طریق اعلان وارد کنید.</string>
-    <string name="adb_pairing_tutorial_content_finish">برگرد به شیزوکو و شیزوکو را شروع کن.</string>
-    <string name="adb_pairing_tutorial_content_network">شیزوکو باید به شبکه محلی دسترسی پیدا کند.
-        این سیستم توسط مجوز شبکه کنترل می شود.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">برخی سیستم ها (مانند
-        MIUI) اجازه نمی دهند برنامه ها زمانی که قابل مشاهده نیستند، حتی اگر برنامه از سرویس پیش
-        زمینه استفاده کند، به شبکه دسترسی پیدا کنند. لطفا ویژگی های بهینه سازی باتری شیزوکو را در
-        چنین سیستم هایی غیرفعال کنید.</string>
-    <!-- Home - Root -->
-    <string name="home_root_title"><![CDATA[راه‌اندازی (برای دستگاه‌هایی با دسترسی ریشه)]]></string>
-    <string name="home_root_description"><![CDATA[اگر از Magisk استفاده می‌کنید، می‌توانید %1$sرا امتحان کنید. برای کاربران روت، در نهایت جایگزین Tsuyu خواهد شد. توجه داشته باشید، برنامه‌های موجود برای استفاده از %2$sباید کمی تغییر کنند.]]></string>
-    <string name="home_root_button_start">راه‌اندازی</string>
+    <string name="home_wireless_adb_title"><![CDATA[شروع با اشکال‌زدایی بی‌سیم]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[در Android 11 و جدیدتر، Tsuyu می‌تواند با اشکال‌زدایی بی‌سیم مستقیماً روی همین دستگاه و بدون رایانه شروع شود.<p>لطفاً ابتدا راهنمای گام‌به‌گام را بخوانید.]]></string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[پیش از Android 11، اشکال‌زدایی بی‌سیم را فقط از طریق رایانه می‌توان روشن کرد.]]></string>
+    <string name="home_wireless_adb_view_guide_button">راهنمای گام‌به‌گام</string>
+    <string name="dialog_adb_discovery">در حال جست‌وجوی اشکال‌زدایی بی‌سیم</string>
+    <string name="dialog_adb_discovery_message">لطفاً «اشکال‌زدایی بی‌سیم» را در «گزینه‌های برنامه‌نویس» روشن کنید. با تغییر شبکه، خودش خاموش می‌شود.\n\nنکته: «گزینه‌های برنامه‌نویس» یا «اشکال‌زدایی USB» را خاموش نکنید، وگرنه Tsuyu متوقف می‌شود.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">اگر جست‌وجو تمام نشد، «اشکال‌زدایی بی‌سیم» را خاموش و دوباره روشن کنید.</string>
+    <string name="dialog_adb_port">Port</string>
+    <string name="dialog_adb_invalid_port">port باید عددی از 1 تا 65535 باشد.</string>
+    <string name="adb_pairing">جفت‌سازی</string>
+    <string name="dialog_adb_pairing_title">جفت‌سازی با دستگاه</string>
+    <string name="dialog_adb_pairing_discovery">در حال جست‌وجوی سرویس جفت‌سازی</string>
+    <string name="dialog_adb_pairing_paring_code">کد جفت‌سازی</string>
+    <string name="paring_code_is_wrong">کد جفت‌سازی نادرست است.</string>
+    <string name="cannot_connect_port">اتصال به اشکال‌زدایی بی‌سیم ممکن نیست.\n\nمطمئن شوید Tsuyu در دیوار آتش، مسدودکننده تبلیغات، VPN یا برنامه‌های مشابهی که دسترسی به شبکه را محدود می‌کنند مجاز است.</string>
+    <string name="dialog_wireless_adb_not_enabled">اشکال‌زدایی بی‌سیم روشن نیست.\nنکته: پیش از Android 11 فقط از طریق رایانه می‌توان آن را روشن کرد.</string>
+    <string name="dialog_usb_debugging_not_enabled">اشکال‌زدایی USB روشن نیست.\nلطفاً آن را در «گزینه‌های برنامه‌نویس» روشن کنید.</string>
+    <string name="dialog_adb_pairing_message">برای جفت‌سازی:\n• «گزینه‌های برنامه‌نویس» را باز کنید\n• «اشکال‌زدایی USB» و «اشکال‌زدایی بی‌سیم» را روشن کنید\n• روی متن «اشکال‌زدایی بی‌سیم» ضربه بزنید\n• روی «جفت کردن دستگاه با کد جفت‌سازی» ضربه بزنید\n• کد جفت‌سازی را در اعلان وارد کنید</string>
+    <string name="dialog_adb_pairing_accessibility_permission">در Android 14، نصب یا به‌روزرسانی Tsuyu با نصب‌کننده بسته سیستم، مجوز ^1 را حذف می‌کند. جفت‌سازی برای روشن کردن سرویس دسترس‌پذیری به آن نیاز دارد.\n\nبرای اعطای آن، این فرمان ADB را اجرا کنید:\n\n^2\n\nسپس جفت‌سازی را ادامه دهید.\n\nنکته: اگر Tsuyu را با ADB نصب یا به‌روزرسانی کنید، این مشکل پیش نمی‌آید.</string>
+    <string name="dialog_adb_pairing_accessibility_enable">برای شروع جفت‌سازی، سرویس دسترس‌پذیری را روشن کنید. این سرویس به Tsuyu اجازه می‌دهد کد جفت‌سازی را بخواند.\n\nسرویس پس از پیدا شدن کد یا بعد از یک دقیقه خودش خاموش می‌شود.</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">برای جفت‌سازی:\n• «گزینه‌های برنامه‌نویس» را باز کنید\n• «اشکال‌زدایی USB» و «اشکال‌زدایی بی‌سیم» را روشن کنید\n• روی متن «اشکال‌زدایی بی‌سیم» ضربه بزنید\n• روی «جفت کردن دستگاه با کد جفت‌سازی» ضربه بزنید. Tsuyu کد جفت‌سازی را خودکار می‌خواند.</string>
+    <string name="adb_pairing_requires_multi_window">لطفاً ابتدا صفحه تقسیم‌شده را باز کنید.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Android لازم می‌داند که پنجره جفت‌سازی قابل‌مشاهده بماند. فقط در صفحه تقسیم‌شده این برنامه و پنجره سیستم هم‌زمان دیده می‌شوند.</string>
+    <string name="adb_error_key_store">ساخت کلید برای اشکال‌زدایی بی‌سیم ممکن نیست.\nشاید KeyStore این دستگاه خراب باشد.</string>
+    <string name="adb_stopping_tcp">در حال بستن TCP port</string>
+    <string name="adb_error_stop_tcp">توقف ADB روی TCP ممکن نیست</string>
+    <string name="adb_pair_required">لطفاً ابتدا جفت‌سازی کنید.</string>
+    <string name="enable">روشن کردن</string>
+    <string name="development_settings">گزینه‌های برنامه‌نویس</string>
+    <string name="notification_settings">تنظیمات اعلان</string>
+    <string name="adb_pairing_tutorial_title">جفت کردن Tsuyu با دستگاه</string>
+    <string name="adb_pairing_tutorial_content_notification">اعلانی از Tsuyu شما را در جفت‌سازی راهنمایی می‌کند.</string>
+    <string name="adb_pairing_tutorial_content_steps">«گزینه‌های برنامه‌نویس» را باز کنید و «اشکال‌زدایی USB» و «اشکال‌زدایی بی‌سیم» را روشن کنید.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">روی متن «اشکال‌زدایی بی‌سیم» و سپس روی «جفت کردن دستگاه با کد جفت‌سازی» ضربه بزنید. کد را در اعلان وارد کنید.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">جفت‌سازی از طریق اعلانی از Tsuyu انجام می‌شود. لطفاً به Tsuyu اجازه نمایش اعلان بدهید.</string>
+    <string name="adb_pairing_tutorial_content_miui">در MIUI شاید لازم باشد در تنظیمات سیستم، در «اعلان‌ها» > «پرده اعلان»، سبک اعلان را روی «Android» بگذارید.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">در غیر این صورت ممکن است نتوانید کد جفت‌سازی را در اعلان وارد کنید.</string>
+    <string name="adb_pairing_tutorial_content_finish">به Tsuyu برگردید و آن را شروع کنید.</string>
+    <string name="adb_pairing_tutorial_content_network">Tsuyu به شبکه محلی دسترسی نیاز دارد. این دسترسی را مجوز شبکه کنترل می‌کند.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">برخی سیستم‌ها (مانند MIUI) دسترسی برنامه‌های پس‌زمینه به شبکه را حتی با سرویس پیش‌زمینه مسدود می‌کنند. در این سیستم‌ها، بهینه‌سازی باتری را برای Tsuyu خاموش کنید.</string>
+    <string name="home_root_title"><![CDATA[شروع با root]]></string>
+    <string name="home_root_description"><![CDATA[اگر از Magisk استفاده می‌کنید، می‌توانید %1$s را امتحان کنید. قرار است در آینده برای کاربران root جایگزین Tsuyu شود. برنامه‌های موجود برای استفاده از %2$s به تغییرات کوچکی نیاز دارند.]]></string>
+    <string name="home_root_button_start">شروع</string>
     <string name="home_root_button_restart">راه‌اندازی مجدد</string>
-    <!-- Home - Application management -->
-    <string name="home_app_management_title">مدیریت برنامه</string>
-    <plurals name="home_app_management_authorized_apps_count">
-        <item quantity="one"><![CDATA[%d برنامه مجاز]]></item>
-        <item quantity="other"><![CDATA[%d برنامه مجاز]]></item>
-    </plurals>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[برای مدیریت برنامه های مجاز ضربه بزنید]]></string>
-    <string name="home_app_management_empty">برنامه‌هایی که درخواست مجوز Shizuku را داده‌اند یا آن
-        را اعلام کرده‌اند، اینجا نمایش داده می‌شوند.</string>
-    <!-- Home - Automation -->
-    <string name="home_automation_title">کنترل شیزوکو با برنامه‌های اتوماسیون</string>
-    <string name="home_automation_button_view_intents">مشاهده اهداف</string>
-    <!-- Home - Stealth mode -->
-    <!-- Home - Learn more -->
-    <string name="home_learn_more_title">راهنمای توسعه‌دهنده</string>
-    <string name="home_learn_more_description">یاد بگیرید که چگونه با Shizuku توسعه دهید</string>
-    <!-- Home - Adb permissions limited -->
-    <string name="home_adb_is_limited_title">شما باید یک قدم اضافی بردارید</string>
-    <string name="home_adb_is_limited_description">سازنده دستگاه شما مجوزهای adb را محدود کرده است و برنامه هایی که از Shizuku استفاده می کنند به درستی کار نمی کنند.\n\nمعمولاً با تنظیم برخی از گزینه‌ها در \"گزینه‌های توسعه دهنده\" می‌توان این محدودیت را برطرف کرد. لطفاً راهنما را برای جزئیات نحوه انجام این کار بخوانید.\n\nشاید لازم باشد Tsuyu را مجدداً راه اندازی کنید تا عملیات اجرایی شود.</string>
-    <!-- Home - Dialogs -->
-    <!-- Application management -->
-    <string name="app_management_dialog_adb_is_limited_title">مجوز adb محدود است</string>
-    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[این احتمال وجود دارد که سازنده دستگاه شما مجوز adb را محدود کند.<p>ممکن است راه حلی برای دستگاه شما در <b><a href=\"%1$s\">این سند</a></b> وجود داشته باشد.]]></string>
-    <string name="app_management_item_summary_requires_root">* نیاز دارد که Tsuyu با امتیازات ریشه
-        اجرا شود</string>
-    <string name="app_management_toggle_all">همه را تغییر دهید</string>
-    <!-- Terminal -->
-    <string name="home_terminal_title">از Tsuyu در برنامه های پایانه استفاده کنید</string>
-    <string name="home_terminal_description">اجرای دستورات shell در برنامه‌های ترمینال از طریق
-        Tsuyu</string>
-    <string name="terminal_tutorial_miui">کاربران گزارش داده‌اند که MIUI چارچوب دسترسی به حافظه
-        (Storage Access Framework) را که توسط تابع export استفاده می‌شود، نقض می‌کند.</string>
-    <string name="terminal_tutorial_miui_2">اگر از MIUI استفاده می‌کنید، ممکن است مجبور شوید فایل را
-        از پوشه assets در APK شیزوکو استخراج کنید.</string>
-    <string name="terminal_tutorial_1">فایل‌ها را به یک پوشه جدید صادر کنید.</string>
-    <string name="terminal_tutorial_1_description">دو فایل صادر می‌شوند: %1$s و %2$s. اگر این
-        فایل‌ها از قبل در پوشه انتخاب شده وجود داشته باشند، حذف خواهند شد.</string>
-    <string name="terminal_export_files">صادرات پرونده ها</string>
-    <string name="terminal_tutorial_2">از برنامه ترمینال خود برای کپی کردن فایل‌ها در دایرکتوری
-        فایل‌های خصوصی آن استفاده کنید.</string>
-    <string name="terminal_tutorial_2_description">نکته: اگر دایرکتوری خانگی برنامه ترمینال شما (~)
-        در دایرکتوری فایل‌های خصوصی باشد، قرار دادن فایل‌ها در آنجا به شما امکان می‌دهد %1$s را بدون
-        نوشتن مسیر اجرا کنید.\n\nدر غیر این صورت، می‌توانید یک نام مستعار برای %2$s در فایل پیکربندی
-        %3$s برنامه ترمینال خود ایجاد کنید.</string>
-    <string name="terminal_tutorial_3">با دستور زیر یک پوسته باز کنید:</string>
-    <string name="rish_description"><![CDATA[با %1$sمی‌توانید دستورات shell را در هر برنامه ترمینالی اجرا کنید.<p>برای کسب اطلاعات بیشتر در مورد نحوه استفاده از آن، ضربه بزنید.]]></string>
-    <!-- Stealth -->
-    <!-- Settings -->
+    <string name="home_app_management_title">مدیریت برنامه‌ها</string>
+    <string name="home_app_management_view_authorized_apps"><![CDATA[برای مدیریت برنامه‌های مجاز ضربه بزنید]]></string>
+    <string name="home_app_management_empty">برنامه‌هایی که مجوز Shizuku را درخواست یا اعلام می‌کنند اینجا نمایش داده می‌شوند.</string>
+    <string name="home_automation_title">کنترل Tsuyu با برنامه‌های خودکارسازی</string>
+    <string name="home_automation_description">برنامه‌هایی مانند Tasker و MacroDroid می‌توانند Tsuyu را با intent به‌طور خودکار شروع و متوقف کنند.</string>
+    <string name="home_automation_description_device_restriction">برای استفاده از intent شروع در این دستگاه، ابتدا با اجرای %1$s از یک رایانه، ADB روی TCP را روشن کنید.</string>
+    <string name="home_automation_button_view_intents">نمایش intentها</string>
+    <string name="home_automation_bottom_sheet_intents">Intentها</string>
+    <string name="home_automation_bottom_sheet_label_action">اقدام</string>
+    <string name="home_automation_bottom_sheet_label_package">بسته</string>
+    <string name="home_automation_bottom_sheet_label_class">کلاس</string>
+    <string name="home_automation_bottom_sheet_label_target">مقصد</string>
+    <string name="home_automation_bottom_sheet_label_extras">Extras</string>
+    <string name="home_automation_regenerate_token">token دوباره ساخته شود؟</string>
+    <string name="home_automation_regenerate_token_message">intentهای شما باید دوباره با token جدید تنظیم شوند.</string>
+    <string name="home_stealth_title">پنهان کردن Tsuyu از برنامه‌های دیگر</string>
+    <string name="home_stealth_description">نکته: برنامه‌هایی که به Shizuku وابسته‌اند ممکن است درست کار نکنند.</string>
+    <string name="home_learn_more_title">راهنمای توسعه‌دهندگان</string>
+    <string name="home_learn_more_description">یاد بگیرید چگونه با Shizuku برنامه بسازید</string>
+    <string name="home_adb_is_limited_title">یک مرحله دیگر لازم است</string>
+    <string name="home_adb_is_limited_description">سازنده دستگاه شما دسترسی‌های adb را محدود کرده است، بنابراین برنامه‌هایی که از Shizuku استفاده می‌کنند درست کار نخواهند کرد.\n\nمعمولاً یک گزینه در «گزینه‌های برنامه‌نویس» این محدودیت را برمی‌دارد. راهنما توضیح می‌دهد چگونه.\n\nبعد از آن شاید لازم باشد Tsuyu را دوباره راه‌اندازی کنید.</string>
+    <string name="home_dialog_reboot_required_title">راه‌اندازی مجدد لازم است</string>
+    <string name="home_dialog_reboot_required_message">Tsuyu برای کار درست به راه‌اندازی مجدد دستگاه نیاز دارد. لطفاً دستگاه را راه‌اندازی مجدد کنید.</string>
+    <string name="home_dialog_duplicate_app_detected_title">برنامه تکراری پیدا شد</string>
+    <string name="home_dialog_duplicate_app_detected_message">نسخه دیگری از این برنامه نصب شده است. لطفاً همه نسخه‌های دیگر را حذف و دستگاه را راه‌اندازی مجدد کنید.</string>
+    <string name="home_dialog_button_exit">خروج</string>
+    <string name="app_management_dialog_adb_is_limited_title">دسترسی‌های adb محدود شده‌اند</string>
+    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[به احتمال زیاد سازنده دستگاه شما دسترسی‌های adb را محدود کرده است.<p>راه‌حل سیستم شما شاید در <b><a href="%1$s">این سند</a></b> باشد.]]></string>
+    <string name="app_management_item_summary_requires_root">* نیاز دارد Tsuyu با root اجرا شود</string>
+    <string name="app_management_toggle_all">تغییر وضعیت همه</string>
+    <string name="home_terminal_title">استفاده از Tsuyu در برنامه‌های Terminal</string>
+    <string name="home_terminal_description">اجرای فرمان‌های Shell در برنامه‌های Terminal از طریق Tsuyu</string>
+    <string name="terminal_tutorial_miui">کاربران گزارش داده‌اند MIUI چارچوب Storage Access Framework را که برون‌بری از آن استفاده می‌کند خراب می‌کند.</string>
+    <string name="terminal_tutorial_miui_2">در MIUI شاید لازم باشد فایل را از پوشه assets در APK برنامه Tsuyu استخراج کنید.</string>
+    <string name="terminal_tutorial_1">فایل‌ها را در یک پوشه جدید برون‌بری کنید.</string>
+    <string name="terminal_tutorial_1_description">دو فایل برون‌بری می‌شود: %1$s و %2$s. فایل‌هایی با این نام‌ها در پوشه انتخاب‌شده جایگزین می‌شوند.</string>
+    <string name="terminal_export_files">برون‌بری فایل‌ها</string>
+    <string name="terminal_tutorial_2">با برنامه Terminal خود فایل‌ها را در پوشه فایل‌های خصوصی آن کپی کنید.</string>
+    <string name="terminal_tutorial_2_description">نکته: اگر دایرکتوری خانه (~) برنامه Terminal شما درون پوشه فایل‌های خصوصی آن است، فایل‌ها را همان‌جا بگذارید تا %1$s را بدون مسیر اجرا کنید.\n\nدر غیر این صورت، در فایل پیکربندی %3$s برنامه Terminal خود یک alias برای %2$s بسازید.</string>
+    <string name="terminal_tutorial_3">با این فرمان یک Shell باز کنید:</string>
+    <string name="rish_description"><![CDATA[با %1$s می‌توانید فرمان‌های Shell را در هر برنامه Terminal اجرا کنید.<p>برای آموزش استفاده ضربه بزنید.]]></string>
+    <string name="stealth_warning_compatibility">برخی برنامه‌هایی که از Shizuku استفاده می‌کنند تا وقتی Tsuyu پنهان است کار نمی‌کنند، چون بررسی می‌کنند Shizuku نصب شده باشد.</string>
+    <string name="stealth_warning_compatibility_2">به‌عنوان راه‌حل، Tsuyu را مدتی دوباره نمایان کنید. این کار یک برنامه جایگزین با نام بسته اصلی نصب می‌کند. پس از پایان کار، Tsuyu را دوباره پنهان کنید.</string>
+    <string name="stealth_warning_compatibility_3">روی این کارت ضربه بزنید تا یک تکه کد برای توسعه‌دهنده برنامه کپی شود. با آن، بررسی «Shizuku نصب شده است» در برنامه او حتی وقتی Tsuyu پنهان است هم کار می‌کند.</string>
+    <string name="stealth_warning_detection">برخی برنامه‌ها ممکن است Tsuyu را حتی وقتی پنهان است تشخیص دهند.</string>
+    <string name="stealth_info_reconfigure">پس از نصب نسخه پنهان، Tsuyu را دوباره جفت و تنظیم کنید.</string>
+    <string name="stealth_info_rish">برای rish: پس از نصب نسخه پنهان، فایل‌ها را دوباره برون‌بری کنید.</string>
+    <string name="stealth_info_intents">برای intentها: در intentهای خود از نام بسته جدید استفاده کنید.</string>
+    <string name="stealth_info_update">نسخه پنهان امضای متفاوتی دارد، بنابراین فقط از خود برنامه می‌توان آن را به‌روزرسانی کرد.</string>
+    <string name="stealth_package_name">نام بسته (اختیاری)</string>
+    <string name="stealth_package_name_helper_text">اگر خالی بماند، یک پسوند تصادفی به نام بسته اضافه می‌شود.</string>
+    <string name="stealth_error_ends_with_period">نام بسته نمی‌تواند با نقطه تمام شود.</string>
+    <string name="stealth_error_invalid_characters">فقط حروف، اعداد و نقطه مجاز است.</string>
+    <string name="stealth_error_needs_two_segments">نام بسته دست‌کم به دو بخش جداشده با نقطه نیاز دارد.</string>
+    <string name="stealth_error_segment_starts_with_number">بخش‌ها نمی‌توانند با عدد شروع شوند.</string>
+    <string name="stealth_choose_folder_message">پوشه‌ای را برای ذخیره APK جدید انتخاب کنید.</string>
+    <string name="stealth_uninstall_required">حذف نصب لازم است</string>
+    <string name="stealth_uninstall_message">Android اکنون از شما می‌خواهد Tsuyu را حذف کنید. سپس نسخه جدید را نصب کنید.</string>
+    <string name="stealth_uninstall">حذف نصب</string>
+    <string name="stealth_hide">پنهان کردن</string>
+    <string name="stealth_unhide">نمایان کردن</string>
     <string name="settings_title">تنظیمات</string>
     <string name="settings_behavior">رفتار</string>
-    <string name="settings_start_on_boot">شروع در بوت</string>
-    <string name="settings_start_on_boot_summary">نیاز به اندروید ۱۱+ یا روت دارد</string>
-    <string name="settings_start_on_boot_bug">به دلیل یک باگ در اندروید ۱۱-۱۲، اشکال زدایی بی سیم
-        هیچ شبکه مجاز را به یاد نمی آورد.\n\nدر هر راه اندازی مجدد باید شبکه را با ضربه زدن روی
-        «اجازه» هنگام ظاهر شدن دیالوگ مجوزدهی مجددا، مجددا تأیید کنید.</string>
-    <string name="settings_use_system_color">از رنگ طرح زمینه دستگاه استفاده کنید</string>
-    <string name="settings_watchdog">دیده‌بان</string>
-    <string name="settings_watchdog_summary">در صورت خرابی، شیزوکو را به طور خودکار مجدداً راه
-        اندازی کنید</string>
+    <string name="settings_start_on_boot">شروع هنگام راه‌اندازی</string>
+    <string name="settings_start_on_boot_summary">به Android 11 یا جدیدتر یا root نیاز دارد</string>
+    <string name="settings_start_on_boot_bug">به دلیل یک اشکال در Android 11 و 12، اشکال‌زدایی بی‌سیم شبکه‌هایی را که مجاز کرده‌اید فراموش می‌کند.\n\nپس از هر راه‌اندازی مجدد، وقتی Android می‌پرسد اشکال‌زدایی در این شبکه مجاز باشد، روی «اجازه دادن» ضربه بزنید.</string>
+    <string name="settings_use_system_color">استفاده از رنگ‌های سیستم</string>
+    <string name="settings_watchdog">Watchdog</string>
+    <string name="settings_watchdog_summary">راه‌اندازی مجدد خودکار Tsuyu در صورت از کار افتادن</string>
     <string name="settings_tcp_mode">حالت TCP</string>
-    <string name="settings_tcp_mode_summary">"به Tsuyu اجازه می‌دهد بدون Wi-Fi دوباره راه‌اندازی
-        شود. (Tsuyu باید یک بار از زمان راه‌اندازی مجدد شروع شده باشد)"</string>
-    <string name="settings_tcp_mode_dialog_close_port">"پورت TCP فوراً بسته خواهد شد. برای فعال کردن
-        مجدد حالت TCP به وای‌فای نیاز خواهید داشت. ادامه می‌دهید؟"</string>
-    <string name="settings_tcp_mode_closing_port">بستن پورت TCP...</string>
-    <string name="settings_restart_dialog_title">راه اندازی مجدد مورد نیاز است</string>
-    <string name="settings_restart_dialog_message">شیزوکو باید بازی را دوباره شروع کند تا بتواند این
-        تنظیم را اعمال کند.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>وای فای لازم است. شیزوکو به کار خود ادامه می دهد و منتظر اتصال وای فای می ماند تا در پس زمینه ریستارت شود.</b>]]></string>
-    <string name="settings_tcp_port">پورت TCP</string>
-    <string name="settings_tcp_port_default">پیش‌فرض (۵۵۵۵)</string>
-    <string name="settings_tcp_port_hint">برای استفاده از مقدار پیش‌فرض (۵۵۵۵) خالی بگذارید.</string>
+    <string name="settings_tcp_mode_summary">"به Tsuyu اجازه می‌دهد بدون Wi-Fi دوباره شروع شود. (Tsuyu باید از زمان روشن شدن دستگاه یک بار اجرا شده باشد.)"</string>
+    <string name="settings_tcp_mode_dialog_close_port">"TCP port بلافاصله بسته می‌شود. برای روشن کردن دوباره حالت TCP به Wi-Fi نیاز است. ادامه می‌دهید؟"</string>
+    <string name="settings_tcp_mode_closing_port">در حال بستن TCP port…</string>
+    <string name="settings_restart_dialog_title">راه‌اندازی مجدد لازم است</string>
+    <string name="settings_restart_dialog_message">Tsuyu برای اعمال این تنظیم باید دوباره شروع شود.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>به Wi-Fi نیاز است. Tsuyu به اجرا ادامه می‌دهد و پس از اتصال Wi-Fi در پس‌زمینه دوباره شروع می‌شود.</b>]]></string>
+    <string name="settings_tcp_port">TCP port</string>
+    <string name="settings_tcp_port_default">پیش‌فرض (5555)</string>
+    <string name="settings_tcp_port_hint">برای پیش‌فرض (5555) خالی بگذارید</string>
+    <string name="settings_keep_wireless_debugging">روشن نگه داشتن اشکال‌زدایی بی‌سیم</string>
+    <string name="settings_keep_wireless_debugging_summary">اشکال‌زدایی بی‌سیم پس از شروع Tsuyu روشن می‌ماند. رایانه‌هایی که قبلاً جفت شده‌اند و در همان شبکه‌اند می‌توانند به ADB وصل شوند، پس فقط در شبکه‌های مطمئن استفاده کنید</string>
+    <string name="settings_auto_disable_usb_debugging">خاموش شدن خودکار اشکال‌زدایی USB</string>
+    <string name="settings_auto_disable_usb_debugging_summary">هنگام توقف Tsuyu، اشکال‌زدایی USB را خاموش کن</string>
     <string name="settings_language">زبان</string>
-    <string name="settings_translation_contributors">مشارکت کنندگان ترجمه</string>
-    <string name="settings_translation">در ترجمه شرکت کنید</string>
-    <string name="settings_translation_summary">با ما همکاری کنید تا %s را به زبان شما ترجمه کنیم</string>
+    <string name="settings_translation_contributors">مشارکت‌کنندگان در ترجمه</string>
     <string name="settings_user_interface">ظاهر</string>
-    <string name="settings_black_night_theme">طرح زمینه شب سیاه</string>
-    <string name="settings_black_night_theme_summary">اگر حالت شب فعال است از طرح زمینه سیاه خالص
-        استفاده کنید</string>
-    <string name="settings_support">پشتیبانی</string>
-    <string name="settings_help">کمک</string>
+    <string name="settings_black_night_theme">مشکی خالص</string>
+    <string name="settings_black_night_theme_summary">در زمینه تیره از مشکی خالص استفاده شود</string>
+    <string name="settings_support">راهنما و به‌روزرسانی‌ها</string>
+    <string name="settings_update_stable">پایدار</string>
+    <string name="settings_update_beta">Beta</string>
+    <string name="settings_help">راهنما</string>
     <string name="settings_report_bug">گزارش اشکال</string>
     <string name="settings_advanced">پیشرفته</string>
     <string name="settings_legacy_pairing">جفت‌سازی قدیمی</string>
-    <string name="settings_legacy_pairing_summary">کد جفت‌سازی را به جای اعلان، در یک کادر محاوره‌ای
-        وارد کنید</string>
-    <!-- Bug Report Dialog -->
-    <string name="bug_report_dialog_before_reporting">ابتدا لطفا موارد زیر را انجام دهید:</string>
+    <string name="settings_legacy_pairing_summary">کد جفت‌سازی به‌جای اعلان، در یک پنجره وارد شود</string>
+    <string name="bug_report_dialog_before_reporting">ابتدا لطفاً این کارها را انجام دهید:</string>
     <string name="bug_report_dialog_update">بررسی کنید که از ^1 استفاده می‌کنید.</string>
     <string name="bug_report_dialog_link_update">آخرین نسخه</string>
-    <string name="bug_report_dialog_wiki">^1 را بخوانید و تمام مراحل عیب‌یابی مربوطه را دنبال کنید.</string>
-    <string name="bug_report_dialog_link_wiki">ویکی</string>
-    <string name="bug_report_dialog_issues">برای اینکه ببینید آیا باگ شما قبلاً گزارش شده است یا
-        خیر، تمام ^1 را جستجو کنید.</string>
-    <string name="bug_report_dialog_link_issues">مسائل موجود</string>
-    <string name="bug_report_dialog_method">اگر حساب کاربری دارید، لطفاً مشکل خود را در ^1 مطرح
-        کنید.</string>
-    <string name="bug_report_dialog_method_2">در غیر این صورت، می‌توانید ایمیل ارسال کنید.</string>
+    <string name="bug_report_dialog_wiki">^1 را بخوانید و مراحل مربوط را امتحان کنید.</string>
+    <string name="bug_report_dialog_link_wiki">صفحه راهنما</string>
+    <string name="bug_report_dialog_issues">در ^1 جست‌وجو کنید که آیا اشکال قبلاً گزارش شده است.</string>
+    <string name="bug_report_dialog_link_issues">گزارش‌های موجود</string>
+    <string name="bug_report_dialog_method">اگر حساب کاربری دارید، لطفاً اشکال را در ^1 گزارش کنید.</string>
+    <string name="bug_report_dialog_method_2">در غیر این صورت می‌توانید ایمیل بفرستید.</string>
     <string name="bug_report_dialog_button_email">ایمیل</string>
-    <!-- Snackbar -->
-    <string name="snackbar_invalid_port">پورت باید بین ۱ تا ۶۵۵۳۵ باشد</string>
-    <string name="snackbar_battery_optimization_home">برای اینکه شروع به کار در هنگام بوت/واچ‌داگ به
-        درستی انجام شود، باید بهینه‌سازی باتری غیرفعال باشد.</string>
-    <string name="snackbar_battery_optimization_settings">لطفاً برای استفاده از این ویژگی،
-        بهینه‌سازی باتری را غیرفعال کنید.</string>
+    <string name="snackbar_invalid_port">port باید بین 1 و 65535 باشد</string>
+    <string name="snackbar_battery_optimization_home">«شروع هنگام راه‌اندازی» و Watchdog به خاموش بودن بهینه‌سازی باتری نیاز دارند.</string>
+    <string name="snackbar_battery_optimization_settings">برای استفاده از این قابلیت، لطفاً بهینه‌سازی باتری را خاموش کنید.</string>
     <string name="snackbar_action_fix">رفع</string>
-    <!-- Updates -->
-    <!-- Toast -->
-    <string name="toast_no_email_app">هیچ برنامه ایمیلی یافت نشد</string>
-    <string name="toast_shizuku_already_starting">شیزوکو از قبل در پس‌زمینه شروع به کار کرده است</string>
-    <!-- Dark Mode Setting Override -->
-    <string name="dark_theme">تم</string>
+    <string name="snackbar_update_available">به‌روزرسانی موجود است</string>
+    <string name="snackbar_action_update">به‌روزرسانی</string>
+    <string name="check_for_updates">بررسی به‌روزرسانی</string>
+    <string name="update_latest_installed">آخرین نسخه از قبل نصب شده است</string>
+    <string name="update_check_failed">بررسی به‌روزرسانی ممکن نشد</string>
+    <string name="update_downloading">در حال دانلود به‌روزرسانی…</string>
+    <string name="update_download_failed">دانلود به‌روزرسانی ممکن نیست</string>
+    <string name="update_success">به‌روزرسانی نصب شد</string>
+    <string name="update_failed">به‌روزرسانی ناموفق بود</string>
+    <string name="toast_no_email_app">برنامه ایمیلی پیدا نشد</string>
+    <string name="toast_shizuku_already_starting">Tsuyu از قبل در پس‌زمینه در حال شروع است</string>
+    <string name="toast_accessibility_tv_only">این سرویس فقط برای تلویزیون‌هاست</string>
+    <string name="toast_pairing_timeout">زمان جفت‌سازی تمام شد</string>
+    <string name="dark_theme">زمینه</string>
     <string name="dark_theme_off">همیشه روشن</string>
-    <string name="dark_theme_on">همیشه تاریک</string>
-    <!-- About -->
+    <string name="dark_theme_on">همیشه تیره</string>
+    <string name="follow_system">مطابق سیستم</string>
     <string name="action_about">درباره</string>
     <string name="about_dialog_button_close">بستن</string>
-    <string name="about_view_source_code"><![CDATA[کد منبع را در %s مشاهده کنید]]></string>
-    <!-- Start/Stop -->
+    <string name="about_view_source_code"><![CDATA[مشاهده کد منبع در %s]]></string>
+    <string name="buy_me_a_coffee">یک قهوه به من هدیه بدهید</string>
+    <string name="start">شروع</string>
+    <string name="stop">توقف</string>
     <string name="action_stop">توقف Tsuyu</string>
-    <string name="dialog_stop_message">خدمات Tsuyu متوقف خواهد شد.</string>
-    <!-- Notification -->
-    <string name="notification_channel_service_status">وضعیت شروع خدمات</string>
-    <string name="notification_service_starting">خدمات Tsuyu شروع می شود…</string>
-    <string name="notification_service_start_failed">راه‌اندازی خدمات Tsuyu ناموفق بود.</string>
-    <string name="notification_service_start_no_root">درخواست مجوز دسترسی ریشه (روت) انجام نشد.</string>
-    <string name="notification_working">در حال کار کردن…</string>
-    <string name="notification_channel_adb_pairing">مرتبط سازی اشکال‌زدایی بی‌سیم</string>
-    <string name="notification_adb_pairing_input_paring_code">وارد کردن رمز مرتبط سازی</string>
-    <string name="notification_adb_pairing_searching_for_service_title">جستجوی خدمات مرتبط سازی</string>
-    <string name="notification_adb_pairing_service_found_title">خدمات مرتبط سازی پیدا شد</string>
-    <string name="notification_adb_pairing_stop_searching">توقف جستجو</string>
-    <string name="notification_adb_pairing_working_title">مرتبط سازی در حال انجام است</string>
-    <string name="notification_adb_pairing_succeed_title">مرتبط سازی با موفقیت انجام شد</string>
-    <string name="notification_adb_pairing_succeed_text">اکنون می توانید خدمات Tsuyu را راه اندازی
-        کنید.</string>
-    <string name="notification_adb_pairing_failed_title">مرتبط سازی انجام نشد</string>
-    <string name="notification_adb_pairing_retry">سعی مجدد</string>
-    <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">دسترسی Tsuyu</string>
-    <string name="permission_description">به برنامه اجازه دهید از Tsuyu استفاده کند.</string>
-    <string name="permission_warning_template"><![CDATA[اجازه <b>%1$s</b> برای %2$s؟]]></string>
-    <string name="grant_dialog_button_allow_always">همیشه اجازه داده شود</string>
-    <string name="grant_dialog_button_deny">"رد"</string>
-    <!-- Starter -->
-    <string name="starter">شروع کننده</string>
-    <string name="start_with_root_failed">نمی‌توان خدمات را راه‌اندازی کرد زیرا مجوز ریشه داده نشده
-        است یا این دستگاه روت نشده است.</string>
-    <!-- WADB Starter -->
-    <string name="wadb_notification_title">شروع شیزوکو…</string>
-    <string name="wadb_notification_wifi_required">قبل از ادامه، منتظر اتصال Wi-Fi هستم</string>
-    <string name="wadb_notification_retry">منتظر تلاش مجدد هستم</string>
-    <string name="wadb_error_title">خطا هنگام شروع بوت</string>
-    <string name="wadb_error_notify_dev">برای اطلاع به توسعه‌دهنده، ضربه بزنید.</string>
-    <string name="wadb_permission_error_notification_title">خطای مجوز</string>
-    <string name="wadb_permission_error_notification_content">شیزوکو برای شروع به کار در هنگام بوت
-        شدن به WRITE_SECURE_SETTINGS نیاز دارد. برای یادگیری نحوه اعطای آن، روی ضربه بزنید.</string>
-    <string name="wadb_notification_channel">سرویس شروع خودکار ADB</string>
-    <!-- Watchdog -->
-    <string name="watchdog_running">واچ داگ در حال اجرا است</string>
-    <string name="watchdog_turn_off">خاموش</string>
-    <string name="watchdog_shizuku_crashed_title">شیزوکو اخیراً تصادف کرد</string>
-    <string name="watchdog_shizuku_crashed_text">واچ‌داگ سرویس را مجدداً راه‌اندازی کرد. برای کسب
-        اطلاعات در مورد راه‌حل‌های احتمالی برای جلوگیری از خرابی‌های آینده، ضربه بزنید.</string>
+    <string name="dialog_stop_message">Tsuyu متوقف می‌شود.</string>
+    <string name="notification_channel_service_status">وضعیت شروع</string>
+    <string name="notification_service_starting">Tsuyu در حال شروع است…</string>
+    <string name="notification_service_start_failed">Tsuyu شروع نشد.</string>
+    <string name="notification_service_start_no_root">دسترسی root داده نشد.</string>
+    <string name="notification_working">در حال کار…</string>
+    <string name="notification_channel_adb_pairing">جفت‌سازی اشکال‌زدایی بی‌سیم</string>
+    <string name="notification_adb_pairing_input_paring_code">وارد کردن کد جفت‌سازی</string>
+    <string name="notification_adb_pairing_searching_for_service_title">در حال جست‌وجوی سرویس جفت‌سازی</string>
+    <string name="notification_adb_pairing_service_found_title">سرویس جفت‌سازی پیدا شد</string>
+    <string name="notification_adb_pairing_stop_searching">توقف جست‌وجو</string>
+    <string name="notification_adb_pairing_working_title">جفت‌سازی در حال انجام است</string>
+    <string name="notification_adb_pairing_succeed_title">جفت‌سازی موفق بود</string>
+    <string name="notification_adb_pairing_succeed_text">اکنون می‌توانید Tsuyu را شروع کنید.</string>
+    <string name="notification_adb_pairing_failed_title">جفت‌سازی ناموفق بود</string>
+    <string name="notification_adb_pairing_retry">امتحان دوباره</string>
+    <string name="notification_auth_missing_title">token لازم است</string>
+    <string name="notification_auth_missing_message">extra با نام «auth» را به intent خود اضافه کنید. token را با ضربه زدن روی «نمایش intentها» در برنامه می‌یابید.</string>
+    <string name="notification_auth_invalid_title">token نامعتبر</string>
+    <string name="notification_auth_invalid_message">مطمئن شوید token در intent شما با token نمایش‌داده‌شده در «نمایش intentها» در برنامه یکی است.</string>
+    <string name="permission_label">دسترسی به Tsuyu</string>
+    <string name="permission_description">به برنامه اجازه می‌دهد از Tsuyu استفاده کند.</string>
+    <string name="permission_warning_template"><![CDATA[به <b>%1$s</b> اجازه داده شود این کار را انجام دهد: %2$s؟]]></string>
+    <string name="grant_dialog_button_allow_always">همیشه اجازه بده</string>
+    <string name="grant_dialog_button_deny">"رد کردن"</string>
+    <string name="start_with_root_failed">شروع ممکن نیست: دسترسی root داده نشد یا دستگاه root ندارد.</string>
+    <string name="wadb_notification_title">Tsuyu در حال شروع است…</string>
+    <string name="wadb_notification_wifi_required">در انتظار Wi-Fi</string>
+    <string name="wadb_notification_retry">در انتظار تلاش بعدی</string>
+    <string name="wadb_error_title">شروع هنگام راه‌اندازی ناموفق بود</string>
+    <string name="wadb_error_notify_dev">برای گزارش به توسعه‌دهنده ضربه بزنید.</string>
+    <string name="wadb_permission_error_notification_title">مجوز وجود ندارد</string>
+    <string name="wadb_permission_error_notification_content">«شروع هنگام راه‌اندازی» به مجوز WRITE_SECURE_SETTINGS نیاز دارد. برای دیدن روش اعطای آن ضربه بزنید.</string>
+    <string name="wadb_notification_channel">شروع خودکار از طریق ADB</string>
+    <string name="watchdog_running">Watchdog در حال اجراست</string>
+    <string name="watchdog_turn_off">خاموش کردن</string>
+    <string name="watchdog_shizuku_crashed_title">Tsuyu از کار افتاد</string>
+    <string name="watchdog_shizuku_crashed_text">Watchdog، Tsuyu را دوباره شروع کرد. برای دیدن روش جلوگیری از خرابی‌های بعدی ضربه بزنید.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">خاموش کردن هشدارها</string>
-    <!-- Misc -->
-    <string name="dialog_cannot_open_browser_title">نمی توان مرورگر را راه اندازی کرد</string>
-    <string name="toast_copied_to_clipboard">در کلیپ بورد کپی شد</string>
-    <string name="accessibility_service_description">پشتیبانی از جفت‌سازی را برای دستگاه‌هایی (مثلاً
-        تلویزیون‌های دارای اندروید ۱۴+) که در آن‌ها نمی‌توان از اعلان‌ها یا تقسیم صفحه استفاده کرد،
-        فراهم می‌کند.\n\nبه Shizuku این امکان را می‌دهد که کد جفت‌سازی را از صفحه جفت‌سازی
-        اشکال‌زدایی بی‌سیم استخراج کند. پس از یافتن کد جفت‌سازی، خود را غیرفعال می‌کند.</string>
-    <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s از شیزوکوی جدید پشتیبانی نمی کند</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[شیزوکوی قدیمی از مارس ۲۰۱۹ منسوخ شده است. همچنین، Shizuku قدیمی در دستگاه‌های اندروید جدید کار نمی‌کند.<p>لطفاً از توسعه‌دهنده <b>%1$s</b> بخواهید که به‌روزرسانی کند.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s در حال درخواست Shizuku قدیمی است</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> پشتیبانی نسخه جدید شیزوکو دارد، اما شیزوکو قدیمی را درخواست می‌کند. این ممکن است به این دلیل باشد که Shizuku در حال اجرا نیست، لطفاً در برنامه Shizuku بررسی کنید.<p>Shizuku قدیمی از مارس ۲۰۱۹ منسوخ شده است.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">باز کردن Shizuku</string>
-    <string name="wadb_notification_attempt_now">همین حالا تلاش کنید</string>
+    <string name="success">موفق</string>
+    <string name="error">خطا</string>
+    <string name="off">خاموش</string>
+    <string name="choose_folder">انتخاب پوشه</string>
+    <string name="dialog_cannot_open_browser_title">مرورگر باز نمی‌شود</string>
+    <string name="toast_copied_to_clipboard">در کلیپ‌بورد کپی شد</string>
+    <string name="accessibility_service_description">در دستگاه‌هایی که اعلان یا صفحه تقسیم‌شده ندارند، مانند تلویزیون‌های دارای Android 14 یا جدیدتر، به جفت‌سازی کمک می‌کند.\n\nTsuyu از آن برای خواندن کد جفت‌سازی از صفحه اشکال‌زدایی بی‌سیم استفاده می‌کند. سرویس پس از پیدا شدن کد خودش خاموش می‌شود.</string>
+    <string name="dialog_legacy_not_support_title">%1$s از Shizuku فعلی پشتیبانی نمی‌کند</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Shizuku قدیمی از مارس 2019 پشتیبانی نمی‌شود و در نسخه‌های جدید Android کار نمی‌کند.<p>لطفاً از توسعه‌دهنده <b>%1$s</b> درخواست به‌روزرسانی کنید.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s Shizuku قدیمی را درخواست می‌کند</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> از Shizuku فعلی پشتیبانی می‌کند اما Shizuku قدیمی را درخواست می‌کند. احتمالاً Tsuyu در حال اجرا نیست، لطفاً در برنامه بررسی کنید.<p>Shizuku قدیمی از مارس 2019 پشتیبانی نمی‌شود.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">باز کردن Tsuyu</string>
+    <string name="wadb_notification_attempt_now">اکنون تلاش کن</string>
+    <string name="tab_status">وضعیت</string>
+    <string name="tab_apps">برنامه‌ها</string>
+    <string name="tab_log">Log</string>
+    <string name="tab_tools">ابزارها</string>
+    <string name="home_status_badge_on">فعال</string>
+    <string name="home_status_badge_off">خاموش</string>
+    <string name="home_status_stopped_summary">برنامه‌هایی که از Tsuyu استفاده می‌کنند فقط تا زمانی که اجرا شود کار می‌کنند.</string>
+    <string name="home_status_boot_started">هنگام راه‌اندازی به‌طور خودکار شروع شد، %1$s</string>
+    <string name="home_method_wireless">با اشکال‌زدایی بی‌سیم</string>
+    <string name="home_method_root">با root</string>
+    <string name="home_method_computer">از طریق رایانه</string>
+    <string name="home_button_start">شروع</string>
+    <string name="home_button_restart">راه‌اندازی مجدد</string>
+    <string name="action_stop_short">توقف</string>
+    <string name="home_setup_title">راه‌اندازی Tsuyu</string>
+    <string name="home_setup_summary">فقط یک بار لازم است.</string>
+    <string name="home_setup_dev_options">روشن کردن گزینه‌های برنامه‌نویس</string>
+    <string name="home_setup_dev_options_summary">در «درباره تلفن»، هفت بار روی «شماره ساخت» ضربه بزنید.</string>
+    <string name="home_setup_dev_options_done">گزینه‌های برنامه‌نویس روشن است</string>
+    <string name="home_setup_pair">جفت‌سازی با این دستگاه</string>
+    <string name="home_setup_pair_summary">کد جفت‌سازی اشکال‌زدایی بی‌سیم را در اعلان وارد کنید.</string>
+    <string name="home_setup_start">شروع Tsuyu</string>
+    <string name="home_setup_start_summary">در بالا روی «شروع» ضربه بزنید.</string>
+    <string name="home_check_title">آماده شروع</string>
+    <string name="home_check_root">دسترسی root در دسترس است</string>
+    <string name="home_check_dev_options_off">گزینه‌های برنامه‌نویس خاموش است</string>
+    <string name="home_check_wifi">به Wi-Fi وصل است</string>
+    <string name="home_check_no_wifi">به Wi-Fi وصل نیست</string>
+    <string name="home_check_no_wifi_summary">اشکال‌زدایی بی‌سیم به شبکه Wi-Fi نیاز دارد.</string>
+    <string name="home_check_last_start_ok">آخرین شروع خودکار موفق بود، %1$s</string>
+    <string name="home_check_last_start_failed">آخرین شروع خودکار ناموفق بود، %1$s</string>
+    <string name="home_check_last_start_waiting">شروع خودکار در انتظار Wi-Fi است</string>
+    <string name="button_open">باز کردن</string>
+    <string name="button_pair">جفت‌سازی</string>
+    <string name="button_command">فرمان</string>
+    <string name="home_other_title">روش‌های دیگر شروع</string>
+    <string name="home_other_root">شروع با root</string>
+    <string name="home_other_wireless">شروع با اشکال‌زدایی بی‌سیم</string>
+    <string name="home_other_pair">جفت‌سازی برای اشکال‌زدایی بی‌سیم</string>
+    <string name="home_other_computer">شروع از طریق رایانه</string>
+    <string name="home_other_computer_summary">یک فرمان adb را اجرا کنید.</string>
+    <string name="home_other_guide">راهنمای گام‌به‌گام</string>
+    <string name="home_apps_summary">%1$d از %2$d مجاز</string>
+    <string name="home_apps_empty">هنوز هیچ برنامه‌ای Tsuyu را درخواست نکرده است.</string>
+    <string name="home_apps_allow_all">روشن کردن همه</string>
+    <string name="home_apps_revoke_all">خاموش کردن همه</string>
+    <string name="home_apps_allowed">مجاز</string>
+    <string name="home_apps_wants_access">درخواست دسترسی</string>
+    <string name="activity_log_title">فعالیت</string>
+    <string name="activity_log_empty">هنوز چیزی ثبت نشده است.</string>
+    <string name="activity_log_off">ثبت خاموش است. آن را در تنظیمات روشن کنید.</string>
+    <string name="activity_log_clear">پاک کردن</string>
+    <string name="log_service_stopped">Tsuyu متوقف شد</string>
+    <string name="log_service_crashed">Tsuyu به‌طور غیرمنتظره متوقف شد</string>
+    <string name="log_request_allowed">%1$s: درخواست مجاز شد</string>
+    <string name="log_request_denied">%1$s: درخواست رد شد</string>
+    <string name="log_access_granted">%1$s: دسترسی مجاز شد</string>
+    <string name="log_access_revoked">%1$s: دسترسی لغو شد</string>
+    <string name="settings_log">Log</string>
+    <string name="settings_activity_log">ثبت رویدادها</string>
+    <string name="settings_activity_log_summary">شروع‌ها، توقف‌ها و دسترسی‌ها برای برگه Log</string>
+    <string name="activity_log_filter_all">همه</string>
+    <string name="activity_log_filter_service">سرویس</string>
+    <string name="activity_log_filter_boot">راه‌اندازی</string>
+    <string name="activity_log_filter_apps">برنامه‌ها</string>
+    <string name="activity_log_filter_empty">در این دسته چیزی ثبت نشده است.</string>
+    <string name="log_service_started_via">Tsuyu %1$s شروع شد</string>
+    <string name="log_watchdog_restart">Watchdog در حال راه‌اندازی مجدد Tsuyu است</string>
+    <string name="log_paired">با اشکال‌زدایی بی‌سیم جفت شد</string>
+    <string name="log_pairing_failed">جفت‌سازی ناموفق بود: %1$s</string>
+    <string name="log_app_updated">Tsuyu به %1$s به‌روزرسانی شد</string>
+    <string name="boot_log_boot">دستگاه روشن شد</string>
+    <string name="boot_log_attempt">شروع هنگام راه‌اندازی: تلاش %1$s</string>
+    <string name="boot_log_waiting_wifi">شروع هنگام راه‌اندازی: در انتظار Wi-Fi</string>
+    <string name="boot_log_port">شروع هنگام راه‌اندازی: اشکال‌زدایی بی‌سیم روی port %1$s پیدا شد</string>
+    <string name="boot_log_started">Tsuyu شروع شد</string>
+    <string name="boot_log_failed">شروع هنگام راه‌اندازی ناموفق بود: %1$s</string>
+    <string name="settings_update_background">جست‌وجو در پس‌زمینه</string>
+    <string name="settings_update_background_summary">به‌روزرسانی‌ها را به‌طور منظم بررسی کن، حتی وقتی Tsuyu بسته است</string>
+    <string name="settings_update_interval">فاصله زمانی</string>
+    <string name="update_interval_6h">هر 6 ساعت</string>
+    <string name="update_interval_12h">هر 12 ساعت</string>
+    <string name="update_interval_daily">روزانه</string>
+    <string name="update_interval_weekly">هفتگی</string>
+    <string name="update_interval_custom">سفارشی</string>
+    <string name="update_interval_custom_title">فاصله زمانی به ساعت</string>
+    <plurals name="update_interval_hours">
+        <item quantity="one">هر ساعت</item>
+        <item quantity="other">هر %1$d ساعت</item>
+    </plurals>
+    <string name="settings_update_auto_install">نصب خودکار به‌روزرسانی‌ها</string>
+    <string name="settings_update_auto_install_summary">در جاهایی که Android اجازه می‌دهد (Android 12 و جدیدتر) بدون پرسش نصب شود. در غیر این صورت یک اعلان نمایش داده می‌شود.</string>
+    <string name="notification_channel_updates">به‌روزرسانی‌ها</string>
+    <string name="notification_update_title">Tsuyu %1$s در دسترس است</string>
+    <string name="notification_update_text">برای نصب ضربه بزنید</string>
+    <string name="log_update_found">به‌روزرسانی %1$s پیدا شد</string>
+    <string name="log_update_failed">به‌روزرسانی خودکار ناموفق بود: %1$s</string>
 </resources>

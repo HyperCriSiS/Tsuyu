@@ -7,7 +7,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Process
 import android.text.method.LinkMovementMethod
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
@@ -26,8 +25,9 @@ import moe.shizuku.manager.databinding.AboutDialogBinding
 import moe.shizuku.manager.databinding.HomeActivityBinding
 import moe.shizuku.manager.home.showAccessibilityDialog
 import moe.shizuku.manager.ktx.toHtml
+import androidx.core.view.isVisible
 import moe.shizuku.manager.management.AppsViewModel
-import moe.shizuku.manager.settings.SettingsActivity
+import moe.shizuku.manager.settings.SettingsFragment
 import moe.shizuku.manager.utils.AppIconCache
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
@@ -45,7 +45,10 @@ abstract class HomeActivity : AppBarActivity() {
 
     private val homeModel: HomeViewModel by viewModels()
     private val appsModel: AppsViewModel by viewModels()
-    private val adapter by unsafeLazy { HomeAdapter(homeModel, appsModel, lifecycleScope) }
+    private val adapter by unsafeLazy {
+        HomeAdapter(homeModel, appsModel, lifecycleScope)
+    }
+    private lateinit var binding: HomeActivityBinding
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (ShizukuStateMachine.isRunning()) {
@@ -59,8 +62,7 @@ abstract class HomeActivity : AppBarActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val binding = HomeActivityBinding.inflate(layoutInflater, rootView, true)
-        supportActionBar?.setLogo(R.drawable.ic_toolbar_logo)
+        binding = HomeActivityBinding.inflate(layoutInflater, rootView, true)
 
         homeModel.serviceStatus.observe(this) {
             if (it.status == Status.SUCCESS) {
@@ -104,7 +106,12 @@ abstract class HomeActivity : AppBarActivity() {
             }
         }
 
-        lifecycleScope.launch {
+        appsModel.packages.observe(this) {
+            if (it.status == Status.SUCCESS) adapter.updateData()
+        }
+
+        if (intent.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) lifecycleScope.launch { UpdateHelper.update() }
+        else lifecycleScope.launch {
             if (UpdateHelper.isCheckForUpdatesEnabled() && UpdateHelper.isNewUpdateAvailable()) {
                 SnackbarHelper.show(
                     this@HomeActivity,
@@ -137,7 +144,33 @@ abstract class HomeActivity : AppBarActivity() {
         recyclerView.addItemSpacing(top = itemSpacing, bottom = itemSpacing)
         recyclerView.addEdgeSpacing(top = edgeSpacingV, bottom = edgeSpacingV, left = edgeSpacingH, right = edgeSpacingH)
 
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            showTab(item.itemId)
+            true
+        }
+        val tab = savedInstanceState?.getInt(KEY_TAB) ?: R.id.tab_status
+        if (tab == binding.bottomNav.selectedItemId) showTab(tab) else binding.bottomNav.selectedItemId = tab
+
         ShizukuStateMachine.addListener(stateListener)
+    }
+
+    private fun showTab(id: Int) {
+        val list = id != R.id.tab_settings
+        binding.list.isVisible = list
+        binding.settingsContainer.isVisible = !list
+        if (list) adapter.page = id
+
+        if (id == R.id.tab_settings && supportFragmentManager.findFragmentById(R.id.settings_container) == null) {
+            supportFragmentManager.beginTransaction().add(R.id.settings_container, SettingsFragment()).commit()
+        }
+
+        if (id == R.id.tab_status) supportActionBar?.setLogo(R.drawable.ic_toolbar_logo) else supportActionBar?.setLogo(null)
+        title = if (id == R.id.tab_status) getString(R.string.app_name) else binding.bottomNav.menu.findItem(id).title
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_TAB, binding.bottomNav.selectedItemId)
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -146,11 +179,13 @@ abstract class HomeActivity : AppBarActivity() {
             val showDialog = it.getBooleanExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, false)
             if (showDialog) showAccessibilityDialog()
 
+            if (it.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) lifecycleScope.launch { UpdateHelper.update() }
+
             val startWadb = it.getBooleanExtra(HomeActivity.EXTRA_START_SERVICE_VIA_WADB, false)
             if (startWadb) {
                 val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 nm.cancel(AdbPairingService.NOTIFICATION_ID)
-                StartWirelessAdbViewHolder.start(this, lifecycleScope)
+                StartActions.startWireless(this, lifecycleScope)
             }
         }
     }
@@ -233,22 +268,6 @@ abstract class HomeActivity : AppBarActivity() {
                 dialog.show()
                 true
             }
-            R.id.action_stop -> {
-                if (ShizukuStateMachine.isRunning()) {
-                    MaterialAlertDialogBuilder(this)
-                        .setMessage(R.string.dialog_stop_message)
-                        .setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-                            ShizukuStateMachine.stopByUser()
-                        }
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .show()
-                }
-                true
-            }
-            R.id.action_settings -> {
-                startActivity(Intent(this, SettingsActivity::class.java))
-                true
-            }
             else -> super.onOptionsItemSelected(item)
         }
     }
@@ -256,6 +275,7 @@ abstract class HomeActivity : AppBarActivity() {
     companion object {
         const val EXTRA_SHOW_PAIRING_DIALOG = "show_pairing_dialog"
         const val EXTRA_START_SERVICE_VIA_WADB = "start_service_via_wadb"
+        private const val KEY_TAB = "tab"
     }
 
 }

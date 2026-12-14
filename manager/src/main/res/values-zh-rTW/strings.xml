@@ -1,251 +1,340 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- To translators: you can leave your here -->
-    <!-- Home - Status -->
-    <string name="home_status_service_is_running">%1$s 正在執行</string>
-    <string name="home_status_service_not_running">%1$s 未在執行</string>
+    <string name="home_status_service_is_running">%1$s 執行中</string>
+    <string name="home_status_service_not_running">%1$s 未執行</string>
     <string name="home_status_service_version">版本 %2$s，%1$s</string>
-    <string name="home_status_service_version_update"><![CDATA[版本 %2$s，%1$s<br>再次啟動來升級到版本 %3$s]]></string>
-    <!-- Home - Adb -->
-    <string name="home_adb_title"><![CDATA[透過與電腦連線來啟動 (使用 ADB)]]></string>
-    <string name="home_adb_description"><![CDATA[沒有 Root 的裝置需藉助 ADB 來啟動 Tsuyu (須與電腦連線)。在裝置每次重新啟動後，這項作業皆須重新進行。請<b><a href=\"%1$s\">閱讀說明</a></b>。]]></string>
+    <string name="home_status_service_version_update"><![CDATA[版本 %2$s，%1$s<br>重新啟動即可更新至版本 %3$s]]></string>
+    <string name="home_adb_title"><![CDATA[透過電腦啟動]]></string>
+    <string name="home_adb_description"><![CDATA[沒有 root 時，需要在電腦上透過 adb 啟動 Tsuyu。每次裝置重新開機後都必須再操作一次。詳情請參閱<b><a href=\"%1$s\">說明</a></b>。]]></string>
     <string name="home_adb_button_view_help">閱讀說明</string>
-    <string name="home_adb_button_view_command">檢視命令</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* 還有一些其他注意事項，請確認你已閱讀說明。]]></string>
+    <string name="home_adb_button_view_command">查看指令</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* 請先閱讀說明，裡面有更多細節。]]></string>
     <string name="home_adb_dialog_view_command_copy_button">複製</string>
     <string name="home_adb_dialog_view_command_button_send">傳送</string>
-    <!-- Home - Wireless Adb -->
     <string name="home_wireless_adb_title"><![CDATA[透過無線偵錯啟動]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[在 Android 11 或更高版本上，您可以直接從您的裝置啟用無線偵錯並啟動 Tsuyu，無須與電腦連線。<p>請先檢視分步驟指南。]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[在 Android 11 之前，必須與電腦連線才能啟用無線偵錯。]]></string>
-    <string name="home_wireless_adb_view_guide_button">分步驟指南</string>
-    <!-- Adb -->
-    <string name="dialog_adb_discovery">正在尋找無線偵錯服務</string>
-    <string name="dialog_adb_discovery_message">請在「開發人員選項」中啟用「無線偵錯」功能。在切換網路時，「無線偵錯」會自動停用。\n\n注意：請不要停用「開發人員選項」或「USB
-        偵錯」，否則 Tsuyu 會被停止。</string>
-    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">如果一直搜尋，請嘗試停用並啟用「無線偵錯」。</string>
+    <string name="home_wireless_adb_description"><![CDATA[在 Android 11 以上版本，不需要電腦，直接在這部裝置上透過無線偵錯就能啟動 Tsuyu。<p>請先閱讀逐步指南。]]></string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 之前，只能從電腦開啟無線偵錯。]]></string>
+    <string name="home_wireless_adb_view_guide_button">逐步指南</string>
+    <string name="dialog_adb_discovery">正在尋找無線偵錯</string>
+    <string name="dialog_adb_discovery_message">請在「開發人員選項」中開啟「無線偵錯」。網路變更時，它會自動關閉。\n\n注意：請勿關閉「開發人員選項」或「USB 偵錯」，否則 Tsuyu 會停止運作。</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">如果一直找不到，請關閉「無線偵錯」後再重新開啟。</string>
     <string name="dialog_adb_port">通訊埠</string>
-    <string name="dialog_adb_invalid_port">通訊埠是一個 1 至 65535 的整數。</string>
+    <string name="dialog_adb_invalid_port">通訊埠必須是 1 到 65535 之間的數字。</string>
     <string name="adb_pairing">配對</string>
     <string name="dialog_adb_pairing_title">與裝置配對</string>
     <string name="dialog_adb_pairing_discovery">正在尋找配對服務</string>
     <string name="dialog_adb_pairing_paring_code">配對碼</string>
-    <string name="paring_code_is_wrong">配對碼錯誤。</string>
-    <string name="cannot_connect_port">無法連接到無線調試服務。\n\n請確保將 Shizuku 新增至所有防火牆、廣告攔截器、VPN
-        或類似可能限製網路存取的應用程式中的白名單。</string>
-    <string name="dialog_wireless_adb_not_enabled">無線偵錯未啟用。
-        \n請注意，在 Android 11 之前，要啟用無線偵錯必須先與電腦連線。</string>
-    <string name="dialog_usb_debugging_not_enabled">USB 除錯功能未啟用。\n請在「開發者選項」中啟用它。</string>
-    <string name="dialog_adb_pairing_message">請開始配對，請執行以下步驟：\n- 導覽至「開發者選項」\n- 啟用「USB 除錯」與「無線除錯」\n-
-        點選「無線除錯」的左側\n- 點擊「配對裝置與配對碼的裝置」\n- 在通知中輸入配對代碼</string>
-    <string name="dialog_adb_pairing_accessibility_permission">在 Android 14，使用套件安裝器安裝或更新 Shizuku
-        會取消用於開啟無障礙服務配對的 ^1 權限。\n\n透過運行下面的 ADB 指令重新授權：\n\n^2\n\n運行指令之後，你可以繼續配對程序。\n\n備註：你可以透過 ADB 安裝
-        Shizuku 繞過此限制。</string>
-    <string name="dialog_adb_pairing_accessibility_enable">
-        請啟用無障礙服務以開始配對流程。這讓雫能偵測到配對代碼。\n\n無障礙服務會在找到代碼後或1分鐘後關閉以節省能源。</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">請依照以下步驟開始配對：\n- 進入「開發者選項」\n-
-        啟用「USB偵錯」與「無線除錯」\n- 點選「無線偵錯」左側\n- 點擊「使用配對碼裝置」。 Shizuku 將自動檢測配對碼。</string>
-    <string name="adb_pairing_requires_multi_window">請先進入「分割畫面」(多視窗) 模式。</string>
-    <string name="adb_pairing_requires_multi_window_reason">
-        系統需求配對對話框始終可見。只有使用分割畫面模式才能讓此應用程式和系統對話方塊同時可見。</string>
-    <string name="adb_error_key_store">無法產生無線調試密鑰。\n這可能是因為此裝置的金鑰庫機制已損壞。</string>
-    <string name="adb_stopping_tcp">關閉 TCP 連接埠</string>
-    <string name="adb_error_stop_tcp">未能阻止 ADB 透過 TCP 傳輸</string>
-    <string name="adb_pair_required">請先進行配對步驟。</string>
-    <string name="enable">啟用</string>
+    <string name="paring_code_is_wrong">配對碼不正確。</string>
+    <string name="cannot_connect_port">無法連線至無線偵錯。\n\n請確認防火牆、廣告攔截、VPN 等限制網路存取的應用程式已允許 Tsuyu。</string>
+    <string name="dialog_wireless_adb_not_enabled">無線偵錯未開啟。\n注意：Android 11 之前，只能從電腦開啟。</string>
+    <string name="dialog_usb_debugging_not_enabled">USB 偵錯未開啟。\n請在「開發人員選項」中開啟。</string>
+    <string name="dialog_adb_pairing_message">配對步驟：\n• 開啟「開發人員選項」\n• 開啟「USB 偵錯」和「無線偵錯」\n• 輕觸「無線偵錯」文字\n• 輕觸「使用配對碼配對裝置」\n• 在通知中輸入配對碼</string>
+    <string name="dialog_adb_pairing_accessibility_permission">在 Android 14 上，使用系統的套件安裝程式安裝或更新 Tsuyu 會移除 ^1 權限，而配對需要這項權限才能開啟無障礙服務。\n\n請執行下列 ADB 指令來授予權限：\n\n^2\n\n然後繼續配對。\n\n注意：透過 ADB 安裝或更新 Tsuyu 可以避免這個問題。</string>
+    <string name="dialog_adb_pairing_accessibility_enable">請開啟無障礙服務以開始配對，Tsuyu 會藉此讀取配對碼。\n\n找到配對碼後，或一分鐘後，這項服務會自動關閉。</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">配對步驟：\n• 開啟「開發人員選項」\n• 開啟「USB 偵錯」和「無線偵錯」\n• 輕觸「無線偵錯」文字\n• 輕觸「使用配對碼配對裝置」，Tsuyu 會自動讀取配對碼。</string>
+    <string name="adb_pairing_requires_multi_window">請先開啟分割畫面。</string>
+    <string name="adb_pairing_requires_multi_window_reason">Android 要求配對對話方塊保持顯示。只有分割畫面能同時顯示這個應用程式和系統對話方塊。</string>
+    <string name="adb_error_key_store">無法為無線偵錯建立金鑰。\n這部裝置的 KeyStore 可能已損毀。</string>
+    <string name="adb_stopping_tcp">正在關閉 TCP 通訊埠</string>
+    <string name="adb_error_stop_tcp">無法停止透過 TCP 的 ADB</string>
+    <string name="adb_pair_required">請先配對。</string>
+    <string name="enable">開啟</string>
     <string name="development_settings">開發人員選項</string>
     <string name="notification_settings">通知設定</string>
-    <string name="adb_pairing_tutorial_title">將 Shizuku 與您的裝置配對</string>
-    <string name="adb_pairing_tutorial_content_notification">一則來自 Shizuku 的通知將協助您完成配對。</string>
-    <string name="adb_pairing_tutorial_content_steps">進入“開發者選項”，然後啟用“USB調試”和“無線調試”。</string>
-    <string name="adb_pairing_tutorial_content_enter_pairing_code">
-        點選「無線偵錯」左側，然後點選「使用配對碼配對裝置」。輸入通知中的代碼以完成配對。</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">配對過程需要您與 Shizuku 的通知互動。請允許
-        Shizuku 發布通知。</string>
-    <string name="adb_pairing_tutorial_content_miui">MIUI
-        使用者可能需要在系統設定中從「通知管理」-「通知顯示設定」將通知樣式切換為「原生樣式」。</string>
-    <string name="adb_pairing_tutorial_content_miui_2">否則，您可能無法輸入通知中的配對碼。</string>
-    <string name="adb_pairing_tutorial_content_finish">回到 Tsuyu 並開始 Tsuyu。</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku 需要存取本地網路。這受網路權限控制。</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">某些系統（例如
-        MIUI）會禁止應用在不可見時存取網絡，即使該應用程式使用了前台服務。請在這些系統上為 Shizuku 關閉電池優化功能。</string>
-    <!-- Home - Root -->
-    <string name="home_root_title"><![CDATA[啟動 (針對已 Root 裝置)]]></string>
-    <string name="home_root_description"><![CDATA[如果您正在使用 Magisk，可以嘗試使用 %1$s。對於 root 用戶，它最終會取代 Tsuyu。請注意，現有應用程式需要稍作修改才能使用 %2$s。]]></string>
+    <string name="adb_pairing_tutorial_title">將 Tsuyu 與裝置配對</string>
+    <string name="adb_pairing_tutorial_content_notification">Tsuyu 發出的通知會引導你完成配對。</string>
+    <string name="adb_pairing_tutorial_content_steps">開啟「開發人員選項」，然後開啟「USB 偵錯」和「無線偵錯」。</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">輕觸「無線偵錯」文字，再輕觸「使用配對碼配對裝置」，然後在通知中輸入配對碼。</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">配對是透過 Tsuyu 的通知完成的。請允許 Tsuyu 顯示通知。</string>
+    <string name="adb_pairing_tutorial_content_miui">在 MIUI 上，可能需要在系統設定的「通知」>「通知欄」中，將通知樣式設為「Android」。</string>
+    <string name="adb_pairing_tutorial_content_miui_2">否則可能無法在通知中輸入配對碼。</string>
+    <string name="adb_pairing_tutorial_content_finish">回到 Tsuyu 並啟動它。</string>
+    <string name="adb_pairing_tutorial_content_network">Tsuyu 需要存取區域網路，這由網路權限控制。</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">部分系統（例如 MIUI）即使有前景服務，也會封鎖背景應用程式的網路存取。在這類系統上，請關閉 Tsuyu 的電池最佳化。</string>
+    <string name="home_root_title"><![CDATA[透過 root 啟動]]></string>
+    <string name="home_root_description"><![CDATA[如果你使用 Magisk，可以試試 %1$s。它未來會取代 Tsuyu，供 root 使用者使用。現有的應用程式需要稍作修改才能使用 %2$s。]]></string>
     <string name="home_root_button_start">啟動</string>
     <string name="home_root_button_restart">重新啟動</string>
-    <!-- Home - Application management -->
     <string name="home_app_management_title">應用程式管理</string>
-    <plurals name="home_app_management_authorized_apps_count">
-        <item quantity="other"><![CDATA[已授權 %d 個應用程式]]></item>
-    </plurals>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[輕觸以管理已授權的應用程式]]></string>
-    <string name="home_app_management_empty">申請或宣告 Shizuku 許可的應用程式會顯示在這裡。</string>
-    <!-- Home - Automation -->
-    <string name="home_automation_title">使用自動化應用程式控制 Tsuyu</string>
-    <string name="home_automation_description">Tasker 和 MacroDroid 等應用程式可以發送意圖來自動啟動/停止 Tsuyu。</string>
-    <string name="home_automation_description_device_restriction">要在您的裝置上使用啟動意圖，您首先需要透過電腦執行 %1$s 來啟用 ADB網络調試。</string>
-    <string name="home_automation_button_view_intents">查看意圖</string>
-    <string name="home_automation_bottom_sheet_intents">意圖</string>
+    <string name="home_app_management_view_authorized_apps"><![CDATA[輕觸即可管理已允許的應用程式]]></string>
+    <string name="home_app_management_empty">要求或宣告 Shizuku 權限的應用程式會顯示在這裡。</string>
+    <string name="home_automation_title">用自動化應用程式控制 Tsuyu</string>
+    <string name="home_automation_description">Tasker、MacroDroid 等應用程式可以透過 Intent 自動啟動和停止 Tsuyu。</string>
+    <string name="home_automation_description_device_restriction">若要在這部裝置上使用啟動 Intent，請先在電腦上執行 %1$s，開啟透過 TCP 的 ADB。</string>
+    <string name="home_automation_button_view_intents">查看 Intent</string>
+    <string name="home_automation_bottom_sheet_intents">Intent</string>
     <string name="home_automation_bottom_sheet_label_action">動作</string>
     <string name="home_automation_bottom_sheet_label_package">套件</string>
+    <string name="home_automation_bottom_sheet_label_class">類別</string>
     <string name="home_automation_bottom_sheet_label_target">目標</string>
-    <string name="home_automation_bottom_sheet_label_extras">额外的</string>
-    <string name="home_automation_regenerate_token">重新產生令牌？</string>
-    <string name="home_automation_regenerate_token_message">您需要使用新令牌重新配置您的意圖。</string>
-    <!-- Home - Stealth mode -->
-    <!-- Home - Learn more -->
-    <string name="home_learn_more_title">開發者指南</string>
-    <string name="home_learn_more_description">瞭解如何使用 Shizuku 開發</string>
-    <!-- Home - Adb permissions limited -->
-    <string name="home_adb_is_limited_title">您需要進行額外的步驟</string>
-    <string name="home_adb_is_limited_description">您的裝置製造商限制了 ADB 的權限，使用 Shizuku 的應用程式無法正常運作。\n\n通常，在「開發人員選項」中調整一些選項即可解除此限制。請閱讀說明來瞭解具體的作業方式。\n\n您可能需要重新啟動 Tsuyu 以使作業生效。</string>
-    <!-- Home - Dialogs -->
-    <!-- Application management -->
-    <string name="app_management_dialog_adb_is_limited_title">ADB 權限受限</string>
-    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[這極有可能是你的裝置製造商限制了 ADB 的權限。<p><b><a href=\"%1$s\">此文件</a></b>中可能有針對你的系統的解決方案。]]></string>
-    <string name="app_management_item_summary_requires_root">* 需要以 Root 執行的 Tsuyu</string>
-    <string name="app_management_toggle_all">切換全部</string>
-    <!-- Terminal -->
+    <string name="home_automation_bottom_sheet_label_extras">額外資料</string>
+    <string name="home_automation_regenerate_token">要重新產生 Token 嗎？</string>
+    <string name="home_automation_regenerate_token_message">你需要用新的 Token 重新設定 Intent。</string>
+    <string name="home_stealth_title">對其他應用程式隱藏 Tsuyu</string>
+    <string name="home_stealth_description">注意：依賴 Shizuku 的應用程式可能無法正常運作。</string>
+    <string name="home_learn_more_title">開發人員指南</string>
+    <string name="home_learn_more_description">瞭解如何使用 Shizuku 開發應用程式</string>
+    <string name="home_adb_is_limited_title">還需要再多一個步驟</string>
+    <string name="home_adb_is_limited_description">裝置製造商限制了 adb 權限，因此使用 Shizuku 的應用程式將無法正常運作。\n\n通常「開發人員選項」中有一個選項可以解除這項限制，說明中有詳細步驟。\n\n之後可能需要重新啟動 Tsuyu。</string>
+    <string name="home_dialog_reboot_required_title">需要重新開機</string>
+    <string name="home_dialog_reboot_required_message">Tsuyu 需要重新開機才能正常運作。請重新啟動裝置。</string>
+    <string name="home_dialog_duplicate_app_detected_title">偵測到重複的應用程式</string>
+    <string name="home_dialog_duplicate_app_detected_message">已安裝這個應用程式的另一個版本。請解除安裝所有其他版本，然後重新啟動裝置。</string>
+    <string name="home_dialog_button_exit">結束</string>
+    <string name="app_management_dialog_adb_is_limited_title">adb 權限受到限制</string>
+    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[裝置製造商很可能限制了 adb 權限。<p>適用於你系統的解決方法可能在<b><a href=\"%1$s\">這份文件</a></b>中。]]></string>
+    <string name="app_management_item_summary_requires_root">* 需要 Tsuyu 以 root 執行</string>
+    <string name="app_management_toggle_all">全部切換</string>
     <string name="home_terminal_title">在終端機應用程式中使用 Tsuyu</string>
-    <string name="home_terminal_description">透過 Tsuyu 在終端應用程式中執行 shell 命令</string>
-    <string name="terminal_tutorial_miui">使用者反映 MIUI 破壞了匯出功能所使用的儲存存取框架。</string>
-    <string name="terminal_tutorial_miui_2">如果您使用的是 MIUI 系統，則可能需要從 Shizuku 的 APK 的 assets 資料夾中提取該檔案。</string>
-    <string name="terminal_tutorial_1">將文件匯出到新資料夾。</string>
-    <string name="terminal_tutorial_1_description">將匯出兩個檔案： %1$s 和 %2$s。如果所選資料夾中已存在這些文件，則會將其刪除。</string>
+    <string name="home_terminal_description">透過 Tsuyu 在終端機應用程式中執行 Shell 指令</string>
+    <string name="terminal_tutorial_miui">有使用者回報，MIUI 會破壞匯出功能所使用的儲存空間存取框架。</string>
+    <string name="terminal_tutorial_miui_2">在 MIUI 上，可能需要從 Tsuyu APK 的 assets 資料夾中擷取檔案。</string>
+    <string name="terminal_tutorial_1">將檔案匯出到新的資料夾。</string>
+    <string name="terminal_tutorial_1_description">會匯出兩個檔案：%1$s 和 %2$s。所選資料夾中的同名檔案會被取代。</string>
     <string name="terminal_export_files">匯出檔案</string>
-    <string name="terminal_tutorial_2">使用終端應用程式將檔案複製到其私有檔案目錄。</string>
-    <string name="terminal_tutorial_2_description">提示：如果你的終端應用程式的主目錄（~）位於私有檔案目錄中，將檔案放在那裡就可以直接運行 %1$s
-        而無需輸入路徑。\n\n否則，你可以在終端應用程式的 %3$s 設定檔中為 %2$s 建立一個別名。</string>
-    <string name="terminal_tutorial_3">使用以下命令開啟 shell：</string>
-    <string name="rish_description"><![CDATA[使用 %1$s，您可以在任何終端應用程式中執行 shell 命令。<p>點選了解更多使用方法。]]></string>
-    <!-- Stealth -->
-    <!-- Settings -->
+    <string name="terminal_tutorial_2">用終端機應用程式將這些檔案複製到它的私有檔案資料夾。</string>
+    <string name="terminal_tutorial_2_description">提示：如果終端機應用程式的主目錄 (~) 位於其私有檔案資料夾內，把檔案放在那裡，就能不加路徑直接執行 %1$s。\n\n否則，請在終端機應用程式的 %3$s 設定檔中為 %2$s 建立別名。</string>
+    <string name="terminal_tutorial_3">用下列指令開啟 Shell：</string>
+    <string name="rish_description"><![CDATA[藉由 %1$s，你可以在任何終端機應用程式中執行 Shell 指令。<p>輕觸即可瞭解用法。]]></string>
+    <string name="stealth_warning_compatibility">隱藏 Tsuyu 期間，部分使用 Shizuku 的應用程式可能無法運作，因為它們會檢查是否已安裝 Shizuku。</string>
+    <string name="stealth_warning_compatibility_2">變通辦法：暫時取消隱藏 Tsuyu。這會安裝一個使用原始套件名稱的預留位置應用程式。用完後再隱藏 Tsuyu 即可。</string>
+    <string name="stealth_warning_compatibility_3">輕觸這張卡片，可複製一段給應用程式開發人員使用的程式碼。有了它，開發人員的「是否已安裝 Shizuku」檢查在 Tsuyu 隱藏時也能正常運作。</string>
+    <string name="stealth_warning_detection">即使已隱藏，部分應用程式仍可能偵測到 Tsuyu。</string>
+    <string name="stealth_info_reconfigure">安裝隱藏版本後，需要重新配對並設定 Tsuyu。</string>
+    <string name="stealth_info_rish">使用 rish 時：安裝隱藏版本後，請重新匯出檔案。</string>
+    <string name="stealth_info_intents">使用 Intent 時：請在 Intent 中改用新的套件名稱。</string>
+    <string name="stealth_info_update">隱藏版本的簽章不同，因此只能透過應用程式本身更新。</string>
+    <string name="stealth_package_name">套件名稱（選填）</string>
+    <string name="stealth_package_name_helper_text">留空時，會在套件名稱後加上隨機後綴。</string>
+    <string name="stealth_error_ends_with_period">套件名稱不能以句點結尾。</string>
+    <string name="stealth_error_invalid_characters">只允許使用字母、數字和句點。</string>
+    <string name="stealth_error_needs_two_segments">套件名稱至少需要兩個部分，以句點分隔。</string>
+    <string name="stealth_error_segment_starts_with_number">各部分不能以數字開頭。</string>
+    <string name="stealth_choose_folder_message">請選擇儲存新 APK 的資料夾。</string>
+    <string name="stealth_uninstall_required">需要解除安裝</string>
+    <string name="stealth_uninstall_message">Android 接下來會要求你解除安裝 Tsuyu。之後請安裝新的複本。</string>
+    <string name="stealth_uninstall">解除安裝</string>
+    <string name="stealth_hide">隱藏</string>
+    <string name="stealth_unhide">取消隱藏</string>
     <string name="settings_title">設定</string>
     <string name="settings_behavior">行為</string>
     <string name="settings_start_on_boot">開機時啟動</string>
-    <string name="settings_start_on_boot_summary">需要 Android 11+ 或 root 權限</string>
-    <string name="settings_start_on_boot_bug">由於 Android 11-12
-        的一個錯誤，無線除錯無法記住任何授權網路。\n\n每次重啟時，當授權對話框跳出時，點擊「允許」重新授權網路。</string>
-    <string name="settings_use_system_color">使用系統主題色彩</string>
-    <string name="settings_watchdog">看門狗</string>
-    <string name="settings_watchdog_summary">如果 Tsuyu 崩潰，則自動重新啟動。</string>
+    <string name="settings_start_on_boot_summary">需要 Android 11 以上版本，或 root</string>
+    <string name="settings_start_on_boot_bug">由於 Android 11 和 12 的一個錯誤，無線偵錯會忘記你允許過的網路。\n\n每次重新開機後，當 Android 詢問是否允許在這個網路上偵錯時，請輕觸「允許」。</string>
+    <string name="settings_use_system_color">使用系統顏色</string>
+    <string name="settings_watchdog">Watchdog</string>
+    <string name="settings_watchdog_summary">Tsuyu 當機後自動重新啟動</string>
     <string name="settings_tcp_mode">TCP 模式</string>
-    <string name="settings_tcp_mode_summary">"讓雫能在沒有 Wi-Fi 的情況下重新開始。（雫自重啟後應該開始過一次）"</string>
-    <string name="settings_tcp_mode_dialog_close_port">"TCP連接埠將立即關閉。您需要連接Wi-Fi才能重新啟用TCP模式。是否繼續？"</string>
-    <string name="settings_tcp_mode_closing_port">正在關閉 TCP 連接埠...</string>
-    <string name="settings_restart_dialog_title">需要重啟</string>
-    <string name="settings_restart_dialog_message">Tsuyu 需要重啟才能套用此設定。</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 Wi-Fi。Tsuyu 會在後台繼續運作並等待 Wi-Fi 連接，連線成功後才會重新啟動。</b>]]></string>
-    <string name="settings_tcp_port">TCP 埠</string>
-    <string name="settings_tcp_port_default">預設值 (5555)</string>
-    <string name="settings_tcp_port_hint">留空使用預設值（5555）</string>
-    <string name="settings_auto_disable_usb_debugging">自動停用 USB 偵錯</string>
-    <string name="settings_auto_disable_usb_debugging_summary">停止 Tsuyu 時禁用 USB 偵錯</string>
+    <string name="settings_tcp_mode_summary">"讓 Tsuyu 不需要 Wi-Fi 也能重新啟動。（裝置啟動後，Tsuyu 必須至少執行過一次。）"</string>
+    <string name="settings_tcp_mode_dialog_close_port">"TCP 通訊埠會立即關閉。再次開啟 TCP 模式需要 Wi-Fi。要繼續嗎？"</string>
+    <string name="settings_tcp_mode_closing_port">正在關閉 TCP 通訊埠…</string>
+    <string name="settings_restart_dialog_title">需要重新啟動</string>
+    <string name="settings_restart_dialog_message">Tsuyu 需要重新啟動才能套用這項設定。</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 Wi-Fi。Tsuyu 會繼續執行，並在連上 Wi-Fi 後於背景重新啟動。</b>]]></string>
+    <string name="settings_tcp_port">TCP 通訊埠</string>
+    <string name="settings_tcp_port_default">預設 (5555)</string>
+    <string name="settings_tcp_port_hint">留空則使用預設值 (5555)</string>
+    <string name="settings_keep_wireless_debugging">保持無線偵錯開啟</string>
+    <string name="settings_keep_wireless_debugging_summary">Tsuyu 啟動後保持無線偵錯開啟。之後同一網路中已配對過的電腦都能連線至 ADB，因此請僅在信任的網路中使用</string>
+    <string name="settings_auto_disable_usb_debugging">自動關閉 USB 偵錯</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu 停止時關閉 USB 偵錯</string>
     <string name="settings_language">語言</string>
     <string name="settings_translation_contributors">翻譯貢獻者</string>
-    <string name="settings_translation">參與翻譯</string>
-    <string name="settings_translation_summary">協助我們將 %s 翻譯至您的語言</string>
     <string name="settings_user_interface">外觀</string>
-    <string name="settings_black_night_theme">黑色夜間主題</string>
-    <string name="settings_black_night_theme_summary">夜間模式啟用時使用純黑色主題</string>
-    <string name="settings_support">支援</string>
-    <string name="settings_help">幫助</string>
+    <string name="settings_black_night_theme">純黑</string>
+    <string name="settings_black_night_theme_summary">深色主題下使用純黑色</string>
+    <string name="settings_support">說明與更新</string>
+    <string name="settings_update_stable">穩定版</string>
+    <string name="settings_update_beta">測試版</string>
+    <string name="settings_help">說明</string>
     <string name="settings_report_bug">回報錯誤</string>
     <string name="settings_advanced">進階</string>
     <string name="settings_legacy_pairing">傳統配對</string>
-    <string name="settings_legacy_pairing_summary">請在對話框中輸入配對代碼，而非通知</string>
-    <!-- Bug Report Dialog -->
-    <string name="bug_report_dialog_before_reporting">首先，請執行以下操作：</string>
-    <string name="bug_report_dialog_update">請檢查您是否使用了^1。</string>
+    <string name="settings_legacy_pairing_summary">在對話方塊而不是通知中輸入配對碼</string>
+    <string name="bug_report_dialog_before_reporting">請先完成下列事項：</string>
+    <string name="bug_report_dialog_update">確認你使用的是^1。</string>
     <string name="bug_report_dialog_link_update">最新版本</string>
-    <string name="bug_report_dialog_wiki">請閱讀^1並按照所有相關的故障排除步驟進行操作。</string>
-    <string name="bug_report_dialog_link_wiki">維基百科</string>
-    <string name="bug_report_dialog_issues">搜尋所有^1，看看你的錯誤是否已經被報告過。</string>
-    <string name="bug_report_dialog_link_issues">現有問題</string>
-    <string name="bug_report_dialog_method">如果您有帳號，請在^1上提交問題。</string>
-    <string name="bug_report_dialog_method_2">或者，您也可以發送電子郵件。</string>
+    <string name="bug_report_dialog_wiki">閱讀^1，並嘗試適用的步驟。</string>
+    <string name="bug_report_dialog_link_wiki">說明頁面</string>
+    <string name="bug_report_dialog_issues">搜尋^1，看看這個錯誤是否已被回報。</string>
+    <string name="bug_report_dialog_link_issues">現有的問題</string>
+    <string name="bug_report_dialog_method">如果你有帳號，請在 ^1 上回報錯誤。</string>
+    <string name="bug_report_dialog_method_2">否則，你可以寄送電子郵件。</string>
     <string name="bug_report_dialog_button_email">電子郵件</string>
-    <!-- Snackbar -->
-    <string name="snackbar_invalid_port">端口必須介於1到65535之間</string>
-    <string name="snackbar_battery_optimization_home">開機時啟動與看門狗功能必須關閉電池最佳化。</string>
-    <string name="snackbar_battery_optimization_settings">請關閉電池最佳化以使用此功能。</string>
+    <string name="snackbar_invalid_port">通訊埠必須在 1 到 65535 之間</string>
+    <string name="snackbar_battery_optimization_home">開機時啟動和 Watchdog 需要關閉電池最佳化。</string>
+    <string name="snackbar_battery_optimization_settings">請關閉電池最佳化以使用這項功能。</string>
     <string name="snackbar_action_fix">修正</string>
-    <!-- Updates -->
-    <!-- Toast -->
+    <string name="snackbar_update_available">有可用的更新</string>
+    <string name="snackbar_action_update">更新</string>
+    <string name="check_for_updates">檢查更新</string>
+    <string name="update_latest_installed">已安裝最新版本</string>
+    <string name="update_check_failed">無法檢查更新</string>
+    <string name="update_downloading">正在下載更新…</string>
+    <string name="update_download_failed">無法下載更新</string>
+    <string name="update_success">更新已安裝</string>
+    <string name="update_failed">更新失敗</string>
     <string name="toast_no_email_app">找不到電子郵件應用程式</string>
-    <string name="toast_shizuku_already_starting">Tsuyu 已在背景啟動了</string>
-    <string name="toast_accessibility_tv_only">此服務僅支援電視裝置</string>
-    <string name="toast_pairing_timeout">Tsuyu配對服務超時</string>
-    <!-- Dark Mode Setting Override -->
+    <string name="toast_shizuku_already_starting">Tsuyu 正在背景啟動</string>
+    <string name="toast_accessibility_tv_only">這項服務僅適用於電視</string>
+    <string name="toast_pairing_timeout">配對逾時</string>
     <string name="dark_theme">主題</string>
-    <string name="dark_theme_off">始終使用淺色主題</string>
-    <string name="dark_theme_on">始終使用深色主題</string>
+    <string name="dark_theme_off">一律使用淺色</string>
+    <string name="dark_theme_on">一律使用深色</string>
     <string name="follow_system">跟隨系統</string>
-    <!-- About -->
     <string name="action_about">關於</string>
     <string name="about_dialog_button_close">關閉</string>
-    <string name="about_view_source_code"><![CDATA[在 %s 檢視原始碼]]></string>
-    <!-- Start/Stop -->
+    <string name="about_view_source_code"><![CDATA[在 %s 查看原始碼]]></string>
+    <string name="buy_me_a_coffee">請我喝杯咖啡</string>
     <string name="start">啟動</string>
     <string name="stop">停止</string>
     <string name="action_stop">停止 Tsuyu</string>
-    <string name="dialog_stop_message">Tsuyu 服務將被停止。</string>
-    <!-- Notification -->
-    <string name="notification_channel_service_status">服務啟動狀態</string>
-    <string name="notification_service_starting">Tsuyu 服務正在啟動…</string>
-    <string name="notification_service_start_failed">啟動 Tsuyu 服務時失敗。</string>
-    <string name="notification_service_start_no_root">無法要求 Root 權限。</string>
-    <string name="notification_working">正在處理…</string>
+    <string name="dialog_stop_message">Tsuyu 將停止執行。</string>
+    <string name="notification_channel_service_status">啟動狀態</string>
+    <string name="notification_service_starting">Tsuyu 正在啟動…</string>
+    <string name="notification_service_start_failed">Tsuyu 無法啟動。</string>
+    <string name="notification_service_start_no_root">未取得 root 權限。</string>
+    <string name="notification_working">處理中…</string>
     <string name="notification_channel_adb_pairing">無線偵錯配對</string>
     <string name="notification_adb_pairing_input_paring_code">輸入配對碼</string>
     <string name="notification_adb_pairing_searching_for_service_title">正在尋找配對服務</string>
     <string name="notification_adb_pairing_service_found_title">已找到配對服務</string>
     <string name="notification_adb_pairing_stop_searching">停止尋找</string>
-    <string name="notification_adb_pairing_working_title">正在進行配對</string>
+    <string name="notification_adb_pairing_working_title">正在配對</string>
     <string name="notification_adb_pairing_succeed_title">配對成功</string>
-    <string name="notification_adb_pairing_succeed_text">您現在可以啟動 Tsuyu 服務了。</string>
+    <string name="notification_adb_pairing_succeed_text">現在可以啟動 Tsuyu 了。</string>
     <string name="notification_adb_pairing_failed_title">配對失敗</string>
     <string name="notification_adb_pairing_retry">重試</string>
-    <string name="notification_auth_missing_title">需要授權令牌</string>
-    <string name="notification_auth_missing_message">在你的意圖中加入“auth”參數。你可以在應用程式中點擊「查看意圖」找到你的令牌。</string>
-    <string name="notification_auth_invalid_title">無效的授權令牌</string>
-    <string name="notification_auth_invalid_message">請確保意圖中的令牌與應用程式中「查看意圖」部分中顯示的令牌一致。</string>
-    <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">使用 Tsuyu</string>
-    <string name="permission_description">允許應用程式使用 Tsuyu。</string>
-    <string name="permission_warning_template"><![CDATA[要允許「%1$s」%2$s 嗎？]]></string>
+    <string name="notification_auth_missing_title">需要 Token</string>
+    <string name="notification_auth_missing_message">請在 Intent 中加入「auth」額外資料。在應用程式中輕觸「查看 Intent」即可找到你的 Token。</string>
+    <string name="notification_auth_invalid_title">Token 無效</string>
+    <string name="notification_auth_invalid_message">請確認 Intent 中的 Token 與應用程式中「查看 Intent」下顯示的一致。</string>
+    <string name="permission_label">存取 Tsuyu</string>
+    <string name="permission_description">允許這個應用程式使用 Tsuyu。</string>
+    <string name="permission_warning_template"><![CDATA[要允許 <b>%1$s</b> %2$s 嗎？]]></string>
     <string name="grant_dialog_button_allow_always">一律允許</string>
     <string name="grant_dialog_button_deny">"拒絕"</string>
-    <!-- Starter -->
-    <string name="starter">啟動器</string>
-    <string name="start_with_root_failed">未授予 Root 權限或是此裝置沒有 Root，因此無法啟動服務。</string>
-    <!-- WADB Starter -->
-    <string name="wadb_notification_title">開始 Tsuyu…</string>
-    <string name="wadb_notification_wifi_required">等待 Wi-Fi 連線後再繼續</string>
-    <string name="wadb_notification_retry">等待重試</string>
-    <string name="wadb_error_title">開機時出現錯誤</string>
-    <string name="wadb_error_notify_dev">點擊即可通知開發者。</string>
-    <string name="wadb_permission_error_notification_title">權限錯誤</string>
-    <string name="wadb_permission_error_notification_content">Shizuku
-        需要WRITE_SECURE_SETTINGS才能於開機時啟動。點擊了解如何授予此權限。</string>
-    <string name="wadb_notification_channel">ADB 自動啟動服務</string>
-    <!-- Watchdog -->
-    <string name="watchdog_running">看門狗正在執行</string>
+    <string name="start_with_root_failed">無法啟動：未取得 root 權限，或這部裝置未 root。</string>
+    <string name="wadb_notification_title">正在啟動 Tsuyu…</string>
+    <string name="wadb_notification_wifi_required">正在等待 Wi-Fi</string>
+    <string name="wadb_notification_retry">正在等待下一次嘗試</string>
+    <string name="wadb_error_title">開機時啟動失敗</string>
+    <string name="wadb_error_notify_dev">輕觸即可回報給開發人員。</string>
+    <string name="wadb_permission_error_notification_title">缺少權限</string>
+    <string name="wadb_permission_error_notification_content">開機時啟動需要 WRITE_SECURE_SETTINGS 權限。輕觸即可查看授權方式。</string>
+    <string name="wadb_notification_channel">透過 ADB 自動啟動</string>
+    <string name="watchdog_running">Watchdog 執行中</string>
     <string name="watchdog_turn_off">關閉</string>
-    <string name="watchdog_shizuku_crashed_title">Tsuyu 最近崩潰了</string>
-    <string name="watchdog_shizuku_crashed_text">看門狗重新啟動了這項服務。點擊以了解防止未來當機的潛在修復方法。</string>
-    <string name="watchdog_shizuku_crashed_action_turn_off_alerts">關閉警報</string>
-    <!-- Misc -->
-    <string name="dialog_cannot_open_browser_title">無法啟動瀏覽器</string>
+    <string name="watchdog_shizuku_crashed_title">Tsuyu 已當機</string>
+    <string name="watchdog_shizuku_crashed_text">Watchdog 已重新啟動 Tsuyu。輕觸即可查看如何避免再次當機。</string>
+    <string name="watchdog_shizuku_crashed_action_turn_off_alerts">關閉警示</string>
+    <string name="success">成功</string>
+    <string name="error">錯誤</string>
+    <string name="off">關閉</string>
+    <string name="choose_folder">選擇資料夾</string>
+    <string name="dialog_cannot_open_browser_title">無法開啟瀏覽器</string>
     <string name="toast_copied_to_clipboard">已複製到剪貼簿</string>
-    <string name="accessibility_service_description">為無法使用通知或分割畫面的裝置（例如運行 Android 14+
-        的電視）提供配對支援。\n\n使 Shizuku 能從無線除錯配對畫面擷取配對程式碼。一旦找到配對碼，它就會自動停用。</string>
-    <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s 不支援現代 Shizuku</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[舊式 Shizuku 已於 2019 年 3 月被棄用。此外，舊式 Shizuku 無法在較新版本的 Android 系統上工作。<p>請要求 <b>%1$s</b> 的開發人員進行更新。]]></string>
+    <string name="accessibility_service_description">在無法使用通知或分割畫面的裝置（例如 Android 14 以上版本的電視）上協助配對。\n\nTsuyu 用它從無線偵錯畫面讀取配對碼。找到配對碼後，這項服務會自動關閉。</string>
+    <string name="dialog_legacy_not_support_title">%1$s 不支援目前版本的 Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[舊版 Shizuku 自 2019 年 3 月起不再受到支援，也無法在較新的 Android 版本上執行。<p>請向 <b>%1$s</b> 的開發人員索取更新。]]></string>
     <string name="dialog_requesting_legacy_title">%1$s 正在要求舊版 Shizuku</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> 支援現代 Shizuku，但它正在要求舊版 Shizuku。這可能是因為 Tsuyu 未在執行，請在 Tsuyu 應用程式內檢查。<p>舊版 Shizuku 已於 2019 年 3 月被棄用。]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">開啟 Shizuku</string>
-    <string name="wadb_notification_attempt_now">現在嘗試</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> 支援目前版本的 Shizuku，但正在要求舊版。Tsuyu 可能沒有執行，請在應用程式中查看。<p>舊版 Shizuku 自 2019 年 3 月起不再受到支援。]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">開啟 Tsuyu</string>
+    <string name="wadb_notification_attempt_now">立即嘗試</string>
+    <string name="tab_status">狀態</string>
+    <string name="tab_apps">應用程式</string>
+    <string name="tab_log">記錄</string>
+    <string name="tab_tools">工具</string>
+    <string name="home_status_badge_on">已啟用</string>
+    <string name="home_status_badge_off">已關閉</string>
+    <string name="home_status_stopped_summary">使用 Tsuyu 的應用程式只有在它執行時才能運作。</string>
+    <string name="home_status_boot_started">開機時已自動啟動，%1$s</string>
+    <string name="home_method_wireless">透過無線偵錯</string>
+    <string name="home_method_root">透過 root</string>
+    <string name="home_method_computer">透過電腦</string>
+    <string name="home_button_start">啟動</string>
+    <string name="home_button_restart">重新啟動</string>
+    <string name="action_stop_short">停止</string>
+    <string name="home_setup_title">設定 Tsuyu</string>
+    <string name="home_setup_summary">只需設定一次。</string>
+    <string name="home_setup_dev_options">開啟開發人員選項</string>
+    <string name="home_setup_dev_options_summary">在「關於手機」中，連續輕觸「版本號碼」七次。</string>
+    <string name="home_setup_dev_options_done">開發人員選項已開啟</string>
+    <string name="home_setup_pair">與這部裝置配對</string>
+    <string name="home_setup_pair_summary">在通知中輸入無線偵錯裡的配對碼。</string>
+    <string name="home_setup_start">啟動 Tsuyu</string>
+    <string name="home_setup_start_summary">輕觸上方的「啟動」。</string>
+    <string name="home_check_title">已可以啟動</string>
+    <string name="home_check_root">已取得 root 權限</string>
+    <string name="home_check_dev_options_off">開發人員選項已關閉</string>
+    <string name="home_check_wifi">已連上 Wi-Fi</string>
+    <string name="home_check_no_wifi">未連上 Wi-Fi</string>
+    <string name="home_check_no_wifi_summary">無線偵錯需要 Wi-Fi 網路。</string>
+    <string name="home_check_last_start_ok">上次自動啟動成功，%1$s</string>
+    <string name="home_check_last_start_failed">上次自動啟動失敗，%1$s</string>
+    <string name="home_check_last_start_waiting">自動啟動正在等待 Wi-Fi</string>
+    <string name="button_open">開啟</string>
+    <string name="button_pair">配對</string>
+    <string name="button_command">指令</string>
+    <string name="home_other_title">其他啟動方式</string>
+    <string name="home_other_root">透過 root 啟動</string>
+    <string name="home_other_wireless">透過無線偵錯啟動</string>
+    <string name="home_other_pair">為無線偵錯配對</string>
+    <string name="home_other_computer">從電腦啟動</string>
+    <string name="home_other_computer_summary">執行一條 adb 指令。</string>
+    <string name="home_other_guide">逐步指南</string>
+    <string name="home_apps_summary">已允許 %1$d 個，共 %2$d 個</string>
+    <string name="home_apps_empty">還沒有應用程式要求使用 Tsuyu。</string>
+    <string name="home_apps_allow_all">全部開啟</string>
+    <string name="home_apps_revoke_all">全部關閉</string>
+    <string name="home_apps_allowed">已允許</string>
+    <string name="home_apps_wants_access">要求存取</string>
+    <string name="activity_log_title">活動</string>
+    <string name="activity_log_empty">尚無記錄。</string>
+    <string name="activity_log_off">記錄功能已關閉。請在設定中開啟。</string>
+    <string name="activity_log_clear">清除</string>
+    <string name="log_service_stopped">Tsuyu 已停止</string>
+    <string name="log_service_crashed">Tsuyu 意外停止</string>
+    <string name="log_request_allowed">%1$s：已允許要求</string>
+    <string name="log_request_denied">%1$s：已拒絕要求</string>
+    <string name="log_access_granted">%1$s：已允許存取</string>
+    <string name="log_access_revoked">%1$s：已撤銷存取</string>
+    <string name="settings_log">記錄</string>
+    <string name="settings_activity_log">記錄事件</string>
+    <string name="settings_activity_log_summary">在「記錄」分頁中記錄啟動、停止和存取</string>
+    <string name="activity_log_filter_all">全部</string>
+    <string name="activity_log_filter_service">服務</string>
+    <string name="activity_log_filter_boot">開機</string>
+    <string name="activity_log_filter_apps">應用程式</string>
+    <string name="activity_log_filter_empty">這個類別中尚無記錄。</string>
+    <string name="log_service_started_via">Tsuyu 已啟動，方式：%1$s</string>
+    <string name="log_watchdog_restart">Watchdog 正在重新啟動 Tsuyu</string>
+    <string name="log_paired">已與無線偵錯配對</string>
+    <string name="log_pairing_failed">配對失敗：%1$s</string>
+    <string name="log_app_updated">Tsuyu 已更新至 %1$s</string>
+    <string name="boot_log_boot">裝置已啟動</string>
+    <string name="boot_log_attempt">開機時啟動：第 %1$s 次嘗試</string>
+    <string name="boot_log_waiting_wifi">開機時啟動：正在等待 Wi-Fi</string>
+    <string name="boot_log_port">開機時啟動：在通訊埠 %1$s 上找到無線偵錯</string>
+    <string name="boot_log_started">Tsuyu 已啟動</string>
+    <string name="boot_log_failed">開機時啟動失敗：%1$s</string>
+    <string name="settings_update_background">在背景檢查</string>
+    <string name="settings_update_background_summary">即使 Tsuyu 已關閉，也定期檢查更新</string>
+    <string name="settings_update_interval">間隔</string>
+    <string name="update_interval_6h">每 6 小時</string>
+    <string name="update_interval_12h">每 12 小時</string>
+    <string name="update_interval_daily">每天</string>
+    <string name="update_interval_weekly">每週</string>
+    <string name="update_interval_custom">自訂</string>
+    <string name="update_interval_custom_title">間隔（小時）</string>
+    <plurals name="update_interval_hours">
+        <item quantity="other">每 %1$d 小時</item>
+    </plurals>
+    <string name="settings_update_auto_install">自動安裝更新</string>
+    <string name="settings_update_auto_install_summary">在 Android 允許的情況下（Android 12 以上版本）不經詢問直接安裝，否則會顯示通知。</string>
+    <string name="notification_channel_updates">更新</string>
+    <string name="notification_update_title">Tsuyu %1$s 已推出</string>
+    <string name="notification_update_text">輕觸即可安裝</string>
+    <string name="log_update_found">發現更新 %1$s</string>
+    <string name="log_update_failed">自動更新失敗：%1$s</string>
 </resources>

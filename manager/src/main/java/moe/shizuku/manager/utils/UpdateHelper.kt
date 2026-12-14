@@ -1,12 +1,20 @@
 package moe.shizuku.manager.utils
 
 import android.content.Context
+import androidx.core.app.NotificationChannelCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import android.app.PendingIntent
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.coroutines.resume
+import moe.shizuku.manager.MainActivity
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -112,13 +120,13 @@ object UpdateHelper {
         return if (isUpdateAvailable()) latestRelease.version > lastPromptedVersion else false
     }
 
-    suspend fun isUpdateAvailable(): Boolean {
+    suspend fun isUpdateAvailable(quiet: Boolean = false): Boolean {
         try {
             val latest = fetchLatestRelease()?.version ?: return false
             val current = Version.parse(getVersionName()) ?: return false
             return latest > current
         } catch (e: Exception) {
-            Toast
+            if (!quiet) Toast
                 .makeText(
                     appContext,
                     appContext.getString(R.string.update_check_failed),
@@ -126,6 +134,72 @@ object UpdateHelper {
                 ).show()
             return false
         }
+    }
+
+    const val EXTRA_UPDATE = "update"
+    private const val CHANNEL = "updates"
+    private const val NOTIFICATION_ID = 4
+
+    /**
+     * The periodic background check. A new version is logged once and announced by a notification,
+     * unless automatic installation is on and Android lets the update install without asking.
+     */
+    suspend fun backgroundCheck() {
+        if (!isUpdateAvailable(quiet = true)) return
+        val version = latestRelease.version
+        val isNew = version > (Version.parse(ShizukuSettings.getLastPromptedVersion())
+            ?: Version.parse(getVersionName()) ?: return)
+        if (isNew) {
+            ActivityLog.add(ActivityLog.Event.UPDATE_FOUND, version.toString())
+            updateLastPromptedVersion()
+        }
+        if (ShizukuSettings.getPreferences().getBoolean(KEY_AUTO_INSTALL, false) && canInstall() && installQuietly()) return
+        if (isNew) notifyUpdate(version.toString())
+    }
+
+    const val KEY_AUTO_INSTALL = "update_auto_install"
+
+    // Returns false when the install failed or needs the user. On success Android replaces
+    // this process, so the call usually never returns.
+    private suspend fun installQuietly(): Boolean {
+        val apk = try { downloadApk() } catch (e: Exception) {
+            ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
+            return false
+        }
+        return withTimeoutOrNull(120_000) {
+            suspendCancellableCoroutine { cont ->
+                appContext.installPackage(apk, onUserAction = { if (cont.isActive) cont.resume(false) }) { ok, msg ->
+                    if (!ok) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, msg.orEmpty())
+                    if (cont.isActive) cont.resume(ok)
+                }
+            }
+        } ?: false
+    }
+
+    private fun notifyUpdate(version: String) {
+        val nm = NotificationManagerCompat.from(appContext)
+        nm.createNotificationChannel(
+            NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT)
+                .setName(appContext.getString(R.string.notification_channel_updates)).build()
+        )
+        val intent = Intent(appContext, MainActivity::class.java)
+            .putExtra(EXTRA_UPDATE, true)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val pi = PendingIntent.getActivity(appContext, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val notification = NotificationCompat.Builder(appContext, CHANNEL)
+            .setSmallIcon(R.drawable.ic_system_icon)
+            .setContentTitle(appContext.getString(R.string.notification_update_title, version))
+            .setContentText(appContext.getString(R.string.notification_update_text))
+            .setContentIntent(pi)
+            .setAutoCancel(true)
+            .build()
+        runCatching { nm.notify(NOTIFICATION_ID, notification) }
+    }
+
+    private suspend fun downloadApk(): File {
+        val apk = latestRelease.download()
+        val apkPackageName = appContext.packageManager.getPackageArchiveInfo(apk.path, 0)?.packageName
+        return if (app.packageName == apkPackageName) apk else apk.changePackageName(app.packageName)
     }
 
     fun updateLastPromptedVersion() = ShizukuSettings.setLastPromptedVersion(latestRelease.version.toString())
@@ -162,30 +236,9 @@ object UpdateHelper {
                 Toast.LENGTH_SHORT,
             ).show()
 
-        val apk =
-            latestRelease.download()?.run {
-                val pm = appContext.packageManager
-                val apkPackageName = pm.getPackageArchiveInfo(
-                    this.path, 0
-                )?.packageName
-                if (app.packageName != apkPackageName) {
-                    try {
-                        android.util.Log.d("UpdateHelper", "Changing package name from $apkPackageName to ${app.packageName}")
-                        changePackageName(app.packageName)
-                    } catch (e: Exception) {
-                        Toast
-                            .makeText(
-                                appContext,
-                                appContext.getString(R.string.update_failed),
-                                Toast.LENGTH_SHORT,
-                            ).show()
-                        return@update
-                    }
-                } else {
-                    this
-                }
-            }
-        if (apk == null) {
+        val apk = try {
+            downloadApk()
+        } catch (e: Exception) {
             Toast
                 .makeText(
                     appContext,

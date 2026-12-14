@@ -1,243 +1,343 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- To translators: you can leave your here -->
-    <!-- Home - Status -->
-    <string name="home_status_service_is_running">%1$s запущен</string>
-    <string name="home_status_service_not_running">%1$s не запущен</string>
+    <string name="home_status_service_is_running">%1$s работает</string>
+    <string name="home_status_service_not_running">%1$s не работает</string>
     <string name="home_status_service_version">Версия %2$s, %1$s</string>
-    <string name="home_status_service_version_update"><![CDATA[Версия %2$s, %1$s<br>Запустите снова что бы обновиться до версии %3$s]]></string>
-    <!-- Home - Adb -->
-    <string name="home_adb_title"><![CDATA[Запуск через соединение с ПК]]></string>
-    <string name="home_adb_description"><![CDATA[Для устройств без root прав потребуется обращаться к adb для запуска Tsuyu (не обойтись без соединения с компьютером). Этот процесс нужно повторять каждый раз, когда устройство перезагружается. Пожалуйста, <b><a href=\"%1$s\">прочтите справку</a></b>.]]></string>
-    <string name="home_adb_button_view_help">Читать справку</string>
-    <string name="home_adb_button_view_command">Просмотр команды</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Есть и другие способы; сначала убедитесь, что сперва прочли справку.]]></string>
-    <string name="home_adb_dialog_view_command_copy_button">Скопировать</string>
+    <string name="home_status_service_version_update"><![CDATA[Версия %2$s, %1$s<br>Запустите заново, чтобы обновиться до версии %3$s]]></string>
+    <string name="home_adb_title"><![CDATA[Запуск с компьютера]]></string>
+    <string name="home_adb_description"><![CDATA[Без root Tsuyu запускается через adb с компьютера. Это нужно повторять после каждой перезагрузки устройства. Подробности в <b><a href="%1$s">справке</a></b>.]]></string>
+    <string name="home_adb_button_view_help">Открыть справку</string>
+    <string name="home_adb_button_view_command">Показать команду</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Сначала прочитайте справку, там есть подробности.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Копировать</string>
     <string name="home_adb_dialog_view_command_button_send">Отправить</string>
-    <!-- Home - Wireless Adb -->
     <string name="home_wireless_adb_title"><![CDATA[Запуск через отладку по Wi-Fi]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[На Android 11 или выше Вы можете включить отладку по Wi-Fi без дополнительного ПО, без подключения к компьютеру. <p>Пожалуйста, сперва просмотрите инструкцию.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Для отладки по Wi-Fi в Android до 11 версии  потребуется соединения с компьютером.]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[На Android 11 и новее Tsuyu можно запустить через отладку по Wi-Fi прямо на этом устройстве, без компьютера.<p>Сначала прочитайте пошаговую инструкцию.]]></string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[До Android 11 отладку по Wi-Fi можно включить только с компьютера.]]></string>
     <string name="home_wireless_adb_view_guide_button">Пошаговая инструкция</string>
-    <!-- Adb -->
-    <string name="dialog_adb_discovery">Ожидание службы отладки по Wi-Fi</string>
-    <string name="dialog_adb_discovery_message">Пожалуйста, включите пункт «Отладка по Wi-Fi» в разделе «Параметры разработчика». «Отладка по Wi-Fi» автоматически отключается при изменении сети.
-\n
-\nВнимание: не отключайте пункт «Параметры разработчика» или «Отладка по USB», иначе Tsuyu остановит работу.</string>
-    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Попробуй выключить и снова включить \"Отладка по Wi-Fi\", если поиск продолжается.</string>
+    <string name="dialog_adb_discovery">Поиск отладки по Wi-Fi</string>
+    <string name="dialog_adb_discovery_message">Включите «Отладку по Wi-Fi» в разделе «Для разработчиков». Она сама отключается при смене сети.\n\nПримечание: не отключайте «Для разработчиков» и «Отладку по USB», иначе Tsuyu остановится.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Если поиск не завершается, выключите и снова включите «Отладку по Wi-Fi».</string>
     <string name="dialog_adb_port">Порт</string>
-    <string name="dialog_adb_invalid_port">Порт – это целое число в диапазоне от 1 до 65535.</string>
-    <string name="adb_pairing">Сопряжение</string>
-    <string name="dialog_adb_pairing_title">Сопряжение с устройством</string>
-    <string name="dialog_adb_pairing_discovery">Поиск службы сопряжения</string>
+    <string name="dialog_adb_invalid_port">Порт должен быть числом от 1 до 65535.</string>
+    <string name="adb_pairing">Подключение</string>
+    <string name="dialog_adb_pairing_title">Подключение к устройству</string>
+    <string name="dialog_adb_pairing_discovery">Поиск службы подключения</string>
     <string name="dialog_adb_pairing_paring_code">Код подключения</string>
     <string name="paring_code_is_wrong">Неверный код подключения.</string>
-    <string name="cannot_connect_port">Не могу подключиться к беспроводной отладке.\n\nПожалуйста, убедитесь, что Shizuku внесен в белый список во всех фаерволах, блокировке рекламы, VPN или подобных приложениях, которые могут ограничивать доступ к сети.</string>
-    <string name="dialog_wireless_adb_not_enabled">Отладка по Wi-Fi не включена.
-\nВнимание: на системах старше Android 11 для включения этой отладки необходимо соединение с компьютером.</string>
-    <string name="dialog_usb_debugging_not_enabled">Отладка по USB не включена.\nВключите её в «Параметрах разработчика».</string>
-    <string name="dialog_adb_pairing_message">Пожалуйста, начните сопряжение с выполнения следующих шагов:\n- Перейдите к разделу «Параметры разработчика»\n- Включите «Отладка по USB» и «Отладка по Wi-Fi»\n- Нажать на левую сторону раздела «Отладка по Wi-Fi»\n- Нажмите «Подключить устройство с помощью кода подключения»\n- Введите код подключения в уведомлении</string>
-    <string name="dialog_adb_pairing_accessibility_permission">На Android 14 установка/обновление Shizuku с помощью Package Installer отменяет разрешение ^1, необходимое для включения службы специальных возможностей при сопряжении.\n\nЧтобы предоставить его, выполните следующую команду ADB:\n\n^2\n\nПосле выполнения команды вы можете продолжить процесс сопряжения.\n\nПримечание: вы можете обойти это, установив/обновив Shizuku с помощью ADB.</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Включите службу специальных возможностей, чтобы начать процесс сопряжения. Это позволит Shizuku обнаружить код подключения.\n\nСлужба специальных возможностей будет отключена после обнаружения кода или через 1 минуту для экономии энергии.</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">Пожалуйста, начните сопряжение с выполнения следующих шагов:\n- Перейдите к разделу «Параметры разработчика»\n- Включите «Отладка по USB» и «Отладка по Wi-Fi»\n- Нажать на левую сторону раздела «Отладка по Wi-Fi»\n- Нажмите «Подключить устройство с помощью кода подключения». Shizuku автоматически обнаружит код подключения.</string>
-    <string name="adb_pairing_requires_multi_window">Пожалуйста, сначала активируйте режим разделения экрана (многооконный режим).</string>
-    <string name="adb_pairing_requires_multi_window_reason">Система требует, чтобы диалог с сопряжением всегда был видим. Использование режима разделённого экрана — единственный способ одновременно видеть это приложение и системный диалог.</string>
-    <string name="adb_error_key_store">Не удаётся сгенерировать ключ для беспроводной отладки.\nВозможно, это связано с поломанным механизмом KeyStore этого устройства.</string>
-    <string name="adb_stopping_tcp">Закрытие TCP-порта</string>
+    <string name="cannot_connect_port">Не удалось подключиться к отладке по Wi-Fi.\n\nУбедитесь, что Tsuyu разрешён в брандмауэре, блокировщике рекламы, VPN и других приложениях, которые ограничивают доступ к сети.</string>
+    <string name="dialog_wireless_adb_not_enabled">Отладка по Wi-Fi не включена.\nПримечание: до Android 11 её можно включить только с компьютера.</string>
+    <string name="dialog_usb_debugging_not_enabled">Отладка по USB не включена.\nВключите её в разделе «Для разработчиков».</string>
+    <string name="dialog_adb_pairing_message">Как выполнить подключение:\n- Откройте «Для разработчиков»\n- Включите «Отладку по USB» и «Отладку по Wi-Fi»\n- Нажмите на название «Отладка по Wi-Fi»\n- Нажмите «Подключить устройство с помощью кода подключения»\n- Введите код подключения в уведомлении</string>
+    <string name="dialog_adb_pairing_accessibility_permission">На Android 14 установка или обновление Tsuyu через системный установщик пакетов отзывает разрешение ^1. Оно нужно, чтобы включить службу специальных возможностей для подключения.\n\nЧтобы выдать его, выполните эту команду ADB:\n\n^2\n\nЗатем продолжите подключение.\n\nПримечание: если устанавливать или обновлять Tsuyu через ADB, этого не произойдёт.</string>
+    <string name="dialog_adb_pairing_accessibility_enable">Включите службу специальных возможностей, чтобы начать подключение. Она позволяет Tsuyu считать код подключения.\n\nСлужба отключается сама, когда код найден или через минуту.</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">Как выполнить подключение:\n- Откройте «Для разработчиков»\n- Включите «Отладку по USB» и «Отладку по Wi-Fi»\n- Нажмите на название «Отладка по Wi-Fi»\n- Нажмите «Подключить устройство с помощью кода подключения». Tsuyu считает код автоматически.</string>
+    <string name="adb_pairing_requires_multi_window">Сначала включите разделённый экран.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Android требует, чтобы окно подключения оставалось на экране. Только в режиме разделённого экрана это приложение и системное окно видны одновременно.</string>
+    <string name="adb_error_key_store">Не удалось создать ключ для отладки по Wi-Fi.\nВозможно, KeyStore на этом устройстве повреждён.</string>
+    <string name="adb_stopping_tcp">Закрытие порта TCP</string>
     <string name="adb_error_stop_tcp">Не удалось остановить ADB через TCP</string>
-    <string name="adb_pair_required">Пожалуйста, сперва пройдите процедуру сопряжения.</string>
-    <string name="enable">Вкл</string>
-    <string name="development_settings">Параметры разработчика</string>
+    <string name="adb_pair_required">Сначала выполните подключение.</string>
+    <string name="enable">Включить</string>
+    <string name="development_settings">Для разработчиков</string>
     <string name="notification_settings">Настройки уведомлений</string>
-    <string name="adb_pairing_tutorial_title">Сопряжение Shizuku с вашим устройством</string>
-    <string name="adb_pairing_tutorial_content_notification">Уведомление от Shizuku поможет завершить процедуру сопряжения.</string>
-    <string name="adb_pairing_tutorial_content_steps">Перейдите в раздел «Параметры разработчика», затем включите «Отладка по USB» и «Отладка по Wi-Fi».</string>
-    <string name="adb_pairing_tutorial_content_enter_pairing_code">Нажмите на левую сторону раздела «Отладка по Wi-Fi», затем выберите «Подключить устройство с помощью кода подключения». Введите код в уведомлении, чтобы завершить сопряжение.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">Процедура сопряжения подразумевает взаимодействие с уведомлением от Shizuku. Для продолжения выдайте Shizuku разрешение на показ уведомлений.</string>
-    <string name="adb_pairing_tutorial_content_miui">На оболочке MIUI может потребоваться сменить параметр в пункте системных настроек «Уведомления» – «Стиль уведомлений» на «Android».</string>
-    <string name="adb_pairing_tutorial_content_miui_2">В противном случае вы не сможете ввести код подключения из уведомления.</string>
-    <string name="adb_pairing_tutorial_content_finish">Вернитесь в Tsuyu и запустите Tsuyu.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku нужно получить доступ к локальной сети. Он управляется сетевым разрешением.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Некоторые системы (например, MIUI) запрещают приложениям получать доступ к сети, если они невидимы, даже если приложение использует сервис переднего плана. Пожалуйста, отключите функции оптимизации батареи для Shizuku на таких системах.</string>
-    <!-- Home - Root -->
-    <string name="home_root_title"><![CDATA[Запуск (для устройств с root правами)]]></string>
-    <string name="home_root_description"><![CDATA[Если вы используете Magisk, попробуйте %1$s. Для пользователей root он в конечном итоге заменит Tsuyu. Обратите внимание, что существующие приложения необходимо немного изменить для использования %2$s.]]></string>
+    <string name="adb_pairing_tutorial_title">Подключите Tsuyu к устройству</string>
+    <string name="adb_pairing_tutorial_content_notification">Уведомление от Tsuyu проведёт вас через подключение.</string>
+    <string name="adb_pairing_tutorial_content_steps">Откройте «Для разработчиков», затем включите «Отладку по USB» и «Отладку по Wi-Fi».</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Нажмите на название «Отладка по Wi-Fi», затем «Подключить устройство с помощью кода подключения». Введите код в уведомлении.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Подключение выполняется через уведомление от Tsuyu. Разрешите Tsuyu показывать уведомления.</string>
+    <string name="adb_pairing_tutorial_content_miui">В MIUI может потребоваться выбрать стиль уведомлений «Android» в системных настройках: «Уведомления» > «Шторка уведомлений».</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Иначе ввести код подключения в уведомлении может не получиться.</string>
+    <string name="adb_pairing_tutorial_content_finish">Вернитесь в Tsuyu и запустите его.</string>
+    <string name="adb_pairing_tutorial_content_network">Tsuyu нужен доступ к локальной сети. Он управляется разрешением на доступ к сети.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Некоторые системы (например, MIUI) блокируют доступ к сети для приложений в фоновом режиме, даже если работает служба переднего плана. В таких системах отключите оптимизацию батареи для Tsuyu.</string>
+    <string name="home_root_title"><![CDATA[Запуск с root]]></string>
+    <string name="home_root_description"><![CDATA[Если вы используете Magisk, можно попробовать %1$s. В будущем он заменит Tsuyu для пользователей root. Существующим приложениям нужны небольшие изменения, чтобы работать с %2$s.]]></string>
     <string name="home_root_button_start">Запустить</string>
     <string name="home_root_button_restart">Перезапустить</string>
-    <!-- Home - Application management -->
     <string name="home_app_management_title">Управление приложениями</string>
-    <plurals name="home_app_management_authorized_apps_count">
-        <item quantity="one"><![CDATA[Доступно для %d приложения]]></item>
-        <item quantity="few"><![CDATA[Доступно для %d приложений]]></item>
-        <item quantity="many"><![CDATA[Доступно для %d приложений]]></item>
-        <item quantity="other"><![CDATA[Доступно для %d приложений]]></item>
-    </plurals>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Нажмите для управления списком допущенных приложений]]></string>
-    <string name="home_app_management_empty">Здесь будут отображаться приложения, которые запросили
-        или заявили разрешение Shizuku.</string>
-    <!-- Home - Automation -->
-    <string name="home_automation_title">Управляйте Tsuyu с помощью приложений автоматизации</string>
-    <string name="home_automation_button_view_intents">Просмотр намерений</string>
-    <!-- Home - Stealth mode -->
-    <!-- Home - Learn more -->
-    <string name="home_learn_more_title">Руководство разработчика</string>
-    <string name="home_learn_more_description">Узнайте, как начать разрабатывать с Shizuku</string>
-    <!-- Home - Adb permissions limited -->
-    <string name="home_adb_is_limited_title">Нужен дополнительный шаг</string>
-    <string name="home_adb_is_limited_description">Производитель вашего устройства ограничил права ADB, приложения использующие Shizuku будут работать не корректно.
-\n
-\nОбычно эти ограничения можно снять в настройках для разработчиков. Пожалуйста, прочитай раздел помощи, чтобы узнать как это сделать.
-\n
-\nВозможно Вам понадобится перезапустить Tsuyu для применения изменений.</string>
-    <!-- Home - Dialogs -->
-    <!-- Application management -->
-    <string name="app_management_dialog_adb_is_limited_title">Доступ к adb ограничен</string>
-    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Возможно, что производитель вашего устройства ограничивает доступ к adb.<p>Решение для вашей системы может быть описано <b><a href=\"%1$s\">здесь</a></b>.]]></string>
-    <string name="app_management_item_summary_requires_root">* требуется Tsuyu, запущенный с root правами</string>
+    <string name="home_app_management_view_authorized_apps"><![CDATA[Нажмите, чтобы управлять разрешёнными приложениями]]></string>
+    <string name="home_app_management_empty">Здесь появятся приложения, которые запрашивают или объявляют разрешение Shizuku.</string>
+    <string name="home_automation_title">Управление Tsuyu из приложений автоматизации</string>
+    <string name="home_automation_description">Приложения вроде Tasker и MacroDroid могут автоматически запускать и останавливать Tsuyu с помощью intent.</string>
+    <string name="home_automation_description_device_restriction">Чтобы использовать intent запуска на этом устройстве, сначала включите ADB через TCP, выполнив %1$s с компьютера.</string>
+    <string name="home_automation_button_view_intents">Показать intent</string>
+    <string name="home_automation_bottom_sheet_intents">Intent</string>
+    <string name="home_automation_bottom_sheet_label_action">Действие</string>
+    <string name="home_automation_bottom_sheet_label_package">Пакет</string>
+    <string name="home_automation_bottom_sheet_label_class">Класс</string>
+    <string name="home_automation_bottom_sheet_label_target">Цель</string>
+    <string name="home_automation_bottom_sheet_label_extras">Extra</string>
+    <string name="home_automation_regenerate_token">Создать токен заново?</string>
+    <string name="home_automation_regenerate_token_message">Intent придётся настроить заново с новым токеном.</string>
+    <string name="home_stealth_title">Скрыть Tsuyu от других приложений</string>
+    <string name="home_stealth_description">Примечание: приложения, которые используют Shizuku, могут перестать работать правильно.</string>
+    <string name="home_learn_more_title">Руководство для разработчиков</string>
+    <string name="home_learn_more_description">Как создавать приложения с Shizuku</string>
+    <string name="home_adb_is_limited_title">Нужен ещё один шаг</string>
+    <string name="home_adb_is_limited_description">Производитель устройства ограничивает разрешения adb, поэтому приложения, которые используют Shizuku, не будут работать правильно.\n\nОбычно это ограничение снимает один из параметров в разделе «Для разработчиков». Как это сделать, объясняется в справке.\n\nПосле этого Tsuyu, возможно, придётся перезапустить.</string>
+    <string name="home_dialog_reboot_required_title">Нужна перезагрузка</string>
+    <string name="home_dialog_reboot_required_message">Для правильной работы Tsuyu нужно перезагрузить устройство. Перезагрузите его.</string>
+    <string name="home_dialog_duplicate_app_detected_title">Обнаружен дубликат приложения</string>
+    <string name="home_dialog_duplicate_app_detected_message">Установлена другая версия этого приложения. Удалите все остальные версии и перезагрузите устройство.</string>
+    <string name="home_dialog_button_exit">Выйти</string>
+    <string name="app_management_dialog_adb_is_limited_title">Разрешения adb ограничены</string>
+    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Скорее всего, производитель устройства ограничивает разрешения adb.<p>Решение для вашей системы может быть в <b><a href="%1$s">этом документе</a></b>.]]></string>
+    <string name="app_management_item_summary_requires_root">* требуется, чтобы Tsuyu работал с root</string>
     <string name="app_management_toggle_all">Переключить все</string>
-    <!-- Terminal -->
-    <string name="home_terminal_title">Применение Tsuyu в эмуляторах терминала</string>
-    <string name="home_terminal_description">Выполнение команд оболочки в эмуляторах терминала через Tsuyu</string>
-    <string name="terminal_tutorial_miui">Пользователи сообщают, что MIUI нарушает работу Storage Access Framework, который используется функцией экспорта.</string>
-    <string name="terminal_tutorial_miui_2">Если вы используете MIUI, вам, возможно, придется извлечь файл из папки assets в APK-файле Shizuku.</string>
+    <string name="home_terminal_title">Tsuyu в приложениях-терминалах</string>
+    <string name="home_terminal_description">Выполняйте команды shell в приложениях-терминалах через Tsuyu</string>
+    <string name="terminal_tutorial_miui">Пользователи сообщают, что в MIUI не работает Storage Access Framework, который нужен для экспорта.</string>
+    <string name="terminal_tutorial_miui_2">В MIUI файл, возможно, придётся извлечь из папки assets в APK Tsuyu.</string>
     <string name="terminal_tutorial_1">Экспортируйте файлы в новую папку.</string>
-    <string name="terminal_tutorial_1_description">Будут экспортированы два файла: %1$s и %2$s. Если
-        файлы уже существуют в выбранной папке, они будут удалены.</string>
-    <string name="terminal_export_files">Экспорт файлов</string>
-    <string name="terminal_tutorial_2">Используйте эмулятор терминала для копирования файлов в его личный каталог.</string>
-    <string name="terminal_tutorial_2_description">Совет: если домашний каталог вашего эмулятора терминала (~) находится в каталоге личных файлов, размещение файлов там позволит вам запускать %1$s без указания пути.\n\nВ противном случае вы можете создать псевдоним для %2$s в файле конфигурации %3$s вашего эмулятора терминала.</string>
-    <string name="terminal_tutorial_3">Откройте оболочку с помощью следующей команды:</string>
-    <string name="rish_description"><![CDATA[С помощью %1$s вы можете запускать команды оболочки в любом эмуляторе терминала.<p>Нажмите, чтобы узнать больше об использовании.]]></string>
-    <!-- Stealth -->
-    <!-- Settings -->
+    <string name="terminal_tutorial_1_description">Экспортируются два файла: %1$s и %2$s. Файлы с такими именами в выбранной папке будут заменены.</string>
+    <string name="terminal_export_files">Экспортировать файлы</string>
+    <string name="terminal_tutorial_2">С помощью приложения-терминала скопируйте файлы в его личную папку.</string>
+    <string name="terminal_tutorial_2_description">Совет: если домашний каталог (~) приложения-терминала находится в его личной папке, поместите файлы туда, чтобы запускать %1$s без указания пути.\n\nИначе создайте псевдоним для %2$s в файле конфигурации %3$s приложения-терминала.</string>
+    <string name="terminal_tutorial_3">Откройте shell этой командой:</string>
+    <string name="rish_description"><![CDATA[С %1$s можно выполнять команды shell в любом приложении-терминале.<p>Нажмите, чтобы узнать, как это использовать.]]></string>
+    <string name="stealth_warning_compatibility">Некоторые приложения, которые используют Shizuku, могут не работать, пока Tsuyu скрыт: они проверяют, установлен ли Shizuku.</string>
+    <string name="stealth_warning_compatibility_2">В качестве обходного пути ненадолго покажите Tsuyu. При этом установится приложение-заглушка с исходным именем пакета. Когда закончите, скройте Tsuyu снова.</string>
+    <string name="stealth_warning_compatibility_3">Нажмите на эту карточку, чтобы скопировать фрагмент кода для разработчика приложения. С ним проверка «Shizuku установлен» работает и при скрытом Tsuyu.</string>
+    <string name="stealth_warning_detection">Некоторые приложения всё равно могут обнаружить Tsuyu, даже если он скрыт.</string>
+    <string name="stealth_info_reconfigure">После установки скрытой версии снова подключите и настройте Tsuyu.</string>
+    <string name="stealth_info_rish">Для rish: после установки скрытой версии снова экспортируйте файлы.</string>
+    <string name="stealth_info_intents">Для intent: используйте новое имя пакета в своих intent.</string>
+    <string name="stealth_info_update">У скрытой версии другая подпись, поэтому её можно обновлять только из самого приложения.</string>
+    <string name="stealth_package_name">Имя пакета (необязательно)</string>
+    <string name="stealth_package_name_helper_text">Если оставить пустым, к имени пакета добавится случайный суффикс.</string>
+    <string name="stealth_error_ends_with_period">Имя пакета не может заканчиваться точкой.</string>
+    <string name="stealth_error_invalid_characters">Допустимы только буквы, цифры и точки.</string>
+    <string name="stealth_error_needs_two_segments">Имя пакета должно состоять минимум из двух частей, разделённых точкой.</string>
+    <string name="stealth_error_segment_starts_with_number">Часть не может начинаться с цифры.</string>
+    <string name="stealth_choose_folder_message">Выберите папку, в которую будет сохранён новый APK.</string>
+    <string name="stealth_uninstall_required">Нужно удалить приложение</string>
+    <string name="stealth_uninstall_message">Сейчас Android предложит удалить Tsuyu. Затем установите новую копию.</string>
+    <string name="stealth_uninstall">Удалить</string>
+    <string name="stealth_hide">Скрыть</string>
+    <string name="stealth_unhide">Показать</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_behavior">Поведение</string>
     <string name="settings_start_on_boot">Запуск при загрузке</string>
-    <string name="settings_start_on_boot_summary">Требуется Android 11+ или root-доступ</string>
-    <string name="settings_start_on_boot_bug">Из-за ошибки в Android 11-12 беспроводная отладка не
-        запоминает ни одной авторизованной сети.\n\nПри каждой перезагрузке вам нужно будет повторно
-        авторизировать сеть, нажав «Разрешить» при появлении диалога авторизации.</string>
-    <string name="settings_use_system_color">Палитра цветов из системы</string>
+    <string name="settings_start_on_boot_summary">Нужен Android 11 или новее либо root</string>
+    <string name="settings_start_on_boot_bug">Из-за ошибки в Android 11 и 12 отладка по Wi-Fi забывает разрешённые сети.\n\nПосле каждой перезагрузки нажимайте «Разрешить», когда Android спросит, разрешить ли отладку в этой сети.</string>
+    <string name="settings_use_system_color">Системные цвета</string>
     <string name="settings_watchdog">Watchdog</string>
-    <string name="settings_watchdog_summary">Автоматически перезапускать Tsuyu в случае сбоя</string>
-    <string name="settings_tcp_mode">TCP-режим</string>
-    <string name="settings_tcp_mode_summary">"Позволяет Tsuyu перезапуститься без Wi-Fi. (Tsuyu
-        должен был запуститься один раз после перезагрузки)"</string>
-    <string name="settings_tcp_mode_dialog_close_port">"TCP-порт будет немедленно закрыт. Для
-        повторного включения TCP-режима потребуется Wi-Fi. Продолжить?"</string>
-    <string name="settings_tcp_mode_closing_port">Закрытие TCP-порта...</string>
-    <string name="settings_restart_dialog_title">Требуется перезагрузка</string>
-    <string name="settings_restart_dialog_message">Для применения этих настроек Tsuyu необходимо перезапустить.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Требуется Wi-Fi. Tsuyu продолжит работу и ждёт подключения к Wi-Fi, прежде чем перезапуститься в фоновом режиме.</b>]]></string>
-    <string name="settings_tcp_port">TCP-порт</string>
+    <string name="settings_watchdog_summary">Автоматически перезапускать Tsuyu после сбоя</string>
+    <string name="settings_tcp_mode">Режим TCP</string>
+    <string name="settings_tcp_mode_summary">"Позволяет перезапускать Tsuyu без Wi-Fi. (Tsuyu должен был запускаться хотя бы раз после включения устройства.)"</string>
+    <string name="settings_tcp_mode_dialog_close_port">"Порт TCP будет закрыт сразу. Чтобы снова включить режим TCP, нужен Wi-Fi. Продолжить?"</string>
+    <string name="settings_tcp_mode_closing_port">Закрытие порта TCP…</string>
+    <string name="settings_restart_dialog_title">Нужен перезапуск</string>
+    <string name="settings_restart_dialog_message">Чтобы применить эту настройку, Tsuyu нужно перезапустить.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Нужен Wi-Fi. Tsuyu продолжает работать и перезапустится в фоне после подключения к Wi-Fi.</b>]]></string>
+    <string name="settings_tcp_port">Порт TCP</string>
     <string name="settings_tcp_port_default">По умолчанию (5555)</string>
-    <string name="settings_tcp_port_hint">Оставьте поле пустым, чтобы использовать значение по умолчанию (5555)</string>
-    <string name="settings_auto_disable_usb_debugging">Автоматическое отключение отладки по USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Отключить отладку по USB при остановке Tsuyu</string>
+    <string name="settings_tcp_port_hint">Оставьте пустым, чтобы использовать значение по умолчанию (5555)</string>
+    <string name="settings_keep_wireless_debugging">Не отключать отладку по Wi-Fi</string>
+    <string name="settings_keep_wireless_debugging_summary">Отладка по Wi-Fi остаётся включённой после запуска Tsuyu. Ранее подключённые компьютеры в той же сети смогут подключаться к ADB, поэтому используйте это только в доверенных сетях</string>
+    <string name="settings_auto_disable_usb_debugging">Автоматически отключать отладку по USB</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Отключать отладку по USB, когда Tsuyu останавливается</string>
     <string name="settings_language">Язык</string>
     <string name="settings_translation_contributors">Авторы перевода</string>
-    <string name="settings_translation">Участвуйте в переводе</string>
-    <string name="settings_translation_summary">Помогите перевести %s на ваш язык</string>
-    <string name="settings_user_interface">Внешний вид</string>
-    <string name="settings_black_night_theme">Черная тема</string>
-    <string name="settings_black_night_theme_summary">Глубокий черный цвет фона при работе темной темы</string>
-    <string name="settings_support">Поддержать</string>
-    <string name="settings_help">Помощь</string>
+    <string name="settings_user_interface">Оформление</string>
+    <string name="settings_black_night_theme">Чисто чёрный</string>
+    <string name="settings_black_night_theme_summary">Использовать чисто чёрный цвет в тёмной теме</string>
+    <string name="settings_support">Справка и обновления</string>
+    <string name="settings_update_stable">Стабильные</string>
+    <string name="settings_update_beta">Бета</string>
+    <string name="settings_help">Справка</string>
     <string name="settings_report_bug">Сообщить об ошибке</string>
-    <string name="settings_advanced">Расширенные настройки</string>
-    <string name="settings_legacy_pairing">Устаревшее сопряжение</string>
-    <string name="settings_legacy_pairing_summary">Введите код подключения в диалоговом окне вместо уведомления</string>
-    <!-- Bug Report Dialog -->
-    <string name="bug_report_dialog_before_reporting">Для начала выполните следующие действия:</string>
-    <string name="bug_report_dialog_update">Убедитесь, что вы используете символ ^1.</string>
+    <string name="settings_advanced">Дополнительно</string>
+    <string name="settings_legacy_pairing">Старый способ подключения</string>
+    <string name="settings_legacy_pairing_summary">Вводить код подключения в диалоговом окне, а не в уведомлении</string>
+    <string name="bug_report_dialog_before_reporting">Сначала сделайте следующее:</string>
+    <string name="bug_report_dialog_update">Проверьте, что у вас ^1.</string>
     <string name="bug_report_dialog_link_update">последняя версия</string>
-    <string name="bug_report_dialog_wiki">Прочитайте инструкцию ^1 и выполните все соответствующие
-        шаги по устранению неполадок.</string>
-    <string name="bug_report_dialog_link_wiki">вики</string>
-    <string name="bug_report_dialog_issues">Просмотрите все сообщения об ошибке (^1), чтобы узнать,
-        не было ли уже сообщено о вашей ошибке.</string>
-    <string name="bug_report_dialog_link_issues">существующие проблемы</string>
-    <string name="bug_report_dialog_method">Пожалуйста, отправьте сообщение об ошибке на странице
-        ^1, если у вас есть учетная запись.</string>
-    <string name="bug_report_dialog_method_2">В противном случае вы можете отправить электронное
-        письмо.</string>
-    <string name="bug_report_dialog_button_email">Электронная почта</string>
-    <!-- Snackbar -->
-    <string name="snackbar_invalid_port">Порт должен быть от 1 до 65535.</string>
-    <string name="snackbar_battery_optimization_home">Для корректной работы функции оптимизации батареи необходимо отключить запуск при загрузке/Watchdog.</string>
-    <string name="snackbar_battery_optimization_settings">Чтобы использовать эту функцию, отключите оптимизацию расхода заряда батареи.</string>
+    <string name="bug_report_dialog_wiki">Прочитайте ^1 и попробуйте подходящие шаги.</string>
+    <string name="bug_report_dialog_link_wiki">страницу справки</string>
+    <string name="bug_report_dialog_issues">Найдите в ^1, не сообщали ли уже об этой ошибке.</string>
+    <string name="bug_report_dialog_link_issues">существующих обращениях</string>
+    <string name="bug_report_dialog_method">Если у вас есть аккаунт, сообщите об ошибке на ^1.</string>
+    <string name="bug_report_dialog_method_2">Иначе можно отправить письмо.</string>
+    <string name="bug_report_dialog_button_email">Эл. почта</string>
+    <string name="snackbar_invalid_port">Порт должен быть от 1 до 65535</string>
+    <string name="snackbar_battery_optimization_home">Для запуска при загрузке и Watchdog нужно отключить оптимизацию батареи.</string>
+    <string name="snackbar_battery_optimization_settings">Чтобы использовать эту функцию, отключите оптимизацию батареи.</string>
     <string name="snackbar_action_fix">Исправить</string>
-    <!-- Updates -->
-    <!-- Toast -->
-    <string name="toast_no_email_app">Приложение электронной почты не найдено</string>
-    <string name="toast_shizuku_already_starting">Tsuyu уже запускается в фоновом режиме</string>
-    <string name="toast_accessibility_tv_only">Данная служба поддерживается только на ТВ устройствах</string>
-    <string name="toast_pairing_timeout">Истекло время ожидания службы сопряжения Tsuyu</string>
-    <!-- Dark Mode Setting Override -->
+    <string name="snackbar_update_available">Доступно обновление</string>
+    <string name="snackbar_action_update">Обновить</string>
+    <string name="check_for_updates">Проверить обновления</string>
+    <string name="update_latest_installed">Уже установлена последняя версия</string>
+    <string name="update_check_failed">Не удалось проверить обновления</string>
+    <string name="update_downloading">Загрузка обновления…</string>
+    <string name="update_download_failed">Не удалось загрузить обновление</string>
+    <string name="update_success">Обновление установлено</string>
+    <string name="update_failed">Не удалось обновить</string>
+    <string name="toast_no_email_app">Не найдено приложение для почты</string>
+    <string name="toast_shizuku_already_starting">Tsuyu уже запускается в фоне</string>
+    <string name="toast_accessibility_tv_only">Эта служба предназначена только для телевизоров</string>
+    <string name="toast_pairing_timeout">Время подключения истекло</string>
     <string name="dark_theme">Тема</string>
-    <string name="dark_theme_off">Светлая</string>
-    <string name="dark_theme_on">Тёмная</string>
-    <!-- About -->
+    <string name="dark_theme_off">Всегда светлая</string>
+    <string name="dark_theme_on">Всегда тёмная</string>
+    <string name="follow_system">Как в системе</string>
     <string name="action_about">О приложении</string>
     <string name="about_dialog_button_close">Закрыть</string>
-    <string name="about_view_source_code"><![CDATA[Исходный код доступен на %s]]></string>
-    <!-- Start/Stop -->
+    <string name="about_view_source_code"><![CDATA[Исходный код: %s]]></string>
+    <string name="buy_me_a_coffee">Угостить автора кофе</string>
+    <string name="start">Запустить</string>
+    <string name="stop">Остановить</string>
     <string name="action_stop">Остановить Tsuyu</string>
-    <string name="dialog_stop_message">Служба Tsuyu будет остановлена.</string>
-    <!-- Notification -->
-    <string name="notification_channel_service_status">Состояние работы службы</string>
-    <string name="notification_service_starting">Служба Tsuyu запускается…</string>
-    <string name="notification_service_start_failed">Не удалось запустить службу Tsuyu.</string>
-    <string name="notification_service_start_no_root">Не удалось запросить root права.</string>
-    <string name="notification_working">Работает…</string>
-    <string name="notification_channel_adb_pairing">Сопряжение с отладкой по Wi-Fi</string>
+    <string name="dialog_stop_message">Tsuyu будет остановлен.</string>
+    <string name="notification_channel_service_status">Состояние запуска</string>
+    <string name="notification_service_starting">Tsuyu запускается…</string>
+    <string name="notification_service_start_failed">Не удалось запустить Tsuyu.</string>
+    <string name="notification_service_start_no_root">Доступ root не предоставлен.</string>
+    <string name="notification_working">Выполняется…</string>
+    <string name="notification_channel_adb_pairing">Подключение отладки по Wi-Fi</string>
     <string name="notification_adb_pairing_input_paring_code">Введите код подключения</string>
-    <string name="notification_adb_pairing_searching_for_service_title">Ожидание службы сопряжения</string>
-    <string name="notification_adb_pairing_service_found_title">Служба найдена</string>
-    <string name="notification_adb_pairing_stop_searching">Прекратить поиск</string>
-    <string name="notification_adb_pairing_working_title">Выполняется сопряжение</string>
-    <string name="notification_adb_pairing_succeed_title">Сопряжение выполнено</string>
-    <string name="notification_adb_pairing_succeed_text">Теперь можете запустить службу Tsuyu.</string>
-    <string name="notification_adb_pairing_failed_title">Не удалось выполнить сопряжение</string>
-    <string name="notification_adb_pairing_retry">Повторить попытку</string>
-    <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">доступ к Tsuyu</string>
-    <string name="permission_description">Разрешить приложению использовать Tsuyu.</string>
-    <string name="permission_warning_template"><![CDATA[Разрешить <b>%1$s</b> следующее: %2$s\?]]></string>
-    <string name="grant_dialog_button_allow_always">Разрешать всегда</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Поиск службы подключения</string>
+    <string name="notification_adb_pairing_service_found_title">Служба подключения найдена</string>
+    <string name="notification_adb_pairing_stop_searching">Остановить поиск</string>
+    <string name="notification_adb_pairing_working_title">Выполняется подключение</string>
+    <string name="notification_adb_pairing_succeed_title">Подключено</string>
+    <string name="notification_adb_pairing_succeed_text">Теперь можно запустить Tsuyu.</string>
+    <string name="notification_adb_pairing_failed_title">Не удалось подключиться</string>
+    <string name="notification_adb_pairing_retry">Повторить</string>
+    <string name="notification_auth_missing_title">Нужен токен</string>
+    <string name="notification_auth_missing_message">Добавьте в intent параметр «auth». Токен можно найти, нажав «Показать intent» в приложении.</string>
+    <string name="notification_auth_invalid_title">Недействительный токен</string>
+    <string name="notification_auth_invalid_message">Убедитесь, что токен в intent совпадает с тем, что показан в приложении под пунктом «Показать intent».</string>
+    <string name="permission_label">получать доступ к Tsuyu</string>
+    <string name="permission_description">Разрешает приложению использовать Tsuyu.</string>
+    <string name="permission_warning_template"><![CDATA[Разрешить приложению <b>%1$s</b> %2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">Разрешить всегда</string>
     <string name="grant_dialog_button_deny">"Запретить"</string>
-    <!-- Starter -->
-    <string name="starter">Запуск</string>
-    <string name="start_with_root_failed">Не удалось запустить службу. Root права не выданы или они
-        недоступны на устройстве.</string>
-    <!-- WADB Starter -->
+    <string name="start_with_root_failed">Не удалось запустить: доступ root не предоставлен или на устройстве нет root.</string>
     <string name="wadb_notification_title">Запуск Tsuyu…</string>
-    <string name="wadb_notification_wifi_required">Ожидание подключения Wi-Fi перед продолжением</string>
-    <string name="wadb_notification_retry">Ожидание повторной попытки</string>
-    <string name="wadb_error_title">Ошибка запуска при загрузке</string>
+    <string name="wadb_notification_wifi_required">Ожидание Wi-Fi</string>
+    <string name="wadb_notification_retry">Ожидание следующей попытки</string>
+    <string name="wadb_error_title">Не удалось запустить при загрузке</string>
     <string name="wadb_error_notify_dev">Нажмите, чтобы сообщить разработчику.</string>
-    <string name="wadb_permission_error_notification_title">Ошибка разрешения</string>
-    <string name="wadb_permission_error_notification_content">Для запуска Shizuku при загрузке
-        требуется разрешение WRITE_SECURE_SETTINGS. Нажмите, чтобы узнать, как его предоставить.</string>
-    <string name="wadb_notification_channel">Служба автоматического запуска ADB</string>
-    <!-- Watchdog -->
-    <string name="watchdog_running">Watchdog запущен</string>
+    <string name="wadb_permission_error_notification_title">Нет разрешения</string>
+    <string name="wadb_permission_error_notification_content">Для запуска при загрузке нужно разрешение WRITE_SECURE_SETTINGS. Нажмите, чтобы узнать, как его выдать.</string>
+    <string name="wadb_notification_channel">Автоматический запуск через ADB</string>
+    <string name="watchdog_running">Watchdog работает</string>
     <string name="watchdog_turn_off">Отключить</string>
-    <string name="watchdog_shizuku_crashed_title">В Tsuyu недавно произошёл сбой</string>
-    <string name="watchdog_shizuku_crashed_text">Watchdog перезапустил службу. Нажмите, чтобы узнать о возможных решениях для предотвращения будущих сбоев.</string>
+    <string name="watchdog_shizuku_crashed_title">Сбой Tsuyu</string>
+    <string name="watchdog_shizuku_crashed_text">Watchdog перезапустил Tsuyu. Нажмите, чтобы узнать, как избежать новых сбоев.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Отключить оповещения</string>
-    <!-- Misc -->
-    <string name="dialog_cannot_open_browser_title">Не удается запустить браузер</string>
+    <string name="success">Готово</string>
+    <string name="error">Ошибка</string>
+    <string name="off">Выкл.</string>
+    <string name="choose_folder">Выбрать папку</string>
+    <string name="dialog_cannot_open_browser_title">Не удалось открыть браузер</string>
     <string name="toast_copied_to_clipboard">Скопировано в буфер обмена</string>
-    <string name="accessibility_service_description">Обеспечивает поддержку сопряжения для устройств
-        (например, телевизоров на Android 14+), на которых невозможно использовать уведомления или
-        разделение экрана.\n\nПозволяет Shizuku извлекать код сопряжения из экрана сопряжения
-        беспроводной отладки. Устройство отключится после обнаружения кода сопряжения.</string>
-    <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s не поддерживает актуальную версию Shizuku</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Изначальная версия Shizuku устарела с марта 2019 года. Кроме того, она не работает на новых системах Android.<p>Пожалуйста, попросите разработчика <b>%1$s</b> внести поправки.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s запрашивает устаревшую версию Shizuku</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> имеет поддержку актуального Shizuku, но запрашивает его устаревшую версию. Возможно это происходит оттого, что Shizuku не запущен, пожалуйста, перепроверьте в приложении Tsuyu.<p>Изначальная версия Shizuku признана устаревшей ещё в марте 2019 года.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Открыть Shizuku</string>
-    <string name="wadb_notification_attempt_now">Попробуйте сейчас</string>
+    <string name="accessibility_service_description">Помогает с подключением на устройствах, где недоступны уведомления или разделённый экран, например на телевизорах с Android 14 и новее.\n\nTsuyu использует её, чтобы считать код подключения с экрана отладки по Wi-Fi. Служба отключается сама, когда код найден.</string>
+    <string name="dialog_legacy_not_support_title">%1$s не поддерживает текущую версию Shizuku</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Старая версия Shizuku не поддерживается с марта 2019 года и не работает на новых версиях Android.<p>Попросите разработчика приложения <b>%1$s</b> выпустить обновление.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s запрашивает старую версию Shizuku</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> поддерживает текущую версию Shizuku, но запрашивает старую. Скорее всего, Tsuyu не работает, проверьте в приложении.<p>Старая версия Shizuku не поддерживается с марта 2019 года.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Открыть Tsuyu</string>
+    <string name="wadb_notification_attempt_now">Повторить сейчас</string>
+    <string name="tab_status">Состояние</string>
+    <string name="tab_apps">Приложения</string>
+    <string name="tab_log">Журнал</string>
+    <string name="tab_tools">Инструменты</string>
+    <string name="home_status_badge_on">Активен</string>
+    <string name="home_status_badge_off">Выкл.</string>
+    <string name="home_status_stopped_summary">Приложения, которые используют Tsuyu, работают только пока он запущен.</string>
+    <string name="home_status_boot_started">Запущен автоматически при загрузке, %1$s</string>
+    <string name="home_method_wireless">через отладку по Wi-Fi</string>
+    <string name="home_method_root">через root</string>
+    <string name="home_method_computer">с компьютера</string>
+    <string name="home_button_start">Запустить</string>
+    <string name="home_button_restart">Перезапустить</string>
+    <string name="action_stop_short">Остановить</string>
+    <string name="home_setup_title">Настройка Tsuyu</string>
+    <string name="home_setup_summary">Нужно только один раз.</string>
+    <string name="home_setup_dev_options">Включите режим разработчика</string>
+    <string name="home_setup_dev_options_summary">В разделе «О телефоне» семь раз нажмите «Номер сборки».</string>
+    <string name="home_setup_dev_options_done">Режим разработчика включён</string>
+    <string name="home_setup_pair">Подключитесь к этому устройству</string>
+    <string name="home_setup_pair_summary">Введите в уведомлении код подключения из отладки по Wi-Fi.</string>
+    <string name="home_setup_start">Запустите Tsuyu</string>
+    <string name="home_setup_start_summary">Нажмите «Запустить» выше.</string>
+    <string name="home_check_title">Готов к запуску</string>
+    <string name="home_check_root">Доступ root есть</string>
+    <string name="home_check_dev_options_off">Режим разработчика выключен</string>
+    <string name="home_check_wifi">Подключено к Wi-Fi</string>
+    <string name="home_check_no_wifi">Нет подключения к Wi-Fi</string>
+    <string name="home_check_no_wifi_summary">Для отладки по Wi-Fi нужна сеть Wi-Fi.</string>
+    <string name="home_check_last_start_ok">Последний автоматический запуск удался, %1$s</string>
+    <string name="home_check_last_start_failed">Последний автоматический запуск не удался, %1$s</string>
+    <string name="home_check_last_start_waiting">Автоматический запуск ждёт Wi-Fi</string>
+    <string name="button_open">Открыть</string>
+    <string name="button_pair">Подключить</string>
+    <string name="button_command">Команда</string>
+    <string name="home_other_title">Другие способы запуска</string>
+    <string name="home_other_root">Запуск с root</string>
+    <string name="home_other_wireless">Запуск через отладку по Wi-Fi</string>
+    <string name="home_other_pair">Подключение для отладки по Wi-Fi</string>
+    <string name="home_other_computer">Запуск с компьютера</string>
+    <string name="home_other_computer_summary">Выполните одну команду adb.</string>
+    <string name="home_other_guide">Пошаговая инструкция</string>
+    <string name="home_apps_summary">Разрешено: %1$d из %2$d</string>
+    <string name="home_apps_empty">Пока ни одно приложение не запрашивало Tsuyu.</string>
+    <string name="home_apps_allow_all">Включить все</string>
+    <string name="home_apps_revoke_all">Отключить все</string>
+    <string name="home_apps_allowed">Разрешено</string>
+    <string name="home_apps_wants_access">Запрашивает доступ</string>
+    <string name="activity_log_title">Активность</string>
+    <string name="activity_log_empty">Пока ничего не записано.</string>
+    <string name="activity_log_off">Запись отключена. Включите её в настройках.</string>
+    <string name="activity_log_clear">Очистить</string>
+    <string name="log_service_stopped">Tsuyu остановлен</string>
+    <string name="log_service_crashed">Tsuyu неожиданно остановился</string>
+    <string name="log_request_allowed">%1$s: запрос разрешён</string>
+    <string name="log_request_denied">%1$s: запрос отклонён</string>
+    <string name="log_access_granted">%1$s: доступ разрешён</string>
+    <string name="log_access_revoked">%1$s: доступ отозван</string>
+    <string name="settings_log">Журнал</string>
+    <string name="settings_activity_log">Записывать события</string>
+    <string name="settings_activity_log_summary">Запуски, остановки и доступ для вкладки «Журнал»</string>
+    <string name="activity_log_filter_all">Все</string>
+    <string name="activity_log_filter_service">Служба</string>
+    <string name="activity_log_filter_boot">Загрузка</string>
+    <string name="activity_log_filter_apps">Приложения</string>
+    <string name="activity_log_filter_empty">В этой категории ничего не записано.</string>
+    <string name="log_service_started_via">Tsuyu запущен: %1$s</string>
+    <string name="log_watchdog_restart">Watchdog перезапускает Tsuyu</string>
+    <string name="log_paired">Подключено к отладке по Wi-Fi</string>
+    <string name="log_pairing_failed">Не удалось подключиться: %1$s</string>
+    <string name="log_app_updated">Tsuyu обновлён до %1$s</string>
+    <string name="boot_log_boot">Устройство включено</string>
+    <string name="boot_log_attempt">Запуск при загрузке: попытка %1$s</string>
+    <string name="boot_log_waiting_wifi">Запуск при загрузке: ожидание Wi-Fi</string>
+    <string name="boot_log_port">Запуск при загрузке: отладка по Wi-Fi найдена на порту %1$s</string>
+    <string name="boot_log_started">Tsuyu запущен</string>
+    <string name="boot_log_failed">Не удалось запустить при загрузке: %1$s</string>
+    <string name="settings_update_background">Поиск в фоне</string>
+    <string name="settings_update_background_summary">Регулярно искать обновления, даже когда Tsuyu закрыт</string>
+    <string name="settings_update_interval">Интервал</string>
+    <string name="update_interval_6h">Каждые 6 часов</string>
+    <string name="update_interval_12h">Каждые 12 часов</string>
+    <string name="update_interval_daily">Ежедневно</string>
+    <string name="update_interval_weekly">Еженедельно</string>
+    <string name="update_interval_custom">Свой</string>
+    <string name="update_interval_custom_title">Интервал в часах</string>
+    <plurals name="update_interval_hours">
+        <item quantity="one">Каждые %1$d ч</item>
+        <item quantity="few">Каждые %1$d ч</item>
+        <item quantity="many">Каждые %1$d ч</item>
+        <item quantity="other">Каждые %1$d ч</item>
+    </plurals>
+    <string name="settings_update_auto_install">Устанавливать обновления автоматически</string>
+    <string name="settings_update_auto_install_summary">Установка без запроса, если Android это позволяет (Android 12 и новее). Иначе появится уведомление.</string>
+    <string name="notification_channel_updates">Обновления</string>
+    <string name="notification_update_title">Доступен Tsuyu %1$s</string>
+    <string name="notification_update_text">Нажмите, чтобы установить</string>
+    <string name="log_update_found">Найдено обновление %1$s</string>
+    <string name="log_update_failed">Не удалось обновить автоматически: %1$s</string>
 </resources>

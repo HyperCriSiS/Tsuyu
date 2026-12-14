@@ -1,38 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    style="@style/Card.Small">
-
-    <ImageView
-        android:id="@android:id/icon"
-        style="@style/CardIcon"
-        android:duplicateParentState="true"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_server_error_24dp" />
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/home_icon_padding"
-        android:duplicateParentState="true"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <TextView
-            android:id="@android:id/text1"
-            style="@style/CardTitle"
-            android:layout_width="match_parent"
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
+            android:id="@android:id/title"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:duplicateParentState="true"
-            tools:text="Running (version 10)" />
+            android:layout_weight="1"
+            android:textAppearance="?textAppearanceHeadlineSmall"
+            android:textColor="?colorOnSurface"
+            tools:text="Running" />
 
         <TextView
-            android:id="@android:id/text2"
-            style="@style/CardSummary.Brief"
-            android:layout_width="match_parent"
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
+            android:id="@+id/badge"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:duplicateParentState="true" />
+            android:background="@drawable/shape_badge"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:textAppearance="?textAppearanceLabelMedium"
+            tools:text="Active" />
 
     </LinearLayout>
+
+    <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
+        android:id="@android:id/text1"
+        style="@style/CardSummary.Brief"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="Via adb, version 13.6" />
+
+    <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
+        android:id="@android:id/text2"
+        style="@style/CardSummary.Brief"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="Started automatically at boot, 21:54" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@android:id/button1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="56dp"
+            android:text="@string/home_button_start"
+            android:textSize="16sp"
+            app:icon="@drawable/ic_server_start_24dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@android:id/button2"
+            style="?materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/home_button_restart"
+            android:textColor="?colorPrimary"
+            app:strokeColor="?colorPrimary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@android:id/button3"
+            style="?materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/action_stop_short"
+            android:textColor="?colorPrimary"
+            app:strokeColor="?colorPrimary" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/method"
+        style="@style/CardSummary.Brief"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_horizontal"
+        tools:text="via Wireless debugging" />
 
 </LinearLayout>

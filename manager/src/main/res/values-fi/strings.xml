@@ -1,281 +1,341 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- To translators: you can leave your here -->
-    <!-- Home - Status -->
     <string name="home_status_service_is_running">%1$s on käynnissä</string>
-    <string name="home_status_service_not_running">%1$s ei juokse</string>
+    <string name="home_status_service_not_running">%1$s ei ole käynnissä</string>
     <string name="home_status_service_version">Versio %2$s, %1$s</string>
-    <string name="home_status_service_version_update"><![CDATA[Versio %2$s, %1$s<br>Aloita uudelleen päivittääksesi version %3$s]]></string>
-    <!-- Home - Adb -->
-    <string name="home_adb_title"><![CDATA[Aloita yhdistämällä tietokoneeseen]]></string>
-    <string name="home_adb_description"><![CDATA[Laitteille, joilla ei ole rootia, sinun täytyy käyttää adb:tä Tsuyun käynnistämiseen (vaatii tietokoneyhteyden). Tämä prosessi täytyy toistaa aina, kun laite käynnistetään uudelleen. Anteeksi <b><a href=\"%1$s\">Lue apua</a></b>.]]></string>
-    <string name="home_adb_button_view_help">Lue apua</string>
+    <string name="home_status_service_version_update"><![CDATA[Versio %2$s, %1$s<br>Käynnistä uudelleen päivittääksesi versioon %3$s]]></string>
+    <string name="home_adb_title"><![CDATA[Käynnistä tietokoneelta]]></string>
+    <string name="home_adb_description"><![CDATA[Ilman rootia Tsuyu käynnistetään adb:llä tietokoneelta. Tämä on tehtävä uudelleen aina laitteen uudelleenkäynnistyksen jälkeen. Lisätietoja on <b><a href="%1$s">ohjeessa</a></b>.]]></string>
+    <string name="home_adb_button_view_help">Lue ohje</string>
     <string name="home_adb_button_view_command">Näytä komento</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* On muitakin huomioita, vahvista ensin, että olet lukenut ohjeen.]]></string>
-    <string name="home_adb_dialog_view_command_copy_button">Kopioida</string>
-    <string name="home_adb_dialog_view_command_button_send">Lähettää</string>
-    <!-- Home - Wireless Adb -->
-    <string name="home_wireless_adb_title"><![CDATA[Aloita langattomalla debuggauksella]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11:llä tai uudemmilla voit ottaa langattoman debuggauksen käyttöön ja käynnistää Tsuyun suoraan laitteelta, ilman että sinun tarvitsee yhdistää tietokoneeseen.<p>Katso ensin vaiheittaiset ohjeet.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Ennen Android 11:tä langattoman virheenkorjauksen mahdollistamiseksi vaadittiin tietokoneeseen yhdistäminen.]]></string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Lue ensin ohje, siinä on lisätietoja.]]></string>
+    <string name="home_adb_dialog_view_command_copy_button">Kopioi</string>
+    <string name="home_adb_dialog_view_command_button_send">Lähetä</string>
+    <string name="home_wireless_adb_title"><![CDATA[Käynnistä langattomalla vianetsinnällä]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11:ssä ja uudemmissa Tsuyun voi käynnistää langattomalla vianetsinnällä suoraan tällä laitteella ilman tietokonetta.<p>Lue ensin vaiheittainen opas.]]></string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Ennen Android 11:tä langattoman vianetsinnän voi ottaa käyttöön vain tietokoneelta.]]></string>
     <string name="home_wireless_adb_view_guide_button">Vaiheittainen opas</string>
-    <!-- Adb -->
-    <string name="dialog_adb_discovery">Langattoman virheenkorjauspalvelun etsiminen</string>
-    <string name="dialog_adb_discovery_message">Ota käyttöön \"Langaton debugging\" kohdassa
-        \"Kehittäjäasetukset\". \"Langaton virheenkorjaus\" poistetaan automaattisesti käytöstä, kun
-        verkko muuttuu.\n\nHuomaa, älä poista käytöstä \"Kehittäjäasetukset\" tai \"USB-debugging\"
-        -toimintoja, muuten Tsuyu pysäytetään.</string>
-    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Yritä poistaa käytöstä ja
-        ottaa käyttöön \"Langaton debuggaus\", jos se jatkaa etsintää.</string>
-    <string name="dialog_adb_port">Satama</string>
-    <string name="dialog_adb_invalid_port">Portti on kokonaisluku, joka vaihtelee välillä 1–65535.</string>
-    <string name="adb_pairing">Paritus</string>
-    <string name="dialog_adb_pairing_title">Pari laitteeseen</string>
-    <string name="dialog_adb_pairing_discovery">Etsitään parituspalvelua</string>
-    <string name="dialog_adb_pairing_paring_code">Parituskoodi</string>
-    <string name="paring_code_is_wrong">Parituskoodi on väärä.</string>
-    <string name="cannot_connect_port">Langattomaan virheenkorjauspalveluun ei saada
-        yhteyttä.\n\nVarmista, että Shizuku on sallittu kaikissa palomuuri-, mainostenesto-, VPN-
-        tai vastaavissa sovelluksissa, jotka voivat rajoittaa verkkoyhteyttä.</string>
-    <string name="dialog_wireless_adb_not_enabled">Langaton virheenkorjaus ei ole käytössä.\nHuomaa,
-        että ennen Android 11:tä, langattoman virheenkorjauksen mahdollistamiseksi tietokoneyhteys
-        oli välttämätön.</string>
-    <string name="dialog_usb_debugging_not_enabled">USB-virheenkorjaus ei ole käytössä.\nOta se
-        käyttöön kohdassa \"Kehittäjäasetukset\".</string>
-    <string name="dialog_adb_pairing_message">Aloita pariliitos suorittamalla seuraavat vaiheet:\n-
-        Siirry kohtaan \"Kehittäjäasetukset\"\n- Ota käyttöön \"USB-virheenkorjaus\" ja \"Langaton
-        virheenkorjaus\"\n- Napauta \"Langaton virheenkorjaus\" -kohdan vasenta puolta\n- Napauta
-        \"Yhdistä laite pariliitoskoodilla\"\n- Syötä pariliitoskoodi ilmoitukseen</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Android 14:ssä Shizukun
-        asentaminen/päivittäminen pakettiasentajalla peruuttaa ^1-käyttöoikeuden, jota tarvitaan
-        pariliitoksen esteettömyyspalvelun käyttöönottoon.\n\nMyöntääksesi käyttöoikeuden, suorita
-        seuraava ADB-komento:\n\n^2\n\nKomennon suorittamisen jälkeen voit jatkaa pariliitoksen
-        muodostamista.\n\nHuomautus: voit ohittaa tämän asentamalla/päivittämällä Shizukun ADB:llä.</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Ole hyvä ja ota saavutettavuuspalvelu
-        käyttöön aloittaaksesi paritusprosessin. Tämä mahdollistaa Shizukun tunnistaa
-        parituskoodin.\n\nEsteettömyyspalvelu kytketään pois päältä, kun koodi löytyy, tai minuutin
-        kuluttua energian säästämiseksi.</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">Aloita pariliitos suorittamalla
-        seuraavat vaiheet:\n- Siirry kohtaan \"Kehittäjäasetukset\"\n- Ota käyttöön
-        \"USB-virheenkorjaus\" ja \"Langaton virheenkorjaus\"\n- Napauta \"Langaton virheenkorjaus\"
-        -kohdan vasenta puolta\n- Napauta \"Yhdistä laite pariliitoskoodilla\". Shizuku tunnistaa
-        pariliitoskoodin automaattisesti.</string>
-    <string name="adb_pairing_requires_multi_window">Siirry ensin jaetun ruudun (moniikkuna) tilaan.</string>
-    <string name="adb_pairing_requires_multi_window_reason">Järjestelmä vaatii, että
-        pariliitosvalintaikkuna on aina näkyvissä. Jaetun näytön tilan käyttö on ainoa tapa, jolla
-        tämä sovellus ja järjestelmävalintaikkuna voivat olla näkyvissä samanaikaisesti.</string>
-    <string name="adb_error_key_store">Langattoman virheenkorjauksen avaimen luominen
-        epäonnistui.\nTämä voi johtua siitä, että laitteen KeyStore-mekanismi on rikki.</string>
-    <string name="adb_stopping_tcp">TCP-portin sulkeminen</string>
-    <string name="adb_error_stop_tcp">ADB:n pysäyttäminen TCP:n kautta epäonnistui</string>
-    <string name="adb_pair_required">Käy ensin läpi paritusvaihe.</string>
-    <string name="enable">Ottaa käyttöön</string>
-    <string name="development_settings">Kehittäjävaihtoehdot</string>
-    <string name="notification_settings">Ilmoitusvaihtoehdot</string>
-    <string name="adb_pairing_tutorial_title">Yhdistä Shizuku laitteeseesi</string>
-    <string name="adb_pairing_tutorial_content_notification">Shizukun ilmoitus auttaa sinua
-        täydentämään parituksen.</string>
-    <string name="adb_pairing_tutorial_content_steps">Siirry kohtaan \"Kehittäjäasetukset\" ja ota
-        sitten käyttöön \"USB-virheenkorjaus\" ja \"Langaton virheenkorjaus\".</string>
-    <string name="adb_pairing_tutorial_content_enter_pairing_code">Napauta \"Langaton
-        virheenkorjaus\" -kohdan vasenta puolta ja napauta sitten \"Yhdistä laite
-        pariliitoskoodilla\". Syötä ilmoituksessa oleva koodi pariliitoksen viimeistelemiseksi.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">Paritusprosessi vaatii, että
-        olet vuorovaikutuksessa Shizukun ilmoituksen kanssa. Sallithan Shizukun lähettää
-        ilmoituksia.</string>
-    <string name="adb_pairing_tutorial_content_miui">MIUI:n käyttäjät saattavat joutua vaihtamaan
-        ilmoitustyylin \"Android\"-muotoon \"Notification\" - \"Notification shade\" -asetuksista
-        järjestelmäasetuksista.</string>
-    <string name="adb_pairing_tutorial_content_miui_2">Muussa tapauksessa et ehkä pysty syöttämään
-        ilmoituksessa näkyvää pariliitoskoodia.</string>
-    <string name="adb_pairing_tutorial_content_finish">Mene takaisin Tsuyuun ja aloita Tsuyu.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizukun on käytettävä paikallisverkkoa.
-        Sitä hallitsee verkkokäyttöoikeus.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Jotkin järjestelmät
-        (kuten MIUI) estävät sovelluksia käyttämästä verkkoa, kun ne eivät ole näkyvissä, vaikka
-        sovellus käyttäisi etualalla olevaa palvelua. Poista Shizukun akun optimointiominaisuudet
-        käytöstä tällaisissa järjestelmissä.</string>
-    <!-- Home - Root -->
-    <string name="home_root_title"><![CDATA[Start (rootatuille laitteille)]]></string>
-    <string name="home_root_description"><![CDATA[Jos käytät Magiskia, voit kokeilla %1$s. Pääkäyttäjille se korvaa lopulta Tsuyun. Huomaa, että olemassa olevia sovelluksia on muutettava hieman, jotta ne voivat käyttää %2$s.]]></string>
-    <string name="home_root_button_start">Aloittaa</string>
-    <string name="home_root_button_restart">Käynnistää uudelleen</string>
-    <!-- Home - Application management -->
+    <string name="dialog_adb_discovery">Etsitään langatonta vianetsintää</string>
+    <string name="dialog_adb_discovery_message">Ota \"Langaton vianetsintä\" käyttöön kohdassa \"Kehittäjäasetukset\". Se poistuu käytöstä itsestään, kun verkko vaihtuu.\n\nHuomautus: Älä poista käytöstä kohtia \"Kehittäjäasetukset\" tai \"USB-vianetsintä\", muuten Tsuyu pysähtyy.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jos haku ei pääty, poista \"Langaton vianetsintä\" käytöstä ja ota se uudelleen käyttöön.</string>
+    <string name="dialog_adb_port">Portti</string>
+    <string name="dialog_adb_invalid_port">Portin on oltava luku väliltä 1-65535.</string>
+    <string name="adb_pairing">Laiteparin muodostus</string>
+    <string name="dialog_adb_pairing_title">Muodosta laitepari</string>
+    <string name="dialog_adb_pairing_discovery">Etsitään laiteparipalvelua</string>
+    <string name="dialog_adb_pairing_paring_code">Laiteparikoodi</string>
+    <string name="paring_code_is_wrong">Laiteparikoodi on väärä.</string>
+    <string name="cannot_connect_port">Yhteyttä langattomaan vianetsintään ei voi muodostaa.\n\nVarmista, että Tsuyu on sallittu palomuureissa, mainoksenestosovelluksissa, VPN-sovelluksissa ja muissa verkon käyttöä rajoittavissa sovelluksissa.</string>
+    <string name="dialog_wireless_adb_not_enabled">Langaton vianetsintä ei ole käytössä.\nHuomautus: Ennen Android 11:tä sen voi ottaa käyttöön vain tietokoneelta.</string>
+    <string name="dialog_usb_debugging_not_enabled">USB-vianetsintä ei ole käytössä.\nOta se käyttöön kohdassa \"Kehittäjäasetukset\".</string>
+    <string name="dialog_adb_pairing_message">Laiteparin muodostus:\n• Avaa \"Kehittäjäasetukset\"\n• Ota käyttöön \"USB-vianetsintä\" ja \"Langaton vianetsintä\"\n• Napauta tekstiä \"Langaton vianetsintä\"\n• Napauta \"Muodosta laitepari laiteparikoodilla\"\n• Anna laiteparikoodi ilmoituksessa</string>
+    <string name="dialog_adb_pairing_accessibility_permission">Android 14:ssä Tsuyun asentaminen tai päivittäminen järjestelmän pakettiasentajalla poistaa luvan ^1. Laiteparin muodostus tarvitsee sitä esteettömyyspalvelun käyttöönottoon.\n\nAnna lupa suorittamalla tämä ADB-komento:\n\n^2\n\nJatka sen jälkeen laiteparin muodostusta.\n\nHuomautus: Jos asennat tai päivität Tsuyun ADB:llä, tätä ei tapahdu.</string>
+    <string name="dialog_adb_pairing_accessibility_enable">Ota esteettömyyspalvelu käyttöön aloittaaksesi laiteparin muodostuksen. Sen avulla Tsuyu voi lukea laiteparikoodin.\n\nPalvelu poistuu käytöstä itsestään, kun koodi löytyy, tai minuutin kuluttua.</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">Laiteparin muodostus:\n• Avaa \"Kehittäjäasetukset\"\n• Ota käyttöön \"USB-vianetsintä\" ja \"Langaton vianetsintä\"\n• Napauta tekstiä \"Langaton vianetsintä\"\n• Napauta \"Muodosta laitepari laiteparikoodilla\". Tsuyu lukee laiteparikoodin automaattisesti.</string>
+    <string name="adb_pairing_requires_multi_window">Avaa ensin jaettu näyttö.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Android vaatii, että laiteparin muodostuksen ikkuna pysyy näkyvissä. Vain jaettu näyttö näyttää tämän sovelluksen ja järjestelmän ikkunan samaan aikaan.</string>
+    <string name="adb_error_key_store">Avainta langattomalle vianetsinnälle ei voi luoda.\nTämän laitteen KeyStore voi olla rikki.</string>
+    <string name="adb_stopping_tcp">Suljetaan TCP-porttia</string>
+    <string name="adb_error_stop_tcp">ADB:tä TCP:n kautta ei voi pysäyttää</string>
+    <string name="adb_pair_required">Muodosta ensin laitepari.</string>
+    <string name="enable">Ota käyttöön</string>
+    <string name="development_settings">Kehittäjäasetukset</string>
+    <string name="notification_settings">Ilmoitusasetukset</string>
+    <string name="adb_pairing_tutorial_title">Muodosta Tsuyun ja laitteen laitepari</string>
+    <string name="adb_pairing_tutorial_content_notification">Tsuyun ilmoitus opastaa laiteparin muodostuksessa.</string>
+    <string name="adb_pairing_tutorial_content_steps">Avaa \"Kehittäjäasetukset\" ja ota käyttöön \"USB-vianetsintä\" ja \"Langaton vianetsintä\".</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Napauta tekstiä \"Langaton vianetsintä\" ja sitten \"Muodosta laitepari laiteparikoodilla\". Anna koodi ilmoituksessa.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Laiteparin muodostus tapahtuu Tsuyun ilmoituksen kautta. Salli Tsuyun näyttää ilmoituksia.</string>
+    <string name="adb_pairing_tutorial_content_miui">MIUI:ssa ilmoitusten tyyliksi voi joutua valitsemaan \"Android\" järjestelmäasetusten kohdassa \"Ilmoitukset\" > \"Ilmoituspaneeli\".</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Muuten laiteparikoodia ei ehkä voi antaa ilmoituksessa.</string>
+    <string name="adb_pairing_tutorial_content_finish">Palaa Tsuyuun ja käynnistä se.</string>
+    <string name="adb_pairing_tutorial_content_network">Tsuyu tarvitsee pääsyn lähiverkkoon. Sitä ohjaa verkkolupa.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Jotkin järjestelmät (kuten MIUI) estävät taustasovellusten verkon käytön, vaikka käytössä olisi etualan palvelu. Poista näissä järjestelmissä akun optimointi käytöstä Tsuyulta.</string>
+    <string name="home_root_title"><![CDATA[Käynnistä rootilla]]></string>
+    <string name="home_root_description"><![CDATA[Jos käytät Magiskia, voit kokeilla %1$s. Sen on tarkoitus korvata Tsuyu root-käyttäjille tulevaisuudessa. Nykyiset sovellukset tarvitsevat pieniä muutoksia käyttääkseen %2$s.]]></string>
+    <string name="home_root_button_start">Käynnistä</string>
+    <string name="home_root_button_restart">Käynnistä uudelleen</string>
     <string name="home_app_management_title">Sovellusten hallinta</string>
-    <plurals name="home_app_management_authorized_apps_count">
-        <item quantity="one"><![CDATA[Valtuutettu %d sovellus]]></item>
-        <item quantity="other"><![CDATA[Valtuutettu %d Sovelluksia]]></item>
-    </plurals>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Napauta hallitaksesi valtuutettuja sovelluksia]]></string>
-    <string name="home_app_management_empty">Sovellukset, jotka ovat pyytäneet tai ilmoittaneet
-        Shizuku-luvan, näkyvät tässä.</string>
-    <!-- Home - Automation -->
+    <string name="home_app_management_view_authorized_apps"><![CDATA[Napauta hallitaksesi sallittuja sovelluksia]]></string>
+    <string name="home_app_management_empty">Tähän tulevat sovellukset, jotka pyytävät tai ilmoittavat Shizuku-lupaa.</string>
     <string name="home_automation_title">Ohjaa Tsuyua automaatiosovelluksilla</string>
-    <string name="home_automation_button_view_intents">Näytä aikomukset</string>
-    <!-- Home - Stealth mode -->
-    <!-- Home - Learn more -->
+    <string name="home_automation_description">Sovellukset kuten Tasker ja MacroDroid voivat käynnistää ja pysäyttää Tsuyun automaattisesti intenteillä.</string>
+    <string name="home_automation_description_device_restriction">Jotta käynnistysintentiä voi käyttää tällä laitteella, ota ensin käyttöön ADB TCP:n yli suorittamalla %1$s tietokoneelta.</string>
+    <string name="home_automation_button_view_intents">Näytä intentit</string>
+    <string name="home_automation_bottom_sheet_intents">Intentit</string>
+    <string name="home_automation_bottom_sheet_label_action">Toiminto</string>
+    <string name="home_automation_bottom_sheet_label_package">Paketti</string>
+    <string name="home_automation_bottom_sheet_label_class">Luokka</string>
+    <string name="home_automation_bottom_sheet_label_target">Kohde</string>
+    <string name="home_automation_bottom_sheet_label_extras">Extrat</string>
+    <string name="home_automation_regenerate_token">Luodaanko token uudelleen?</string>
+    <string name="home_automation_regenerate_token_message">Intentit on määritettävä uudelleen uudella tokenilla.</string>
+    <string name="home_stealth_title">Piilota Tsuyu muilta sovelluksilta</string>
+    <string name="home_stealth_description">Huomautus: Shizukuun tukeutuvat sovellukset voivat lakata toimimasta oikein.</string>
     <string name="home_learn_more_title">Kehittäjän opas</string>
-    <string name="home_learn_more_description">Opi kehittymään Shizukun kanssa</string>
-    <!-- Home - Adb permissions limited -->
-    <string name="home_adb_is_limited_title">Sinun täytyy ottaa ylimääräinen askel</string>
-    <string name="home_adb_is_limited_description">Laitevalmistajasi on rajoittanut adb-oikeuksia, eikä Shizukua käyttävät sovellukset toimi kunnolla.\n\nYleensä tämä rajoitus voidaan poistaa säätämällä joitakin asetuksia \"Kehittäjävaihtoehdot\" -osiossa. Lue ohjeet ohjeista, miten tämä tehdään.\n\nSaatat joutua käynnistämään Tsuyun uudelleen, jotta operaatio alkaa vaikuttaa.</string>
-    <!-- Home - Dialogs -->
-    <!-- Application management -->
-    <string name="app_management_dialog_adb_is_limited_title">adb:n lupa on rajoitettu</string>
-    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[On hyvin mahdollista, että laitevalmistajasi rajoittaa adb:n käyttöoikeuksia.<p>Järjestelmällesi saattaa olla ratkaisu <b><a href=\"%1$s\">Tämä asiakirja</a></b>.]]></string>
-    <string name="app_management_item_summary_requires_root">* vaatii Tsuyun juoksuja rootilla</string>
-    <string name="app_management_toggle_all">Kytke kaikki päälle</string>
-    <!-- Terminal -->
-    <string name="home_terminal_title">Käytä Tsuyua terminaalisovelluksissa</string>
-    <string name="home_terminal_description">Suorita shell-komentoja päätesovelluksissa Tsuyun
-        kautta</string>
-    <string name="terminal_tutorial_miui">Käyttäjät ovat raportoineet, että MIUI rikkoo
-        vientitoiminnon käyttämän Storage Access Frameworkin.</string>
-    <string name="terminal_tutorial_miui_2">Jos käytät MIUI-käyttöjärjestelmää, sinun on ehkä
-        purettava tiedosto Shizukun APK:n resurssikansiosta.</string>
+    <string name="home_learn_more_description">Opi tekemään sovelluksia Shizukulla</string>
+    <string name="home_adb_is_limited_title">Vielä yksi vaihe tarvitaan</string>
+    <string name="home_adb_is_limited_description">Laitteen valmistaja rajoittaa adb-oikeuksia, joten Shizukua käyttävät sovellukset eivät toimi oikein.\n\nYleensä jokin kohdan \"Kehittäjäasetukset\" asetus poistaa rajoituksen. Ohje kertoo miten.\n\nTämän jälkeen Tsuyu on ehkä käynnistettävä uudelleen.</string>
+    <string name="home_dialog_reboot_required_title">Uudelleenkäynnistys vaaditaan</string>
+    <string name="home_dialog_reboot_required_message">Tsuyu tarvitsee laitteen uudelleenkäynnistyksen toimiakseen oikein. Käynnistä laite uudelleen.</string>
+    <string name="home_dialog_duplicate_app_detected_title">Kaksoiskappale sovelluksesta havaittu</string>
+    <string name="home_dialog_duplicate_app_detected_message">Tästä sovelluksesta on asennettuna toinen versio. Poista kaikki muut versiot ja käynnistä laite uudelleen.</string>
+    <string name="home_dialog_button_exit">Sulje</string>
+    <string name="app_management_dialog_adb_is_limited_title">adb-oikeuksia on rajoitettu</string>
+    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Laitteen valmistaja todennäköisesti rajoittaa adb-oikeuksia.<p>Ratkaisu omaan järjestelmääsi voi löytyä <b><a href="%1$s">tästä asiakirjasta</a></b>.]]></string>
+    <string name="app_management_item_summary_requires_root">* edellyttää, että Tsuyu on käynnissä rootilla</string>
+    <string name="app_management_toggle_all">Vaihda kaikki</string>
+    <string name="home_terminal_title">Käytä Tsuyua pääte-sovelluksissa</string>
+    <string name="home_terminal_description">Suorita shell-komentoja pääte-sovelluksissa Tsuyun kautta</string>
+    <string name="terminal_tutorial_miui">Käyttäjien mukaan MIUI rikkoo Storage Access Frameworkin, jota vienti käyttää.</string>
+    <string name="terminal_tutorial_miui_2">MIUI:ssa tiedosto voi joutua purkamaan Tsuyun APK:n assets-kansiosta.</string>
     <string name="terminal_tutorial_1">Vie tiedostot uuteen kansioon.</string>
-    <string name="terminal_tutorial_1_description">Kaksi tiedostoa viedään: %1$s ja %2$s. Jos
-        tiedostot ovat jo valitussa kansiossa, ne poistetaan.</string>
-    <string name="terminal_export_files">Tiedostojen vienti</string>
-    <string name="terminal_tutorial_2">Kopioi tiedostot päätesovelluksella sen yksityiseen
-        tiedostohakemistoon.</string>
-    <string name="terminal_tutorial_2_description">Vinkki: Jos päätesovelluksesi kotihakemisto (~)
-        on yksityisten tiedostojen hakemistossa, tiedostojen sijoittaminen sinne mahdollistaa %1$s
-        -komennon suorittamisen kirjoittamatta polkua.\n\nMuussa tapauksessa voit luoda aliaksen
-        %2$s -komennolle päätesovelluksesi %3$s -määritystiedostossa.</string>
-    <string name="terminal_tutorial_3">Avaa komentotulkki seuraavalla komennolla:</string>
-    <string name="rish_description"><![CDATA[Komentosarjalla %1$svoit suorittaa komentotulkkikomentoja missä tahansa päätesovelluksessa.<p>Napauta saadaksesi lisätietoja sen käytöstä.]]></string>
-    <!-- Stealth -->
-    <!-- Settings -->
+    <string name="terminal_tutorial_1_description">Vietäviä tiedostoja on kaksi: %1$s ja %2$s. Valitussa kansiossa olevat samannimiset tiedostot korvataan.</string>
+    <string name="terminal_export_files">Vie tiedostot</string>
+    <string name="terminal_tutorial_2">Kopioi tiedostot pääte-sovelluksellasi sen yksityiseen tiedostokansioon.</string>
+    <string name="terminal_tutorial_2_description">Vinkki: Jos pääte-sovelluksesi kotihakemisto (~) on sen yksityisen tiedostokansion sisällä, laita tiedostot sinne, niin voit suorittaa %1$s ilman polkua.\n\nMuuten luo %2$s:lle alias pääte-sovelluksesi %3$s-asetustiedostoon.</string>
+    <string name="terminal_tutorial_3">Avaa shell tällä komennolla:</string>
+    <string name="rish_description"><![CDATA[%1$s:n avulla voit suorittaa shell-komentoja missä tahansa pääte-sovelluksessa.<p>Napauta nähdäksesi käyttöohjeen.]]></string>
+    <string name="stealth_warning_compatibility">Jotkin Shizukua käyttävät sovellukset eivät välttämättä toimi, kun Tsuyu on piilotettu, koska ne tarkistavat, onko Shizuku asennettu.</string>
+    <string name="stealth_warning_compatibility_2">Kiertotienä tuo Tsuyu hetkeksi takaisin näkyviin. Silloin asennetaan paikkamerkkisovellus alkuperäisellä pakettinimellä. Piilota Tsuyu uudelleen, kun olet valmis.</string>
+    <string name="stealth_warning_compatibility_3">Napauta tätä korttia kopioidaksesi koodinpätkän sovelluksen kehittäjälle. Sen avulla heidän \"Shizuku asennettu\" -tarkistuksensa toimii myös silloin, kun Tsuyu on piilotettu.</string>
+    <string name="stealth_warning_detection">Jotkin sovellukset voivat silti havaita Tsuyun, vaikka se on piilotettu.</string>
+    <string name="stealth_info_reconfigure">Kun piilotettu versio on asennettu, muodosta Tsuyun laitepari ja määritä se uudelleen.</string>
+    <string name="stealth_info_rish">Rishiä varten: vie tiedostot uudelleen piilotetun version asennuksen jälkeen.</string>
+    <string name="stealth_info_intents">Intenteille: käytä intenteissäsi uutta pakettinimeä.</string>
+    <string name="stealth_info_update">Piilotetulla versiolla on eri allekirjoitus, joten sen voi päivittää vain sovelluksen kautta.</string>
+    <string name="stealth_package_name">Pakettinimi (valinnainen)</string>
+    <string name="stealth_package_name_helper_text">Jos kenttä jätetään tyhjäksi, pakettinimeen lisätään satunnainen pääte.</string>
+    <string name="stealth_error_ends_with_period">Pakettinimi ei voi päättyä pisteeseen.</string>
+    <string name="stealth_error_invalid_characters">Vain kirjaimet, numerot ja pisteet ovat sallittuja.</string>
+    <string name="stealth_error_needs_two_segments">Pakettinimessä on oltava vähintään kaksi pisteellä erotettua osaa.</string>
+    <string name="stealth_error_segment_starts_with_number">Osat eivät voi alkaa numerolla.</string>
+    <string name="stealth_choose_folder_message">Valitse kansio, johon uusi APK tallennetaan.</string>
+    <string name="stealth_uninstall_required">Poisto vaaditaan</string>
+    <string name="stealth_uninstall_message">Android pyytää nyt poistamaan Tsuyun. Asenna sen jälkeen uusi kopio.</string>
+    <string name="stealth_uninstall">Poista</string>
+    <string name="stealth_hide">Piilota</string>
+    <string name="stealth_unhide">Näytä</string>
     <string name="settings_title">Asetukset</string>
-    <string name="settings_behavior">Käyttäytyminen</string>
-    <string name="settings_start_on_boot">Aloita käynnistyksestä</string>
-    <string name="settings_start_on_boot_summary">Vaatii Android 11+:n tai rootin</string>
-    <string name="settings_start_on_boot_bug">Android 11-12 -versioiden virheen vuoksi langaton
-        virheenkorjaus ei muista valtuutettuja verkkoja.\n\nSinun on valtuutettava verkko uudelleen
-        jokaisen uudelleenkäynnistyksen yhteydessä napauttamalla \"Salli\", kun valtuutusikkuna
-        ponnahtaa esiin.</string>
-    <string name="settings_use_system_color">Käytä järjestelmän teemaväriä</string>
-    <string name="settings_watchdog">Vahtikoira</string>
-    <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se
-        kaatuu</string>
+    <string name="settings_behavior">Toiminta</string>
+    <string name="settings_start_on_boot">Käynnistä laitteen käynnistyessä</string>
+    <string name="settings_start_on_boot_summary">Vaatii Android 11:n tai uudemman tai rootin</string>
+    <string name="settings_start_on_boot_bug">Android 11:n ja 12:n virheen vuoksi langaton vianetsintä unohtaa sallimasi verkot.\n\nNapauta jokaisen uudelleenkäynnistyksen jälkeen \"Salli\", kun Android kysyy, sallitaanko vianetsintä tässä verkossa.</string>
+    <string name="settings_use_system_color">Käytä järjestelmän värejä</string>
+    <string name="settings_watchdog">Watchdog</string>
+    <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se kaatuu</string>
     <string name="settings_tcp_mode">TCP-tila</string>
-    <string name="settings_tcp_mode_summary">"Sallii Tsuyun aloittaa uudelleen ilman Wi-Fiä.
-        (Tsuyu on varmaan aloittanut kerran uudelleenkäynnistyksen jälkeen)"</string>
-    <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan välittömästi. Tarvitset
-        Wi-Fi-yhteyden ottaaksesi TCP-tilan uudelleen käyttöön. Jatketaanko?"</string>
-    <string name="settings_tcp_mode_closing_port">TCP-porttia suljetaan...</string>
+    <string name="settings_tcp_mode_summary">"Sallii Tsuyun uudelleenkäynnistyksen ilman Wi-Fiä. (Tsuyun on pitänyt olla käynnissä kerran laitteen käynnistymisen jälkeen.)"</string>
+    <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan heti. TCP-tilan ottaminen uudelleen käyttöön vaatii Wi-Fin. Jatketaanko?"</string>
+    <string name="settings_tcp_mode_closing_port">Suljetaan TCP-porttia…</string>
     <string name="settings_restart_dialog_title">Uudelleenkäynnistys vaaditaan</string>
-    <string name="settings_restart_dialog_message">Tsuyu on käynnistettävä uudelleen, jotta tämä
-        asetus otetaan käyttöön.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi-yhteys vaaditaan. Tsuyu jatkaa toimintaansa ja odottaa Wi-Fi-yhteyttä ennen uudelleenkäynnistystä taustalla.</b>]]></string>
+    <string name="settings_restart_dialog_message">Tsuyu on käynnistettävä uudelleen tämän asetuksen käyttöönottamiseksi.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi vaaditaan. Tsuyu pysyy käynnissä ja käynnistyy uudelleen taustalla, kun Wi-Fi-yhteys on muodostettu.</b>]]></string>
     <string name="settings_tcp_port">TCP-portti</string>
-    <string name="settings_tcp_port_default">Oletusarvo (5555)</string>
-    <string name="settings_tcp_port_hint">Jätä tyhjä oletus (5555)</string>
+    <string name="settings_tcp_port_default">Oletus (5555)</string>
+    <string name="settings_tcp_port_hint">Jätä tyhjäksi oletusta varten (5555)</string>
+    <string name="settings_keep_wireless_debugging">Pidä langaton vianetsintä käytössä</string>
+    <string name="settings_keep_wireless_debugging_summary">Langaton vianetsintä pysyy käytössä Tsuyun käynnistymisen jälkeen. Aiemmin laiteparin muodostaneet tietokoneet samassa verkossa voivat silloin yhdistää ADB:hen, joten käytä tätä vain luotettavissa verkoissa</string>
+    <string name="settings_auto_disable_usb_debugging">Poista USB-vianetsintä käytöstä automaattisesti</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Poista USB-vianetsintä käytöstä, kun Tsuyu pysähtyy</string>
     <string name="settings_language">Kieli</string>
-    <string name="settings_translation_contributors">Käännösavustajat</string>
-    <string name="settings_translation">Osallistu käännöksiin</string>
-    <string name="settings_translation_summary">Auta meitä kääntämään %s kielellesi</string>
-    <string name="settings_user_interface">Ulkonäkö</string>
-    <string name="settings_black_night_theme">Mustan yön teema</string>
-    <string name="settings_black_night_theme_summary">Käytä puhdasta mustaa teemaa, jos yötila on
-        päällä</string>
-    <string name="settings_support">Tuki</string>
-    <string name="settings_help">Apua</string>
-    <string name="settings_report_bug">Ilmoita bugi</string>
-    <string name="settings_advanced">Edistynyt</string>
-    <string name="settings_legacy_pairing">Perintöpari</string>
-    <string name="settings_legacy_pairing_summary">Syötä parituskoodi dialogiin ilmoituksen sijaan</string>
-    <!-- Bug Report Dialog -->
-    <string name="bug_report_dialog_before_reporting">Tee ensin seuraavat toimenpiteet:</string>
-    <string name="bug_report_dialog_update">Tarkista, että käytät ^1-merkkiä.</string>
-    <string name="bug_report_dialog_link_update">uusin versio</string>
-    <string name="bug_report_dialog_wiki">Lue ^1 ja noudata kaikkia asiaankuuluvia
-        vianetsintävaiheita.</string>
-    <string name="bug_report_dialog_link_wiki">wiki</string>
-    <string name="bug_report_dialog_issues">Hae kaikista ^1 nähdäksesi, onko virheestäsi jo
-        ilmoitettu.</string>
-    <string name="bug_report_dialog_link_issues">olemassa olevat ongelmat</string>
-    <string name="bug_report_dialog_method">Lähetä ongelma osoitteeseen ^1, jos sinulla on tili.</string>
-    <string name="bug_report_dialog_method_2">Muussa tapauksessa voit lähettää sähköpostia.</string>
+    <string name="settings_translation_contributors">Kääntäjät</string>
+    <string name="settings_user_interface">Ulkoasu</string>
+    <string name="settings_black_night_theme">Täysmusta</string>
+    <string name="settings_black_night_theme_summary">Käytä tummassa teemassa täysmustaa</string>
+    <string name="settings_support">Ohje ja päivitykset</string>
+    <string name="settings_update_stable">Vakaa</string>
+    <string name="settings_update_beta">Beta</string>
+    <string name="settings_help">Ohje</string>
+    <string name="settings_report_bug">Ilmoita virheestä</string>
+    <string name="settings_advanced">Lisäasetukset</string>
+    <string name="settings_legacy_pairing">Vanha laiteparin muodostus</string>
+    <string name="settings_legacy_pairing_summary">Anna laiteparikoodi ikkunassa ilmoituksen sijaan</string>
+    <string name="bug_report_dialog_before_reporting">Tee ensin seuraavat:</string>
+    <string name="bug_report_dialog_update">Tarkista, että käytät ^1.</string>
+    <string name="bug_report_dialog_link_update">uusinta versiota</string>
+    <string name="bug_report_dialog_wiki">Lue ^1 ja kokeile sopivia ohjeita.</string>
+    <string name="bug_report_dialog_link_wiki">ohjesivu</string>
+    <string name="bug_report_dialog_issues">Etsi ^1 -luettelosta, onko virheestä jo ilmoitettu.</string>
+    <string name="bug_report_dialog_link_issues">olemassa olevat ilmoitukset</string>
+    <string name="bug_report_dialog_method">Jos sinulla on tili, ilmoita virheestä palvelussa ^1.</string>
+    <string name="bug_report_dialog_method_2">Muuten voit lähettää sähköpostia.</string>
     <string name="bug_report_dialog_button_email">Sähköposti</string>
-    <!-- Snackbar -->
-    <string name="snackbar_invalid_port">Portin tulee olla välillä 1–65535</string>
-    <string name="snackbar_battery_optimization_home">Akun optimointi täytyy olla pois päältä, jotta
-        käynnistys käynnistyksellä/watchdogilla toimisi kunnolla.</string>
-    <string name="snackbar_battery_optimization_settings">Ole hyvä ja poista akun optimointi
-        käytöstä tämän ominaisuuden käyttämiseksi.</string>
-    <string name="snackbar_action_fix">Kiinnittää</string>
-    <!-- Updates -->
-    <!-- Toast -->
+    <string name="snackbar_invalid_port">Portin on oltava väliltä 1-65535</string>
+    <string name="snackbar_battery_optimization_home">Käynnistys laitteen käynnistyessä ja Watchdog vaativat, että akun optimointi on pois käytöstä.</string>
+    <string name="snackbar_battery_optimization_settings">Poista akun optimointi käytöstä käyttääksesi tätä ominaisuutta.</string>
+    <string name="snackbar_action_fix">Korjaa</string>
+    <string name="snackbar_update_available">Päivitys on saatavilla</string>
+    <string name="snackbar_action_update">Päivitä</string>
+    <string name="check_for_updates">Tarkista päivitykset</string>
+    <string name="update_latest_installed">Uusin versio on jo asennettu</string>
+    <string name="update_check_failed">Päivityksiä ei voitu tarkistaa</string>
+    <string name="update_downloading">Ladataan päivitystä…</string>
+    <string name="update_download_failed">Päivitystä ei voi ladata</string>
+    <string name="update_success">Päivitys asennettu</string>
+    <string name="update_failed">Päivitys epäonnistui</string>
     <string name="toast_no_email_app">Sähköpostisovellusta ei löytynyt</string>
-    <string name="toast_shizuku_already_starting">Tsuyu aloittaa jo taustalla</string>
-    <!-- Dark Mode Setting Override -->
+    <string name="toast_shizuku_already_starting">Tsuyu on jo käynnistymässä taustalla</string>
+    <string name="toast_accessibility_tv_only">Tämä palvelu on tarkoitettu vain televisioille</string>
+    <string name="toast_pairing_timeout">Laiteparin muodostus aikakatkaistiin</string>
     <string name="dark_theme">Teema</string>
-    <string name="dark_theme_off">Aina kevyt</string>
-    <string name="dark_theme_on">Aina synkkä</string>
-    <!-- About -->
-    <string name="action_about">Noin</string>
-    <string name="about_dialog_button_close">Sulkea</string>
-    <string name="about_view_source_code"><![CDATA[Katso lähdekoodi osoitteesta %s]]></string>
-    <!-- Start/Stop -->
-    <string name="action_stop">Pysäyttäkää Tsuyu</string>
-    <string name="dialog_stop_message">Tsuyun palvelu lopetetaan.</string>
-    <!-- Notification -->
-    <string name="notification_channel_service_status">Palvelun aloitustila</string>
-    <string name="notification_service_starting">Tsuyun palvelu alkaa…</string>
-    <string name="notification_service_start_failed">Käynnistä Tsuyu-palvelu epäonnistui.</string>
-    <string name="notification_service_start_no_root">Root-luvan pyytäminen epäonnistui.</string>
-    <string name="notification_working">Toimiva…</string>
-    <string name="notification_channel_adb_pairing">Langaton debuggausparitus</string>
-    <string name="notification_adb_pairing_input_paring_code">Syötä parituskoodi</string>
-    <string name="notification_adb_pairing_searching_for_service_title">Etsitään parituspalvelua</string>
-    <string name="notification_adb_pairing_service_found_title">Parituspalvelu löytynyt</string>
-    <string name="notification_adb_pairing_stop_searching">Lopeta etsintä</string>
-    <string name="notification_adb_pairing_working_title">Parittaminen käynnissä</string>
-    <string name="notification_adb_pairing_succeed_title">Paritus onnistui</string>
-    <string name="notification_adb_pairing_succeed_text">Voit aloittaa Tsuyu-palvelun nyt.</string>
-    <string name="notification_adb_pairing_failed_title">Paritus epäonnistui</string>
-    <string name="notification_adb_pairing_retry">Yritä</string>
-    <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">pääsy Tsuyuun</string>
-    <string name="permission_description">Salli sovelluksen käyttää Tsuyua.</string>
-    <string name="permission_warning_template"><![CDATA[Sallia <b>%1$s</b> jotta %2$s?]]></string>
-    <string name="grant_dialog_button_allow_always">Anna koko ajan</string>
-    <string name="grant_dialog_button_deny">"Kieltää"</string>
-    <!-- Starter -->
-    <string name="starter">Käynnistin</string>
-    <string name="start_with_root_failed">Palvelua ei voi käynnistää, koska root-oikeutta ei
-        myönnetä tai laite ei ole rootattu.</string>
-    <!-- WADB Starter -->
-    <string name="wadb_notification_title">Tsuyun aloittaminen…</string>
-    <string name="wadb_notification_wifi_required">Odotan Wi-Fi-yhteyttä ennen kuin jatkan</string>
-    <string name="wadb_notification_retry">Odotetaan uudelleenyritystä</string>
-    <string name="wadb_error_title">Virhe käynnistyksen yhteydessä</string>
+    <string name="dark_theme_off">Aina vaalea</string>
+    <string name="dark_theme_on">Aina tumma</string>
+    <string name="follow_system">Seuraa järjestelmää</string>
+    <string name="action_about">Tietoja</string>
+    <string name="about_dialog_button_close">Sulje</string>
+    <string name="about_view_source_code"><![CDATA[Katso lähdekoodi osoitteessa %s]]></string>
+    <string name="buy_me_a_coffee">Tarjoa minulle kahvi</string>
+    <string name="start">Käynnistä</string>
+    <string name="stop">Pysäytä</string>
+    <string name="action_stop">Pysäytä Tsuyu</string>
+    <string name="dialog_stop_message">Tsuyu pysähtyy.</string>
+    <string name="notification_channel_service_status">Käynnistyksen tila</string>
+    <string name="notification_service_starting">Tsuyu käynnistyy…</string>
+    <string name="notification_service_start_failed">Tsuyu ei käynnistynyt.</string>
+    <string name="notification_service_start_no_root">Root-käyttöoikeutta ei myönnetty.</string>
+    <string name="notification_working">Työskennellään…</string>
+    <string name="notification_channel_adb_pairing">Langattoman vianetsinnän laiteparin muodostus</string>
+    <string name="notification_adb_pairing_input_paring_code">Anna laiteparikoodi</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Etsitään laiteparipalvelua</string>
+    <string name="notification_adb_pairing_service_found_title">Laiteparipalvelu löytyi</string>
+    <string name="notification_adb_pairing_stop_searching">Lopeta haku</string>
+    <string name="notification_adb_pairing_working_title">Laiteparia muodostetaan</string>
+    <string name="notification_adb_pairing_succeed_title">Laiteparin muodostus onnistui</string>
+    <string name="notification_adb_pairing_succeed_text">Voit nyt käynnistää Tsuyun.</string>
+    <string name="notification_adb_pairing_failed_title">Laiteparin muodostus epäonnistui</string>
+    <string name="notification_adb_pairing_retry">Yritä uudelleen</string>
+    <string name="notification_auth_missing_title">Token vaaditaan</string>
+    <string name="notification_auth_missing_message">Lisää intentiin extra \"auth\". Löydät tokenin napauttamalla sovelluksessa kohtaa \"Näytä intentit\".</string>
+    <string name="notification_auth_invalid_title">Virheellinen token</string>
+    <string name="notification_auth_invalid_message">Varmista, että intentin token vastaa sovelluksen kohdassa \"Näytä intentit\" näkyvää tokenia.</string>
+    <string name="permission_label">käyttää Tsuyua</string>
+    <string name="permission_description">Sallii sovelluksen käyttää Tsuyua.</string>
+    <string name="permission_warning_template"><![CDATA[Sallitaanko sovelluksen <b>%1$s</b> %2$s?]]></string>
+    <string name="grant_dialog_button_allow_always">Salli aina</string>
+    <string name="grant_dialog_button_deny">"Estä"</string>
+    <string name="start_with_root_failed">Käynnistys ei onnistu: root-käyttöoikeutta ei myönnetty tai laitteessa ei ole rootia.</string>
+    <string name="wadb_notification_title">Tsuyu käynnistyy…</string>
+    <string name="wadb_notification_wifi_required">Odotetaan Wi-Fiä</string>
+    <string name="wadb_notification_retry">Odotetaan seuraavaa yritystä</string>
+    <string name="wadb_error_title">Käynnistys laitteen käynnistyessä epäonnistui</string>
     <string name="wadb_error_notify_dev">Napauta ilmoittaaksesi kehittäjälle.</string>
-    <string name="wadb_permission_error_notification_title">Lupavirhe</string>
-    <string name="wadb_permission_error_notification_content">Shizukun täytyy WRITE_SECURE_SETTINGS
-        käynnistyäkseen. Napauta oppiaksesi, miten se myönnetään.</string>
-    <string name="wadb_notification_channel">ADB:n automaattinen käynnistyspalvelu</string>
-    <!-- Watchdog -->
-    <string name="watchdog_running">Vahtikoira on juoksemassa</string>
-    <string name="watchdog_turn_off">Sammuta</string>
-    <string name="watchdog_shizuku_crashed_title">Tsuyu kaatui äskettäin</string>
-    <string name="watchdog_shizuku_crashed_text">Watchdog käynnisti palvelun uudelleen. Napauta
-        oppiaksesi mahdollisista korjauksista tulevien kaatumisten estämiseksi.</string>
-    <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Sammuta hälytykset</string>
-    <!-- Misc -->
-    <string name="dialog_cannot_open_browser_title">Selainta ei voi käynnistää</string>
+    <string name="wadb_permission_error_notification_title">Lupa puuttuu</string>
+    <string name="wadb_permission_error_notification_content">Käynnistys laitteen käynnistyessä tarvitsee luvan WRITE_SECURE_SETTINGS. Napauta nähdäksesi, miten se myönnetään.</string>
+    <string name="wadb_notification_channel">Automaattinen käynnistys ADB:n kautta</string>
+    <string name="watchdog_running">Watchdog on käynnissä</string>
+    <string name="watchdog_turn_off">Poista käytöstä</string>
+    <string name="watchdog_shizuku_crashed_title">Tsuyu kaatui</string>
+    <string name="watchdog_shizuku_crashed_text">Watchdog käynnisti Tsuyun uudelleen. Napauta nähdäksesi, miten uudet kaatumiset estetään.</string>
+    <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Poista ilmoitukset käytöstä</string>
+    <string name="success">Onnistui</string>
+    <string name="error">Virhe</string>
+    <string name="off">Pois päältä</string>
+    <string name="choose_folder">Valitse kansio</string>
+    <string name="dialog_cannot_open_browser_title">Selainta ei voi avata</string>
     <string name="toast_copied_to_clipboard">Kopioitu leikepöydälle</string>
-    <string name="accessibility_service_description">Tarjoaa paritustuen laitteille (esim. Android
-        14+ -televisioille), joissa ilmoituksia tai jaettua näyttöä ei voi käyttää.\n\nMahdollistaa
-        Shizukun poimia parituskoodin langattoman debuggauksen paritusnäytöltä. Se poistuu käytöstä,
-        kun parituskoodi löytyy.</string>
-    <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s ei tue nykyaikaista Shizukua</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Legacy Shizuku on ollut vanhentunut maaliskuusta 2019 lähtien. Lisäksi vanha Shizuku ei toimi uudemmissa Android-järjestelmissä.<p>Kysy kehittäjältä <b>%1$s</b> Päivitys.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s pyytää perintöä Shizukua</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> Siinä on moderni Shizuku-tuki, mutta se pyytää perinteistä Shizukua. Tämä voi johtua siitä, että Tsuyu ei ole käynnissä, tarkista Tsuyu-sovelluksesta.<p>Legacy Shizuku on ollut vanhentunut maaliskuusta 2019 lähtien.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Avaa Shizuku</string>
+    <string name="accessibility_service_description">Auttaa laiteparin muodostuksessa laitteilla, joissa ei ole ilmoituksia tai jaettua näyttöä, kuten Android 14:ää tai uudempaa käyttävillä televisioilla.\n\nTsuyu käyttää sitä laiteparikoodin lukemiseen langattoman vianetsinnän näytöltä. Palvelu poistuu käytöstä itsestään, kun koodi löytyy.</string>
+    <string name="dialog_legacy_not_support_title">%1$s ei tue nykyistä Shizukua</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Vanhaa Shizukua ei ole tuettu maaliskuusta 2019 lähtien, eikä se toimi uudemmissa Android-versioissa.<p>Pyydä sovelluksen <b>%1$s</b> kehittäjältä päivitystä.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s pyytää vanhaa Shizukua</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> tukee nykyistä Shizukua mutta pyytää vanhaa. Tsuyu ei luultavasti ole käynnissä, tarkista asia sovelluksesta.<p>Vanhaa Shizukua ei ole tuettu maaliskuusta 2019 lähtien.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Avaa Tsuyu</string>
     <string name="wadb_notification_attempt_now">Yritä nyt</string>
+    <string name="tab_status">Tila</string>
+    <string name="tab_apps">Sovellukset</string>
+    <string name="tab_log">Loki</string>
+    <string name="tab_tools">Työkalut</string>
+    <string name="home_status_badge_on">Käytössä</string>
+    <string name="home_status_badge_off">Pois päältä</string>
+    <string name="home_status_stopped_summary">Tsuyua käyttävät sovellukset toimivat vain, kun se on käynnissä.</string>
+    <string name="home_status_boot_started">Käynnistyi automaattisesti laitteen käynnistyessä, %1$s</string>
+    <string name="home_method_wireless">langattomalla vianetsinnällä</string>
+    <string name="home_method_root">rootilla</string>
+    <string name="home_method_computer">tietokoneelta</string>
+    <string name="home_button_start">Käynnistä</string>
+    <string name="home_button_restart">Käynnistä uudelleen</string>
+    <string name="action_stop_short">Pysäytä</string>
+    <string name="home_setup_title">Määritä Tsuyu</string>
+    <string name="home_setup_summary">Tarvitaan vain kerran.</string>
+    <string name="home_setup_dev_options">Ota kehittäjäasetukset käyttöön</string>
+    <string name="home_setup_dev_options_summary">Napauta kohdassa \"Tietoja puhelimesta\" seitsemän kertaa kohtaa \"Koontiversio\".</string>
+    <string name="home_setup_dev_options_done">Kehittäjäasetukset ovat käytössä</string>
+    <string name="home_setup_pair">Muodosta laitepari tämän laitteen kanssa</string>
+    <string name="home_setup_pair_summary">Anna ilmoituksessa langattoman vianetsinnän laiteparikoodi.</string>
+    <string name="home_setup_start">Käynnistä Tsuyu</string>
+    <string name="home_setup_start_summary">Napauta yllä kohtaa Käynnistä.</string>
+    <string name="home_check_title">Valmis käynnistettäväksi</string>
+    <string name="home_check_root">Root-käyttöoikeus on käytettävissä</string>
+    <string name="home_check_dev_options_off">Kehittäjäasetukset eivät ole käytössä</string>
+    <string name="home_check_wifi">Yhdistetty Wi-Fiin</string>
+    <string name="home_check_no_wifi">Ei yhteyttä Wi-Fiin</string>
+    <string name="home_check_no_wifi_summary">Langaton vianetsintä tarvitsee Wi-Fi-verkon.</string>
+    <string name="home_check_last_start_ok">Viimeisin automaattinen käynnistys onnistui, %1$s</string>
+    <string name="home_check_last_start_failed">Viimeisin automaattinen käynnistys epäonnistui, %1$s</string>
+    <string name="home_check_last_start_waiting">Automaattinen käynnistys odottaa Wi-Fiä</string>
+    <string name="button_open">Avaa</string>
+    <string name="button_pair">Muodosta pari</string>
+    <string name="button_command">Komento</string>
+    <string name="home_other_title">Muut käynnistystavat</string>
+    <string name="home_other_root">Käynnistä rootilla</string>
+    <string name="home_other_wireless">Käynnistä langattomalla vianetsinnällä</string>
+    <string name="home_other_pair">Muodosta laitepari langatonta vianetsintää varten</string>
+    <string name="home_other_computer">Käynnistä tietokoneelta</string>
+    <string name="home_other_computer_summary">Suorita yksi adb-komento.</string>
+    <string name="home_other_guide">Vaiheittainen opas</string>
+    <string name="home_apps_summary">%1$d / %2$d sallittu</string>
+    <string name="home_apps_empty">Mikään sovellus ei ole vielä pyytänyt Tsuyua.</string>
+    <string name="home_apps_allow_all">Ota kaikki käyttöön</string>
+    <string name="home_apps_revoke_all">Poista kaikki käytöstä</string>
+    <string name="home_apps_allowed">Sallitut</string>
+    <string name="home_apps_wants_access">Pyytää käyttöoikeutta</string>
+    <string name="activity_log_title">Toiminta</string>
+    <string name="activity_log_empty">Mitään ei ole vielä tallennettu.</string>
+    <string name="activity_log_off">Tallennus ei ole käytössä. Ota se käyttöön asetuksissa.</string>
+    <string name="activity_log_clear">Tyhjennä</string>
+    <string name="log_service_stopped">Tsuyu pysähtyi</string>
+    <string name="log_service_crashed">Tsuyu pysähtyi odottamatta</string>
+    <string name="log_request_allowed">%1$s: pyyntö sallittu</string>
+    <string name="log_request_denied">%1$s: pyyntö estetty</string>
+    <string name="log_access_granted">%1$s: käyttöoikeus sallittu</string>
+    <string name="log_access_revoked">%1$s: käyttöoikeus poistettu</string>
+    <string name="settings_log">Loki</string>
+    <string name="settings_activity_log">Tallenna tapahtumat</string>
+    <string name="settings_activity_log_summary">Käynnistykset, pysäytykset ja käyttöoikeudet Loki-välilehdelle</string>
+    <string name="activity_log_filter_all">Kaikki</string>
+    <string name="activity_log_filter_service">Palvelu</string>
+    <string name="activity_log_filter_boot">Käynnistys</string>
+    <string name="activity_log_filter_apps">Sovellukset</string>
+    <string name="activity_log_filter_empty">Tähän luokkaan ei ole tallennettu mitään.</string>
+    <string name="log_service_started_via">Tsuyu käynnistettiin: %1$s</string>
+    <string name="log_watchdog_restart">Watchdog käynnistää Tsuyun uudelleen</string>
+    <string name="log_paired">Laitepari muodostettu langattoman vianetsinnän kanssa</string>
+    <string name="log_pairing_failed">Laiteparin muodostus epäonnistui: %1$s</string>
+    <string name="log_app_updated">Tsuyu päivitettiin versioon %1$s</string>
+    <string name="boot_log_boot">Laite käynnistyi</string>
+    <string name="boot_log_attempt">Käynnistys laitteen käynnistyessä: yritys %1$s</string>
+    <string name="boot_log_waiting_wifi">Käynnistys laitteen käynnistyessä: odotetaan Wi-Fiä</string>
+    <string name="boot_log_port">Käynnistys laitteen käynnistyessä: langaton vianetsintä löytyi portista %1$s</string>
+    <string name="boot_log_started">Tsuyu käynnistyi</string>
+    <string name="boot_log_failed">Käynnistys laitteen käynnistyessä epäonnistui: %1$s</string>
+    <string name="settings_update_background">Hae taustalla</string>
+    <string name="settings_update_background_summary">Etsi päivityksiä säännöllisesti, vaikka Tsuyu on suljettu</string>
+    <string name="settings_update_interval">Väli</string>
+    <string name="update_interval_6h">6 tunnin välein</string>
+    <string name="update_interval_12h">12 tunnin välein</string>
+    <string name="update_interval_daily">Päivittäin</string>
+    <string name="update_interval_weekly">Viikoittain</string>
+    <string name="update_interval_custom">Oma</string>
+    <string name="update_interval_custom_title">Väli tunteina</string>
+    <plurals name="update_interval_hours">
+        <item quantity="one">Tunnin välein</item>
+        <item quantity="other">%1$d tunnin välein</item>
+    </plurals>
+    <string name="settings_update_auto_install">Asenna päivitykset automaattisesti</string>
+    <string name="settings_update_auto_install_summary">Asenna kysymättä, kun Android sallii sen (Android 12 ja uudemmat). Muuten näytetään ilmoitus.</string>
+    <string name="notification_channel_updates">Päivitykset</string>
+    <string name="notification_update_title">Tsuyu %1$s on saatavilla</string>
+    <string name="notification_update_text">Napauta asentaaksesi</string>
+    <string name="log_update_found">Päivitys %1$s löytyi</string>
+    <string name="log_update_failed">Automaattinen päivitys epäonnistui: %1$s</string>
 </resources>

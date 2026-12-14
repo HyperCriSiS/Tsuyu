@@ -1,285 +1,341 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- To translators: you can leave your here -->
-    <!-- Home - Status -->
     <string name="home_status_service_is_running">%1$s is actief</string>
     <string name="home_status_service_not_running">%1$s is niet actief</string>
     <string name="home_status_service_version">Versie %2$s, %1$s</string>
-    <string name="home_status_service_version_update"><![CDATA[Versie %2$s, %1$s<br>Start opnieuw om te updaten naar versie %3$s]]></string>
-    <!-- Home - Adb -->
-    <string name="home_adb_title"><![CDATA[Begin door te verbinden met een computer]]></string>
-    <string name="home_adb_description"><![CDATA[Voor apparaten zonder root moet je adb gebruiken om Tsuyu te starten (vereist computerverbinding). Dit proces moet elke keer worden herhaald wanneer het apparaat wordt herstart. Lees alsjeblieft <b><a href=\"%1$s\">de hulp</a></b>.]]></string>
-    <string name="home_adb_button_view_help">Hulp lezen</string>
-    <string name="home_adb_button_view_command">Commando bekijken</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Er zijn nog enkele andere overwegingen, bevestig alstublieft dat u de hulp eerst heeft gelezen.]]></string>
+    <string name="home_status_service_version_update"><![CDATA[Versie %2$s, %1$s<br>Start opnieuw om bij te werken naar versie %3$s]]></string>
+    <string name="home_adb_title"><![CDATA[Starten via een computer]]></string>
+    <string name="home_adb_description"><![CDATA[Zonder root wordt Tsuyu met adb vanaf een computer gestart. Dit is na elke herstart van het apparaat opnieuw nodig. Zie de <b><a href="%1$s">help</a></b> voor meer informatie.]]></string>
+    <string name="home_adb_button_view_help">Help lezen</string>
+    <string name="home_adb_button_view_command">Opdracht tonen</string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Lees eerst de help, daar staat meer uitleg.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiëren</string>
     <string name="home_adb_dialog_view_command_button_send">Verzenden</string>
-    <!-- Home - Wireless Adb -->
     <string name="home_wireless_adb_title"><![CDATA[Starten via draadloze foutopsporing]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Op Android 11 of hoger kun je draadloze foutopsporing inschakelen en Tsuyu direct vanaf je apparaat starten, zonder verbinding te maken met een computer.<p>Bekijk eerst de stapsgewijze handleiding.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Voor Android 11 of lager is verbinding maken met een computer vereist om draadloze foutopsporing in te schakelen.]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[Vanaf Android 11 kan Tsuyu via draadloze foutopsporing direct op dit apparaat starten, zonder computer.<p>Lees eerst de stapsgewijze handleiding.]]></string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Vóór Android 11 kan draadloze foutopsporing alleen vanaf een computer worden ingeschakeld.]]></string>
     <string name="home_wireless_adb_view_guide_button">Stapsgewijze handleiding</string>
-    <!-- Adb -->
-    <string name="dialog_adb_discovery">Zoeken naar draadloze foutopsporingsservice</string>
-    <string name="dialog_adb_discovery_message">Schakel alstublieft \"Draadloze foutopsporing\" in,
-        in \"Ontwikkelaarsopties\". \"Draadloze foutopsporing\" wordt automatisch uitgeschakeld
-        wanneer het netwerk verandert.\n\nLet op, schakel \"Ontwikkelaarsopties\" of
-        \"USB-foutopsporing\" niet uit, anders wordt Tsuyu gestopt.</string>
-    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Probeer alsjeblieft
-        \"Draadloze foutopsporing\" uit te schakelen en in te schakelen als het blijft zoeken.</string>
+    <string name="dialog_adb_discovery">Zoeken naar draadloze foutopsporing</string>
+    <string name="dialog_adb_discovery_message">Schakel \"Draadloze foutopsporing\" in bij \"Ontwikkelaarsopties\". Het wordt automatisch uitgeschakeld als het netwerk verandert.\n\nLet op: schakel \"Ontwikkelaarsopties\" of \"USB-foutopsporing\" niet uit, anders stopt Tsuyu.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Als het zoeken niet eindigt, schakel \"Draadloze foutopsporing\" dan uit en weer in.</string>
     <string name="dialog_adb_port">Poort</string>
-    <string name="dialog_adb_invalid_port">Poort is een geheel getal dat varieert van 1 tot 65535.</string>
+    <string name="dialog_adb_invalid_port">De poort moet een getal van 1 tot 65535 zijn.</string>
     <string name="adb_pairing">Koppelen</string>
     <string name="dialog_adb_pairing_title">Koppelen met apparaat</string>
-    <string name="dialog_adb_pairing_discovery">Zoeken naar koppelingsservice</string>
+    <string name="dialog_adb_pairing_discovery">Zoeken naar koppelservice</string>
     <string name="dialog_adb_pairing_paring_code">Koppelingscode</string>
-    <string name="paring_code_is_wrong">Koppelingscode is incorrect.</string>
-    <string name="cannot_connect_port">Kan geen verbinding maken met de draadloze
-        foutopsporingsservice.\n\nZorg ervoor dat Shizuku op de witte lijst staat in alle firewalls,
-        adblockers, VPN\'s of vergelijkbare apps die de netwerktoegang kunnen beperken.</string>
-    <string name="dialog_wireless_adb_not_enabled">Draadloze foutopsporing is niet
-        ingeschakeld.\nLet op: Voor Android 11 is een computerverbinding nodig om draadloze
-        foutopsporing in te schakelen.</string>
-    <string name="dialog_usb_debugging_not_enabled">USB-foutopsporing is niet ingeschakeld.\nSchakel
-        het alsjeblieft in via \"Ontwikkelaarsopties\".</string>
-    <string name="dialog_adb_pairing_message">Begin met koppelen door de volgende stappen uit te
-        voeren:\n- Navigeer naar \"Ontwikkelaarsopties\"\n- Schakel \"USB-foutopsporing\" en
-        \"Draadloze foutopsporing\" in\n- Klik op de linkerkant van \"Draadloze foutopsporing\"\n-
-        Tik op \"Apparaat koppelen met koppelingscode\"\n- Voer de koppelingscode in de melding in</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Op Android 14 wordt de ^1-machtiging
-        ingetrokken wanneer Shizuku wordt geïnstalleerd/bijgewerkt met de pakketinstallateur. Deze
-        toestemming is nodig om de toegankelijkheidsservice voor het koppelen in te schakelen.\n\nOm
-        deze machtiging te verlenen, voer je de volgende ADB-opdracht uit:\n\n^2\n\nNa het uitvoeren
-        van de opdracht kun je doorgaan met het koppelingsproces.\n\nOpmerking: Je kan dit omzeilen
-        door Shizuku te installeren/bijwerken met ADB.</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Schakel alsjeblieft de
-        toegankelijkheidsservice in om het koppelingsproces te starten. Hierdoor kan Shizuku de
-        koppelingscode detecteren.\n\nDe toegankelijkheidsservice wordt uitgeschakeld zodra de code
-        is gevonden of na 1 minuut inactiviteit om energie te besparen.</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">Begin met koppelen door de volgende
-        stappen uit te voeren:\n- Ga naar \'Ontwikkelaarsopties\'\n- Schakel \'USB-foutopsporing\'
-        en \'Draadloze foutopsporing\' in\n- Klik op de linkerkant van \'Draadloze
-        foutopsporing\'\n- Klik op \'Apparaat koppelen met koppelingscode\'. Shizuku detecteert de
-        koppelingscode automatisch.</string>
-    <string name="adb_pairing_requires_multi_window">Ga eerst in de gesplitste schermweergave
-        (meerdere vensters).</string>
-    <string name="adb_pairing_requires_multi_window_reason">Het systeem vereist dat het
-        koppelingsvenster altijd zichtbaar is. De gesplitste schermweergave is de enige manier om
-        deze app en het systeemvenster tegelijkertijd zichtbaar te maken.</string>
-    <string name="adb_error_key_store">Kan geen sleutel genereren voor draadloos debuggen.\nDit kan
-        komen doordat het KeyStore-mechanisme van dit apparaat kapot is.</string>
+    <string name="paring_code_is_wrong">De koppelingscode is onjuist.</string>
+    <string name="cannot_connect_port">Kan geen verbinding maken met draadloze foutopsporing.\n\nZorg dat Tsuyu is toegestaan in firewalls, adblockers, VPN-apps en andere apps die de netwerktoegang beperken.</string>
+    <string name="dialog_wireless_adb_not_enabled">Draadloze foutopsporing is niet ingeschakeld.\nLet op: vóór Android 11 kan dit alleen vanaf een computer.</string>
+    <string name="dialog_usb_debugging_not_enabled">USB-foutopsporing is niet ingeschakeld.\nSchakel dit in bij \"Ontwikkelaarsopties\".</string>
+    <string name="dialog_adb_pairing_message">Koppelen:\n- Open \"Ontwikkelaarsopties\"\n- Schakel \"USB-foutopsporing\" en \"Draadloze foutopsporing\" in\n- Tik op de tekst \"Draadloze foutopsporing\"\n- Tik op \"Apparaat koppelen met koppelingscode\"\n- Voer de koppelingscode in via de melding</string>
+    <string name="dialog_adb_pairing_accessibility_permission">Op Android 14 verwijdert het installeren of bijwerken van Tsuyu met het pakketinstallatieprogramma van het systeem de machtiging ^1. Die is nodig om de toegankelijkheidsservice voor het koppelen in te schakelen.\n\nVoer deze ADB-opdracht uit om de machtiging te verlenen:\n\n^2\n\nGa daarna verder met koppelen.\n\nLet op: als je Tsuyu met ADB installeert of bijwerkt, hoeft dit niet.</string>
+    <string name="dialog_adb_pairing_accessibility_enable">Schakel de toegankelijkheidsservice in om het koppelen te starten. Hiermee kan Tsuyu de koppelingscode lezen.\n\nDe service schakelt zichzelf uit zodra de code is gevonden, of na een minuut.</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">Koppelen:\n- Open \"Ontwikkelaarsopties\"\n- Schakel \"USB-foutopsporing\" en \"Draadloze foutopsporing\" in\n- Tik op de tekst \"Draadloze foutopsporing\"\n- Tik op \"Apparaat koppelen met koppelingscode\". Tsuyu leest de koppelingscode automatisch.</string>
+    <string name="adb_pairing_requires_multi_window">Open eerst gesplitst scherm.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Android vereist dat het koppelvenster zichtbaar blijft. Alleen in gesplitst scherm zijn deze app en het systeemvenster tegelijk te zien.</string>
+    <string name="adb_error_key_store">Kan geen sleutel voor draadloze foutopsporing maken.\nDe KeyStore van dit apparaat is mogelijk defect.</string>
     <string name="adb_stopping_tcp">TCP-poort sluiten</string>
-    <string name="adb_error_stop_tcp">Niet geslaagd om ADB via TCP te stoppen</string>
-    <string name="adb_pair_required">Ga eerst door de koppelingsstap.</string>
+    <string name="adb_error_stop_tcp">Kan ADB via TCP niet stoppen</string>
+    <string name="adb_pair_required">Koppel eerst.</string>
     <string name="enable">Inschakelen</string>
     <string name="development_settings">Ontwikkelaarsopties</string>
-    <string name="notification_settings">Meldingsopties</string>
-    <string name="adb_pairing_tutorial_title">Koppel Shizuku met je apparaat</string>
-    <string name="adb_pairing_tutorial_content_notification">Een melding van Shizuku zal je helpen
-        om de koppeling te voltooien.</string>
-    <string name="adb_pairing_tutorial_content_steps">Ga naar \'Ontwikkelaarsopties\' en schakel
-        \'USB-foutopsporing\' en \'Draadloze foutopsporing\' in.</string>
-    <string name="adb_pairing_tutorial_content_enter_pairing_code">Klik op de linkerkant van
-        \'Draadloos debuggen\' en klik vervolgens op \'Apparaat koppelen met koppelingscode\'. Voer
-        de code in de melding in om het koppelen te voltooien.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">Het koppelproces vereist dat je
-        reageert op een melding van Shizuku. Laat Shizuku alsjeblieft meldingen plaatsen.</string>
-    <string name="adb_pairing_tutorial_content_miui">MIUI-gebruikers moeten mogelijk de
-        notificatiestijl wijzigen naar \"Android\" van \"Melding\" - \"Meldingenscherm\" in de
-        systeeminstellingen.</string>
-    <string name="adb_pairing_tutorial_content_miui_2">Anders is het mogelijk dat je de
-        koppelingscode uit de melding niet kunt invoeren.</string>
-    <string name="adb_pairing_tutorial_content_finish">Ga terug naar Tsuyu en start Tsuyu.</string>
-    <string name="adb_pairing_tutorial_content_network">Shizuku heeft toegang tot het lokale netwerk
-        nodig. Dit wordt beheerd door de netwerkmachtiging.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sommige systemen
-        (zoals MIUI) staan apps geen toegang tot het netwerk toe wanneer ze niet zichtbaar zijn,
-        zelfs niet als de app een voorgrondservice gebruikt. Schakel de batterijoptimalisatie voor
-        Shizuku op zulke systemen uit.</string>
-    <!-- Home - Root -->
-    <string name="home_root_title"><![CDATA[Starten (voor geroote apparaten)]]></string>
-    <string name="home_root_description"><![CDATA[Als je Magisk gebruikt, kun je %1$s proberen. Voor rootgebruikers zal dit uiteindelijk Tsuyu vervangen. Let op: bestaande applicaties moeten enigszins worden aangepast om %2$s te kunnen gebruiken.]]></string>
+    <string name="notification_settings">Meldingsinstellingen</string>
+    <string name="adb_pairing_tutorial_title">Tsuyu met je apparaat koppelen</string>
+    <string name="adb_pairing_tutorial_content_notification">Een melding van Tsuyu begeleidt je bij het koppelen.</string>
+    <string name="adb_pairing_tutorial_content_steps">Open \"Ontwikkelaarsopties\" en schakel \"USB-foutopsporing\" en \"Draadloze foutopsporing\" in.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">Tik op de tekst \"Draadloze foutopsporing\" en tik op \"Apparaat koppelen met koppelingscode\". Voer de code in via de melding.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Koppelen werkt via een melding van Tsuyu. Sta meldingen van Tsuyu toe.</string>
+    <string name="adb_pairing_tutorial_content_miui">Op MIUI moet je mogelijk de meldingsstijl instellen op \"Android\" via \"Meldingen\" > \"Meldingenpaneel\" in de systeeminstellingen.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Anders kun je de koppelingscode mogelijk niet invoeren in de melding.</string>
+    <string name="adb_pairing_tutorial_content_finish">Ga terug naar Tsuyu en start het.</string>
+    <string name="adb_pairing_tutorial_content_network">Tsuyu heeft toegang tot het lokale netwerk nodig. Dit wordt geregeld door de netwerkmachtiging.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sommige systemen (zoals MIUI) blokkeren de netwerktoegang van apps op de achtergrond, ook met een voorgrondservice. Schakel op deze systemen de batterijoptimalisatie voor Tsuyu uit.</string>
+    <string name="home_root_title"><![CDATA[Starten met root]]></string>
+    <string name="home_root_description"><![CDATA[Als je Magisk gebruikt, kun je %1$s proberen. Het is bedoeld om Tsuyu in de toekomst te vervangen voor rootgebruikers. Bestaande apps moeten licht worden aangepast om %2$s te gebruiken.]]></string>
     <string name="home_root_button_start">Starten</string>
-    <string name="home_root_button_restart">Herstarten</string>
-    <!-- Home - Application management -->
-    <string name="home_app_management_title">Applicatiebeheer</string>
-    <plurals name="home_app_management_authorized_apps_count">
-        <item quantity="one"><![CDATA[%d applicatie geautoriseerd]]></item>
-        <item quantity="other"><![CDATA[%d applicaties geautoriseerd]]></item>
-    </plurals>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Klik om geautoriseerde apps te beheren]]></string>
-    <string name="home_app_management_empty">Apps die de Shizuku-toestemming hebben aangevraagd of
-        verklaard, zullen hier weergegeven worden.</string>
-    <!-- Home - Automation -->
-    <string name="home_automation_title">Bestuur Tsuyu met automatiseringsapps</string>
-    <string name="home_automation_button_view_intents">Bekijk intenties</string>
-    <!-- Home - Stealth mode -->
-    <!-- Home - Learn more -->
+    <string name="home_root_button_restart">Opnieuw starten</string>
+    <string name="home_app_management_title">Appbeheer</string>
+    <string name="home_app_management_view_authorized_apps"><![CDATA[Tik om toegestane apps te beheren]]></string>
+    <string name="home_app_management_empty">Apps die de Shizuku-machtiging aanvragen of vermelden, verschijnen hier.</string>
+    <string name="home_automation_title">Tsuyu bedienen met automatiseringsapps</string>
+    <string name="home_automation_description">Apps zoals Tasker en MacroDroid kunnen Tsuyu automatisch starten en stoppen met intents.</string>
+    <string name="home_automation_description_device_restriction">Om de start-intent op dit apparaat te gebruiken, moet je eerst ADB via TCP inschakelen door %1$s vanaf een computer uit te voeren.</string>
+    <string name="home_automation_button_view_intents">Intents tonen</string>
+    <string name="home_automation_bottom_sheet_intents">Intents</string>
+    <string name="home_automation_bottom_sheet_label_action">Actie</string>
+    <string name="home_automation_bottom_sheet_label_package">Pakket</string>
+    <string name="home_automation_bottom_sheet_label_class">Klasse</string>
+    <string name="home_automation_bottom_sheet_label_target">Doel</string>
+    <string name="home_automation_bottom_sheet_label_extras">Extra\'s</string>
+    <string name="home_automation_regenerate_token">Token opnieuw genereren?</string>
+    <string name="home_automation_regenerate_token_message">Je intents moeten opnieuw worden ingesteld met het nieuwe token.</string>
+    <string name="home_stealth_title">Tsuyu verbergen voor andere apps</string>
+    <string name="home_stealth_description">Let op: apps die op Shizuku vertrouwen, werken mogelijk niet meer goed.</string>
     <string name="home_learn_more_title">Ontwikkelaarsgids</string>
-    <string name="home_learn_more_description">Leer hoe je ontwikkelt met Shizuku</string>
-    <!-- Home - Adb permissions limited -->
-    <string name="home_adb_is_limited_title">Je moet een extra stap nemen</string>
-    <string name="home_adb_is_limited_description">De fabrikant van je apparaat heeft ADB-rechten beperkt en apps die Shizuku gebruiken zullen niet goed werken.\n\nMeestal kan deze beperking worden opgeheven door enkele opties in \"Ontwikkelaarsopties\" aan te passen. Lees de hulp voor details over hoe je dit kunt doen.\n\nJe moet Tsuyu mogelijk opnieuw starten voordat de wijziging effect neemt.</string>
-    <!-- Home - Dialogs -->
-    <!-- Application management -->
-    <string name="app_management_dialog_adb_is_limited_title">De toestemming voor adb is beperkt</string>
-    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Het is zeer goed mogelijk dat de fabrikant van je apparaat de toestemming van adb beperkt.<p>Er kan een oplossing voor jouw systeem zijn in <b><a href=\"%1$s\">dit document</a></b>.]]></string>
-    <string name="app_management_item_summary_requires_root">* vereist dat Tsuyu met root wordt
-        uitgevoerd</string>
-    <string name="app_management_toggle_all">Alles (de)selecteren</string>
-    <!-- Terminal -->
-    <string name="home_terminal_title">Gebruik Tsuyu in terminalapps</string>
+    <string name="home_learn_more_description">Leer hoe je apps bouwt met Shizuku</string>
+    <string name="home_adb_is_limited_title">Er is nog een stap nodig</string>
+    <string name="home_adb_is_limited_description">De fabrikant van je apparaat beperkt de adb-machtigingen, waardoor apps die Shizuku gebruiken niet goed werken.\n\nMeestal heft een optie bij \"Ontwikkelaarsopties\" deze beperking op. De help legt uit hoe.\n\nMogelijk moet je Tsuyu daarna opnieuw starten.</string>
+    <string name="home_dialog_reboot_required_title">Herstart vereist</string>
+    <string name="home_dialog_reboot_required_message">Tsuyu heeft een herstart van het apparaat nodig om goed te werken. Start je apparaat opnieuw op.</string>
+    <string name="home_dialog_duplicate_app_detected_title">Dubbele app gevonden</string>
+    <string name="home_dialog_duplicate_app_detected_message">Er is nog een versie van deze app geïnstalleerd. Verwijder alle andere versies en start je apparaat opnieuw op.</string>
+    <string name="home_dialog_button_exit">Afsluiten</string>
+    <string name="app_management_dialog_adb_is_limited_title">adb-machtigingen zijn beperkt</string>
+    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[De fabrikant van je apparaat beperkt waarschijnlijk de adb-machtigingen.<p>Een oplossing voor jouw systeem staat mogelijk in <b><a href="%1$s">dit document</a></b>.]]></string>
+    <string name="app_management_item_summary_requires_root">* vereist dat Tsuyu met root draait</string>
+    <string name="app_management_toggle_all">Alles omschakelen</string>
+    <string name="home_terminal_title">Tsuyu gebruiken in terminal-apps</string>
     <string name="home_terminal_description">Voer shell-opdrachten uit in terminal-apps via Tsuyu</string>
-    <string name="terminal_tutorial_miui">Gebruikers hebben gemeld dat MIUI het Storage Access
-        Framework verstoort, dat door de exportfunctie wordt gebruikt.</string>
-    <string name="terminal_tutorial_miui_2">Als u MIUI gebruikt, moet u het bestand mogelijk uit de
-        map \'assets\' in de APK van Shizuku extraheren.</string>
+    <string name="terminal_tutorial_miui">Gebruikers melden dat MIUI het Storage Access Framework verstoort, dat de export gebruikt.</string>
+    <string name="terminal_tutorial_miui_2">Op MIUI moet je het bestand mogelijk uit de map assets in de Tsuyu-APK halen.</string>
     <string name="terminal_tutorial_1">Exporteer de bestanden naar een nieuwe map.</string>
-    <string name="terminal_tutorial_1_description">Er worden twee bestanden geëxporteerd: %1$s en
-        %2$s. Als de bestanden al in de geselecteerde map staan, worden ze verwijderd.</string>
+    <string name="terminal_tutorial_1_description">Er worden twee bestanden geëxporteerd: %1$s en %2$s. Bestanden met deze namen in de gekozen map worden vervangen.</string>
     <string name="terminal_export_files">Bestanden exporteren</string>
-    <string name="terminal_tutorial_2">Gebruik je terminal-app om de bestanden naar de bijbehorende
-        privébestandenmap te kopiëren.</string>
-    <string name="terminal_tutorial_2_description">Tip: Als de thuismap (~) van je terminal-app zich
-        in de map met privébestanden bevindt, kun je de bestanden daar plaatsen zodat je %1$s kunt
-        uitvoeren zonder het pad te hoeven schrijven.\n\nAnders kun je een alias voor %2$s aanmaken
-        in het configuratiebestand van je terminal-app %3$s.</string>
-    <string name="terminal_tutorial_3">Open een shell met de volgende opdracht:</string>
-    <string name="rish_description"><![CDATA[Met %1$s kun je shell-opdrachten uitvoeren in elke terminal-app.<p>Klik om meer te weten te komen over het gebruik ervan.]]></string>
-    <!-- Stealth -->
-    <!-- Settings -->
+    <string name="terminal_tutorial_2">Kopieer de bestanden met je terminal-app naar de privémap van die app.</string>
+    <string name="terminal_tutorial_2_description">Tip: als de thuismap (~) van je terminal-app in de privémap staat, zet je de bestanden daar om %1$s zonder pad uit te voeren.\n\nMaak anders een alias voor %2$s in het configuratiebestand %3$s van je terminal-app.</string>
+    <string name="terminal_tutorial_3">Open een shell met deze opdracht:</string>
+    <string name="rish_description"><![CDATA[Met %1$s kun je shell-opdrachten uitvoeren in elke terminal-app.<p>Tik voor uitleg over het gebruik.]]></string>
+    <string name="stealth_warning_compatibility">Sommige apps die Shizuku gebruiken, werken mogelijk niet zolang Tsuyu verborgen is, omdat ze controleren of Shizuku is geïnstalleerd.</string>
+    <string name="stealth_warning_compatibility_2">Maak Tsuyu als tijdelijke oplossing een tijdje weer zichtbaar. Dan wordt een tijdelijke app met de oorspronkelijke pakketnaam geïnstalleerd. Verberg Tsuyu daarna weer.</string>
+    <string name="stealth_warning_compatibility_3">Tik op deze kaart om een codefragment voor de ontwikkelaar van de app te kopiëren. Daarmee werkt de controle \"Shizuku geïnstalleerd\" ook als Tsuyu verborgen is.</string>
+    <string name="stealth_warning_detection">Sommige apps kunnen Tsuyu mogelijk nog steeds herkennen, ook als het verborgen is.</string>
+    <string name="stealth_info_reconfigure">Koppel en configureer Tsuyu opnieuw na het installeren van de verborgen versie.</string>
+    <string name="stealth_info_rish">Voor rish: exporteer de bestanden opnieuw na het installeren van de verborgen versie.</string>
+    <string name="stealth_info_intents">Voor intents: gebruik de nieuwe pakketnaam in je intents.</string>
+    <string name="stealth_info_update">De verborgen versie heeft een andere handtekening en kan alleen via de app zelf worden bijgewerkt.</string>
+    <string name="stealth_package_name">Pakketnaam (optioneel)</string>
+    <string name="stealth_package_name_helper_text">Als je dit leeg laat, wordt een willekeurig achtervoegsel aan de pakketnaam toegevoegd.</string>
+    <string name="stealth_error_ends_with_period">De pakketnaam mag niet eindigen op een punt.</string>
+    <string name="stealth_error_invalid_characters">Alleen letters, cijfers en punten zijn toegestaan.</string>
+    <string name="stealth_error_needs_two_segments">De pakketnaam heeft minstens twee delen nodig, gescheiden door een punt.</string>
+    <string name="stealth_error_segment_starts_with_number">Delen mogen niet met een cijfer beginnen.</string>
+    <string name="stealth_choose_folder_message">Kies een map waarin de nieuwe APK wordt opgeslagen.</string>
+    <string name="stealth_uninstall_required">Verwijderen vereist</string>
+    <string name="stealth_uninstall_message">Android vraagt nu of je Tsuyu wilt verwijderen. Installeer daarna de nieuwe kopie.</string>
+    <string name="stealth_uninstall">Verwijderen</string>
+    <string name="stealth_hide">Verbergen</string>
+    <string name="stealth_unhide">Zichtbaar maken</string>
     <string name="settings_title">Instellingen</string>
     <string name="settings_behavior">Gedrag</string>
-    <string name="settings_start_on_boot">Starten bij het opstarten</string>
-    <string name="settings_start_on_boot_summary">Vereist Android 11+ of root</string>
-    <string name="settings_start_on_boot_bug">Dankzij een bug in Android 11-12 onthoudt draadloos
-        foutopsporing geen geautoriseerde netwerken.\n\nU moet het netwerk bij elke herstart opnieuw
-        autoriseren door op \"Toestaan\" te klikken wanneer het autorisatiedialoogvenster
-        verschijnt.</string>
-    <string name="settings_use_system_color">Gebruik systeemthemakleur</string>
-    <string name="settings_watchdog">Bewaker</string>
-    <string name="settings_watchdog_summary">Tsuyu automatisch opnieuw opstarten als het vastloopt</string>
+    <string name="settings_start_on_boot">Starten bij opstarten</string>
+    <string name="settings_start_on_boot_summary">Vereist Android 11 of nieuwer, of root</string>
+    <string name="settings_start_on_boot_bug">Door een bug in Android 11 en 12 vergeet draadloze foutopsporing welke netwerken je hebt toegestaan.\n\nTik na elke herstart op \"Toestaan\" als Android vraagt of foutopsporing op dit netwerk is toegestaan.</string>
+    <string name="settings_use_system_color">Systeemkleuren gebruiken</string>
+    <string name="settings_watchdog">Watchdog</string>
+    <string name="settings_watchdog_summary">Tsuyu automatisch opnieuw starten na een crash</string>
     <string name="settings_tcp_mode">TCP-modus</string>
-    <string name="settings_tcp_mode_summary">"Staat Tsuyu toe om te herstarten zonder Wi-Fi.
-        (Tsuyu moet sinds het herstarten al begonnen zijn)"</string>
-    <string name="settings_tcp_mode_dialog_close_port">"De TCP-poort zal onmiddellijk gesloten
-        worden. Je hebt Wi-Fi nodig om de TCP-modus opnieuw in te schakelen. Doorgaan?"</string>
-    <string name="settings_tcp_mode_closing_port">TCP-poort sluiten...</string>
-    <string name="settings_restart_dialog_title">Opnieuw opstarten vereist</string>
-    <string name="settings_restart_dialog_message">Tsuyu moet opnieuw worden opgestart om deze
-        instelling toe te passen.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wifi is vereist. Tsuyu blijft draaien en wacht op een wifi-verbinding voordat het op de achtergrond opnieuw opstart.</b>]]></string>
+    <string name="settings_tcp_mode_summary">"Hiermee kan Tsuyu zonder wifi opnieuw starten. (Tsuyu moet sinds het opstarten van het apparaat één keer zijn gestart.)"</string>
+    <string name="settings_tcp_mode_dialog_close_port">"De TCP-poort wordt direct gesloten. Om de TCP-modus weer in te schakelen is wifi nodig. Doorgaan?"</string>
+    <string name="settings_tcp_mode_closing_port">TCP-poort sluiten…</string>
+    <string name="settings_restart_dialog_title">Herstart vereist</string>
+    <string name="settings_restart_dialog_message">Tsuyu moet opnieuw starten om deze instelling toe te passen.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wifi is vereist. Tsuyu blijft actief en start op de achtergrond opnieuw zodra er verbinding met wifi is.</b>]]></string>
     <string name="settings_tcp_port">TCP-poort</string>
     <string name="settings_tcp_port_default">Standaard (5555)</string>
-    <string name="settings_tcp_port_hint">Laat leeg om de standaard (5555) te gebruiken</string>
+    <string name="settings_tcp_port_hint">Laat leeg voor de standaard (5555)</string>
+    <string name="settings_keep_wireless_debugging">Draadloze foutopsporing aanhouden</string>
+    <string name="settings_keep_wireless_debugging_summary">Laat draadloze foutopsporing aan nadat Tsuyu is gestart. Eerder gekoppelde computers op hetzelfde netwerk kunnen dan verbinding maken met ADB, dus gebruik dit alleen op vertrouwde netwerken</string>
+    <string name="settings_auto_disable_usb_debugging">USB-foutopsporing automatisch uitschakelen</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Schakel USB-foutopsporing uit wanneer Tsuyu stopt</string>
     <string name="settings_language">Taal</string>
-    <string name="settings_translation_contributors">Vertaalbijdragers</string>
-    <string name="settings_translation">Deelnemen aan vertaling</string>
-    <string name="settings_translation_summary">Help ons %s te vertalen in uw taal</string>
-    <string name="settings_user_interface">Uiterlijk</string>
-    <string name="settings_black_night_theme">Puur zwarte thema</string>
-    <string name="settings_black_night_theme_summary">Gebruik het puur zwarte thema als de
-        nachtmodus is ingeschakeld</string>
-    <string name="settings_support">Ondersteuning</string>
-    <string name="settings_help">Hulp</string>
-    <string name="settings_report_bug">Meld een bug</string>
+    <string name="settings_translation_contributors">Vertalers</string>
+    <string name="settings_user_interface">Weergave</string>
+    <string name="settings_black_night_theme">Zuiver zwart</string>
+    <string name="settings_black_night_theme_summary">Gebruik zuiver zwart in het donkere thema</string>
+    <string name="settings_support">Help en updates</string>
+    <string name="settings_update_stable">Stabiel</string>
+    <string name="settings_update_beta">Bèta</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_report_bug">Een bug melden</string>
     <string name="settings_advanced">Geavanceerd</string>
-    <string name="settings_legacy_pairing">Oude koppeling</string>
-    <string name="settings_legacy_pairing_summary">Voer de koppelcode in via een dialoogvenster in
-        plaats van via een melding</string>
-    <!-- Bug Report Dialog -->
-    <string name="bug_report_dialog_before_reporting">Doe allereerst het volgende:</string>
+    <string name="settings_legacy_pairing">Oude koppelmethode</string>
+    <string name="settings_legacy_pairing_summary">Voer de koppelingscode in via een venster in plaats van een melding</string>
+    <string name="bug_report_dialog_before_reporting">Doe eerst het volgende:</string>
     <string name="bug_report_dialog_update">Controleer of je de ^1 gebruikt.</string>
     <string name="bug_report_dialog_link_update">nieuwste versie</string>
-    <string name="bug_report_dialog_wiki">Lees de ^1 en volg alle relevante stappen voor
-        probleemoplossing.</string>
-    <string name="bug_report_dialog_link_wiki">wiki</string>
-    <string name="bug_report_dialog_issues">Doorzoek alle ^1 meldingen om te zien of jouw bug al is
-        gemeld.</string>
-    <string name="bug_report_dialog_link_issues">bestaande problemen</string>
-    <string name="bug_report_dialog_method">Als je een account hebt, kun je een probleem melden op
-        ^1.</string>
-    <string name="bug_report_dialog_method_2">Anders kunt u een e-mail sturen.</string>
+    <string name="bug_report_dialog_wiki">Lees de ^1 en probeer de stappen die van toepassing zijn.</string>
+    <string name="bug_report_dialog_link_wiki">helppagina</string>
+    <string name="bug_report_dialog_issues">Doorzoek de ^1 om te zien of de bug al is gemeld.</string>
+    <string name="bug_report_dialog_link_issues">bestaande meldingen</string>
+    <string name="bug_report_dialog_method">Als je een account hebt, meld de bug dan op ^1.</string>
+    <string name="bug_report_dialog_method_2">Anders kun je een e-mail sturen.</string>
     <string name="bug_report_dialog_button_email">E-mail</string>
-    <!-- Snackbar -->
     <string name="snackbar_invalid_port">De poort moet tussen 1 en 65535 liggen</string>
-    <string name="snackbar_battery_optimization_home">Batterijoptimalisatie moet uitgeschakeld zijn
-        om bij opstarten/watchdog goed te starten.</string>
-    <string name="snackbar_battery_optimization_settings">Schakel alstublieft batterijoptimalisatie
-        uit om deze functie te gebruiken.</string>
-    <string name="snackbar_action_fix">Repareren</string>
-    <!-- Updates -->
-    <!-- Toast -->
+    <string name="snackbar_battery_optimization_home">Starten bij opstarten en Watchdog vereisen dat batterijoptimalisatie is uitgeschakeld.</string>
+    <string name="snackbar_battery_optimization_settings">Schakel batterijoptimalisatie uit om deze functie te gebruiken.</string>
+    <string name="snackbar_action_fix">Oplossen</string>
+    <string name="snackbar_update_available">Er is een update beschikbaar</string>
+    <string name="snackbar_action_update">Bijwerken</string>
+    <string name="check_for_updates">Controleren op updates</string>
+    <string name="update_latest_installed">De nieuwste versie is al geïnstalleerd</string>
+    <string name="update_check_failed">Kan niet controleren op updates</string>
+    <string name="update_downloading">Update downloaden…</string>
+    <string name="update_download_failed">Kan de update niet downloaden</string>
+    <string name="update_success">Update geïnstalleerd</string>
+    <string name="update_failed">Update mislukt</string>
     <string name="toast_no_email_app">Geen e-mailapp gevonden</string>
-    <string name="toast_shizuku_already_starting">Tsuyu begint al op de achtergrond</string>
-    <!-- Dark Mode Setting Override -->
+    <string name="toast_shizuku_already_starting">Tsuyu wordt al op de achtergrond gestart</string>
+    <string name="toast_accessibility_tv_only">Deze service is alleen bedoeld voor tv\'s</string>
+    <string name="toast_pairing_timeout">Time-out bij koppelen</string>
     <string name="dark_theme">Thema</string>
     <string name="dark_theme_off">Altijd licht</string>
     <string name="dark_theme_on">Altijd donker</string>
-    <!-- About -->
+    <string name="follow_system">Systeem volgen</string>
     <string name="action_about">Over</string>
     <string name="about_dialog_button_close">Sluiten</string>
     <string name="about_view_source_code"><![CDATA[Bekijk de broncode op %s]]></string>
-    <!-- Start/Stop -->
-    <string name="action_stop">Stop Tsuyu</string>
-    <string name="dialog_stop_message">De Tsuyu-service zal stopgezet worden.</string>
-    <!-- Notification -->
-    <string name="notification_channel_service_status">Startstatus van de service</string>
-    <string name="notification_service_starting">De Tsuyu-service is aan het starten…</string>
-    <string name="notification_service_start_failed">Start Tsuyu-service faalde.</string>
-    <string name="notification_service_start_no_root">Niet geslaagd om root-toestemming aan te
-        vragen.</string>
-    <string name="notification_working">Werkend…</string>
-    <string name="notification_channel_adb_pairing">Draadloos debugging-koppeling</string>
-    <string name="notification_adb_pairing_input_paring_code">Voer de koppelingscode in</string>
-    <string name="notification_adb_pairing_searching_for_service_title">Zoeken naar koppelingsdienst</string>
-    <string name="notification_adb_pairing_service_found_title">Koppelingsdienst gevonden</string>
-    <string name="notification_adb_pairing_stop_searching">Stop met zoeken</string>
-    <string name="notification_adb_pairing_working_title">Pairing in uitvoering</string>
-    <string name="notification_adb_pairing_succeed_title">Succesvolle combinatie</string>
-    <string name="notification_adb_pairing_succeed_text">Je kunt nu de Tsuyu-service starten.</string>
-    <string name="notification_adb_pairing_failed_title">Koppeling mislukte</string>
-    <string name="notification_adb_pairing_retry">Opnieuw</string>
-    <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">toegang tot Tsuyu</string>
-    <string name="permission_description">Laat de app Tsuyu gebruiken.</string>
-    <string name="permission_warning_template"><![CDATA[<b>%1$s</b> toestaan tot %2$s?]]></string>
+    <string name="buy_me_a_coffee">Trakteer me op een kop koffie</string>
+     <string name="start">Starten</string>
+     <string name="stop">Stoppen</string>
+    <string name="action_stop">Tsuyu stoppen</string>
+    <string name="dialog_stop_message">Tsuyu wordt gestopt.</string>
+    <string name="notification_channel_service_status">Startstatus</string>
+    <string name="notification_service_starting">Tsuyu wordt gestart…</string>
+    <string name="notification_service_start_failed">Tsuyu kan niet starten.</string>
+    <string name="notification_service_start_no_root">Rootrechten zijn niet verleend.</string>
+    <string name="notification_working">Bezig…</string>
+    <string name="notification_channel_adb_pairing">Koppelen voor draadloze foutopsporing</string>
+    <string name="notification_adb_pairing_input_paring_code">Koppelingscode invoeren</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Zoeken naar koppelservice</string>
+    <string name="notification_adb_pairing_service_found_title">Koppelservice gevonden</string>
+    <string name="notification_adb_pairing_stop_searching">Zoeken stoppen</string>
+    <string name="notification_adb_pairing_working_title">Bezig met koppelen</string>
+    <string name="notification_adb_pairing_succeed_title">Koppelen voltooid</string>
+    <string name="notification_adb_pairing_succeed_text">Je kunt Tsuyu nu starten.</string>
+    <string name="notification_adb_pairing_failed_title">Koppelen mislukt</string>
+    <string name="notification_adb_pairing_retry">Opnieuw proberen</string>
+    <string name="notification_auth_missing_title">Token vereist</string>
+    <string name="notification_auth_missing_message">Voeg de extra \"auth\" toe aan je intent. Je token vind je door in de app op \"Intents tonen\" te tikken.</string>
+    <string name="notification_auth_invalid_title">Ongeldig token</string>
+    <string name="notification_auth_invalid_message">Controleer of het token in je intent overeenkomt met het token onder \"Intents tonen\" in de app.</string>
+    <string name="permission_label">toegang krijgen tot Tsuyu</string>
+    <string name="permission_description">Sta toe dat de app Tsuyu gebruikt.</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b> toestaan om %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Altijd toestaan</string>
     <string name="grant_dialog_button_deny">"Weigeren"</string>
-    <!-- Starter -->
-    <string name="starter">Starter</string>
-    <string name="start_with_root_failed">Kan de service niet starten omdat root-rechten niet worden
-        verleend of dit apparaat niet geroot is.</string>
-    <!-- WADB Starter -->
-    <string name="wadb_notification_title">Tsuyu starten…</string>
-    <string name="wadb_notification_wifi_required">Wacht op Wi-Fi-verbinding voordat ik verder ga</string>
-    <string name="wadb_notification_retry">Wachten op een nieuwe poging</string>
-    <string name="wadb_error_title">Fout bij het opstarten bij het opstarten</string>
-    <string name="wadb_error_notify_dev">Klik om de ontwikkelaar te informeren.</string>
-    <string name="wadb_permission_error_notification_title">Toestemmingsfout</string>
-    <string name="wadb_permission_error_notification_content">Shizuku heeft WRITE_SECURE_SETTINGS
-        nodig om bij het opstarten te starten. Klik om te leren hoe je het kunt toestaan.</string>
-    <string name="wadb_notification_channel">ADB automatische start service</string>
-    <!-- Watchdog -->
-    <string name="watchdog_running">Watchdog loopt</string>
+    <string name="start_with_root_failed">Starten mislukt: er zijn geen rootrechten verleend, of dit apparaat is niet geroot.</string>
+    <string name="wadb_notification_title">Tsuyu wordt gestart…</string>
+    <string name="wadb_notification_wifi_required">Wachten op wifi</string>
+    <string name="wadb_notification_retry">Wachten op de volgende poging</string>
+    <string name="wadb_error_title">Starten bij opstarten mislukt</string>
+    <string name="wadb_error_notify_dev">Tik om dit aan de ontwikkelaar te melden.</string>
+    <string name="wadb_permission_error_notification_title">Machtiging ontbreekt</string>
+    <string name="wadb_permission_error_notification_content">Starten bij opstarten vereist de machtiging WRITE_SECURE_SETTINGS. Tik om te zien hoe je die verleent.</string>
+    <string name="wadb_notification_channel">Automatisch starten via ADB</string>
+    <string name="watchdog_running">Watchdog is actief</string>
     <string name="watchdog_turn_off">Uitschakelen</string>
-    <string name="watchdog_shizuku_crashed_title">Tsuyu is onlangs neergestort</string>
-    <string name="watchdog_shizuku_crashed_text">De waakhond startte de service opnieuw. Klik om te
-        leren over mogelijke oplossingen om toekomstige crashes te voorkomen.</string>
-    <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Zet meldingen uit</string>
-    <!-- Misc -->
-    <string name="dialog_cannot_open_browser_title">Kan de browser niet starten</string>
-    <string name="toast_copied_to_clipboard">Gekopieerd naar het klembord</string>
-    <string name="accessibility_service_description">Biedt koppelingsondersteuning voor apparaten
-        (bijv. tv\'s met Android 14+) waar meldingen of de gesplitste schermweergave niet kunnen
-        worden gebruikt.\n\nStelt Shizuku in staat om de koppelingscode uit het draadloze
-        foutopsporingskoppelingsscherm te halen. Het schakelt zichzelf uit zodra de koppelingscode
-        is gevonden.</string>
-    <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s ondersteunt de moderne Shizuku niet</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[De oude versie van Shizuku is sinds maart 2019 buiten gebruik gesteld. Ook werkt de oude versie niet op nieuwere Android-systemen.<p>Vraag alsjeblieft aan de ontwikkelaar van <b>%1$s</b> om het te updaten.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s vraagt om de oude versie van Shizuku</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> heeft moderne Shizuku-ondersteuning, maar vraagt om de oude versie van Shizuku. Dit kan komen doordat Tsuyu niet draait, check alsjeblieft in de Tsuyu-app.<p>De oude versie van Shizuku is sinds maart 2019 buiten gebruik gesteld.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">Open Shizuku</string>
-    <string name="wadb_notification_attempt_now">Probeer nu</string>
+    <string name="watchdog_shizuku_crashed_title">Tsuyu is gecrasht</string>
+    <string name="watchdog_shizuku_crashed_text">Watchdog heeft Tsuyu opnieuw gestart. Tik om te zien hoe je verdere crashes voorkomt.</string>
+    <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Waarschuwingen uitschakelen</string>
+    <string name="success">Gelukt</string>
+    <string name="error">Fout</string>
+    <string name="off">Uit</string>
+    <string name="choose_folder">Map kiezen</string>
+    <string name="dialog_cannot_open_browser_title">Kan de browser niet openen</string>
+    <string name="toast_copied_to_clipboard">Gekopieerd naar klembord</string>
+    <string name="accessibility_service_description">Helpt bij het koppelen op apparaten waar meldingen of gesplitst scherm niet beschikbaar zijn, zoals tv\'s met Android 14 of nieuwer.\n\nTsuyu gebruikt dit om de koppelingscode van het scherm voor draadloze foutopsporing te lezen. De service schakelt zichzelf uit zodra de code is gevonden.</string>
+    <string name="dialog_legacy_not_support_title">%1$s ondersteunt de huidige Shizuku niet</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Oudere Shizuku-versies worden sinds maart 2019 niet meer ondersteund en werken niet op nieuwere Android-versies.<p>Vraag de ontwikkelaar van <b>%1$s</b> om een update.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s vraagt de oude Shizuku aan</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> ondersteunt de huidige Shizuku, maar vraagt de oude aan. Tsuyu is waarschijnlijk niet actief, controleer dit in de app.<p>Oudere Shizuku-versies worden sinds maart 2019 niet meer ondersteund.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Tsuyu openen</string>
+    <string name="wadb_notification_attempt_now">Nu proberen</string>
+    <string name="tab_status">Status</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_log">Log</string>
+    <string name="tab_tools">Hulpmiddelen</string>
+    <string name="home_status_badge_on">Actief</string>
+    <string name="home_status_badge_off">Uit</string>
+    <string name="home_status_stopped_summary">Apps die Tsuyu gebruiken, werken alleen zolang het actief is.</string>
+    <string name="home_status_boot_started">Automatisch gestart bij opstarten, %1$s</string>
+    <string name="home_method_wireless">via draadloze foutopsporing</string>
+    <string name="home_method_root">via root</string>
+    <string name="home_method_computer">via een computer</string>
+    <string name="home_button_start">Starten</string>
+    <string name="home_button_restart">Opnieuw starten</string>
+    <string name="action_stop_short">Stoppen</string>
+    <string name="home_setup_title">Tsuyu instellen</string>
+    <string name="home_setup_summary">Slechts één keer nodig.</string>
+    <string name="home_setup_dev_options">Ontwikkelaarsopties inschakelen</string>
+    <string name="home_setup_dev_options_summary">Tik bij Over de telefoon zeven keer op Buildnummer.</string>
+    <string name="home_setup_dev_options_done">Ontwikkelaarsopties zijn ingeschakeld</string>
+    <string name="home_setup_pair">Koppelen met dit apparaat</string>
+    <string name="home_setup_pair_summary">Voer de koppelingscode van draadloze foutopsporing in via de melding.</string>
+    <string name="home_setup_start">Tsuyu starten</string>
+    <string name="home_setup_start_summary">Tik hierboven op Starten.</string>
+    <string name="home_check_title">Klaar om te starten</string>
+    <string name="home_check_root">Roottoegang is beschikbaar</string>
+    <string name="home_check_dev_options_off">Ontwikkelaarsopties zijn uitgeschakeld</string>
+    <string name="home_check_wifi">Verbonden met wifi</string>
+    <string name="home_check_no_wifi">Niet verbonden met wifi</string>
+    <string name="home_check_no_wifi_summary">Draadloze foutopsporing heeft een wifi-netwerk nodig.</string>
+    <string name="home_check_last_start_ok">Laatste automatische start gelukt, %1$s</string>
+    <string name="home_check_last_start_failed">Laatste automatische start mislukt, %1$s</string>
+    <string name="home_check_last_start_waiting">Automatisch starten wacht op wifi</string>
+    <string name="button_open">Openen</string>
+    <string name="button_pair">Koppelen</string>
+    <string name="button_command">Opdracht</string>
+    <string name="home_other_title">Andere manieren om te starten</string>
+    <string name="home_other_root">Starten met root</string>
+    <string name="home_other_wireless">Starten via draadloze foutopsporing</string>
+    <string name="home_other_pair">Koppelen voor draadloze foutopsporing</string>
+    <string name="home_other_computer">Starten vanaf een computer</string>
+    <string name="home_other_computer_summary">Voer één adb-opdracht uit.</string>
+    <string name="home_other_guide">Stapsgewijze handleiding</string>
+    <string name="home_apps_summary">%1$d van %2$d toegestaan</string>
+    <string name="home_apps_empty">Nog geen app heeft Tsuyu aangevraagd.</string>
+    <string name="home_apps_allow_all">Alles inschakelen</string>
+    <string name="home_apps_revoke_all">Alles uitschakelen</string>
+    <string name="home_apps_allowed">Toegestaan</string>
+    <string name="home_apps_wants_access">Wil toegang</string>
+    <string name="activity_log_title">Activiteit</string>
+    <string name="activity_log_empty">Nog niets vastgelegd.</string>
+    <string name="activity_log_off">Vastleggen staat uit. Schakel het in bij Instellingen.</string>
+    <string name="activity_log_clear">Wissen</string>
+    <string name="log_service_stopped">Tsuyu gestopt</string>
+    <string name="log_service_crashed">Tsuyu is onverwacht gestopt</string>
+    <string name="log_request_allowed">%1$s: verzoek toegestaan</string>
+    <string name="log_request_denied">%1$s: verzoek geweigerd</string>
+    <string name="log_access_granted">%1$s: toegang toegestaan</string>
+    <string name="log_access_revoked">%1$s: toegang ingetrokken</string>
+    <string name="settings_log">Log</string>
+    <string name="settings_activity_log">Gebeurtenissen vastleggen</string>
+    <string name="settings_activity_log_summary">Starts, stops en toegang voor het tabblad Log</string>
+    <string name="activity_log_filter_all">Alles</string>
+    <string name="activity_log_filter_service">Service</string>
+    <string name="activity_log_filter_boot">Opstarten</string>
+    <string name="activity_log_filter_apps">Apps</string>
+    <string name="activity_log_filter_empty">Niets vastgelegd in deze categorie.</string>
+    <string name="log_service_started_via">Tsuyu gestart via %1$s</string>
+    <string name="log_watchdog_restart">Watchdog start Tsuyu opnieuw</string>
+    <string name="log_paired">Gekoppeld met draadloze foutopsporing</string>
+    <string name="log_pairing_failed">Koppelen mislukt: %1$s</string>
+    <string name="log_app_updated">Tsuyu bijgewerkt naar %1$s</string>
+    <string name="boot_log_boot">Apparaat opgestart</string>
+    <string name="boot_log_attempt">Starten bij opstarten: poging %1$s</string>
+    <string name="boot_log_waiting_wifi">Starten bij opstarten: wachten op wifi</string>
+    <string name="boot_log_port">Starten bij opstarten: draadloze foutopsporing gevonden op poort %1$s</string>
+    <string name="boot_log_started">Tsuyu gestart</string>
+    <string name="boot_log_failed">Starten bij opstarten mislukt: %1$s</string>
+    <string name="settings_update_background">Op de achtergrond zoeken</string>
+    <string name="settings_update_background_summary">Regelmatig op updates controleren, ook als Tsuyu gesloten is</string>
+    <string name="settings_update_interval">Interval</string>
+    <string name="update_interval_6h">Elke 6 uur</string>
+    <string name="update_interval_12h">Elke 12 uur</string>
+    <string name="update_interval_daily">Dagelijks</string>
+    <string name="update_interval_weekly">Wekelijks</string>
+    <string name="update_interval_custom">Aangepast</string>
+    <string name="update_interval_custom_title">Interval in uren</string>
+    <plurals name="update_interval_hours">
+        <item quantity="one">Elk uur</item>
+        <item quantity="other">Elke %1$d uur</item>
+    </plurals>
+    <string name="settings_update_auto_install">Updates automatisch installeren</string>
+    <string name="settings_update_auto_install_summary">Installeer zonder te vragen waar Android dit toestaat (Android 12 en nieuwer). Anders verschijnt er een melding.</string>
+    <string name="notification_channel_updates">Updates</string>
+    <string name="notification_update_title">Tsuyu %1$s is beschikbaar</string>
+    <string name="notification_update_text">Tik om te installeren</string>
+    <string name="log_update_found">Update %1$s gevonden</string>
+    <string name="log_update_failed">Automatisch bijwerken mislukt: %1$s</string>
 </resources>
