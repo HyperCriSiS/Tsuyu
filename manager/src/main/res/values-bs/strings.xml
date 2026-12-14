@@ -357,4 +357,11 @@
     <string name="settings_confirm_grants_summary">Traži biometriju ili zaključavanje ekrana prije nego što aplikacija dobije pristup</string>
     <string name="settings_announce_state">Objavi promjene stanja</string>
     <string name="settings_announce_state_summary">Šalji broadcast %1$s s dodatkom \"state\" (running, stopped, crashed) aplikacijama za automatizaciju</string>
+    <string name="home_check_death_usb_debugging">Zaustavljeno nakon isključivanja USB otklanjanja grešaka</string>
+    <string name="home_check_death_usb_changed">Zaustavljeno nakon promjene USB veze</string>
+    <string name="home_check_death_screen_off">Zaustavljeno nakon isključivanja ekrana</string>
+    <string name="home_check_death_fix_usb_config">U opcijama za programere postavite Zadanu USB konfiguraciju na Bez prijenosa podataka.</string>
+    <string name="home_check_death_fix_samsung">U Postavkama, pod Sigurnost i privatnost, isključite Automatsko blokiranje.</string>
+    <string name="home_check_death_fix_xiaomi">U opcijama za programere uključite USB otklanjanje grešaka (Sigurnosne postavke).</string>
+    <string name="home_check_death_fix_screen_off">U postavkama Tsuyu uključite „%1$s“ i isključite optimizaciju baterije za Tsuyu.</string>
 </resources>

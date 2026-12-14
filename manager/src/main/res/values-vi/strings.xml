@@ -355,4 +355,11 @@
     <string name="settings_confirm_grants_summary">Yêu cầu sinh trắc học hoặc khóa màn hình trước khi ứng dụng được cấp quyền truy cập</string>
     <string name="settings_announce_state">Thông báo thay đổi trạng thái</string>
     <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed) đến các ứng dụng tự động hóa</string>
+    <string name="home_check_death_usb_debugging">Đã dừng sau khi gỡ lỗi USB bị tắt</string>
+    <string name="home_check_death_usb_changed">Đã dừng sau khi kết nối USB thay đổi</string>
+    <string name="home_check_death_screen_off">Đã dừng sau khi màn hình tắt</string>
+    <string name="home_check_death_fix_usb_config">Trong Tùy chọn nhà phát triển, đặt Cấu hình USB mặc định thành Không truyền dữ liệu.</string>
+    <string name="home_check_death_fix_samsung">Trong Cài đặt, ở mục Bảo mật và quyền riêng tư, hãy tắt Trình chặn tự động.</string>
+    <string name="home_check_death_fix_xiaomi">Trong Tùy chọn nhà phát triển, bật Gỡ lỗi USB (Cài đặt bảo mật).</string>
+    <string name="home_check_death_fix_screen_off">Trong cài đặt Tsuyu, hãy bật “%1$s” và tắt tối ưu hóa pin cho Tsuyu.</string>
 </resources>

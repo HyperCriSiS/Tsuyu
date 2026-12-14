@@ -356,4 +356,11 @@
     <string name="settings_confirm_grants_summary">ბიომეტრიის ან ეკრანის დაბლოკვის მოთხოვნა, სანამ აპი წვდომას მიიღებს</string>
     <string name="settings_announce_state">მდგომარეობის ცვლილებების გამოცხადება</string>
     <string name="settings_announce_state_summary">ავტომატიზაციის აპებისთვის %1$s მაუწყებლობის გაგზავნა დამატებითი მნიშვნელობით \"state\" (running, stopped, crashed)</string>
+    <string name="home_check_death_usb_debugging">გაჩერდა USB გამართვის გამორთვის შემდეგ</string>
+    <string name="home_check_death_usb_changed">გაჩერდა USB კავშირის ცვლილების შემდეგ</string>
+    <string name="home_check_death_screen_off">გაჩერდა ეკრანის გამორთვის შემდეგ</string>
+    <string name="home_check_death_fix_usb_config">დეველოპერის პარამეტრებში USB-ის ნაგულისხმევი კონფიგურაცია დააყენეთ მნიშვნელობაზე მონაცემთა გადაცემის გარეშე.</string>
+    <string name="home_check_death_fix_samsung">პარამეტრებში, განყოფილებაში უსაფრთხოება და კონფიდენციალურობა, გამორთეთ ავტომატური ბლოკირება.</string>
+    <string name="home_check_death_fix_xiaomi">დეველოპერის პარამეტრებში ჩართეთ USB გამართვა (უსაფრთხოების პარამეტრები).</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu-ს პარამეტრებში ჩართეთ „%1$s“ და გამორთეთ ბატარეის ოპტიმიზაცია Tsuyu-სთვის.</string>
 </resources>

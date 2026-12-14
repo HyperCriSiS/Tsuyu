@@ -356,4 +356,11 @@
     <string name="settings_confirm_grants_summary">Eskatu biometria edo pantailaren blokeoa aplikazio batek sarbidea lortu aurretik</string>
     <string name="settings_announce_state">Iragarri egoera-aldaketak</string>
     <string name="settings_announce_state_summary">Bidali %1$s igorpena \"state\" gehigarriarekin (running, stopped, crashed) automatizazio-aplikazioei</string>
+    <string name="home_check_death_usb_debugging">Gelditu egin da USB bidezko arazketa desaktibatu ondoren</string>
+    <string name="home_check_death_usb_changed">Gelditu egin da USB konexioa aldatu ondoren</string>
+    <string name="home_check_death_screen_off">Gelditu egin da pantaila itzali ondoren</string>
+    <string name="home_check_death_fix_usb_config">Garatzaileentzako aukeretan, ezarri USB konfigurazio lehenetsia Datu-transferentziarik ez gisa.</string>
+    <string name="home_check_death_fix_samsung">Ezarpenetan, Segurtasuna eta pribatutasuna atalean, desaktibatu Blokeatze automatikoa.</string>
+    <string name="home_check_death_fix_xiaomi">Garatzaileentzako aukeretan, aktibatu USB bidezko arazketa (Segurtasun-ezarpenak).</string>
+    <string name="home_check_death_fix_screen_off">Tsuyuren ezarpenetan, aktibatu \"%1$s\" eta desaktibatu Tsuyuren bateria-optimizazioa.</string>
 </resources>

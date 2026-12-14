@@ -358,4 +358,11 @@
     <string name="settings_confirm_grants_summary">Pred udelením prístupu aplikácii vyžadovať biometriu alebo zámku obrazovky</string>
     <string name="settings_announce_state">Oznamovať zmeny stavu</string>
     <string name="settings_announce_state_summary">Odosielať aplikáciám na automatizáciu broadcast %1$s s extra \"state\" (running, stopped, crashed)</string>
+    <string name="home_check_death_usb_debugging">Zastavené po vypnutí ladenia cez USB</string>
+    <string name="home_check_death_usb_changed">Zastavené po zmene pripojenia USB</string>
+    <string name="home_check_death_screen_off">Zastavené po vypnutí obrazovky</string>
+    <string name="home_check_death_fix_usb_config">V Možnostiach pre vývojárov nastavte Predvolenú konfiguráciu USB na Žiadny prenos dát.</string>
+    <string name="home_check_death_fix_samsung">V Nastaveniach v časti Zabezpečenie a súkromie vypnite Automatické blokovanie.</string>
+    <string name="home_check_death_fix_xiaomi">V Možnostiach pre vývojárov zapnite Ladenie cez USB (Nastavenia zabezpečenia).</string>
+    <string name="home_check_death_fix_screen_off">V nastaveniach Tsuyu zapnite „%1$s“ a vypnite optimalizáciu batérie pre Tsuyu.</string>
 </resources>

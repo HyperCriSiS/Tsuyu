@@ -355,4 +355,11 @@
     <string name="settings_confirm_grants_summary">앱에 액세스를 허용하기 전에 생체 인식 또는 화면 잠금을 요청합니다</string>
     <string name="settings_announce_state">상태 변경 알림</string>
     <string name="settings_announce_state_summary">자동화 앱에 \"state\" 엑스트라(running, stopped, crashed)가 포함된 브로드캐스트 %1$s을(를) 보냅니다</string>
+    <string name="home_check_death_usb_debugging">USB 디버깅이 꺼진 후 중지됨</string>
+    <string name="home_check_death_usb_changed">USB 연결이 바뀐 후 중지됨</string>
+    <string name="home_check_death_screen_off">화면이 꺼진 후 중지됨</string>
+    <string name="home_check_death_fix_usb_config">개발자 옵션에서 기본 USB 설정을 데이터 전송 안함으로 설정하세요.</string>
+    <string name="home_check_death_fix_samsung">설정의 보안 및 개인정보 보호에서 보안 위험 자동 차단을 끄세요.</string>
+    <string name="home_check_death_fix_xiaomi">개발자 옵션에서 USB 디버깅(보안 설정)을 켜세요.</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu 설정에서 \"%1$s\"을(를) 켜고 Tsuyu의 배터리 최적화를 끄세요.</string>
 </resources>

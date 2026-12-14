@@ -357,4 +357,11 @@
     <string name="settings_confirm_grants_summary">Pidir la biometría o\'l bloquéu de pantalla enantes de qu\'una aplicación tenga accesu</string>
     <string name="settings_announce_state">Anunciar los cambeos d\'estáu</string>
     <string name="settings_announce_state_summary">Unviar la emisión %1$s col extra \"state\" (running, stopped, crashed) a les aplicaciones d\'automatización</string>
+    <string name="home_check_death_usb_debugging">Paró dempués de desactivase la depuración USB</string>
+    <string name="home_check_death_usb_changed">Paró dempués de camudar la conexón USB</string>
+    <string name="home_check_death_screen_off">Paró dempués d\'apagase la pantalla</string>
+    <string name="home_check_death_fix_usb_config">Nes opciones de desendolcador, configura Configuración USB predeterminada como Ensin tresferencia de datos.</string>
+    <string name="home_check_death_fix_samsung">N\'Axustes, en Seguranza y privacidá, desactiva\'l Bloquéu automáticu.</string>
+    <string name="home_check_death_fix_xiaomi">Nes opciones de desendolcador, activa Depuración USB (Axustes de seguranza).</string>
+    <string name="home_check_death_fix_screen_off">Nos axustes de Tsuyu, activa \"%1$s\" y desactiva la optimización de batería pa Tsuyu.</string>
 </resources>

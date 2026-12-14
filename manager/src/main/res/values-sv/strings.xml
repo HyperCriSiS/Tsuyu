@@ -356,4 +356,11 @@
     <string name="settings_confirm_grants_summary">Be om biometri eller skärmlåset innan en app får åtkomst</string>
     <string name="settings_announce_state">Meddela tillståndsändringar</string>
     <string name="settings_announce_state_summary">Skicka sändningen %1$s med extravärdet \"state\" (running, stopped, crashed) till automatiseringsappar</string>
+    <string name="home_check_death_usb_debugging">Stoppades efter att USB-felsökning stängdes av</string>
+    <string name="home_check_death_usb_changed">Stoppades efter att USB-anslutningen ändrades</string>
+    <string name="home_check_death_screen_off">Stoppades efter att skärmen stängdes av</string>
+    <string name="home_check_death_fix_usb_config">Ställ in Standardkonfiguration för USB på Ingen dataöverföring under Utvecklaralternativ.</string>
+    <string name="home_check_death_fix_samsung">Stäng av Automatisk blockering i Inställningar under Säkerhet och integritet.</string>
+    <string name="home_check_death_fix_xiaomi">Aktivera USB-felsökning (Säkerhetsinställningar) under Utvecklaralternativ.</string>
+    <string name="home_check_death_fix_screen_off">Aktivera ”%1$s” i Tsuyus inställningar och stäng av batterioptimering för Tsuyu.</string>
 </resources>

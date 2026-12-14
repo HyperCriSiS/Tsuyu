@@ -357,4 +357,11 @@
     <string name="settings_confirm_grants_summary">Demander la biométrie ou le verrouillage de l\'écran avant qu\'une application obtienne l\'accès</string>
     <string name="settings_announce_state">Annoncer les changements d\'état</string>
     <string name="settings_announce_state_summary">Envoyer la diffusion %1$s avec l\'extra \"state\" (running, stopped, crashed) aux applications d\'automatisation</string>
+    <string name="home_check_death_usb_debugging">Arrêté après la désactivation du débogage USB</string>
+    <string name="home_check_death_usb_changed">Arrêté après un changement de la connexion USB</string>
+    <string name="home_check_death_screen_off">Arrêté après l\'extinction de l\'écran</string>
+    <string name="home_check_death_fix_usb_config">Dans les options pour les développeurs, réglez Configuration USB par défaut sur Aucun transfert de données.</string>
+    <string name="home_check_death_fix_samsung">Dans Paramètres, sous Sécurité et confidentialité, désactivez le Blocage automatique.</string>
+    <string name="home_check_death_fix_xiaomi">Dans les options pour les développeurs, activez Débogage USB (Paramètres de sécurité).</string>
+    <string name="home_check_death_fix_screen_off">Dans les paramètres de Tsuyu, activez « %1$s » et désactivez l\'optimisation de la batterie pour Tsuyu.</string>
 </resources>

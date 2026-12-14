@@ -355,4 +355,11 @@
     <string name="settings_confirm_grants_summary">Minta biometrik atau kunci skrin sebelum apl mendapat akses</string>
     <string name="settings_announce_state">Umumkan perubahan keadaan</string>
     <string name="settings_announce_state_summary">Hantar siaran %1$s dengan tambahan \"state\" (running, stopped, crashed) kepada apl automasi</string>
+    <string name="home_check_death_usb_debugging">Berhenti selepas Penyahpepijatan USB dimatikan</string>
+    <string name="home_check_death_usb_changed">Berhenti selepas sambungan USB berubah</string>
+    <string name="home_check_death_screen_off">Berhenti selepas skrin dimatikan</string>
+    <string name="home_check_death_fix_usb_config">Dalam Pilihan pembangun, tetapkan Konfigurasi USB lalai kepada Tiada pemindahan data.</string>
+    <string name="home_check_death_fix_samsung">Dalam Tetapan, di bawah Keselamatan dan privasi, matikan Penyekat Auto.</string>
+    <string name="home_check_death_fix_xiaomi">Dalam Pilihan pembangun, hidupkan Penyahpepijatan USB (Tetapan keselamatan).</string>
+    <string name="home_check_death_fix_screen_off">Dalam tetapan Tsuyu, hidupkan \"%1$s\" dan matikan pengoptimuman bateri untuk Tsuyu.</string>
 </resources>

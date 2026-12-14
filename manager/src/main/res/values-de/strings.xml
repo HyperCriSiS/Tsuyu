@@ -356,4 +356,11 @@
     <string name="settings_confirm_grants_summary">Biometrie oder Displaysperre abfragen, bevor eine App Zugriff erhält</string>
     <string name="settings_announce_state">Statusänderungen melden</string>
     <string name="settings_announce_state_summary">Broadcast %1$s mit dem Extra \"state\" (running, stopped, crashed) an Automatisierungs-Apps senden</string>
+    <string name="home_check_death_usb_debugging">Gestoppt, nachdem USB-Debugging ausgeschaltet wurde</string>
+    <string name="home_check_death_usb_changed">Gestoppt, nachdem sich die USB-Verbindung geändert hat</string>
+    <string name="home_check_death_screen_off">Gestoppt, nachdem das Display ausgegangen ist</string>
+    <string name="home_check_death_fix_usb_config">In den Entwickleroptionen die Standard-USB-Konfiguration auf Keine Datenübertragung stellen.</string>
+    <string name="home_check_death_fix_samsung">In den Einstellungen unter Sicherheit und Datenschutz den Auto-Blocker ausschalten.</string>
+    <string name="home_check_death_fix_xiaomi">In den Entwickleroptionen USB-Debugging (Sicherheitseinstellungen) einschalten.</string>
+    <string name="home_check_death_fix_screen_off">In den Tsuyu-Einstellungen „%1$s“ einschalten und die Akkuoptimierung für Tsuyu ausschalten.</string>
 </resources>

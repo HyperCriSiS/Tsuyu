@@ -347,6 +347,13 @@
     <string name="button_allow">Allow</string>
     <string name="home_check_local_network">Local network access is off</string>
     <string name="home_check_local_network_summary">Without it, Android asks for confirmation each time Tsuyu starts after a reboot.</string>
+    <string name="home_check_death_usb_debugging">Stopped after USB debugging was turned off</string>
+    <string name="home_check_death_usb_changed">Stopped after the USB connection changed</string>
+    <string name="home_check_death_screen_off">Stopped after the screen turned off</string>
+    <string name="home_check_death_fix_usb_config">In Developer options, set Default USB configuration to No data transfer.</string>
+    <string name="home_check_death_fix_samsung">In Settings, under Security and privacy, turn off Auto Blocker.</string>
+    <string name="home_check_death_fix_xiaomi">In Developer options, turn on USB debugging (Security settings).</string>
+    <string name="home_check_death_fix_screen_off">In Tsuyu settings, turn on \"%1$s\" and turn off battery optimization for Tsuyu.</string>
     <string name="button_pair">Pair</string>
     <string name="button_command">Command</string>
     <string name="home_other_title">Other ways to start</string>

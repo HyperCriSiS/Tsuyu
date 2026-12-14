@@ -356,4 +356,11 @@
     <string name="settings_confirm_grants_summary">Pyydä biometristä tunnistusta tai näytön lukitusta ennen kuin sovellus saa käyttöoikeuden</string>
     <string name="settings_announce_state">Ilmoita tilan muutoksista</string>
     <string name="settings_announce_state_summary">Lähetä automaatiosovelluksille lähetys %1$s, jossa on lisätieto \"state\" (running, stopped, crashed)</string>
+    <string name="home_check_death_usb_debugging">Pysähtyi, kun USB-vianetsintä poistettiin käytöstä</string>
+    <string name="home_check_death_usb_changed">Pysähtyi, kun USB-yhteys muuttui</string>
+    <string name="home_check_death_screen_off">Pysähtyi, kun näyttö sammui</string>
+    <string name="home_check_death_fix_usb_config">Valitse Kehittäjäasetuksissa USB-oletusmääritykseksi Ei datansiirtoa.</string>
+    <string name="home_check_death_fix_samsung">Poista Automaattinen esto käytöstä Asetusten kohdassa Turvallisuus ja yksityisyys.</string>
+    <string name="home_check_death_fix_xiaomi">Ota Kehittäjäasetuksissa käyttöön USB-vianetsintä (Suojausasetukset).</string>
+    <string name="home_check_death_fix_screen_off">Ota Tsuyun asetuksissa käyttöön \"%1$s\" ja poista akun optimointi käytöstä Tsuyulta.</string>
 </resources>

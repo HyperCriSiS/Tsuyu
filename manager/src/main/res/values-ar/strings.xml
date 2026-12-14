@@ -360,4 +360,11 @@
     <string name="settings_confirm_grants_summary">طلب المقاييس الحيوية أو قفل الشاشة قبل حصول تطبيق على حق الوصول</string>
     <string name="settings_announce_state">الإعلان عن تغيّرات الحالة</string>
     <string name="settings_announce_state_summary">إرسال البث %1$s مع القيمة الإضافية \"state\" (running, stopped, crashed) إلى تطبيقات الأتمتة</string>
+    <string name="home_check_death_usb_debugging">توقف بعد إيقاف تصحيح أخطاء USB</string>
+    <string name="home_check_death_usb_changed">توقف بعد تغيّر اتصال USB</string>
+    <string name="home_check_death_screen_off">توقف بعد إطفاء الشاشة</string>
+    <string name="home_check_death_fix_usb_config">في خيارات المطور، اضبط إعداد USB التلقائي على بدون نقل بيانات.</string>
+    <string name="home_check_death_fix_samsung">في الإعدادات، ضمن الأمان والخصوصية، أوقف الحظر التلقائي.</string>
+    <string name="home_check_death_fix_xiaomi">في خيارات المطور، فعّل تصحيح أخطاء USB (إعدادات الأمان).</string>
+    <string name="home_check_death_fix_screen_off">في إعدادات Tsuyu، فعّل «%1$s» وأوقف تحسين البطارية لـ Tsuyu.</string>
 </resources>

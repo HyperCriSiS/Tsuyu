@@ -356,4 +356,11 @@
     <string name="settings_confirm_grants_summary">Αίτημα για βιομετρικά ή κλείδωμα οθόνης πριν αποκτήσει πρόσβαση μια εφαρμογή</string>
     <string name="settings_announce_state">Ανακοίνωση αλλαγών κατάστασης</string>
     <string name="settings_announce_state_summary">Αποστολή του broadcast %1$s με το extra \"state\" (running, stopped, crashed) σε εφαρμογές αυτοματισμού</string>
+    <string name="home_check_death_usb_debugging">Σταμάτησε μετά την απενεργοποίηση του εντοπισμού σφαλμάτων USB</string>
+    <string name="home_check_death_usb_changed">Σταμάτησε μετά από αλλαγή της σύνδεσης USB</string>
+    <string name="home_check_death_screen_off">Σταμάτησε μετά το σβήσιμο της οθόνης</string>
+    <string name="home_check_death_fix_usb_config">Στις Επιλογές προγραμματιστή, ορίστε την Προεπιλεγμένη διαμόρφωση USB σε Χωρίς μεταφορά δεδομένων.</string>
+    <string name="home_check_death_fix_samsung">Στις Ρυθμίσεις, στην ενότητα Ασφάλεια και απόρρητο, απενεργοποιήστε τον Αυτόματο αποκλεισμό.</string>
+    <string name="home_check_death_fix_xiaomi">Στις Επιλογές προγραμματιστή, ενεργοποιήστε τον Εντοπισμό σφαλμάτων USB (Ρυθμίσεις ασφαλείας).</string>
+    <string name="home_check_death_fix_screen_off">Στις ρυθμίσεις του Tsuyu, ενεργοποιήστε το «%1$s» και απενεργοποιήστε τη βελτιστοποίηση μπαταρίας για το Tsuyu.</string>
 </resources>

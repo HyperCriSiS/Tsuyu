@@ -356,4 +356,11 @@
     <string name="settings_confirm_grants_summary">Demana la biometria o el bloqueig de pantalla abans que una aplicació obtingui accés</string>
     <string name="settings_announce_state">Anuncia els canvis d\'estat</string>
     <string name="settings_announce_state_summary">Envia l\'emissió %1$s amb l\'extra \"state\" (running, stopped, crashed) a les aplicacions d\'automatització</string>
+    <string name="home_check_death_usb_debugging">S\'ha aturat després de desactivar la depuració per USB</string>
+    <string name="home_check_death_usb_changed">S\'ha aturat després d\'un canvi de la connexió USB</string>
+    <string name="home_check_death_screen_off">S\'ha aturat després d\'apagar-se la pantalla</string>
+    <string name="home_check_death_fix_usb_config">A les opcions per a desenvolupadors, defineix Configuració d\'USB predeterminada com a Sense transferència de dades.</string>
+    <string name="home_check_death_fix_samsung">A Configuració, a Seguretat i privadesa, desactiva el Bloqueig automàtic.</string>
+    <string name="home_check_death_fix_xiaomi">A les opcions per a desenvolupadors, activa Depuració per USB (Configuració de seguretat).</string>
+    <string name="home_check_death_fix_screen_off">A la configuració de Tsuyu, activa «%1$s» i desactiva l\'optimització de la bateria per a Tsuyu.</string>
 </resources>

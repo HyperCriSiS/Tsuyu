@@ -356,4 +356,11 @@
     <string name="settings_confirm_grants_summary">ਐਪ ਨੂੰ ਪਹੁੰਚ ਮਿਲਣ ਤੋਂ ਪਹਿਲਾਂ ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਜਾਂ ਸਕਰੀਨ ਲਾਕ ਮੰਗੋ</string>
     <string name="settings_announce_state">ਸਥਿਤੀ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਦਾ ਐਲਾਨ ਕਰੋ</string>
     <string name="settings_announce_state_summary">ਆਟੋਮੇਸ਼ਨ ਐਪਾਂ ਨੂੰ \"state\" ਐਕਸਟਰਾ (running, stopped, crashed) ਨਾਲ %1$s ਬ੍ਰਾਡਕਾਸਟ ਭੇਜੋ</string>
+    <string name="home_check_death_usb_debugging">USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਹੋਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋ ਗਿਆ</string>
+    <string name="home_check_death_usb_changed">USB ਕਨੈਕਸ਼ਨ ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋ ਗਿਆ</string>
+    <string name="home_check_death_screen_off">ਸਕਰੀਨ ਬੰਦ ਹੋਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋ ਗਿਆ</string>
+    <string name="home_check_death_fix_usb_config">ਵਿਕਾਸਕਾਰ ਵਿਕਲਪਾਂ ਵਿੱਚ ਪੂਰਵ-ਨਿਰਧਾਰਤ USB ਸੰਰੂਪਣ ਨੂੰ ਕੋਈ ਡਾਟਾ ਟ੍ਰਾਂਸਫ਼ਰ ਨਹੀਂ ਉੱਤੇ ਸੈੱਟ ਕਰੋ।</string>
+    <string name="home_check_death_fix_samsung">ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸੁਰੱਖਿਆ ਅਤੇ ਪਰਦੇਦਾਰੀ ਹੇਠ ਆਟੋ ਬਲੌਕਰ ਬੰਦ ਕਰੋ।</string>
+    <string name="home_check_death_fix_xiaomi">ਵਿਕਾਸਕਾਰ ਵਿਕਲਪਾਂ ਵਿੱਚ USB ਡੀਬੱਗਿੰਗ (ਸੁਰੱਖਿਆ ਸੈਟਿੰਗਾਂ) ਚਾਲੂ ਕਰੋ।</string>
+    <string name="home_check_death_fix_screen_off">Tsuyu ਸੈਟਿੰਗਾਂ ਵਿੱਚ “%1$s” ਚਾਲੂ ਕਰੋ ਅਤੇ Tsuyu ਲਈ ਬੈਟਰੀ ਸੁਯੋਗਤਾ ਬੰਦ ਕਰੋ।</string>
 </resources>
