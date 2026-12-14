@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Abrir solo el puerto TCP deja la depuración por USB activada y el puerto abierto mientras Tsuyu no se está ejecutando</string>
     <string name="settings_trusted_wifi_background_note">Salir de una red de confianza solo se detecta mientras Tsuyu se ejecuta en segundo plano, por ejemplo con el Watchdog activado</string>
     <string name="settings_trusted_wifi">Depuración inalámbrica solo en Wi-Fi de confianza</string>
+    <string name="settings_trusted_wifi_short">Solo en redes de confianza. Requiere acceso a la ubicación</string>
     <string name="settings_trusted_wifi_summary">Los inicios automáticos activan la depuración inalámbrica solo mientras el dispositivo está conectado a una red de confianza. Se desactiva cuando el dispositivo abandona esa red. Tsuyu necesita acceso a la ubicación todo el tiempo para leer el nombre de la red</string>
     <string name="settings_trusted_networks">Redes de confianza</string>
     <string name="settings_trusted_networks_add">Añadir la red actual</string>

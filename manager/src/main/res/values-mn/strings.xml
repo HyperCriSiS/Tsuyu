@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Зөвхөн TCP портыг нээвэл Tsuyu ажиллаагүй үед USB дебаг асаалттай, порт нээлттэй хэвээр үлдэнэ</string>
     <string name="settings_trusted_wifi_background_note">Итгэмжлэгдсэн сүлжээнээс гарсныг зөвхөн Tsuyu дэвсгэрт ажиллаж байх үед, жишээ нь Watchdog асаалттай үед илрүүлнэ</string>
     <string name="settings_trusted_wifi">Утасгүй дебагийг зөвхөн итгэмжлэгдсэн Wi-Fi дээр</string>
+    <string name="settings_trusted_wifi_short">Зөвхөн итгэмжлэгдсэн сүлжээнд. Байршлын хандалт шаардлагатай</string>
     <string name="settings_trusted_wifi_summary">Автомат эхлүүлэлт нь төхөөрөмж итгэмжлэгдсэн сүлжээнд холбогдсон байх үед л утасгүй дебагийг асаана. Төхөөрөмж тэр сүлжээнээс гарахад унтарна. Сүлжээний нэрийг унших гэж Tsuyu-д байршлын хандалт байнга шаардлагатай</string>
     <string name="settings_trusted_networks">Итгэмжлэгдсэн сүлжээнүүд</string>
     <string name="settings_trusted_networks_add">Одоогийн сүлжээг нэмэх</string>

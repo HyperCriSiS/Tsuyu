@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Om bara TCP-porten öppnas ligger USB-felsökning kvar på och porten öppen medan Tsuyu inte körs</string>
     <string name="settings_trusted_wifi_background_note">Att lämna ett betrott nätverk märks bara medan Tsuyu körs i bakgrunden, till exempel med Watchdog påslagen</string>
     <string name="settings_trusted_wifi">Trådlös felsökning bara på betrott Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Endast på betrodda nätverk. Kräver åtkomst till plats</string>
     <string name="settings_trusted_wifi_summary">Automatiska starter aktiverar trådlös felsökning bara medan enheten är ansluten till ett betrott nätverk. Den inaktiveras när enheten lämnar nätverket. Tsuyu behöver åtkomst till plats hela tiden för att läsa nätverksnamnet</string>
     <string name="settings_trusted_networks">Betrodda nätverk</string>
     <string name="settings_trusted_networks_add">Lägg till aktuellt nätverk</string>

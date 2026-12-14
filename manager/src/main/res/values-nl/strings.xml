@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Alleen de TCP-poort openen laat USB-foutopsporing ingeschakeld en de poort open zolang Tsuyu niet draait</string>
     <string name="settings_trusted_wifi_background_note">Het verlaten van een vertrouwd netwerk wordt alleen opgemerkt zolang Tsuyu op de achtergrond draait, bijvoorbeeld met de Watchdog ingeschakeld</string>
     <string name="settings_trusted_wifi">Draadloze foutopsporing alleen op vertrouwd wifi</string>
+    <string name="settings_trusted_wifi_short">Alleen op vertrouwde netwerken. Vereist toegang tot de locatie</string>
     <string name="settings_trusted_wifi_summary">Bij automatisch starten wordt draadloze foutopsporing alleen ingeschakeld zolang het apparaat is verbonden met een vertrouwd netwerk. Het wordt uitgeschakeld zodra het apparaat dat netwerk verlaat. Tsuyu heeft altijd toegang tot de locatie nodig om de netwerknaam te lezen</string>
     <string name="settings_trusted_networks">Vertrouwde netwerken</string>
     <string name="settings_trusted_networks_add">Huidig netwerk toevoegen</string>

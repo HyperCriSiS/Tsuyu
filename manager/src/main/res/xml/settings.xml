@@ -105,7 +105,7 @@
         <SwitchPreferenceCompat
             android:key="trusted_wifi_only"
             android:title="@string/settings_trusted_wifi"
-            android:summary="@string/settings_trusted_wifi_summary" />
+            android:summary="@string/settings_trusted_wifi_short" />
 
         <Preference
             android:dependency="trusted_wifi_only"

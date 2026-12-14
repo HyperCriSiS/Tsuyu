@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Toq xa xe nijaq ri puerto TCP, ri depuración por USB chuqa\' ri puerto nikanäj jaqatäl toq ri Tsuyu man nokisäx ta</string>
     <string name="settings_trusted_wifi_background_note">Ri el b\'ik chi rij jun chokoy confiable xa xe nutzuk toq ri Tsuyu nokisäx chi rij, achi\'el toq nijaq ri Watchdog</string>
     <string name="settings_trusted_wifi">Depuración inalámbrica xa xe pa Wi-Fi confiable</string>
+    <string name="settings_trusted_wifi_short">Xa xe pa taq chokoy confiable. Nrajo\' okem pa ri ubicación</string>
     <string name="settings_trusted_wifi_summary">Toq nikirisäx pa rukowäch, nitzij ri depuración inalámbrica xa xe toq ri samajib\'äl k\'o pa jun chokoy confiable. Nuqasäx toq nel pa ri chokoy. Tsuyu nrajo\' ri ubicación chi kajtz\'ij richin nuk\'ayij ri rub\'i\' ri chokoy</string>
     <string name="settings_trusted_networks">Taq chokoy confiable</string>
     <string name="settings_trusted_networks_add">Titz\'aqatisäx ri chokoy wakami</string>

@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. მხოლოდ TCP პორტის გახსნისას USB გამართვა რჩება ჩართული და პორტი ღია, სანამ Tsuyu არ მუშაობს</string>
     <string name="settings_trusted_wifi_background_note">სანდო ქსელის დატოვება მხოლოდ მაშინ შეიმჩნევა, როცა Tsuyu ფონურად მუშაობს, მაგალითად ჩართული Watchdog-ით</string>
     <string name="settings_trusted_wifi">უსადენო გამართვა მხოლოდ სანდო Wi-Fi-ზე</string>
+    <string name="settings_trusted_wifi_short">მხოლოდ სანდო ქსელებში. საჭიროა მდებარეობაზე წვდომა</string>
     <string name="settings_trusted_wifi_summary">ავტომატური გაშვებისას უსადენო გამართვა ირთვება მხოლოდ მაშინ, როცა მოწყობილობა სანდო ქსელთანაა დაკავშირებული. მოწყობილობის ქსელიდან გასვლისას ის ითიშება. ქსელის სახელის წასაკითხად Tsuyu-ს მუდმივად სჭირდება მდებარეობაზე წვდომა</string>
     <string name="settings_trusted_networks">სანდო ქსელები</string>
     <string name="settings_trusted_networks_add">მიმდინარე ქსელის დამატება</string>

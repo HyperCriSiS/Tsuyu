@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. فتح منفذ TCP فقط يُبقي تصحيح أخطاء USB قيد التشغيل والمنفذ مفتوحًا أثناء عدم تشغيل Tsuyu</string>
     <string name="settings_trusted_wifi_background_note">لا يُكتشف مغادرة شبكة موثوقة إلا أثناء تشغيل Tsuyu في الخلفية، مثلًا عند تفعيل Watchdog</string>
     <string name="settings_trusted_wifi">التصحيح اللاسلكي على شبكة Wi-Fi موثوقة فقط</string>
+    <string name="settings_trusted_wifi_short">على الشبكات الموثوقة فقط. يتطلب الوصول إلى الموقع</string>
     <string name="settings_trusted_wifi_summary">يؤدي التشغيل التلقائي إلى تشغيل التصحيح اللاسلكي فقط أثناء اتصال الجهاز بشبكة موثوقة. ويتم إيقافه عند مغادرة الجهاز لتلك الشبكة. يحتاج Tsuyu إلى الوصول إلى الموقع الجغرافي طوال الوقت لقراءة اسم الشبكة</string>
     <string name="settings_trusted_networks">الشبكات الموثوقة</string>
     <string name="settings_trusted_networks_add">إضافة الشبكة الحالية</string>

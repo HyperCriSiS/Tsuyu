@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. TCP portua soilik irekitzeak USB bidezko arazketa aktibatuta eta portua irekita uzten ditu Tsuyu martxan ez dagoen bitartean</string>
     <string name="settings_trusted_wifi_background_note">Sare fidagarri bat uztea Tsuyu atzeko planoan exekutatzen ari denean soilik antzematen da, adibidez Watchdog aktibatuta dagoenean</string>
     <string name="settings_trusted_wifi">Hari gabeko arazketa Wi-Fi sare fidagarrian soilik</string>
+    <string name="settings_trusted_wifi_short">Sare fidagarrietan soilik. Kokapenerako sarbidea behar du</string>
     <string name="settings_trusted_wifi_summary">Hasiera automatikoek hari gabeko arazketa aktibatzen dute gailua sare fidagarri batera konektatuta dagoen bitartean soilik. Gailuak sare hori uzten duenean desaktibatu egiten da. Tsuyuk kokapenerako sarbidea behar du denbora guztian, sarearen izena irakurtzeko</string>
     <string name="settings_trusted_networks">Sare fidagarriak</string>
     <string name="settings_trusted_networks_add">Gehitu uneko sarea</string>

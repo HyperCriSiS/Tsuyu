@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s。僅開啟 TCP 通訊埠會在 Tsuyu 未執行時讓 USB 偵錯保持開啟、通訊埠保持開啟</string>
     <string name="settings_trusted_wifi_background_note">僅當 Tsuyu 在背景執行時才能偵測到離開信任的網路，例如開啟 Watchdog 時</string>
     <string name="settings_trusted_wifi">僅在信任的 Wi-Fi 下使用無線偵錯</string>
+    <string name="settings_trusted_wifi_short">僅限信任的網路。需要位置資訊存取權</string>
     <string name="settings_trusted_wifi_summary">自動啟動僅在裝置連線到信任的網路時開啟無線偵錯。裝置離開該網路後會關閉。Tsuyu 需要一律允許存取位置資訊才能讀取網路名稱</string>
     <string name="settings_trusted_networks">信任的網路</string>
     <string name="settings_trusted_networks_add">新增目前的網路</string>

@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Jano TCP-port wócyniś wóstawja USB-debugowanje zapnjone a port wócynjony, mjaztym až Tsuyu njeběžy</string>
     <string name="settings_trusted_wifi_background_note">Spušćenje dowěrjoneje seśe se jano zawaža, mjaztym až Tsuyu w slězynje běžy, na pśikład ze zapnjonym Watchdog</string>
     <string name="settings_trusted_wifi">Bźezdrotowe debugowanje jano na dowěrjonem Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Jano w dowěrjonych seśach. Pótrjebujo pśistup k městnoseju</string>
     <string name="settings_trusted_wifi_summary">Awtomatiske startowanja zašaltuju bźezdrotowe debugowanje jano, mjaztym až grat jo z dowěrjonym seśu zwězany. Wuša se, gaž grat toś ten seś spušćijo. Tsuyu trjeba pśecej pśistup k městnoseju, aby mě seśi cytał</string>
     <string name="settings_trusted_networks">Dowěrjone seśe</string>
     <string name="settings_trusted_networks_add">Aktualny seś pśidaś</string>

@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Nur den TCP-Port zu öffnen lässt USB-Debugging eingeschaltet und den Port offen, solange Tsuyu nicht läuft</string>
     <string name="settings_trusted_wifi_background_note">Das Verlassen eines vertrauenswürdigen Netzwerks wird nur bemerkt, solange Tsuyu im Hintergrund läuft, zum Beispiel bei eingeschaltetem Watchdog</string>
     <string name="settings_trusted_wifi">Wireless-Debugging nur in vertrauenswürdigem WLAN</string>
+    <string name="settings_trusted_wifi_short">Nur in vertrauenswürdigen Netzwerken. Benötigt Standortzugriff</string>
     <string name="settings_trusted_wifi_summary">Automatische Starts schalten Wireless-Debugging nur ein, solange das Gerät mit einem vertrauenswürdigen Netzwerk verbunden ist. Beim Verlassen des Netzwerks wird es ausgeschaltet. Tsuyu benötigt dauerhaften Standortzugriff, um den Netzwerknamen zu lesen</string>
     <string name="settings_trusted_networks">Vertrauenswürdige Netzwerke</string>
     <string name="settings_trusted_networks_add">Aktuelles Netzwerk hinzufügen</string>

@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. TCP పోర్ట్‌ను మాత్రమే తెరిస్తే Tsuyu అమలులో లేనప్పుడు కూడా USB డీబగ్గింగ్ ఆన్‌లో, పోర్ట్ తెరిచి ఉంటాయి</string>
     <string name="settings_trusted_wifi_background_note">విశ్వసనీయ నెట్‌వర్క్‌ను వదిలి వెళ్లడం Tsuyu నేపథ్యంలో నడుస్తున్నప్పుడు మాత్రమే గుర్తించబడుతుంది, ఉదాహరణకు Watchdog ఆన్‌లో ఉన్నప్పుడు</string>
     <string name="settings_trusted_wifi">విశ్వసనీయ Wi-Fiలో మాత్రమే వైర్‌లెస్ డీబగ్గింగ్</string>
+    <string name="settings_trusted_wifi_short">విశ్వసనీయ నెట్‌వర్క్‌లలో మాత్రమే. లొకేషన్ యాక్సెస్ అవసరం</string>
     <string name="settings_trusted_wifi_summary">ఆటోమేటిక్ ప్రారంభాలు పరికరం విశ్వసనీయ నెట్‌వర్క్‌కు కనెక్ట్ అయి ఉన్నప్పుడు మాత్రమే వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్ చేస్తాయి. పరికరం ఆ నెట్‌వర్క్‌ను వదిలినప్పుడు అది ఆఫ్ అవుతుంది. నెట్‌వర్క్ పేరును చదవడానికి Tsuyuకు ఎల్లప్పుడూ లొకేషన్ యాక్సెస్ అవసరం</string>
     <string name="settings_trusted_networks">విశ్వసనీయ నెట్‌వర్క్‌లు</string>
     <string name="settings_trusted_networks_add">ప్రస్తుత నెట్‌వర్క్‌ను జోడించు</string>

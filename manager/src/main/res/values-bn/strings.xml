@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. শুধু TCP পোর্ট খুললে Tsuyu চালু না থাকা অবস্থায়ও USB ডিবাগিং চালু এবং পোর্ট খোলা থাকে</string>
     <string name="settings_trusted_wifi_background_note">বিশ্বস্ত নেটওয়ার্ক ছেড়ে যাওয়া শুধু তখনই ধরা পড়ে যখন Tsuyu ব্যাকগ্রাউন্ডে চলে, যেমন Watchdog চালু থাকলে</string>
     <string name="settings_trusted_wifi">ওয়্যারলেস ডিবাগিং শুধু বিশ্বস্ত Wi-Fi-তে</string>
+    <string name="settings_trusted_wifi_short">শুধু বিশ্বস্ত নেটওয়ার্কে। লোকেশন অ্যাক্সেস প্রয়োজন</string>
     <string name="settings_trusted_wifi_summary">স্বয়ংক্রিয়ভাবে চালু হলে ওয়্যারলেস ডিবাগিং শুধু তখনই চালু হয় যখন ডিভাইস কোনো বিশ্বস্ত নেটওয়ার্কের সাথে সংযুক্ত থাকে। ডিভাইস সেই নেটওয়ার্ক ছেড়ে গেলে এটি বন্ধ হয়ে যায়। নেটওয়ার্কের নাম পড়তে Tsuyu-র সব সময় লোকেশন অ্যাক্সেস প্রয়োজন</string>
     <string name="settings_trusted_networks">বিশ্বস্ত নেটওয়ার্ক</string>
     <string name="settings_trusted_networks_add">বর্তমান নেটওয়ার্ক যোগ করুন</string>

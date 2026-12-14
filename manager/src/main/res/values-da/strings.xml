@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Hvis kun TCP-porten åbnes, forbliver USB-fejlretning slået til og porten åben, mens Tsuyu ikke kører</string>
     <string name="settings_trusted_wifi_background_note">Det opdages kun, at du forlader et betroet netværk, mens Tsuyu kører i baggrunden, for eksempel med Watchdog slået til</string>
     <string name="settings_trusted_wifi">Trådløs fejlretning kun på betroet Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Kun på betroede netværk. Kræver adgang til placering</string>
     <string name="settings_trusted_wifi_summary">Automatiske starter slår trådløs fejlretning til, kun mens enheden er forbundet til et betroet netværk. Den slås fra, når enheden forlader det netværk. Tsuyu har altid brug for adgang til placering for at læse netværksnavnet</string>
     <string name="settings_trusted_networks">Betroede netværk</string>
     <string name="settings_trusted_networks_add">Tilføj nuværende netværk</string>

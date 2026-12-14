@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. Якщо відкрити лише порт TCP, налагодження USB залишається ввімкненим, а порт відкритим, поки Tsuyu не запущено</string>
     <string name="settings_trusted_wifi_background_note">Вихід із довіреної мережі помічається, лише поки Tsuyu працює у фоновому режимі, наприклад за ввімкненого Watchdog</string>
     <string name="settings_trusted_wifi">Бездротове налагодження лише в довіреній мережі Wi-Fi</string>
+    <string name="settings_trusted_wifi_short">Лише в довірених мережах. Потрібен доступ до геоданих</string>
     <string name="settings_trusted_wifi_summary">Автоматичні запуски вмикають бездротове налагодження лише тоді, коли пристрій підключений до довіреної мережі. Коли пристрій залишає цю мережу, воно вимикається. Tsuyu потрібен постійний доступ до геоданих, щоб прочитати назву мережі</string>
     <string name="settings_trusted_networks">Довірені мережі</string>
     <string name="settings_trusted_networks_add">Додати поточну мережу</string>

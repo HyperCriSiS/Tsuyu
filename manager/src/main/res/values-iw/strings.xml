@@ -158,6 +158,7 @@
     <string name="settings_boot_mode_summary">%s. פתיחת יציאת TCP בלבד משאירה את ניפוי הבאגים ב-USB פעיל ואת היציאה פתוחה כשאין Tsuyu פועל</string>
     <string name="settings_trusted_wifi_background_note">עזיבה של רשת מהימנה מזוהה רק כש-Tsuyu פועל ברקע, למשל כשה-Watchdog מופעל</string>
     <string name="settings_trusted_wifi">ניפוי באגים אלחוטי רק ב-Wi-Fi מהימן</string>
+    <string name="settings_trusted_wifi_short">רק ברשתות מהימנות. נדרשת גישה למיקום</string>
     <string name="settings_trusted_wifi_summary">הפעלות אוטומטיות מפעילות ניפוי באגים אלחוטי רק כשהמכשיר מחובר לרשת מהימנה. הוא מבוטל כשהמכשיר עוזב את הרשת. Tsuyu זקוק לגישה למיקום בכל זמן כדי לקרוא את שם הרשת</string>
     <string name="settings_trusted_networks">רשתות מהימנות</string>
     <string name="settings_trusted_networks_add">הוספת הרשת הנוכחית</string>
