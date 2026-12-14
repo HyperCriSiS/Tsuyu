@@ -6,14 +6,17 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -23,6 +26,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.worker.AdbStartWorker
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -46,7 +50,41 @@ class WatchdogService : Service() {
         }
     }
 
+    // Looks for a chosen app that came to the foreground. Runs only while the setting is on, the
+    // server is down and the screen is on; state and screen changes arm it again.
+    private var appOpenSince = 0L
+    private val appOpenCheck = object : Runnable {
+        override fun run() {
+            handler.postDelayed(this, APP_OPEN_CHECK_MS)
+            val since = appOpenSince
+            appOpenSince = System.currentTimeMillis()
+            val start = StartOnApp.shouldStart(
+                ShizukuSettings.getStartOnApp(),
+                ShizukuStateMachine.isDead(),
+                ShizukuReceiverStarter.canStartInBackground(applicationContext),
+                StartOnApp.openedApps(applicationContext, since, appOpenSince),
+                ShizukuSettings.getStartOnAppPackages()
+            )
+            if (start && !AdbStartWorker.isPending(applicationContext)) ShizukuReceiverStarter.start(applicationContext)
+        }
+    }
+
+    private fun armAppOpenCheck(delay: Long = APP_OPEN_CHECK_MS) {
+        handler.removeCallbacks(appOpenCheck)
+        if (ShizukuSettings.getStartOnApp() && ShizukuStateMachine.isDead() &&
+            getSystemService(PowerManager::class.java).isInteractive
+        ) {
+            appOpenSince = System.currentTimeMillis()
+            handler.postDelayed(appOpenCheck, delay)
+        }
+    }
+
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = armAppOpenCheck()
+    }
+
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
+        armAppOpenCheck()
         if (it == ShizukuStateMachine.State.CRASHED) {
             showCrashNotification()
             ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
@@ -58,6 +96,7 @@ class WatchdogService : Service() {
         super.onCreate()
         isRunning.set(true)
         ShizukuStateMachine.addListener(stateListener)
+        registerReceiver(screenReceiver, IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) })
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -82,11 +121,15 @@ class WatchdogService : Service() {
         }
         handler.removeCallbacks(startupCheck)
         handler.postDelayed(startupCheck, STARTUP_CHECK_DELAY_MS)
+        // A freshly started manager may not have the binder of a running server yet.
+        armAppOpenCheck(STARTUP_CHECK_DELAY_MS)
         return START_STICKY
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(startupCheck)
+        handler.removeCallbacks(appOpenCheck)
+        unregisterReceiver(screenReceiver)
         ShizukuStateMachine.removeListener(stateListener)
         isRunning.set(false)
         super.onDestroy()
@@ -173,6 +216,7 @@ class WatchdogService : Service() {
         private const val TAG = "ShizukuWatchdog"
         // Gives the server time to hand its binder to a freshly started manager.
         private const val STARTUP_CHECK_DELAY_MS = 10_000L
+        private const val APP_OPEN_CHECK_MS = 2_000L
         private const val NOTIFICATION_ID_WATCHDOG = 1001
         private const val NOTIFICATION_ID_CRASH = 1002
         const val CRASH_CHANNEL_ID = "crash_reports"

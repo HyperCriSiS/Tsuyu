@@ -18,15 +18,17 @@ import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.TrustedWifi
 
 object AdbStarter {
-    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null) {
+    // prepareOnly: switch adbd to the TCP port and stop there, without starting the server.
+    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null, prepareOnly: Boolean = false) {
         suspend fun AdbClient.runCommand(cmd: String) {
             command(cmd) { log?.invoke(String(it)) }
         }
 
         try {
-            ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
+            if (!prepareOnly) ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
             log?.invoke("Starting with wireless adb...\n")
         
             withContext(Dispatchers.IO) {
@@ -54,6 +56,7 @@ object AdbStarter {
                         }.onFailure { if (it !is EOFException && it !is SocketException) throw it } // Expected when ADB restarts in TCP mode
                     }
                 }
+                if (prepareOnly) return@withContext
         
                 log?.invoke("Connecting on port $activePort...")
 
@@ -64,7 +67,7 @@ object AdbStarter {
                 }
             }
         } finally {
-            if (!ShizukuSettings.getKeepWirelessDebugging())
+            if (!ShizukuSettings.getKeepWirelessDebugging() || !TrustedWifi.mayEnable(context))
                 SettingsHelper.putGlobal(context, "adb_wifi_enabled", 0)
         }
     }

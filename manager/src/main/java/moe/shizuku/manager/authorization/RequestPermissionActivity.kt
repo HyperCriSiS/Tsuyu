@@ -31,6 +31,7 @@ import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
+import rikka.shizuku.server.ServerConstants.REQUEST_PERMISSION_REPLY_CONFIG_ONLY
 import rikka.shizuku.server.ServerConstants.REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS
 
 private const val ONE_HOUR_MS = 60 * 60 * 1000L
@@ -53,11 +54,16 @@ class RequestPermissionActivity : AppActivity() {
 
     private lateinit var dialog: Dialog
 
-    private fun setResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0) {
+    // Set while the "adb permissions are limited" dialog waits: the request must not stay unanswered.
+    private var pendingDeny: (() -> Unit)? = null
+
+    private fun setResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false) {
+        pendingDeny = null
         val data = Bundle()
         data.putBoolean(REQUEST_PERMISSION_REPLY_ALLOWED, allowed)
         data.putBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME, onetime)
         if (expiresIn > 0) data.putLong(REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS, expiresIn)
+        if (configOnly) data.putBoolean(REQUEST_PERMISSION_REPLY_CONFIG_ONLY, true)
         try {
             Shizuku.dispatchPermissionConfirmationResult(requestUid, requestPid, requestCode, data)
         } catch (e: Throwable) {
@@ -65,16 +71,33 @@ class RequestPermissionActivity : AppActivity() {
         }
     }
 
-    private fun checkSelfPermission(): Boolean {
+    /**
+     * Where adb may not grant runtime permissions, explains that and offers "Allow anyway".
+     *
+     * @return true where adb can grant the runtime permission; otherwise one of the callbacks runs later
+     */
+    private fun checkSelfPermission(onDeny: () -> Unit, onAllowAnyway: () -> Unit): Boolean {
         val permission = Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED
         if (permission) return true
 
+        var allowAnyway = false
         val dialog = AppAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_logo)
                 .setTitle("${getString(R.string.service_name)}: ${getString(R.string.app_management_dialog_adb_is_limited_title)}")
-                .setMessage(getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()).toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
+                .setMessage((getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()) +
+                    "<p>" + TextUtils.htmlEncode(getString(R.string.adb_limited_allow_anyway_note)))
+                    .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
                 .setPositiveButton(android.R.string.ok, null)
-                .setOnDismissListener { finish() }
+                .setNeutralButton(R.string.adb_limited_allow_anyway) { _, _ -> allowAnyway = true }
+                .setOnDismissListener {
+                    if (allowAnyway) {
+                        pendingDeny = null
+                        onAllowAnyway()
+                    } else {
+                        onDeny()
+                        finish()
+                    }
+                }
                 .create()
         dialog.setOnShowListener {
             (it as AlertDialog).findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
@@ -82,6 +105,7 @@ class RequestPermissionActivity : AppActivity() {
         try {
             dialog.show()
         } catch (ignored: Throwable) {
+            onDeny()
         }
         return false
     }
@@ -135,21 +159,34 @@ class RequestPermissionActivity : AppActivity() {
             finish()
             return
         }
-        if (!checkSelfPermission()) {
-            setResult(uid, pid, requestCode, allowed = false, onetime = true)
-            return
-        }
-
         val label = try {
             sanitizeLabel(ai.loadLabel(packageManager))
         } catch (e: Exception) {
             ""
         }.ifEmpty { ai.packageName }
 
+        pendingDeny = { setResult(uid, pid, requestCode, allowed = false, onetime = true) }
+        val canGrant = checkSelfPermission(
+            onDeny = { pendingDeny?.invoke() },
+            onAllowAnyway = { showRequest(uid, pid, requestCode, label, configOnly = true) }
+        )
+        if (canGrant) {
+            pendingDeny = null
+            showRequest(uid, pid, requestCode, label, configOnly = false)
+        }
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) pendingDeny?.invoke()
+        super.onDestroy()
+    }
+
+    /** [configOnly]: "Allow all the time" is stored without the runtime permission. The limited grants never use it. */
+    private fun showRequest(uid: Int, pid: Int, requestCode: Int, label: String, configOnly: Boolean) {
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
             button1.setOnClickListener {
                 confirmWithScreenLock(label) {
-                    setResult(uid, pid, requestCode, allowed = true, onetime = false)
+                    setResult(uid, pid, requestCode, allowed = true, onetime = false, configOnly = configOnly)
                     ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, label)
                     dialog.dismiss()
                 }

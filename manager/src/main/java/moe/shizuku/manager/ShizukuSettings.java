@@ -12,7 +12,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 import java.lang.annotation.Retention;
+import java.util.Collections;
 import java.util.Locale;
+import java.util.Set;
 import moe.shizuku.manager.service.WatchdogService;
 import moe.shizuku.manager.receiver.BootCompleteReceiver;
 import moe.shizuku.manager.receiver.ManualStartReceiver;
@@ -28,6 +30,7 @@ public class ShizukuSettings {
     public static class Keys {
         public static final String KEY_START_ON_BOOT = "start_on_boot";
         public static final String KEY_REMIND_AFTER_BOOT = "remind_after_boot";
+        public static final String KEY_BOOT_MODE = "boot_mode";
         public static final String KEY_WATCHDOG = "watchdog";
         public static final String KEY_RESTART_AFTER_UPDATE = "restart_after_update";
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
@@ -36,6 +39,10 @@ public class ShizukuSettings {
         public static final String KEY_TCP_PORT = "tcp_port";
         public static final String KEY_AUTO_DISABLE_USB_DEBUGGING = "auto_disable_usb_debugging";
         public static final String KEY_KEEP_WIRELESS_DEBUGGING = "keep_wireless_debugging";
+        public static final String KEY_TRUSTED_WIFI_ONLY = "trusted_wifi_only";
+        public static final String KEY_TRUSTED_NETWORKS = "trusted_networks";
+        public static final String KEY_START_ON_APP = "start_on_app";
+        public static final String KEY_START_ON_APP_PACKAGES = "start_on_app_packages";
         public static final String KEY_LANGUAGE = "language";
         public static final String KEY_TRANSLATION = "translation";
         public static final String KEY_TRANSLATION_CONTRIBUTORS = "translation_contributors";
@@ -128,6 +135,22 @@ public class ShizukuSettings {
         return getPreferences().getBoolean(Keys.KEY_KEEP_WIRELESS_DEBUGGING, false);
     }
 
+    public static boolean getTrustedWifiOnly() {
+        return getPreferences().getBoolean(Keys.KEY_TRUSTED_WIFI_ONLY, false);
+    }
+
+    public static Set<String> getTrustedNetworks() {
+        return getPreferences().getStringSet(Keys.KEY_TRUSTED_NETWORKS, Collections.emptySet());
+    }
+
+    public static boolean getStartOnApp() {
+        return getPreferences().getBoolean(Keys.KEY_START_ON_APP, false);
+    }
+
+    public static Set<String> getStartOnAppPackages() {
+        return getPreferences().getStringSet(Keys.KEY_START_ON_APP_PACKAGES, Collections.emptySet());
+    }
+
     public static String getLastPromptedVersion() {
         return getPreferences().getString("lastPromptedVersion", "");
     }
@@ -210,6 +233,12 @@ public class ShizukuSettings {
     
     public static boolean getRemindAfterBoot() {
         return getPreferences().getBoolean(Keys.KEY_REMIND_AFTER_BOOT, false);
+    }
+
+    // At boot only open the TCP port and leave the server down. Needs TCP mode. Not with "Turn off USB
+    // debugging automatically": no server would stop and turn it off again.
+    public static boolean getBootPrepareOnly() {
+        return getPreferences().getInt(Keys.KEY_BOOT_MODE, 0) == 1 && getTcpMode() && !getAutoDisableUsbDebugging();
     }
 
     public static boolean getWatchdog() {

@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static rikka.shizuku.server.ConfigManager.FLAG_ALLOWED;
 import static rikka.shizuku.server.ConfigManager.FLAG_DENIED;
+import static rikka.shizuku.server.ServerConstants.FLAG_CONFIG_ONLY;
 
 import org.junit.Test;
 
@@ -34,6 +35,23 @@ public class GrantSyncTest {
         assertEquals(FLAG_ALLOWED, GrantSync.flags(0, true, true, true));
         assertEquals(FLAG_ALLOWED, GrantSync.flags(FLAG_DENIED, true, true, true));
         assertEquals(0, GrantSync.flags(FLAG_ALLOWED, false, true, true));
+    }
+
+    @Test
+    public void configOnlyGrantSurvivesWithoutTheRuntimePermission() {
+        int stored = FLAG_ALLOWED | FLAG_CONFIG_ONLY;
+        assertEquals(stored, GrantSync.flags(stored, false, true, false));
+        assertEquals(stored, GrantSync.flags(stored, true, true, false));
+        assertEquals(stored, GrantSync.flags(stored, false, true, true));
+        assertEquals(stored, GrantSync.flags(stored, false, false, false));
+    }
+
+    @Test
+    public void configOnlyMarkAloneIsNoGrant() {
+        assertEquals(0, GrantSync.flags(FLAG_CONFIG_ONLY, false, true, false));
+        assertEquals(0, GrantSync.flags(FLAG_CONFIG_ONLY, true, true, false));
+        assertEquals(FLAG_DENIED, GrantSync.flags(FLAG_DENIED | FLAG_CONFIG_ONLY, false, true, false));
+        assertEquals(FLAG_ALLOWED, GrantSync.flags(FLAG_CONFIG_ONLY, true, true, true));
     }
 
     @Test

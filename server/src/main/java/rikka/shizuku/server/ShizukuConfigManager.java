@@ -215,7 +215,7 @@ public class ShizukuConfigManager extends ConfigManager {
                 packages.add(pi.packageName);
 
                 ShizukuConfig.PackageEntry entry = findLocked(uid);
-                int stored = entry == null ? 0 : entry.flags & ConfigManager.MASK_PERMISSION;
+                int stored = entry == null ? 0 : entry.flags & GrantSync.MASK;
                 int values = GrantSync.flags(stored, allowed, checkReliable, adopt);
                 if (allowed && (values & ConfigManager.FLAG_ALLOWED) == 0) {
                     LOGGER.w("revoke the runtime permission of %s (uid %d): it was not granted in the manager", pi.packageName, uid);
@@ -226,7 +226,7 @@ public class ShizukuConfigManager extends ConfigManager {
                     }
                 }
 
-                updateLocked(uid, packages, ConfigManager.MASK_PERMISSION, values);
+                updateLocked(uid, packages, GrantSync.MASK, values);
                 changed = true;
             }
         }

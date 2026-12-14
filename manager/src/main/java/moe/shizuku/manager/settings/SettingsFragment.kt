@@ -1,5 +1,8 @@
 package moe.shizuku.manager.settings
 
+import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
+import android.Manifest.permission.ACCESS_COARSE_LOCATION
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.pm.PackageManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -11,6 +14,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.provider.Settings
 import android.text.InputType
 import android.text.TextUtils
 import android.util.TypedValue
@@ -43,6 +47,8 @@ import moe.shizuku.manager.home.HomeActivity
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.*
 import moe.shizuku.manager.adb.AdbStarter
+import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.app.ThemeHelper
 import moe.shizuku.manager.ktx.isComponentEnabled
@@ -58,6 +64,10 @@ import android.widget.EditText
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.ShizukuSystemApis
+import moe.shizuku.manager.utils.StartOnApp
+import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.util.ResourceUtils
 import rikka.html.text.HtmlCompat
 import rikka.material.app.LocaleDelegate
@@ -73,6 +83,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private lateinit var watchdogPreference: TwoStatePreference
     private lateinit var tcpModePreference: TwoStatePreference
     private lateinit var tcpPortPreference: EditTextPreference
+    private lateinit var bootModePreference: Preference
     private lateinit var languagePreference: ListPreference
     private lateinit var translationContributorsPreference: Preference
     private lateinit var nightModePreference: IntegerSimpleMenuPreference
@@ -87,6 +98,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private lateinit var batteryOptimizationListener: ActivityResultLauncher<Intent>
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
     private var batteryOptimizationContinuation: CancellableContinuation<Boolean>? = null
+
+    private val backgroundLocationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    private val locationRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        if (it[ACCESS_FINE_LOCATION] == true) backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
+    }
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (ShizukuStateMachine.isRunning()) {
@@ -204,6 +220,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                             summary = context.getString(R.string.settings_tcp_mode_summary)
                             icon = maybeGetRestartIcon(KEY_TCP_MODE)
                             tcpPortPreference.isVisible = newValue
+                            bootModePreference.isVisible = newValue
                         }
                         
                         if (!newValue && !ShizukuStateMachine.isRunning() && needsRestart(KEY_TCP_MODE, newValue)) {
@@ -224,11 +241,50 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         findPreference<Preference>(ShizukuSettings.Keys.KEY_KEEP_WIRELESS_DEBUGGING)!!.isVisible =
             EnvironmentUtils.isTlsSupported()
 
+        findPreference<Preference>(KEY_START_ON_APP)!!.setOnPreferenceChangeListener { _, newValue ->
+            if (newValue == true && !StartOnApp.hasUsageAccess(context) && !StartOnApp.allowUsageAccess(context)) {
+                AppAlertDialogBuilder(context)
+                    .setMessage(R.string.settings_start_on_app_usage_access)
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        runCatching { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+            true
+        }
+        findPreference<Preference>(KEY_START_ON_APP_PACKAGES)!!.setOnPreferenceClickListener {
+            showStartOnAppPicker()
+            true
+        }
+
+        findPreference<Preference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
+            isVisible = EnvironmentUtils.isTlsSupported()
+            summary = context.getString(R.string.settings_trusted_wifi_summary) + "\n" +
+                context.getString(R.string.settings_trusted_wifi_background_note)
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue == true) requestLocation()
+                true
+            }
+        }
+        findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.apply {
+            isVisible = EnvironmentUtils.isTlsSupported()
+            summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString()
+            setOnPreferenceClickListener {
+                showTrustedNetworks(it)
+                true
+            }
+        }
+
         // The prompt needs the device credential option of Android 11.
         findPreference<Preference>(KEY_CONFIRM_GRANTS)!!.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 
         findPreference<Preference>(KEY_ANNOUNCE_STATE)!!.summary =
             context.getString(R.string.settings_announce_state_summary, ShizukuStateMachine.ACTION_STATE_CHANGED)
+
+        // Opening the TCP port at boot only makes sense where TCP mode can be chosen and is on.
+        bootModePreference = findPreference(KEY_BOOT_MODE)!!
+        bootModePreference.isVisible = EnvironmentUtils.isTlsSupported() && tcpModePreference.isChecked
 
         tcpPortPreference.apply {
             isVisible = tcpModePreference.isVisible && tcpModePreference.isChecked
@@ -396,6 +452,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         when (key) {
             AppsCache.KEY_ENABLED -> if (!sharedPreferences.getBoolean(key, true)) AppsCache.clear()
             KEY_WATCHDOG -> watchdogPreference.isChecked = ShizukuSettings.isWatchdogRunning()
+            // The running watchdog picks the change up when it is started again.
+            KEY_START_ON_APP -> if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
+            KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING -> TrustedWifi.updateWatch(requireContext())
             KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
             UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
                 updateBackgroundState()
@@ -429,6 +488,69 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         recyclerView.fixEdgeEffect()
 
         return recyclerView
+    }
+
+    // Android shows the network name only with location access, in the background only with "all the time".
+    private fun requestLocation() {
+        val context = requireContext()
+        // The server grants both without a prompt where adb may do that. Otherwise Android asks.
+        runCatching {
+            for (permission in arrayOf(ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION)) {
+                ShizukuSystemApis.grantRuntimePermission(context.packageName, permission, UserHandleCompat.myUserId())
+            }
+        }
+        if (context.checkSelfPermission(ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            locationRequest.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION))
+        } else if (context.checkSelfPermission(ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
+        }
+    }
+
+    // Only apps that asked for access are offered, and only the running server knows them.
+    private fun showStartOnAppPicker() {
+        val context = requireContext()
+        val packages = runCatching { AuthorizationManager.getPackages() }.getOrNull()?.distinctBy { it.packageName }
+        if (packages == null) {
+            val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
+            SnackbarHelper.show(context, requireView(), message)
+            return
+        }
+        val names = packages.map { it.packageName }
+        val labels = packages.map { it.applicationInfo?.loadLabel(context.packageManager) ?: it.packageName }
+        val chosen = ShizukuSettings.getStartOnAppPackages().toMutableSet()
+        AppAlertDialogBuilder(context)
+            .setTitle(R.string.settings_start_on_app_apps)
+            .setMultiChoiceItems(labels.toTypedArray(), BooleanArray(names.size) { names[it] in chosen }) { _, which, checked ->
+                if (checked) chosen += names[which] else chosen -= names[which]
+            }
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                ShizukuSettings.getPreferences().edit().putStringSet(KEY_START_ON_APP_PACKAGES, chosen).apply()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun showTrustedNetworks(preference: Preference) {
+        val context = requireContext()
+        val names = ShizukuSettings.getTrustedNetworks().sorted().toTypedArray()
+        val kept = names.toMutableSet()
+        fun save(networks: Set<String>) {
+            ShizukuSettings.getPreferences().edit().putStringSet(KEY_TRUSTED_NETWORKS, networks).apply()
+            preference.summary = networks.sorted().joinToString()
+        }
+        AppAlertDialogBuilder(context)
+            .setTitle(R.string.settings_trusted_networks)
+            .setMultiChoiceItems(names, BooleanArray(names.size) { true }) { _, which, checked ->
+                if (checked) kept += names[which] else kept -= names[which]
+            }
+            .setPositiveButton(android.R.string.ok) { _, _ -> save(kept) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton(R.string.settings_trusted_networks_add) { _, _ ->
+                val ssid = TrustedWifi.currentSsid(context)
+                if (ssid != null) save(kept + ssid)
+                else SnackbarHelper.show(context, requireView(), context.getString(R.string.settings_trusted_networks_unknown))
+            }
+            .show()
     }
 
     private fun needsRestart(setting: String, newValue: Any? = null): Boolean {

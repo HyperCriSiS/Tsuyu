@@ -322,6 +322,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         long expiresIn = data.getLong(ServerConstants.REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS);
         // A timed answer is for the whole UID and stays in memory only.
         boolean timed = allowed && onetime && expiresIn > 0;
+        // "Allow anyway": adb may not grant the runtime permission here, so the grant lives in the config only.
+        boolean configOnly = allowed && !onetime && data.getBoolean(ServerConstants.REQUEST_PERMISSION_REPLY_CONFIG_ONLY);
 
         LOGGER.i("dispatchPermissionConfirmationResult: uid=%d, pid=%d, requestCode=%d, allowed=%s, onetime=%s",
                 requestUid, requestPid, requestCode, Boolean.toString(allowed), Boolean.toString(onetime));
@@ -355,10 +357,11 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         if (!onetime) {
             clientManager.timedGrants.remove(requestUid);
-            configManager.update(requestUid, packages, ConfigManager.MASK_PERMISSION, allowed ? ConfigManager.FLAG_ALLOWED : ConfigManager.FLAG_DENIED);
+            int values = allowed ? ConfigManager.FLAG_ALLOWED : ConfigManager.FLAG_DENIED;
+            configManager.update(requestUid, packages, GrantSync.MASK, configOnly ? values | ServerConstants.FLAG_CONFIG_ONLY : values);
         }
 
-        if (!onetime && allowed) {
+        if (!onetime && allowed && !configOnly) {
             int userId = UserHandleCompat.getUserId(requestUid);
 
             for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(requestUid)) {
@@ -449,13 +452,21 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             boolean allowed = (value & ConfigManager.FLAG_ALLOWED) != 0;
             boolean denied = (value & ConfigManager.FLAG_DENIED) != 0;
 
+            // The config-only mark changes with the grant. Such a grant has no runtime permission: adb
+            // may neither grant nor revoke it there, and a failing call must not block the change.
+            ShizukuConfig.PackageEntry old = configManager.find(uid);
+            boolean configOnly = allowed && (value & ServerConstants.FLAG_CONFIG_ONLY) != 0;
+            boolean skipRuntime = configOnly || (!allowed && old != null && (old.flags & ServerConstants.FLAG_CONFIG_ONLY) != 0);
+            mask |= ServerConstants.FLAG_CONFIG_ONLY;
+            if (!configOnly) {
+                value &= ~ServerConstants.FLAG_CONFIG_ONLY;
+            }
+
             clientManager.timedGrants.remove(uid);
 
             List<ClientRecord> records = clientManager.findClients(uid);
             for (ClientRecord record : records) {
-                if (allowed) {
-                    record.allowed = true;
-                } else {
+                if (!allowed) {
                     record.allowed = false;
                     ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
                     onPermissionRevoked(record.packageName);
@@ -468,6 +479,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     continue;
                 }
                 packages.add(packageName);
+                if (skipRuntime) {
+                    continue;
+                }
 
                 int deviceId = 0;//Context.DEVICE_ID_DEFAULT
                 if (allowed) {
@@ -477,7 +491,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 }
             }
 
-            if (!allowed) {
+            if (allowed) {
+                // Only now: where adb may not grant the runtime permission, the grant above threw.
+                for (ClientRecord record : records) {
+                    record.allowed = true;
+                }
+            } else {
                 // Also covers daemon user services whose app has no attached process
                 getUserServiceManager().removeUserServicesForUid(uid);
             }

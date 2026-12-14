@@ -16,6 +16,15 @@
             android:key="start_on_boot"
             android:title="@string/settings_start_on_boot" />
 
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:dependency="start_on_boot"
+            android:entries="@array/boot_mode"
+            android:entryValues="@array/boot_mode_value"
+            android:key="boot_mode"
+            android:summary="@string/settings_boot_mode_summary"
+            android:title="@string/settings_boot_mode" />
+
         <SwitchPreferenceCompat
             android:key="remind_after_boot"
             android:title="@string/settings_remind_after_boot" />
@@ -24,6 +33,17 @@
             android:key="watchdog"
             android:summary="@string/settings_watchdog_summary"
             android:title="@string/settings_watchdog" />
+
+        <SwitchPreferenceCompat
+            android:dependency="watchdog"
+            android:key="start_on_app"
+            android:summary="@string/settings_start_on_app_summary"
+            android:title="@string/settings_start_on_app" />
+
+        <Preference
+            android:dependency="start_on_app"
+            android:key="start_on_app_packages"
+            android:title="@string/settings_start_on_app_apps" />
 
         <SwitchPreferenceCompat
             android:defaultValue="true"
@@ -45,6 +65,16 @@
             android:key="keep_wireless_debugging"
             android:title="@string/settings_keep_wireless_debugging"
             android:summary="@string/settings_keep_wireless_debugging_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="trusted_wifi_only"
+            android:title="@string/settings_trusted_wifi"
+            android:summary="@string/settings_trusted_wifi_summary" />
+
+        <Preference
+            android:dependency="trusted_wifi_only"
+            android:key="trusted_networks"
+            android:title="@string/settings_trusted_networks" />
 
         <SwitchPreferenceCompat
             android:key="auto_disable_usb_debugging"
