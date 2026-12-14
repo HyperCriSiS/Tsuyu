@@ -38,6 +38,23 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="category_reliability"
+        android:title="@string/settings_category_reliability">
+
+        <SwitchPreferenceCompat
+            android:key="watchdog"
+            android:summary="@string/settings_watchdog_summary"
+            android:title="@string/settings_watchdog" />
+
+        <SwitchPreferenceCompat
+            android:dependency="watchdog"
+            android:key="liveness_probe"
+            android:summary="@string/settings_liveness_probe_summary"
+            android:title="@string/settings_liveness_probe" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="category_on_demand"
         android:title="@string/settings_category_on_demand">
 
@@ -63,23 +80,6 @@
         <Preference
             android:selectable="false"
             android:summary="@string/settings_category_on_demand_summary" />
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="category_reliability"
-        android:title="@string/settings_category_reliability">
-
-        <SwitchPreferenceCompat
-            android:key="watchdog"
-            android:summary="@string/settings_watchdog_summary"
-            android:title="@string/settings_watchdog" />
-
-        <SwitchPreferenceCompat
-            android:dependency="watchdog"
-            android:key="liveness_probe"
-            android:summary="@string/settings_liveness_probe_summary"
-            android:title="@string/settings_liveness_probe" />
 
     </PreferenceCategory>
 
