@@ -203,9 +203,9 @@
         durch:</string>
     <string name="bug_report_dialog_update">Prüfen Sie, ob Sie ^1 verwenden.</string>
     <string name="bug_report_dialog_link_update">neueste Version</string>
-    <string name="bug_report_dialog_wiki">Lesen Sie den Abschnitt ^1 und befolgen Sie alle
+    <string name="bug_report_dialog_wiki">Lesen Sie die ^1 und befolgen Sie alle
         relevanten Schritte zur Fehlerbehebung.</string>
-    <string name="bug_report_dialog_link_wiki">Wiki</string>
+    <string name="bug_report_dialog_link_wiki">Hilfeseite</string>
     <string name="bug_report_dialog_issues">Durchsuchen Sie alle Einträge ^1, um zu sehen, ob Ihr
         Fehler bereits gemeldet wurde.</string>
     <string name="bug_report_dialog_link_issues">bestehende Probleme</string>

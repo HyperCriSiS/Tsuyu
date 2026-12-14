@@ -26,7 +26,7 @@ class BugReportDialog : DialogFragment() {
             .asLink("https://github.com/HyperCriSiS/Tsuyu/releases/latest")
 
         val wikiLink = getString(R.string.bug_report_dialog_link_wiki)
-            .asLink("https://github.com/thedjchi/Shizuku/wiki#troubleshooting")
+            .asLink("https://github.com/HyperCriSiS/Tsuyu/blob/master/HELP.md#troubleshooting")
 
         val issuesLink = getString(R.string.bug_report_dialog_link_issues)
             .asLink("https://github.com/HyperCriSiS/Tsuyu/issues")
