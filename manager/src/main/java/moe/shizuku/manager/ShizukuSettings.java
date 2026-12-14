@@ -15,6 +15,8 @@ import java.lang.annotation.Retention;
 import java.util.Locale;
 import moe.shizuku.manager.service.WatchdogService;
 import moe.shizuku.manager.receiver.BootCompleteReceiver;
+import moe.shizuku.manager.receiver.ManualStartReceiver;
+import moe.shizuku.manager.receiver.ManualStopReceiver;
 import moe.shizuku.manager.utils.Token;
 import moe.shizuku.manager.utils.EmptySharedPreferencesImpl;
 import moe.shizuku.manager.utils.EnvironmentUtils;
@@ -141,6 +143,39 @@ public class ShizukuSettings {
         String token = Token.generateToken();
         getPreferences().edit().putString("auth_token", token).apply();
         return token;
+    }
+
+    private static final Class<?>[] AUTOMATION_RECEIVERS = {ManualStartReceiver.class, ManualStopReceiver.class};
+
+    public static boolean getAutomationIntents(Context context) {
+        ComponentName receiver = new ComponentName(context, AUTOMATION_RECEIVERS[0]);
+        return context.getPackageManager().getComponentEnabledSetting(receiver) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+    }
+
+    public static void setAutomationIntents(Context context, boolean enable) {
+        for (Class<?> receiver : AUTOMATION_RECEIVERS) {
+            context.getPackageManager().setComponentEnabledSetting(
+                new ComponentName(context, receiver),
+                enable ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP
+            );
+        }
+    }
+
+    // The receivers used to be always on. Whoever has a token has used automation and keeps them;
+    // everyone else gets them switched off. Null once the choice is stored in the component state.
+    @Nullable
+    static Boolean automationIntentsAfterUpdate(int componentState, @Nullable String authToken) {
+        if (componentState != PackageManager.COMPONENT_ENABLED_STATE_DEFAULT) return null;
+        return authToken != null && !authToken.isEmpty();
+    }
+
+    public static void migrateAutomationIntents(Context context) {
+        // Without readable settings the token is unknown; decide on a later start.
+        if (getPreferences() instanceof EmptySharedPreferencesImpl) return;
+        int state = context.getPackageManager().getComponentEnabledSetting(new ComponentName(context, AUTOMATION_RECEIVERS[0]));
+        Boolean enable = automationIntentsAfterUpdate(state, getPreferences().getString("auth_token", null));
+        if (enable != null) setAutomationIntents(context, enable);
     }
 
     public static boolean getStartOnBoot(Context context) {

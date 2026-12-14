@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">A Tsuyu automatikus újraindítása összeomlás után</string>
     <string name="settings_restart_after_update">Szolgáltatás újraindítása frissítések után</string>
     <string name="settings_restart_after_update_summary">A Tsuyu újraindítása alkalmazásfrissítés után, ha futott</string>
+    <string name="home_automation_allow_intents">Indító és leállító intentek engedélyezése</string>
     <string name="settings_tcp_mode">TCP-mód</string>
     <string name="settings_tcp_mode_summary">"Lehetővé teszi a Tsuyu újraindítását Wi-Fi nélkül. (A Tsuyu-nak az eszköz indítása óta egyszer futnia kellett.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP-port azonnal lezárul. A TCP-mód újbóli bekapcsolásához Wi-Fi kell. Folytatja?"</string>

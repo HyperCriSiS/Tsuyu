@@ -21,6 +21,12 @@
             android:textAppearance="?textAppearanceTitleLarge"
             android:text="@string/home_automation_bottom_sheet_intents" />
 
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/allowSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/home_automation_allow_intents" />
+
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/buttonGroup"
             android:layout_width="wrap_content"

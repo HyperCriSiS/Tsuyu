@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Start Tsuyu på nytt automatisk viss han krasjar</string>
     <string name="settings_restart_after_update">Start tenesta på nytt etter oppdateringar</string>
     <string name="settings_restart_after_update_summary">Start Tsuyu på nytt etter ei appoppdatering viss han køyrde</string>
+    <string name="home_automation_allow_intents">Tillat intents for start og stopp</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Lèt Tsuyu starte på nytt utan Wi-Fi. (Tsuyu må ha køyrt éin gong sidan eininga starta.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten blir lukka med ein gong. For å slå på TCP-modus igjen trengst Wi-Fi. Halde fram?"</string>

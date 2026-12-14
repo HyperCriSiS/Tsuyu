@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Tsuyu가 비정상 종료되면 자동으로 다시 시작</string>
     <string name="settings_restart_after_update">업데이트 후 서비스 다시 시작</string>
     <string name="settings_restart_after_update_summary">Tsuyu가 실행 중이었다면 앱 업데이트 후 다시 시작</string>
+    <string name="home_automation_allow_intents">시작 및 중지 인텐트 허용</string>
     <string name="settings_tcp_mode">TCP 모드</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi 없이도 Tsuyu를 다시 시작할 수 있어요. (기기를 켠 뒤 Tsuyu를 한 번은 실행해야 해요.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 포트가 바로 닫혀요. TCP 모드를 다시 켜려면 Wi-Fi가 필요해요. 계속할까요?"</string>

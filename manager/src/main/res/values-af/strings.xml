@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Herbegin Tsuyu outomaties as dit omval</string>
     <string name="settings_restart_after_update">Herbegin diens ná opdaterings</string>
     <string name="settings_restart_after_update_summary">Herbegin Tsuyu ná \'n programopdatering as dit geloop het</string>
+    <string name="home_automation_allow_intents">Laat begin- en stop-intents toe</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Laat Tsuyu sonder Wi-Fi herbegin. (Tsuyu moes sedert die toestel begin het een keer geloop het.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Die TCP-poort word dadelik gesluit. Om TCP-modus weer aan te skakel, is Wi-Fi nodig. Gaan voort?"</string>

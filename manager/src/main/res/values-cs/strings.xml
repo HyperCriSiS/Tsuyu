@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Automaticky restartovat Tsuyu po pádu</string>
     <string name="settings_restart_after_update">Restartovat službu po aktualizacích</string>
     <string name="settings_restart_after_update_summary">Restartovat Tsuyu po aktualizaci aplikace, pokud běžel</string>
+    <string name="home_automation_allow_intents">Povolit intenty pro spuštění a zastavení</string>
     <string name="settings_tcp_mode">Režim TCP</string>
     <string name="settings_tcp_mode_summary">"Umožní restartovat Tsuyu bez Wi-Fi. (Tsuyu musí být od spuštění zařízení alespoň jednou spuštěn.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP se okamžitě zavře. Pro opětovné zapnutí režimu TCP je nutné Wi-Fi. Pokračovat?"</string>

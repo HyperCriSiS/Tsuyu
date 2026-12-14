@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Automatycznie uruchamiaj Tsuyu ponownie po awarii</string>
     <string name="settings_restart_after_update">Uruchamiaj usługę ponownie po aktualizacjach</string>
     <string name="settings_restart_after_update_summary">Uruchamiaj Tsuyu ponownie po aktualizacji aplikacji, jeśli działał</string>
+    <string name="home_automation_allow_intents">Zezwalaj na intencje uruchamiania i zatrzymywania</string>
     <string name="settings_tcp_mode">Tryb TCP</string>
     <string name="settings_tcp_mode_summary">"Pozwala uruchomić Tsuyu ponownie bez Wi-Fi. (Tsuyu musi działać co najmniej raz od startu urządzenia.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP zostanie natychmiast zamknięty. Ponowne włączenie trybu TCP wymaga Wi-Fi. Kontynuować?"</string>

@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Starta om Tsuyu automatiskt om den kraschar</string>
     <string name="settings_restart_after_update">Starta om tjänsten efter uppdateringar</string>
     <string name="settings_restart_after_update_summary">Starta om Tsuyu efter en appuppdatering om den kördes</string>
+    <string name="home_automation_allow_intents">Tillåt intents för start och stopp</string>
     <string name="settings_tcp_mode">TCP-läge</string>
     <string name="settings_tcp_mode_summary">"Låter Tsuyu startas om utan Wi-Fi. (Tsuyu måste ha körts en gång sedan enheten startades.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten stängs direkt. För att aktivera TCP-läget igen behövs Wi-Fi. Vill du fortsätta?"</string>

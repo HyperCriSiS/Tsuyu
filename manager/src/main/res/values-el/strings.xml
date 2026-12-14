@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Αυτόματη επανεκκίνηση του Tsuyu σε περίπτωση κατάρρευσης</string>
     <string name="settings_restart_after_update">Επανεκκίνηση υπηρεσίας μετά από ενημερώσεις</string>
     <string name="settings_restart_after_update_summary">Επανεκκίνηση του Tsuyu μετά από ενημέρωση της εφαρμογής, αν εκτελούνταν</string>
+    <string name="home_automation_allow_intents">Να επιτρέπονται τα intents έναρξης και διακοπής</string>
     <string name="settings_tcp_mode">Λειτουργία TCP</string>
     <string name="settings_tcp_mode_summary">"Επιτρέπει στο Tsuyu να επανεκκινεί χωρίς Wi-Fi. (Το Tsuyu πρέπει να έχει εκτελεστεί μία φορά από την εκκίνηση της συσκευής.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Το TCP port κλείνει αμέσως. Για να ενεργοποιήσετε ξανά τη λειτουργία TCP χρειάζεται Wi-Fi. Συνέχεια;"</string>

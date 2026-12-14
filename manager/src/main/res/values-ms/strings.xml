@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Mulakan semula Tsuyu secara automatik jika ia ranap</string>
     <string name="settings_restart_after_update">Mulakan semula perkhidmatan selepas kemas kini</string>
     <string name="settings_restart_after_update_summary">Mulakan semula Tsuyu selepas kemas kini apl jika ia sedang berjalan</string>
+    <string name="home_automation_allow_intents">Benarkan intent mula dan henti</string>
     <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Membolehkan Tsuyu dimulakan semula tanpa Wi-Fi. (Tsuyu mesti telah berjalan sekali sejak peranti dihidupkan.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ditutup serta-merta. Menghidupkan semula mod TCP memerlukan Wi-Fi. Teruskan?"</string>

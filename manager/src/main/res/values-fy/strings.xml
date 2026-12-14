@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Tsuyu automatysk opnij starte nei in crash</string>
     <string name="settings_restart_after_update">Tsjinst opnij starte nei updates</string>
     <string name="settings_restart_after_update_summary">Tsuyu nei in app-update opnij starte as it draaide</string>
+    <string name="home_automation_allow_intents">Intents foar starten en stopjen tastean</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Lit Tsuyu sûnder wifi opnij starte. (Tsuyu moat sûnt it opstarten fan it apparaat ien kear rûn hawwe.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"De TCP-port slút daliks. Foar it wer ynskeakeljen fan TCP-modus is wifi nedich. Trochgean?"</string>

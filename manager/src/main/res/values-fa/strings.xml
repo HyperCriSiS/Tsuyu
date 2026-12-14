@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">راه‌اندازی مجدد خودکار Tsuyu در صورت از کار افتادن</string>
     <string name="settings_restart_after_update">راه‌اندازی مجدد سرویس پس از به‌روزرسانی‌ها</string>
     <string name="settings_restart_after_update_summary">راه‌اندازی مجدد Tsuyu پس از به‌روزرسانی برنامه، اگر در حال اجرا بود</string>
+    <string name="home_automation_allow_intents">اجازه به intentهای شروع و توقف</string>
     <string name="settings_tcp_mode">حالت TCP</string>
     <string name="settings_tcp_mode_summary">"به Tsuyu اجازه می‌دهد بدون Wi-Fi دوباره شروع شود. (Tsuyu باید از زمان روشن شدن دستگاه یک بار اجرا شده باشد.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port بلافاصله بسته می‌شود. برای روشن کردن دوباره حالت TCP به Wi-Fi نیاز است. ادامه می‌دهید؟"</string>

@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Genstart automatisk Tsuyu, hvis den går ned</string>
     <string name="settings_restart_after_update">Genstart tjenesten efter opdateringer</string>
     <string name="settings_restart_after_update_summary">Genstart Tsuyu efter en appopdatering, hvis den kørte</string>
+    <string name="home_automation_allow_intents">Tillad intents til start og stop</string>
     <string name="settings_tcp_mode">TCP-tilstand</string>
     <string name="settings_tcp_mode_summary">"Lader Tsuyu genstarte uden Wi-Fi. (Tsuyu skal have kørt én gang, siden enheden blev startet.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten lukkes med det samme. For at slå TCP-tilstand til igen skal der være Wi-Fi. Fortsæt?"</string>

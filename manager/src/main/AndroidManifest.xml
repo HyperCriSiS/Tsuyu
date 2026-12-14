@@ -247,9 +247,10 @@
             </intent-filter>
         </receiver>
 
+        <!-- Off until the user allows automation intents on the home screen. -->
         <receiver
             android:name=".receiver.ManualStartReceiver"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true">
             <intent-filter>
                 <action android:name="${applicationId}.START" />
@@ -258,7 +259,7 @@
 
         <receiver
             android:name=".receiver.ManualStopReceiver"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true">
             <intent-filter>
                 <action android:name="${applicationId}.STOP" />

@@ -54,6 +54,11 @@ class AutomationViewHolder(
             )
 
             sheetBinding.apply {
+                allowSwitch.isChecked = ShizukuSettings.getAutomationIntents(context)
+                allowSwitch.setOnCheckedChangeListener { _, isChecked ->
+                    ShizukuSettings.setAutomationIntents(context, isChecked)
+                }
+
                 val action = getIntentAction(buttonGroup.checkedButtonId)
                 val fields = listOf(
                     Field(actionLayout, actionEditText, action),

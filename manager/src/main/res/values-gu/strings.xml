@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Tsuyu ક્રૅશ થાય તો આપમેળે ફરી શરૂ કરો</string>
     <string name="settings_restart_after_update">અપડેટ પછી સેવા ફરી શરૂ કરો</string>
     <string name="settings_restart_after_update_summary">Tsuyu ચાલુ હોય તો ઍપ અપડેટ પછી તેને ફરી શરૂ કરો</string>
+    <string name="home_automation_allow_intents">શરૂ અને બંધ કરવાના Intent ને મંજૂરી આપો</string>
     <string name="settings_tcp_mode">TCP મોડ</string>
     <string name="settings_tcp_mode_summary">"Tsuyu ને Wi-Fi વિના ફરી શરૂ થવા દે છે. (ઉપકરણ શરૂ થયા પછી Tsuyu એક વાર ચાલ્યું હોવું જોઈએ.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP પોર્ટ તરત બંધ થાય છે. TCP મોડ ફરી ચાલુ કરવા Wi-Fi જરૂરી છે. ચાલુ રાખવું છે?"</string>

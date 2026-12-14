@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Tsuyu awtomatiski znowa zachopiś, jolic se zawali</string>
     <string name="settings_restart_after_update">Słužbu pó aktualizacijach znowa zachopiś</string>
     <string name="settings_restart_after_update_summary">Tsuyu pó aktualizaciji nałoženja znowa zachopiś, jolic jo běžał</string>
+    <string name="home_automation_allow_intents">Intenty za zachopjenje a zastajenje dowóliś</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Zmóžnijo Tsuyu bźez Wi-Fi znowa zachopiś. (Tsuyu musy wót startowanja rěda jaden raz běžaś.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-port se pónamakajucy zacynijo. Aby se TCP-modus zasej zašaltował, jo Wi-Fi trěbne. Pókšacowaś?"</string>

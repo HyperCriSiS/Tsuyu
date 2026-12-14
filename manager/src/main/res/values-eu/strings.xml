@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Berrabiarazi Tsuyu automatikoki huts egiten badu</string>
     <string name="settings_restart_after_update">Berrabiarazi zerbitzua eguneratzeen ondoren</string>
     <string name="settings_restart_after_update_summary">Berrabiarazi Tsuyu aplikazioa eguneratu ondoren, martxan bazegoen</string>
+    <string name="home_automation_allow_intents">Baimendu hasteko eta gelditzeko intent-ak</string>
     <string name="settings_tcp_mode">TCP modua</string>
     <string name="settings_tcp_mode_summary">"Tsuyu Wi-Fi gabe berrabiarazteko aukera ematen du. (Tsuyu behin exekutatu behar da gailua piztu zenetik.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portua berehala ixten da. TCP modua berriro aktibatzeko Wi-Fi behar da. Jarraitu?"</string>

@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Автоматически перезапускать Tsuyu после сбоя</string>
     <string name="settings_restart_after_update">Перезапускать службу после обновлений</string>
     <string name="settings_restart_after_update_summary">Перезапускать Tsuyu после обновления приложения, если он был запущен</string>
+    <string name="home_automation_allow_intents">Разрешить intent для запуска и остановки</string>
     <string name="settings_tcp_mode">Режим TCP</string>
     <string name="settings_tcp_mode_summary">"Позволяет перезапускать Tsuyu без Wi-Fi. (Tsuyu должен был запускаться хотя бы раз после включения устройства.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Порт TCP будет закрыт сразу. Чтобы снова включить режим TCP, нужен Wi-Fi. Продолжить?"</string>

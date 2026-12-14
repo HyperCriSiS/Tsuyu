@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Tsuyu çökerse otomatik olarak yeniden başlat</string>
     <string name="settings_restart_after_update">Güncellemelerden sonra hizmeti yeniden başlat</string>
     <string name="settings_restart_after_update_summary">Tsuyu çalışıyorsa uygulama güncellemesinden sonra yeniden başlat</string>
+    <string name="home_automation_allow_intents">Başlatma ve durdurma intent\'lerine izin ver</string>
     <string name="settings_tcp_mode">TCP modu</string>
     <string name="settings_tcp_mode_summary">"Tsuyu\'nun Wi-Fi olmadan yeniden başlamasını sağlar. (Cihaz açıldıktan sonra Tsuyu en az bir kez çalışmış olmalıdır.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu hemen kapanır. TCP modunu yeniden açmak için Wi-Fi gerekir. Devam edilsin mi?"</string>
