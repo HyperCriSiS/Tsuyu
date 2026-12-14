@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Posljednje automatsko pokretanje nije uspjelo, %1$s</string>
     <string name="home_check_last_start_waiting">Automatsko pokretanje čeka na Wi-Fi</string>
     <string name="button_open">Otvori</string>
+    <string name="button_allow">Dozvoli</string>
+    <string name="home_check_local_network">Pristup lokalnoj mreži je isključen</string>
+    <string name="home_check_local_network_summary">Bez njega Android traži potvrdu svaki put kada se Tsuyu pokrene nakon ponovnog pokretanja.</string>
     <string name="button_pair">Upari</string>
     <string name="button_command">Naredba</string>
     <string name="home_other_title">Drugi načini pokretanja</string>

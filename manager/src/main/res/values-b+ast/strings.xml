@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">L\'últimu aniciu automáticu falló, %1$s</string>
     <string name="home_check_last_start_waiting">L\'aniciu automáticu ta esperando al Wi-Fi</string>
     <string name="button_open">Abrir</string>
+    <string name="button_allow">Permitir</string>
+    <string name="home_check_local_network">L\'accesu a la rede llocal ta desactiváu</string>
+    <string name="home_check_local_network_summary">Ensin él, Android pide confirmación cada vegada que Tsuyu s\'anicia dempués de reaniciar.</string>
     <string name="button_pair">Enllazar</string>
     <string name="button_command">Comandu</string>
     <string name="home_other_title">Otres formes d\'aniciar</string>

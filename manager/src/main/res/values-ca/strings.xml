@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">L\'últim inici automàtic ha fallat, %1$s</string>
     <string name="home_check_last_start_waiting">L\'inici automàtic espera el Wi-Fi</string>
     <string name="button_open">Obre</string>
+    <string name="button_allow">Permet</string>
+    <string name="home_check_local_network">L\'accés a la xarxa local està desactivat</string>
+    <string name="home_check_local_network_summary">Sense aquest accés, Android demana confirmació cada vegada que Tsuyu s\'inicia després de reiniciar.</string>
     <string name="button_pair">Vincula</string>
     <string name="button_command">Ordre</string>
     <string name="home_other_title">Altres maneres d\'iniciar</string>

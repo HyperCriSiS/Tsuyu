@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">آخرین شروع خودکار ناموفق بود، %1$s</string>
     <string name="home_check_last_start_waiting">شروع خودکار در انتظار Wi-Fi است</string>
     <string name="button_open">باز کردن</string>
+    <string name="button_allow">اجازه دادن</string>
+    <string name="home_check_local_network">دسترسی به شبکه محلی خاموش است</string>
+    <string name="home_check_local_network_summary">بدون آن، Android هر بار که Tsuyu پس از راه‌اندازی مجدد شروع می‌شود، تأیید می‌خواهد.</string>
     <string name="button_pair">جفت‌سازی</string>
     <string name="button_command">فرمان</string>
     <string name="home_other_title">روش‌های دیگر شروع</string>

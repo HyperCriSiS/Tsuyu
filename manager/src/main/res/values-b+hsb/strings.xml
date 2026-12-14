@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Poslednje awtomatiske startowanje je so njeporadźiło, %1$s</string>
     <string name="home_check_last_start_waiting">Awtomatiske startowanje čaka na WLAN</string>
     <string name="button_open">Wočinić</string>
+    <string name="button_allow">Dowolić</string>
+    <string name="home_check_local_network">Přistup k lokalnej syći je wupinjeny</string>
+    <string name="home_check_local_network_summary">Bjez njeho Android kóždy raz wo wobkrućenje prosy, hdyž so Tsuyu po nowym startowanju startuje.</string>
     <string name="button_pair">Zwjazać</string>
     <string name="button_command">Přikaz</string>
     <string name="home_other_title">Druhe wašnja startowanja</string>

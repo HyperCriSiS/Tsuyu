@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Mulai otomatis terakhir gagal, %1$s</string>
     <string name="home_check_last_start_waiting">Mulai otomatis menunggu Wi-Fi</string>
     <string name="button_open">Buka</string>
+    <string name="button_allow">Izinkan</string>
+    <string name="home_check_local_network">Akses jaringan lokal nonaktif</string>
+    <string name="home_check_local_network_summary">Tanpa akses ini, Android meminta konfirmasi setiap kali Tsuyu dimulai setelah perangkat dimulai ulang.</string>
     <string name="button_pair">Sambungkan</string>
     <string name="button_command">Perintah</string>
     <string name="home_other_title">Cara lain untuk memulai</string>

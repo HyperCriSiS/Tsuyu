@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">前回の自動起動は失敗しました、%1$s</string>
     <string name="home_check_last_start_waiting">自動起動は Wi-Fi を待っています</string>
     <string name="button_open">開く</string>
+    <string name="button_allow">許可</string>
+    <string name="home_check_local_network">ローカル ネットワークへのアクセスがオフです</string>
+    <string name="home_check_local_network_summary">許可しないと、再起動後に Tsuyu が起動するたびに Android が確認を求めます。</string>
     <string name="button_pair">ペア設定</string>
     <string name="button_command">コマンド</string>
     <string name="home_other_title">その他の起動方法</string>

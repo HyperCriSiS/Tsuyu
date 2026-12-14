@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Nisja e fundit automatike dështoi, %1$s</string>
     <string name="home_check_last_start_waiting">Nisja automatike po pret për Wi-Fi</string>
     <string name="button_open">Hap</string>
+    <string name="button_allow">Lejo</string>
+    <string name="home_check_local_network">Qasja në rrjetin lokal është joaktive</string>
+    <string name="home_check_local_network_summary">Pa të, Android kërkon konfirmim sa herë që Tsuyu niset pas një rinisjeje.</string>
     <string name="button_pair">Çifto</string>
     <string name="button_command">Komanda</string>
     <string name="home_other_title">Mënyra të tjera nisjeje</string>

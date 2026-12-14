@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Letzter automatischer Start fehlgeschlagen, %1$s</string>
     <string name="home_check_last_start_waiting">Automatischer Start wartet auf WLAN</string>
     <string name="button_open">Öffnen</string>
+    <string name="button_allow">Erlauben</string>
+    <string name="home_check_local_network">Zugriff auf lokales Netzwerk ist aus</string>
+    <string name="home_check_local_network_summary">Ohne diesen Zugriff fragt Android jedes Mal nach einer Bestätigung, wenn Tsuyu nach einem Neustart startet.</string>
     <string name="button_pair">Koppeln</string>
     <string name="button_command">Befehl</string>
     <string name="home_other_title">Andere Wege zum Start</string>

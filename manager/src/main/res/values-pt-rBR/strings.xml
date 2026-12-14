@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">O último início automático falhou, %1$s</string>
     <string name="home_check_last_start_waiting">O início automático está aguardando o Wi-Fi</string>
     <string name="button_open">Abrir</string>
+    <string name="button_allow">Permitir</string>
+    <string name="home_check_local_network">O acesso à rede local está desativado</string>
+    <string name="home_check_local_network_summary">Sem ele, o Android pede confirmação sempre que o Tsuyu inicia após uma reinicialização.</string>
     <string name="button_pair">Parear</string>
     <string name="button_command">Comando</string>
     <string name="home_other_title">Outras formas de iniciar</string>

@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Az utolsó automatikus indítás sikertelen, %1$s</string>
     <string name="home_check_last_start_waiting">Az automatikus indítás Wi-Fi-re vár</string>
     <string name="button_open">Megnyitás</string>
+    <string name="button_allow">Engedélyezés</string>
+    <string name="home_check_local_network">A helyi hálózati hozzáférés ki van kapcsolva</string>
+    <string name="home_check_local_network_summary">Enélkül az Android minden alkalommal megerősítést kér, amikor a Tsuyu újraindítás után elindul.</string>
     <string name="button_pair">Párosítás</string>
     <string name="button_command">Parancs</string>
     <string name="home_other_title">Más indítási módok</string>

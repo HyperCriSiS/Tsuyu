@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Slědne awtomatiske startowanje njejo se raźiło, %1$s</string>
     <string name="home_check_last_start_waiting">Awtomatiske startowanje caka na Wi-Fi</string>
     <string name="button_open">Wócyniś</string>
+    <string name="button_allow">Dowóliś</string>
+    <string name="home_check_local_network">Pśistup k lokalnej seśi jo wušaltowany</string>
+    <string name="home_check_local_network_summary">Bźez njogo Android kuždy raz wó wobkšuśenje pšosy, gaž se Tsuyu pó nowem startowanju startujo.</string>
     <string name="button_pair">Parowaś</string>
     <string name="button_command">Pśikaz</string>
     <string name="home_other_title">Druge puśe k startowanju</string>

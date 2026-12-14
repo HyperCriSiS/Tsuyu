@@ -274,6 +274,9 @@
     <string name="home_check_last_start_failed">Abeddu awurman aneggaru ur yeddi ara, %1$s</string>
     <string name="home_check_last_start_waiting">Abeddu awurman yettraju Wi-Fi</string>
     <string name="button_open">Ldi</string>
+    <string name="button_allow">Sireg</string>
+    <string name="home_check_local_network">Anekcum ɣer uẓeṭṭa adigan yensa</string>
+    <string name="home_check_local_network_summary">War-s, Android ad d-isuter asentem yal tikkelt ara d-yekker Tsuyu seld allus n usekker.</string>
     <string name="button_pair">Zmel</string>
     <string name="button_command">Taladna</string>
     <string name="home_other_title">Iberdan nniḍen n tebdart</string>

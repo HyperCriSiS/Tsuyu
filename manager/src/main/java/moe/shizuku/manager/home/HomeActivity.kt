@@ -4,7 +4,11 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.Manifest
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
+import androidx.activity.result.contract.ActivityResultContracts
 import android.os.Process
 import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
@@ -44,6 +48,19 @@ import rikka.shizuku.Shizuku
 abstract class HomeActivity : AppBarActivity() {
 
     private val homeModel: HomeViewModel by viewModels()
+
+    private val localNetworkRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        // After a second refusal Android no longer shows the prompt; the app settings are the only way left.
+        if (!granted && !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_LOCAL_NETWORK)) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        }
+        adapter.updateData()
+    }
+
+    /** Asks for local network access, which a start after a reboot needs on Android 17 to run without a prompt. */
+    fun requestLocalNetwork() {
+        if (StartActions.isLocalNetworkMissing(this)) localNetworkRequest.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+    }
     private val appsModel: AppsViewModel by viewModels()
     private val adapter by unsafeLazy {
         HomeAdapter(homeModel, appsModel, lifecycleScope)
@@ -99,6 +116,8 @@ abstract class HomeActivity : AppBarActivity() {
             )
         }
         homeModel.checkBatteryOptimization()
+
+        if (savedInstanceState == null && ShizukuSettings.getStartOnBoot(this)) requestLocalNetwork()
 
         appsModel.grantedCount.observe(this) {
             if (it.status == Status.SUCCESS) {
