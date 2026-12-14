@@ -31,29 +31,29 @@
         android:textSize="20sp"
         tools:text="@string/permission_warning_template" />
 
-    <TextView
+    <com.google.android.material.button.MaterialButton
         android:id="@android:id/button1"
-        style="@style/GrantPermissionsButtons.Top"
+        style="@style/GrantPermissionsButtons.Primary"
         android:text="@string/grant_dialog_button_allow_always" />
 
-    <TextView
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/button_one_hour"
-        style="@style/GrantPermissionsButtons.Middle"
+        style="@style/GrantPermissionsButtons"
         android:text="@string/grant_dialog_button_allow_one_hour" />
 
-    <TextView
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/button_one_time"
-        style="@style/GrantPermissionsButtons.Middle"
+        style="@style/GrantPermissionsButtons"
         android:text="@string/grant_dialog_button_allow_one_time" />
 
-    <TextView
+    <com.google.android.material.button.MaterialButton
         android:id="@android:id/button3"
-        style="@style/GrantPermissionsButtons.Middle"
+        style="@style/GrantPermissionsButtons"
         android:text="@string/grant_dialog_button_deny" />
 
-    <TextView
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/button_deny_always"
-        style="@style/GrantPermissionsButtons.Bottom"
+        style="@style/GrantPermissionsButtons"
         android:text="@string/grant_dialog_button_deny_always" />
 
 </LinearLayout>
