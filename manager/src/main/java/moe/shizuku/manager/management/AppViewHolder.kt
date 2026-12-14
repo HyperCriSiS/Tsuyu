@@ -1,6 +1,7 @@
 package moe.shizuku.manager.management
 
 import android.content.pm.PackageInfo
+import android.text.TextUtils
 import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
@@ -65,8 +66,15 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
             if (uid != 0) {
                 val dialog = AppAlertDialogBuilder(context)
                         .setTitle(R.string.app_management_dialog_adb_is_limited_title)
-                        .setMessage(context.getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()).toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
+                        .setMessage((context.getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()) +
+                            "<p>" + TextUtils.htmlEncode(context.getString(R.string.adb_limited_allow_anyway_note)))
+                            .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
                         .setPositiveButton(android.R.string.ok, null)
+                        .setNeutralButton(R.string.adb_limited_allow_anyway) { _, _ ->
+                            runCatching { AuthorizationManager.grant(packageName, ai.uid, configOnly = true) }
+                            adapter.notifyItemChanged(adapterPosition, Any())
+                            adapter.notifyItemChanged(0)
+                        }
                         .create()
                 dialog.setOnShowListener {
                     (it as AlertDialog).findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()

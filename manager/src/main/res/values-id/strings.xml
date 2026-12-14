@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Memulai Tsuyu di latar belakang saat salah satu aplikasi pilihan dibuka. Memerlukan watchdog dan akses penggunaan</string>
     <string name="settings_start_on_app_apps">Aplikasi yang memulai Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu tidak dapat memberi dirinya akses penggunaan. Izinkan di setelan sistem.</string>
+    <string name="adb_limited_allow_anyway">Tetap izinkan</string>
+    <string name="adb_limited_allow_anyway_note">Anda tetap dapat mengizinkan aplikasi. Aplikasi lalu berfungsi tanpa izin runtime, dan sebagian fungsinya mungkin gagal.</string>
     <string name="settings_keep_wireless_debugging_summary">Biarkan proses debug nirkabel tetap aktif setelah Tsuyu dimulai. Komputer yang pernah disambungkan di jaringan yang sama kemudian dapat terhubung ke ADB, jadi gunakan hanya di jaringan tepercaya</string>
     <string name="settings_auto_disable_usb_debugging">Nonaktifkan Proses debug USB otomatis</string>
     <string name="settings_auto_disable_usb_debugging_summary">Nonaktifkan Proses debug USB saat Tsuyu berhenti</string>

@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Starte Tsuyu op de eftergrûn as ien fan de keazen apps iepene wurdt. Hat de watchdog en gebrûkstagong nedich</string>
     <string name="settings_start_on_app_apps">Apps dy\'t Tsuyu starte</string>
     <string name="settings_start_on_app_usage_access">Tsuyu koe himsels gjin gebrûkstagong jaan. Lit it ta yn de systeemynstellingen.</string>
+    <string name="adb_limited_allow_anyway">Dochs tastean</string>
+    <string name="adb_limited_allow_anyway_note">Jo kinne de app dochs tastean. Dan wurket it sûnder de runtime-tastimming, en guon fan de funksjes kinne mislukke.</string>
     <string name="settings_keep_wireless_debugging_summary">Lit draadloze debugging oan nei it starten fan Tsuyu. Earder keppele kompjûters op itselde netwurk kinne dan ferbine mei ADB, brûk dit dus allinnich op betroubere netwurken</string>
     <string name="settings_auto_disable_usb_debugging">USB-debugging automatysk útskeakelje</string>
     <string name="settings_auto_disable_usb_debugging_summary">USB-debugging útskeakelje as Tsuyu stopt</string>

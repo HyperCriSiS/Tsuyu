@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Startar Tsuyu i bakgrunden när en av de valda apparna öppnas. Kräver Watchdog och åtkomst till användningsdata</string>
     <string name="settings_start_on_app_apps">Appar som startar Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu kunde inte ge sig själv åtkomst till användningsdata. Tillåt det i systeminställningarna.</string>
+    <string name="adb_limited_allow_anyway">Tillåt ändå</string>
+    <string name="adb_limited_allow_anyway_note">Du kan tillåta appen ändå. Den fungerar då utan körningsbehörigheten och vissa funktioner kan misslyckas.</string>
     <string name="settings_keep_wireless_debugging_summary">Låt trådlös felsökning vara aktiverad efter att Tsuyu har startat. Tidigare parkopplade datorer i samma nätverk kan då ansluta till ADB, så använd detta bara i pålitliga nätverk</string>
     <string name="settings_auto_disable_usb_debugging">Stäng av USB-felsökning automatiskt</string>
     <string name="settings_auto_disable_usb_debugging_summary">Stäng av USB-felsökning när Tsuyu stoppas</string>

@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">E nis Tsuyu në sfond kur hapet një nga aplikacionet e zgjedhura. Kërkon Watchdog dhe qasje te të dhënat e përdorimit</string>
     <string name="settings_start_on_app_apps">Aplikacionet që nisin Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu nuk arriti të marrë qasje te të dhënat e përdorimit. Lejoje në cilësimet e sistemit.</string>
+    <string name="adb_limited_allow_anyway">Lejo gjithsesi</string>
+    <string name="adb_limited_allow_anyway_note">Mund ta lejosh aplikacionin gjithsesi. Atëherë funksionon pa lejen e kohës së ekzekutimit dhe disa nga funksionet e tij mund të dështojnë.</string>
     <string name="settings_keep_wireless_debugging_summary">Korrigjimi me valë mbetet i aktivizuar pasi niset Tsuyu. Kompjuterët e çiftuar më parë në të njëjtin rrjet mund të lidhen atëherë me ADB, ndaj përdoreni vetëm në rrjete të besuara</string>
     <string name="settings_auto_disable_usb_debugging">Çaktivizo automatikisht korrigjimin e USB-së</string>
     <string name="settings_auto_disable_usb_debugging_summary">Çaktivizo korrigjimin e USB-së kur ndalon Tsuyu</string>

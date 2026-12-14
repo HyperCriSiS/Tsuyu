@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Anicia Tsuyu en segundu planu cuando s\'abra una de les aplicaciones escoyíes. Necesita Watchdog y l\'accesu al usu</string>
     <string name="settings_start_on_app_apps">Aplicaciones qu\'anicien Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu nun pudo conceder-se l\'accesu al usu. Permítilo nos axustes del sistema.</string>
+    <string name="adb_limited_allow_anyway">Permitir de toes formes</string>
+    <string name="adb_limited_allow_anyway_note">Pues permitir l\'aplicación de toes formes. Entós funciona ensin el permisu d\'execución y dalgunes funciones podríen fallar.</string>
     <string name="settings_keep_wireless_debugging_summary">Dexa activada la depuración inalámbrica dempués d\'aniciar Tsuyu. Los ordenadores enllazaos enantes na mesma rede puen conectase entós a ADB, polo que usa esto namás en redes de confianza</string>
     <string name="settings_auto_disable_usb_debugging">Desactivar la depuración USB automáticamente</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuración USB cuando Tsuyu pare</string>

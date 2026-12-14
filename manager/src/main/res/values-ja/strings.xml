@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">選択したアプリのいずれかが開かれたときに、Tsuyu をバックグラウンドで開始します。Watchdog と使用状況へのアクセスが必要です</string>
     <string name="settings_start_on_app_apps">Tsuyu を開始するアプリ</string>
     <string name="settings_start_on_app_usage_access">Tsuyu は自身に使用状況へのアクセスを付与できませんでした。システム設定で許可してください。</string>
+    <string name="adb_limited_allow_anyway">それでも許可</string>
+    <string name="adb_limited_allow_anyway_note">このアプリをそれでも許可できます。その場合、ランタイム権限なしで動作し、一部の機能が失敗する可能性があります。</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu の起動後も、ワイヤレス デバッグをオンのままにします。同じネットワーク上の以前ペア設定したパソコンが ADB に接続できるようになるため、信頼できるネットワークでのみ使用してください</string>
     <string name="settings_auto_disable_usb_debugging">USB デバッグを自動的にオフにする</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu の停止時に USB デバッグをオフにします</string>

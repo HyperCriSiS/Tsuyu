@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Inicia o Tsuyu em segundo plano quando uma das apps escolhidas é aberta. Requer o Watchdog e o acesso à utilização</string>
     <string name="settings_start_on_app_apps">Apps que iniciam o Tsuyu</string>
     <string name="settings_start_on_app_usage_access">O Tsuyu não conseguiu conceder a si próprio acesso à utilização. Permita nas definições do sistema.</string>
+    <string name="adb_limited_allow_anyway">Permitir mesmo assim</string>
+    <string name="adb_limited_allow_anyway_note">Pode permitir a app mesmo assim. Esta funciona então sem a autorização de tempo de execução, e algumas das suas funções podem falhar.</string>
     <string name="settings_keep_wireless_debugging_summary">Mantém a depuração sem fios ativada depois de o Tsuyu iniciar. Computadores já sincronizados na mesma rede poderão ligar-se ao ADB, por isso utilize apenas em redes de confiança</string>
     <string name="settings_auto_disable_usb_debugging">Desativar a depuração USB automaticamente</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desativa a depuração USB quando o Tsuyu for parado</string>

@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Start Tsuyu op de achtergrond wanneer een van de gekozen apps wordt geopend. Vereist de Watchdog en toegang tot gebruiksgegevens</string>
     <string name="settings_start_on_app_apps">Apps die Tsuyu starten</string>
     <string name="settings_start_on_app_usage_access">Tsuyu kon zichzelf geen toegang tot gebruiksgegevens geven. Sta dit toe in de systeeminstellingen.</string>
+    <string name="adb_limited_allow_anyway">Toch toestaan</string>
+    <string name="adb_limited_allow_anyway_note">De app kan toch worden toegestaan. Deze werkt dan zonder de runtimemachtiging en sommige functies kunnen mislukken.</string>
     <string name="settings_keep_wireless_debugging_summary">Laat draadloze foutopsporing aan nadat Tsuyu is gestart. Eerder gekoppelde computers op hetzelfde netwerk kunnen dan verbinding maken met ADB, dus gebruik dit alleen op vertrouwde netwerken</string>
     <string name="settings_auto_disable_usb_debugging">USB-foutopsporing automatisch uitschakelen</string>
     <string name="settings_auto_disable_usb_debugging_summary">Schakel USB-foutopsporing uit wanneer Tsuyu stopt</string>

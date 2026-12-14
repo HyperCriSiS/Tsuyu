@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Khởi động Tsuyu ở chế độ nền khi một trong các ứng dụng đã chọn được mở. Cần Watchdog và quyền truy cập dữ liệu sử dụng</string>
     <string name="settings_start_on_app_apps">Ứng dụng khởi động Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu không thể tự cấp quyền truy cập dữ liệu sử dụng. Hãy cho phép trong cài đặt hệ thống.</string>
+    <string name="adb_limited_allow_anyway">Vẫn cho phép</string>
+    <string name="adb_limited_allow_anyway_note">Bạn vẫn có thể cho phép ứng dụng. Khi đó ứng dụng hoạt động mà không có quyền thời gian chạy và một số chức năng có thể lỗi.</string>
     <string name="settings_keep_wireless_debugging_summary">Giữ bật gỡ lỗi không dây sau khi Tsuyu khởi động. Khi đó các máy tính đã ghép nối trước đó trên cùng mạng có thể kết nối với ADB, vì vậy chỉ dùng trên các mạng đáng tin cậy</string>
     <string name="settings_auto_disable_usb_debugging">Tự động tắt gỡ lỗi USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tắt gỡ lỗi USB khi Tsuyu dừng</string>

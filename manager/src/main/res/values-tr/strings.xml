@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Seçilen uygulamalardan biri açıldığında Tsuyu uygulamasını arka planda başlatır. Watchdog ve kullanım verilerine erişim gerekir</string>
     <string name="settings_start_on_app_apps">Tsuyu uygulamasını başlatan uygulamalar</string>
     <string name="settings_start_on_app_usage_access">Tsuyu kendine kullanım verilerine erişim izni veremedi. Sistem ayarlarından izin verin.</string>
+    <string name="adb_limited_allow_anyway">Yine de izin ver</string>
+    <string name="adb_limited_allow_anyway_note">Uygulamaya yine de izin verebilirsiniz. Bu durumda çalışma zamanı izni olmadan çalışır ve bazı işlevleri başarısız olabilir.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu başladıktan sonra Kablosuz hata ayıklamayı açık bırakır. Aynı ağdaki daha önce eşlenmiş bilgisayarlar ADB\'ye bağlanabilir, bu yüzden yalnızca güvendiğiniz ağlarda kullanın</string>
     <string name="settings_auto_disable_usb_debugging">USB hata ayıklamayı otomatik kapat</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu durduğunda USB hata ayıklamayı kapat</string>

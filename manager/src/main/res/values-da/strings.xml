@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Starter Tsuyu i baggrunden, når en af de valgte apps åbnes. Kræver watchdog og adgang til brug</string>
     <string name="settings_start_on_app_apps">Apps, der starter Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu kunne ikke give sig selv adgang til brug. Tillad det i systemindstillingerne.</string>
+    <string name="adb_limited_allow_anyway">Tillad alligevel</string>
+    <string name="adb_limited_allow_anyway_note">Du kan tillade appen alligevel. Den fungerer så uden runtime-tilladelsen, og nogle funktioner kan fejle.</string>
     <string name="settings_keep_wireless_debugging_summary">Lad trådløs fejlretning være slået til, efter Tsuyu er startet. Tidligere parrede computere på samme netværk kan så oprette forbindelse til ADB, så brug kun dette på netværk, du stoler på</string>
     <string name="settings_auto_disable_usb_debugging">Slå USB-fejlretning fra automatisk</string>
     <string name="settings_auto_disable_usb_debugging_summary">Slå USB-fejlretning fra, når Tsuyu stopper</string>

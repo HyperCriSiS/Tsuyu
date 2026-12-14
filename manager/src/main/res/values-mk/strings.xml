@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Го стартува Tsuyu во заднина кога ќе се отвори една од избраните апликации. Потребни се Watchdog и пристап до употребата</string>
     <string name="settings_start_on_app_apps">Апликации што го стартуваат Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu не успеа сам да си даде пристап до употребата. Дозволете го во системските поставки.</string>
+    <string name="adb_limited_allow_anyway">Дозволи сепак</string>
+    <string name="adb_limited_allow_anyway_note">Можете сепак да ја дозволите апликацијата. Тогаш работи без дозвола за извршување, а некои нејзини функции може да откажат.</string>
     <string name="settings_keep_wireless_debugging_summary">Оставете го безжичното отстранување грешки вклучено откако ќе се стартува Tsuyu. Претходно спарените компјутери на истата мрежа тогаш можат да се поврзат со ADB, затоа користете го ова само на доверливи мрежи</string>
     <string name="settings_auto_disable_usb_debugging">Автоматски исклучи го отстранувањето грешки преку USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Исклучи го отстранувањето грешки преку USB кога Tsuyu запира</string>

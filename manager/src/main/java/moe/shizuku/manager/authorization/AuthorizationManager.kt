@@ -83,11 +83,13 @@ object AuthorizationManager {
         return if (flags and ServerConstants.FLAG_TIMED == 0) 0 else (flags ushr ServerConstants.TIMED_SECONDS_SHIFT) * 1000L
     }
 
-    fun grant(packageName: String, uid: Int) {
+    /** [configOnly]: "Allow anyway" where adb may not grant the runtime permission; the server stores the grant only. */
+    fun grant(packageName: String, uid: Int, configOnly: Boolean = false) {
         if (Shizuku.isPreV11()) {
             ShizukuSystemApis.grantRuntimePermission(packageName, Manifest.permission.API_V23, uid / 100000)
         } else {
-            Shizuku.updateFlagsForUid(uid, MASK_PERMISSION, FLAG_ALLOWED)
+            val mark = if (configOnly) ServerConstants.FLAG_CONFIG_ONLY else 0
+            Shizuku.updateFlagsForUid(uid, MASK_PERMISSION or mark, FLAG_ALLOWED or mark)
         }
     }
 

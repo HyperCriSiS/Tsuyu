@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">ఎంచుకున్న యాప్‌లలో ఒకటి తెరిచినప్పుడు Tsuyuను బ్యాక్‌గ్రౌండ్‌లో ప్రారంభిస్తుంది. Watchdog మరియు వినియోగ యాక్సెస్ అవసరం</string>
     <string name="settings_start_on_app_apps">Tsuyuను ప్రారంభించే యాప్‌లు</string>
     <string name="settings_start_on_app_usage_access">Tsuyu తనకు తానుగా వినియోగ యాక్సెస్ ఇచ్చుకోలేకపోయింది. సిస్టమ్ సెట్టింగ్‌లలో దాన్ని అనుమతించండి.</string>
+    <string name="adb_limited_allow_anyway">ఏమైనా అనుమతించు</string>
+    <string name="adb_limited_allow_anyway_note">మీరు యాప్‌ను ఏమైనా అనుమతించవచ్చు. అప్పుడు అది రన్‌టైమ్ అనుమతి లేకుండా పనిచేస్తుంది, మరియు దాని కొన్ని ఫంక్షన్‌లు విఫలం కావచ్చు.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu ప్రారంభమైన తర్వాత వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్‌లోనే ఉంచుతుంది. అదే నెట్‌వర్క్‌లో ఇంతకు ముందు జత చేసిన కంప్యూటర్‌లు అప్పుడు ADBకి కనెక్ట్ కాగలవు, కాబట్టి విశ్వసనీయ నెట్‌వర్క్‌లలో మాత్రమే దీన్ని ఉపయోగించండి</string>
     <string name="settings_auto_disable_usb_debugging">USB డీబగ్గింగ్‌ను ఆటోమేటిక్‌గా ఆఫ్ చేయి</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu ఆగినప్పుడు USB డీబగ్గింగ్‌ను ఆఫ్ చేయి</string>

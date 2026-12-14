@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">開啟所選應用程式之一時，在背景啟動 Tsuyu。需要 Watchdog 和使用情況存取權</string>
     <string name="settings_start_on_app_apps">啟動 Tsuyu 的應用程式</string>
     <string name="settings_start_on_app_usage_access">Tsuyu 無法自行取得使用情況存取權。請在系統設定中允許。</string>
+    <string name="adb_limited_allow_anyway">仍要允許</string>
+    <string name="adb_limited_allow_anyway_note">您仍可允許該應用程式。之後它會在沒有執行階段權限的情況下運作，部分功能可能會失敗。</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu 啟動後保持無線偵錯開啟。之後同一網路中已配對過的電腦都能連線至 ADB，因此請僅在信任的網路中使用</string>
     <string name="settings_auto_disable_usb_debugging">自動關閉 USB 偵錯</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu 停止時關閉 USB 偵錯</string>

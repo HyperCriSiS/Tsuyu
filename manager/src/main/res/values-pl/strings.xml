@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Uruchamia Tsuyu w tle po otwarciu jednej z wybranych aplikacji. Wymaga Watchdog i dostępu do danych o użyciu</string>
     <string name="settings_start_on_app_apps">Aplikacje uruchamiające Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Nie udało się nadać Tsuyu dostępu do danych o użyciu. Zezwól na to w ustawieniach systemu.</string>
+    <string name="adb_limited_allow_anyway">Zezwól mimo to</string>
+    <string name="adb_limited_allow_anyway_note">Możesz mimo to zezwolić aplikacji. Będzie wtedy działać bez uprawnienia czasu wykonania, a niektóre jej funkcje mogą zawieść.</string>
     <string name="settings_keep_wireless_debugging_summary">Debugowanie bezprzewodowe pozostaje włączone po uruchomieniu Tsuyu. Wcześniej sparowane komputery w tej samej sieci mogą wtedy łączyć się z ADB, więc używaj tego tylko w zaufanych sieciach</string>
     <string name="settings_auto_disable_usb_debugging">Wyłączaj debugowanie USB automatycznie</string>
     <string name="settings_auto_disable_usb_debugging_summary">Wyłącz debugowanie USB, gdy Tsuyu się zatrzyma</string>

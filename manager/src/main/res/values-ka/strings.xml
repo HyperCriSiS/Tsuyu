@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">უშვებს Tsuyu-ს ფონურად არჩეული აპებიდან ერთ-ერთის გახსნისას. საჭიროა Watchdog და გამოყენების წვდომა</string>
     <string name="settings_start_on_app_apps">აპები, რომლებიც უშვებენ Tsuyu-ს</string>
     <string name="settings_start_on_app_usage_access">Tsuyu-მ ვერ მიანიჭა საკუთარ თავს გამოყენების წვდომა. დართეთ ის სისტემის პარამეტრებში.</string>
+    <string name="adb_limited_allow_anyway">მაინც დაშვება</string>
+    <string name="adb_limited_allow_anyway_note">აპს მაინც შეგიძლიათ დართოთ ნება. მაშინ ის იმუშავებს გაშვების ნებართვის გარეშე და ზოგიერთი ფუნქცია შეიძლება ვერ მოხერხდეს.</string>
     <string name="settings_keep_wireless_debugging_summary">უსადენო გამართვა Tsuyu-ს გაშვების შემდეგაც ჩართული დარჩება. იმავე ქსელში ადრე დაწყვილებულ კომპიუტერებს მაშინ ADB-თან დაკავშირება შეეძლებათ, ამიტომ გამოიყენეთ მხოლოდ სანდო ქსელებში</string>
     <string name="settings_auto_disable_usb_debugging">USB გამართვის ავტომატურად გამორთვა</string>
     <string name="settings_auto_disable_usb_debugging_summary">USB გამართვა გაითიშება, როცა Tsuyu გაჩერდება</string>

@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Tsuyu atzeko planoan hasten du aukeratutako aplikazioetako bat irekitzen denean. Watchdog eta erabilera-sarbidea behar ditu</string>
     <string name="settings_start_on_app_apps">Tsuyu hasten duten aplikazioak</string>
     <string name="settings_start_on_app_usage_access">Tsuyuk ezin izan dio bere buruari erabilera-sarbidea eman. Baimendu sistemaren ezarpenetan.</string>
+    <string name="adb_limited_allow_anyway">Baimendu hala ere</string>
+    <string name="adb_limited_allow_anyway_note">Aplikazioa hala ere baimendu dezakezu. Orduan exekuzio-denborako baimenik gabe funtzionatzen du, eta funtzio batzuk huts egin dezakete.</string>
     <string name="settings_keep_wireless_debugging_summary">Hari gabeko arazketak aktibatuta jarraitzen du Tsuyu hasi ondoren. Sare berean lehendik parekatutako ordenagailuak ADBra konekta daitezke orduan, beraz erabili konfiantzazko sareetan soilik</string>
     <string name="settings_auto_disable_usb_debugging">Desaktibatu USB bidezko arazketa automatikoki</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desaktibatu USB bidezko arazketa Tsuyu gelditzen denean</string>

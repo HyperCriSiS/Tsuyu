@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Inicia Tsuyu en segon pla quan s\'obre una de les aplicacions triades. Necessita el watchdog i l\'accés a l\'ús</string>
     <string name="settings_start_on_app_apps">Aplicacions que inicien Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu no ha pogut concedir-se l\'accés a l\'ús. Permeteu-lo a la configuració del sistema.</string>
+    <string name="adb_limited_allow_anyway">Permet igualment</string>
+    <string name="adb_limited_allow_anyway_note">Podeu permetre l\'aplicació igualment. Llavors funciona sense el permís d\'execució i algunes funcions poden fallar.</string>
     <string name="settings_keep_wireless_debugging_summary">Deixa activada la depuració sense fil després d\'iniciar Tsuyu. Els ordinadors vinculats prèviament a la mateixa xarxa poden connectar-se a ADB, per això només s\'ha de fer servir en xarxes de confiança</string>
     <string name="settings_auto_disable_usb_debugging">Desactiva automàticament la depuració per USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuració per USB quan Tsuyu s\'aturi</string>

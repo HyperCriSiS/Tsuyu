@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Memulakan Tsuyu di latar belakang apabila salah satu apl pilihan dibuka. Memerlukan Watchdog dan akses penggunaan</string>
     <string name="settings_start_on_app_apps">Apl yang memulakan Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu tidak dapat memberi dirinya akses penggunaan. Benarkan dalam tetapan sistem.</string>
+    <string name="adb_limited_allow_anyway">Benarkan juga</string>
+    <string name="adb_limited_allow_anyway_note">Anda boleh membenarkan apl itu juga. Ia kemudian berfungsi tanpa kebenaran masa jalan, dan sesetengah fungsinya mungkin gagal.</string>
     <string name="settings_keep_wireless_debugging_summary">Biarkan penyahpepijatan wayarles hidup selepas Tsuyu dimulakan. Komputer yang telah digandingkan pada rangkaian yang sama kemudian boleh menyambung ke ADB, jadi gunakan ini pada rangkaian yang dipercayai sahaja</string>
     <string name="settings_auto_disable_usb_debugging">Matikan Penyahpepijatan USB secara automatik</string>
     <string name="settings_auto_disable_usb_debugging_summary">Matikan Penyahpepijatan USB apabila Tsuyu berhenti</string>

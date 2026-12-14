@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">ਚੁਣੀਆਂ ਐਪਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਖੁੱਲ੍ਹਣ ਉੱਤੇ Tsuyu ਨੂੰ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ। Watchdog ਅਤੇ ਵਰਤੋਂ ਦੀ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</string>
     <string name="settings_start_on_app_apps">ਉਹ ਐਪਾਂ ਜੋ Tsuyu ਨੂੰ ਸ਼ੁਰੂ ਕਰਦੀਆਂ ਹਨ</string>
     <string name="settings_start_on_app_usage_access">Tsuyu ਖੁਦ ਨੂੰ ਵਰਤੋਂ ਦੀ ਪਹੁੰਚ ਨਹੀਂ ਦੇ ਸਕੀ। ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸਨੂੰ ਮਨਜ਼ੂਰ ਕਰੋ।</string>
+    <string name="adb_limited_allow_anyway">ਫਿਰ ਵੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="adb_limited_allow_anyway_note">ਤੁਸੀਂ ਐਪ ਨੂੰ ਫਿਰ ਵੀ ਇਜਾਜ਼ਤ ਦੇ ਸਕਦੇ ਹੋ। ਫਿਰ ਇਹ ਰਨਟਾਈਮ ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ ਕੰਮ ਕਰਦੀ ਹੈ, ਅਤੇ ਇਸਦੇ ਕੁਝ ਫੰਕਸ਼ਨ ਫੇਲ੍ਹ ਹੋ ਸਕਦੇ ਹਨ।</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਰੱਖੋ। ਇਸ ਤਰ੍ਹਾਂ ਇੱਕੋ ਨੈੱਟਵਰਕ ਉੱਤੇ ਪਹਿਲਾਂ ਜੋੜਾਬੱਧ ਕੰਪਿਊਟਰ ADB ਨਾਲ ਕਨੈਕਟ ਹੋ ਸਕਦੇ ਹਨ, ਇਸ ਲਈ ਇਸਨੂੰ ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕਾਂ ਉੱਤੇ ਵਰਤੋ</string>
     <string name="settings_auto_disable_usb_debugging">USB ਡੀਬੱਗਿੰਗ ਆਪਣੇ-ਆਪ ਬੰਦ ਕਰੋ</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu ਬੰਦ ਹੋਣ ਉੱਤੇ USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰੋ</string>

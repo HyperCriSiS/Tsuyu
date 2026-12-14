@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Spustí Tsuyu na pozadí po otvorení jednej z vybraných aplikácií. Vyžaduje Watchdog a prístup k údajom o používaní</string>
     <string name="settings_start_on_app_apps">Aplikácie, ktoré spustia Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu sa nepodarilo udeliť si prístup k údajom o používaní. Povoľte ho v nastaveniach systému.</string>
+    <string name="adb_limited_allow_anyway">Napriek tomu povoliť</string>
+    <string name="adb_limited_allow_anyway_note">Aplikáciu môžete napriek tomu povoliť. Potom bude fungovať bez povolenia za behu a niektoré jej funkcie môžu zlyhať.</string>
     <string name="settings_keep_wireless_debugging_summary">Bezdrôtové ladenie ostane po spustení Tsuyu zapnuté. Predtým spárované počítače v tej istej sieti sa potom môžu pripojiť k ADB, preto túto možnosť používajte iba v dôveryhodných sieťach</string>
     <string name="settings_auto_disable_usb_debugging">Automaticky vypnúť Ladenie cez USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Vypnúť Ladenie cez USB, keď sa Tsuyu zastaví</string>

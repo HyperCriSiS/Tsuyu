@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">নির্বাচিত অ্যাপগুলোর কোনোটি খোলা হলে Tsuyu ব্যাকগ্রাউন্ডে চালু করে। Watchdog এবং ব্যবহারের অ্যাক্সেস প্রয়োজন</string>
     <string name="settings_start_on_app_apps">যেসব অ্যাপ Tsuyu চালু করে</string>
     <string name="settings_start_on_app_usage_access">Tsuyu নিজেকে ব্যবহারের অ্যাক্সেস দিতে পারেনি। সিস্টেম সেটিংসে এটির অনুমতি দিন।</string>
+    <string name="adb_limited_allow_anyway">তবুও অনুমতি দিন</string>
+    <string name="adb_limited_allow_anyway_note">আপনি অ্যাপটিকে তবুও অনুমতি দিতে পারেন। তখন এটি রানটাইম অনুমতি ছাড়াই কাজ করে এবং কিছু ফাংশন ব্যর্থ হতে পারে।</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu চালু হওয়ার পরও ওয়্যারলেস ডিবাগিং চালু থাকবে। তখন একই নেটওয়ার্কের আগে পেয়ার করা কম্পিউটার ADB-তে কানেক্ট করতে পারবে, তাই শুধু বিশ্বস্ত নেটওয়ার্কে ব্যবহার করুন</string>
     <string name="settings_auto_disable_usb_debugging">USB ডিবাগিং নিজে থেকে বন্ধ করুন</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu বন্ধ হলে USB ডিবাগিং বন্ধ করুন</string>

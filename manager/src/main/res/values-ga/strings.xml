@@ -152,6 +152,8 @@
     <string name="settings_start_on_app_summary">Tosaíonn Tsuyu sa chúlra nuair a osclaítear ceann de na haipeanna roghnaithe. Teastaíonn an watchdog agus rochtain úsáide</string>
     <string name="settings_start_on_app_apps">Aipeanna a thosaíonn Tsuyu</string>
     <string name="settings_start_on_app_usage_access">Níorbh fhéidir le Tsuyu rochtain úsáide a thabhairt dó féin. Lig é i socruithe an chórais.</string>
+    <string name="adb_limited_allow_anyway">Lig ar aon nós</string>
+    <string name="adb_limited_allow_anyway_note">Is féidir leat an aip a ligean ar aon nós. Oibríonn sí ansin gan cead an ama rite, agus d\'fhéadfadh roinnt dá feidhmeanna teipeadh.</string>
     <string name="settings_keep_wireless_debugging_summary">Fág dífhabhtú gan sreang air tar éis do Tsuyu tosú. Is féidir le ríomhairí a péireáladh roimhe seo ar an líonra céanna ceangal le ADB ansin, mar sin ná húsáid é seo ach ar líonraí iontaofa</string>
     <string name="settings_auto_disable_usb_debugging">Cas as dífhabhtú USB go huathoibríoch</string>
     <string name="settings_auto_disable_usb_debugging_summary">Cas as dífhabhtú USB nuair a stopann Tsuyu</string>
