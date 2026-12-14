@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Nocht</string>
     <string name="settings_title">Socruithe</string>
     <string name="settings_behavior">Iompar</string>
+    <string name="settings_category_start">Tosú</string>
+    <string name="settings_category_on_demand">Rith nuair is gá amháin</string>
+    <string name="settings_category_on_demand_summary">Le chéile, ní ritheann Tsuyu ach fad is a theastaíonn sé ó aip roghnaithe.</string>
+    <string name="settings_category_reliability">Iontaofacht</string>
+    <string name="settings_category_connection">Ceangal</string>
+    <string name="settings_category_access">Rochtain agus príobháideachas</string>
     <string name="settings_start_on_boot">Tosaigh ag an tosú</string>
     <string name="settings_start_on_boot_summary">Teastaíonn Android 11 nó níos nuaí, nó root</string>
     <string name="settings_start_on_boot_bug">Mar gheall ar fhabht in Android 11 agus 12, déanann dífhabhtú gan sreang dearmad ar na líonraí a cheadaigh tú.\n\nTar éis gach atosaithe, tapáil “Lig” nuair a fhiafraíonn Android an ligfear dífhabhtú ar an líonra seo.</string>

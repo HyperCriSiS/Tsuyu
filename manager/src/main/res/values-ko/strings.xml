@@ -118,6 +118,12 @@
     <string name="stealth_unhide">다시 표시</string>
     <string name="settings_title">설정</string>
     <string name="settings_behavior">동작</string>
+    <string name="settings_category_start">시작</string>
+    <string name="settings_category_on_demand">필요할 때만 실행</string>
+    <string name="settings_category_on_demand_summary">함께 사용하면 선택한 앱에 필요한 동안에만 Tsuyu가 실행됩니다.</string>
+    <string name="settings_category_reliability">안정성</string>
+    <string name="settings_category_connection">연결</string>
+    <string name="settings_category_access">액세스 및 개인 정보 보호</string>
     <string name="settings_start_on_boot">부팅 시 시작</string>
     <string name="settings_start_on_boot_summary">Android 11 이상 또는 root 필요</string>
     <string name="settings_start_on_boot_bug">Android 11과 12의 버그 때문에 무선 디버깅이 허용한 네트워크를 기억하지 못해요.\n\n재부팅할 때마다 Android가 이 네트워크에서 디버깅을 허용할지 물으면 \"허용\"을 누르세요.</string>

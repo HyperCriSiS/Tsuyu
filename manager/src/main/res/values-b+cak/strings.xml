@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Tak\'üt</string>
     <string name="settings_title">Konfiguración</string>
     <string name="settings_behavior">Rub\'anik</string>
+    <string name="settings_category_start">Tikirisaj</string>
+    <string name="settings_category_on_demand">Tisamäj xa xe toq nk\'atzin</string>
+    <string name="settings_category_on_demand_summary">Junam, Tsuyu nisamäj xa xe toq jun cha\'on chokoy nrajo\'.</string>
+    <string name="settings_category_reliability">Kuqub\'ab\'äl k\'u\'x</string>
+    <string name="settings_category_connection">K\'amab\'ey</string>
+    <string name="settings_category_access">Okem chuqa\' ichinanem</string>
     <string name="settings_start_on_boot">Tikirisaj toq nikirisäx ri samajib\'äl</string>
     <string name="settings_start_on_boot_summary">Nrajo\' Android 11 o k\'ak\'a\' chik, o root</string>
     <string name="settings_start_on_boot_bug">Rma jun sachoj pa Android 11 y 12, ri depuración inalámbrica nikiyäl ri ch\'akulaj chi xaya\' b\'ey.\n\nChi rij kijujun mul nikirisäx ri samajib\'äl, tapitzij «Permitir» toq Android nitz\'onoj we nixya\' b\'ey ri depuración pa re ch\'akulaj re\'.</string>

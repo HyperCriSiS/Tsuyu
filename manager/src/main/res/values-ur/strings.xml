@@ -118,6 +118,12 @@
     <string name="stealth_unhide">ظاہر کریں</string>
     <string name="settings_title">ترتیبات</string>
     <string name="settings_behavior">رویہ</string>
+    <string name="settings_category_start">آغاز</string>
+    <string name="settings_category_on_demand">صرف ضرورت کے وقت چلائیں</string>
+    <string name="settings_category_on_demand_summary">مل کر، Tsuyu صرف اسی وقت تک چلتا ہے جب تک منتخب ایپ کو اس کی ضرورت ہو۔</string>
+    <string name="settings_category_reliability">اعتبار پذیری</string>
+    <string name="settings_category_connection">کنکشن</string>
+    <string name="settings_category_access">رسائی اور رازداری</string>
     <string name="settings_start_on_boot">بوٹ پر شروع کریں</string>
     <string name="settings_start_on_boot_summary">Android 11 یا نیا ورژن، یا root درکار ہے</string>
     <string name="settings_start_on_boot_bug">Android 11 اور 12 میں ایک خرابی کی وجہ سے وائرلیس ڈیبگنگ بھول جاتی ہے کہ آپ نے کن نیٹ ورکس کی اجازت دی تھی۔\n\nہر ری بوٹ کے بعد جب Android پوچھے کہ اس نیٹ ورک پر ڈیبگنگ کی اجازت دینی ہے یا نہیں تو “اجازت دیں” پر ٹیپ کریں۔</string>

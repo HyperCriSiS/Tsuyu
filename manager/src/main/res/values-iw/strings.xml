@@ -118,6 +118,12 @@
     <string name="stealth_unhide">ביטול הסתרה</string>
     <string name="settings_title">הגדרות</string>
     <string name="settings_behavior">התנהגות</string>
+    <string name="settings_category_start">הפעלה</string>
+    <string name="settings_category_on_demand">הרצה רק בעת הצורך</string>
+    <string name="settings_category_on_demand_summary">יחד, Tsuyu פועל רק כל עוד אפליקציה שנבחרה צריכה אותו.</string>
+    <string name="settings_category_reliability">אמינות</string>
+    <string name="settings_category_connection">חיבור</string>
+    <string name="settings_category_access">גישה ופרטיות</string>
     <string name="settings_start_on_boot">הפעלה באתחול</string>
     <string name="settings_start_on_boot_summary">דורש Android 11 ומעלה, או root</string>
     <string name="settings_start_on_boot_bug">בגלל באג ב-Android 11 ו-12, ניפוי באגים אלחוטי שוכח אילו רשתות אישרת.\n\nאחרי כל הפעלה מחדש, יש להקיש \"אפשר\" כש-Android שואלת אם לאפשר ניפוי באגים ברשת הזו.</string>

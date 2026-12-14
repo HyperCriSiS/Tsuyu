@@ -118,6 +118,12 @@
     <string name="stealth_unhide">చూపించు</string>
     <string name="settings_title">సెట్టింగ్‌లు</string>
     <string name="settings_behavior">ప్రవర్తన</string>
+    <string name="settings_category_start">ప్రారంభం</string>
+    <string name="settings_category_on_demand">అవసరమైనప్పుడు మాత్రమే అమలు చేయి</string>
+    <string name="settings_category_on_demand_summary">కలిపి, ఎంచుకున్న యాప్‌కు అవసరమైనంత వరకే Tsuyu నడుస్తుంది.</string>
+    <string name="settings_category_reliability">విశ్వసనీయత</string>
+    <string name="settings_category_connection">కనెక్షన్</string>
+    <string name="settings_category_access">యాక్సెస్ మరియు గోప్యత</string>
     <string name="settings_start_on_boot">బూట్ అయినప్పుడు ప్రారంభించు</string>
     <string name="settings_start_on_boot_summary">Android 11 లేదా ఆపై వెర్షన్, లేదా root అవసరం</string>
     <string name="settings_start_on_boot_bug">Android 11, 12లోని ఒక బగ్ వల్ల, మీరు అనుమతించిన నెట్‌వర్క్‌లను వైర్‌లెస్ డీబగ్గింగ్ మర్చిపోతుంది.\n\nప్రతి రీబూట్ తర్వాత, ఈ నెట్‌వర్క్‌లో డీబగ్గింగ్‌ను అనుమతించాలా అని Android అడిగినప్పుడు “అనుమతించు” నొక్కండి.</string>

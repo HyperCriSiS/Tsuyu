@@ -118,6 +118,12 @@
     <string name="stealth_unhide">เลิกซ่อน</string>
     <string name="settings_title">การตั้งค่า</string>
     <string name="settings_behavior">การทำงาน</string>
+    <string name="settings_category_start">การเริ่ม</string>
+    <string name="settings_category_on_demand">ทำงานเฉพาะเมื่อจำเป็น</string>
+    <string name="settings_category_on_demand_summary">เมื่อใช้ร่วมกัน Tsuyu จะทำงานเฉพาะขณะที่แอปที่เลือกต้องใช้เท่านั้น</string>
+    <string name="settings_category_reliability">ความน่าเชื่อถือ</string>
+    <string name="settings_category_connection">การเชื่อมต่อ</string>
+    <string name="settings_category_access">การเข้าถึงและความเป็นส่วนตัว</string>
     <string name="settings_start_on_boot">เริ่มเมื่อเปิดเครื่อง</string>
     <string name="settings_start_on_boot_summary">ต้องใช้ Android 11 ขึ้นไป หรือ root</string>
     <string name="settings_start_on_boot_bug">เนื่องจากข้อบกพร่องใน Android 11 และ 12 การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายจะจำเครือข่ายที่คุณอนุญาตไม่ได้\n\nหลังรีบูตทุกครั้ง ให้แตะ “อนุญาต” เมื่อ Android ถามว่าจะอนุญาตการแก้ไขข้อบกพร่องในเครือข่ายนี้หรือไม่</string>

@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Εμφάνιση</string>
     <string name="settings_title">Ρυθμίσεις</string>
     <string name="settings_behavior">Συμπεριφορά</string>
+    <string name="settings_category_start">Έναρξη</string>
+    <string name="settings_category_on_demand">Εκτέλεση μόνο όταν χρειάζεται</string>
+    <string name="settings_category_on_demand_summary">Μαζί, το Tsuyu εκτελείται μόνο όσο το χρειάζεται μια επιλεγμένη εφαρμογή.</string>
+    <string name="settings_category_reliability">Αξιοπιστία</string>
+    <string name="settings_category_connection">Σύνδεση</string>
+    <string name="settings_category_access">Πρόσβαση και απόρρητο</string>
     <string name="settings_start_on_boot">Έναρξη κατά την εκκίνηση</string>
     <string name="settings_start_on_boot_summary">Απαιτεί Android 11 ή νεότερο, ή root</string>
     <string name="settings_start_on_boot_bug">Λόγω ενός σφάλματος στο Android 11 και 12, ο ασύρματος εντοπισμός σφαλμάτων ξεχνά ποια δίκτυα έχετε επιτρέψει.\n\nΜετά από κάθε επανεκκίνηση, πατήστε «Να επιτρέπεται» όταν το Android ρωτά αν να επιτρέπεται ο εντοπισμός σφαλμάτων σε αυτό το δίκτυο.</string>

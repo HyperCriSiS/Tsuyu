@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Maak sigbaar</string>
     <string name="settings_title">Instellings</string>
     <string name="settings_behavior">Gedrag</string>
+    <string name="settings_category_start">Begin</string>
+    <string name="settings_category_on_demand">Loop net wanneer nodig</string>
+    <string name="settings_category_on_demand_summary">Saam loop Tsuyu net terwyl \'n gekose program dit nodig het.</string>
+    <string name="settings_category_reliability">Betroubaarheid</string>
+    <string name="settings_category_connection">Verbinding</string>
+    <string name="settings_category_access">Toegang en privaatheid</string>
     <string name="settings_start_on_boot">Begin by selflaai</string>
     <string name="settings_start_on_boot_summary">Vereis Android 11 of nuwer, of root</string>
     <string name="settings_start_on_boot_bug">As gevolg van \'n fout in Android 11 en 12 onthou draadlose ontfouting nie watter netwerke jy toegelaat het nie.\n\nTik ná elke herbegin op \"Laat toe\" wanneer Android vra of ontfouting op hierdie netwerk toegelaat moet word.</string>

@@ -152,6 +152,12 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_behavior">Behavior</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Run only when needed</string>
+    <string name="settings_category_on_demand_summary">Together, Tsuyu runs only while a chosen app needs it.</string>
+    <string name="settings_category_reliability">Reliability</string>
+    <string name="settings_category_connection">Connection</string>
+    <string name="settings_category_access">Access and privacy</string>
     <string name="settings_start_on_boot">Start on boot</string>
     <string name="settings_start_on_boot_summary">Requires Android 11 or newer, or root</string>
     <string name="settings_start_on_boot_bug">Because of a bug in Android 11 and 12, Wireless debugging forgets which networks you allowed.\n\nAfter each reboot, tap \"Allow\" when Android asks whether to allow debugging on this network.</string>

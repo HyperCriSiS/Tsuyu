@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Näytä</string>
     <string name="settings_title">Asetukset</string>
     <string name="settings_behavior">Toiminta</string>
+    <string name="settings_category_start">Käynnistys</string>
+    <string name="settings_category_on_demand">Suorita vain tarvittaessa</string>
+    <string name="settings_category_on_demand_summary">Yhdessä nämä pitävät Tsuyun käynnissä vain silloin, kun valittu sovellus tarvitsee sitä.</string>
+    <string name="settings_category_reliability">Luotettavuus</string>
+    <string name="settings_category_connection">Yhteys</string>
+    <string name="settings_category_access">Käyttöoikeudet ja yksityisyys</string>
     <string name="settings_start_on_boot">Käynnistä laitteen käynnistyessä</string>
     <string name="settings_start_on_boot_summary">Vaatii Android 11:n tai uudemman tai rootin</string>
     <string name="settings_start_on_boot_bug">Android 11:n ja 12:n virheen vuoksi langaton vianetsintä unohtaa sallimasi verkot.\n\nNapauta jokaisen uudelleenkäynnistyksen jälkeen \"Salli\", kun Android kysyy, sallitaanko vianetsintä tässä verkossa.</string>

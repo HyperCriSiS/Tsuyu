@@ -118,6 +118,12 @@
     <string name="stealth_unhide">გამოჩენა</string>
     <string name="settings_title">პარამეტრები</string>
     <string name="settings_behavior">ქცევა</string>
+    <string name="settings_category_start">გაშვება</string>
+    <string name="settings_category_on_demand">გაშვება მხოლოდ საჭიროებისას</string>
+    <string name="settings_category_on_demand_summary">ერთად, Tsuyu მუშაობს მხოლოდ მაშინ, როცა არჩეულ აპს სჭირდება.</string>
+    <string name="settings_category_reliability">საიმედოობა</string>
+    <string name="settings_category_connection">კავშირი</string>
+    <string name="settings_category_access">წვდომა და კონფიდენციალურობა</string>
     <string name="settings_start_on_boot">გაშვება ჩატვირთვისას</string>
     <string name="settings_start_on_boot_summary">საჭიროა Android 11 ან უფრო ახალი, ან root</string>
     <string name="settings_start_on_boot_bug">Android 11-სა და 12-ში არსებული შეცდომის გამო, უსადენო გამართვა ივიწყებს, რომელი ქსელები დაუშვით.\n\nყოველი გადატვირთვის შემდეგ შეეხეთ „დაშვებას“, როცა Android იკითხავს, დაუშვას თუ არა გამართვა ამ ქსელში.</string>

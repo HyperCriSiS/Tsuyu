@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Mostrar de novo</string>
     <string name="settings_title">Definições</string>
     <string name="settings_behavior">Comportamento</string>
+    <string name="settings_category_start">Início</string>
+    <string name="settings_category_on_demand">Executar apenas quando necessário</string>
+    <string name="settings_category_on_demand_summary">Em conjunto, o Tsuyu só fica em execução enquanto uma app escolhida precisar dele.</string>
+    <string name="settings_category_reliability">Fiabilidade</string>
+    <string name="settings_category_connection">Ligação</string>
+    <string name="settings_category_access">Acesso e privacidade</string>
     <string name="settings_start_on_boot">Iniciar com o dispositivo</string>
     <string name="settings_start_on_boot_summary">Requer Android 11 ou mais recente, ou root</string>
     <string name="settings_start_on_boot_bug">Por causa de um erro no Android 11 e 12, a depuração sem fios esquece as redes permitidas.\n\nApós cada reinício, toque em “Permitir” quando o Android perguntar se deseja permitir a depuração nesta rede.</string>

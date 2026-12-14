@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Odkryj</string>
     <string name="settings_title">Ustawienia</string>
     <string name="settings_behavior">Zachowanie</string>
+    <string name="settings_category_start">Uruchamianie</string>
+    <string name="settings_category_on_demand">Uruchamiaj tylko w razie potrzeby</string>
+    <string name="settings_category_on_demand_summary">Razem sprawiają, że Tsuyu działa tylko wtedy, gdy potrzebuje go wybrana aplikacja.</string>
+    <string name="settings_category_reliability">Niezawodność</string>
+    <string name="settings_category_connection">Połączenie</string>
+    <string name="settings_category_access">Dostęp i prywatność</string>
     <string name="settings_start_on_boot">Uruchamiaj przy starcie systemu</string>
     <string name="settings_start_on_boot_summary">Wymaga Androida 11 lub nowszego albo roota</string>
     <string name="settings_start_on_boot_bug">Z powodu błędu w Androidzie 11 i 12 debugowanie bezprzewodowe zapomina dozwolone sieci.\n\nPo każdym ponownym uruchomieniu dotknij „Zezwalaj”, gdy Android zapyta, czy zezwolić na debugowanie w tej sieci.</string>

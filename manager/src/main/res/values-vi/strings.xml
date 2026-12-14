@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Hiện</string>
     <string name="settings_title">Cài đặt</string>
     <string name="settings_behavior">Hành vi</string>
+    <string name="settings_category_start">Khởi động</string>
+    <string name="settings_category_on_demand">Chỉ chạy khi cần</string>
+    <string name="settings_category_on_demand_summary">Kết hợp lại, Tsuyu chỉ chạy khi ứng dụng đã chọn cần đến.</string>
+    <string name="settings_category_reliability">Độ tin cậy</string>
+    <string name="settings_category_connection">Kết nối</string>
+    <string name="settings_category_access">Quyền truy cập và quyền riêng tư</string>
     <string name="settings_start_on_boot">Khởi động cùng thiết bị</string>
     <string name="settings_start_on_boot_summary">Yêu cầu Android 11 trở lên hoặc root</string>
     <string name="settings_start_on_boot_bug">Do lỗi trong Android 11 và 12, tính năng gỡ lỗi không dây không nhớ các mạng bạn đã cho phép.\n\nSau mỗi lần khởi động lại, hãy nhấn “Cho phép” khi Android hỏi có cho phép gỡ lỗi trên mạng này hay không.</string>

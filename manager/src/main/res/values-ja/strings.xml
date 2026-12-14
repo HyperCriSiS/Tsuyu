@@ -118,6 +118,12 @@
     <string name="stealth_unhide">再表示</string>
     <string name="settings_title">設定</string>
     <string name="settings_behavior">動作</string>
+    <string name="settings_category_start">開始</string>
+    <string name="settings_category_on_demand">必要なときだけ実行</string>
+    <string name="settings_category_on_demand_summary">組み合わせると、選択したアプリが必要とする間だけ Tsuyu が動作します。</string>
+    <string name="settings_category_reliability">信頼性</string>
+    <string name="settings_category_connection">接続</string>
+    <string name="settings_category_access">アクセスとプライバシー</string>
     <string name="settings_start_on_boot">起動時に開始</string>
     <string name="settings_start_on_boot_summary">Android 11 以降、または root が必要です</string>
     <string name="settings_start_on_boot_bug">Android 11 と 12 の不具合により、ワイヤレス デバッグは許可したネットワークを記憶しません。\n\n再起動のたびに、このネットワークでのデバッグを許可するか Android から確認されたら、「許可」をタップしてください。</string>

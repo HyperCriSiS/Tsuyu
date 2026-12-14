@@ -118,6 +118,12 @@
     <string name="stealth_unhide">ਦਿਖਾਓ</string>
     <string name="settings_title">ਸੈਟਿੰਗਾਂ</string>
     <string name="settings_behavior">ਵਰਤਾਓ</string>
+    <string name="settings_category_start">ਸ਼ੁਰੂਆਤ</string>
+    <string name="settings_category_on_demand">ਸਿਰਫ਼ ਲੋੜ ਪੈਣ ਉੱਤੇ ਚਲਾਓ</string>
+    <string name="settings_category_on_demand_summary">ਇਕੱਠੇ, Tsuyu ਸਿਰਫ਼ ਉਦੋਂ ਤੱਕ ਚੱਲਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਚੁਣੀ ਐਪ ਨੂੰ ਇਸ ਦੀ ਲੋੜ ਹੈ।</string>
+    <string name="settings_category_reliability">ਭਰੋਸੇਯੋਗਤਾ</string>
+    <string name="settings_category_connection">ਕਨੈਕਸ਼ਨ</string>
+    <string name="settings_category_access">ਪਹੁੰਚ ਅਤੇ ਪਰਦੇਦਾਰੀ</string>
     <string name="settings_start_on_boot">ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_start_on_boot_summary">Android 11 ਜਾਂ ਨਵਾਂ, ਜਾਂ root ਲੋੜੀਂਦਾ ਹੈ</string>
     <string name="settings_start_on_boot_bug">Android 11 ਅਤੇ 12 ਵਿੱਚ ਇੱਕ ਬੱਗ ਕਾਰਨ, ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਤੁਹਾਡੇ ਵੱਲੋਂ ਇਜਾਜ਼ਤ ਦਿੱਤੇ ਨੈੱਟਵਰਕ ਭੁੱਲ ਜਾਂਦੀ ਹੈ।\n\nਹਰ ਰੀਬੂਟ ਤੋਂ ਬਾਅਦ, ਜਦੋਂ Android ਪੁੱਛੇ ਕਿ ਇਸ ਨੈੱਟਵਰਕ ਉੱਤੇ ਡੀਬੱਗਿੰਗ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣੀ ਹੈ ਜਾਂ ਨਹੀਂ, ਤਾਂ “ਇਜਾਜ਼ਤ ਦਿਓ” ਉੱਤੇ ਟੈਪ ਕਰੋ।</string>

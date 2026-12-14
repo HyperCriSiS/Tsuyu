@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Vis</string>
     <string name="settings_title">Innstillinger</string>
     <string name="settings_behavior">Atferd</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Kjør bare ved behov</string>
+    <string name="settings_category_on_demand_summary">Sammen kjører Tsuyu bare mens en valgt app trenger det.</string>
+    <string name="settings_category_reliability">Pålitelighet</string>
+    <string name="settings_category_connection">Tilkobling</string>
+    <string name="settings_category_access">Tilgang og personvern</string>
     <string name="settings_start_on_boot">Start ved oppstart</string>
     <string name="settings_start_on_boot_summary">Krever Android 11 eller nyere, eller root</string>
     <string name="settings_start_on_boot_bug">På grunn av en feil i Android 11 og 12 glemmer trådløs feilsøking hvilke nettverk du har tillatt.\n\nEtter hver omstart trykker du «Tillat» når Android spør om feilsøking skal tillates på dette nettverket.</string>

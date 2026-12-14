@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Göstər</string>
     <string name="settings_title">Ayarlar</string>
     <string name="settings_behavior">İş rejimi</string>
+    <string name="settings_category_start">Başlatma</string>
+    <string name="settings_category_on_demand">Yalnız lazım olduqda işlət</string>
+    <string name="settings_category_on_demand_summary">Birlikdə Tsuyu yalnız seçilmiş tətbiq ona ehtiyac duyduqda işləyir.</string>
+    <string name="settings_category_reliability">Etibarlılıq</string>
+    <string name="settings_category_connection">Bağlantı</string>
+    <string name="settings_category_access">Giriş və məxfilik</string>
     <string name="settings_start_on_boot">Yükləmə zamanı başlat</string>
     <string name="settings_start_on_boot_summary">Android 11 və ya daha yeni versiya, yaxud root tələb edir</string>
     <string name="settings_start_on_boot_bug">Android 11 və 12-dəki xəta səbəbindən simsiz sazlama icazə verdiyiniz şəbəkələri xatırlamır.\n\nHər yenidən yükləmədən sonra Android bu şəbəkədə sazlamaya icazə verib-verməməyi soruşanda \"İcazə ver\" seçiminə toxunun.</string>

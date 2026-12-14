@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Sken</string>
     <string name="settings_title">Iɣewwaren</string>
     <string name="settings_behavior">Tikli</string>
+    <string name="settings_category_start">Asenker</string>
+    <string name="settings_category_on_demand">Selkem kan ma yeḥwaǧ</string>
+    <string name="settings_category_on_demand_summary">Akken, Tsuyu yetteddu kan mi t-yeḥwaǧ usnas yettwafernen.</string>
+    <string name="settings_category_reliability">Taflest</string>
+    <string name="settings_category_connection">Tuqqna</string>
+    <string name="settings_category_access">Anekcum d tbaḍnit</string>
     <string name="settings_start_on_boot">Bdu deg uselkem</string>
     <string name="settings_start_on_boot_summary">Yesra Android 11 neɣ wayen i d-yeṭṭfen, neɣ root</string>
     <string name="settings_start_on_boot_bug">Ɣef ugur deg Android 11 d 12, asefsad war ttawil yettu izeṭṭa i tsirgeḍ.\n\nSeld yal aseddu, sit ɣef \"Sireg\" mi ara d-yeqqar Android ma ilaq ad yettusireg usefsad ɣef uzeṭṭa-a.</string>

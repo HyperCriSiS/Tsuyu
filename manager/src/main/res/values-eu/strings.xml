@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Erakutsi</string>
     <string name="settings_title">Ezarpenak</string>
     <string name="settings_behavior">Portaera</string>
+    <string name="settings_category_start">Abioa</string>
+    <string name="settings_category_on_demand">Exekutatu behar denean soilik</string>
+    <string name="settings_category_on_demand_summary">Elkarrekin, Tsuyu aukeratutako aplikazio batek behar duen bitartean soilik exekutatzen da.</string>
+    <string name="settings_category_reliability">Fidagarritasuna</string>
+    <string name="settings_category_connection">Konexioa</string>
+    <string name="settings_category_access">Sarbidea eta pribatutasuna</string>
     <string name="settings_start_on_boot">Hasi abiaraztean</string>
     <string name="settings_start_on_boot_summary">Android 11 edo berriagoa edo root behar du</string>
     <string name="settings_start_on_boot_bug">Android 11 eta 12ko errore baten ondorioz, hari gabeko arazketak ahaztu egiten ditu baimendutako sareak.\n\nBerrabiarazte bakoitzean, sakatu \"Baimendu\" Androidek sare honetan arazketa baimendu nahi duzun galdetzen duenean.</string>

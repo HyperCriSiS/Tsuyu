@@ -118,6 +118,12 @@
     <string name="stealth_unhide">দেখান</string>
     <string name="settings_title">সেটিংস</string>
     <string name="settings_behavior">আচরণ</string>
+    <string name="settings_category_start">শুরু</string>
+    <string name="settings_category_on_demand">শুধু প্রয়োজনের সময় চালান</string>
+    <string name="settings_category_on_demand_summary">একসাথে, নির্বাচিত অ্যাপের প্রয়োজন থাকা পর্যন্তই Tsuyu চলে।</string>
+    <string name="settings_category_reliability">নির্ভরযোগ্যতা</string>
+    <string name="settings_category_connection">সংযোগ</string>
+    <string name="settings_category_access">অ্যাক্সেস ও গোপনীয়তা</string>
     <string name="settings_start_on_boot">বুটের সময় চালু করুন</string>
     <string name="settings_start_on_boot_summary">Android 11 বা তার পরের ভার্সন, অথবা root দরকার</string>
     <string name="settings_start_on_boot_bug">Android 11 ও 12-এর একটি বাগের কারণে ওয়্যারলেস ডিবাগিং আপনার অনুমোদিত নেটওয়ার্কগুলো মনে রাখে না।\n\nপ্রতিবার রিবুটের পর Android এই নেটওয়ার্কে ডিবাগিং অনুমোদন করবেন কিনা জিজ্ঞেস করলে \"অনুমতি দিন\"-এ ট্যাপ করুন।</string>

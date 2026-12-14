@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Показать</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_behavior">Поведение</string>
+    <string name="settings_category_start">Запуск</string>
+    <string name="settings_category_on_demand">Работа только при необходимости</string>
+    <string name="settings_category_on_demand_summary">Вместе: Tsuyu работает, только пока он нужен выбранному приложению.</string>
+    <string name="settings_category_reliability">Надёжность</string>
+    <string name="settings_category_connection">Подключение</string>
+    <string name="settings_category_access">Доступ и конфиденциальность</string>
     <string name="settings_start_on_boot">Запуск при загрузке</string>
     <string name="settings_start_on_boot_summary">Нужен Android 11 или новее либо root</string>
     <string name="settings_start_on_boot_bug">Из-за ошибки в Android 11 и 12 отладка по Wi-Fi забывает разрешённые сети.\n\nПосле каждой перезагрузки нажимайте «Разрешить», когда Android спросит, разрешить ли отладку в этой сети.</string>

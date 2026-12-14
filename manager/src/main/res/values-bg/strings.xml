@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Показване</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_behavior">Поведение</string>
+    <string name="settings_category_start">Стартиране</string>
+    <string name="settings_category_on_demand">Работа само при нужда</string>
+    <string name="settings_category_on_demand_summary">Заедно: Tsuyu работи само докато избрано приложение има нужда от него.</string>
+    <string name="settings_category_reliability">Надеждност</string>
+    <string name="settings_category_connection">Връзка</string>
+    <string name="settings_category_access">Достъп и поверителност</string>
     <string name="settings_start_on_boot">Стартиране при включване</string>
     <string name="settings_start_on_boot_summary">Изисква Android 11 или по-нов, или root</string>
     <string name="settings_start_on_boot_bug">Поради грешка в Android 11 и 12 безжичното отстраняване на грешки забравя кои мрежи сте разрешили.\n\nСлед всяко рестартиране докоснете „Разрешаване“, когато Android попита дали да позволи отстраняване на грешки в тази мрежа.</string>

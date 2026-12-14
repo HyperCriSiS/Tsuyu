@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Zobrazit</string>
     <string name="settings_title">Nastavení</string>
     <string name="settings_behavior">Chování</string>
+    <string name="settings_category_start">Spuštění</string>
+    <string name="settings_category_on_demand">Spouštět jen v případě potřeby</string>
+    <string name="settings_category_on_demand_summary">Společně: Tsuyu běží jen tehdy, když ho vybraná aplikace potřebuje.</string>
+    <string name="settings_category_reliability">Spolehlivost</string>
+    <string name="settings_category_connection">Připojení</string>
+    <string name="settings_category_access">Přístup a soukromí</string>
     <string name="settings_start_on_boot">Spustit při startu systému</string>
     <string name="settings_start_on_boot_summary">Vyžaduje Android 11 nebo novější, nebo root</string>
     <string name="settings_start_on_boot_bug">Kvůli chybě v Androidu 11 a 12 si bezdrátové ladění nepamatuje povolené sítě.\n\nPo každém restartu klepněte na „Povolit“, když se Android zeptá, zda povolit ladění v této síti.</string>

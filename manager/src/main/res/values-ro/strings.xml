@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Afișează</string>
     <string name="settings_title">Setări</string>
     <string name="settings_behavior">Comportament</string>
+    <string name="settings_category_start">Pornire</string>
+    <string name="settings_category_on_demand">Rulează doar când este nevoie</string>
+    <string name="settings_category_on_demand_summary">Împreună, Tsuyu rulează doar cât timp o aplicație aleasă are nevoie de el.</string>
+    <string name="settings_category_reliability">Fiabilitate</string>
+    <string name="settings_category_connection">Conexiune</string>
+    <string name="settings_category_access">Acces și confidențialitate</string>
     <string name="settings_start_on_boot">Pornire la boot</string>
     <string name="settings_start_on_boot_summary">Necesită Android 11 sau mai nou, ori root</string>
     <string name="settings_start_on_boot_bug">Din cauza unei erori din Android 11 și 12, depanarea wireless uită rețelele permise.\n\nDupă fiecare repornire, atinge „Permite” când Android întreabă dacă permiți depanarea în această rețea.</string>

@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Pokaži</string>
     <string name="settings_title">Nastavitve</string>
     <string name="settings_behavior">Vedenje</string>
+    <string name="settings_category_start">Zagon</string>
+    <string name="settings_category_on_demand">Zaženi samo po potrebi</string>
+    <string name="settings_category_on_demand_summary">Skupaj Tsuyu deluje samo, dokler ga izbrana aplikacija potrebuje.</string>
+    <string name="settings_category_reliability">Zanesljivost</string>
+    <string name="settings_category_connection">Povezava</string>
+    <string name="settings_category_access">Dostop in zasebnost</string>
     <string name="settings_start_on_boot">Zaženi ob zagonu naprave</string>
     <string name="settings_start_on_boot_summary">Zahteva Android 11 ali novejši ali root</string>
     <string name="settings_start_on_boot_bug">Zaradi napake v Androidu 11 in 12 si brezžično odpravljanje napak ne zapomni dovoljenih omrežij.\n\nPo vsakem vnovičnem zagonu tapnite »Dovoli«, ko Android vpraša, ali dovoliti odpravljanje napak v tem omrežju.</string>

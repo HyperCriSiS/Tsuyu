@@ -118,6 +118,12 @@
     <string name="stealth_unhide">બતાવો</string>
     <string name="settings_title">સેટિંગ</string>
     <string name="settings_behavior">વર્તન</string>
+    <string name="settings_category_start">શરૂઆત</string>
+    <string name="settings_category_on_demand">જરૂર હોય ત્યારે જ ચલાવો</string>
+    <string name="settings_category_on_demand_summary">સાથે મળીને, પસંદ કરેલ ઍપને જરૂર હોય ત્યાં સુધી જ Tsuyu ચાલે છે.</string>
+    <string name="settings_category_reliability">વિશ્વસનીયતા</string>
+    <string name="settings_category_connection">કનેક્શન</string>
+    <string name="settings_category_access">ઍક્સેસ અને પ્રાઇવસી</string>
     <string name="settings_start_on_boot">બૂટ વખતે શરૂ કરો</string>
     <string name="settings_start_on_boot_summary">Android 11 કે નવું વર્ઝન, અથવા root જરૂરી છે</string>
     <string name="settings_start_on_boot_bug">Android 11 અને 12 ની ભૂલને કારણે વાયરલેસ ડિબગીંગ તમે મંજૂર કરેલા નેટવર્ક ભૂલી જાય છે.\n\nદર વખતે રીબૂટ પછી, જ્યારે Android આ નેટવર્ક પર ડિબગીંગની મંજૂરી પૂછે ત્યારે “મંજૂરી આપો” પર ટૅપ કરો.</string>

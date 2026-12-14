@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Mostra</string>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_behavior">Comportamento</string>
+    <string name="settings_category_start">Avvio</string>
+    <string name="settings_category_on_demand">Esegui solo quando serve</string>
+    <string name="settings_category_on_demand_summary">Insieme, Tsuyu resta in esecuzione solo finché un\'app scelta ne ha bisogno.</string>
+    <string name="settings_category_reliability">Affidabilità</string>
+    <string name="settings_category_connection">Connessione</string>
+    <string name="settings_category_access">Accesso e privacy</string>
     <string name="settings_start_on_boot">Avvia all\'accensione</string>
     <string name="settings_start_on_boot_summary">Richiede Android 11 o successivo, oppure root</string>
     <string name="settings_start_on_boot_bug">A causa di un bug in Android 11 e 12, il debug wireless dimentica le reti che hai consentito.\n\nDopo ogni riavvio, tocca \"Consenti\" quando Android chiede se consentire il debug su questa rete.</string>

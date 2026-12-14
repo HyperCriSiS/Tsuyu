@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Pokazaś</string>
     <string name="settings_title">Nastajenja</string>
     <string name="settings_behavior">Zachopowanje</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Jano pśi pótrjebje wuwjasć</string>
+    <string name="settings_category_on_demand_summary">Gromadu Tsuyu jano běžy, daniž wubrane nałoženje jen pótrjebujo.</string>
+    <string name="settings_category_reliability">Spušćobnosć</string>
+    <string name="settings_category_connection">Zwisk</string>
+    <string name="settings_category_access">Pśistup a priwatnosć</string>
     <string name="settings_start_on_boot">Pśi startowanju systema zachopiś</string>
     <string name="settings_start_on_boot_summary">Wužaduju Android 11 abo nowšy, abo root</string>
     <string name="settings_start_on_boot_bug">Dla zmólki w Android 11 a 12 bźezdrotowe debugowanje zabywa, kótare seśi sćo dowólił.\n\nPó kuždem znowazachopjeńku tyknjśo na „Dowóliś“, gaž se Android pšašujo, lěc ma se debugowanje na toś tej seśi dowóliś.</string>

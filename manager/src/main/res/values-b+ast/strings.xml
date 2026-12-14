@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Desanubrir</string>
     <string name="settings_title">Axustes</string>
     <string name="settings_behavior">Comportamientu</string>
+    <string name="settings_category_start">Aniciu</string>
+    <string name="settings_category_on_demand">Executar namás cuando faiga falta</string>
+    <string name="settings_category_on_demand_summary">Xuntes, Tsuyu execútase namás mentes una aplicación escoyida lu precisa.</string>
+    <string name="settings_category_reliability">Fiabilidá</string>
+    <string name="settings_category_connection">Conexón</string>
+    <string name="settings_category_access">Accesu y privacidá</string>
     <string name="settings_start_on_boot">Aniciar al arrancar</string>
     <string name="settings_start_on_boot_summary">Requier Android 11 o postreru, o root</string>
     <string name="settings_start_on_boot_bug">Por un fallu d\'Android 11 y 12, la depuración inalámbrica escaez qué redes permitisti.\n\nTres cada reaniciu, toca \"Permitir\" cuando Android pregunte si se permite la depuración nesta rede.</string>

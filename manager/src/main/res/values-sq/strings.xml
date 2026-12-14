@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Shfaq</string>
     <string name="settings_title">Cilësimet</string>
     <string name="settings_behavior">Sjellja</string>
+    <string name="settings_category_start">Nisja</string>
+    <string name="settings_category_on_demand">Ekzekuto vetëm kur nevojitet</string>
+    <string name="settings_category_on_demand_summary">Së bashku, Tsuyu punon vetëm ndërkohë që i nevojitet një aplikacioni të zgjedhur.</string>
+    <string name="settings_category_reliability">Besueshmëria</string>
+    <string name="settings_category_connection">Lidhja</string>
+    <string name="settings_category_access">Hyrja dhe privatësia</string>
     <string name="settings_start_on_boot">Nise gjatë ndezjes</string>
     <string name="settings_start_on_boot_summary">Kërkon Android 11 ose më të ri, ose root</string>
     <string name="settings_start_on_boot_bug">Për shkak të një gabimi në Android 11 dhe 12, korrigjimi me valë harron cilat rrjete i keni lejuar.\n\nPas çdo rinisjeje, trokitni te „Lejo“ kur Android pyet nëse duhet të lejohet korrigjimi në këtë rrjet.</string>

@@ -118,6 +118,12 @@
     <string name="stealth_unhide">إظهار</string>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_behavior">السلوك</string>
+    <string name="settings_category_start">البدء</string>
+    <string name="settings_category_on_demand">التشغيل عند الحاجة فقط</string>
+    <string name="settings_category_on_demand_summary">معًا، يعمل Tsuyu فقط ما دام تطبيق محدد يحتاج إليه.</string>
+    <string name="settings_category_reliability">الموثوقية</string>
+    <string name="settings_category_connection">الاتصال</string>
+    <string name="settings_category_access">الوصول والخصوصية</string>
     <string name="settings_start_on_boot">التشغيل عند بدء النظام</string>
     <string name="settings_start_on_boot_summary">يتطلب Android 11 أو إصدارًا أحدث، أو root</string>
     <string name="settings_start_on_boot_bug">بسبب خطأ في Android 11 و12، ينسى التصحيح اللاسلكي الشبكات التي سمحت بها.\n\nبعد كل إعادة تشغيل، المس \"سماح\" عندما يسأل Android عن السماح بالتصحيح على هذه الشبكة.</string>

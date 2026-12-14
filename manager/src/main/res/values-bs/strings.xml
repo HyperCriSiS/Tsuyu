@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Prikaži</string>
     <string name="settings_title">Postavke</string>
     <string name="settings_behavior">Ponašanje</string>
+    <string name="settings_category_start">Pokretanje</string>
+    <string name="settings_category_on_demand">Pokreni samo kada je potrebno</string>
+    <string name="settings_category_on_demand_summary">Zajedno, Tsuyu radi samo dok ga odabrana aplikacija treba.</string>
+    <string name="settings_category_reliability">Pouzdanost</string>
+    <string name="settings_category_connection">Veza</string>
+    <string name="settings_category_access">Pristup i privatnost</string>
     <string name="settings_start_on_boot">Pokreni pri podizanju sistema</string>
     <string name="settings_start_on_boot_summary">Zahtijeva Android 11 ili noviji, ili root</string>
     <string name="settings_start_on_boot_bug">Zbog greške u Androidu 11 i 12 bežično otklanjanje grešaka zaboravlja koje ste mreže dozvolili.\n\nNakon svakog ponovnog pokretanja dodirnite „Dozvoli“ kad Android pita želite li dozvoliti otklanjanje grešaka na ovoj mreži.</string>

@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Sichtbar machen</string>
     <string name="settings_title">Einstellungen</string>
     <string name="settings_behavior">Verhalten</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Nur bei Bedarf ausführen</string>
+    <string name="settings_category_on_demand_summary">Zusammen läuft Tsuyu nur, solange eine ausgewählte App es benötigt.</string>
+    <string name="settings_category_reliability">Zuverlässigkeit</string>
+    <string name="settings_category_connection">Verbindung</string>
+    <string name="settings_category_access">Zugriff und Datenschutz</string>
     <string name="settings_start_on_boot">Beim Booten starten</string>
     <string name="settings_start_on_boot_summary">Erfordert Android 11 oder neuer oder Root</string>
     <string name="settings_start_on_boot_bug">Wegen eines Fehlers in Android 11 und 12 merkt sich Wireless-Debugging keine freigegebenen Netzwerke.\n\nNach jedem Neustart muss das Netzwerk deshalb erneut mit „Zulassen“ bestätigt werden.</string>

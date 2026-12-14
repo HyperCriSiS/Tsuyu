@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Vis</string>
     <string name="settings_title">Innstillingar</string>
     <string name="settings_behavior">Åtferd</string>
+    <string name="settings_category_start">Start</string>
+    <string name="settings_category_on_demand">Køyr berre ved behov</string>
+    <string name="settings_category_on_demand_summary">Saman køyrer Tsuyu berre medan ei vald app treng det.</string>
+    <string name="settings_category_reliability">Pålitelegheit</string>
+    <string name="settings_category_connection">Tilkopling</string>
+    <string name="settings_category_access">Tilgang og personvern</string>
     <string name="settings_start_on_boot">Start ved oppstart</string>
     <string name="settings_start_on_boot_summary">Krev Android 11 eller nyare, eller root</string>
     <string name="settings_start_on_boot_bug">På grunn av ein feil i Android 11 og 12 gløymer trådlaus feilsøking kva nettverk du har tillate.\n\nEtter kvar omstart trykkjer du «Tillat» når Android spør om feilsøking skal tillatast på dette nettverket.</string>

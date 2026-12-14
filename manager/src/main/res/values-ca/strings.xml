@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Mostra</string>
     <string name="settings_title">Configuració</string>
     <string name="settings_behavior">Comportament</string>
+    <string name="settings_category_start">Inici</string>
+    <string name="settings_category_on_demand">Executa només quan calgui</string>
+    <string name="settings_category_on_demand_summary">Junts, Tsuyu només s\'executa mentre una aplicació triada el necessita.</string>
+    <string name="settings_category_reliability">Fiabilitat</string>
+    <string name="settings_category_connection">Connexió</string>
+    <string name="settings_category_access">Accés i privadesa</string>
     <string name="settings_start_on_boot">Inicia en arrencar</string>
     <string name="settings_start_on_boot_summary">Requereix Android 11 o posterior, o root</string>
     <string name="settings_start_on_boot_bug">A causa d\'un error d\'Android 11 i 12, la depuració sense fil oblida quines xarxes has permès.\n\nDesprés de cada reinici, toca «Permet» quan Android et pregunti si vols permetre la depuració en aquesta xarxa.</string>

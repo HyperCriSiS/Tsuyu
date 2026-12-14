@@ -118,6 +118,12 @@
     <string name="stealth_unhide">Megjelenítés</string>
     <string name="settings_title">Beállítások</string>
     <string name="settings_behavior">Működés</string>
+    <string name="settings_category_start">Indítás</string>
+    <string name="settings_category_on_demand">Futtatás csak szükség esetén</string>
+    <string name="settings_category_on_demand_summary">Együtt a Tsuyu csak addig fut, amíg egy kiválasztott alkalmazásnak szüksége van rá.</string>
+    <string name="settings_category_reliability">Megbízhatóság</string>
+    <string name="settings_category_connection">Kapcsolat</string>
+    <string name="settings_category_access">Hozzáférés és adatvédelem</string>
     <string name="settings_start_on_boot">Indítás rendszerindításkor</string>
     <string name="settings_start_on_boot_summary">Android 11 vagy újabb, illetve root szükséges</string>
     <string name="settings_start_on_boot_bug">Az Android 11 és 12 egyik hibája miatt a vezeték nélküli hibakeresés elfelejti az engedélyezett hálózatokat.\n\nMinden újraindítás után koppintson az „Engedélyezés” gombra, amikor az Android megkérdezi, engedélyezi-e a hibakeresést ezen a hálózaton.</string>
