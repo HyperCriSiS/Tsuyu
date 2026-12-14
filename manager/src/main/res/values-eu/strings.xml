@@ -215,6 +215,8 @@
     <string name="permission_description">Aplikazioari Tsuyu erabiltzea baimentzen dio.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> aplikazioari baimendu: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Baimendu beti</string>
+    <string name="grant_dialog_button_allow_one_hour">Baimendu ordubetez</string>
+    <string name="grant_dialog_button_allow_one_time">Oraingoan soilik</string>
     <string name="grant_dialog_button_deny">"Ukatu"</string>
     <string name="start_with_root_failed">Ezin da hasi: ez da root sarbiderik eman edo gailua ez dago rootatuta.</string>
     <string name="wadb_notification_title">Tsuyu hasten…</string>

@@ -215,6 +215,8 @@
     <string name="permission_description">ઍપને Tsuyu વાપરવાની મંજૂરી આપો.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> ને %2$s ની મંજૂરી આપવી છે?]]></string>
     <string name="grant_dialog_button_allow_always">હંમેશાં મંજૂરી આપો</string>
+    <string name="grant_dialog_button_allow_one_hour">1 કલાક માટે મંજૂરી આપો</string>
+    <string name="grant_dialog_button_allow_one_time">ફક્ત આ વખતે</string>
     <string name="grant_dialog_button_deny">"નકારો"</string>
     <string name="start_with_root_failed">શરૂ કરી શકાતું નથી: root ઍક્સેસ આપવામાં આવી નથી, અથવા આ ઉપકરણ root કરેલું નથી.</string>
     <string name="wadb_notification_title">Tsuyu શરૂ થઈ રહ્યું છે…</string>

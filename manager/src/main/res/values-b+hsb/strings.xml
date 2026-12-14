@@ -215,6 +215,8 @@
     <string name="permission_description">Dowola nałožkej, Tsuyu wužiwać.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> dowolić, zo by %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Přeco dowolić</string>
+    <string name="grant_dialog_button_allow_one_hour">Na 1 hodźinu dowolić</string>
+    <string name="grant_dialog_button_allow_one_time">Jenož tónkróć</string>
     <string name="grant_dialog_button_deny">"Wotpokazać"</string>
     <string name="start_with_root_failed">Startowanje njeje móžno: přistup roota njeje so dał abo tutón grat nima root.</string>
     <string name="wadb_notification_title">Tsuyu so startuje…</string>

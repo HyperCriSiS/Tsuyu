@@ -215,6 +215,8 @@
     <string name="permission_description">อนุญาตให้แอปใช้ Tsuyu</string>
     <string name="permission_warning_template"><![CDATA[อนุญาตให้ <b>%1$s</b> %2$s ไหม]]></string>
     <string name="grant_dialog_button_allow_always">อนุญาตตลอดเวลา</string>
+    <string name="grant_dialog_button_allow_one_hour">อนุญาต 1 ชั่วโมง</string>
+    <string name="grant_dialog_button_allow_one_time">เฉพาะครั้งนี้</string>
     <string name="grant_dialog_button_deny">"ปฏิเสธ"</string>
     <string name="start_with_root_failed">เริ่มไม่ได้: ไม่ได้รับอนุญาตให้เข้าถึง root หรืออุปกรณ์นี้ไม่ได้ root</string>
     <string name="wadb_notification_title">กำลังเริ่ม Tsuyu…</string>

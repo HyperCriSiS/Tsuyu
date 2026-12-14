@@ -215,6 +215,8 @@
     <string name="permission_description">Разрешает приложению использовать Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Разрешить приложению <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Разрешить всегда</string>
+    <string name="grant_dialog_button_allow_one_hour">Разрешить на 1 час</string>
+    <string name="grant_dialog_button_allow_one_time">Только в этот раз</string>
     <string name="grant_dialog_button_deny">"Запретить"</string>
     <string name="start_with_root_failed">Не удалось запустить: доступ root не предоставлен или на устройстве нет root.</string>
     <string name="wadb_notification_title">Запуск Tsuyu…</string>

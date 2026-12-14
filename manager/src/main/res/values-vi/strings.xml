@@ -215,6 +215,8 @@
     <string name="permission_description">Cho phép ứng dụng dùng Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Cho phép <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Luôn cho phép</string>
+    <string name="grant_dialog_button_allow_one_hour">Cho phép trong 1 giờ</string>
+    <string name="grant_dialog_button_allow_one_time">Chỉ lần này</string>
     <string name="grant_dialog_button_deny">"Từ chối"</string>
     <string name="start_with_root_failed">Không thể khởi động: chưa được cấp quyền root hoặc thiết bị này chưa root.</string>
     <string name="wadb_notification_title">Đang khởi động Tsuyu…</string>

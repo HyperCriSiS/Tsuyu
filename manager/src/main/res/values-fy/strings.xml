@@ -215,6 +215,8 @@
     <string name="permission_description">Lit de app Tsuyu brûke.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> tastean om %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Altyd tastean</string>
+    <string name="grant_dialog_button_allow_one_hour">1 oere tastean</string>
+    <string name="grant_dialog_button_allow_one_time">Allinnich dizze kear</string>
     <string name="grant_dialog_button_deny">"Wegerje"</string>
     <string name="start_with_root_failed">Starte is net mooglik: root-tagong is net jûn, of dit apparaat hat gjin root.</string>
     <string name="wadb_notification_title">Tsuyu start…</string>

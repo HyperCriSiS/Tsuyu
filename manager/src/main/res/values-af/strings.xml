@@ -215,6 +215,8 @@
     <string name="permission_description">Laat die program toe om Tsuyu te gebruik.</string>
     <string name="permission_warning_template"><![CDATA[Laat <b>%1$s</b> toe om %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Laat altyd toe</string>
+    <string name="grant_dialog_button_allow_one_hour">Laat vir 1 uur toe</string>
+    <string name="grant_dialog_button_allow_one_time">Net hierdie keer</string>
     <string name="grant_dialog_button_deny">"Weier"</string>
     <string name="start_with_root_failed">Kan nie begin nie: root-toegang is nie toegestaan nie, of hierdie toestel is nie geroot nie.</string>
     <string name="wadb_notification_title">Begin tans Tsuyu…</string>

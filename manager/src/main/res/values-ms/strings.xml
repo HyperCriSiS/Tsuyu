@@ -215,6 +215,8 @@
     <string name="permission_description">Benarkan apl menggunakan Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Benarkan <b>%1$s</b> untuk %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Benarkan sepanjang masa</string>
+    <string name="grant_dialog_button_allow_one_hour">Benarkan selama 1 jam</string>
+    <string name="grant_dialog_button_allow_one_time">Kali ini sahaja</string>
     <string name="grant_dialog_button_deny">"Tolak"</string>
     <string name="start_with_root_failed">Tidak dapat dimulakan: akses root tidak diberikan, atau peranti ini tidak di-root.</string>
     <string name="wadb_notification_title">Memulakan Tsuyu…</string>

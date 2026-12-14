@@ -269,6 +269,8 @@
     <string name="permission_description">Allow the app to use Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Allow <b>%1$s</b> to %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Allow all the time</string>
+    <string name="grant_dialog_button_allow_one_hour">Allow for 1 hour</string>
+    <string name="grant_dialog_button_allow_one_time">Only this time</string>
     <string name="grant_dialog_button_deny">"Deny"</string>
 
     <!-- Starter -->

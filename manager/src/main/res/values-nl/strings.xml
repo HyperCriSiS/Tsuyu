@@ -215,6 +215,8 @@
     <string name="permission_description">Sta toe dat de app Tsuyu gebruikt.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> toestaan om %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Altijd toestaan</string>
+    <string name="grant_dialog_button_allow_one_hour">1 uur toestaan</string>
+    <string name="grant_dialog_button_allow_one_time">Alleen deze keer</string>
     <string name="grant_dialog_button_deny">"Weigeren"</string>
     <string name="start_with_root_failed">Starten mislukt: er zijn geen rootrechten verleend, of dit apparaat is niet geroot.</string>
     <string name="wadb_notification_title">Tsuyu wordt gestart…</string>

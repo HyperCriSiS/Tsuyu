@@ -215,6 +215,8 @@
     <string name="permission_description">Zezwala aplikacji na korzystanie z Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Zezwolić aplikacji <b>%1$s</b> na: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Zezwalaj zawsze</string>
+    <string name="grant_dialog_button_allow_one_hour">Zezwalaj przez 1 godzinę</string>
+    <string name="grant_dialog_button_allow_one_time">Tylko tym razem</string>
     <string name="grant_dialog_button_deny">"Odmów"</string>
     <string name="start_with_root_failed">Nie można uruchomić: nie przyznano dostępu do roota lub urządzenie nie ma roota.</string>
     <string name="wadb_notification_title">Uruchamianie Tsuyu…</string>

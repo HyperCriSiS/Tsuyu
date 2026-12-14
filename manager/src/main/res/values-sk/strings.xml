@@ -215,6 +215,8 @@
     <string name="permission_description">Umožní aplikácii používať Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Povoliť aplikácii <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Povoliť vždy</string>
+    <string name="grant_dialog_button_allow_one_hour">Povoliť na 1 hodinu</string>
+    <string name="grant_dialog_button_allow_one_time">Iba tentoraz</string>
     <string name="grant_dialog_button_deny">"Zamietnuť"</string>
     <string name="start_with_root_failed">Spustenie nie je možné: prístup root nebol udelený alebo zariadenie nemá root.</string>
     <string name="wadb_notification_title">Tsuyu sa spúšťa…</string>

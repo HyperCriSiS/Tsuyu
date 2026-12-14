@@ -32,7 +32,9 @@ import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
+import rikka.shizuku.server.ServerConstants.REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS
 
+private const val ONE_HOUR_MS = 60 * 60 * 1000L
 private const val MAX_LABEL_LENGTH = 64
 private const val BIDI_CONTROLS = "\u061C\u200E\u200F\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2068\u2069"
 private val WHITESPACE = Regex("[\\s\\p{Z}]+")
@@ -52,10 +54,11 @@ class RequestPermissionActivity : AppActivity() {
 
     private lateinit var dialog: Dialog
 
-    private fun setResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean) {
+    private fun setResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0) {
         val data = Bundle()
         data.putBoolean(REQUEST_PERMISSION_REPLY_ALLOWED, allowed)
         data.putBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME, onetime)
+        if (expiresIn > 0) data.putLong(REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS, expiresIn)
         try {
             Shizuku.dispatchPermissionConfirmationResult(requestUid, requestPid, requestCode, data)
         } catch (e: Throwable) {
@@ -152,6 +155,21 @@ class RequestPermissionActivity : AppActivity() {
                 confirmWithScreenLock(label) {
                     setResult(uid, pid, requestCode, allowed = true, onetime = false)
                     ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, label)
+                    dialog.dismiss()
+                }
+            }
+            // The log names the kind of a limited grant with the text of its button.
+            buttonOneHour.setOnClickListener {
+                confirmWithScreenLock(label) {
+                    setResult(uid, pid, requestCode, allowed = true, onetime = true, expiresIn = ONE_HOUR_MS)
+                    ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneHour.text})")
+                    dialog.dismiss()
+                }
+            }
+            buttonOneTime.setOnClickListener {
+                confirmWithScreenLock(label) {
+                    setResult(uid, pid, requestCode, allowed = true, onetime = true)
+                    ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneTime.text})")
                     dialog.dismiss()
                 }
             }

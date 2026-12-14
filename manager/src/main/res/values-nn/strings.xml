@@ -215,6 +215,8 @@
     <string name="permission_description">Lèt appen bruke Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Tillate at <b>%1$s</b> skal %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Tillat heile tida</string>
+    <string name="grant_dialog_button_allow_one_hour">Tillat i 1 time</string>
+    <string name="grant_dialog_button_allow_one_time">Berre denne gongen</string>
     <string name="grant_dialog_button_deny">"Avslå"</string>
     <string name="start_with_root_failed">Kan ikkje starte: root-tilgang vart ikkje gitt, eller eininga har ikkje root.</string>
     <string name="wadb_notification_title">Startar Tsuyu …</string>

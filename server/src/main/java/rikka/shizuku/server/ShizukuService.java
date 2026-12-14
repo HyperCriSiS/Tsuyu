@@ -29,6 +29,7 @@ import android.os.Looper;
 import android.os.Parcel;
 import android.os.RemoteException;
 import android.os.ServiceManager;
+import android.os.SystemClock;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -326,6 +327,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         boolean allowed = data.getBoolean(REQUEST_PERMISSION_REPLY_ALLOWED);
         boolean onetime = data.getBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME);
+        long expiresIn = data.getLong(ServerConstants.REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS);
+        // A timed answer is for the whole UID and stays in memory only.
+        boolean timed = allowed && onetime && expiresIn > 0;
 
         LOGGER.i("dispatchPermissionConfirmationResult: uid=%d, pid=%d, requestCode=%d, allowed=%s, onetime=%s",
                 requestUid, requestPid, requestCode, Boolean.toString(allowed), Boolean.toString(onetime));
@@ -341,7 +345,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             for (ClientRecord record : records) {
                 packages.add(record.packageName);
                 // A one-time answer is for the requesting process only.
-                if (!onetime || record.pid == requestPid) {
+                if (!onetime || timed || record.pid == requestPid) {
                     record.allowed = allowed;
                 }
                 if (record.pid == requestPid) {
@@ -350,7 +354,13 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             }
         }
 
+        if (timed) {
+            clientManager.timedGrants.put(requestUid, SystemClock.elapsedRealtime() + expiresIn);
+            mainHandler.postDelayed(() -> expireTimedGrant(requestUid), expiresIn);
+        }
+
         if (!onetime) {
+            clientManager.timedGrants.remove(requestUid);
             configManager.update(requestUid, packages, ConfigManager.MASK_PERMISSION, allowed ? ConfigManager.FLAG_ALLOWED : ConfigManager.FLAG_DENIED);
         }
 
@@ -370,6 +380,27 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
                 }
             }
+        }
+    }
+
+    /**
+     * Takes the access back once the timed grant of the UID is over. Runs from the timer and before every
+     * transaction of the UID, since the timer does not count the time the device sleeps.
+     */
+    private void expireTimedGrant(int uid) {
+        if (!clientManager.timedGrants.expire(uid, SystemClock.elapsedRealtime())) {
+            return;
+        }
+        ShizukuConfig.PackageEntry entry = configManager.find(uid);
+        if (entry != null && entry.isAllowed()) {
+            return;
+        }
+        LOGGER.i("the timed grant for uid %d is over", uid);
+        for (ClientRecord record : clientManager.findClients(uid)) {
+            record.allowed = false;
+        }
+        for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
+            onPermissionRevoked(packageName);
         }
     }
 
@@ -420,6 +451,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         if ((mask & ConfigManager.MASK_PERMISSION) != 0) {
             boolean allowed = (value & ConfigManager.FLAG_ALLOWED) != 0;
             boolean denied = (value & ConfigManager.FLAG_DENIED) != 0;
+
+            clientManager.timedGrants.remove(uid);
 
             List<ClientRecord> records = clientManager.findClients(uid);
             for (ClientRecord record : records) {
@@ -497,6 +530,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     @Override
     public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
         //LOGGER.d("transact: code=%d, calling uid=%d", code, Binder.getCallingUid());
+        expireTimedGrant(Binder.getCallingUid());
         if (code == ServerConstants.BINDER_TRANSACTION_getApplications) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             int userId = data.readInt();

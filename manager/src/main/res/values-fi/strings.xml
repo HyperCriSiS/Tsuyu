@@ -215,6 +215,8 @@
     <string name="permission_description">Sallii sovelluksen käyttää Tsuyua.</string>
     <string name="permission_warning_template"><![CDATA[Sallitaanko sovelluksen <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Salli aina</string>
+    <string name="grant_dialog_button_allow_one_hour">Salli 1 tunniksi</string>
+    <string name="grant_dialog_button_allow_one_time">Vain tämän kerran</string>
     <string name="grant_dialog_button_deny">"Estä"</string>
     <string name="start_with_root_failed">Käynnistys ei onnistu: root-käyttöoikeutta ei myönnetty tai laitteessa ei ole rootia.</string>
     <string name="wadb_notification_title">Tsuyu käynnistyy…</string>

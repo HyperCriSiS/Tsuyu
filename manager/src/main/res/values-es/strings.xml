@@ -215,6 +215,8 @@
     <string name="permission_description">Permite que la app use Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[¿Permitir que <b>%1$s</b> pueda %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Permitir siempre</string>
+    <string name="grant_dialog_button_allow_one_hour">Permitir durante 1 hora</string>
+    <string name="grant_dialog_button_allow_one_time">Solo esta vez</string>
     <string name="grant_dialog_button_deny">"Denegar"</string>
     <string name="start_with_root_failed">No se puede iniciar: no se concedió el acceso root o el dispositivo no tiene root.</string>
     <string name="wadb_notification_title">Iniciando Tsuyu…</string>

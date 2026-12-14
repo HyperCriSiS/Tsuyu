@@ -215,6 +215,8 @@
     <string name="permission_description">Engedélyezi az alkalmazásnak a Tsuyu használatát.</string>
     <string name="permission_warning_template"><![CDATA[Engedélyezi, hogy a(z) <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Mindig engedélyez</string>
+    <string name="grant_dialog_button_allow_one_hour">Engedélyezés 1 órára</string>
+    <string name="grant_dialog_button_allow_one_time">Csak most</string>
     <string name="grant_dialog_button_deny">"Tiltás"</string>
     <string name="start_with_root_failed">Az indítás nem sikerült: a root hozzáférés nem lett megadva, vagy az eszköz nincs rootolva.</string>
     <string name="wadb_notification_title">A Tsuyu indul…</string>

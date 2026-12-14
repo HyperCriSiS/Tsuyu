@@ -215,6 +215,8 @@
     <string name="permission_description">Nuya\' b\'ey chi ri app nuwokisaj Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[¿Nayaj b\'ey chi <b>%1$s</b> nitikïr nu%2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Taya\' b\'ey junelïk</string>
+    <string name="grant_dialog_button_allow_one_hour">Taya\' b\'ey 1 ramaj</string>
+    <string name="grant_dialog_button_allow_one_time">Xa xe wakami</string>
     <string name="grant_dialog_button_deny">"Man tiya\' ta"</string>
     <string name="start_with_root_failed">Man nitikïr ta nikirisäx: man xya\' ta ri b\'ey richin root, o ri samajib\'äl man k\'o ta root.</string>
     <string name="wadb_notification_title">Nikirisäx Tsuyu…</string>

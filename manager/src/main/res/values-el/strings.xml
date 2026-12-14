@@ -215,6 +215,8 @@
     <string name="permission_description">Επιτρέπει στην εφαρμογή να χρησιμοποιεί το Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Να επιτρέπεται στην εφαρμογή <b>%1$s</b>: %2$s;]]></string>
     <string name="grant_dialog_button_allow_always">Να επιτρέπεται πάντα</string>
+    <string name="grant_dialog_button_allow_one_hour">Να επιτρέπεται για 1 ώρα</string>
+    <string name="grant_dialog_button_allow_one_time">Μόνο αυτήν τη φορά</string>
     <string name="grant_dialog_button_deny">"Απόρριψη"</string>
     <string name="start_with_root_failed">Δεν είναι δυνατή η έναρξη: δεν παραχωρήθηκε πρόσβαση root ή η συσκευή δεν έχει root.</string>
     <string name="wadb_notification_title">Το Tsuyu ξεκινά…</string>

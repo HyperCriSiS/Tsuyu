@@ -215,6 +215,8 @@
     <string name="permission_description">Dozvoljava aplikaciji da koristi Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Dozvoliti aplikaciji <b>%1$s</b> da %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Dozvoli uvijek</string>
+    <string name="grant_dialog_button_allow_one_hour">Dozvoli na 1 sat</string>
+    <string name="grant_dialog_button_allow_one_time">Samo ovaj put</string>
     <string name="grant_dialog_button_deny">"Odbij"</string>
     <string name="start_with_root_failed">Pokretanje nije moguće: root pristup nije odobren ili uređaj nije rootovan.</string>
     <string name="wadb_notification_title">Tsuyu se pokreće…</string>

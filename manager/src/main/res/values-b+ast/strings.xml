@@ -215,6 +215,8 @@
     <string name="permission_description">Permite que l\'aplicación use Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[¿Permitir a <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Permitir siempre</string>
+    <string name="grant_dialog_button_allow_one_hour">Permitir 1 hora</string>
+    <string name="grant_dialog_button_allow_one_time">Namás esta vegada</string>
     <string name="grant_dialog_button_deny">"Refugar"</string>
     <string name="start_with_root_failed">Nun se pue aniciar: nun se concedió l\'accesu root, o esti preséu nun tien root.</string>
     <string name="wadb_notification_title">Aniciando Tsuyu…</string>

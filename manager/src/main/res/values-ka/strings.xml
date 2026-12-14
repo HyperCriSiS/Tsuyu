@@ -215,6 +215,8 @@
     <string name="permission_description">აპს აძლევს Tsuyu-ს გამოყენების უფლებას.</string>
     <string name="permission_warning_template"><![CDATA[დაუშვათ <b>%1$s</b>-ს: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">ყოველთვის დაშვება</string>
+    <string name="grant_dialog_button_allow_one_hour">1 საათით დაშვება</string>
+    <string name="grant_dialog_button_allow_one_time">მხოლოდ ამჯერად</string>
     <string name="grant_dialog_button_deny">"უარყოფა"</string>
     <string name="start_with_root_failed">გაშვება ვერ მოხერხდა: root წვდომა არ მიენიჭა, ან ეს მოწყობილობა root-ირებული არ არის.</string>
     <string name="wadb_notification_title">Tsuyu ეშვება…</string>

@@ -215,6 +215,8 @@
     <string name="permission_description">Tsuyuను ఉపయోగించడానికి యాప్‌ను అనుమతించండి.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b>ను %2$s అనుమతించాలా?]]></string>
     <string name="grant_dialog_button_allow_always">ఎల్లప్పుడూ అనుమతించు</string>
+    <string name="grant_dialog_button_allow_one_hour">1 గంట పాటు అనుమతించు</string>
+    <string name="grant_dialog_button_allow_one_time">ఈ ఒక్కసారి మాత్రమే</string>
     <string name="grant_dialog_button_deny">"తిరస్కరించు"</string>
     <string name="start_with_root_failed">ప్రారంభించడం సాధ్యం కాలేదు: root యాక్సెస్ ఇవ్వబడలేదు, లేదా ఈ పరికరం root చేయబడలేదు.</string>
     <string name="wadb_notification_title">Tsuyu ప్రారంభమవుతోంది…</string>

@@ -215,6 +215,8 @@
     <string name="permission_description">Mengizinkan aplikasi memakai Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Izinkan <b>%1$s</b> untuk %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Izinkan setiap saat</string>
+    <string name="grant_dialog_button_allow_one_hour">Izinkan selama 1 jam</string>
+    <string name="grant_dialog_button_allow_one_time">Hanya kali ini</string>
     <string name="grant_dialog_button_deny">"Tolak"</string>
     <string name="start_with_root_failed">Tidak dapat memulai: akses root tidak diberikan, atau perangkat ini tidak di-root.</string>
     <string name="wadb_notification_title">Memulai Tsuyu…</string>

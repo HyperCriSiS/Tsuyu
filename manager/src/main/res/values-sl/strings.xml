@@ -215,6 +215,8 @@
     <string name="permission_description">Aplikaciji dovoli uporabo Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Aplikaciji <b>%1$s</b> dovolite: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Vedno dovoli</string>
+    <string name="grant_dialog_button_allow_one_hour">Dovoli za 1 uro</string>
+    <string name="grant_dialog_button_allow_one_time">Samo tokrat</string>
     <string name="grant_dialog_button_deny">"Zavrni"</string>
     <string name="start_with_root_failed">Zagon ni mogoč: dostop root ni bil odobren ali naprava nima root.</string>
     <string name="wadb_notification_title">Tsuyu se zaganja …</string>

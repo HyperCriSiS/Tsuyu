@@ -215,6 +215,8 @@
     <string name="permission_description">Tillader appen at bruge Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Vil du tillade, at <b>%1$s</b> kan %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Tillad altid</string>
+    <string name="grant_dialog_button_allow_one_hour">Tillad i 1 time</string>
+    <string name="grant_dialog_button_allow_one_time">Kun denne gang</string>
     <string name="grant_dialog_button_deny">"Afvis"</string>
     <string name="start_with_root_failed">Kan ikke starte: root-adgang blev ikke givet, eller enheden er ikke rootet.</string>
     <string name="wadb_notification_title">Starter Tsuyu…</string>

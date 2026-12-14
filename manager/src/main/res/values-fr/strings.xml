@@ -215,6 +215,8 @@
     <string name="permission_description">Autorise l\'application à utiliser Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Autoriser <b>%1$s</b> à %2$s ?]]></string>
     <string name="grant_dialog_button_allow_always">Toujours autoriser</string>
+    <string name="grant_dialog_button_allow_one_hour">Autoriser pendant 1 heure</string>
+    <string name="grant_dialog_button_allow_one_time">Uniquement cette fois-ci</string>
     <string name="grant_dialog_button_deny">"Refuser"</string>
     <string name="start_with_root_failed">Démarrage impossible : l\'accès root n\'a pas été accordé ou l\'appareil n\'est pas rooté.</string>
     <string name="wadb_notification_title">Démarrage de Tsuyu…</string>

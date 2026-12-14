@@ -215,6 +215,8 @@
     <string name="permission_description">Uygulamanın Tsuyu\'yu kullanmasına izin verir.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> uygulamasının %2$s için izin verilsin mi?]]></string>
     <string name="grant_dialog_button_allow_always">Her zaman izin ver</string>
+    <string name="grant_dialog_button_allow_one_hour">1 saatliğine izin ver</string>
+    <string name="grant_dialog_button_allow_one_time">Yalnızca bu defa</string>
     <string name="grant_dialog_button_deny">"Reddet"</string>
     <string name="start_with_root_failed">Başlatılamıyor: root erişimi verilmedi veya bu cihazda root yok.</string>
     <string name="wadb_notification_title">Tsuyu başlatılıyor…</string>

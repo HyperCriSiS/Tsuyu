@@ -215,6 +215,8 @@
     <string name="permission_description">アプリによる Tsuyu の使用を許可します。</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> に %2$s を許可しますか？]]></string>
     <string name="grant_dialog_button_allow_always">常に許可</string>
+    <string name="grant_dialog_button_allow_one_hour">1 時間だけ許可</string>
+    <string name="grant_dialog_button_allow_one_time">今回のみ</string>
     <string name="grant_dialog_button_deny">"許可しない"</string>
     <string name="start_with_root_failed">起動できません。root アクセスが許可されなかったか、このデバイスが root 化されていません。</string>
     <string name="wadb_notification_title">Tsuyu を起動しています…</string>

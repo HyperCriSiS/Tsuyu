@@ -215,6 +215,8 @@
     <string name="permission_description">Permite aplicației să folosească Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Permiți ca <b>%1$s</b> să %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Permite întotdeauna</string>
+    <string name="grant_dialog_button_allow_one_hour">Permite timp de 1 oră</string>
+    <string name="grant_dialog_button_allow_one_time">Doar de data aceasta</string>
     <string name="grant_dialog_button_deny">"Refuză"</string>
     <string name="start_with_root_failed">Nu se poate porni: accesul root nu a fost acordat sau dispozitivul nu are root.</string>
     <string name="wadb_notification_title">Tsuyu pornește…</string>

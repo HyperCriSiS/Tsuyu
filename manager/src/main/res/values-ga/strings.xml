@@ -215,6 +215,8 @@
     <string name="permission_description">Lig don aip Tsuyu a úsáid.</string>
     <string name="permission_warning_template"><![CDATA[An ligfidh tú do <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Lig i gcónaí</string>
+    <string name="grant_dialog_button_allow_one_hour">Lig ar feadh 1 uair</string>
+    <string name="grant_dialog_button_allow_one_time">An uair seo amháin</string>
     <string name="grant_dialog_button_deny">"Diúltaigh"</string>
     <string name="start_with_root_failed">Ní féidir tosú: níor deonaíodh rochtain root, nó níl root ar an ngléas seo.</string>
     <string name="wadb_notification_title">Tsuyu ag tosú…</string>

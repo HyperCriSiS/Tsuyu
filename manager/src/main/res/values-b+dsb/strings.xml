@@ -215,6 +215,8 @@
     <string name="permission_description">Dowólujo aplikaciji, Tsuyu wužywaś.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> dowóliś, aby %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Pśecej dowóliś</string>
+    <string name="grant_dialog_button_allow_one_hour">Na 1 góźinu dowóliś</string>
+    <string name="grant_dialog_button_allow_one_time">Jano toś ten raz</string>
     <string name="grant_dialog_button_deny">"Wótpokazaś"</string>
     <string name="start_with_root_failed">Startowanje njejo móžno: Root-pśistup njejo se dał abo rěd njejo rootowany.</string>
     <string name="wadb_notification_title">Tsuyu se zachopijo…</string>
