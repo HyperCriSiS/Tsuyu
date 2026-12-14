@@ -2,5 +2,6 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="false" android:alpha="0.38" android:color="?goldColor"/>
     <item android:state_pressed="true" android:color="?colorOnPrimaryContainer"/>
+    <item android:state_focused="true" android:color="?colorOnPrimaryContainer"/>
     <item android:color="?goldColor"/>
 </selector>

@@ -198,7 +198,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
         private var filter: ActivityLog.Category? = null
     }
 
-    private fun addFilterChips(context: Context) {
+    private fun addFilterChips(context: Context, focus: Boolean) {
         val group = ChipGroup(context).apply {
             isSingleSelection = true
             isSelectionRequired = true
@@ -220,12 +220,15 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 }
             }
             group.addView(chip)
+            if (focus && category == filter) chip.post { chip.requestFocus() }
         }
         binding.rows.addView(group, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
     }
 
     override fun onBind() {
         val context = itemView.context
+        // Choosing a filter rebuilds the chips: a remote or keyboard keeps its place on the chosen one.
+        val focus = binding.rows.focusedChild is ChipGroup
         val all = ActivityLog.entries().asReversed()
         val entries = all.filter { filter == null || it.event.category == filter }
         val summary = when {
@@ -235,7 +238,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
             else -> null
         }
         setHeader(R.string.activity_log_title, summary)
-        if (all.isNotEmpty()) addFilterChips(context)
+        if (all.isNotEmpty()) addFilterChips(context, focus)
         binding.action.isVisible = all.isNotEmpty()
         binding.action.setText(R.string.activity_log_clear)
         binding.action.setOnClickListener {

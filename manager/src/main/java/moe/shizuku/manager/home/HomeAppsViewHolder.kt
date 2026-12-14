@@ -130,6 +130,8 @@ class HomeAppsViewHolder(
 
     private fun bindRows() {
         val context = itemView.context
+        // The rows are rebuilt after every change: hand the focus of a remote or keyboard to the new row of the same app.
+        val focused = binding.rows.focusedChild?.tag
         binding.rows.removeAllViews()
         val shown = filterBar.apply(data) {
             AppEntry(it.packageName, it.applicationInfo!!.loadLabel(context.packageManager).toString(), isOn(it))
@@ -160,8 +162,10 @@ class HomeAppsViewHolder(
                 refresh()
                 onChanged()
             }
+            row.root.tag = entry(pi)
             binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
+        if (focused != null) binding.rows.post { binding.rows.findViewWithTag<View>(focused)?.requestFocus() }
     }
 }
 

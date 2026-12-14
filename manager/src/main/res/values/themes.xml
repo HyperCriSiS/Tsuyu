@@ -24,6 +24,8 @@
         <item name="materialButtonStyle">@style/PrimaryButton</item>
         <item name="materialSwitchStyle">@style/Switch</item>
         <item name="materialCardViewFilledStyle">@style/FilledCard</item>
+        <item name="selectableItemBackground">@drawable/selectable_item_background</item>
+        <item name="android:selectableItemBackground">@drawable/selectable_item_background</item>
 
         <!-- Golden Times light: ivory and anthracite. Gold is a fill, a border or an icon, never text -->
         <item name="android:colorBackground">#FAF8F4</item>
@@ -111,6 +113,8 @@
         <item name="materialButtonStyle">@style/PrimaryButton</item>
         <item name="materialSwitchStyle">@style/Switch</item>
         <item name="materialCardViewFilledStyle">@style/FilledCard</item>
+        <item name="selectableItemBackground">@drawable/selectable_item_background</item>
+        <item name="android:selectableItemBackground">@drawable/selectable_item_background</item>
         <item name="goldColor">?colorPrimary</item>
         <item name="goldHighlightColor">#DFD0A3</item>
         <item name="goldInkColor">?colorOnPrimary</item>
