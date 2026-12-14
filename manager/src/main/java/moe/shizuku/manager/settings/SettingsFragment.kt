@@ -526,6 +526,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         val currentLocaleTag = languagePreference.value
         val currentLocaleIndex = localeTags.indexOf(currentLocaleTag)
         val currentLocale = ShizukuSettings.getLocale()
+        val directionMark = if (TextUtils.getLayoutDirectionFromLocale(currentLocale) == View.LAYOUT_DIRECTION_RTL) "\u200F" else "\u200E"
         val localizedLocales = mutableListOf<CharSequence>()
 
         for ((index, displayLocale) in displayLocaleTags.withIndex()) {
@@ -535,19 +536,22 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
 
             val locale = Locale.forLanguageTag(displayLocale.toString())
-            val localeName = if (!TextUtils.isEmpty(locale.script))
+            // Android has no name for some languages and shows the bare code instead.
+            val knownName = MISSING_LANGUAGE_NAMES[locale.language]
+            val localeName = knownName ?: if (!TextUtils.isEmpty(locale.script))
                 locale.getDisplayScript(locale)
             else
                 locale.getDisplayName(locale)
 
-            val localizedLocaleName = if (!TextUtils.isEmpty(locale.script))
+            val localizedLocaleName = knownName ?: if (!TextUtils.isEmpty(locale.script))
                 locale.getDisplayScript(currentLocale)
             else
                 locale.getDisplayName(currentLocale)
 
             localizedLocales.add(
                 if (index != currentLocaleIndex) {
-                    "$localeName<br><small>$localizedLocaleName<small>".toHtml()
+                    // Align every name with the app's direction, not with its own script.
+                    "$directionMark$localeName<br><small>$directionMark$localizedLocaleName<small>".toHtml()
                 } else {
                     localizedLocaleName
                 }
@@ -575,3 +579,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
     }
 }
+
+// Languages without a name in Android's locale data.
+private val MISSING_LANGUAGE_NAMES = mapOf("cak" to "Kaqchikel")
