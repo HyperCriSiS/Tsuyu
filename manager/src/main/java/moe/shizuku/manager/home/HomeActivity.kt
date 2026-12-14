@@ -110,7 +110,8 @@ abstract class HomeActivity : AppBarActivity() {
             if (it.status == Status.SUCCESS) adapter.updateData()
         }
 
-        lifecycleScope.launch {
+        if (intent.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) lifecycleScope.launch { UpdateHelper.update() }
+        else lifecycleScope.launch {
             if (UpdateHelper.isCheckForUpdatesEnabled() && UpdateHelper.isNewUpdateAvailable()) {
                 SnackbarHelper.show(
                     this@HomeActivity,
@@ -177,6 +178,8 @@ abstract class HomeActivity : AppBarActivity() {
         intent?.let {
             val showDialog = it.getBooleanExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, false)
             if (showDialog) showAccessibilityDialog()
+
+            if (it.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) lifecycleScope.launch { UpdateHelper.update() }
 
             val startWadb = it.getBooleanExtra(HomeActivity.EXTRA_START_SERVICE_VIA_WADB, false)
             if (startWadb) {

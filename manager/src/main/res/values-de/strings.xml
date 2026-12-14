@@ -319,4 +319,24 @@
     <string name="boot_log_port">Start beim Booten: Wireless-Debugging auf Port %1$s gefunden</string>
     <string name="boot_log_started">Tsuyu gestartet</string>
     <string name="boot_log_failed">Start beim Booten fehlgeschlagen: %1$s</string>
+    <string name="settings_update_background">Im Hintergrund suchen</string>
+    <string name="settings_update_background_summary">Regelmäßig nach Updates suchen, auch wenn Tsuyu geschlossen ist</string>
+    <string name="settings_update_interval">Intervall</string>
+    <string name="update_interval_6h">Alle 6 Stunden</string>
+    <string name="update_interval_12h">Alle 12 Stunden</string>
+    <string name="update_interval_daily">Täglich</string>
+    <string name="update_interval_weekly">Wöchentlich</string>
+    <string name="update_interval_custom">Eigenes Intervall</string>
+    <string name="update_interval_custom_title">Intervall in Stunden</string>
+    <plurals name="update_interval_hours">
+        <item quantity="one">Jede Stunde</item>
+        <item quantity="other">Alle %1$d Stunden</item>
+    </plurals>
+    <string name="settings_update_auto_install">Updates automatisch installieren</string>
+    <string name="settings_update_auto_install_summary">Ohne Rückfrage, sofern Android das erlaubt (ab Android 12). Sonst kommt eine Benachrichtigung.</string>
+    <string name="notification_channel_updates">Updates</string>
+    <string name="notification_update_title">Tsuyu %1$s ist verfügbar</string>
+    <string name="notification_update_text">Zum Installieren tippen</string>
+    <string name="log_update_found">Update %1$s gefunden</string>
+    <string name="log_update_failed">Automatisches Update fehlgeschlagen: %1$s</string>
 </resources>

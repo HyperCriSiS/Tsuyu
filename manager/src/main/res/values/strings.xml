@@ -181,9 +181,9 @@
     <string name="settings_translation">Participate in translation</string>
     <string name="settings_translation_summary">Help us translate %s into your language</string>
     <string name="settings_user_interface">Appearance</string>
-    <string name="settings_black_night_theme">Black night theme</string>
-    <string name="settings_black_night_theme_summary">Use the pure black theme if night mode is enabled</string>
-    <string name="settings_support">Support</string>
+    <string name="settings_black_night_theme">Pure black</string>
+    <string name="settings_black_night_theme_summary">Use pure black in the dark theme</string>
+    <string name="settings_support">Help and updates</string>
     <string name="settings_update_stable">Stable</string>
     <string name="settings_update_beta">Beta</string>
     <string name="settings_help">Help</string>
@@ -391,4 +391,24 @@
     <string name="boot_log_port">Start on boot: Wireless debugging found on port %1$s</string>
     <string name="boot_log_started">Tsuyu started</string>
     <string name="boot_log_failed">Start on boot failed: %1$s</string>
+    <string name="settings_update_background">Search in the background</string>
+    <string name="settings_update_background_summary">Look for updates regularly, even when Tsuyu is closed</string>
+    <string name="settings_update_interval">Interval</string>
+    <string name="update_interval_6h">Every 6 hours</string>
+    <string name="update_interval_12h">Every 12 hours</string>
+    <string name="update_interval_daily">Daily</string>
+    <string name="update_interval_weekly">Weekly</string>
+    <string name="update_interval_custom">Custom</string>
+    <string name="update_interval_custom_title">Interval in hours</string>
+    <plurals name="update_interval_hours">
+        <item quantity="one">Every hour</item>
+        <item quantity="other">Every %1$d hours</item>
+    </plurals>
+    <string name="settings_update_auto_install">Install updates automatically</string>
+    <string name="settings_update_auto_install_summary">Without asking where Android allows it (Android 12 and newer). Otherwise a notification appears.</string>
+    <string name="notification_channel_updates">Updates</string>
+    <string name="notification_update_title">Tsuyu %1$s is available</string>
+    <string name="notification_update_text">Tap to install</string>
+    <string name="log_update_found">Update %1$s found</string>
+    <string name="log_update_failed">Automatic update failed: %1$s</string>
 </resources>

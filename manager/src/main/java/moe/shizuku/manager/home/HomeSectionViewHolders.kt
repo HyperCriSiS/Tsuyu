@@ -245,6 +245,8 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.PAIRED -> context.getString(R.string.log_paired)
                 ActivityLog.Event.PAIRING_FAILED -> context.getString(R.string.log_pairing_failed, e.detail)
                 ActivityLog.Event.APP_UPDATED -> context.getString(R.string.log_app_updated, e.detail)
+                ActivityLog.Event.UPDATE_FOUND -> context.getString(R.string.log_update_found, e.detail)
+                ActivityLog.Event.UPDATE_FAILED -> context.getString(R.string.log_update_failed, e.detail)
                 ActivityLog.Event.SERVICE_STOPPED -> context.getString(R.string.log_service_stopped)
                 ActivityLog.Event.SERVICE_CRASHED -> context.getString(R.string.log_service_crashed)
                 ActivityLog.Event.REQUEST_ALLOWED -> context.getString(R.string.log_request_allowed, e.detail)
@@ -255,7 +257,8 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
             val mark = when (e.event) {
                 ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED,
                 ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
-                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.PAIRING_FAILED -> Mark.WARN
+                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.PAIRING_FAILED,
+                ActivityLog.Event.UPDATE_FAILED -> Mark.WARN
                 else -> Mark.NONE
             }
             // The app may use another language than the system, so format with the app's locale.
