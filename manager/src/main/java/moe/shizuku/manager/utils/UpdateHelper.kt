@@ -147,15 +147,18 @@ object UpdateHelper {
     suspend fun backgroundCheck() {
         if (!isUpdateAvailable(quiet = true)) return
         val version = latestRelease.version
-        val isNew = version > (Version.parse(ShizukuSettings.getLastPromptedVersion())
-            ?: Version.parse(getVersionName()) ?: return)
-        if (isNew) {
-            ActivityLog.add(ActivityLog.Event.UPDATE_FOUND, version.toString())
-            updateLastPromptedVersion()
-        }
-        if (ShizukuSettings.getPreferences().getBoolean(KEY_AUTO_INSTALL, false) && canInstall() && installQuietly()) return
-        if (isNew) notifyUpdate(version.toString())
+        val prefs = ShizukuSettings.getPreferences()
+        val handled = Version.parse(prefs.getString(KEY_LAST_BACKGROUND_VERSION, "") ?: "")
+            ?: Version.parse(getVersionName()) ?: return
+        // Each version is handled once: a failed or interrupted quiet install is not retried on every run.
+        if (version <= handled) return
+        prefs.edit().putString(KEY_LAST_BACKGROUND_VERSION, version.toString()).apply()
+        ActivityLog.add(ActivityLog.Event.UPDATE_FOUND, version.toString())
+        if (prefs.getBoolean(KEY_AUTO_INSTALL, false) && canInstall() && installQuietly()) return
+        notifyUpdate(version.toString())
     }
+
+    private const val KEY_LAST_BACKGROUND_VERSION = "update_last_background_version"
 
     const val KEY_AUTO_INSTALL = "update_auto_install"
 

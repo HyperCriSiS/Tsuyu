@@ -37,7 +37,9 @@ class HomeAppsViewHolder(
         binding.title.setText(R.string.tab_apps)
     }
 
-    private fun granted(pi: PackageInfo) = AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)
+    // Binder calls fail when the service dies while the list is shown; the card hides on the next reload.
+    private fun granted(pi: PackageInfo) =
+        runCatching { AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid) }.getOrDefault(false)
 
     private fun setGranted(pi: PackageInfo, on: Boolean) {
         val ai = pi.applicationInfo!!
@@ -50,8 +52,8 @@ class HomeAppsViewHolder(
                 AuthorizationManager.revoke(pi.packageName, ai.uid)
                 ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
             }
-        } catch (ignored: SecurityException) {
-            // adb without the needed permission; the card above explains this.
+        } catch (ignored: Exception) {
+            // adb without the needed permission (the card above explains this), or the service died.
         }
     }
 

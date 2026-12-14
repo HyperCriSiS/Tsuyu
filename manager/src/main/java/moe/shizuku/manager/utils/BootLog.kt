@@ -22,6 +22,7 @@ object BootLog {
 
     @Synchronized
     fun add(event: Event, detail: String = "") {
+        if (!accepts(entries().map { it.event }, event)) return
         val lines = raw().lines().filter { it.isNotEmpty() }.takeLast(MAX_ENTRIES - 1)
         val line = "${System.currentTimeMillis()}\t${event.name}\t${detail.replace('\n', ' ').replace('\t', ' ')}"
         ShizukuSettings.getPreferences().edit().putString(KEY, (lines + line).joinToString("\n")).apply()
@@ -34,6 +35,13 @@ object BootLog {
             Event.BOOT, Event.STARTED -> null
         }?.let { ActivityLog.add(it, detail) }
     }
+
+    /**
+     * Only the start after a boot is recorded: the log must begin with [Event.BOOT] and the start must not have
+     * finished yet. Later restarts (watchdog, manual) are not automatic boot starts.
+     */
+    internal fun accepts(current: List<Event>, event: Event) = event == Event.BOOT ||
+        (current.firstOrNull() == Event.BOOT && Event.STARTED !in current && Event.FAILED !in current)
 
     fun entries(): List<Entry> = raw().lines().mapNotNull { line ->
         val parts = line.split('\t', limit = 3)

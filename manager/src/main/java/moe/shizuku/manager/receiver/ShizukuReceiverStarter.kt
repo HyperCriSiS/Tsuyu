@@ -123,7 +123,8 @@ object ShizukuReceiverStarter {
 
         try {
             ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
-            Shell.cmd(Starter.internalCommand).exec()
+            val result = Shell.cmd(Starter.internalCommand).exec()
+            if (!result.isSuccess) throw IllegalStateException(result.err.joinToString(" ").ifEmpty { "su exit ${result.code}" })
             BootLog.add(BootLog.Event.STARTED, "root")
         } catch (e: Exception) {
             BootLog.add(BootLog.Event.FAILED, e.message ?: e.javaClass.simpleName)

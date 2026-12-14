@@ -110,7 +110,11 @@ abstract class HomeActivity : AppBarActivity() {
             if (it.status == Status.SUCCESS) adapter.updateData()
         }
 
-        if (intent.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) lifecycleScope.launch { UpdateHelper.update() }
+        // Only on a fresh launch from the notification, not when the activity is recreated or reopened from Recents.
+        val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        if (savedInstanceState == null && !fromHistory && intent.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) {
+            lifecycleScope.launch { UpdateHelper.update() }
+        }
         else lifecycleScope.launch {
             if (UpdateHelper.isCheckForUpdatesEnabled() && UpdateHelper.isNewUpdateAvailable()) {
                 SnackbarHelper.show(

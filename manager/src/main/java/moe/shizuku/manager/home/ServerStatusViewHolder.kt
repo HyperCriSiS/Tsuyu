@@ -14,6 +14,7 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeServerStatusBinding
 import moe.shizuku.manager.model.ServiceStatus
+import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.BaseViewHolder
@@ -70,7 +71,7 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
                 context.getString(
                     R.string.home_status_service_version_update, user, version,
                     "${Shizuku.getLatestServiceVersion()}.${ShizukuApiConstants.SERVER_PATCH_VERSION}"
-                )
+                ).toHtml()
             } else {
                 context.getString(R.string.home_status_service_version, user, version)
             }
