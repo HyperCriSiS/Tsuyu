@@ -6,6 +6,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.util.Pair;
 
@@ -97,10 +98,21 @@ public class ServiceStarter {
     }
 
     private static boolean sendBinder(IBinder binder, String token) {
-        return sendBinder(binder, token, true);
+        for (int attempt = 1; ; attempt++) {
+            if (trySendBinder(binder, token)) {
+                return true;
+            }
+            long delay = HandshakeRetry.delayMillis(attempt);
+            if (delay < 0) {
+                Log.e(TAG, String.format("giving up after %d attempts, exiting", attempt));
+                return false;
+            }
+            Log.w(TAG, String.format("attempt %d failed, trying again in %d ms", attempt, delay));
+            SystemClock.sleep(delay);
+        }
     }
 
-    private static boolean sendBinder(IBinder binder, String token, boolean retry) {
+    private static boolean trySendBinder(IBinder binder, String token) {
         String name = managerPackageName + ".shizuku";
         int userId = 0;
         IContentProvider provider = null;
@@ -113,20 +125,7 @@ public class ServiceStarter {
             }
             if (!provider.asBinder().pingBinder()) {
                 Log.e(TAG, String.format("provider is dead %s %d", name, userId));
-
-                if (retry) {
-                    // For unknown reason, sometimes this could happens
-                    // Kill Shizuku app and try again could work
-                    ActivityManagerApis.forceStopPackageNoThrow(managerPackageName, userId);
-                    Log.e(TAG, String.format("kill %s in user %d and try again", managerPackageName, userId));
-                    Thread.sleep(1000);
-                    return sendBinder(binder, token, false);
-                }
                 return false;
-            }
-
-            if (!retry) {
-                Log.e(TAG, "retry works");
             }
 
             Bundle extra = new Bundle();
