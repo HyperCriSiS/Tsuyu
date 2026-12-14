@@ -505,8 +505,11 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 } else {
                     Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
                 }
+            }
 
-                // TODO kill user service using
+            if (!allowed) {
+                // Also covers daemon user services whose app has no attached process
+                getUserServiceManager().removeUserServicesForUid(uid);
             }
         }
 
