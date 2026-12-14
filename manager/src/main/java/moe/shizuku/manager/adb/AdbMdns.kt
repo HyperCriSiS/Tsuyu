@@ -24,6 +24,12 @@ class AdbMdns(
     private val listener = DiscoveryListener(this)
     private val nsdManager: NsdManager = context.getSystemService(NsdManager::class.java)
 
+    // Before Android 14, NsdManager fails a resolve with FAILURE_ALREADY_ACTIVE while another
+    // one is pending, so services found together are resolved one after another there.
+    private val resolveQueue = SerialQueue<NsdServiceInfo> {
+        nsdManager.resolveService(it, ResolveListener(this))
+    }
+
     fun start() {
         if (running) return
         running = true
@@ -49,7 +55,11 @@ class AdbMdns(
     }
 
     private fun onServiceFound(info: NsdServiceInfo) {
-        nsdManager.resolveService(info, ResolveListener(this))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            nsdManager.resolveService(info, ResolveListener(this))
+        } else {
+            resolveQueue.add(info)
+        }
     }
 
     private fun onServiceLost(info: NsdServiceInfo) {
@@ -116,10 +126,16 @@ class AdbMdns(
     }
 
     internal class ResolveListener(private val adbMdns: AdbMdns) : NsdManager.ResolveListener {
-        override fun onResolveFailed(nsdServiceInfo: NsdServiceInfo, i: Int) {}
+        override fun onResolveFailed(nsdServiceInfo: NsdServiceInfo, i: Int) {
+            adbMdns.resolveQueue.done()
+        }
 
         override fun onServiceResolved(nsdServiceInfo: NsdServiceInfo) {
-            adbMdns.onServiceResolved(nsdServiceInfo)
+            try {
+                adbMdns.onServiceResolved(nsdServiceInfo)
+            } finally {
+                adbMdns.resolveQueue.done()
+            }
         }
 
     }
@@ -128,5 +144,31 @@ class AdbMdns(
         const val TLS_CONNECT = "_adb-tls-connect._tcp"
         const val TLS_PAIRING = "_adb-tls-pairing._tcp"
         const val TAG = "AdbMdns"
+    }
+}
+
+/** Runs [action] for one item at a time; the next item starts when [done] is called. */
+internal class SerialQueue<T>(private val action: (T) -> Unit) {
+
+    private val pending = ArrayDeque<T>()
+    private var busy = false
+
+    @Synchronized
+    fun add(item: T) {
+        pending.add(item)
+        next()
+    }
+
+    @Synchronized
+    fun done() {
+        busy = false
+        next()
+    }
+
+    private fun next() {
+        if (busy) return
+        val item = pending.removeFirstOrNull() ?: return
+        busy = true
+        action(item)
     }
 }
