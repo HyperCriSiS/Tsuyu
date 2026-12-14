@@ -139,6 +139,8 @@
     <string name="settings_tcp_port_default">E parazgjedhur (5555)</string>
     <string name="settings_tcp_port_hint">Lëreni bosh për të parazgjedhurën (5555)</string>
     <string name="settings_keep_wireless_debugging">Mbaj korrigjimin me valë të aktivizuar</string>
+    <string name="settings_boot_mode_summary">%s. Hapja vetëm e portës TCP e lë të aktivizuar korrigjimin e USB-së dhe portën të hapur ndërkohë që Tsuyu nuk është në punë</string>
+    <string name="settings_trusted_wifi_background_note">Largimi nga një rrjet i besuar vihet re vetëm kur Tsuyu punon në sfond, për shembull me Watchdog të aktivizuar</string>
     <string name="settings_trusted_wifi">Korrigjimi me valë vetëm në Wi-Fi të besuar</string>
     <string name="settings_trusted_wifi_summary">Nisjet automatike e aktivizojnë korrigjimin me valë vetëm kur pajisja është e lidhur me një rrjet të besuar. Çaktivizohet kur pajisja largohet nga ai rrjet. Tsuyu ka nevojë për qasje të vazhdueshme në vendndodhje për të lexuar emrin e rrjetit</string>
     <string name="settings_trusted_networks">Rrjete të besuara</string>

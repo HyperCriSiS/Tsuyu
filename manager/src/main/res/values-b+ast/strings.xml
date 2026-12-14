@@ -139,6 +139,8 @@
     <string name="settings_tcp_port_default">Por defeutu (5555)</string>
     <string name="settings_tcp_port_hint">Dexa en blanco pal valor por defeutu (5555)</string>
     <string name="settings_keep_wireless_debugging">Caltener activada la depuración inalámbrica</string>
+    <string name="settings_boot_mode_summary">%s. Abrir namás el puertu TCP dexa activada la depuración USB y el puertu abiertu mentanto Tsuyu nun s\'executa</string>
+    <string name="settings_trusted_wifi_background_note">Salir d\'una rede de confianza namás se detecta mentanto Tsuyu s\'executa en segundu planu, por exemplu col Watchdog activáu</string>
     <string name="settings_trusted_wifi">Depuración inalámbrica namás nuna Wi-Fi de confianza</string>
     <string name="settings_trusted_wifi_summary">Los anicios automáticos activen la depuración inalámbrica namás mentres el preséu tea coneutáu a una rede de confianza. Desactívase cuando\'l preséu dexa esa rede. Tsuyu necesita accesu a la ubicación en tou momentu pa lleer el nome de la rede</string>
     <string name="settings_trusted_networks">Redes de confianza</string>

@@ -260,6 +260,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         findPreference<Preference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
             isVisible = EnvironmentUtils.isTlsSupported()
+            summary = context.getString(R.string.settings_trusted_wifi_summary) + "\n" +
+                context.getString(R.string.settings_trusted_wifi_background_note)
             setOnPreferenceChangeListener { _, newValue ->
                 if (newValue == true) requestLocation()
                 true

@@ -139,6 +139,8 @@
     <string name="settings_tcp_port_default">Standert (5555)</string>
     <string name="settings_tcp_port_hint">Lit leech foar de standert (5555)</string>
     <string name="settings_keep_wireless_debugging">Draadloze debugging oan litte</string>
+    <string name="settings_boot_mode_summary">%s. As allinnich de TCP-port iepene wurdt, bliuwt USB-debugging oan en de port iepen salang\'t Tsuyu net rint</string>
+    <string name="settings_trusted_wifi_background_note">Ferlitte fan in fertroud netwurk wurdt allinnich opmurken salang\'t Tsuyu yn de efterground rint, bygelyks mei de Watchdog oan</string>
     <string name="settings_trusted_wifi">Draadloze debugging allinnich op fertroude wifi</string>
     <string name="settings_trusted_wifi_summary">Automatyske starts sette draadloze debugging allinnich oan as it apparaat ferbûn is mei in fertroud netwurk. It wurdt útset as it apparaat dat netwurk ferlit. Tsuyu hat de hiele tiid tagong ta de lokaasje nedich om de netwurknamme te lêzen</string>
     <string name="settings_trusted_networks">Fertroude netwurken</string>

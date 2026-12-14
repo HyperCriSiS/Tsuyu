@@ -49,19 +49,37 @@ import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
 
 class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    // Wireless debugging stays off outside trusted networks. Look again later: once the delay is over,
+    // a new Wi-Fi connection runs the check right away.
+    private fun waitForTrustedWifi(prepareOnly: Boolean): Result {
+        val unreadable = TrustedWifi.currentSsid(applicationContext) == null
+        if (BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
+            BootLog.add(BootLog.Event.WAITING_WIFI, if (unreadable) "network name unreadable, allow location all the time" else "trusted network")
+        }
+        val state = if (unreadable) WorkerState.AWAITING_WIFI_NAME else WorkerState.AWAITING_TRUSTED_WIFI
+        updateNotification(applicationContext, state, prepareOnly)
+        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly)
+        return Result.success()
+    }
+
     override suspend fun doWork(): Result {
+        val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
         try {
             BootLog.add(BootLog.Event.ATTEMPT, (runAttemptCount + 1).toString())
             updateNotification(
                 applicationContext,
-                WorkerState.RUNNING
+                WorkerState.RUNNING,
+                prepareOnly
             )
 
             val cr = applicationContext.contentResolver
-            val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
 
             // Probe before enabling ADB: a redundant adb_enabled write restarts adbd on some ROMs.
             val propertyPort = EnvironmentUtils.getAdbTcpPort()
+            // Without a TCP port to use, only wireless debugging is left: change no setting while it must stay off.
+            if ((propertyPort <= 0 || !ShizukuSettings.getTcpMode()) && !TrustedWifi.mayEnable(applicationContext)) {
+                return waitForTrustedWifi(prepareOnly)
+            }
             val listening = propertyPort > 0 && isPortListening(propertyPort)
             if (!listening) SettingsHelper.putGlobal(applicationContext, Settings.Global.ADB_ENABLED, 1)
             SettingsHelper.putGlobal(applicationContext, "adb_allowed_connection_time", 0)
@@ -74,16 +92,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }
 
             val openPort = tcpPort.takeIf { it > 0 && ShizukuSettings.getTcpMode() }
-            if (openPort == null && !TrustedWifi.mayEnable(applicationContext)) {
-                // Wireless debugging stays off here. Look again later: once the delay is over, a new
-                // Wi-Fi connection runs the check right away.
-                if (BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
-                    BootLog.add(BootLog.Event.WAITING_WIFI, "trusted network")
-                }
-                updateNotification(applicationContext, WorkerState.AWAITING_TRUSTED_WIFI)
-                enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly)
-                return Result.success()
-            }
+            if (openPort == null && !TrustedWifi.mayEnable(applicationContext)) return waitForTrustedWifi(prepareOnly)
 
             val port = openPort ?: callbackFlow {
                 fun newMdns() = AdbMdns(applicationContext, AdbMdns.TLS_CONNECT) { p ->
@@ -139,7 +148,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     if (km.isKeyguardLocked) {
                         val notification = ShizukuReceiverStarter.buildNotification(
                             applicationContext,
-                            null
+                            null,
+                            prepareOnly
                         )
                         val foregroundInfo = ForegroundInfo(
                             ShizukuReceiverStarter.NOTIFICATION_ID,
@@ -219,7 +229,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 }
             }
             if (state == WorkerState.AWAITING_WIFI) BootLog.add(BootLog.Event.WAITING_WIFI)
-            updateNotification(applicationContext, state)
+            updateNotification(applicationContext, state, prepareOnly)
 
             throw e
         } catch (e: Exception) {
@@ -237,7 +247,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 BootLog.add(BootLog.Event.FAILED, e.message ?: e.javaClass.simpleName)
                 updateNotification(
                     applicationContext,
-                    WorkerState.AWAITING_RETRY
+                    WorkerState.AWAITING_RETRY,
+                    prepareOnly
                 )
                 return Result.retry()
             }

@@ -173,6 +173,8 @@
     <string name="settings_tcp_port_default">Default (5555)</string>
     <string name="settings_tcp_port_hint">Leave empty for the default (5555)</string>
     <string name="settings_keep_wireless_debugging">Keep wireless debugging on</string>
+    <string name="settings_boot_mode_summary">%s. Opening only the TCP port leaves USB debugging on and the port open while Tsuyu is not running</string>
+    <string name="settings_trusted_wifi_background_note">Leaving a trusted network is only noticed while Tsuyu runs in the background, for example with the watchdog on</string>
     <string name="settings_trusted_wifi">Wireless debugging only on trusted Wi-Fi</string>
     <string name="settings_trusted_wifi_summary">Automatic starts turn wireless debugging on only while the device is connected to a trusted network. It is turned off when the device leaves that network. Tsuyu needs location access all the time to read the network name</string>
     <string name="settings_trusted_networks">Trusted networks</string>

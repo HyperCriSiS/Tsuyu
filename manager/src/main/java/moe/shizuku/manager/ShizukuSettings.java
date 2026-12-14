@@ -235,9 +235,10 @@ public class ShizukuSettings {
         return getPreferences().getBoolean(Keys.KEY_REMIND_AFTER_BOOT, false);
     }
 
-    // At boot only open the TCP port and leave the server down. Needs TCP mode.
+    // At boot only open the TCP port and leave the server down. Needs TCP mode. Not with "Turn off USB
+    // debugging automatically": no server would stop and turn it off again.
     public static boolean getBootPrepareOnly() {
-        return getPreferences().getInt(Keys.KEY_BOOT_MODE, 0) == 1 && getTcpMode();
+        return getPreferences().getInt(Keys.KEY_BOOT_MODE, 0) == 1 && getTcpMode() && !getAutoDisableUsbDebugging();
     }
 
     public static boolean getWatchdog() {

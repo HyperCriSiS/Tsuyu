@@ -139,6 +139,8 @@
     <string name="settings_tcp_port_default">ნაგულისხმევი (5555)</string>
     <string name="settings_tcp_port_hint">ნაგულისხმევისთვის (5555) დატოვეთ ცარიელი</string>
     <string name="settings_keep_wireless_debugging">უსადენო გამართვის ჩართულად დატოვება</string>
+    <string name="settings_boot_mode_summary">%s. მხოლოდ TCP პორტის გახსნისას USB გამართვა რჩება ჩართული და პორტი ღია, სანამ Tsuyu არ მუშაობს</string>
+    <string name="settings_trusted_wifi_background_note">სანდო ქსელის დატოვება მხოლოდ მაშინ შეიმჩნევა, როცა Tsuyu ფონურად მუშაობს, მაგალითად ჩართული Watchdog-ით</string>
     <string name="settings_trusted_wifi">უსადენო გამართვა მხოლოდ სანდო Wi-Fi-ზე</string>
     <string name="settings_trusted_wifi_summary">ავტომატური გაშვებისას უსადენო გამართვა ირთვება მხოლოდ მაშინ, როცა მოწყობილობა სანდო ქსელთანაა დაკავშირებული. მოწყობილობის ქსელიდან გასვლისას ის ითიშება. ქსელის სახელის წასაკითხად Tsuyu-ს მუდმივად სჭირდება მდებარეობაზე წვდომა</string>
     <string name="settings_trusted_networks">სანდო ქსელები</string>

@@ -6,8 +6,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.net.Uri
 import android.os.Build
@@ -48,18 +50,17 @@ class WatchdogService : Service() {
         }
     }
 
-    // Looks for a chosen app that came to the foreground. Scheduled only while the setting is on, and
-    // the usage events are read only while the screen is on and the server is down.
+    // Looks for a chosen app that came to the foreground. Runs only while the setting is on, the
+    // server is down and the screen is on; state and screen changes arm it again.
     private var appOpenSince = 0L
     private val appOpenCheck = object : Runnable {
         override fun run() {
             handler.postDelayed(this, APP_OPEN_CHECK_MS)
             val since = appOpenSince
             appOpenSince = System.currentTimeMillis()
-            if (!ShizukuStateMachine.isDead() || !getSystemService(PowerManager::class.java).isInteractive) return
             val start = StartOnApp.shouldStart(
                 ShizukuSettings.getStartOnApp(),
-                serverDown = true,
+                ShizukuStateMachine.isDead(),
                 ShizukuReceiverStarter.canStartInBackground(applicationContext),
                 StartOnApp.openedApps(applicationContext, since, appOpenSince),
                 ShizukuSettings.getStartOnAppPackages()
@@ -68,7 +69,22 @@ class WatchdogService : Service() {
         }
     }
 
+    private fun armAppOpenCheck(delay: Long = APP_OPEN_CHECK_MS) {
+        handler.removeCallbacks(appOpenCheck)
+        if (ShizukuSettings.getStartOnApp() && ShizukuStateMachine.isDead() &&
+            getSystemService(PowerManager::class.java).isInteractive
+        ) {
+            appOpenSince = System.currentTimeMillis()
+            handler.postDelayed(appOpenCheck, delay)
+        }
+    }
+
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = armAppOpenCheck()
+    }
+
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
+        armAppOpenCheck()
         if (it == ShizukuStateMachine.State.CRASHED) {
             showCrashNotification()
             ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
@@ -80,6 +96,7 @@ class WatchdogService : Service() {
         super.onCreate()
         isRunning.set(true)
         ShizukuStateMachine.addListener(stateListener)
+        registerReceiver(screenReceiver, IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) })
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -104,17 +121,15 @@ class WatchdogService : Service() {
         }
         handler.removeCallbacks(startupCheck)
         handler.postDelayed(startupCheck, STARTUP_CHECK_DELAY_MS)
-        handler.removeCallbacks(appOpenCheck)
-        if (ShizukuSettings.getStartOnApp()) {
-            appOpenSince = System.currentTimeMillis()
-            handler.postDelayed(appOpenCheck, STARTUP_CHECK_DELAY_MS)
-        }
+        // A freshly started manager may not have the binder of a running server yet.
+        armAppOpenCheck(STARTUP_CHECK_DELAY_MS)
         return START_STICKY
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(startupCheck)
         handler.removeCallbacks(appOpenCheck)
+        unregisterReceiver(screenReceiver)
         ShizukuStateMachine.removeListener(stateListener)
         isRunning.set(false)
         super.onDestroy()

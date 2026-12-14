@@ -33,11 +33,13 @@ object ShizukuReceiverStarter {
     const val NOTIFICATION_ID = 1447
     const val REMINDER_ID = 1449
     private const val REMINDER_CHANNEL_ID = "start_reminder"
+    const val EXTRA_PREPARE_ONLY = "prepare_only"
     private const val CHANNEL_ID = "AdbStartWorker"
 
     enum class WorkerState {
         AWAITING_WIFI,
         AWAITING_TRUSTED_WIFI,
+        AWAITING_WIFI_NAME,
         AWAITING_RETRY,
         RUNNING,
         STOPPED
@@ -52,17 +54,17 @@ object ShizukuReceiverStarter {
         else -> false
     }
 
-    // prepareOnly: open the TCP port and leave the server down. Root needs no preparation.
+    // prepareOnly: open the TCP port and leave the server down. Root has no port to prepare and starts as usual.
     fun start(context: Context, forceStart: Boolean = false, prepareOnly: Boolean = false) {
         if ((UserHandleCompat.myUserId() > 0 || ShizukuStateMachine.isRunning()) && !forceStart) return
 
         if (ShizukuSettings.getLastLaunchMode() == LaunchMethod.ROOT) {
-            if (!prepareOnly) rootStart(context)
+            rootStart(context)
         } else if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
             && ShizukuSettings.getLastLaunchMode() == LaunchMethod.ADB) {
                 if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
                     AdbStartWorker.enqueue(context, prepareOnly = prepareOnly)
-                    updateNotification(context, WorkerState.AWAITING_WIFI)
+                    updateNotification(context, WorkerState.AWAITING_WIFI, prepareOnly)
                 } else {
                     BootLog.add(BootLog.Event.FAILED, WRITE_SECURE_SETTINGS)
                     showPermissionErrorNotification(context)
@@ -98,7 +100,8 @@ object ShizukuReceiverStarter {
         )
     }
 
-    fun buildNotification(context: Context, msg: String? = null): Notification {
+    // prepareOnly travels with the actions, so "Attempt now" repeats the same kind of start.
+    fun buildNotification(context: Context, msg: String? = null, prepareOnly: Boolean = false): Notification {
         val channel = NotificationChannel(
             CHANNEL_ID,
             context.getString(R.string.wadb_notification_title),
@@ -112,12 +115,12 @@ object ShizukuReceiverStarter {
             context, 0, cancelIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val attemptNowIntent = Intent(context, NotifAttemptReceiver::class.java)
+        val attemptNowIntent = Intent(context, NotifAttemptReceiver::class.java).putExtra(EXTRA_PREPARE_ONLY, prepareOnly)
         val attemptNowPendingIntent = PendingIntent.getBroadcast(
             context, 0, attemptNowIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val restoreIntent = Intent(context, NotifRestoreReceiver::class.java)
+        val restoreIntent = Intent(context, NotifRestoreReceiver::class.java).putExtra(EXTRA_PREPARE_ONLY, prepareOnly)
         val restorePendingIntent = PendingIntent.getBroadcast(
             context, 0, restoreIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
@@ -129,7 +132,7 @@ object ShizukuReceiverStarter {
 
         val nb = NotificationCompat.Builder(context, CHANNEL_ID)
         
-        if (msg != null) nb.setContentText(msg)
+        if (msg != null) nb.setContentText(msg).setStyle(NotificationCompat.BigTextStyle().bigText(msg))
 
         return nb
             .setSmallIcon(R.drawable.ic_system_icon)
@@ -143,17 +146,18 @@ object ShizukuReceiverStarter {
             .build()
     }
 
-    fun updateNotification(context: Context, state: WorkerState) {
+    fun updateNotification(context: Context, state: WorkerState, prepareOnly: Boolean = false) {
         if (state == WorkerState.STOPPED) return
         val msgId = when (state) {
             WorkerState.AWAITING_WIFI -> R.string.wadb_notification_wifi_required
             WorkerState.AWAITING_TRUSTED_WIFI -> R.string.wadb_notification_trusted_wifi_required
+            WorkerState.AWAITING_WIFI_NAME -> R.string.settings_trusted_networks_unknown
             WorkerState.AWAITING_RETRY -> R.string.wadb_notification_retry
             else -> null
         }
         val msg = if (msgId != null) context.getString(msgId) else null
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.notify(NOTIFICATION_ID, buildNotification(context, msg))
+        nm.notify(NOTIFICATION_ID, buildNotification(context, msg, prepareOnly))
     }
 
     private fun rootStart(context: Context) {

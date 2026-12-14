@@ -54,7 +54,11 @@ class RequestPermissionActivity : AppActivity() {
 
     private lateinit var dialog: Dialog
 
+    // Set while the "adb permissions are limited" dialog waits: the request must not stay unanswered.
+    private var pendingDeny: (() -> Unit)? = null
+
     private fun setResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false) {
+        pendingDeny = null
         val data = Bundle()
         data.putBoolean(REQUEST_PERMISSION_REPLY_ALLOWED, allowed)
         data.putBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME, onetime)
@@ -87,6 +91,7 @@ class RequestPermissionActivity : AppActivity() {
                 .setNeutralButton(R.string.adb_limited_allow_anyway) { _, _ -> allowAnyway = true }
                 .setOnDismissListener {
                     if (allowAnyway) {
+                        pendingDeny = null
                         onAllowAnyway()
                     } else {
                         onDeny()
@@ -160,11 +165,20 @@ class RequestPermissionActivity : AppActivity() {
             ""
         }.ifEmpty { ai.packageName }
 
+        pendingDeny = { setResult(uid, pid, requestCode, allowed = false, onetime = true) }
         val canGrant = checkSelfPermission(
-            onDeny = { setResult(uid, pid, requestCode, allowed = false, onetime = true) },
+            onDeny = { pendingDeny?.invoke() },
             onAllowAnyway = { showRequest(uid, pid, requestCode, label, configOnly = true) }
         )
-        if (canGrant) showRequest(uid, pid, requestCode, label, configOnly = false)
+        if (canGrant) {
+            pendingDeny = null
+            showRequest(uid, pid, requestCode, label, configOnly = false)
+        }
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) pendingDeny?.invoke()
+        super.onDestroy()
     }
 
     /** [configOnly]: "Allow all the time" is stored without the runtime permission. The limited grants never use it. */

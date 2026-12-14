@@ -42,8 +42,9 @@ object TrustedWifi {
         normalizeSsid(context.applicationContext.getSystemService(WifiManager::class.java).connectionInfo?.ssid)
     }.getOrNull()
 
-    fun mayEnable(context: Context): Boolean =
-        mayEnable(ShizukuSettings.getTrustedWifiOnly(), currentSsid(context), ShizukuSettings.getTrustedNetworks())
+    // The network name is read only while the setting is on.
+    fun mayEnable(context: Context): Boolean = !ShizukuSettings.getTrustedWifiOnly() ||
+        mayEnable(true, currentSsid(context), ShizukuSettings.getTrustedNetworks())
 
     private var callback: ConnectivityManager.NetworkCallback? = null
 
@@ -74,9 +75,10 @@ object TrustedWifi {
 
     private fun check(context: Context) {
         val prefs = ShizukuSettings.getPreferences()
+        val active = ShizukuSettings.getTrustedWifiOnly() && ShizukuSettings.getKeepWirelessDebugging()
         val action = onNetworkChange(
-            active = ShizukuSettings.getTrustedWifiOnly() && ShizukuSettings.getKeepWirelessDebugging(),
-            trusted = mayEnable(context),
+            active,
+            trusted = !active || mayEnable(context),
             wirelessOn = Settings.Global.getInt(context.contentResolver, "adb_wifi_enabled", 0) == 1,
             turnedOffHere = prefs.getBoolean(KEY_TURNED_OFF, false)
         )

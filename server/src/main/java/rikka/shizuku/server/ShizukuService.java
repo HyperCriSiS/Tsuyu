@@ -466,9 +466,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
             List<ClientRecord> records = clientManager.findClients(uid);
             for (ClientRecord record : records) {
-                if (allowed) {
-                    record.allowed = true;
-                } else {
+                if (!allowed) {
                     record.allowed = false;
                     ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
                     onPermissionRevoked(record.packageName);
@@ -493,7 +491,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 }
             }
 
-            if (!allowed) {
+            if (allowed) {
+                // Only now: where adb may not grant the runtime permission, the grant above threw.
+                for (ClientRecord record : records) {
+                    record.allowed = true;
+                }
+            } else {
                 // Also covers daemon user services whose app has no attached process
                 getUserServiceManager().removeUserServicesForUid(uid);
             }

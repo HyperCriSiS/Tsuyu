@@ -139,6 +139,8 @@
     <string name="settings_tcp_port_default">Per defecte (5555)</string>
     <string name="settings_tcp_port_hint">Deixa-ho buit per al valor per defecte (5555)</string>
     <string name="settings_keep_wireless_debugging">Mantén activada la depuració sense fil</string>
+    <string name="settings_boot_mode_summary">%s. Obrir només el port TCP deixa la depuració per USB activada i el port obert mentre Tsuyu no s\'executa</string>
+    <string name="settings_trusted_wifi_background_note">Sortir d\'una xarxa de confiança només es detecta mentre Tsuyu s\'executa en segon pla, per exemple amb el Watchdog activat</string>
     <string name="settings_trusted_wifi">Depuració sense fil només a Wi-Fi de confiança</string>
     <string name="settings_trusted_wifi_summary">Els inicis automàtics només activen la depuració sense fil mentre el dispositiu està connectat a una xarxa de confiança. Es desactiva quan el dispositiu surt d\'aquesta xarxa. Tsuyu necessita accés a la ubicació en tot moment per llegir el nom de la xarxa</string>
     <string name="settings_trusted_networks">Xarxes de confiança</string>

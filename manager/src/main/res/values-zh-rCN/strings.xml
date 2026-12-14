@@ -139,6 +139,8 @@
     <string name="settings_tcp_port_default">默认（5555）</string>
     <string name="settings_tcp_port_hint">留空则使用默认值（5555）</string>
     <string name="settings_keep_wireless_debugging">保持无线调试开启</string>
+    <string name="settings_boot_mode_summary">%s。仅开放 TCP 端口会在 Tsuyu 未运行时让 USB 调试保持开启、端口保持开放</string>
+    <string name="settings_trusted_wifi_background_note">仅当 Tsuyu 在后台运行时才能检测到离开受信任的网络，例如开启 Watchdog 时</string>
     <string name="settings_trusted_wifi">仅在受信任的 WLAN 下使用无线调试</string>
     <string name="settings_trusted_wifi_summary">自动启动仅在设备连接到受信任的网络时开启无线调试。设备离开该网络后将关闭。Tsuyu 需要始终允许访问位置信息才能读取网络名称</string>
     <string name="settings_trusted_networks">受信任的网络</string>

@@ -7,6 +7,6 @@ import moe.shizuku.manager.worker.AdbStartWorker
 
 class NotifAttemptReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        AdbStartWorker.enqueue(context)
+        AdbStartWorker.enqueue(context, prepareOnly = intent.getBooleanExtra(ShizukuReceiverStarter.EXTRA_PREPARE_ONLY, false))
     }
 }

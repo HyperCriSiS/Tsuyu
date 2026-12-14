@@ -139,6 +139,8 @@
     <string name="settings_tcp_port_default">ડિફૉલ્ટ (5555)</string>
     <string name="settings_tcp_port_hint">ડિફૉલ્ટ (5555) માટે ખાલી રાખો</string>
     <string name="settings_keep_wireless_debugging">વાયરલેસ ડિબગીંગ ચાલુ રાખો</string>
+    <string name="settings_boot_mode_summary">%s. ફક્ત TCP પોર્ટ ખોલવાથી Tsuyu ચાલુ ન હોય ત્યારે પણ USB ડિબગીંગ ચાલુ અને પોર્ટ ખુલ્લો રહે છે</string>
+    <string name="settings_trusted_wifi_background_note">વિશ્વાસપાત્ર નેટવર્ક છોડવાની જાણ ત્યારે જ થાય છે જ્યારે Tsuyu બેકગ્રાઉન્ડમાં ચાલતું હોય, ઉદાહરણ તરીકે Watchdog ચાલુ હોય ત્યારે</string>
     <string name="settings_trusted_wifi">વાયરલેસ ડિબગીંગ ફક્ત વિશ્વાસપાત્ર Wi-Fi પર</string>
     <string name="settings_trusted_wifi_summary">ઑટોમેટિક શરૂઆત વાયરલેસ ડિબગીંગ ત્યારે જ ચાલુ કરે છે જ્યારે ઉપકરણ વિશ્વાસપાત્ર નેટવર્ક સાથે કનેક્ટ થયેલું હોય. ઉપકરણ તે નેટવર્ક છોડે ત્યારે તે બંધ થઈ જાય છે. નેટવર્કનું નામ વાંચવા માટે Tsuyuને દરેક સમયે સ્થાન ઍક્સેસની જરૂર છે</string>
     <string name="settings_trusted_networks">વિશ્વાસપાત્ર નેટવર્ક</string>

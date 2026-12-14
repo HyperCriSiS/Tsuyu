@@ -139,6 +139,8 @@
     <string name="settings_tcp_port_default">デフォルト (5555)</string>
     <string name="settings_tcp_port_hint">空欄にするとデフォルト (5555) になります</string>
     <string name="settings_keep_wireless_debugging">ワイヤレス デバッグをオンのままにする</string>
+    <string name="settings_boot_mode_summary">%s。TCP ポートだけを開くと、Tsuyu が動作していない間も USB デバッグはオンのまま、ポートも開いたままになります</string>
+    <string name="settings_trusted_wifi_background_note">信頼できるネットワークからの離脱は、Tsuyu がバックグラウンドで動作している間のみ検出されます。たとえば Watchdog をオンにしている場合です</string>
     <string name="settings_trusted_wifi">信頼できる Wi-Fi でのみワイヤレス デバッグ</string>
     <string name="settings_trusted_wifi_summary">自動起動では、デバイスが信頼できるネットワークに接続されている間だけワイヤレス デバッグをオンにします。デバイスがそのネットワークから離れるとオフになります。ネットワーク名を読み取るため、Tsuyu には常に位置情報へのアクセスが必要です</string>
     <string name="settings_trusted_networks">信頼できるネットワーク</string>

@@ -22,7 +22,7 @@
             android:entries="@array/boot_mode"
             android:entryValues="@array/boot_mode_value"
             android:key="boot_mode"
-            android:summary="%s"
+            android:summary="@string/settings_boot_mode_summary"
             android:title="@string/settings_boot_mode" />
 
         <SwitchPreferenceCompat
