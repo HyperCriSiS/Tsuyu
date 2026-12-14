@@ -9,6 +9,7 @@ import androidx.core.view.isVisible
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.CoroutineScope
+import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.R
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
@@ -73,7 +74,8 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
                     "${Shizuku.getLatestServiceVersion()}.${ShizukuApiConstants.SERVER_PATCH_VERSION}"
                 ).toHtml()
             } else {
-                context.getString(R.string.home_status_service_version, user, version)
+                // The service reports its API version (13.6); the app version is what users know.
+                context.getString(R.string.home_status_service_version, user, BuildConfig.VERSION_NAME.removeSuffix("-tsuyu"))
             }
         } else {
             context.getString(R.string.home_status_stopped_summary)
