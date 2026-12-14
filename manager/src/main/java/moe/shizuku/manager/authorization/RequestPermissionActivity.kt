@@ -71,7 +71,7 @@ class RequestPermissionActivity : AppActivity() {
         if (permission) return true
 
         val icon = getDrawable(R.drawable.ic_system_icon)
-        icon?.setTint(theme.resolveColor(android.R.attr.colorAccent))
+        icon?.setTint(theme.resolveColor(R.attr.goldColor))
 
         val dialog = MaterialAlertDialogBuilder(this)
                 .setIcon(icon)

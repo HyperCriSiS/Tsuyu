@@ -22,11 +22,39 @@
         <item name="shapeAppearanceSmallComponent">?shapeAppearanceCornerSmall</item>
         <item name="materialButtonStyle">@style/PrimaryButton</item>
         <item name="materialSwitchStyle">@style/Switch</item>
-        <item name="statusCardSummaryColor">?colorOnSurfaceVariant</item>
+        <item name="materialCardViewFilledStyle">@style/FilledCard</item>
+
+        <!-- Golden Times light: ivory and anthracite. Gold is a fill, a border or an icon, never text -->
+        <item name="android:colorBackground">#FAF8F4</item>
+        <item name="colorSurface">#FAF8F4</item>
+        <item name="colorSurfaceVariant">#F1EDE6</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#FFFFFF</item>
+        <item name="colorSurfaceContainer">#F3F0EA</item>
+        <item name="colorSurfaceContainerHigh">#FFFFFF</item>
+        <item name="colorSurfaceContainerHighest">#F1EDE6</item>
+        <item name="colorOnSurface">#1D2026</item>
+        <item name="colorOnBackground">#1D2026</item>
+        <item name="colorOnSurfaceVariant">#55585F</item>
+        <item name="colorOutline">#8D8A84</item>
+        <item name="colorOutlineVariant">#E7E2D9</item>
+        <item name="colorPrimary">#1D2026</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#DFD0A3</item>
+        <item name="colorOnPrimaryContainer">#17130B</item>
+        <item name="colorSecondary">#55585F</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#F1EDE6</item>
+        <item name="colorOnSecondaryContainer">#1D2026</item>
+        <item name="goldColor">#B49A64</item>
+        <item name="goldHighlightColor">#DFD0A3</item>
+        <item name="goldInkColor">#17130B</item>
+        <item name="switchCheckedStrokeColor">#8A6F3A</item>
+        <item name="statusCardColor">?colorSurfaceContainerLow</item>
 
         <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>
-        <item name="secondaryButtonBackgroundColor">?colorSurface</item>
-        <item name="secondaryButtonTextColor">?colorPrimary</item>
+        <item name="secondaryButtonBackgroundColor">?colorSurfaceContainerLowest</item>
+        <item name="secondaryButtonTextColor">?colorOnSurface</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
@@ -66,7 +94,7 @@
         <item name="colorPrimaryContainer">#3A3122</item>
         <item name="colorOnPrimaryContainer">#DFD0A3</item>
         <item name="colorSecondary">#DFD0A3</item>
-        <item name="colorSecondaryContainer">#3A3122</item>
+        <item name="colorSecondaryContainer">#2B2419</item>
         <item name="colorOnSecondaryContainer">#DFD0A3</item>
 
         <!-- Golden Times shapes: rounded rectangles, no pills -->
@@ -78,7 +106,12 @@
         <item name="shapeAppearanceSmallComponent">?shapeAppearanceCornerSmall</item>
         <item name="materialButtonStyle">@style/PrimaryButton</item>
         <item name="materialSwitchStyle">@style/Switch</item>
-        <item name="statusCardSummaryColor">#C9C2B4</item>
+        <item name="materialCardViewFilledStyle">@style/FilledCard</item>
+        <item name="goldColor">?colorPrimary</item>
+        <item name="goldHighlightColor">#DFD0A3</item>
+        <item name="goldInkColor">?colorOnPrimary</item>
+        <item name="switchCheckedStrokeColor">?colorPrimary</item>
+        <item name="statusCardColor">?colorSecondaryContainer</item>
 
         <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>
         <item name="secondaryButtonBackgroundColor">#11161D</item>

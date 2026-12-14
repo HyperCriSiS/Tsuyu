@@ -2,7 +2,7 @@
 <resources>
     <color name="notification">#B49A64</color>
 
-    <color name="app_color_light">@color/md_theme_shizuku_light_primary</color>
+    <color name="app_color_light">#B49A64</color>
     <color name="app_color_dark">#DFD0A3</color>
     <color name="ic_launcher_background">#191e25</color>
 </resources>

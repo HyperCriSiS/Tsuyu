@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="AppTheme" parent="Theme.Light" />
 
@@ -20,18 +20,26 @@
         <item name="android:divider">@drawable/spacing_list_item_vertical</item>
     </style>
 
-    <style name="CardButton" parent="Widget.Material3.Button">
+    <style name="CardButton" parent="PrimaryButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:backgroundTint">@color/button_background_color</item>
-        <item name="android:textColor">@color/button_text_color</item>
-        <item name="iconTint">@color/button_text_color</item>
         <item name="iconPadding">12dp</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.SecondaryButton</item>
     </style>
 
+    <!-- Primary action: gold gradient with dark ink, the same in dark and light -->
     <style name="PrimaryButton" parent="Widget.Material3Expressive.Button">
-        <item name="shapeAppearance">@style/ShapeAppearance.SecondaryButton</item>
+        <item name="android:background">@drawable/primary_button_background</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/primary_button_text_color</item>
+        <item name="iconTint">@color/primary_button_text_color</item>
+        <item name="android:textFontWeight" tools:targetApi="p">600</item>
+    </style>
+
+    <!-- Cards carry a thin border in the light theme only -->
+    <style name="FilledCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?colorSurfaceContainerLow</item>
+        <item name="strokeColor">?colorOutlineVariant</item>
+        <item name="strokeWidth">@dimen/card_stroke_width</item>
     </style>
 
     <!-- Secondary action: field-colored fill, thin gold border that brightens when pressed -->
@@ -49,19 +57,14 @@
         <item name="cornerSize">6dp</item>
     </style>
 
-    <!-- Rectangular switch: 4dp track, 2dp thumb, colors stay with the Material tints -->
+    <!-- Rectangular switch: 4dp track, 2dp thumb, gold gradient when on -->
     <style name="Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
         <item name="android:thumb">@drawable/switch_thumb</item>
+        <item name="thumbTint">@color/switch_thumb_color</item>
         <item name="track">@drawable/switch_track</item>
+        <item name="trackTint">@null</item>
         <item name="trackDecoration">@drawable/switch_track_decoration</item>
-    </style>
-
-    <style name="NavigationIndicator" parent="Widget.Material3Expressive.BottomNavigationView.ActiveIndicator">
-        <item name="shapeAppearance">@style/ShapeAppearance.NavigationIndicator</item>
-    </style>
-
-    <style name="ShapeAppearance.NavigationIndicator" parent="ShapeAppearance.SecondaryButton">
-        <item name="cornerSize">8dp</item>
+        <item name="trackDecorationTint">@color/switch_track_decoration_color</item>
     </style>
 
     <style name="CardTitle">
@@ -105,7 +108,7 @@
         <item name="android:gravity">center_vertical</item>
     </style>
 
-    <style name="DialogCard" parent="@style/Widget.Material3.CardView.Filled">
+    <style name="DialogCard" parent="FilledCard">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:checkable">true</item>
@@ -137,10 +140,10 @@
     </style>
 
     <style name="GrantPermissionsButtons.Primary">
-        <item name="backgroundTint">?colorPrimary</item>
-        <item name="android:textColor">?colorOnPrimary</item>
-        <item name="strokeWidth">0dp</item>
-        <item name="rippleColor">@color/m3_button_ripple_color_selector</item>
+        <item name="android:background">@drawable/primary_button_background</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/primary_button_text_color</item>
+        <item name="android:textFontWeight" tools:targetApi="p">600</item>
     </style>
 
     <style name="Theme.App.DialogHost" parent="Theme.Material3Expressive.DayNight.NoActionBar">

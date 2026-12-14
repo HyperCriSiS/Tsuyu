@@ -3,5 +3,9 @@
     <attr name="appColorPrimary" format="reference" />
     <attr name="secondaryButtonBackgroundColor" format="color" />
     <attr name="secondaryButtonTextColor" format="color" />
-    <attr name="statusCardSummaryColor" format="color" />
+    <attr name="goldColor" format="color" />
+    <attr name="goldHighlightColor" format="color" />
+    <attr name="goldInkColor" format="color" />
+    <attr name="switchCheckedStrokeColor" format="color" />
+    <attr name="statusCardColor" format="color" />
 </resources>

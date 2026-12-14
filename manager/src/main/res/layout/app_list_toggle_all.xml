@@ -2,6 +2,7 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="?materialCardViewFilledStyle"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/margin_horizontal"
@@ -11,12 +12,10 @@
     android:clickable="true"
     android:focusable="true"
     app:layout_fitsSystemWindowsInsets="start|end"
-    app:cardBackgroundColor="?colorSurfaceContainerLow"
     app:contentPaddingLeft="16dp"
     app:contentPaddingRight="16dp"
     app:contentPaddingTop="8dp"
-    app:contentPaddingBottom="8dp"
-    app:strokeWidth="0dp">
+    app:contentPaddingBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"

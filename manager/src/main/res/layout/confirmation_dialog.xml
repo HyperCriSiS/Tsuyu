@@ -17,7 +17,7 @@
         android:layout_gravity="center"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_system_icon"
-        android:tint="?android:colorAccent"
+        android:tint="?goldColor"
         android:tintMode="src_in" />
 
     <TextView

@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="6dp" />
-    <solid android:color="@android:color/white" />
-</shape>
+<!-- Activated marks the running state -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape>
+            <corners android:radius="6dp" />
+            <gradient
+                android:angle="315"
+                android:endColor="?goldColor"
+                android:startColor="?goldHighlightColor" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="6dp" />
+            <solid android:color="?colorSurfaceContainerHighest" />
+        </shape>
+    </item>
+</selector>

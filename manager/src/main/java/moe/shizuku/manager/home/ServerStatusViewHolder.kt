@@ -1,6 +1,5 @@
 package moe.shizuku.manager.home
 
-import android.content.res.ColorStateList
 import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.View
@@ -49,25 +48,17 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         val canStart = UserHandleCompat.myUserId() == 0
 
         fun color(attr: Int) = MaterialColors.getColor(itemView, attr)
-        (itemView as MaterialCardView).setCardBackgroundColor(
-            color(if (running) com.google.android.material.R.attr.colorSecondaryContainer else com.google.android.material.R.attr.colorSurfaceContainerLow)
-        )
-
-        val summaryColor = color(if (running) R.attr.statusCardSummaryColor else com.google.android.material.R.attr.colorOnSurfaceVariant)
-        binding.text1.setTextColor(summaryColor)
-        binding.text2.setTextColor(summaryColor)
+        val card = itemView as MaterialCardView
+        card.setCardBackgroundColor(color(if (running) R.attr.statusCardColor else com.google.android.material.R.attr.colorSurfaceContainerLow))
+        card.strokeColor = color(if (running) R.attr.goldColor else com.google.android.material.R.attr.colorOutlineVariant)
+        card.strokeWidth = context.resources.getDimensionPixelSize(if (running) R.dimen.status_card_stroke_width else R.dimen.card_stroke_width)
 
         binding.title.text = context.getString(
             if (running) R.string.home_status_service_is_running else R.string.home_status_service_not_running,
             context.getString(R.string.app_name)
         )
         binding.badge.setText(if (running) R.string.home_status_badge_on else R.string.home_status_badge_off)
-        binding.badge.backgroundTintList = ColorStateList.valueOf(
-            color(if (running) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorSurfaceContainerHighest)
-        )
-        binding.badge.setTextColor(
-            color(if (running) com.google.android.material.R.attr.colorOnPrimary else com.google.android.material.R.attr.colorOnSurfaceVariant)
-        )
+        binding.badge.isActivated = running
 
         binding.text1.text = if (running) {
             val user = if (status.uid == 0) "root" else "adb"

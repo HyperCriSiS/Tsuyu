@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <inset
+            android:insetBottom="6dp"
+            android:insetLeft="8dp"
+            android:insetRight="8dp"
+            android:insetTop="6dp">
+            <shape>
+                <corners android:radius="8dp" />
+                <gradient
+                    android:angle="315"
+                    android:endColor="?goldColor"
+                    android:startColor="?goldHighlightColor" />
+            </shape>
+        </inset>
+    </item>
+</selector>
