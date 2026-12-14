@@ -19,6 +19,8 @@
             android:src="@drawable/ic_integration_instructions_24" />
 
         <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
             style="@style/CardTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -29,6 +31,8 @@
     </LinearLayout>
 
     <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
         android:id="@android:id/text1"
         style="@style/CardSummary"
         android:layout_width="match_parent"
@@ -36,6 +40,8 @@
         android:text="@string/home_automation_description" />
 
     <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
         android:id="@android:id/text2"
         style="@style/CardSummary"
         android:layout_width="match_parent"

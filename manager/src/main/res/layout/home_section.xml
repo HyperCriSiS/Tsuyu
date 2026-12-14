@@ -13,6 +13,8 @@
         android:orientation="horizontal">
 
         <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
             android:id="@android:id/title"
             style="@style/CardTitle"
             android:layout_width="0dp"
@@ -21,6 +23,8 @@
             tools:text="Apps" />
 
         <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
             android:id="@+id/action"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -34,6 +38,8 @@
     </LinearLayout>
 
     <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
         android:id="@android:id/summary"
         style="@style/CardSummary.Brief"
         android:layout_width="match_parent"

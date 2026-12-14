@@ -28,6 +28,8 @@
             android:orientation="vertical">
 
             <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
                 android:id="@android:id/title"
                 style="@style/CardTitle"
                 android:layout_width="match_parent"
@@ -41,6 +43,8 @@
     </LinearLayout>
 
     <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
         android:id="@android:id/text1"
         style="@style/CardSummary"
         android:layout_width="match_parent"
