@@ -582,25 +582,20 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     }
 
     static void sendBinderToManager(Binder binder, int userId) {
+        sendBinderToManager(binder, userId, 1);
+    }
+
+    private static void sendBinderToManager(Binder binder, int userId, int attempt) {
         boolean success = sendBinderToUserApp(binder, MANAGER_APPLICATION_ID, userId);
-        if (!success) {
-            // For unknown reason, sometimes this could happens
-            // Kill Shizuku app and try again could work
-            try {
-                LOGGER.e("kill %s in user %d and try again", MANAGER_APPLICATION_ID, userId);
-                ActivityManagerApis.forceStopPackageNoThrow(MANAGER_APPLICATION_ID, userId);
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException ignored) {}
-                success = sendBinderToUserApp(binder, MANAGER_APPLICATION_ID, userId);
-                if (success) {
-                    LOGGER.e("retry succeeded");
-                } else {
-                    LOGGER.e("retry failed");
-                }
-            } catch (Throwable tr) {
-                LOGGER.e(tr, "retry failed");
-            }
+        if (BinderSendRetry.shouldRetry(attempt, success)) {
+            // The provider is not ready while the app is being updated. Never force-stop the app
+            // here: that would also kill its receiver that restarts the server after an update.
+            HandlerUtil.getMainHandler().postDelayed(
+                    () -> sendBinderToManager(binder, userId, attempt + 1), BinderSendRetry.DELAY_MS);
+        } else if (!success) {
+            LOGGER.e("failed to send binder to %s in user %d after %d attempts", MANAGER_APPLICATION_ID, userId, attempt);
+        } else if (attempt > 1) {
+            LOGGER.i("retry succeeded");
         }
     }
 
