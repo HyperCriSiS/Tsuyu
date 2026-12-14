@@ -47,6 +47,11 @@
             android:title="@string/settings_auto_disable_usb_debugging"
             android:summary="@string/settings_auto_disable_usb_debugging_summary" />
 
+        <SwitchPreferenceCompat
+            android:key="confirm_grants"
+            android:title="@string/settings_confirm_grants"
+            android:summary="@string/settings_confirm_grants_summary" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

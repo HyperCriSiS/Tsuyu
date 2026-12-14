@@ -347,4 +347,6 @@
     <string name="notification_update_text">Tapáil chun suiteáil</string>
     <string name="log_update_found">Aimsíodh nuashonrú %1$s</string>
     <string name="log_update_failed">Theip ar an nuashonrú uathoibríoch: %1$s</string>
+    <string name="settings_confirm_grants">Deimhnigh rochtain le glas scáileáin</string>
+    <string name="settings_confirm_grants_summary">Iarr bithmhéadracht nó an glas scáileáin sula bhfaigheann aip rochtain</string>
 </resources>

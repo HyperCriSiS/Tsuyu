@@ -343,4 +343,6 @@
     <string name="notification_update_text">Ketik untuk memasang</string>
     <string name="log_update_found">Kemas kini %1$s ditemui</string>
     <string name="log_update_failed">Kemas kini automatik gagal: %1$s</string>
+    <string name="settings_confirm_grants">Sahkan akses dengan kunci skrin</string>
+    <string name="settings_confirm_grants_summary">Minta biometrik atau kunci skrin sebelum apl mendapat akses</string>
 </resources>

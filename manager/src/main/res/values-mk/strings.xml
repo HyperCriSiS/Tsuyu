@@ -344,4 +344,6 @@
     <string name="notification_update_text">Допрете за инсталирање</string>
     <string name="log_update_found">Пронајдено е ажурирање %1$s</string>
     <string name="log_update_failed">Автоматското ажурирање не успеа: %1$s</string>
+    <string name="settings_confirm_grants">Потврди пристап со заклучување на екранот</string>
+    <string name="settings_confirm_grants_summary">Побарај биометрија или заклучување на екранот пред апликација да добие пристап</string>
 </resources>

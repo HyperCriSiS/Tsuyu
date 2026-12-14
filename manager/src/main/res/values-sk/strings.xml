@@ -346,4 +346,6 @@
     <string name="notification_update_text">Ťuknutím nainštalujete</string>
     <string name="log_update_found">Nájdená aktualizácia %1$s</string>
     <string name="log_update_failed">Automatická aktualizácia zlyhala: %1$s</string>
+    <string name="settings_confirm_grants">Potvrdzovať prístup zámkou obrazovky</string>
+    <string name="settings_confirm_grants_summary">Pred udelením prístupu aplikácii vyžadovať biometriu alebo zámku obrazovky</string>
 </resources>

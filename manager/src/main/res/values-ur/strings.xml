@@ -344,4 +344,6 @@
     <string name="notification_update_text">انسٹال کرنے کے لیے ٹیپ کریں</string>
     <string name="log_update_found">اپ ڈیٹ %1$s ملی</string>
     <string name="log_update_failed">خودکار اپ ڈیٹ ناکام: %1$s</string>
+    <string name="settings_confirm_grants">اسکرین لاک سے رسائی کی تصدیق کریں</string>
+    <string name="settings_confirm_grants_summary">ایپ کو رسائی ملنے سے پہلے بایومیٹرکس یا اسکرین لاک طلب کریں</string>
 </resources>

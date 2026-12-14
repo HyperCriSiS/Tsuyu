@@ -212,6 +212,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         findPreference<Preference>(ShizukuSettings.Keys.KEY_KEEP_WIRELESS_DEBUGGING)!!.isVisible =
             EnvironmentUtils.isTlsSupported()
 
+        // The prompt needs the device credential option of Android 11.
+        findPreference<Preference>(KEY_CONFIRM_GRANTS)!!.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+
         tcpPortPreference.apply {
             isVisible = tcpModePreference.isVisible && tcpModePreference.isChecked
             icon = maybeGetRestartIcon(KEY_TCP_PORT)

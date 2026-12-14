@@ -346,4 +346,6 @@
     <string name="notification_update_text">Tapnite za namestitev</string>
     <string name="log_update_found">Najdena posodobitev %1$s</string>
     <string name="log_update_failed">Samodejna posodobitev ni uspela: %1$s</string>
+    <string name="settings_confirm_grants">Potrdi dostop z zaklepanjem zaslona</string>
+    <string name="settings_confirm_grants_summary">Zahtevaj biometrijo ali zaklepanje zaslona, preden aplikacija dobi dostop</string>
 </resources>

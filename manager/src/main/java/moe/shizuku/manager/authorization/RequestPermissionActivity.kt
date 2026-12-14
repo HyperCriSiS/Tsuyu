@@ -4,8 +4,11 @@ import moe.shizuku.manager.utils.ActivityLog
 import android.app.Dialog
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.hardware.biometrics.BiometricManager
+import android.hardware.biometrics.BiometricPrompt
 import android.os.Build
 import android.os.Bundle
+import android.os.CancellationSignal
 import android.text.TextUtils
 import androidx.core.text.BidiFormatter
 import android.text.method.LinkMovementMethod
@@ -18,6 +21,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.TimeoutCancellationException
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppActivity
 import moe.shizuku.manager.databinding.ConfirmationDialogBinding
 import moe.shizuku.manager.ktx.toHtml
@@ -97,6 +101,25 @@ class RequestPermissionActivity : AppActivity() {
         }
     }
 
+    /** Runs [onConfirmed] once the user has passed the screen lock, or at once if that is off or not set up. */
+    private fun confirmWithScreenLock(label: String, onConfirmed: () -> Unit) {
+        val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !ShizukuSettings.getConfirmGrants() ||
+            getSystemService(BiometricManager::class.java).canAuthenticate(authenticators) != BiometricManager.BIOMETRIC_SUCCESS
+        ) {
+            onConfirmed()
+            return
+        }
+        BiometricPrompt.Builder(this)
+            .setTitle(getString(R.string.settings_confirm_grants))
+            .setSubtitle(label)
+            .setAllowedAuthenticators(authenticators)
+            .build()
+            .authenticate(CancellationSignal(), mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onConfirmed()
+            })
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -126,9 +149,11 @@ class RequestPermissionActivity : AppActivity() {
 
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
             button1.setOnClickListener {
-                setResult(uid, pid, requestCode, allowed = true, onetime = false)
-                ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, label)
-                dialog.dismiss()
+                confirmWithScreenLock(label) {
+                    setResult(uid, pid, requestCode, allowed = true, onetime = false)
+                    ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, label)
+                    dialog.dismiss()
+                }
             }
             button3.setOnClickListener {
                 setResult(uid, pid, requestCode, allowed = false, onetime = true)

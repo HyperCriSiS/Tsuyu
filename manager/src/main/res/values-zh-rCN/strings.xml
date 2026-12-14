@@ -343,4 +343,6 @@
     <string name="notification_update_text">点按即可安装</string>
     <string name="log_update_found">发现更新 %1$s</string>
     <string name="log_update_failed">自动更新失败：%1$s</string>
+    <string name="settings_confirm_grants">使用屏幕锁定确认访问</string>
+    <string name="settings_confirm_grants_summary">在应用获得访问权限前,要求进行生物识别或屏幕锁定验证</string>
 </resources>

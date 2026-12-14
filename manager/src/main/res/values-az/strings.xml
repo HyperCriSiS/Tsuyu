@@ -344,4 +344,6 @@
     <string name="notification_update_text">Quraşdırmaq üçün toxunun</string>
     <string name="log_update_found">%1$s yeniləməsi tapıldı</string>
     <string name="log_update_failed">Avtomatik yeniləmə uğursuz oldu: %1$s</string>
+    <string name="settings_confirm_grants">Girişi ekran kilidi ilə təsdiqlə</string>
+    <string name="settings_confirm_grants_summary">Tətbiqə giriş verilməzdən əvvəl biometrik məlumat və ya ekran kilidi tələb et</string>
 </resources>

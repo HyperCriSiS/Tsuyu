@@ -344,4 +344,6 @@
     <string name="notification_update_text">Суулгахын тулд товшино уу</string>
     <string name="log_update_found">%1$s шинэчлэлт олдлоо</string>
     <string name="log_update_failed">Автомат шинэчлэлт амжилтгүй боллоо: %1$s</string>
+    <string name="settings_confirm_grants">Хандалтыг дэлгэцийн түгжээгээр баталгаажуулах</string>
+    <string name="settings_confirm_grants_summary">Апп хандалт авахаас өмнө биометр эсвэл дэлгэцийн түгжээг асууна</string>
 </resources>

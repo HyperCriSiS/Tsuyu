@@ -345,4 +345,6 @@
     <string name="notification_update_text">Toca para instalar</string>
     <string name="log_update_found">Actualización %1$s encontrada</string>
     <string name="log_update_failed">Error en la actualización automática: %1$s</string>
+    <string name="settings_confirm_grants">Confirmar el acceso con el bloqueo de pantalla</string>
+    <string name="settings_confirm_grants_summary">Pedir datos biométricos o el bloqueo de pantalla antes de que una aplicación obtenga acceso</string>
 </resources>

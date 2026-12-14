@@ -346,4 +346,6 @@
     <string name="notification_update_text">Tyknuś, aby se instalěrowało</string>
     <string name="log_update_found">Aktualizacija %1$s namakana</string>
     <string name="log_update_failed">Awtomatiska aktualizacija njejo se raźiła: %1$s</string>
+    <string name="settings_confirm_grants">Pśistup ze zawrěśim wobrazowki wobkšuśiś</string>
+    <string name="settings_confirm_grants_summary">Do togo, až aplikacija pśistup dostanjo, se za biometriju abo zawrěśim wobrazowki pšašaś</string>
 </resources>

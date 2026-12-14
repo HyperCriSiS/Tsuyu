@@ -344,4 +344,6 @@
     <string name="notification_update_text">Sakatu instalatzeko</string>
     <string name="log_update_found">%1$s eguneratzea aurkitu da</string>
     <string name="log_update_failed">Eguneratze automatikoak huts egin du: %1$s</string>
+    <string name="settings_confirm_grants">Berretsi sarbidea pantailaren blokeoarekin</string>
+    <string name="settings_confirm_grants_summary">Eskatu biometria edo pantailaren blokeoa aplikazio batek sarbidea lortu aurretik</string>
 </resources>

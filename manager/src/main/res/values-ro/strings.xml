@@ -345,4 +345,6 @@
     <string name="notification_update_text">Atinge pentru a instala</string>
     <string name="log_update_found">A fost găsită actualizarea %1$s</string>
     <string name="log_update_failed">Actualizarea automată a eșuat: %1$s</string>
+    <string name="settings_confirm_grants">Confirmă accesul cu blocarea ecranului</string>
+    <string name="settings_confirm_grants_summary">Solicită date biometrice sau blocarea ecranului înainte ca o aplicație să primească acces</string>
 </resources>

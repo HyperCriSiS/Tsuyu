@@ -348,4 +348,6 @@
     <string name="notification_update_text">المس للتثبيت</string>
     <string name="log_update_found">تم العثور على التحديث %1$s</string>
     <string name="log_update_failed">تعذّر التحديث التلقائي: %1$s</string>
+    <string name="settings_confirm_grants">تأكيد الوصول بقفل الشاشة</string>
+    <string name="settings_confirm_grants_summary">طلب المقاييس الحيوية أو قفل الشاشة قبل حصول تطبيق على حق الوصول</string>
 </resources>

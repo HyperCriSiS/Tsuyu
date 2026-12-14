@@ -343,4 +343,6 @@
     <string name="notification_update_text">แตะเพื่อติดตั้ง</string>
     <string name="log_update_found">พบการอัปเดต %1$s</string>
     <string name="log_update_failed">การอัปเดตอัตโนมัติไม่สำเร็จ: %1$s</string>
+    <string name="settings_confirm_grants">ยืนยันการเข้าถึงด้วยการล็อกหน้าจอ</string>
+    <string name="settings_confirm_grants_summary">ขอข้อมูลไบโอเมตริกหรือการล็อกหน้าจอก่อนที่แอปจะได้รับสิทธิ์เข้าถึง</string>
 </resources>

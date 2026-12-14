@@ -44,6 +44,7 @@ public class ShizukuSettings {
         public static final String KEY_HELP = "help";
         public static final String KEY_REPORT_BUG = "report_bug";
         public static final String KEY_LEGACY_PAIRING = "legacy_pairing";
+        public static final String KEY_CONFIRM_GRANTS = "confirm_grants";
         public static final String KEY_CATEGORY_ADVANCED = "category_advanced";
     }
 
@@ -228,6 +229,10 @@ public class ShizukuSettings {
 
     public static boolean getLegacyPairing() {
         return getPreferences().getBoolean(Keys.KEY_LEGACY_PAIRING, false);
+    }
+
+    public static boolean getConfirmGrants() {
+        return getPreferences().getBoolean(Keys.KEY_CONFIRM_GRANTS, false);
     }
 
     @AppCompatDelegate.NightMode

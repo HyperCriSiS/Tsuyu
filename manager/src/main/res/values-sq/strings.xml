@@ -344,4 +344,6 @@
     <string name="notification_update_text">Trokitni për ta instaluar</string>
     <string name="log_update_found">U gjet përditësimi %1$s</string>
     <string name="log_update_failed">Përditësimi automatik dështoi: %1$s</string>
+    <string name="settings_confirm_grants">Konfirmo qasjen me kyçjen e ekranit</string>
+    <string name="settings_confirm_grants_summary">Kërko biometrinë ose kyçjen e ekranit përpara se një aplikacion të marrë qasje</string>
 </resources>

@@ -343,4 +343,6 @@
     <string name="notification_update_text">輕觸即可安裝</string>
     <string name="log_update_found">發現更新 %1$s</string>
     <string name="log_update_failed">自動更新失敗：%1$s</string>
+    <string name="settings_confirm_grants">使用螢幕鎖定確認存取</string>
+    <string name="settings_confirm_grants_summary">在應用程式取得存取權前,要求生物辨識或螢幕鎖定驗證</string>
 </resources>

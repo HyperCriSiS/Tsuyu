@@ -344,4 +344,6 @@
     <string name="notification_update_text">ఇన్‌స్టాల్ చేయడానికి నొక్కండి</string>
     <string name="log_update_found">అప్‌డేట్ %1$s కనుగొనబడింది</string>
     <string name="log_update_failed">ఆటోమేటిక్ అప్‌డేట్ విఫలమైంది: %1$s</string>
+    <string name="settings_confirm_grants">స్క్రీన్ లాక్‌తో యాక్సెస్‌ను నిర్ధారించండి</string>
+    <string name="settings_confirm_grants_summary">యాప్‌కు యాక్సెస్ లభించే ముందు బయోమెట్రిక్స్ లేదా స్క్రీన్ లాక్‌ను అడగండి</string>
 </resources>

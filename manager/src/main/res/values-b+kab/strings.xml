@@ -344,4 +344,6 @@
     <string name="notification_update_text">Sit akken ad tsebdeḍ</string>
     <string name="log_update_found">Yettwaf yileqqem %1$s</string>
     <string name="log_update_failed">Aleqqem awurman ur yeddi ara: %1$s</string>
+    <string name="settings_confirm_grants">Sentem anekcum s usekkeṛ n ugdil</string>
+    <string name="settings_confirm_grants_summary">Suter tabyumitrit neɣ asekkeṛ n ugdil send ad yesɛu usnas anekcum</string>
 </resources>

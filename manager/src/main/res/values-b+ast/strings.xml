@@ -345,4 +345,6 @@
     <string name="notification_update_text">Toca p\'instalar</string>
     <string name="log_update_found">Anovamientu %1$s atopáu</string>
     <string name="log_update_failed">Falló l\'anovamientu automáticu: %1$s</string>
+    <string name="settings_confirm_grants">Confirmar l\'accesu col bloquéu de pantalla</string>
+    <string name="settings_confirm_grants_summary">Pidir la biometría o\'l bloquéu de pantalla enantes de qu\'una aplicación tenga accesu</string>
 </resources>

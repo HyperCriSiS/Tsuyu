@@ -343,4 +343,6 @@
     <string name="notification_update_text">タップしてインストール</string>
     <string name="log_update_found">アップデート %1$s が見つかりました</string>
     <string name="log_update_failed">自動アップデートに失敗しました: %1$s</string>
+    <string name="settings_confirm_grants">画面ロックでアクセスを確認</string>
+    <string name="settings_confirm_grants_summary">アプリにアクセスを許可する前に、生体認証または画面ロックを求めます</string>
 </resources>

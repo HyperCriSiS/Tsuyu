@@ -344,4 +344,6 @@
     <string name="notification_update_text">Tik om te installeer</string>
     <string name="log_update_found">Opdatering %1$s gevind</string>
     <string name="log_update_failed">Outomatiese opdatering het misluk: %1$s</string>
+    <string name="settings_confirm_grants">Bevestig toegang met skermslot</string>
+    <string name="settings_confirm_grants_summary">Vra vir biometrie of die skermslot voordat \'n program toegang kry</string>
 </resources>

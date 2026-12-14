@@ -344,4 +344,6 @@
     <string name="notification_update_text">შეეხეთ დასაყენებლად</string>
     <string name="log_update_found">ნაპოვნია განახლება %1$s</string>
     <string name="log_update_failed">ავტომატური განახლება ვერ მოხერხდა: %1$s</string>
+    <string name="settings_confirm_grants">წვდომის დადასტურება ეკრანის დაბლოკვით</string>
+    <string name="settings_confirm_grants_summary">ბიომეტრიის ან ეკრანის დაბლოკვის მოთხოვნა, სანამ აპი წვდომას მიიღებს</string>
 </resources>

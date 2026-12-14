@@ -344,4 +344,6 @@
     <string name="notification_update_text">Tik om te installeren</string>
     <string name="log_update_found">Update %1$s gevonden</string>
     <string name="log_update_failed">Automatisch bijwerken mislukt: %1$s</string>
+    <string name="settings_confirm_grants">Toegang bevestigen met schermvergrendeling</string>
+    <string name="settings_confirm_grants_summary">Vraag om biometrie of de schermvergrendeling voordat een app toegang krijgt</string>
 </resources>

@@ -344,4 +344,6 @@
     <string name="notification_update_text">Tryck för att installera</string>
     <string name="log_update_found">Uppdatering %1$s hittades</string>
     <string name="log_update_failed">Automatisk uppdatering misslyckades: %1$s</string>
+    <string name="settings_confirm_grants">Bekräfta åtkomst med skärmlås</string>
+    <string name="settings_confirm_grants_summary">Be om biometri eller skärmlåset innan en app får åtkomst</string>
 </resources>

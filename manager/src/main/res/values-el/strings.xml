@@ -344,4 +344,6 @@
     <string name="notification_update_text">Πατήστε για εγκατάσταση</string>
     <string name="log_update_found">Βρέθηκε ενημέρωση %1$s</string>
     <string name="log_update_failed">Η αυτόματη ενημέρωση απέτυχε: %1$s</string>
+    <string name="settings_confirm_grants">Επιβεβαίωση πρόσβασης με κλείδωμα οθόνης</string>
+    <string name="settings_confirm_grants_summary">Αίτημα για βιομετρικά ή κλείδωμα οθόνης πριν αποκτήσει πρόσβαση μια εφαρμογή</string>
 </resources>

@@ -344,4 +344,6 @@
     <string name="notification_update_text">Zum Installieren tippen</string>
     <string name="log_update_found">Update %1$s gefunden</string>
     <string name="log_update_failed">Automatisches Update fehlgeschlagen: %1$s</string>
+    <string name="settings_confirm_grants">Zugriff mit Displaysperre bestätigen</string>
+    <string name="settings_confirm_grants_summary">Biometrie oder Displaysperre abfragen, bevor eine App Zugriff erhält</string>
 </resources>
