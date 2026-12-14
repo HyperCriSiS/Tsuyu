@@ -6,6 +6,8 @@ import android.Manifest;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.content.pm.SigningInfo;
 import android.os.Build;
 import android.system.Os;
 import android.util.AtomicFile;
@@ -21,6 +23,7 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -30,6 +33,7 @@ import kotlin.collections.ArraysKt;
 import rikka.hidden.compat.PackageManagerApis;
 import rikka.shizuku.server.util.Android17Compat;
 import rikka.shizuku.server.util.InstalledPackagesCompat;
+import rikka.shizuku.server.util.UserHandleCompat;
 import rikka.hidden.compat.UserManagerApis;
 import rikka.shizuku.server.ktx.HandlerKt;
 
@@ -254,8 +258,103 @@ public class ShizukuConfigManager extends ConfigManager {
     @Nullable
     public ShizukuConfig.PackageEntry find(int uid) {
         synchronized (this) {
-            return findLocked(uid);
+            ShizukuConfig.PackageEntry entry = findLocked(uid);
+            if (entry != null && entry.isAllowed()) {
+                verifySignersLocked(entry);
+            }
+            return entry;
         }
+    }
+
+    /**
+     * A grant belongs to the signing certificate it was given to. An app with the same UID or package name
+     * but another signer loses the allowed flag and is asked again.
+     */
+    private void verifySignersLocked(ShizukuConfig.PackageEntry entry) {
+        Set<String> current = new LinkedHashSet<>();
+        Set<String> history = new LinkedHashSet<>();
+        if (!readSigners(entry.uid, current, history)) {
+            // Never drop a grant because the package manager did not answer.
+            LOGGER.w("can't read the signers for uid %d, keeping the grant unchecked", entry.uid);
+            return;
+        }
+
+        switch (SignerCheck.check(entry.signers, current, history)) {
+            case MATCH:
+                return;
+            case ADOPT:
+                entry.signers = new ArrayList<>(current);
+                break;
+            case MISMATCH:
+                LOGGER.w("remove the grant for uid %d since the signing certificate changed", entry.uid);
+                entry.flags &= ~ConfigManager.FLAG_ALLOWED;
+                entry.signers = null;
+                break;
+        }
+        scheduleWriteLocked();
+    }
+
+    /**
+     * Collects the SHA-256 digests of the current signers and of the signing certificate history of all
+     * packages of the UID.
+     *
+     * @return false if they could not be read completely
+     */
+    @SuppressWarnings("deprecation")
+    private static boolean readSigners(int uid, Set<String> current, Set<String> history) {
+        try {
+            List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
+            if (packages.isEmpty()) {
+                return false;
+            }
+            boolean atLeast28 = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P;
+            int flags = atLeast28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
+            MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
+
+            for (String packageName : packages) {
+                PackageInfo pi = Android17Compat.getPackageInfo(packageName, flags, UserHandleCompat.getUserId(uid));
+                if (pi == null) {
+                    return false;
+                }
+                Signature[] signers;
+                Signature[] past = null;
+                if (atLeast28) {
+                    SigningInfo si = pi.signingInfo;
+                    if (si == null) {
+                        return false;
+                    }
+                    signers = si.getApkContentsSigners();
+                    if (!si.hasMultipleSigners()) {
+                        past = si.getSigningCertificateHistory();
+                    }
+                } else {
+                    signers = pi.signatures;
+                }
+                if (signers == null || signers.length == 0) {
+                    return false;
+                }
+                for (Signature signature : signers) {
+                    current.add(hex(sha256.digest(signature.toByteArray())));
+                }
+                if (past != null) {
+                    for (Signature signature : past) {
+                        history.add(hex(sha256.digest(signature.toByteArray())));
+                    }
+                }
+            }
+            return true;
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "readSigners");
+            return false;
+        }
+    }
+
+    private static String hex(byte[] bytes) {
+        StringBuilder sb = new StringBuilder(bytes.length * 2);
+        for (byte b : bytes) {
+            sb.append(String.format("%02x", b));
+        }
+        return sb.toString();
     }
 
     private void updateLocked(int uid, List<String> packages, int mask, int values) {
@@ -269,6 +368,12 @@ public class ShizukuConfigManager extends ConfigManager {
                 return;
             }
             entry.flags = newValue;
+        }
+        if ((mask & ConfigManager.MASK_PERMISSION) != 0) {
+            // Bind a new grant to the current signers. If they can't be read, the first check adopts them.
+            Set<String> current = new LinkedHashSet<>();
+            entry.signers = entry.isAllowed() && readSigners(uid, current, new LinkedHashSet<>())
+                    ? new ArrayList<>(current) : null;
         }
         if (packages != null) {
             for (String packageName : packages) {
