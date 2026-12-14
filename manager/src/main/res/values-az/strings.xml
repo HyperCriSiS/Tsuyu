@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">1 saatlıq icazə ver</string>
     <string name="grant_dialog_button_allow_one_time">Yalnız bu dəfə</string>
     <string name="grant_dialog_button_deny">"İcazə vermə"</string>
+    <string name="grant_dialog_button_deny_always">İcazə vermə və bir daha soruşma</string>
     <string name="start_with_root_failed">Başlatmaq mümkün olmadı: root girişinə icazə verilməyib və ya bu cihazda root yoxdur.</string>
     <string name="wadb_notification_title">Tsuyu başlayır…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi gözlənilir</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">İcazəli</string>
     <string name="home_apps_allowed_until">%1$s vaxtınadək icazəli</string>
     <string name="home_apps_wants_access">Giriş istəyir</string>
+    <string name="home_apps_denied">Rədd edildi</string>
     <string name="activity_log_title">Fəaliyyət</string>
     <string name="activity_log_empty">Hələ heç nə qeydə alınmayıb.</string>
     <string name="activity_log_off">Qeydə alma deaktivdir. Ayarlarda aktiv edin.</string>

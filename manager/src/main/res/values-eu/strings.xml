@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Baimendu ordubetez</string>
     <string name="grant_dialog_button_allow_one_time">Oraingoan soilik</string>
     <string name="grant_dialog_button_deny">"Ukatu"</string>
+    <string name="grant_dialog_button_deny_always">Ukatu eta ez galdetu berriro</string>
     <string name="start_with_root_failed">Ezin da hasi: ez da root sarbiderik eman edo gailua ez dago rootatuta.</string>
     <string name="wadb_notification_title">Tsuyu hasten…</string>
     <string name="wadb_notification_wifi_required">Wi-Firen zain</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Baimenduta</string>
     <string name="home_apps_allowed_until">%1$s arte baimenduta</string>
     <string name="home_apps_wants_access">Sarbidea eskatzen du</string>
+    <string name="home_apps_denied">Ukatuta</string>
     <string name="activity_log_title">Jarduera</string>
     <string name="activity_log_empty">Ez da ezer erregistratu oraindik.</string>
     <string name="activity_log_off">Erregistroa desaktibatuta dago. Aktibatu Ezarpenetan.</string>

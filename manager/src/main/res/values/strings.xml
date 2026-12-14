@@ -272,6 +272,7 @@
     <string name="grant_dialog_button_allow_one_hour">Allow for 1 hour</string>
     <string name="grant_dialog_button_allow_one_time">Only this time</string>
     <string name="grant_dialog_button_deny">"Deny"</string>
+    <string name="grant_dialog_button_deny_always">Deny and don\'t ask again</string>
 
     <!-- Starter -->
     <string name="starting_root_shell" translatable="false">Starting root shell…</string>
@@ -373,6 +374,7 @@
     <string name="home_apps_allowed">Allowed</string>
     <string name="home_apps_allowed_until">Allowed until %1$s</string>
     <string name="home_apps_wants_access">Wants access</string>
+    <string name="home_apps_denied">Denied</string>
     <string name="activity_log_title">Activity</string>
     <string name="activity_log_empty">Nothing recorded yet.</string>
     <string name="activity_log_off">Recording is off. Turn it on in Settings.</string>

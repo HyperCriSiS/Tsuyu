@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Permet durant 1 hora</string>
     <string name="grant_dialog_button_allow_one_time">Només aquesta vegada</string>
     <string name="grant_dialog_button_deny">"Denega"</string>
+    <string name="grant_dialog_button_deny_always">Denega i no ho tornis a preguntar</string>
     <string name="start_with_root_failed">No es pot iniciar: no s\'ha concedit l\'accés root o el dispositiu no té root.</string>
     <string name="wadb_notification_title">Tsuyu s\'està iniciant…</string>
     <string name="wadb_notification_wifi_required">Esperant el Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Permeses</string>
     <string name="home_apps_allowed_until">Permeses fins a %1$s</string>
     <string name="home_apps_wants_access">Volen accés</string>
+    <string name="home_apps_denied">Denegades</string>
     <string name="activity_log_title">Activitat</string>
     <string name="activity_log_empty">Encara no s\'ha registrat res.</string>
     <string name="activity_log_off">El registre està desactivat. Activa\'l a la configuració.</string>

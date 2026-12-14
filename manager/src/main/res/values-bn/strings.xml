@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">১ ঘণ্টার জন্য অনুমতি দিন</string>
     <string name="grant_dialog_button_allow_one_time">শুধু এবারের জন্য</string>
     <string name="grant_dialog_button_deny">"অনুমতি দেবেন না"</string>
+    <string name="grant_dialog_button_deny_always">অনুমতি দেবেন না এবং আর জিজ্ঞাসা করবেন না</string>
     <string name="start_with_root_failed">চালু করা যাচ্ছে না: root অ্যাক্সেস দেওয়া হয়নি, অথবা এই ডিভাইস root করা নয়।</string>
     <string name="wadb_notification_title">Tsuyu চালু হচ্ছে…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi-র জন্য অপেক্ষা করা হচ্ছে</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">অনুমোদিত</string>
     <string name="home_apps_allowed_until">%1$s পর্যন্ত অনুমোদিত</string>
     <string name="home_apps_wants_access">অ্যাক্সেস চায়</string>
+    <string name="home_apps_denied">প্রত্যাখ্যাত</string>
     <string name="activity_log_title">কার্যকলাপ</string>
     <string name="activity_log_empty">এখনো কিছু রেকর্ড হয়নি।</string>
     <string name="activity_log_off">রেকর্ড করা বন্ধ আছে। সেটিংসে গিয়ে চালু করুন।</string>

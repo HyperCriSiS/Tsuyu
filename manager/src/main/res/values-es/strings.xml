@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Permitir durante 1 hora</string>
     <string name="grant_dialog_button_allow_one_time">Solo esta vez</string>
     <string name="grant_dialog_button_deny">"Denegar"</string>
+    <string name="grant_dialog_button_deny_always">Denegar y no volver a preguntar</string>
     <string name="start_with_root_failed">No se puede iniciar: no se concedió el acceso root o el dispositivo no tiene root.</string>
     <string name="wadb_notification_title">Iniciando Tsuyu…</string>
     <string name="wadb_notification_wifi_required">Esperando el Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Permitidas</string>
     <string name="home_apps_allowed_until">Permitidas hasta %1$s</string>
     <string name="home_apps_wants_access">Solicitan acceso</string>
+    <string name="home_apps_denied">Denegadas</string>
     <string name="activity_log_title">Actividad</string>
     <string name="activity_log_empty">Todavía no se ha registrado nada.</string>
     <string name="activity_log_off">El registro está desactivado. Actívalo en Ajustes.</string>

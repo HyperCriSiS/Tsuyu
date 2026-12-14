@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Na 1 góźinu dowóliś</string>
     <string name="grant_dialog_button_allow_one_time">Jano toś ten raz</string>
     <string name="grant_dialog_button_deny">"Wótpokazaś"</string>
+    <string name="grant_dialog_button_deny_always">Wótpokazaś a wěcej se njepšašaś</string>
     <string name="start_with_root_failed">Startowanje njejo móžno: Root-pśistup njejo se dał abo rěd njejo rootowany.</string>
     <string name="wadb_notification_title">Tsuyu se zachopijo…</string>
     <string name="wadb_notification_wifi_required">Cakanje na Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Dowólone</string>
     <string name="home_apps_allowed_until">Dowólone až do %1$s</string>
     <string name="home_apps_wants_access">Žada sebje pśistup</string>
+    <string name="home_apps_denied">Wótpokazane</string>
     <string name="activity_log_title">Aktiwita</string>
     <string name="activity_log_empty">Hyšći nic njejo se zapisało.</string>
     <string name="activity_log_off">Zapisowanje jo wótšaltowane. Zašaltujśo jo w nastajenjach.</string>

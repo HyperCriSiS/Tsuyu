@@ -206,14 +206,9 @@ public class ShizukuConfigManager extends ConfigManager {
                 List<String> packages = new ArrayList<>();
                 packages.add(pi.packageName);
 
-                int values = allowed ? ConfigManager.FLAG_ALLOWED : 0;
-                if (!checkReliable) {
-                    // Some ROMs report every runtime permission as denied, which would reset
-                    // all stored decisions. Keep them in that case only.
-                    ShizukuConfig.PackageEntry entry = findLocked(uid);
-                    int stored = entry == null ? 0 : entry.flags & ConfigManager.MASK_PERMISSION;
-                    if (stored != 0) values = stored;
-                }
+                ShizukuConfig.PackageEntry entry = findLocked(uid);
+                int stored = entry == null ? 0 : entry.flags & ConfigManager.MASK_PERMISSION;
+                int values = GrantSync.flags(stored, allowed, checkReliable);
 
                 updateLocked(uid, packages, ConfigManager.MASK_PERMISSION, values);
                 changed = true;

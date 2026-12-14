@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Дозволи 1 час</string>
     <string name="grant_dialog_button_allow_one_time">Само овој пат</string>
     <string name="grant_dialog_button_deny">"Одбиј"</string>
+    <string name="grant_dialog_button_deny_always">Одбиј и не прашувај повторно</string>
     <string name="start_with_root_failed">Не може да се стартува: root-пристапот не е доделен или уредот нема root.</string>
     <string name="wadb_notification_title">Tsuyu се стартува…</string>
     <string name="wadb_notification_wifi_required">Се чека Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Дозволени</string>
     <string name="home_apps_allowed_until">Дозволени до %1$s</string>
     <string name="home_apps_wants_access">Бара пристап</string>
+    <string name="home_apps_denied">Одбиени</string>
     <string name="activity_log_title">Активност</string>
     <string name="activity_log_empty">Сè уште ништо не е забележано.</string>
     <string name="activity_log_off">Евидентирањето е исклучено. Вклучете го во Поставки.</string>

@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Lig ar feadh 1 uair</string>
     <string name="grant_dialog_button_allow_one_time">An uair seo amháin</string>
     <string name="grant_dialog_button_deny">"Diúltaigh"</string>
+    <string name="grant_dialog_button_deny_always">Diúltaigh agus ná fiafraigh arís</string>
     <string name="start_with_root_failed">Ní féidir tosú: níor deonaíodh rochtain root, nó níl root ar an ngléas seo.</string>
     <string name="wadb_notification_title">Tsuyu ag tosú…</string>
     <string name="wadb_notification_wifi_required">Ag fanacht le Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Ceadaithe</string>
     <string name="home_apps_allowed_until">Ceadaithe go dtí %1$s</string>
     <string name="home_apps_wants_access">Ag iarraidh rochtana</string>
+    <string name="home_apps_denied">Diúltaithe</string>
     <string name="activity_log_title">Gníomhaíocht</string>
     <string name="activity_log_empty">Níor taifeadadh aon rud go fóill.</string>
     <string name="activity_log_off">Tá an taifeadadh as. Cas air é sna Socruithe.</string>

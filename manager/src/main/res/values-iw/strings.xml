@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">אפשר לשעה אחת</string>
     <string name="grant_dialog_button_allow_one_time">רק הפעם</string>
     <string name="grant_dialog_button_deny">"לא לאפשר"</string>
+    <string name="grant_dialog_button_deny_always">לא לאפשר ולא לשאול שוב</string>
     <string name="start_with_root_failed">לא ניתן להפעיל: הגישה ל-root לא אושרה, או שהמכשיר אינו עם root.</string>
     <string name="wadb_notification_title">Tsuyu עולה…</string>
     <string name="wadb_notification_wifi_required">ממתין ל-Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">מורשות</string>
     <string name="home_apps_allowed_until">מורשות עד %1$s</string>
     <string name="home_apps_wants_access">מבקשות גישה</string>
+    <string name="home_apps_denied">לא מורשות</string>
     <string name="activity_log_title">פעילות</string>
     <string name="activity_log_empty">עדיין לא נרשם דבר.</string>
     <string name="activity_log_off">ההקלטה כבויה. אפשר להפעיל אותה בהגדרות.</string>

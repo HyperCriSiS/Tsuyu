@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">السماح لمدة ساعة واحدة</string>
     <string name="grant_dialog_button_allow_one_time">هذه المرة فقط</string>
     <string name="grant_dialog_button_deny">"رفض"</string>
+    <string name="grant_dialog_button_deny_always">رفض وعدم السؤال مجددًا</string>
     <string name="start_with_root_failed">يتعذّر التشغيل: لم يتم منح إذن الوصول إلى root، أو أن هذا الجهاز غير مفعّل عليه root.</string>
     <string name="wadb_notification_title">جارٍ تشغيل Tsuyu…</string>
     <string name="wadb_notification_wifi_required">في انتظار Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">مسموح</string>
     <string name="home_apps_allowed_until">مسموح حتى %1$s</string>
     <string name="home_apps_wants_access">يطلب الوصول</string>
+    <string name="home_apps_denied">مرفوض</string>
     <string name="activity_log_title">النشاط</string>
     <string name="activity_log_empty">لم يتم تسجيل أي شيء بعد.</string>
     <string name="activity_log_off">التسجيل متوقف. فعّله من الإعدادات.</string>

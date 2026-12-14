@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Tillat i 1 time</string>
     <string name="grant_dialog_button_allow_one_time">Berre denne gongen</string>
     <string name="grant_dialog_button_deny">"Avslå"</string>
+    <string name="grant_dialog_button_deny_always">Avslå, og ikkje spør igjen</string>
     <string name="start_with_root_failed">Kan ikkje starte: root-tilgang vart ikkje gitt, eller eininga har ikkje root.</string>
     <string name="wadb_notification_title">Startar Tsuyu …</string>
     <string name="wadb_notification_wifi_required">Ventar på Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Tillate</string>
     <string name="home_apps_allowed_until">Tillate til %1$s</string>
     <string name="home_apps_wants_access">Ber om tilgang</string>
+    <string name="home_apps_denied">Avslått</string>
     <string name="activity_log_title">Aktivitet</string>
     <string name="activity_log_empty">Ingenting er registrert enno.</string>
     <string name="activity_log_off">Registrering er av. Slå han på i Innstillingar.</string>

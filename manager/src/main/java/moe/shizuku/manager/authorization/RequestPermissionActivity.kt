@@ -178,6 +178,12 @@ class RequestPermissionActivity : AppActivity() {
                 ActivityLog.add(ActivityLog.Event.REQUEST_DENIED, label)
                 dialog.dismiss()
             }
+            // Not one-time: the server stores the denial and answers later requests without a dialog.
+            buttonDenyAlways.setOnClickListener {
+                setResult(uid, pid, requestCode, allowed = false, onetime = false)
+                ActivityLog.add(ActivityLog.Event.REQUEST_DENIED, "$label (${buttonDenyAlways.text})")
+                dialog.dismiss()
+            }
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
                     TextUtils.htmlEncode(BidiFormatter.getInstance().unicodeWrap(label)), getString(R.string.permission_group_description)))
         }

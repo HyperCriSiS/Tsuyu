@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">1 گھنٹے کے لیے اجازت دیں</string>
     <string name="grant_dialog_button_allow_one_time">صرف اس بار</string>
     <string name="grant_dialog_button_deny">"مسترد کریں"</string>
+    <string name="grant_dialog_button_deny_always">مسترد کریں اور دوبارہ نہ پوچھیں</string>
     <string name="start_with_root_failed">شروع نہیں ہو سکا: root تک رسائی نہیں دی گئی، یا یہ ڈیوائس روٹڈ نہیں ہے۔</string>
     <string name="wadb_notification_title">Tsuyu شروع ہو رہا ہے…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi کا انتظار ہے</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">اجازت یافتہ</string>
     <string name="home_apps_allowed_until">%1$s تک اجازت یافتہ</string>
     <string name="home_apps_wants_access">رسائی چاہتی ہے</string>
+    <string name="home_apps_denied">مسترد شدہ</string>
     <string name="activity_log_title">سرگرمی</string>
     <string name="activity_log_empty">ابھی تک کچھ ریکارڈ نہیں ہوا۔</string>
     <string name="activity_log_off">ریکارڈنگ بند ہے۔ اسے ترتیبات میں آن کریں۔</string>

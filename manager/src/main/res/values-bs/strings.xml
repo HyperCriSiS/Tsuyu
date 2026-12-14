@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Dozvoli na 1 sat</string>
     <string name="grant_dialog_button_allow_one_time">Samo ovaj put</string>
     <string name="grant_dialog_button_deny">"Odbij"</string>
+    <string name="grant_dialog_button_deny_always">Odbij i ne pitaj ponovo</string>
     <string name="start_with_root_failed">Pokretanje nije moguće: root pristup nije odobren ili uređaj nije rootovan.</string>
     <string name="wadb_notification_title">Tsuyu se pokreće…</string>
     <string name="wadb_notification_wifi_required">Čekanje na Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Dozvoljeno</string>
     <string name="home_apps_allowed_until">Dozvoljeno do %1$s</string>
     <string name="home_apps_wants_access">Traži pristup</string>
+    <string name="home_apps_denied">Odbijeno</string>
     <string name="activity_log_title">Aktivnost</string>
     <string name="activity_log_empty">Još ništa nije zabilježeno.</string>
     <string name="activity_log_off">Bilježenje je isključeno. Uključite ga u postavkama.</string>

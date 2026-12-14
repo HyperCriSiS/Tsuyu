@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Να επιτρέπεται για 1 ώρα</string>
     <string name="grant_dialog_button_allow_one_time">Μόνο αυτήν τη φορά</string>
     <string name="grant_dialog_button_deny">"Απόρριψη"</string>
+    <string name="grant_dialog_button_deny_always">Απόρριψη και να μην γίνει ξανά ερώτηση</string>
     <string name="start_with_root_failed">Δεν είναι δυνατή η έναρξη: δεν παραχωρήθηκε πρόσβαση root ή η συσκευή δεν έχει root.</string>
     <string name="wadb_notification_title">Το Tsuyu ξεκινά…</string>
     <string name="wadb_notification_wifi_required">Αναμονή για Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Επιτρέπεται</string>
     <string name="home_apps_allowed_until">Επιτρέπεται έως %1$s</string>
     <string name="home_apps_wants_access">Ζητά πρόσβαση</string>
+    <string name="home_apps_denied">Απορρίφθηκε</string>
     <string name="activity_log_title">Δραστηριότητα</string>
     <string name="activity_log_empty">Δεν έχει καταγραφεί τίποτα ακόμη.</string>
     <string name="activity_log_off">Η καταγραφή είναι ανενεργή. Ενεργοποιήστε την στις Ρυθμίσεις.</string>

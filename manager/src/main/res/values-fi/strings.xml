@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Salli 1 tunniksi</string>
     <string name="grant_dialog_button_allow_one_time">Vain tämän kerran</string>
     <string name="grant_dialog_button_deny">"Estä"</string>
+    <string name="grant_dialog_button_deny_always">Estä äläkä kysy uudelleen</string>
     <string name="start_with_root_failed">Käynnistys ei onnistu: root-käyttöoikeutta ei myönnetty tai laitteessa ei ole rootia.</string>
     <string name="wadb_notification_title">Tsuyu käynnistyy…</string>
     <string name="wadb_notification_wifi_required">Odotetaan Wi-Fiä</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Sallitut</string>
     <string name="home_apps_allowed_until">Sallitut %1$s asti</string>
     <string name="home_apps_wants_access">Pyytää käyttöoikeutta</string>
+    <string name="home_apps_denied">Estetyt</string>
     <string name="activity_log_title">Toiminta</string>
     <string name="activity_log_empty">Mitään ei ole vielä tallennettu.</string>
     <string name="activity_log_off">Tallennus ei ole käytössä. Ota se käyttöön asetuksissa.</string>

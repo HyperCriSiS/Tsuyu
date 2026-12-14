@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">1 ਘੰਟੇ ਲਈ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="grant_dialog_button_allow_one_time">ਸਿਰਫ਼ ਇਸ ਵਾਰ</string>
     <string name="grant_dialog_button_deny">"ਰੱਦ ਕਰੋ"</string>
+    <string name="grant_dialog_button_deny_always">ਰੱਦ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਨਾ ਪੁੱਛੋ</string>
     <string name="start_with_root_failed">ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ: root ਪਹੁੰਚ ਨਹੀਂ ਦਿੱਤੀ ਗਈ, ਜਾਂ ਇਹ ਡੀਵਾਈਸ root ਕੀਤਾ ਹੋਇਆ ਨਹੀਂ ਹੈ।</string>
     <string name="wadb_notification_title">Tsuyu ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi ਦੀ ਉਡੀਕ ਹੈ</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">ਇਜਾਜ਼ਤ ਹੈ</string>
     <string name="home_apps_allowed_until">%1$s ਤੱਕ ਇਜਾਜ਼ਤ ਹੈ</string>
     <string name="home_apps_wants_access">ਪਹੁੰਚ ਮੰਗ ਰਹੀ ਹੈ</string>
+    <string name="home_apps_denied">ਰੱਦ ਕੀਤਾ</string>
     <string name="activity_log_title">ਸਰਗਰਮੀ</string>
     <string name="activity_log_empty">ਹਾਲੇ ਕੁਝ ਰਿਕਾਰਡ ਨਹੀਂ ਹੋਇਆ।</string>
     <string name="activity_log_off">ਰਿਕਾਰਡਿੰਗ ਬੰਦ ਹੈ। ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।</string>
