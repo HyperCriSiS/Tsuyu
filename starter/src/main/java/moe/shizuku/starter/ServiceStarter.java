@@ -43,7 +43,14 @@ public class ServiceStarter {
         }
     }
 
-    private static final String USER_SERVICE_CMD_FORMAT = "(CLASSPATH='%s' %s%s /system/bin " +
+    /**
+     * Environment variable that carries the record token of a user service process.
+     * Unlike the command line, the environment survives the rename to the nice name,
+     * so the server can find the process of a record.
+     */
+    public static final String TOKEN_ENV = "SHIZUKU_USER_SERVICE_TOKEN";
+
+    private static final String USER_SERVICE_CMD_FORMAT = "(CLASSPATH='%s' " + TOKEN_ENV + "='%s' %s%s /system/bin " +
             "--nice-name='%s' moe.shizuku.starter.ServiceStarter " +
             "--manager='%s' --token='%s' --package='%s' --class='%s' --uid=%d%s)&";
 
@@ -55,7 +62,7 @@ public class ServiceStarter {
     public static String commandForUserService(String appProcess, String managerApkPath, String managerPackageName, String token, String packageName, String classname, String processNameSuffix, int callingUid, boolean debug) {
         String processName = String.format("%s:%s", packageName, processNameSuffix);
         return String.format(Locale.ENGLISH, USER_SERVICE_CMD_FORMAT,
-                managerApkPath, appProcess, debug ? (" " + DEBUG_ARGS) : "",
+                managerApkPath, token, appProcess, debug ? (" " + DEBUG_ARGS) : "",
                 processName,
                 managerPackageName, token, packageName, classname, callingUid, debug ? (" " + "--debug-name=" + processName) : "");
     }
