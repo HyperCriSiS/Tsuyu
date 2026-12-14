@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Usar cores do sistema</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Reiniciar o Tsuyu automaticamente se ele falhar</string>
+    <string name="settings_restart_after_update">Reiniciar o serviço após atualizações</string>
+    <string name="settings_restart_after_update_summary">Reiniciar o Tsuyu após uma atualização do app se ele estava em execução</string>
     <string name="settings_tcp_mode">Modo TCP</string>
     <string name="settings_tcp_mode_summary">"Permite reiniciar o Tsuyu sem Wi-Fi. (O Tsuyu precisa ter sido executado uma vez desde que o dispositivo ligou.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"A porta TCP será fechada imediatamente. Ativar o modo TCP de novo exige Wi-Fi. Continuar?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Pareado com a depuração sem fio</string>
     <string name="log_pairing_failed">Falha no pareamento: %1$s</string>
     <string name="log_app_updated">Tsuyu atualizado para %1$s</string>
+    <string name="log_update_restart">Reiniciando o Tsuyu após a atualização</string>
     <string name="boot_log_boot">Dispositivo iniciado</string>
     <string name="boot_log_attempt">Início com o dispositivo: tentativa %1$s</string>
     <string name="boot_log_waiting_wifi">Início com o dispositivo: aguardando o Wi-Fi</string>

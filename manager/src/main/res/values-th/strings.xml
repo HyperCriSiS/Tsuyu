@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">ใช้สีของระบบ</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">เริ่ม Tsuyu ใหม่โดยอัตโนมัติหากหยุดทำงาน</string>
+    <string name="settings_restart_after_update">เริ่มบริการใหม่หลังการอัปเดต</string>
+    <string name="settings_restart_after_update_summary">เริ่ม Tsuyu ใหม่หลังอัปเดตแอป หากกำลังทำงานอยู่</string>
     <string name="settings_tcp_mode">โหมด TCP</string>
     <string name="settings_tcp_mode_summary">"ให้ Tsuyu เริ่มใหม่ได้โดยไม่ต้องใช้ Wi-Fi (Tsuyu ต้องเคยทำงานอย่างน้อยหนึ่งครั้งนับตั้งแต่เปิดอุปกรณ์)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"พอร์ต TCP จะปิดทันที การเปิดโหมด TCP อีกครั้งต้องใช้ Wi-Fi ดำเนินการต่อไหม"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">จับคู่กับการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายแล้ว</string>
     <string name="log_pairing_failed">จับคู่ไม่สำเร็จ: %1$s</string>
     <string name="log_app_updated">อัปเดต Tsuyu เป็น %1$s แล้ว</string>
+    <string name="log_update_restart">กำลังเริ่ม Tsuyu ใหม่หลังการอัปเดต</string>
     <string name="boot_log_boot">เปิดอุปกรณ์แล้ว</string>
     <string name="boot_log_attempt">เริ่มเมื่อเปิดเครื่อง: ความพยายามครั้งที่ %1$s</string>
     <string name="boot_log_waiting_wifi">เริ่มเมื่อเปิดเครื่อง: กำลังรอ Wi-Fi</string>

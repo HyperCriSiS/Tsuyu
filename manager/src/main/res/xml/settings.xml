@@ -22,6 +22,12 @@
             android:title="@string/settings_watchdog" />
 
         <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="restart_after_update"
+            android:summary="@string/settings_restart_after_update_summary"
+            android:title="@string/settings_restart_after_update" />
+
+        <SwitchPreferenceCompat
             android:key="tcp_mode"
             android:title="@string/settings_tcp_mode" 
             android:defaultValue="true" />

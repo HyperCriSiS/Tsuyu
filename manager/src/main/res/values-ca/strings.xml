@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Utilitza els colors del sistema</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Reinicia Tsuyu automàticament si falla</string>
+    <string name="settings_restart_after_update">Reinicia el servei després de les actualitzacions</string>
+    <string name="settings_restart_after_update_summary">Reinicia Tsuyu després d\'actualitzar l\'aplicació si s\'estava executant</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Permet que Tsuyu es reiniciï sense Wi-Fi. (Tsuyu s\'ha d\'haver executat una vegada des que ha arrencat el dispositiu.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"El port TCP es tanca immediatament. Per tornar a activar el mode TCP cal Wi-Fi. Vols continuar?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Vinculat amb la depuració sense fil</string>
     <string name="log_pairing_failed">La vinculació ha fallat: %1$s</string>
     <string name="log_app_updated">Tsuyu actualitzat a %1$s</string>
+    <string name="log_update_restart">S\'està reiniciant Tsuyu després de l\'actualització</string>
     <string name="boot_log_boot">Dispositiu iniciat</string>
     <string name="boot_log_attempt">Inici en arrencar: intent %1$s</string>
     <string name="boot_log_waiting_wifi">Inici en arrencar: esperant el Wi-Fi</string>

@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Koristi boje sistema</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Automatski ponovo pokreni Tsuyu ako se sruši</string>
+    <string name="settings_restart_after_update">Ponovo pokreni uslugu nakon ažuriranja</string>
+    <string name="settings_restart_after_update_summary">Ponovo pokreni Tsuyu nakon ažuriranja aplikacije ako je bio pokrenut</string>
     <string name="settings_tcp_mode">TCP način rada</string>
     <string name="settings_tcp_mode_summary">"Omogućava ponovno pokretanje aplikacije Tsuyu bez Wi-Fi mreže. (Tsuyu mora biti pokrenut barem jednom od podizanja uređaja.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port se odmah zatvara. Za ponovno uključivanje TCP načina rada potreban je Wi-Fi. Nastaviti?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Upareno s bežičnim otklanjanjem grešaka</string>
     <string name="log_pairing_failed">Uparivanje nije uspjelo: %1$s</string>
     <string name="log_app_updated">Tsuyu je ažuriran na %1$s</string>
+    <string name="log_update_restart">Ponovno pokretanje Tsuyu nakon ažuriranja</string>
     <string name="boot_log_boot">Uređaj je pokrenut</string>
     <string name="boot_log_attempt">Pokretanje pri podizanju sistema: pokušaj %1$s</string>
     <string name="boot_log_waiting_wifi">Pokretanje pri podizanju sistema: čekanje na Wi-Fi</string>

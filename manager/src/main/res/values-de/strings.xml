@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Systemfarben verwenden</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu nach einem Absturz automatisch neu starten</string>
+    <string name="settings_restart_after_update">Dienst nach Updates neu starten</string>
+    <string name="settings_restart_after_update_summary">Tsuyu nach einem App-Update neu starten, wenn es lief</string>
     <string name="settings_tcp_mode">TCP-Modus</string>
     <string name="settings_tcp_mode_summary">"Tsuyu kann ohne WLAN neu starten. (Tsuyu muss seit dem letzten Neustart des Geräts einmal gelaufen sein.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Der TCP-Port wird sofort geschlossen. Zum Wiedereinschalten des TCP-Modus ist WLAN nötig. Fortfahren?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Mit Wireless-Debugging gekoppelt</string>
     <string name="log_pairing_failed">Kopplung fehlgeschlagen: %1$s</string>
     <string name="log_app_updated">Tsuyu auf %1$s aktualisiert</string>
+    <string name="log_update_restart">Tsuyu wird nach dem Update neu gestartet</string>
     <string name="boot_log_boot">Gerät gestartet</string>
     <string name="boot_log_attempt">Start beim Booten: Versuch %1$s</string>
     <string name="boot_log_waiting_wifi">Start beim Booten: wartet auf WLAN</string>

@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Χρήση χρωμάτων συστήματος</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Αυτόματη επανεκκίνηση του Tsuyu σε περίπτωση κατάρρευσης</string>
+    <string name="settings_restart_after_update">Επανεκκίνηση υπηρεσίας μετά από ενημερώσεις</string>
+    <string name="settings_restart_after_update_summary">Επανεκκίνηση του Tsuyu μετά από ενημέρωση της εφαρμογής, αν εκτελούνταν</string>
     <string name="settings_tcp_mode">Λειτουργία TCP</string>
     <string name="settings_tcp_mode_summary">"Επιτρέπει στο Tsuyu να επανεκκινεί χωρίς Wi-Fi. (Το Tsuyu πρέπει να έχει εκτελεστεί μία φορά από την εκκίνηση της συσκευής.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Το TCP port κλείνει αμέσως. Για να ενεργοποιήσετε ξανά τη λειτουργία TCP χρειάζεται Wi-Fi. Συνέχεια;"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Σύζευξη με ασύρματο εντοπισμό σφαλμάτων</string>
     <string name="log_pairing_failed">Η σύζευξη απέτυχε: %1$s</string>
     <string name="log_app_updated">Το Tsuyu ενημερώθηκε στην έκδοση %1$s</string>
+    <string name="log_update_restart">Επανεκκίνηση του Tsuyu μετά την ενημέρωση</string>
     <string name="boot_log_boot">Η συσκευή ξεκίνησε</string>
     <string name="boot_log_attempt">Έναρξη κατά την εκκίνηση: προσπάθεια %1$s</string>
     <string name="boot_log_waiting_wifi">Έναρξη κατά την εκκίνηση: αναμονή για Wi-Fi</string>

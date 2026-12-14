@@ -26,6 +26,7 @@ public class ShizukuSettings {
     public static class Keys {
         public static final String KEY_START_ON_BOOT = "start_on_boot";
         public static final String KEY_WATCHDOG = "watchdog";
+        public static final String KEY_RESTART_AFTER_UPDATE = "restart_after_update";
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
         public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port";
         public static final String KEY_TCP_MODE = "tcp_mode";
@@ -172,6 +173,10 @@ public class ShizukuSettings {
         }
         getPreferences().edit().putBoolean(Keys.KEY_WATCHDOG, enable).apply();
         return;
+    }
+
+    public static boolean getRestartAfterUpdate() {
+        return getPreferences().getBoolean(Keys.KEY_RESTART_AFTER_UPDATE, true);
     }
 
     // Boot count during which the server last ran and was not stopped on purpose, or -1.

@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Dùng màu hệ thống</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tự động khởi động lại Tsuyu nếu bị lỗi</string>
+    <string name="settings_restart_after_update">Khởi động lại dịch vụ sau khi cập nhật</string>
+    <string name="settings_restart_after_update_summary">Khởi động lại Tsuyu sau khi cập nhật ứng dụng nếu đang chạy</string>
     <string name="settings_tcp_mode">Chế độ TCP</string>
     <string name="settings_tcp_mode_summary">"Cho phép Tsuyu khởi động lại mà không cần Wi-Fi. (Tsuyu phải đã chạy ít nhất một lần kể từ khi thiết bị khởi động.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Cổng TCP sẽ đóng ngay. Muốn bật lại chế độ TCP thì cần có Wi-Fi. Tiếp tục?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Đã ghép nối với gỡ lỗi không dây</string>
     <string name="log_pairing_failed">Ghép nối không thành công: %1$s</string>
     <string name="log_app_updated">Tsuyu đã cập nhật lên %1$s</string>
+    <string name="log_update_restart">Đang khởi động lại Tsuyu sau khi cập nhật</string>
     <string name="boot_log_boot">Thiết bị đã khởi động</string>
     <string name="boot_log_attempt">Khởi động cùng thiết bị: lần thử %1$s</string>
     <string name="boot_log_waiting_wifi">Khởi động cùng thiết bị: đang chờ Wi-Fi</string>

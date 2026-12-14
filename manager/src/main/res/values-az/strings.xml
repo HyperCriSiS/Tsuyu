@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Sistem rənglərindən istifadə et</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu çökəndə avtomatik yenidən başlat</string>
+    <string name="settings_restart_after_update">Yeniləmələrdən sonra xidməti yenidən başlat</string>
+    <string name="settings_restart_after_update_summary">Tsuyu işləyirdisə, tətbiq yeniləndikdən sonra yenidən başlat</string>
     <string name="settings_tcp_mode">TCP rejimi</string>
     <string name="settings_tcp_mode_summary">"Tsuyu tətbiqinin Wi-Fi olmadan yenidən başlamasına imkan verir. (Cihaz açıldıqdan sonra Tsuyu ən azı bir dəfə işləmiş olmalıdır.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu dərhal bağlanır. TCP rejimini yenidən aktiv etmək üçün Wi-Fi lazımdır. Davam edilsin?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Simsiz sazlama ilə cütləşdirildi</string>
     <string name="log_pairing_failed">Cütləşdirmə uğursuz oldu: %1$s</string>
     <string name="log_app_updated">Tsuyu %1$s versiyasına yeniləndi</string>
+    <string name="log_update_restart">Tsuyu yeniləmədən sonra yenidən başladılır</string>
     <string name="boot_log_boot">Cihaz işə düşdü</string>
     <string name="boot_log_attempt">Yükləmə zamanı başlatma: cəhd %1$s</string>
     <string name="boot_log_waiting_wifi">Yükləmə zamanı başlatma: Wi-Fi gözlənilir</string>

@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Використовувати системні кольори</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Автоматично перезапускати Tsuyu після збою</string>
+    <string name="settings_restart_after_update">Перезапускати службу після оновлень</string>
+    <string name="settings_restart_after_update_summary">Перезапускати Tsuyu після оновлення застосунку, якщо він працював</string>
     <string name="settings_tcp_mode">Режим TCP</string>
     <string name="settings_tcp_mode_summary">"Дозволяє Tsuyu перезапускатися без Wi-Fi. (Після запуску пристрою Tsuyu має запуститися принаймні один раз.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Порт TCP закриється негайно. Щоб знову ввімкнути режим TCP, потрібен Wi-Fi. Продовжити?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Підключено до бездротового налагодження</string>
     <string name="log_pairing_failed">Не вдалося підключитися: %1$s</string>
     <string name="log_app_updated">Tsuyu оновлено до %1$s</string>
+    <string name="log_update_restart">Перезапуск Tsuyu після оновлення</string>
     <string name="boot_log_boot">Пристрій запущено</string>
     <string name="boot_log_attempt">Запуск під час завантаження: спроба %1$s</string>
     <string name="boot_log_waiting_wifi">Запуск під час завантаження: очікування Wi-Fi</string>

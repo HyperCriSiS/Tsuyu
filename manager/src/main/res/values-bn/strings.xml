@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">সিস্টেমের রং ব্যবহার করুন</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu ক্র্যাশ করলে নিজে থেকে আবার চালু করুন</string>
+    <string name="settings_restart_after_update">আপডেটের পরে পরিষেবা আবার চালু করুন</string>
+    <string name="settings_restart_after_update_summary">Tsuyu চালু থাকলে অ্যাপ আপডেটের পরে আবার চালু করুন</string>
     <string name="settings_tcp_mode">TCP মোড</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi ছাড়াই Tsuyu আবার চালু হতে দেয়। (ডিভাইস চালু হওয়ার পর Tsuyu অন্তত একবার চলে থাকতে হবে।)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP পোর্ট সঙ্গে সঙ্গে বন্ধ হয়ে যাবে। TCP মোড আবার চালু করতে Wi-Fi লাগবে। চালিয়ে যাবেন?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">ওয়্যারলেস ডিবাগিংয়ের সাথে পেয়ার হয়েছে</string>
     <string name="log_pairing_failed">পেয়ারিং ব্যর্থ হয়েছে: %1$s</string>
     <string name="log_app_updated">Tsuyu %1$s-এ আপডেট হয়েছে</string>
+    <string name="log_update_restart">আপডেটের পরে Tsuyu আবার চালু হচ্ছে</string>
     <string name="boot_log_boot">ডিভাইস চালু হয়েছে</string>
     <string name="boot_log_attempt">বুটের সময় চালু করা: চেষ্টা %1$s</string>
     <string name="boot_log_waiting_wifi">বুটের সময় চালু করা: Wi-Fi-র অপেক্ষায়</string>

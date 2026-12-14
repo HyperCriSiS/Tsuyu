@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Používat barvy systému</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Automaticky restartovat Tsuyu po pádu</string>
+    <string name="settings_restart_after_update">Restartovat službu po aktualizacích</string>
+    <string name="settings_restart_after_update_summary">Restartovat Tsuyu po aktualizaci aplikace, pokud běžel</string>
     <string name="settings_tcp_mode">Režim TCP</string>
     <string name="settings_tcp_mode_summary">"Umožní restartovat Tsuyu bez Wi-Fi. (Tsuyu musí být od spuštění zařízení alespoň jednou spuštěn.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP se okamžitě zavře. Pro opětovné zapnutí režimu TCP je nutné Wi-Fi. Pokračovat?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Spárováno s bezdrátovým laděním</string>
     <string name="log_pairing_failed">Párování se nezdařilo: %1$s</string>
     <string name="log_app_updated">Tsuyu aktualizován na %1$s</string>
+    <string name="log_update_restart">Restartování Tsuyu po aktualizaci</string>
     <string name="boot_log_boot">Zařízení spuštěno</string>
     <string name="boot_log_attempt">Spuštění při startu systému: pokus %1$s</string>
     <string name="boot_log_waiting_wifi">Spuštění při startu systému: čekání na Wi-Fi</string>

@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Bruk systemfarger</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Start Tsuyu på nytt automatisk hvis den krasjer</string>
+    <string name="settings_restart_after_update">Start tjenesten på nytt etter oppdateringer</string>
+    <string name="settings_restart_after_update_summary">Start Tsuyu på nytt etter en appoppdatering hvis den kjørte</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Lar Tsuyu starte på nytt uten Wi-Fi. (Tsuyu må ha kjørt én gang siden enheten startet.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten lukkes umiddelbart. For å slå på TCP-modus igjen trengs Wi-Fi. Fortsette?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Paret med trådløs feilsøking</string>
     <string name="log_pairing_failed">Paringen mislyktes: %1$s</string>
     <string name="log_app_updated">Tsuyu oppdatert til %1$s</string>
+    <string name="log_update_restart">Starter Tsuyu på nytt etter oppdatering</string>
     <string name="boot_log_boot">Enheten startet</string>
     <string name="boot_log_attempt">Start ved oppstart: forsøk %1$s</string>
     <string name="boot_log_waiting_wifi">Start ved oppstart: venter på Wi-Fi</string>

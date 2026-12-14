@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Uporabi sistemske barve</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Samodejno znova zaženi Tsuyu po sesutju</string>
+    <string name="settings_restart_after_update">Znova zaženi storitev po posodobitvah</string>
+    <string name="settings_restart_after_update_summary">Znova zaženi Tsuyu po posodobitvi aplikacije, če se je izvajala</string>
     <string name="settings_tcp_mode">Način TCP</string>
     <string name="settings_tcp_mode_summary">"Tsuyu omogoča vnovičen zagon brez Wi-Fi. (Tsuyu mora biti od zagona naprave vsaj enkrat delovati.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Vrata TCP se takoj zaprejo. Za ponoven vklop načina TCP je potreben Wi-Fi. Nadaljujem?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Seznanjeno prek brezžičnega odpravljanja napak</string>
     <string name="log_pairing_failed">Seznanitev ni uspela: %1$s</string>
     <string name="log_app_updated">Tsuyu posodobljena na %1$s</string>
+    <string name="log_update_restart">Ponovni zagon Tsuyu po posodobitvi</string>
     <string name="boot_log_boot">Naprava se je zagnala</string>
     <string name="boot_log_attempt">Zagon ob zagonu naprave: poskus %1$s</string>
     <string name="boot_log_waiting_wifi">Zagon ob zagonu naprave: čakanje na Wi-Fi</string>

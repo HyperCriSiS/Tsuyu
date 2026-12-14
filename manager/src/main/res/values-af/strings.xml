@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Gebruik stelselkleure</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Herbegin Tsuyu outomaties as dit omval</string>
+    <string name="settings_restart_after_update">Herbegin diens ná opdaterings</string>
+    <string name="settings_restart_after_update_summary">Herbegin Tsuyu ná \'n programopdatering as dit geloop het</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Laat Tsuyu sonder Wi-Fi herbegin. (Tsuyu moes sedert die toestel begin het een keer geloop het.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Die TCP-poort word dadelik gesluit. Om TCP-modus weer aan te skakel, is Wi-Fi nodig. Gaan voort?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Met draadlose ontfouting gekoppel</string>
     <string name="log_pairing_failed">Koppeling het misluk: %1$s</string>
     <string name="log_app_updated">Tsuyu opgedateer na %1$s</string>
+    <string name="log_update_restart">Herbegin Tsuyu ná opdatering</string>
     <string name="boot_log_boot">Toestel het begin</string>
     <string name="boot_log_attempt">Begin by selflaai: poging %1$s</string>
     <string name="boot_log_waiting_wifi">Begin by selflaai: wag vir Wi-Fi</string>

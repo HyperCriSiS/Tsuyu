@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Folosește culorile sistemului</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Repornește Tsuyu automat dacă se blochează</string>
+    <string name="settings_restart_after_update">Repornește serviciul după actualizări</string>
+    <string name="settings_restart_after_update_summary">Repornește Tsuyu după o actualizare a aplicației dacă rula</string>
     <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Permite Tsuyu să repornească fără Wi-Fi. (Tsuyu trebuie să fi rulat o dată de la pornirea dispozitivului.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Portul TCP se închide imediat. Reactivarea modului TCP necesită Wi-Fi. Continui?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Asociat cu depanarea wireless</string>
     <string name="log_pairing_failed">Asocierea a eșuat: %1$s</string>
     <string name="log_app_updated">Tsuyu a fost actualizat la %1$s</string>
+    <string name="log_update_restart">Se repornește Tsuyu după actualizare</string>
     <string name="boot_log_boot">Dispozitivul a pornit</string>
     <string name="boot_log_attempt">Pornire la boot: încercarea %1$s</string>
     <string name="boot_log_waiting_wifi">Pornire la boot: se așteaptă Wi-Fi</string>
