@@ -298,6 +298,7 @@
     <string name="home_apps_paused">På pause</string>
     <string name="home_apps_resume">Genoptag</string>
     <string name="home_apps_allowed">Tilladt</string>
+    <string name="home_apps_allowed_until">Tilladt indtil %1$s</string>
     <string name="home_apps_wants_access">Ønsker adgang</string>
     <string name="activity_log_title">Aktivitet</string>
     <string name="activity_log_empty">Intet registreret endnu.</string>

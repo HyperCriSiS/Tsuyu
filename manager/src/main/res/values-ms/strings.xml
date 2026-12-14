@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Dijeda</string>
     <string name="home_apps_resume">Sambung semula</string>
     <string name="home_apps_allowed">Dibenarkan</string>
+    <string name="home_apps_allowed_until">Dibenarkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>
     <string name="activity_log_title">Aktiviti</string>
     <string name="activity_log_empty">Belum ada yang direkodkan.</string>

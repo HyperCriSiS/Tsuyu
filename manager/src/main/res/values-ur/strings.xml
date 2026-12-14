@@ -298,6 +298,7 @@
     <string name="home_apps_paused">موقوف ہے</string>
     <string name="home_apps_resume">دوبارہ شروع کریں</string>
     <string name="home_apps_allowed">اجازت یافتہ</string>
+    <string name="home_apps_allowed_until">%1$s تک اجازت یافتہ</string>
     <string name="home_apps_wants_access">رسائی چاہتی ہے</string>
     <string name="activity_log_title">سرگرمی</string>
     <string name="activity_log_empty">ابھی تک کچھ ریکارڈ نہیں ہوا۔</string>

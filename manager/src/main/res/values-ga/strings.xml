@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Ar sos</string>
     <string name="home_apps_resume">Lean ar aghaidh</string>
     <string name="home_apps_allowed">Ceadaithe</string>
+    <string name="home_apps_allowed_until">Ceadaithe go dtí %1$s</string>
     <string name="home_apps_wants_access">Ag iarraidh rochtana</string>
     <string name="activity_log_title">Gníomhaíocht</string>
     <string name="activity_log_empty">Níor taifeadadh aon rud go fóill.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Wstrzymano</string>
     <string name="home_apps_resume">Wznów</string>
     <string name="home_apps_allowed">Dozwolone</string>
+    <string name="home_apps_allowed_until">Dozwolone do %1$s</string>
     <string name="home_apps_wants_access">Żąda dostępu</string>
     <string name="activity_log_title">Aktywność</string>
     <string name="activity_log_empty">Nic jeszcze nie zapisano.</string>

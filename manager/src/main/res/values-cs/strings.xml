@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Pozastaveno</string>
     <string name="home_apps_resume">Obnovit</string>
     <string name="home_apps_allowed">Povoleno</string>
+    <string name="home_apps_allowed_until">Povoleno do %1$s</string>
     <string name="home_apps_wants_access">Žádá o přístup</string>
     <string name="activity_log_title">Aktivita</string>
     <string name="activity_log_empty">Zatím nic nezaznamenáno.</string>

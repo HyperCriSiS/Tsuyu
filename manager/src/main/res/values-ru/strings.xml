@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Приостановлено</string>
     <string name="home_apps_resume">Возобновить</string>
     <string name="home_apps_allowed">Разрешено</string>
+    <string name="home_apps_allowed_until">Разрешено до %1$s</string>
     <string name="home_apps_wants_access">Запрашивает доступ</string>
     <string name="activity_log_title">Активность</string>
     <string name="activity_log_empty">Пока ничего не записано.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">หยุดชั่วคราวอยู่</string>
     <string name="home_apps_resume">ใช้งานต่อ</string>
     <string name="home_apps_allowed">อนุญาตแล้ว</string>
+    <string name="home_apps_allowed_until">อนุญาตถึง %1$s</string>
     <string name="home_apps_wants_access">ขอเข้าถึง</string>
     <string name="activity_log_title">กิจกรรม</string>
     <string name="activity_log_empty">ยังไม่มีการบันทึก</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">På pause</string>
     <string name="home_apps_resume">Gjenoppta</string>
     <string name="home_apps_allowed">Tillatt</string>
+    <string name="home_apps_allowed_until">Tillatt til %1$s</string>
     <string name="home_apps_wants_access">Ber om tilgang</string>
     <string name="activity_log_title">Aktivitet</string>
     <string name="activity_log_empty">Ingenting er registrert ennå.</string>

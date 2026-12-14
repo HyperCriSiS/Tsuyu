@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Түр зогсоосон</string>
     <string name="home_apps_resume">Үргэлжлүүлэх</string>
     <string name="home_apps_allowed">Зөвшөөрсөн</string>
+    <string name="home_apps_allowed_until">%1$s хүртэл зөвшөөрсөн</string>
     <string name="home_apps_wants_access">Хандалт хүсэж байна</string>
     <string name="activity_log_title">Үйл ажиллагаа</string>
     <string name="activity_log_empty">Одоогоор юу ч бүртгэгдээгүй.</string>

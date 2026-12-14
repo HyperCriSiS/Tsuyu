@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Pauzearre</string>
     <string name="home_apps_resume">Ferfetsje</string>
     <string name="home_apps_allowed">Tastien</string>
+    <string name="home_apps_allowed_until">Tastien oant %1$s</string>
     <string name="home_apps_wants_access">Wol tagong</string>
     <string name="activity_log_title">Aktiviteit</string>
     <string name="activity_log_empty">Noch neat opnommen.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Întrerupt</string>
     <string name="home_apps_resume">Reia</string>
     <string name="home_apps_allowed">Permisă</string>
+    <string name="home_apps_allowed_until">Permisă până la %1$s</string>
     <string name="home_apps_wants_access">Solicită acces</string>
     <string name="activity_log_title">Activitate</string>
     <string name="activity_log_empty">Încă nu s-a înregistrat nimic.</string>

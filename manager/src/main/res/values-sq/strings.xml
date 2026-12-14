@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Në pauzë</string>
     <string name="home_apps_resume">Vazhdo</string>
     <string name="home_apps_allowed">Të lejuara</string>
+    <string name="home_apps_allowed_until">Të lejuara deri në %1$s</string>
     <string name="home_apps_wants_access">Kërkon qasje</string>
     <string name="activity_log_title">Veprimtaria</string>
     <string name="activity_log_empty">Ende nuk është regjistruar asgjë.</string>

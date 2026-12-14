@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Duraklatıldı</string>
     <string name="home_apps_resume">Devam ettir</string>
     <string name="home_apps_allowed">İzin verildi</string>
+    <string name="home_apps_allowed_until">%1$s saatine kadar izin verildi</string>
     <string name="home_apps_wants_access">Erişim istiyor</string>
     <string name="activity_log_title">Etkinlik</string>
     <string name="activity_log_empty">Henüz bir şey kaydedilmedi.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Szüneteltetve</string>
     <string name="home_apps_resume">Folytatás</string>
     <string name="home_apps_allowed">Engedélyezve</string>
+    <string name="home_apps_allowed_until">Engedélyezve eddig: %1$s</string>
     <string name="home_apps_wants_access">Hozzáférést kér</string>
     <string name="activity_log_title">Tevékenység</string>
     <string name="activity_log_empty">Még nincs rögzített esemény.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Σε παύση</string>
     <string name="home_apps_resume">Συνέχιση</string>
     <string name="home_apps_allowed">Επιτρέπεται</string>
+    <string name="home_apps_allowed_until">Επιτρέπεται έως %1$s</string>
     <string name="home_apps_wants_access">Ζητά πρόσβαση</string>
     <string name="activity_log_title">Δραστηριότητα</string>
     <string name="activity_log_empty">Δεν έχει καταγραφεί τίποτα ακόμη.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Yeḥbes</string>
     <string name="home_apps_resume">Kemmel</string>
     <string name="home_apps_allowed">Yettwasireg</string>
+    <string name="home_apps_allowed_until">Yettwasireg alamma d %1$s</string>
     <string name="home_apps_wants_access">Yebɣa anekcum</string>
     <string name="activity_log_title">Armud</string>
     <string name="activity_log_empty">Ulac ayen yettwaklen ar tura.</string>

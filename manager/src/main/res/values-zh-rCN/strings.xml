@@ -298,6 +298,7 @@
     <string name="home_apps_paused">已暂停</string>
     <string name="home_apps_resume">恢复</string>
     <string name="home_apps_allowed">已允许</string>
+    <string name="home_apps_allowed_until">已允许至 %1$s</string>
     <string name="home_apps_wants_access">请求访问</string>
     <string name="activity_log_title">活动</string>
     <string name="activity_log_empty">暂无记录。</string>

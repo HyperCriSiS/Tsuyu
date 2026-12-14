@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Призупинено</string>
     <string name="home_apps_resume">Відновити</string>
     <string name="home_apps_allowed">Дозволено</string>
+    <string name="home_apps_allowed_until">Дозволено до %1$s</string>
     <string name="home_apps_wants_access">Запитує доступ</string>
     <string name="activity_log_title">Активність</string>
     <string name="activity_log_empty">Поки нічого не записано.</string>

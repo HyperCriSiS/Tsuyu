@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Đã tạm dừng</string>
     <string name="home_apps_resume">Tiếp tục</string>
     <string name="home_apps_allowed">Đã cho phép</string>
+    <string name="home_apps_allowed_until">Đã cho phép đến %1$s</string>
     <string name="home_apps_wants_access">Yêu cầu truy cập</string>
     <string name="activity_log_title">Hoạt động</string>
     <string name="activity_log_empty">Chưa ghi nhận gì.</string>

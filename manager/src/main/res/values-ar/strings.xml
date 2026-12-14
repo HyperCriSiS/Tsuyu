@@ -298,6 +298,7 @@
     <string name="home_apps_paused">متوقف مؤقتًا</string>
     <string name="home_apps_resume">استئناف</string>
     <string name="home_apps_allowed">مسموح</string>
+    <string name="home_apps_allowed_until">مسموح حتى %1$s</string>
     <string name="home_apps_wants_access">يطلب الوصول</string>
     <string name="activity_log_title">النشاط</string>
     <string name="activity_log_empty">لم يتم تسجيل أي شيء بعد.</string>

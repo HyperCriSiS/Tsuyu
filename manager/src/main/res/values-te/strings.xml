@@ -298,6 +298,7 @@
     <string name="home_apps_paused">పాజ్ చేయబడింది</string>
     <string name="home_apps_resume">కొనసాగించు</string>
     <string name="home_apps_allowed">అనుమతించినవి</string>
+    <string name="home_apps_allowed_until">%1$s వరకు అనుమతించినవి</string>
     <string name="home_apps_wants_access">యాక్సెస్ కోరుతున్నవి</string>
     <string name="activity_log_title">కార్యకలాపం</string>
     <string name="activity_log_empty">ఇంకా ఏమీ రికార్డ్ కాలేదు.</string>

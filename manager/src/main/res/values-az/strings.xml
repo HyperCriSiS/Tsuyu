@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Dayandırılıb</string>
     <string name="home_apps_resume">Davam et</string>
     <string name="home_apps_allowed">İcazəli</string>
+    <string name="home_apps_allowed_until">%1$s vaxtınadək icazəli</string>
     <string name="home_apps_wants_access">Giriş istəyir</string>
     <string name="activity_log_title">Fəaliyyət</string>
     <string name="activity_log_empty">Hələ heç nə qeydə alınmayıb.</string>

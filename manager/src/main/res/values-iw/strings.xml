@@ -298,6 +298,7 @@
     <string name="home_apps_paused">מושהה</string>
     <string name="home_apps_resume">המשך</string>
     <string name="home_apps_allowed">מורשות</string>
+    <string name="home_apps_allowed_until">מורשות עד %1$s</string>
     <string name="home_apps_wants_access">מבקשות גישה</string>
     <string name="activity_log_title">פעילות</string>
     <string name="activity_log_empty">עדיין לא נרשם דבר.</string>

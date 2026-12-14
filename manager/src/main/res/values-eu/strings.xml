@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Pausatuta</string>
     <string name="home_apps_resume">Berrekin</string>
     <string name="home_apps_allowed">Baimenduta</string>
+    <string name="home_apps_allowed_until">%1$s arte baimenduta</string>
     <string name="home_apps_wants_access">Sarbidea eskatzen du</string>
     <string name="activity_log_title">Jarduera</string>
     <string name="activity_log_empty">Ez da ezer erregistratu oraindik.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Onderbreek</string>
     <string name="home_apps_resume">Hervat</string>
     <string name="home_apps_allowed">Toegelaat</string>
+    <string name="home_apps_allowed_until">Toegelaat tot %1$s</string>
     <string name="home_apps_wants_access">Wil toegang hê</string>
     <string name="activity_log_title">Aktiwiteit</string>
     <string name="activity_log_empty">Nog niks opgeteken nie.</string>

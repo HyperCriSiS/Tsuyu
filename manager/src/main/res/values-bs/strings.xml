@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Pauzirano</string>
     <string name="home_apps_resume">Nastavi</string>
     <string name="home_apps_allowed">Dozvoljeno</string>
+    <string name="home_apps_allowed_until">Dozvoljeno do %1$s</string>
     <string name="home_apps_wants_access">Traži pristup</string>
     <string name="activity_log_title">Aktivnost</string>
     <string name="activity_log_empty">Još ništa nije zabilježeno.</string>

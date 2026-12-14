@@ -334,6 +334,13 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         LOGGER.i("dispatchPermissionConfirmationResult: uid=%d, pid=%d, requestCode=%d, allowed=%s, onetime=%s",
                 requestUid, requestPid, requestCode, Boolean.toString(allowed), Boolean.toString(onetime));
 
+        if (timed) {
+            // Before the records are read, so that a client that attaches meanwhile is not missed.
+            clientManager.timedGrants.put(requestUid, SystemClock.elapsedRealtime() + expiresIn);
+            mainHandler.removeCallbacks(timedGrantsCheck);
+            mainHandler.post(timedGrantsCheck);
+        }
+
         List<ClientRecord> records = clientManager.findClients(requestUid);
         List<String> packages = new ArrayList<>();
         if (records.isEmpty()) {
@@ -352,11 +359,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     record.dispatchRequestPermissionResult(requestCode, allowed);
                 }
             }
-        }
-
-        if (timed) {
-            clientManager.timedGrants.put(requestUid, SystemClock.elapsedRealtime() + expiresIn);
-            mainHandler.postDelayed(() -> expireTimedGrant(requestUid), expiresIn);
         }
 
         if (!onetime) {
@@ -383,6 +385,22 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
+    /** Ends the timed grants that are over and runs again while there are any. */
+    private final Runnable timedGrantsCheck = new Runnable() {
+
+        @Override
+        public void run() {
+            long now = SystemClock.elapsedRealtime();
+            for (int uid : clientManager.timedGrants.due(now)) {
+                expireTimedGrant(uid);
+            }
+            long delay = clientManager.timedGrants.nextCheckDelay(now);
+            if (delay >= 0) {
+                mainHandler.postDelayed(this, delay);
+            }
+        }
+    };
+
     /**
      * Takes the access back once the timed grant of the UID is over. Runs from the timer and before every
      * transaction of the UID, since the timer does not count the time the device sleeps.
@@ -396,10 +414,16 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             return;
         }
         LOGGER.i("the timed grant for uid %d is over", uid);
-        for (ClientRecord record : clientManager.findClients(uid)) {
-            record.allowed = false;
+        // The lock attachApplication holds while it adds a client, so none keeps the grant it just read.
+        synchronized (this) {
+            for (ClientRecord record : clientManager.findClients(uid)) {
+                record.allowed = false;
+            }
         }
+        // Also ends the remote processes and user services the app started, as a revoke does.
+        int userId = UserHandleCompat.getUserId(uid);
         for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
+            ActivityManagerApis.forceStopPackageNoThrow(packageName, userId);
             onPermissionRevoked(packageName);
         }
     }
@@ -436,7 +460,11 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             LOGGER.w("updateFlagsForUid is allowed to be called only from the manager");
             return 0;
         }
-        return getFlagsForUidInternal(uid, mask, true);
+        int flags = getFlagsForUidInternal(uid, mask, true);
+        if ((mask & ServerConstants.FLAG_TIMED) != 0) {
+            flags |= TimedGrants.flags(clientManager.timedGrants.remaining(uid, SystemClock.elapsedRealtime()));
+        }
+        return flags;
     }
 
     @Override

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">বিরত আছে</string>
     <string name="home_apps_resume">আবার চালু করুন</string>
     <string name="home_apps_allowed">অনুমোদিত</string>
+    <string name="home_apps_allowed_until">%1$s পর্যন্ত অনুমোদিত</string>
     <string name="home_apps_wants_access">অ্যাক্সেস চায়</string>
     <string name="activity_log_title">কার্যকলাপ</string>
     <string name="activity_log_empty">এখনো কিছু রেকর্ড হয়নি।</string>

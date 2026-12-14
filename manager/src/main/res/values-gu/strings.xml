@@ -298,6 +298,7 @@
     <string name="home_apps_paused">થોભાવેલ</string>
     <string name="home_apps_resume">ફરી શરૂ કરો</string>
     <string name="home_apps_allowed">મંજૂર</string>
+    <string name="home_apps_allowed_until">%1$s સુધી મંજૂર</string>
     <string name="home_apps_wants_access">ઍક્સેસ માગે છે</string>
     <string name="activity_log_title">પ્રવૃત્તિ</string>
     <string name="activity_log_empty">હજી કંઈ નોંધાયું નથી.</string>

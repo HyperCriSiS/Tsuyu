@@ -71,6 +71,13 @@ object AuthorizationManager {
         }
     }
 
+    /** Milliseconds a timed grant of the UID still lasts, 0 if it has none. */
+    fun timedRemaining(uid: Int): Long {
+        if (Shizuku.isPreV11()) return 0
+        val flags = Shizuku.getFlagsForUid(uid, ServerConstants.FLAG_TIMED)
+        return if (flags and ServerConstants.FLAG_TIMED == 0) 0 else (flags ushr ServerConstants.TIMED_SECONDS_SHIFT) * 1000L
+    }
+
     fun grant(packageName: String, uid: Int) {
         if (Shizuku.isPreV11()) {
             ShizukuSystemApis.grantRuntimePermission(packageName, Manifest.permission.API_V23, uid / 100000)

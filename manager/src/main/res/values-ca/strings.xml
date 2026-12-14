@@ -298,6 +298,7 @@
     <string name="home_apps_paused">En pausa</string>
     <string name="home_apps_resume">Reprèn</string>
     <string name="home_apps_allowed">Permeses</string>
+    <string name="home_apps_allowed_until">Permeses fins a %1$s</string>
     <string name="home_apps_wants_access">Volen accés</string>
     <string name="activity_log_title">Activitat</string>
     <string name="activity_log_empty">Encara no s\'ha registrat res.</string>

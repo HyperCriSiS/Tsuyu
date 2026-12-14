@@ -298,6 +298,7 @@
     <string name="home_apps_paused">ਰੋਕਿਆ ਹੋਇਆ</string>
     <string name="home_apps_resume">ਮੁੜ ਚਾਲੂ ਕਰੋ</string>
     <string name="home_apps_allowed">ਇਜਾਜ਼ਤ ਹੈ</string>
+    <string name="home_apps_allowed_until">%1$s ਤੱਕ ਇਜਾਜ਼ਤ ਹੈ</string>
     <string name="home_apps_wants_access">ਪਹੁੰਚ ਮੰਗ ਰਹੀ ਹੈ</string>
     <string name="activity_log_title">ਸਰਗਰਮੀ</string>
     <string name="activity_log_empty">ਹਾਲੇ ਕੁਝ ਰਿਕਾਰਡ ਨਹੀਂ ਹੋਇਆ।</string>

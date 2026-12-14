@@ -298,6 +298,7 @@
     <string name="home_apps_paused">موقتاً متوقف شده</string>
     <string name="home_apps_resume">ازسرگیری</string>
     <string name="home_apps_allowed">مجاز</string>
+    <string name="home_apps_allowed_until">مجاز تا %1$s</string>
     <string name="home_apps_wants_access">درخواست دسترسی</string>
     <string name="activity_log_title">فعالیت</string>
     <string name="activity_log_empty">هنوز چیزی ثبت نشده است.</string>

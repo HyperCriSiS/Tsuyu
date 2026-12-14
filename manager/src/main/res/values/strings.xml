@@ -364,6 +364,7 @@
     <string name="home_apps_paused">Paused</string>
     <string name="home_apps_resume">Resume</string>
     <string name="home_apps_allowed">Allowed</string>
+    <string name="home_apps_allowed_until">Allowed until %1$s</string>
     <string name="home_apps_wants_access">Wants access</string>
     <string name="activity_log_title">Activity</string>
     <string name="activity_log_empty">Nothing recorded yet.</string>

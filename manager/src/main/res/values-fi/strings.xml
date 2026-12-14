@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Keskeytetty</string>
     <string name="home_apps_resume">Jatka</string>
     <string name="home_apps_allowed">Sallitut</string>
+    <string name="home_apps_allowed_until">Sallitut %1$s asti</string>
     <string name="home_apps_wants_access">Pyytää käyttöoikeutta</string>
     <string name="activity_log_title">Toiminta</string>
     <string name="activity_log_empty">Mitään ei ole vielä tallennettu.</string>

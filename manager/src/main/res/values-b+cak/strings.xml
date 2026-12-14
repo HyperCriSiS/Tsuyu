@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Q\'aton</string>
     <string name="home_apps_resume">Titikïr chik</string>
     <string name="home_apps_allowed">K\'o b\'ey chike</string>
+    <string name="home_apps_allowed_until">K\'o b\'ey chike k\'a %1$s</string>
     <string name="home_apps_wants_access">Nrajo\' nok</string>
     <string name="activity_log_title">B\'anoj</string>
     <string name="activity_log_empty">Majun xtz\'ib\'äx chik.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">Pausad</string>
     <string name="home_apps_resume">Återuppta</string>
     <string name="home_apps_allowed">Tillåtna</string>
+    <string name="home_apps_allowed_until">Tillåtna till %1$s</string>
     <string name="home_apps_wants_access">Vill ha åtkomst</string>
     <string name="activity_log_title">Aktivitet</string>
     <string name="activity_log_empty">Inget har registrerats ännu.</string>

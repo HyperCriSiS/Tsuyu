@@ -298,6 +298,7 @@
     <string name="home_apps_paused">En pause</string>
     <string name="home_apps_resume">Reprendre</string>
     <string name="home_apps_allowed">Autorisées</string>
+    <string name="home_apps_allowed_until">Autorisées jusqu\'à %1$s</string>
     <string name="home_apps_wants_access">Demandent l\'accès</string>
     <string name="activity_log_title">Activité</string>
     <string name="activity_log_empty">Rien n\'a encore été enregistré.</string>

@@ -298,6 +298,7 @@
     <string name="home_apps_paused">一時停止中</string>
     <string name="home_apps_resume">再開</string>
     <string name="home_apps_allowed">許可済み</string>
+    <string name="home_apps_allowed_until">%1$s まで許可</string>
     <string name="home_apps_wants_access">アクセスをリクエスト中</string>
     <string name="activity_log_title">アクティビティ</string>
     <string name="activity_log_empty">まだ記録がありません。</string>
