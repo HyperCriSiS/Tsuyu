@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Samodejno znova zaženi Tsuyu po sesutju</string>
     <string name="settings_restart_after_update">Znova zaženi storitev po posodobitvah</string>
     <string name="settings_restart_after_update_summary">Znova zaženi Tsuyu po posodobitvi aplikacije, če se je izvajala</string>
+    <string name="settings_liveness_probe">Preverjaj, ali se Tsuyu odziva</string>
+    <string name="settings_liveness_probe_summary">Znova zaženi Tsuyu, ko se neha odzivati</string>
+    <string name="log_unresponsive">Tsuyu se je nehala odzivati</string>
     <string name="settings_idle_stop">Ustavi, ko nobena aplikacija ne uporablja Tsuyu</string>
     <string name="idle_stop_15m">Po 15 minutah</string>
     <string name="idle_stop_1h">Po 1 uri</string>

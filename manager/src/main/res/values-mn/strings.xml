@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Tsuyu гэнэт зогсвол автоматаар дахин эхлүүлэх</string>
     <string name="settings_restart_after_update">Шинэчлэлтийн дараа үйлчилгээг дахин эхлүүлэх</string>
     <string name="settings_restart_after_update_summary">Tsuyu ажиллаж байсан бол апп шинэчлэгдсэний дараа дахин эхлүүлэх</string>
+    <string name="settings_liveness_probe">Tsuyu хариу өгч байгаа эсэхийг шалгах</string>
+    <string name="settings_liveness_probe_summary">Tsuyu хариу өгөхөө болих үед дахин эхлүүлэх</string>
+    <string name="log_unresponsive">Tsuyu хариу өгөхөө больсон</string>
     <string name="settings_idle_stop">Ямар ч апп Tsuyu-г ашиглахгүй үед зогсоох</string>
     <string name="idle_stop_15m">15 минутын дараа</string>
     <string name="idle_stop_1h">1 цагийн дараа</string>

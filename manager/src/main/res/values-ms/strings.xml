@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Mulakan semula Tsuyu secara automatik jika ia ranap</string>
     <string name="settings_restart_after_update">Mulakan semula perkhidmatan selepas kemas kini</string>
     <string name="settings_restart_after_update_summary">Mulakan semula Tsuyu selepas kemas kini apl jika ia sedang berjalan</string>
+    <string name="settings_liveness_probe">Semak bahawa Tsuyu bertindak balas</string>
+    <string name="settings_liveness_probe_summary">Mulakan semula Tsuyu apabila ia berhenti bertindak balas</string>
+    <string name="log_unresponsive">Tsuyu berhenti bertindak balas</string>
     <string name="settings_idle_stop">Hentikan apabila tiada apl menggunakan Tsuyu</string>
     <string name="idle_stop_15m">Selepas 15 minit</string>
     <string name="idle_stop_1h">Selepas 1 jam</string>

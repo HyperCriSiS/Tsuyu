@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se kaatuu</string>
     <string name="settings_restart_after_update">Käynnistä palvelu uudelleen päivitysten jälkeen</string>
     <string name="settings_restart_after_update_summary">Käynnistä Tsuyu uudelleen sovelluspäivityksen jälkeen, jos se oli käynnissä</string>
+    <string name="settings_liveness_probe">Tarkista, että Tsuyu vastaa</string>
+    <string name="settings_liveness_probe_summary">Käynnistä Tsuyu uudelleen, kun se lakkaa vastaamasta</string>
+    <string name="log_unresponsive">Tsuyu lakkasi vastaamasta</string>
     <string name="settings_idle_stop">Pysäytä, kun mikään sovellus ei käytä Tsuyua</string>
     <string name="idle_stop_15m">15 minuutin kuluttua</string>
     <string name="idle_stop_1h">1 tunnin kuluttua</string>

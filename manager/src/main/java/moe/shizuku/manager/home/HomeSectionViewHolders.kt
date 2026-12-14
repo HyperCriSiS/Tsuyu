@@ -256,6 +256,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                     if (e.detail.isEmpty()) context.getString(R.string.boot_log_started)
                     else context.getString(R.string.log_service_started_via, e.detail)
                 ActivityLog.Event.WATCHDOG_RESTART -> context.getString(R.string.log_watchdog_restart)
+                ActivityLog.Event.UNRESPONSIVE -> context.getString(R.string.log_unresponsive)
                 ActivityLog.Event.PAIRED -> context.getString(R.string.log_paired)
                 ActivityLog.Event.PAIRING_FAILED -> context.getString(R.string.log_pairing_failed, e.detail)
                 ActivityLog.Event.APP_UPDATED -> context.getString(R.string.log_app_updated, e.detail)
@@ -276,7 +277,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
             val mark = when (e.event) {
                 ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED,
                 ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
-                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.PAIRING_FAILED,
+                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE, ActivityLog.Event.PAIRING_FAILED,
                 ActivityLog.Event.UPDATE_FAILED -> Mark.WARN
                 else -> Mark.NONE
             }

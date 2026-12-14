@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Redémarrer automatiquement Tsuyu en cas de plantage</string>
     <string name="settings_restart_after_update">Redémarrer le service après les mises à jour</string>
     <string name="settings_restart_after_update_summary">Redémarrer Tsuyu après une mise à jour de l\'application s\'il était en cours d\'exécution</string>
+    <string name="settings_liveness_probe">Vérifier que Tsuyu répond</string>
+    <string name="settings_liveness_probe_summary">Redémarrer Tsuyu quand il ne répond plus</string>
+    <string name="log_unresponsive">Tsuyu ne répond plus</string>
     <string name="settings_idle_stop">Arrêter quand aucune application n\'utilise Tsuyu</string>
     <string name="idle_stop_15m">Après 15 minutes</string>
     <string name="idle_stop_1h">Après 1 heure</string>

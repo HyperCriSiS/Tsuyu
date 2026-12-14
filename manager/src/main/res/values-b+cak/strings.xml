@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Takirisaj chik Tsuyu rakän we nik\'ayew</string>
     <string name="settings_restart_after_update">Takirisaj chik ri samaj chi rij ri k\'ak\'arisanïk</string>
     <string name="settings_restart_after_update_summary">Takirisaj chik Tsuyu chi rij ri ruk\'ak\'arisaxik ri chokoy we nisamäj</string>
+    <string name="settings_liveness_probe">Tinik\'öx we nisamäj Tsuyu</string>
+    <string name="settings_liveness_probe_summary">Takirisaj chik Tsuyu we man nisamäj ta chik</string>
+    <string name="log_unresponsive">Tsuyu man nisamäj ta chik</string>
     <string name="settings_idle_stop">Tiq\'at toq majun chokoy nrokisaj Tsuyu</string>
     <string name="idle_stop_15m">Chi rij 15 ch\'utiramaj</string>
     <string name="idle_stop_1h">Chi rij 1 ramaj</string>

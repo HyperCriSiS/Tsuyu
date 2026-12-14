@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">הפעלה מחדש אוטומטית של Tsuyu אם הוא קורס</string>
     <string name="settings_restart_after_update">הפעלה מחדש של השירות לאחר עדכונים</string>
     <string name="settings_restart_after_update_summary">הפעלה מחדש של Tsuyu לאחר עדכון האפליקציה, אם הוא פעל</string>
+    <string name="settings_liveness_probe">בדיקה ש-Tsuyu מגיב</string>
+    <string name="settings_liveness_probe_summary">הפעלה מחדש של Tsuyu כשהוא מפסיק להגיב</string>
+    <string name="log_unresponsive">Tsuyu הפסיק להגיב</string>
     <string name="settings_idle_stop">עצירה כשאף אפליקציה לא משתמשת ב-Tsuyu</string>
     <string name="idle_stop_15m">אחרי 15 דקות</string>
     <string name="idle_stop_1h">אחרי שעה אחת</string>

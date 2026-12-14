@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Tự động khởi động lại Tsuyu nếu bị lỗi</string>
     <string name="settings_restart_after_update">Khởi động lại dịch vụ sau khi cập nhật</string>
     <string name="settings_restart_after_update_summary">Khởi động lại Tsuyu sau khi cập nhật ứng dụng nếu đang chạy</string>
+    <string name="settings_liveness_probe">Kiểm tra xem Tsuyu có phản hồi không</string>
+    <string name="settings_liveness_probe_summary">Khởi động lại Tsuyu khi ngừng phản hồi</string>
+    <string name="log_unresponsive">Tsuyu ngừng phản hồi</string>
     <string name="settings_idle_stop">Dừng khi không có ứng dụng nào dùng Tsuyu</string>
     <string name="idle_stop_15m">Sau 15 phút</string>
     <string name="idle_stop_1h">Sau 1 giờ</string>

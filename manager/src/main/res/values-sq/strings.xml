@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Rinise automatikisht Tsuyu nëse ndërpritet</string>
     <string name="settings_restart_after_update">Rinise shërbimin pas përditësimeve</string>
     <string name="settings_restart_after_update_summary">Rinise Tsuyu pas një përditësimi të aplikacionit nëse ishte në punë</string>
+    <string name="settings_liveness_probe">Kontrollo që Tsuyu përgjigjet</string>
+    <string name="settings_liveness_probe_summary">Rinise Tsuyu kur nuk përgjigjet më</string>
+    <string name="log_unresponsive">Tsuyu nuk përgjigjet më</string>
     <string name="settings_idle_stop">Ndalo kur asnjë aplikacion nuk e përdor Tsuyu</string>
     <string name="idle_stop_15m">Pas 15 minutash</string>
     <string name="idle_stop_1h">Pas 1 ore</string>

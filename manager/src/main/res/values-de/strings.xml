@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Tsuyu nach einem Absturz automatisch neu starten</string>
     <string name="settings_restart_after_update">Dienst nach Updates neu starten</string>
     <string name="settings_restart_after_update_summary">Tsuyu nach einem App-Update neu starten, wenn es lief</string>
+    <string name="settings_liveness_probe">Prüfen, ob Tsuyu reagiert</string>
+    <string name="settings_liveness_probe_summary">Tsuyu neu starten, wenn es nicht mehr reagiert</string>
+    <string name="log_unresponsive">Tsuyu reagiert nicht mehr</string>
     <string name="settings_idle_stop">Beenden, wenn keine App Tsuyu nutzt</string>
     <string name="idle_stop_15m">Nach 15 Minuten</string>
     <string name="idle_stop_1h">Nach 1 Stunde</string>

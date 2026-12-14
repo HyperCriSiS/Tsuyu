@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Genstart automatisk Tsuyu, hvis den går ned</string>
     <string name="settings_restart_after_update">Genstart tjenesten efter opdateringer</string>
     <string name="settings_restart_after_update_summary">Genstart Tsuyu efter en appopdatering, hvis den kørte</string>
+    <string name="settings_liveness_probe">Kontrollér, at Tsuyu svarer</string>
+    <string name="settings_liveness_probe_summary">Genstart Tsuyu, når den holder op med at svare</string>
+    <string name="log_unresponsive">Tsuyu holdt op med at svare</string>
     <string name="settings_idle_stop">Stop, når ingen app bruger Tsuyu</string>
     <string name="idle_stop_15m">Efter 15 minutter</string>
     <string name="idle_stop_1h">Efter 1 time</string>

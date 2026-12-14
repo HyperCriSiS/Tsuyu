@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Automatski ponovo pokreni Tsuyu ako se sruši</string>
     <string name="settings_restart_after_update">Ponovo pokreni uslugu nakon ažuriranja</string>
     <string name="settings_restart_after_update_summary">Ponovo pokreni Tsuyu nakon ažuriranja aplikacije ako je bio pokrenut</string>
+    <string name="settings_liveness_probe">Provjeravaj da li Tsuyu odgovara</string>
+    <string name="settings_liveness_probe_summary">Ponovo pokreni Tsuyu kada prestane odgovarati</string>
+    <string name="log_unresponsive">Tsuyu je prestao odgovarati</string>
     <string name="settings_idle_stop">Zaustavi kada nijedna aplikacija ne koristi Tsuyu</string>
     <string name="idle_stop_15m">Nakon 15 minuta</string>
     <string name="idle_stop_1h">Nakon 1 sata</string>

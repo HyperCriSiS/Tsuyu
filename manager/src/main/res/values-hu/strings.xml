@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">A Tsuyu automatikus újraindítása összeomlás után</string>
     <string name="settings_restart_after_update">Szolgáltatás újraindítása frissítések után</string>
     <string name="settings_restart_after_update_summary">A Tsuyu újraindítása alkalmazásfrissítés után, ha futott</string>
+    <string name="settings_liveness_probe">Annak ellenőrzése, hogy a Tsuyu válaszol-e</string>
+    <string name="settings_liveness_probe_summary">A Tsuyu újraindítása, ha nem válaszol</string>
+    <string name="log_unresponsive">A Tsuyu nem válaszol</string>
     <string name="settings_idle_stop">Leállítás, ha egy alkalmazás sem használja a Tsuyut</string>
     <string name="idle_stop_15m">15 perc után</string>
     <string name="idle_stop_1h">1 óra után</string>

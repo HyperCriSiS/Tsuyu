@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Автоматски рестартирај го Tsuyu ако падне</string>
     <string name="settings_restart_after_update">Рестартирај ја услугата по ажурирања</string>
     <string name="settings_restart_after_update_summary">Рестартирај го Tsuyu по ажурирање на апликацијата ако работел</string>
+    <string name="settings_liveness_probe">Проверувај дали Tsuyu одговара</string>
+    <string name="settings_liveness_probe_summary">Рестартирај го Tsuyu кога ќе престане да одговара</string>
+    <string name="log_unresponsive">Tsuyu престана да одговара</string>
     <string name="settings_idle_stop">Запри кога ниту една апликација не го користи Tsuyu</string>
     <string name="idle_stop_15m">По 15 минути</string>
     <string name="idle_stop_1h">По 1 час</string>

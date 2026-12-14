@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Tsuyu가 비정상 종료되면 자동으로 다시 시작</string>
     <string name="settings_restart_after_update">업데이트 후 서비스 다시 시작</string>
     <string name="settings_restart_after_update_summary">Tsuyu가 실행 중이었다면 앱 업데이트 후 다시 시작</string>
+    <string name="settings_liveness_probe">Tsuyu 응답 여부 확인</string>
+    <string name="settings_liveness_probe_summary">Tsuyu가 응답하지 않으면 다시 시작</string>
+    <string name="log_unresponsive">Tsuyu가 응답하지 않음</string>
     <string name="settings_idle_stop">Tsuyu를 사용하는 앱이 없으면 중지</string>
     <string name="idle_stop_15m">15분 후</string>
     <string name="idle_stop_1h">1시간 후</string>

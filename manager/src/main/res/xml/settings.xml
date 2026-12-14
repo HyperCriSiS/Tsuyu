@@ -36,6 +36,12 @@
 
         <SwitchPreferenceCompat
             android:dependency="watchdog"
+            android:key="liveness_probe"
+            android:summary="@string/settings_liveness_probe_summary"
+            android:title="@string/settings_liveness_probe" />
+
+        <SwitchPreferenceCompat
+            android:dependency="watchdog"
             android:key="start_on_app"
             android:summary="@string/settings_start_on_app_summary"
             android:title="@string/settings_start_on_app" />

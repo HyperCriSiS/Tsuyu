@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Tsuyu 崩溃后自动重新启动</string>
     <string name="settings_restart_after_update">更新后重新启动服务</string>
     <string name="settings_restart_after_update_summary">如果 Tsuyu 之前正在运行，则在应用更新后重新启动</string>
+    <string name="settings_liveness_probe">检查 Tsuyu 是否响应</string>
+    <string name="settings_liveness_probe_summary">Tsuyu 停止响应时重新启动</string>
+    <string name="log_unresponsive">Tsuyu 已停止响应</string>
     <string name="settings_idle_stop">没有应用使用 Tsuyu 时停止</string>
     <string name="idle_stop_15m">15 分钟后</string>
     <string name="idle_stop_1h">1 小时后</string>

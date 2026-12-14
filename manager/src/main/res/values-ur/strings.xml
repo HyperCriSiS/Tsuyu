@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">کریش ہونے پر Tsuyu کو خود بخود دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update">اپ ڈیٹس کے بعد سروس دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update_summary">اگر Tsuyu چل رہا تھا تو ایپ اپ ڈیٹ کے بعد اسے دوبارہ شروع کریں</string>
+    <string name="settings_liveness_probe">جانچیں کہ Tsuyu جواب دے رہا ہے</string>
+    <string name="settings_liveness_probe_summary">جب Tsuyu جواب دینا بند کر دے تو اسے دوبارہ شروع کریں</string>
+    <string name="log_unresponsive">Tsuyu نے جواب دینا بند کر دیا</string>
     <string name="settings_idle_stop">جب کوئی ایپ Tsuyu استعمال نہ کر رہی ہو تو روک دیں</string>
     <string name="idle_stop_15m">15 منٹ بعد</string>
     <string name="idle_stop_1h">1 گھنٹے بعد</string>

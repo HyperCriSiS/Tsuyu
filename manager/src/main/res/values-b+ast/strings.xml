@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Reaniciar Tsuyu automáticamente si falla</string>
     <string name="settings_restart_after_update">Reaniciar el serviciu tres los anovamientos</string>
     <string name="settings_restart_after_update_summary">Reaniciar Tsuyu tres un anovamientu de l\'aplicación si taba n\'execución</string>
+    <string name="settings_liveness_probe">Comprobar que Tsuyu respuende</string>
+    <string name="settings_liveness_probe_summary">Reaniciar Tsuyu cuando dexe de responder</string>
+    <string name="log_unresponsive">Tsuyu dexó de responder</string>
     <string name="settings_idle_stop">Parar cuando nenguna aplicación use Tsuyu</string>
     <string name="idle_stop_15m">Dempués de 15 minutos</string>
     <string name="idle_stop_1h">Dempués d\'1 hora</string>

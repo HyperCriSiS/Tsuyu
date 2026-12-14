@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Tsuyu çökəndə avtomatik yenidən başlat</string>
     <string name="settings_restart_after_update">Yeniləmələrdən sonra xidməti yenidən başlat</string>
     <string name="settings_restart_after_update_summary">Tsuyu işləyirdisə, tətbiq yeniləndikdən sonra yenidən başlat</string>
+    <string name="settings_liveness_probe">Tsuyu-nun cavab verdiyini yoxla</string>
+    <string name="settings_liveness_probe_summary">Tsuyu cavab vermədikdə yenidən başlat</string>
+    <string name="log_unresponsive">Tsuyu cavab vermir</string>
     <string name="settings_idle_stop">Heç bir tətbiq Tsuyu-dan istifadə etmədikdə dayandır</string>
     <string name="idle_stop_15m">15 dəqiqədən sonra</string>
     <string name="idle_stop_1h">1 saatdan sonra</string>

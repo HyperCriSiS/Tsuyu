@@ -126,6 +126,9 @@
     <string name="settings_watchdog_summary">Herbegin Tsuyu outomaties as dit omval</string>
     <string name="settings_restart_after_update">Herbegin diens ná opdaterings</string>
     <string name="settings_restart_after_update_summary">Herbegin Tsuyu ná \'n programopdatering as dit geloop het</string>
+    <string name="settings_liveness_probe">Kontroleer of Tsuyu reageer</string>
+    <string name="settings_liveness_probe_summary">Herbegin Tsuyu wanneer dit ophou reageer</string>
+    <string name="log_unresponsive">Tsuyu het opgehou reageer</string>
     <string name="settings_idle_stop">Stop wanneer geen program Tsuyu gebruik nie</string>
     <string name="idle_stop_15m">Ná 15 minute</string>
     <string name="idle_stop_1h">Ná 1 uur</string>
