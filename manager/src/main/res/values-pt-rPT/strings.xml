@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Reiniciar o Tsuyu automaticamente se ele falhar</string>
     <string name="settings_restart_after_update">Reiniciar o serviço após atualizações</string>
     <string name="settings_restart_after_update_summary">Reiniciar o Tsuyu após uma atualização da app se estava em execução</string>
+    <string name="settings_idle_stop">Parar quando nenhuma app utilizar o Tsuyu</string>
+    <string name="idle_stop_15m">Após 15 minutos</string>
+    <string name="idle_stop_1h">Após 1 hora</string>
+    <string name="idle_stop_4h">Após 4 horas</string>
+    <string name="log_idle_stop">Parado após um período de inatividade</string>
     <string name="settings_remind_after_boot">Lembrar de iniciar após reiniciar o dispositivo</string>
     <string name="home_automation_allow_intents">Permitir intents de iniciar e parar</string>
     <string name="settings_tcp_mode">Modo TCP</string>

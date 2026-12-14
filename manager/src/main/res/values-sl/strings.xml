@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Samodejno znova zaženi Tsuyu po sesutju</string>
     <string name="settings_restart_after_update">Znova zaženi storitev po posodobitvah</string>
     <string name="settings_restart_after_update_summary">Znova zaženi Tsuyu po posodobitvi aplikacije, če se je izvajala</string>
+    <string name="settings_idle_stop">Ustavi, ko nobena aplikacija ne uporablja Tsuyu</string>
+    <string name="idle_stop_15m">Po 15 minutah</string>
+    <string name="idle_stop_1h">Po 1 uri</string>
+    <string name="idle_stop_4h">Po 4 urah</string>
+    <string name="log_idle_stop">Ustavljeno po nedejavnosti</string>
     <string name="settings_remind_after_boot">Opomni me na zagon po ponovnem zagonu naprave</string>
     <string name="home_automation_allow_intents">Dovoli intente za zagon in ustavitev</string>
     <string name="settings_tcp_mode">Način TCP</string>

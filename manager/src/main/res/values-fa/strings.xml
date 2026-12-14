@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">راه‌اندازی مجدد خودکار Tsuyu در صورت از کار افتادن</string>
     <string name="settings_restart_after_update">راه‌اندازی مجدد سرویس پس از به‌روزرسانی‌ها</string>
     <string name="settings_restart_after_update_summary">راه‌اندازی مجدد Tsuyu پس از به‌روزرسانی برنامه، اگر در حال اجرا بود</string>
+    <string name="settings_idle_stop">توقف هنگامی که هیچ برنامه‌ای از Tsuyu استفاده نمی‌کند</string>
+    <string name="idle_stop_15m">پس از ۱۵ دقیقه</string>
+    <string name="idle_stop_1h">پس از ۱ ساعت</string>
+    <string name="idle_stop_4h">پس از ۴ ساعت</string>
+    <string name="log_idle_stop">پس از بی‌کاری متوقف شد</string>
     <string name="settings_remind_after_boot">یادآوری شروع پس از راه‌اندازی مجدد</string>
     <string name="home_automation_allow_intents">اجازه به intentهای شروع و توقف</string>
     <string name="settings_tcp_mode">حالت TCP</string>

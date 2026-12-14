@@ -30,6 +30,8 @@ object ActivityLog {
     data class Entry(val time: Long, val event: Event, val detail: String)
 
     const val KEY_ENABLED = "activity_log"
+    /** Detail of [Event.SERVICE_STOPPED] when the server stopped itself after being idle. */
+    const val DETAIL_IDLE = "idle"
     private const val KEY = "activity_log_entries"
     private const val KEY_RUNNING = "activity_log_running"
     private const val KEY_ADB = "activity_log_adb"
@@ -77,7 +79,7 @@ object ActivityLog {
                 Event.SERVICE_CRASHED,
                 runCatching { DeathCause.now(ShizukuApplication.appContext, prefs.getBoolean(KEY_ADB, false)) }.getOrNull()?.name.orEmpty(),
             )
-            else -> add(Event.SERVICE_STOPPED)
+            else -> add(Event.SERVICE_STOPPED, if (ShizukuStateMachine.isIdleStop()) DETAIL_IDLE else "")
         }
         return true
     }

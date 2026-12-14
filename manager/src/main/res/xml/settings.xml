@@ -51,6 +51,14 @@
             android:summary="@string/settings_restart_after_update_summary"
             android:title="@string/settings_restart_after_update" />
 
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:entries="@array/idle_stop"
+            android:entryValues="@array/idle_stop_value"
+            android:key="idle_stop"
+            android:summary="%s"
+            android:title="@string/settings_idle_stop" />
+
         <SwitchPreferenceCompat
             android:key="tcp_mode"
             android:title="@string/settings_tcp_mode" 

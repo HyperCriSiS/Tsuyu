@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Starta om Tsuyu automatiskt om den kraschar</string>
     <string name="settings_restart_after_update">Starta om tjänsten efter uppdateringar</string>
     <string name="settings_restart_after_update_summary">Starta om Tsuyu efter en appuppdatering om den kördes</string>
+    <string name="settings_idle_stop">Stoppa när ingen app använder Tsuyu</string>
+    <string name="idle_stop_15m">Efter 15 minuter</string>
+    <string name="idle_stop_1h">Efter 1 timme</string>
+    <string name="idle_stop_4h">Efter 4 timmar</string>
+    <string name="log_idle_stop">Stoppades efter inaktivitet</string>
     <string name="settings_remind_after_boot">Påminn mig om att starta efter omstart</string>
     <string name="home_automation_allow_intents">Tillåt intents för start och stopp</string>
     <string name="settings_tcp_mode">TCP-läge</string>

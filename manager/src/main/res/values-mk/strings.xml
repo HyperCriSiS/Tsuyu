@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Автоматски рестартирај го Tsuyu ако падне</string>
     <string name="settings_restart_after_update">Рестартирај ја услугата по ажурирања</string>
     <string name="settings_restart_after_update_summary">Рестартирај го Tsuyu по ажурирање на апликацијата ако работел</string>
+    <string name="settings_idle_stop">Запри кога ниту една апликација не го користи Tsuyu</string>
+    <string name="idle_stop_15m">По 15 минути</string>
+    <string name="idle_stop_1h">По 1 час</string>
+    <string name="idle_stop_4h">По 4 часа</string>
+    <string name="log_idle_stop">Запрен по неактивност</string>
     <string name="settings_remind_after_boot">Потсети ме да стартувам по рестартирање</string>
     <string name="home_automation_allow_intents">Дозволи intents за стартување и запирање</string>
     <string name="settings_tcp_mode">TCP-режим</string>

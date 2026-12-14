@@ -69,4 +69,12 @@ public class ServerConstants {
     /** Names in the access log that are no system service. */
     public static final String ACCESS_SHELL = "shell";
     public static final String ACCESS_USER_SERVICE = "user_service";
+
+    /** From the manager of the main user, one-way: a long, the milliseconds without use after which the server stops itself, 0 for never. */
+    public static final int BINDER_TRANSACTION_setIdleTimeout = 10010;
+
+    /** Method the server calls on the provider of the manager right before it exits because it was idle. */
+    public static final String PROVIDER_METHOD_IDLE_STOP = "idleStop";
+    /** Boolean of that call: the server is in use again and does not exit after all. */
+    public static final String EXTRA_CANCELED = "canceled";
 }

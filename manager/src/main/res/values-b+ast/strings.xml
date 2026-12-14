@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Reaniciar Tsuyu automáticamente si falla</string>
     <string name="settings_restart_after_update">Reaniciar el serviciu tres los anovamientos</string>
     <string name="settings_restart_after_update_summary">Reaniciar Tsuyu tres un anovamientu de l\'aplicación si taba n\'execución</string>
+    <string name="settings_idle_stop">Parar cuando nenguna aplicación use Tsuyu</string>
+    <string name="idle_stop_15m">Dempués de 15 minutos</string>
+    <string name="idle_stop_1h">Dempués d\'1 hora</string>
+    <string name="idle_stop_4h">Dempués de 4 hores</string>
+    <string name="log_idle_stop">Paró tres un periodu d\'inactividá</string>
     <string name="settings_remind_after_boot">Recordame aniciar tres reaniciar el preséu</string>
     <string name="home_automation_allow_intents">Permitir los intents d\'aniciu y parada</string>
     <string name="settings_tcp_mode">Mou TCP</string>

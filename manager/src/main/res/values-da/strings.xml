@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Genstart automatisk Tsuyu, hvis den går ned</string>
     <string name="settings_restart_after_update">Genstart tjenesten efter opdateringer</string>
     <string name="settings_restart_after_update_summary">Genstart Tsuyu efter en appopdatering, hvis den kørte</string>
+    <string name="settings_idle_stop">Stop, når ingen app bruger Tsuyu</string>
+    <string name="idle_stop_15m">Efter 15 minutter</string>
+    <string name="idle_stop_1h">Efter 1 time</string>
+    <string name="idle_stop_4h">Efter 4 timer</string>
+    <string name="log_idle_stop">Stoppet efter inaktivitet</string>
     <string name="settings_remind_after_boot">Påmind mig om at starte efter genstart</string>
     <string name="home_automation_allow_intents">Tillad intents til start og stop</string>
     <string name="settings_tcp_mode">TCP-tilstand</string>

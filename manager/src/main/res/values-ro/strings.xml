@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Repornește Tsuyu automat dacă se blochează</string>
     <string name="settings_restart_after_update">Repornește serviciul după actualizări</string>
     <string name="settings_restart_after_update_summary">Repornește Tsuyu după o actualizare a aplicației dacă rula</string>
+    <string name="settings_idle_stop">Oprește când nicio aplicație nu folosește Tsuyu</string>
+    <string name="idle_stop_15m">După 15 minute</string>
+    <string name="idle_stop_1h">După 1 oră</string>
+    <string name="idle_stop_4h">După 4 ore</string>
+    <string name="log_idle_stop">Oprit după o perioadă de inactivitate</string>
     <string name="settings_remind_after_boot">Amintește-mi să pornesc după repornire</string>
     <string name="home_automation_allow_intents">Permite intențiile de pornire și oprire</string>
     <string name="settings_tcp_mode">Mod TCP</string>

@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Automaticky znova spustiť Tsuyu po páde</string>
     <string name="settings_restart_after_update">Znova spustiť službu po aktualizáciách</string>
     <string name="settings_restart_after_update_summary">Znova spustiť Tsuyu po aktualizácii aplikácie, ak bola spustená</string>
+    <string name="settings_idle_stop">Zastaviť, keď Tsuyu nepoužíva žiadna aplikácia</string>
+    <string name="idle_stop_15m">Po 15 minútach</string>
+    <string name="idle_stop_1h">Po 1 hodine</string>
+    <string name="idle_stop_4h">Po 4 hodinách</string>
+    <string name="log_idle_stop">Zastavené po nečinnosti</string>
     <string name="settings_remind_after_boot">Pripomenúť spustenie po reštarte zariadenia</string>
     <string name="home_automation_allow_intents">Povoliť intenty na spustenie a zastavenie</string>
     <string name="settings_tcp_mode">Režim TCP</string>

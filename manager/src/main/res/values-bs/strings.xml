@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Automatski ponovo pokreni Tsuyu ako se sruši</string>
     <string name="settings_restart_after_update">Ponovo pokreni uslugu nakon ažuriranja</string>
     <string name="settings_restart_after_update_summary">Ponovo pokreni Tsuyu nakon ažuriranja aplikacije ako je bio pokrenut</string>
+    <string name="settings_idle_stop">Zaustavi kada nijedna aplikacija ne koristi Tsuyu</string>
+    <string name="idle_stop_15m">Nakon 15 minuta</string>
+    <string name="idle_stop_1h">Nakon 1 sata</string>
+    <string name="idle_stop_4h">Nakon 4 sata</string>
+    <string name="log_idle_stop">Zaustavljen nakon neaktivnosti</string>
     <string name="settings_remind_after_boot">Podsjeti me na pokretanje nakon ponovnog pokretanja uređaja</string>
     <string name="home_automation_allow_intents">Dozvoli intente za pokretanje i zaustavljanje</string>
     <string name="settings_tcp_mode">TCP način rada</string>

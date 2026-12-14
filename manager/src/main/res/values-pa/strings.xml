@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Tsuyu ਕਰੈਸ਼ ਹੋਣ ਉੱਤੇ ਇਸਨੂੰ ਆਪਣੇ-ਆਪ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_restart_after_update">ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਸੇਵਾ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_restart_after_update_summary">ਜੇ Tsuyu ਚੱਲ ਰਿਹਾ ਸੀ ਤਾਂ ਐਪ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਇਸਨੂੰ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="settings_idle_stop">ਜਦੋਂ ਕੋਈ ਐਪ Tsuyu ਨਹੀਂ ਵਰਤ ਰਹੀ ਤਾਂ ਬੰਦ ਕਰੋ</string>
+    <string name="idle_stop_15m">15 ਮਿੰਟ ਬਾਅਦ</string>
+    <string name="idle_stop_1h">1 ਘੰਟੇ ਬਾਅਦ</string>
+    <string name="idle_stop_4h">4 ਘੰਟੇ ਬਾਅਦ</string>
+    <string name="log_idle_stop">ਵਿਹਲਾ ਰਹਿਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋਇਆ</string>
     <string name="settings_remind_after_boot">ਰੀਬੂਟ ਤੋਂ ਬਾਅਦ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਯਾਦ ਕਰਵਾਓ</string>
     <string name="home_automation_allow_intents">ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਕਰਨ ਵਾਲੇ Intents ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="settings_tcp_mode">TCP ਮੋਡ</string>

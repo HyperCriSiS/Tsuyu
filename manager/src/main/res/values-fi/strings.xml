@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se kaatuu</string>
     <string name="settings_restart_after_update">Käynnistä palvelu uudelleen päivitysten jälkeen</string>
     <string name="settings_restart_after_update_summary">Käynnistä Tsuyu uudelleen sovelluspäivityksen jälkeen, jos se oli käynnissä</string>
+    <string name="settings_idle_stop">Pysäytä, kun mikään sovellus ei käytä Tsuyua</string>
+    <string name="idle_stop_15m">15 minuutin kuluttua</string>
+    <string name="idle_stop_1h">1 tunnin kuluttua</string>
+    <string name="idle_stop_4h">4 tunnin kuluttua</string>
+    <string name="log_idle_stop">Pysäytetty käyttämättömyyden jälkeen</string>
     <string name="settings_remind_after_boot">Muistuta käynnistämisestä laitteen uudelleenkäynnistyksen jälkeen</string>
     <string name="home_automation_allow_intents">Salli käynnistys- ja pysäytysintentit</string>
     <string name="settings_tcp_mode">TCP-tila</string>

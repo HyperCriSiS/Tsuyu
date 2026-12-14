@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Start Tsuyu på nytt automatisk viss han krasjar</string>
     <string name="settings_restart_after_update">Start tenesta på nytt etter oppdateringar</string>
     <string name="settings_restart_after_update_summary">Start Tsuyu på nytt etter ei appoppdatering viss han køyrde</string>
+    <string name="settings_idle_stop">Stopp når ingen app brukar Tsuyu</string>
+    <string name="idle_stop_15m">Etter 15 minutt</string>
+    <string name="idle_stop_1h">Etter 1 time</string>
+    <string name="idle_stop_4h">Etter 4 timar</string>
+    <string name="log_idle_stop">Stoppa etter inaktivitet</string>
     <string name="settings_remind_after_boot">Minn meg på å starte etter omstart</string>
     <string name="home_automation_allow_intents">Tillat intents for start og stopp</string>
     <string name="settings_tcp_mode">TCP-modus</string>

@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Tsuyu po spadnjenju awtomatisce znowa startować</string>
     <string name="settings_restart_after_update">Słužbu po aktualizacijach znowa startować</string>
     <string name="settings_restart_after_update_summary">Tsuyu po aktualizaciji nałoženja znowa startować, jeli je běžał</string>
+    <string name="settings_idle_stop">Zastajić, hdyž žane nałoženje Tsuyu njewužiwa</string>
+    <string name="idle_stop_15m">Po 15 mjeńšinach</string>
+    <string name="idle_stop_1h">Po 1 hodźinje</string>
+    <string name="idle_stop_4h">Po 4 hodźinach</string>
+    <string name="log_idle_stop">Po njeaktiwnosći zastajene</string>
     <string name="settings_remind_after_boot">Po nowym startowanju na startowanje dopomnić</string>
     <string name="home_automation_allow_intents">Intenty za startowanje a zastajenje dowolić</string>
     <string name="settings_tcp_mode">Modus TCP</string>

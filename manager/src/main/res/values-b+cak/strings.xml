@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Takirisaj chik Tsuyu rakän we nik\'ayew</string>
     <string name="settings_restart_after_update">Takirisaj chik ri samaj chi rij ri k\'ak\'arisanïk</string>
     <string name="settings_restart_after_update_summary">Takirisaj chik Tsuyu chi rij ri ruk\'ak\'arisaxik ri chokoy we nisamäj</string>
+    <string name="settings_idle_stop">Tiq\'at toq majun chokoy nrokisaj Tsuyu</string>
+    <string name="idle_stop_15m">Chi rij 15 ch\'utiramaj</string>
+    <string name="idle_stop_1h">Chi rij 1 ramaj</string>
+    <string name="idle_stop_4h">Chi rij 4 ramaj</string>
+    <string name="log_idle_stop">Xk\'is ruma majun nokisäx ta</string>
     <string name="settings_remind_after_boot">Tanataj chwe richin ninkirisaj toq nitzij chik ri samajib\'äl</string>
     <string name="home_automation_allow_intents">Tiya\' q\'ij chi ke ri intents richin nikirisäx y nik\'is</string>
     <string name="settings_tcp_mode">Modo TCP</string>

@@ -126,6 +126,11 @@
     <string name="settings_watchdog_summary">Tsuyu 當機後自動重新啟動</string>
     <string name="settings_restart_after_update">更新後重新啟動服務</string>
     <string name="settings_restart_after_update_summary">如果 Tsuyu 先前正在執行，則在應用程式更新後重新啟動</string>
+    <string name="settings_idle_stop">沒有應用程式使用 Tsuyu 時停止</string>
+    <string name="idle_stop_15m">15 分鐘後</string>
+    <string name="idle_stop_1h">1 小時後</string>
+    <string name="idle_stop_4h">4 小時後</string>
+    <string name="log_idle_stop">閒置後已停止</string>
     <string name="settings_remind_after_boot">重新開機後提醒我啟動</string>
     <string name="home_automation_allow_intents">允許啟動和停止 Intent</string>
     <string name="settings_tcp_mode">TCP 模式</string>
