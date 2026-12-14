@@ -6,10 +6,12 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
+import java.security.MessageDigest
 
 abstract class AuthenticatedReceiver : BroadcastReceiver() {
 
@@ -17,6 +19,10 @@ abstract class AuthenticatedReceiver : BroadcastReceiver() {
         private const val CHANNEL_ID = "auth_errors"
         private const val CHANNEL_NAME = "Authentication Errors"
         private const val NOTIFICATION_ID = 1450
+        private const val NOTIFY_INTERVAL_MS = 60_000L
+
+        // Any app can send these broadcasts, so failures are reported at most once per interval.
+        private var nextNotifyAt = 0L
     }
 
     final override fun onReceive(context: Context, intent: Intent) {
@@ -28,7 +34,11 @@ abstract class AuthenticatedReceiver : BroadcastReceiver() {
                 R.string.notification_auth_missing_title,
                 R.string.notification_auth_missing_message
             )
-        } else if (authToken != expectedToken) {
+        } else if (!MessageDigest.isEqual(
+                authToken.toByteArray(),
+                expectedToken.orEmpty().toByteArray()
+            )
+        ) {
             context.notify(
                 R.string.notification_auth_invalid_title,
                 R.string.notification_auth_invalid_message
@@ -39,6 +49,10 @@ abstract class AuthenticatedReceiver : BroadcastReceiver() {
     }
 
     private fun Context.notify(title: Int, message: Int) {
+        val now = SystemClock.elapsedRealtime()
+        if (now < nextNotifyAt) return
+        nextNotifyAt = now + NOTIFY_INTERVAL_MS
+
         val titleStr = getString(title)
         val messageStr = getString(message)
 
