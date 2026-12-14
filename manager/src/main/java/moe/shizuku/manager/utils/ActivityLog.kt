@@ -1,5 +1,6 @@
 package moe.shizuku.manager.utils
 
+import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
 import rikka.shizuku.Shizuku
 
@@ -30,6 +31,7 @@ object ActivityLog {
     const val KEY_ENABLED = "activity_log"
     private const val KEY = "activity_log_entries"
     private const val KEY_RUNNING = "activity_log_running"
+    private const val KEY_ADB = "activity_log_adb"
     private const val KEY_VERSION = "activity_log_version"
     private const val MAX_ENTRIES = 200
 
@@ -65,9 +67,15 @@ object ActivityLog {
         if (prefs.getBoolean(KEY_RUNNING, false) == running) return false
         prefs.edit().putBoolean(KEY_RUNNING, running).apply()
         when (state) {
-            ShizukuStateMachine.State.RUNNING ->
-                add(Event.SERVICE_STARTED, runCatching { if (Shizuku.getUid() == 0) "root" else "adb" }.getOrDefault(""))
-            ShizukuStateMachine.State.CRASHED -> add(Event.SERVICE_CRASHED)
+            ShizukuStateMachine.State.RUNNING -> {
+                val mode = runCatching { if (Shizuku.getUid() == 0) "root" else "adb" }.getOrDefault("")
+                prefs.edit().putBoolean(KEY_ADB, mode == "adb").apply()
+                add(Event.SERVICE_STARTED, mode)
+            }
+            ShizukuStateMachine.State.CRASHED -> add(
+                Event.SERVICE_CRASHED,
+                runCatching { DeathCause.now(ShizukuApplication.appContext, prefs.getBoolean(KEY_ADB, false)) }.getOrNull()?.name.orEmpty(),
+            )
             else -> add(Event.SERVICE_STOPPED)
         }
         return true

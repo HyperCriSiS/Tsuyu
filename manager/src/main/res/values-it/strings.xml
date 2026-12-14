@@ -357,4 +357,10 @@
     <string name="settings_confirm_grants_summary">Richiedi la biometria o il blocco schermo prima che un\'app ottenga l\'accesso</string>
     <string name="settings_announce_state">Annuncia i cambi di stato</string>
     <string name="settings_announce_state_summary">Invia il broadcast %1$s con l\'extra \"state\" (running, stopped, crashed) alle app di automazione</string>
+    <string name="home_check_death_usb_debugging">Arrestato dopo la disattivazione del debug USB</string>
+    <string name="home_check_death_usb_changed">Arrestato dopo un cambio della connessione USB</string>
+    <string name="home_check_death_screen_off">Arrestato dopo lo spegnimento dello schermo</string>
+    <string name="home_check_death_fix_usb_config">In Opzioni sviluppatore, imposta Configurazione USB predefinita su Nessun trasferimento di dati.</string>
+    <string name="home_check_death_fix_samsung">In Impostazioni, in Sicurezza e privacy, disattiva il Blocco automatico.</string>
+    <string name="home_check_death_fix_xiaomi">In Opzioni sviluppatore, attiva Debug USB (Impostazioni di sicurezza).</string>
 </resources>

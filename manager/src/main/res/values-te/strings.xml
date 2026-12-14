@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">యాప్‌కు యాక్సెస్ లభించే ముందు బయోమెట్రిక్స్ లేదా స్క్రీన్ లాక్‌ను అడగండి</string>
     <string name="settings_announce_state">స్థితి మార్పులను ప్రకటించండి</string>
     <string name="settings_announce_state_summary">ఆటోమేషన్ యాప్‌లకు \"state\" ఎక్స్‌ట్రాతో (running, stopped, crashed) %1$s బ్రాడ్‌కాస్ట్‌ను పంపండి</string>
+    <string name="home_check_death_usb_debugging">USB డీబగ్గింగ్ ఆఫ్ అయిన తర్వాత ఆగింది</string>
+    <string name="home_check_death_usb_changed">USB కనెక్షన్ మారిన తర్వాత ఆగింది</string>
+    <string name="home_check_death_screen_off">స్క్రీన్ ఆఫ్ అయిన తర్వాత ఆగింది</string>
+    <string name="home_check_death_fix_usb_config">డెవలపర్ ఎంపికలలో ఆటోమేటిక్ USB కాన్ఫిగరేషన్‌ను డేటా బదిలీ లేదు అని సెట్ చేయండి.</string>
+    <string name="home_check_death_fix_samsung">సెట్టింగ్‌లలో సెక్యూరిటీ మరియు గోప్యత కింద ఆటో బ్లాకర్‌ను ఆఫ్ చేయండి.</string>
+    <string name="home_check_death_fix_xiaomi">డెవలపర్ ఎంపికలలో USB డీబగ్గింగ్ (సెక్యూరిటీ సెట్టింగ్‌లు) ఆన్ చేయండి.</string>
 </resources>

@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Побарај биометрија или заклучување на екранот пред апликација да добие пристап</string>
     <string name="settings_announce_state">Објавувај промени на состојбата</string>
     <string name="settings_announce_state_summary">Испраќај broadcast %1$s со extra \"state\" (running, stopped, crashed) до апликациите за автоматизација</string>
+    <string name="home_check_death_usb_debugging">Запре откако се исклучи отстранувањето грешки преку USB</string>
+    <string name="home_check_death_usb_changed">Запре откако се смени USB-врската</string>
+    <string name="home_check_death_screen_off">Запре откако се исклучи екранот</string>
+    <string name="home_check_death_fix_usb_config">Во Опции за програмери, поставете Стандардна USB-конфигурација на Без пренос на податоци.</string>
+    <string name="home_check_death_fix_samsung">Во Поставки, под Безбедност и приватност, исклучете го Автоматското блокирање.</string>
+    <string name="home_check_death_fix_xiaomi">Во Опции за програмери, вклучете Отстранување грешки преку USB (Безбедносни поставки).</string>
 </resources>

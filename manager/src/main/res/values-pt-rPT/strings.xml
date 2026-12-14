@@ -357,4 +357,10 @@
     <string name="settings_confirm_grants_summary">Pedir biometria ou o bloqueio de ecrã antes de uma app obter acesso</string>
     <string name="settings_announce_state">Anunciar alterações de estado</string>
     <string name="settings_announce_state_summary">Enviar a difusão %1$s com o extra \"state\" (running, stopped, crashed) para apps de automatização</string>
+    <string name="home_check_death_usb_debugging">Parou depois de a depuração USB ser desativada</string>
+    <string name="home_check_death_usb_changed">Parou depois de a ligação USB mudar</string>
+    <string name="home_check_death_screen_off">Parou depois de o ecrã se desligar</string>
+    <string name="home_check_death_fix_usb_config">Nas opções de programador, defina Configuração USB predefinida como Sem transferência de dados.</string>
+    <string name="home_check_death_fix_samsung">Nas Definições, em Segurança e privacidade, desative o Bloqueio automático.</string>
+    <string name="home_check_death_fix_xiaomi">Nas opções de programador, ative Depuração USB (Definições de segurança).</string>
 </resources>

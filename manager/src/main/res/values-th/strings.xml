@@ -355,4 +355,10 @@
     <string name="settings_confirm_grants_summary">ขอข้อมูลไบโอเมตริกหรือการล็อกหน้าจอก่อนที่แอปจะได้รับสิทธิ์เข้าถึง</string>
     <string name="settings_announce_state">ประกาศการเปลี่ยนสถานะ</string>
     <string name="settings_announce_state_summary">ส่งบรอดแคสต์ %1$s พร้อมข้อมูลเพิ่มเติม \"state\" (running, stopped, crashed) ไปยังแอปอัตโนมัติ</string>
+    <string name="home_check_death_usb_debugging">หยุดทำงานหลังจากปิดการแก้ไขข้อบกพร่องผ่าน USB</string>
+    <string name="home_check_death_usb_changed">หยุดทำงานหลังจากการเชื่อมต่อ USB เปลี่ยนไป</string>
+    <string name="home_check_death_screen_off">หยุดทำงานหลังจากหน้าจอดับ</string>
+    <string name="home_check_death_fix_usb_config">ในตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ ให้ตั้งการกำหนดค่า USB เริ่มต้นเป็นไม่มีการโอนข้อมูล</string>
+    <string name="home_check_death_fix_samsung">ในการตั้งค่า ใต้ความปลอดภัยและความเป็นส่วนตัว ให้ปิดตัวบล็อกอัตโนมัติ</string>
+    <string name="home_check_death_fix_xiaomi">ในตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ ให้เปิดการแก้ไขข้อบกพร่องผ่าน USB (การตั้งค่าความปลอดภัย)</string>
 </resources>

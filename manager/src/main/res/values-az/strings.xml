@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Tətbiqə giriş verilməzdən əvvəl biometrik məlumat və ya ekran kilidi tələb et</string>
     <string name="settings_announce_state">Vəziyyət dəyişikliklərini bildir</string>
     <string name="settings_announce_state_summary">Avtomatlaşdırma tətbiqlərinə \"state\" əlavəsi (running, stopped, crashed) ilə %1$s yayımını göndər</string>
+    <string name="home_check_death_usb_debugging">USB sazlaması söndürüldükdən sonra dayandı</string>
+    <string name="home_check_death_usb_changed">USB bağlantısı dəyişdikdən sonra dayandı</string>
+    <string name="home_check_death_screen_off">Ekran söndükdən sonra dayandı</string>
+    <string name="home_check_death_fix_usb_config">Developer seçimlərində Defolt USB konfiqurasiyasını Data ötürülməsi yoxdur olaraq təyin edin.</string>
+    <string name="home_check_death_fix_samsung">Ayarlarda Təhlükəsizlik və məxfilik bölməsində Avtomatik bloklayıcını söndürün.</string>
+    <string name="home_check_death_fix_xiaomi">Developer seçimlərində USB sazlaması (Təhlükəsizlik ayarları) seçimini aktiv edin.</string>
 </resources>

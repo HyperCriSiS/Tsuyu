@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Bed om biometri eller skærmlåsen, før en app får adgang</string>
     <string name="settings_announce_state">Annoncer tilstandsændringer</string>
     <string name="settings_announce_state_summary">Send broadcastet %1$s med ekstraen \"state\" (running, stopped, crashed) til automatiseringsapps</string>
+    <string name="home_check_death_usb_debugging">Stoppede, efter USB-fejlretning blev slået fra</string>
+    <string name="home_check_death_usb_changed">Stoppede, efter USB-forbindelsen blev ændret</string>
+    <string name="home_check_death_screen_off">Stoppede, efter skærmen blev slukket</string>
+    <string name="home_check_death_fix_usb_config">Indstil Standardkonfiguration for USB til Ingen dataoverførsel under Udviklerindstillinger.</string>
+    <string name="home_check_death_fix_samsung">Slå Automatisk blokering fra i Indstillinger under Sikkerhed og privatliv.</string>
+    <string name="home_check_death_fix_xiaomi">Slå USB-fejlretning (Sikkerhedsindstillinger) til under Udviklerindstillinger.</string>
 </resources>

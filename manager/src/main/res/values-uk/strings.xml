@@ -358,4 +358,10 @@
     <string name="settings_confirm_grants_summary">Запитувати біометрію або блокування екрана, перш ніж застосунок отримає доступ</string>
     <string name="settings_announce_state">Сповіщати про зміни стану</string>
     <string name="settings_announce_state_summary">Надсилати застосункам автоматизації широкомовне повідомлення %1$s з додатковим параметром \"state\" (running, stopped, crashed)</string>
+    <string name="home_check_death_usb_debugging">Зупинено після вимкнення налагодження USB</string>
+    <string name="home_check_death_usb_changed">Зупинено після зміни USB-підключення</string>
+    <string name="home_check_death_screen_off">Зупинено після вимкнення екрана</string>
+    <string name="home_check_death_fix_usb_config">У параметрах розробника встановіть для параметра «Конфігурація USB за умовчанням» значення «Без передавання даних».</string>
+    <string name="home_check_death_fix_samsung">У налаштуваннях у розділі «Безпека й конфіденційність» вимкніть автоблокування.</string>
+    <string name="home_check_death_fix_xiaomi">У параметрах розробника ввімкніть «Налагодження USB (налаштування безпеки)».</string>
 </resources>

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.Build
 import android.provider.Settings
 import android.text.format.DateFormat
 import android.view.LayoutInflater
@@ -27,6 +28,7 @@ import moe.shizuku.manager.databinding.HomeSectionBinding
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.CustomTabsHelper
+import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.EnvironmentUtils
 import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
@@ -119,6 +121,9 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
         }
 
         setHeader(R.string.home_check_title)
+        DeathCause.last()?.let { cause ->
+            addRow(Mark.WARN, context.getString(cause.title), cause.fix(Build.MANUFACTURER)?.let(context::getString))
+        }
         if (StartActions.isRootPreferred()) {
             addRow(Mark.DONE, context.getString(R.string.home_check_root))
         } else {
@@ -254,7 +259,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.UPDATE_FOUND -> context.getString(R.string.log_update_found, e.detail)
                 ActivityLog.Event.UPDATE_FAILED -> context.getString(R.string.log_update_failed, e.detail)
                 ActivityLog.Event.SERVICE_STOPPED -> context.getString(R.string.log_service_stopped)
-                ActivityLog.Event.SERVICE_CRASHED -> context.getString(R.string.log_service_crashed)
+                ActivityLog.Event.SERVICE_CRASHED -> context.getString(DeathCause.of(e.detail)?.title ?: R.string.log_service_crashed)
                 ActivityLog.Event.REQUEST_ALLOWED -> context.getString(R.string.log_request_allowed, e.detail)
                 ActivityLog.Event.REQUEST_DENIED -> context.getString(R.string.log_request_denied, e.detail)
                 ActivityLog.Event.ACCESS_GRANTED -> context.getString(R.string.log_access_granted, e.detail)

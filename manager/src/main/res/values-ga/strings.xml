@@ -359,4 +359,10 @@
     <string name="settings_confirm_grants_summary">Iarr bithmhéadracht nó an glas scáileáin sula bhfaigheann aip rochtain</string>
     <string name="settings_announce_state">Fógair athruithe stádais</string>
     <string name="settings_announce_state_summary">Seol an craoladh %1$s leis an mbreis \"state\" (running, stopped, crashed) chuig aipeanna uathoibrithe</string>
+    <string name="home_check_death_usb_debugging">Stopadh tar éis dífhabhtú USB a chasadh as</string>
+    <string name="home_check_death_usb_changed">Stopadh tar éis athrú ar an nasc USB</string>
+    <string name="home_check_death_screen_off">Stopadh tar éis an scáileán a mhúchadh</string>
+    <string name="home_check_death_fix_usb_config">Faoi Roghanna forbróra, socraigh Cumraíocht réamhshocraithe USB go Gan aistriú sonraí.</string>
+    <string name="home_check_death_fix_samsung">Sna Socruithe, faoi Slándáil agus príobháideachas, cas as an Bacadh uathoibríoch.</string>
+    <string name="home_check_death_fix_xiaomi">Faoi Roghanna forbróra, cas air Dífhabhtú USB (Socruithe slándála).</string>
 </resources>

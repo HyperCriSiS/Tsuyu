@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Biometria vagy képernyőzár kérése, mielőtt egy alkalmazás hozzáférést kap</string>
     <string name="settings_announce_state">Állapotváltozások közzététele</string>
     <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed) az automatizáló alkalmazásoknak</string>
+    <string name="home_check_death_usb_debugging">Leállt az USB-hibakeresés kikapcsolása után</string>
+    <string name="home_check_death_usb_changed">Leállt az USB-kapcsolat megváltozása után</string>
+    <string name="home_check_death_screen_off">Leállt a képernyő kikapcsolása után</string>
+    <string name="home_check_death_fix_usb_config">A fejlesztői beállítások között állítsa az Alapértelmezett USB-konfigurációt Nincs adatátvitel értékre.</string>
+    <string name="home_check_death_fix_samsung">A Beállításokban, a Biztonság és adatvédelem alatt kapcsolja ki az Automatikus blokkolót.</string>
+    <string name="home_check_death_fix_xiaomi">A fejlesztői beállítások között kapcsolja be az USB-hibakeresés (Biztonsági beállítások) lehetőséget.</string>
 </resources>

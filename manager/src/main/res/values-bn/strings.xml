@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">কোনো অ্যাপ অ্যাক্সেস পাওয়ার আগে বায়োমেট্রিক্স বা স্ক্রিন লক চাওয়া হবে</string>
     <string name="settings_announce_state">অবস্থার পরিবর্তন জানান</string>
     <string name="settings_announce_state_summary">অটোমেশন অ্যাপগুলিতে \"state\" এক্সট্রা (running, stopped, crashed) সহ %1$s ব্রডকাস্ট পাঠান</string>
+    <string name="home_check_death_usb_debugging">USB ডিবাগিং বন্ধ করার পরে বন্ধ হয়েছে</string>
+    <string name="home_check_death_usb_changed">USB সংযোগ বদলানোর পরে বন্ধ হয়েছে</string>
+    <string name="home_check_death_screen_off">স্ক্রিন বন্ধ হওয়ার পরে বন্ধ হয়েছে</string>
+    <string name="home_check_death_fix_usb_config">ডেভেলপার বিকল্পে ডিফল্ট USB কনফিগারেশন হিসেবে কোনও ডেটা ট্রান্সফার নয় বেছে নিন।</string>
+    <string name="home_check_death_fix_samsung">সেটিংসে নিরাপত্তা এবং গোপনীয়তার অধীনে অটো ব্লকার বন্ধ করুন।</string>
+    <string name="home_check_death_fix_xiaomi">ডেভেলপার বিকল্পে USB ডিবাগিং (নিরাপত্তা সেটিংস) চালু করুন।</string>
 </resources>

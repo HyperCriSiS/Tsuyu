@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Freegje om biometry of de skermbeskoatteling foardat in app tagong krijt</string>
     <string name="settings_announce_state">Steatwizigingen oankundigje</string>
     <string name="settings_announce_state_summary">Stjoer de broadcast %1$s mei de ekstra \"state\" (running, stopped, crashed) nei automatisearringsapps</string>
+    <string name="home_check_death_usb_debugging">Stoppe nei\'t USB-debugging útskeakele waard</string>
+    <string name="home_check_death_usb_changed">Stoppe nei\'t de USB-ferbining feroare</string>
+    <string name="home_check_death_screen_off">Stoppe nei\'t it skerm útgie</string>
+    <string name="home_check_death_fix_usb_config">Stel by Ûntwikkelaarsopsjes Standert USB-konfiguraasje yn op Gjin gegevensoerdracht.</string>
+    <string name="home_check_death_fix_samsung">Skeakelje yn Ynstellingen ûnder Befeiliging en privacy Auto Blocker út.</string>
+    <string name="home_check_death_fix_xiaomi">Skeakelje by Ûntwikkelaarsopsjes USB-debugging (Befeiligingsynstellingen) yn.</string>
 </resources>

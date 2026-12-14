@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Suter tabyumitrit neɣ asekkeṛ n ugdil send ad yesɛu usnas anekcum</string>
     <string name="settings_announce_state">Selɣu ɣef ubeddel n waddad</string>
     <string name="settings_announce_state_summary">Azen broadcast %1$s s extra \"state\" (running, stopped, crashed) i yisnasen n uwurman</string>
+    <string name="home_check_death_usb_debugging">Yeḥbes mi yensa usefsad USB</string>
+    <string name="home_check_death_usb_changed">Yeḥbes mi ibeddel uqqen USB</string>
+    <string name="home_check_death_screen_off">Yeḥbes mi yensa ugdil</string>
+    <string name="home_check_death_fix_usb_config">Deg Iɣewwaren n uneflay, sbadu Tawila USB tamezwert ɣer Ulac asiweḍ n yisefka.</string>
+    <string name="home_check_death_fix_samsung">Deg Iɣewwaren, ddaw Taɣellist d tbaḍnit, sens Asewḥel awurman.</string>
+    <string name="home_check_death_fix_xiaomi">Deg Iɣewwaren n uneflay, rmed Asefsad USB (Iɣewwaren n tɣellist).</string>
 </resources>

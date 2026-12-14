@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Bir uygulama erişim almadan önce biyometri veya ekran kilidi iste</string>
     <string name="settings_announce_state">Durum değişikliklerini duyur</string>
     <string name="settings_announce_state_summary">Otomasyon uygulamalarına \"state\" ekstrasıyla (running, stopped, crashed) %1$s yayınını gönder</string>
+    <string name="home_check_death_usb_debugging">USB hata ayıklama kapatıldıktan sonra durdu</string>
+    <string name="home_check_death_usb_changed">USB bağlantısı değiştikten sonra durdu</string>
+    <string name="home_check_death_screen_off">Ekran kapandıktan sonra durdu</string>
+    <string name="home_check_death_fix_usb_config">Geliştirici seçeneklerinde Varsayılan USB yapılandırmasını Veri aktarımı yok olarak ayarlayın.</string>
+    <string name="home_check_death_fix_samsung">Ayarlar içinde Güvenlik ve gizlilik altında Otomatik engelleyiciyi kapatın.</string>
+    <string name="home_check_death_fix_xiaomi">Geliştirici seçeneklerinde USB hata ayıklama (Güvenlik ayarları) seçeneğini açın.</string>
 </resources>

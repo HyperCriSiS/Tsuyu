@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Изискване на биометрични данни или заключване на екрана, преди приложение да получи достъп</string>
     <string name="settings_announce_state">Обявяване на промените в състоянието</string>
     <string name="settings_announce_state_summary">Изпращане на broadcast %1$s с extra \"state\" (running, stopped, crashed) до приложенията за автоматизация</string>
+    <string name="home_check_death_usb_debugging">Спря, след като USB отстраняването на грешки беше изключено</string>
+    <string name="home_check_death_usb_changed">Спря, след като USB връзката се промени</string>
+    <string name="home_check_death_screen_off">Спря, след като екранът се изключи</string>
+    <string name="home_check_death_fix_usb_config">В Опции за програмисти задайте Основна USB конфигурация на Без прехвърляне на данни.</string>
+    <string name="home_check_death_fix_samsung">В Настройки, под Сигурност и поверителност, изключете Автоматично блокиране.</string>
+    <string name="home_check_death_fix_xiaomi">В Опции за програмисти включете USB отстраняване на грешки (Настройки за сигурност).</string>
 </resources>

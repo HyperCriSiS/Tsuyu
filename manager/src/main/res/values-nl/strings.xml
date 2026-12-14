@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Vraag om biometrie of de schermvergrendeling voordat een app toegang krijgt</string>
     <string name="settings_announce_state">Statuswijzigingen aankondigen</string>
     <string name="settings_announce_state_summary">Stuur de broadcast %1$s met de extra \"state\" (running, stopped, crashed) naar automatiseringsapps</string>
+    <string name="home_check_death_usb_debugging">Gestopt nadat USB-foutopsporing was uitgeschakeld</string>
+    <string name="home_check_death_usb_changed">Gestopt nadat de USB-verbinding was gewijzigd</string>
+    <string name="home_check_death_screen_off">Gestopt nadat het scherm was uitgegaan</string>
+    <string name="home_check_death_fix_usb_config">Stel bij Ontwikkelaarsopties de Standaard USB-configuratie in op Geen gegevensoverdracht.</string>
+    <string name="home_check_death_fix_samsung">Schakel in Instellingen onder Beveiliging en privacy Automatische blokkering uit.</string>
+    <string name="home_check_death_fix_xiaomi">Schakel bij Ontwikkelaarsopties USB-foutopsporing (Beveiligingsinstellingen) in.</string>
 </resources>

@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Tak\'utuj ri biometría o ri bloqueo de pantalla chuwäch jun app nok</string>
     <string name="settings_announce_state">Taya\' rutzijol toq nijalatäj ri rub\'anikil</string>
     <string name="settings_announce_state_summary">Tataqa\' ri broadcast %1$s rik\'in ri extra \"state\" (running, stopped, crashed) chi ke ri app richin automatización</string>
+    <string name="home_check_death_usb_debugging">Xk\'is toq xchup ri depuración por USB</string>
+    <string name="home_check_death_usb_changed">Xk\'is toq xjalatäj ri conexión USB</string>
+    <string name="home_check_death_screen_off">Xk\'is toq xchup ri pantalla</string>
+    <string name="home_check_death_fix_usb_config">Pa Opciones para desarrolladores, tacha\' Sin transferencia de datos pa Configuración de USB predeterminada.</string>
+    <string name="home_check_death_fix_samsung">Pa Ajustes, pa Seguridad y privacidad, tachupu\' ri Bloqueo automático.</string>
+    <string name="home_check_death_fix_xiaomi">Pa Opciones para desarrolladores, tatzija\' ri Depuración por USB (Ajustes de seguridad).</string>
 </resources>

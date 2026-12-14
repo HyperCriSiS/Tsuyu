@@ -355,4 +355,10 @@
     <string name="settings_confirm_grants_summary">Minta biometrik atau kunci layar sebelum aplikasi mendapat akses</string>
     <string name="settings_announce_state">Umumkan perubahan status</string>
     <string name="settings_announce_state_summary">Kirim siaran %1$s dengan ekstra \"state\" (running, stopped, crashed) ke aplikasi otomatisasi</string>
+    <string name="home_check_death_usb_debugging">Berhenti setelah Proses debug USB dinonaktifkan</string>
+    <string name="home_check_death_usb_changed">Berhenti setelah koneksi USB berubah</string>
+    <string name="home_check_death_screen_off">Berhenti setelah layar mati</string>
+    <string name="home_check_death_fix_usb_config">Di Opsi developer, setel Konfigurasi USB default ke Tidak ada transfer data.</string>
+    <string name="home_check_death_fix_samsung">Di Setelan, pada Keamanan dan privasi, nonaktifkan Pemblokir Otomatis.</string>
+    <string name="home_check_death_fix_xiaomi">Di Opsi developer, aktifkan Proses debug USB (Setelan keamanan).</string>
 </resources>

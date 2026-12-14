@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">ایپ کو رسائی ملنے سے پہلے بایومیٹرکس یا اسکرین لاک طلب کریں</string>
     <string name="settings_announce_state">حالت کی تبدیلیوں کا اعلان کریں</string>
     <string name="settings_announce_state_summary">آٹومیشن ایپس کو اضافی قدر \"state\" (running, stopped, crashed) کے ساتھ براڈکاسٹ %1$s بھیجیں</string>
+    <string name="home_check_death_usb_debugging">USB ڈیبگنگ بند ہونے کے بعد رک گیا</string>
+    <string name="home_check_death_usb_changed">USB کنکشن بدلنے کے بعد رک گیا</string>
+    <string name="home_check_death_screen_off">اسکرین بند ہونے کے بعد رک گیا</string>
+    <string name="home_check_death_fix_usb_config">ڈویلپر کے اختیارات میں ڈیفالٹ USB کنفیگریشن کو کوئی ڈیٹا منتقلی نہیں پر سیٹ کریں۔</string>
+    <string name="home_check_death_fix_samsung">ترتیبات میں سیکیورٹی اور رازداری کے تحت آٹو بلاکر بند کریں۔</string>
+    <string name="home_check_death_fix_xiaomi">ڈویلپر کے اختیارات میں USB ڈیبگنگ (سیکیورٹی ترتیبات) آن کریں۔</string>
 </resources>

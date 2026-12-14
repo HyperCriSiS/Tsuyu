@@ -355,4 +355,10 @@
     <string name="settings_confirm_grants_summary">アプリにアクセスを許可する前に、生体認証または画面ロックを求めます</string>
     <string name="settings_announce_state">状態の変化を通知</string>
     <string name="settings_announce_state_summary">自動化アプリに、エクストラ \"state\"(running、stopped、crashed)付きのブロードキャスト %1$s を送信します</string>
+    <string name="home_check_death_usb_debugging">USB デバッグがオフになった後に停止しました</string>
+    <string name="home_check_death_usb_changed">USB 接続が変わった後に停止しました</string>
+    <string name="home_check_death_screen_off">画面がオフになった後に停止しました</string>
+    <string name="home_check_death_fix_usb_config">開発者向けオプションで「デフォルトの USB 設定」を「データ転送なし」にしてください。</string>
+    <string name="home_check_death_fix_samsung">設定の「セキュリティおよびプライバシー」で「オートブロッカー」をオフにしてください。</string>
+    <string name="home_check_death_fix_xiaomi">開発者向けオプションで「USB デバッグ(セキュリティ設定)」をオンにしてください。</string>
 </resources>

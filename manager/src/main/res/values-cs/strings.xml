@@ -358,4 +358,10 @@
     <string name="settings_confirm_grants_summary">Před udělením přístupu aplikaci vyžadovat biometrii nebo zámek obrazovky</string>
     <string name="settings_announce_state">Oznamovat změny stavu</string>
     <string name="settings_announce_state_summary">Odesílat aplikacím pro automatizaci broadcast %1$s s extra \"state\" (running, stopped, crashed)</string>
+    <string name="home_check_death_usb_debugging">Zastaveno po vypnutí ladění přes USB</string>
+    <string name="home_check_death_usb_changed">Zastaveno po změně připojení USB</string>
+    <string name="home_check_death_screen_off">Zastaveno po vypnutí obrazovky</string>
+    <string name="home_check_death_fix_usb_config">V Možnostech pro vývojáře nastavte Výchozí konfiguraci USB na Žádný přenos dat.</string>
+    <string name="home_check_death_fix_samsung">V Nastavení v části Zabezpečení a soukromí vypněte Automatické blokování.</string>
+    <string name="home_check_death_fix_xiaomi">V Možnostech pro vývojáře zapněte Ladění přes USB (Nastavení zabezpečení).</string>
 </resources>

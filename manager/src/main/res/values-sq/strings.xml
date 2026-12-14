@@ -356,4 +356,10 @@
     <string name="settings_confirm_grants_summary">Kërko biometrinë ose kyçjen e ekranit përpara se një aplikacion të marrë qasje</string>
     <string name="settings_announce_state">Njofto ndryshimet e gjendjes</string>
     <string name="settings_announce_state_summary">Dërgo transmetimin %1$s me ekstranë \"state\" (running, stopped, crashed) te aplikacionet e automatizimit</string>
+    <string name="home_check_death_usb_debugging">Ndaloi pasi u çaktivizua korrigjimi i USB-së</string>
+    <string name="home_check_death_usb_changed">Ndaloi pasi ndryshoi lidhja USB</string>
+    <string name="home_check_death_screen_off">Ndaloi pasi u fik ekrani</string>
+    <string name="home_check_death_fix_usb_config">Te Opsionet e zhvilluesit, caktoni Konfigurimin e parazgjedhur të USB-së në Asnjë transferim të dhënash.</string>
+    <string name="home_check_death_fix_samsung">Te Cilësimet, nën Siguria dhe privatësia, çaktivizoni Bllokuesin automatik.</string>
+    <string name="home_check_death_fix_xiaomi">Te Opsionet e zhvilluesit, aktivizoni Korrigjimin e USB-së (Cilësimet e sigurisë).</string>
 </resources>
