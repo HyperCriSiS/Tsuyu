@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Po njeaktiwnosći zastajene</string>
     <string name="settings_remind_after_boot">Po nowym startowanju na startowanje dopomnić</string>
     <string name="settings_remind_after_boot_summary_boot">„Při startowanju grata startować“ problemy sam zdźěla</string>
+    <string name="notification_service_start_open_app">Wočińće Tsuyu, zo byšće jón startował</string>
     <string name="home_automation_allow_intents">Intenty za startowanje a zastajenje dowolić</string>
     <string name="settings_tcp_mode">Modus TCP</string>
     <string name="settings_tcp_mode_summary">"Dowola Tsuyu bjez WLAN znowa startować. (Tsuyu dyrbi so wot startowanja grata jónu běžało měć.)"</string>

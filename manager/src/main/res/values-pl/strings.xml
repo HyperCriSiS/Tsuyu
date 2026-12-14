@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Zatrzymano po okresie bezczynności</string>
     <string name="settings_remind_after_boot">Przypominaj o uruchomieniu po restarcie urządzenia</string>
     <string name="settings_remind_after_boot_summary_boot">„Uruchamiaj przy starcie systemu” samo zgłasza problemy</string>
+    <string name="notification_service_start_open_app">Otwórz Tsuyu, aby go uruchomić</string>
     <string name="home_automation_allow_intents">Zezwalaj na intencje uruchamiania i zatrzymywania</string>
     <string name="settings_tcp_mode">Tryb TCP</string>
     <string name="settings_tcp_mode_summary">"Pozwala uruchomić Tsuyu ponownie bez Wi-Fi. (Tsuyu musi działać co najmniej raz od startu urządzenia.)"</string>

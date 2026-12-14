@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Xk\'is ruma majun nokisäx ta</string>
     <string name="settings_remind_after_boot">Tanataj chwe richin ninkirisaj toq nitzij chik ri samajib\'äl</string>
     <string name="settings_remind_after_boot_summary_boot">«Tikirisaj toq nikirisäx ri samajib\'äl» nuya\' rutzijol ri k\'ayewal</string>
+    <string name="notification_service_start_open_app">Tajaqa\' Tsuyu richin natikirisaj</string>
     <string name="home_automation_allow_intents">Tiya\' q\'ij chi ke ri intents richin nikirisäx y nik\'is</string>
     <string name="settings_tcp_mode">Modo TCP</string>
     <string name="settings_tcp_mode_summary">"Nuya\' b\'ey chi Tsuyu nikirisäx chik majun Wi-Fi. (Tsuyu k\'o chi xchakun jun mul chi rij xkirisäx ri samajib\'äl.)"</string>

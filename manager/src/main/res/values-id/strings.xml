@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Dihentikan setelah tidak aktif</string>
     <string name="settings_remind_after_boot">Ingatkan saya untuk memulai setelah perangkat dimulai ulang</string>
     <string name="settings_remind_after_boot_summary_boot">“Mulai saat perangkat dihidupkan” melaporkan masalah sendiri</string>
+    <string name="notification_service_start_open_app">Buka Tsuyu untuk memulainya</string>
     <string name="home_automation_allow_intents">Izinkan intent mulai dan berhenti</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Memungkinkan Tsuyu dimulai ulang tanpa Wi-Fi. (Tsuyu harus sudah berjalan sekali sejak perangkat dihidupkan.)"</string>

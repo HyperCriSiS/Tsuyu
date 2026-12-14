@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Jarduerarik gabe egon ondoren gelditu da</string>
     <string name="settings_remind_after_boot">Gogorarazi hasteko berrabiarazi ondoren</string>
     <string name="settings_remind_after_boot_summary_boot">«Hasi abiaraztean» aukerak berak jakinarazten ditu arazoak</string>
+    <string name="notification_service_start_open_app">Ireki Tsuyu abiarazteko</string>
     <string name="home_automation_allow_intents">Baimendu hasteko eta gelditzeko intent-ak</string>
     <string name="settings_tcp_mode">TCP modua</string>
     <string name="settings_tcp_mode_summary">"Tsuyu Wi-Fi gabe berrabiarazteko aukera ematen du. (Tsuyu behin exekutatu behar da gailua piztu zenetik.)"</string>

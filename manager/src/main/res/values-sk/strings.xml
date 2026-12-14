@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Zastavené po nečinnosti</string>
     <string name="settings_remind_after_boot">Pripomenúť spustenie po reštarte zariadenia</string>
     <string name="settings_remind_after_boot_summary_boot">„Spustiť pri štarte zariadenia“ hlási problémy samo</string>
+    <string name="notification_service_start_open_app">Otvorte Tsuyu a spustite ho</string>
     <string name="home_automation_allow_intents">Povoliť intenty na spustenie a zastavenie</string>
     <string name="settings_tcp_mode">Režim TCP</string>
     <string name="settings_tcp_mode_summary">"Umožní Tsuyu reštartovať sa bez Wi-Fi. (Tsuyu musela od spustenia zariadenia aspoň raz bežať.)"</string>

@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Arrestato dopo un periodo di inattività</string>
     <string name="settings_remind_after_boot">Ricordami di avviare dopo il riavvio</string>
     <string name="settings_remind_after_boot_summary_boot">«Avvia all\'accensione» segnala da sé i problemi</string>
+    <string name="notification_service_start_open_app">Apri Tsuyu per avviarlo</string>
     <string name="home_automation_allow_intents">Consenti gli intent di avvio e arresto</string>
     <string name="settings_tcp_mode">Modalità TCP</string>
     <string name="settings_tcp_mode_summary">"Permette a Tsuyu di riavviarsi senza Wi-Fi. (Tsuyu deve essere stato eseguito almeno una volta dall\'accensione del dispositivo.)"</string>

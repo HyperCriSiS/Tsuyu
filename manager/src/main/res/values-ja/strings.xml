@@ -136,6 +136,7 @@
     <string name="log_idle_stop">アイドル状態が続いたため停止しました</string>
     <string name="settings_remind_after_boot">再起動後に開始するよう通知</string>
     <string name="settings_remind_after_boot_summary_boot">「起動時に開始」が問題を通知します</string>
+    <string name="notification_service_start_open_app">Tsuyu を開いて起動してください</string>
     <string name="home_automation_allow_intents">起動・停止のインテントを許可</string>
     <string name="settings_tcp_mode">TCP モード</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi なしで Tsuyu を再起動できるようにします。(デバイスの起動後に、Tsuyu を一度実行しておく必要があります。)"</string>

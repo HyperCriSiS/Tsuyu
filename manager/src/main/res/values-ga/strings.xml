@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Stoptha tar éis tréimhse díomhaoin</string>
     <string name="settings_remind_after_boot">Cuir i gcuimhne dom tosú tar éis atosaithe</string>
     <string name="settings_remind_after_boot_summary_boot">Tuairiscíonn “Tosaigh ag an tosú” fadhbanna é féin</string>
+    <string name="notification_service_start_open_app">Oscail Tsuyu chun é a thosú</string>
     <string name="home_automation_allow_intents">Ceadaigh intinní tosaithe agus stoptha</string>
     <string name="settings_tcp_mode">Mód TCP</string>
     <string name="settings_tcp_mode_summary">"Ligeann sé do Tsuyu atosú gan Wi-Fi. (Caithfidh Tsuyu a bheith ag rith uair amháin ó thosaigh an gléas.)"</string>

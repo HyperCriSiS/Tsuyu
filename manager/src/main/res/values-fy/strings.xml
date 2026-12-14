@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Stoppe nei ynaktiviteit</string>
     <string name="settings_remind_after_boot">Nei opnij opstarten oan starten herinnerje</string>
     <string name="settings_remind_after_boot_summary_boot">“Starte by opstarten” meldt problemen sels</string>
+    <string name="notification_service_start_open_app">Iepenje Tsuyu om it te starten</string>
     <string name="home_automation_allow_intents">Intents foar starten en stopjen tastean</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Lit Tsuyu sûnder wifi opnij starte. (Tsuyu moat sûnt it opstarten fan it apparaat ien kear rûn hawwe.)"</string>

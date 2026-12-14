@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Stoppet etter inaktivitet</string>
     <string name="settings_remind_after_boot">Minn meg på å starte etter omstart</string>
     <string name="settings_remind_after_boot_summary_boot">«Start ved oppstart» melder selv fra om problemer</string>
+    <string name="notification_service_start_open_app">Åpne Tsuyu for å starte den</string>
     <string name="home_automation_allow_intents">Tillat intents for start og stopp</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Lar Tsuyu starte på nytt uten Wi-Fi. (Tsuyu må ha kjørt én gang siden enheten startet.)"</string>

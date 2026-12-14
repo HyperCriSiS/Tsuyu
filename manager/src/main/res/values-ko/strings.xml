@@ -136,6 +136,7 @@
     <string name="log_idle_stop">유휴 상태가 지속되어 중지됨</string>
     <string name="settings_remind_after_boot">재부팅 후 시작하도록 알림</string>
     <string name="settings_remind_after_boot_summary_boot">‘부팅 시 시작’이 문제를 직접 알려 줍니다</string>
+    <string name="notification_service_start_open_app">Tsuyu를 열어 시작하세요</string>
     <string name="home_automation_allow_intents">시작 및 중지 인텐트 허용</string>
     <string name="settings_tcp_mode">TCP 모드</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi 없이도 Tsuyu를 다시 시작할 수 있어요. (기기를 켠 뒤 Tsuyu를 한 번은 실행해야 해요.)"</string>

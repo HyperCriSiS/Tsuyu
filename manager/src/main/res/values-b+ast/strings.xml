@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Paró tres un periodu d\'inactividá</string>
     <string name="settings_remind_after_boot">Recordame aniciar tres reaniciar el preséu</string>
     <string name="settings_remind_after_boot_summary_boot">«Aniciar al arrancar» yá avisa de los problemes</string>
+    <string name="notification_service_start_open_app">Abri Tsuyu p\'anicialu</string>
     <string name="home_automation_allow_intents">Permitir los intents d\'aniciu y parada</string>
     <string name="settings_tcp_mode">Mou TCP</string>
     <string name="settings_tcp_mode_summary">"Dexa que Tsuyu se reanicie ensin Wi-Fi. (Tsuyu tien d\'haber funcionáu una vegada dende qu\'arrancó el preséu.)"</string>

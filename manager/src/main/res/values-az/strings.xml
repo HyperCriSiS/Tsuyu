@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Fəaliyyətsizlikdən sonra dayandı</string>
     <string name="settings_remind_after_boot">Yenidən yükləmədən sonra başlatmağı xatırlat</string>
     <string name="settings_remind_after_boot_summary_boot">“Yükləmə zamanı başlat” problemləri özü bildirir</string>
+    <string name="notification_service_start_open_app">Başlatmaq üçün Tsuyu tətbiqini açın</string>
     <string name="home_automation_allow_intents">Başlatma və dayandırma intentlərinə icazə ver</string>
     <string name="settings_tcp_mode">TCP rejimi</string>
     <string name="settings_tcp_mode_summary">"Tsuyu tətbiqinin Wi-Fi olmadan yenidən başlamasına imkan verir. (Cihaz açıldıqdan sonra Tsuyu ən azı bir dəfə işləmiş olmalıdır.)"</string>

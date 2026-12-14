@@ -136,6 +136,7 @@
     <string name="log_idle_stop">Остановлен после простоя</string>
     <string name="settings_remind_after_boot">Напоминать о запуске после перезагрузки</string>
     <string name="settings_remind_after_boot_summary_boot">«Запуск при загрузке» сам сообщает о проблемах</string>
+    <string name="notification_service_start_open_app">Откройте Tsuyu, чтобы запустить его</string>
     <string name="home_automation_allow_intents">Разрешить intent для запуска и остановки</string>
     <string name="settings_tcp_mode">Режим TCP</string>
     <string name="settings_tcp_mode_summary">"Позволяет перезапускать Tsuyu без Wi-Fi. (Tsuyu должен был запускаться хотя бы раз после включения устройства.)"</string>
