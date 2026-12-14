@@ -11,13 +11,16 @@ final class GrantSync {
      * @param runtimeGranted whether the app holds the runtime permission
      * @param reliable       false on ROMs that report every runtime permission as denied, which would reset
      *                       all stored decisions
+     * @param adopt          true on the first start with a config from before version 3: a runtime
+     *                       permission alone counted as a grant then, so it is taken over once
      * @return the permission flags to store
      */
-    static int flags(int stored, boolean runtimeGranted, boolean reliable) {
+    static int flags(int stored, boolean runtimeGranted, boolean reliable, boolean adopt) {
         if (!reliable) {
             return stored;
         }
-        if (runtimeGranted) {
+        // Only a grant made in the manager counts. The runtime permission can be granted elsewhere.
+        if (runtimeGranted && (adopt || (stored & ConfigManager.FLAG_ALLOWED) != 0)) {
             return ConfigManager.FLAG_ALLOWED;
         }
         // "Don't ask again" has no runtime permission behind it and must outlive the server.

@@ -185,6 +185,13 @@ public class ShizukuConfigManager extends ConfigManager {
         }
 
         boolean checkReliable = isPermissionCheckReliable();
+        // Without a reliable check nothing can be adopted, so the next start tries again.
+        boolean adopt = config.version < ShizukuConfig.LATEST_VERSION && checkReliable;
+        if (adopt) {
+            LOGGER.i("config version %d: adopting the runtime permission grants once", config.version);
+            config.version = ShizukuConfig.LATEST_VERSION;
+            changed = true;
+        }
         for (int userId : UserManagerApis.getUserIdsNoThrow()) {
             for (PackageInfo pi : InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId)) {
                 if (pi == null
@@ -208,7 +215,15 @@ public class ShizukuConfigManager extends ConfigManager {
 
                 ShizukuConfig.PackageEntry entry = findLocked(uid);
                 int stored = entry == null ? 0 : entry.flags & ConfigManager.MASK_PERMISSION;
-                int values = GrantSync.flags(stored, allowed, checkReliable);
+                int values = GrantSync.flags(stored, allowed, checkReliable, adopt);
+                if (allowed && (values & ConfigManager.FLAG_ALLOWED) == 0) {
+                    LOGGER.w("revoke the runtime permission of %s (uid %d): it was not granted in the manager", pi.packageName, uid);
+                    try {
+                        Android17Compat.revokeRuntimePermission(pi.packageName, PERMISSION, userId);
+                    } catch (Throwable tr) {
+                        LOGGER.w(tr, "revokeRuntimePermission");
+                    }
+                }
 
                 updateLocked(uid, packages, ConfigManager.MASK_PERMISSION, values);
                 changed = true;
@@ -284,7 +299,7 @@ public class ShizukuConfigManager extends ConfigManager {
                 scheduleWriteLocked();
                 return true;
             default:
-                // Also take the runtime permission back, or the next server start would restore the grant.
+                // Also take the runtime permission back, so that none is left without a grant.
                 LOGGER.w("remove the grant for uid %d since the signing certificate changed", entry.uid);
                 int userId = UserHandleCompat.getUserId(entry.uid);
                 for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(entry.uid)) {

@@ -180,24 +180,15 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         return UserHandleCompat.getAppId(callingUid) == managerAppId;
     }
 
-    private int checkCallingPermission() {
-        try {
-            return ActivityManagerApis.checkPermission(ServerConstants.PERMISSION,
-                    Binder.getCallingPid(),
-                    Binder.getCallingUid());
-        } catch (Throwable tr) {
-            LOGGER.w(tr, "checkCallingPermission");
-            return PackageManager.PERMISSION_DENIED;
-        }
-    }
-
     @Override
     public boolean checkCallerPermission(String func, int callingUid, int callingPid, @Nullable ClientRecord clientRecord) {
         if (UserHandleCompat.getAppId(callingUid) == managerAppId) {
             return true;
         }
-        if (clientRecord == null && checkCallingPermission() == PackageManager.PERMISSION_GRANTED) {
-            return true;
+        // A legacy client has no record. Its runtime permission alone is no grant: it can be given elsewhere.
+        if (clientRecord == null) {
+            ShizukuConfig.PackageEntry entry = configManager.find(callingUid);
+            return entry != null && entry.isAllowed();
         }
         return false;
     }
@@ -428,39 +419,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
-    private int  getFlagsForUidInternal(int uid, int mask, boolean allowRuntimePermission) {
-        ShizukuConfig.PackageEntry entry = configManager.find(uid);
-        if (entry != null) {
-            return entry.flags & mask;
-        }
-
-        if (allowRuntimePermission && (mask & ConfigManager.MASK_PERMISSION) != 0) {
-            int userId = UserHandleCompat.getUserId(uid);
-            for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
-                PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
-                if (pi == null || pi.requestedPermissions == null || !ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
-                    continue;
-                }
-
-                try {
-                    if (Android17Compat.checkPermission(PERMISSION, uid) == PackageManager.PERMISSION_GRANTED) {
-                        return ConfigManager.FLAG_ALLOWED;
-                    }
-                } catch (Throwable e) {
-                    LOGGER.w("getFlagsForUid");
-                }
-            }
-        }
-        return 0;
-    }
-
     @Override
     public int getFlagsForUid(int uid, int mask) {
         if (UserHandleCompat.getAppId(Binder.getCallingUid()) != managerAppId) {
             LOGGER.w("updateFlagsForUid is allowed to be called only from the manager");
             return 0;
         }
-        int flags = getFlagsForUidInternal(uid, mask, true);
+        ShizukuConfig.PackageEntry entry = configManager.find(uid);
+        int flags = entry == null ? 0 : entry.flags & mask;
         if ((mask & ServerConstants.FLAG_TIMED) != 0) {
             flags |= TimedGrants.flags(clientManager.timedGrants.remaining(uid, SystemClock.elapsedRealtime()));
         }
@@ -475,6 +441,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
 
         int userId = UserHandleCompat.getUserId(uid);
+        // An entry without packages counts as stale and is dropped at the next server start.
+        List<String> packages = new ArrayList<>();
 
         if ((mask & ConfigManager.MASK_PERMISSION) != 0) {
             boolean allowed = (value & ConfigManager.FLAG_ALLOWED) != 0;
@@ -498,6 +466,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 if (pi == null || pi.requestedPermissions == null || !ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
                     continue;
                 }
+                packages.add(packageName);
 
                 int deviceId = 0;//Context.DEVICE_ID_DEFAULT
                 if (allowed) {
@@ -513,7 +482,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             }
         }
 
-        configManager.update(uid, null, mask, value);
+        configManager.update(uid, packages, mask, value);
     }
 
     private void onPermissionRevoked(String packageName) {

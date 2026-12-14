@@ -10,25 +10,34 @@ public class GrantSyncTest {
 
     @Test
     public void storedDenialSurvivesTheStart() {
-        assertEquals(FLAG_DENIED, GrantSync.flags(FLAG_DENIED, false, true));
+        assertEquals(FLAG_DENIED, GrantSync.flags(FLAG_DENIED, false, true, false));
+        assertEquals(FLAG_DENIED, GrantSync.flags(FLAG_DENIED, false, true, true));
     }
 
     @Test
-    public void grantWithoutRuntimePermissionIsDropped() {
-        assertEquals(0, GrantSync.flags(FLAG_ALLOWED, false, true));
-        assertEquals(0, GrantSync.flags(0, false, true));
+    public void storedGrantNeedsTheRuntimePermission() {
+        assertEquals(FLAG_ALLOWED, GrantSync.flags(FLAG_ALLOWED, true, true, false));
+        assertEquals(0, GrantSync.flags(FLAG_ALLOWED, false, true, false));
+        assertEquals(0, GrantSync.flags(0, false, true, false));
     }
 
     @Test
-    public void runtimePermissionGrants() {
-        assertEquals(FLAG_ALLOWED, GrantSync.flags(0, true, true));
-        assertEquals(FLAG_ALLOWED, GrantSync.flags(FLAG_DENIED, true, true));
+    public void runtimePermissionAloneIsNoGrant() {
+        assertEquals(0, GrantSync.flags(0, true, true, false));
+        assertEquals(FLAG_DENIED, GrantSync.flags(FLAG_DENIED, true, true, false));
+    }
+
+    @Test
+    public void firstStartAdoptsRuntimePermissions() {
+        assertEquals(FLAG_ALLOWED, GrantSync.flags(0, true, true, true));
+        assertEquals(FLAG_ALLOWED, GrantSync.flags(FLAG_DENIED, true, true, true));
+        assertEquals(0, GrantSync.flags(FLAG_ALLOWED, false, true, true));
     }
 
     @Test
     public void unreliableCheckKeepsWhatIsStored() {
-        assertEquals(FLAG_ALLOWED, GrantSync.flags(FLAG_ALLOWED, false, false));
-        assertEquals(FLAG_DENIED, GrantSync.flags(FLAG_DENIED, false, false));
-        assertEquals(0, GrantSync.flags(0, false, false));
+        assertEquals(FLAG_ALLOWED, GrantSync.flags(FLAG_ALLOWED, false, false, false));
+        assertEquals(FLAG_DENIED, GrantSync.flags(FLAG_DENIED, false, false, false));
+        assertEquals(0, GrantSync.flags(0, true, false, true));
     }
 }
