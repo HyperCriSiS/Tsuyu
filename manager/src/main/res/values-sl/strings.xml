@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Privzeta (5555)</string>
     <string name="settings_tcp_port_hint">Če polje pustite prazno, se uporabijo privzeta vrata (5555)</string>
     <string name="settings_keep_wireless_debugging">Pusti brezžično odpravljanje napak vklopljeno</string>
+    <string name="settings_trusted_wifi">Brezžično odpravljanje napak samo v zaupanja vrednem omrežju Wi-Fi</string>
+    <string name="settings_trusted_wifi_summary">Samodejni zagoni vklopijo brezžično odpravljanje napak le, dokler je naprava povezana z zaupanja vrednim omrežjem. Ko naprava zapusti to omrežje, se izklopi. Tsuyu potrebuje stalen dostop do lokacije za branje imena omrežja</string>
+    <string name="settings_trusted_networks">Zaupanja vredna omrežja</string>
+    <string name="settings_trusted_networks_add">Dodaj trenutno omrežje</string>
+    <string name="settings_trusted_networks_unknown">Imena omrežja ni mogoče prebrati. Povežite se z omrežjem Wi-Fi, vklopite lokacijo in dovolite stalen dostop do lokacije.</string>
+    <string name="wadb_notification_trusted_wifi_required">Čakanje na zaupanja vredno omrežje Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_summary">Brezžično odpravljanje napak ostane po zagonu Tsuyu vklopljeno. Prej seznanjeni računalniki v istem omrežju se lahko nato povežejo z ADB, zato to možnost uporabljajte samo v zaupanja vrednih omrežjih</string>
     <string name="settings_auto_disable_usb_debugging">Samodejno izklopi odpravljanje napak prek USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Izklopi odpravljanje napak prek USB, ko se Tsuyu ustavi</string>

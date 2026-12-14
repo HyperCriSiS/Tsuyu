@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">預設 (5555)</string>
     <string name="settings_tcp_port_hint">留空則使用預設值 (5555)</string>
     <string name="settings_keep_wireless_debugging">保持無線偵錯開啟</string>
+    <string name="settings_trusted_wifi">僅在信任的 Wi-Fi 下使用無線偵錯</string>
+    <string name="settings_trusted_wifi_summary">自動啟動僅在裝置連線到信任的網路時開啟無線偵錯。裝置離開該網路後會關閉。Tsuyu 需要一律允許存取位置資訊才能讀取網路名稱</string>
+    <string name="settings_trusted_networks">信任的網路</string>
+    <string name="settings_trusted_networks_add">新增目前的網路</string>
+    <string name="settings_trusted_networks_unknown">無法讀取網路名稱。請連線至 Wi-Fi，開啟位置資訊，並一律允許存取位置資訊。</string>
+    <string name="wadb_notification_trusted_wifi_required">正在等待信任的 Wi-Fi 網路</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu 啟動後保持無線偵錯開啟。之後同一網路中已配對過的電腦都能連線至 ADB，因此請僅在信任的網路中使用</string>
     <string name="settings_auto_disable_usb_debugging">自動關閉 USB 偵錯</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu 停止時關閉 USB 偵錯</string>

@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Domyślny (5555)</string>
     <string name="settings_tcp_port_hint">Zostaw puste, aby użyć domyślnego (5555)</string>
     <string name="settings_keep_wireless_debugging">Zostaw debugowanie bezprzewodowe włączone</string>
+    <string name="settings_trusted_wifi">Debugowanie bezprzewodowe tylko w zaufanym Wi-Fi</string>
+    <string name="settings_trusted_wifi_summary">Automatyczne uruchomienia włączają debugowanie bezprzewodowe tylko wtedy, gdy urządzenie jest połączone z zaufaną siecią. Po opuszczeniu tej sieci przez urządzenie jest ono wyłączane. Tsuyu stale potrzebuje dostępu do lokalizacji, aby odczytać nazwę sieci</string>
+    <string name="settings_trusted_networks">Zaufane sieci</string>
+    <string name="settings_trusted_networks_add">Dodaj bieżącą sieć</string>
+    <string name="settings_trusted_networks_unknown">Nie można odczytać nazwy sieci. Połącz się z Wi-Fi, włącz lokalizację i zezwól na dostęp do lokalizacji przez cały czas.</string>
+    <string name="wadb_notification_trusted_wifi_required">Oczekiwanie na zaufaną sieć Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_summary">Debugowanie bezprzewodowe pozostaje włączone po uruchomieniu Tsuyu. Wcześniej sparowane komputery w tej samej sieci mogą wtedy łączyć się z ADB, więc używaj tego tylko w zaufanych sieciach</string>
     <string name="settings_auto_disable_usb_debugging">Wyłączaj debugowanie USB automatycznie</string>
     <string name="settings_auto_disable_usb_debugging_summary">Wyłącz debugowanie USB, gdy Tsuyu się zatrzyma</string>

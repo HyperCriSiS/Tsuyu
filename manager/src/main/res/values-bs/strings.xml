@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Zadano (5555)</string>
     <string name="settings_tcp_port_hint">Ostavite prazno za zadano (5555)</string>
     <string name="settings_keep_wireless_debugging">Ostavi bežično otklanjanje grešaka uključenim</string>
+    <string name="settings_trusted_wifi">Bežično otklanjanje grešaka samo na pouzdanoj Wi-Fi mreži</string>
+    <string name="settings_trusted_wifi_summary">Automatska pokretanja uključuju bežično otklanjanje grešaka samo dok je uređaj povezan s pouzdanom mrežom. Isključuje se kada uređaj napusti tu mrežu. Tsuyu stalno treba pristup lokaciji da bi pročitao naziv mreže</string>
+    <string name="settings_trusted_networks">Pouzdane mreže</string>
+    <string name="settings_trusted_networks_add">Dodaj trenutnu mrežu</string>
+    <string name="settings_trusted_networks_unknown">Nije moguće pročitati naziv mreže. Povežite se na Wi-Fi, uključite lokaciju i dozvolite pristup lokaciji cijelo vrijeme.</string>
+    <string name="wadb_notification_trusted_wifi_required">Čekanje na pouzdanu Wi-Fi mrežu</string>
     <string name="settings_keep_wireless_debugging_summary">Bežično otklanjanje grešaka ostaje uključeno nakon pokretanja aplikacije Tsuyu. Ranije upareni računari na istoj mreži tada se mogu povezati na ADB, zato to koristite samo na pouzdanim mrežama</string>
     <string name="settings_auto_disable_usb_debugging">Automatski isključi USB otklanjanje grešaka</string>
     <string name="settings_auto_disable_usb_debugging_summary">Isključi USB otklanjanje grešaka kad se Tsuyu zaustavi</string>

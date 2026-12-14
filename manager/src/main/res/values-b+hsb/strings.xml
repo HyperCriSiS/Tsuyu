@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Standard (5555)</string>
     <string name="settings_tcp_port_hint">Za standard (5555) prózdne wostajić</string>
     <string name="settings_keep_wireless_debugging">Bjezdrótne debugowanje zapinjene wostajić</string>
+    <string name="settings_trusted_wifi">Bjezdrótne debugowanje jenož na dowěrliwym WLAN</string>
+    <string name="settings_trusted_wifi_summary">Awtomatiske startowanja bjezdrótne debugowanje jenož zapinaja, mjeztym zo grat z dowěrliwej syću zwjazany je. Wupina so, hdyž grat tutu syć wopušći. Tsuyu přeco přistup k městnu trjeba, zo by mjeno syće čitał</string>
+    <string name="settings_trusted_networks">Dowěrliwe syće</string>
+    <string name="settings_trusted_networks_add">Aktualnu syć přidać</string>
+    <string name="settings_trusted_networks_unknown">Mjeno syće njeda so čitać. Zwjazajće so z WLAN, zapińće městno a dowolće přeco přistup k městnu.</string>
+    <string name="wadb_notification_trusted_wifi_required">Čaka so na dowěrliwu WLAN-syć</string>
     <string name="settings_keep_wireless_debugging_summary">Bjezdrótne debugowanje po startowanju Tsuyu zapinjene wostajić. Prjedy zwjazane kompjutery w samsnej syći móža so potom z ADB zwjazać, wužiwajće to tohodla jenož w dowěry hódnych syćach</string>
     <string name="settings_auto_disable_usb_debugging">USB-debugowanje awtomatisce wupinyć</string>
     <string name="settings_auto_disable_usb_debugging_summary">USB-debugowanje wupinyć, hdyž so Tsuyu zastaji</string>

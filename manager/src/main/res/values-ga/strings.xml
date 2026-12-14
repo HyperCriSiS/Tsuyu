@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Réamhshocrú (5555)</string>
     <string name="settings_tcp_port_hint">Fág folamh don réamhshocrú (5555)</string>
     <string name="settings_keep_wireless_debugging">Coinnigh dífhabhtú gan sreang air</string>
+    <string name="settings_trusted_wifi">Dífhabhtú gan sreang ar Wi-Fi iontaofa amháin</string>
+    <string name="settings_trusted_wifi_summary">Ní chuireann tosaithe uathoibríocha dífhabhtú gan sreang air ach amháin cé go bhfuil an gléas ceangailte le líonra iontaofa. Cuirtear as é nuair a fhágann an gléas an líonra sin. Teastaíonn rochtain ar shuíomh ó Tsuyu i gcónaí chun ainm an líonra a léamh</string>
+    <string name="settings_trusted_networks">Líonraí iontaofa</string>
+    <string name="settings_trusted_networks_add">Cuir an líonra reatha leis</string>
+    <string name="settings_trusted_networks_unknown">Ní féidir ainm an líonra a léamh. Ceangail le Wi-Fi, cuir suíomh air agus lig rochtain ar shuíomh i gcónaí.</string>
+    <string name="wadb_notification_trusted_wifi_required">Ag fanacht le líonra Wi-Fi iontaofa</string>
     <string name="settings_keep_wireless_debugging_summary">Fág dífhabhtú gan sreang air tar éis do Tsuyu tosú. Is féidir le ríomhairí a péireáladh roimhe seo ar an líonra céanna ceangal le ADB ansin, mar sin ná húsáid é seo ach ar líonraí iontaofa</string>
     <string name="settings_auto_disable_usb_debugging">Cas as dífhabhtú USB go huathoibríoch</string>
     <string name="settings_auto_disable_usb_debugging_summary">Cas as dífhabhtú USB nuair a stopann Tsuyu</string>

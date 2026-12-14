@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">기본값 (5555)</string>
     <string name="settings_tcp_port_hint">기본값(5555)을 사용하려면 비워 두세요</string>
     <string name="settings_keep_wireless_debugging">무선 디버깅 계속 켜 두기</string>
+    <string name="settings_trusted_wifi">신뢰할 수 있는 Wi-Fi에서만 무선 디버깅</string>
+    <string name="settings_trusted_wifi_summary">자동 시작 시 기기가 신뢰할 수 있는 네트워크에 연결된 동안에만 무선 디버깅을 켭니다. 기기가 해당 네트워크를 벗어나면 꺼집니다. 네트워크 이름을 읽으려면 Tsuyu에 항상 위치 정보 접근 권한이 필요합니다</string>
+    <string name="settings_trusted_networks">신뢰할 수 있는 네트워크</string>
+    <string name="settings_trusted_networks_add">현재 네트워크 추가</string>
+    <string name="settings_trusted_networks_unknown">네트워크 이름을 읽을 수 없습니다. Wi-Fi에 연결하고 위치를 켠 다음 위치 정보 접근을 항상 허용하세요.</string>
+    <string name="wadb_notification_trusted_wifi_required">신뢰할 수 있는 Wi-Fi 네트워크를 기다리는 중</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu가 시작된 뒤에도 무선 디버깅을 켜 둬요. 같은 네트워크에서 이전에 페어링한 컴퓨터가 ADB에 연결할 수 있으므로 신뢰할 수 있는 네트워크에서만 사용하세요</string>
     <string name="settings_auto_disable_usb_debugging">USB 디버깅 자동으로 끄기</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu가 중지되면 USB 디버깅 끄기</string>

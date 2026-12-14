@@ -19,6 +19,7 @@ import androidx.core.app.NotificationCompat
 import androidx.lifecycle.asFlow
 import androidx.work.*
 import java.io.EOFException
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
@@ -45,6 +46,7 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.TrustedWifi
 
 class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
@@ -70,7 +72,19 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 AdbStarter.stopTcp(applicationContext, tcpPort)
             }
 
-            val port = tcpPort.takeIf { it > 0 && ShizukuSettings.getTcpMode() } ?: callbackFlow {
+            val openPort = tcpPort.takeIf { it > 0 && ShizukuSettings.getTcpMode() }
+            if (openPort == null && !TrustedWifi.mayEnable(applicationContext)) {
+                // Wireless debugging stays off here. Look again later: once the delay is over, a new
+                // Wi-Fi connection runs the check right away.
+                if (BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
+                    BootLog.add(BootLog.Event.WAITING_WIFI, "trusted network")
+                }
+                updateNotification(applicationContext, WorkerState.AWAITING_TRUSTED_WIFI)
+                enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES)
+                return Result.success()
+            }
+
+            val port = openPort ?: callbackFlow {
                 fun newMdns() = AdbMdns(applicationContext, AdbMdns.TLS_CONNECT) { p ->
                     if (p.second > 0) trySend(p.second)
                 }
@@ -256,7 +270,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     companion object {
-        fun enqueue(context: Context) {
+        // A delayed request waits behind the running one instead of canceling it.
+        fun enqueue(context: Context, delayMinutes: Long = 0) {
             val cb = Constraints.Builder()
             if (EnvironmentUtils.isWifiRequired()) {
                 // Any Wi-Fi works for wireless debugging, including metered hotspots and networks without internet.
@@ -271,11 +286,12 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             val request = OneTimeWorkRequestBuilder<AdbStartWorker>()
                 .setConstraints(constraints)
+                .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(
                 "adb_start_worker",
-                ExistingWorkPolicy.REPLACE,
+                if (delayMinutes > 0) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,
                 request
             )
         }
@@ -285,6 +301,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 .any { !it.state.isFinished }
 
         private const val MAX_WADB_TOGGLES = 2
+        private const val TRUSTED_WIFI_RECHECK_MINUTES = 15L
         const val CHANNEL_ID = "AdbStartWorker"
         const val NOTIFICATION_ID = 1448
     }

@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Oletus (5555)</string>
     <string name="settings_tcp_port_hint">Jätä tyhjäksi oletusta varten (5555)</string>
     <string name="settings_keep_wireless_debugging">Pidä langaton vianetsintä käytössä</string>
+    <string name="settings_trusted_wifi">Langaton vianetsintä vain luotetussa Wi-Fi-verkossa</string>
+    <string name="settings_trusted_wifi_summary">Automaattiset käynnistykset ottavat langattoman vianetsinnän käyttöön vain, kun laite on yhteydessä luotettuun verkkoon. Se poistetaan käytöstä, kun laite poistuu verkosta. Tsuyu tarvitsee sijaintiluvan koko ajan verkon nimen lukemiseen</string>
+    <string name="settings_trusted_networks">Luotetut verkot</string>
+    <string name="settings_trusted_networks_add">Lisää nykyinen verkko</string>
+    <string name="settings_trusted_networks_unknown">Verkon nimeä ei voi lukea. Yhdistä Wi-Fi-verkkoon, ota sijainti käyttöön ja salli sijaintiin pääsy koko ajan.</string>
+    <string name="wadb_notification_trusted_wifi_required">Odotetaan luotettua Wi-Fi-verkkoa</string>
     <string name="settings_keep_wireless_debugging_summary">Langaton vianetsintä pysyy käytössä Tsuyun käynnistymisen jälkeen. Aiemmin laiteparin muodostaneet tietokoneet samassa verkossa voivat silloin yhdistää ADB:hen, joten käytä tätä vain luotettavissa verkoissa</string>
     <string name="settings_auto_disable_usb_debugging">Poista USB-vianetsintä käytöstä automaattisesti</string>
     <string name="settings_auto_disable_usb_debugging_summary">Poista USB-vianetsintä käytöstä, kun Tsuyu pysähtyy</string>

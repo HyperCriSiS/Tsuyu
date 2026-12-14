@@ -47,6 +47,16 @@
             android:summary="@string/settings_keep_wireless_debugging_summary" />
 
         <SwitchPreferenceCompat
+            android:key="trusted_wifi_only"
+            android:title="@string/settings_trusted_wifi"
+            android:summary="@string/settings_trusted_wifi_summary" />
+
+        <Preference
+            android:dependency="trusted_wifi_only"
+            android:key="trusted_networks"
+            android:title="@string/settings_trusted_networks" />
+
+        <SwitchPreferenceCompat
             android:key="auto_disable_usb_debugging"
             android:title="@string/settings_auto_disable_usb_debugging"
             android:summary="@string/settings_auto_disable_usb_debugging_summary" />

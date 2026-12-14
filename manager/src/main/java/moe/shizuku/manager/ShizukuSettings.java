@@ -12,7 +12,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 import java.lang.annotation.Retention;
+import java.util.Collections;
 import java.util.Locale;
+import java.util.Set;
 import moe.shizuku.manager.service.WatchdogService;
 import moe.shizuku.manager.receiver.BootCompleteReceiver;
 import moe.shizuku.manager.receiver.ManualStartReceiver;
@@ -36,6 +38,8 @@ public class ShizukuSettings {
         public static final String KEY_TCP_PORT = "tcp_port";
         public static final String KEY_AUTO_DISABLE_USB_DEBUGGING = "auto_disable_usb_debugging";
         public static final String KEY_KEEP_WIRELESS_DEBUGGING = "keep_wireless_debugging";
+        public static final String KEY_TRUSTED_WIFI_ONLY = "trusted_wifi_only";
+        public static final String KEY_TRUSTED_NETWORKS = "trusted_networks";
         public static final String KEY_LANGUAGE = "language";
         public static final String KEY_TRANSLATION = "translation";
         public static final String KEY_TRANSLATION_CONTRIBUTORS = "translation_contributors";
@@ -126,6 +130,14 @@ public class ShizukuSettings {
     
     public static boolean getKeepWirelessDebugging() {
         return getPreferences().getBoolean(Keys.KEY_KEEP_WIRELESS_DEBUGGING, false);
+    }
+
+    public static boolean getTrustedWifiOnly() {
+        return getPreferences().getBoolean(Keys.KEY_TRUSTED_WIFI_ONLY, false);
+    }
+
+    public static Set<String> getTrustedNetworks() {
+        return getPreferences().getStringSet(Keys.KEY_TRUSTED_NETWORKS, Collections.emptySet());
     }
 
     public static String getLastPromptedVersion() {

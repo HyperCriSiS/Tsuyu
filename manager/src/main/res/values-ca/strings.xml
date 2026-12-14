@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Per defecte (5555)</string>
     <string name="settings_tcp_port_hint">Deixa-ho buit per al valor per defecte (5555)</string>
     <string name="settings_keep_wireless_debugging">Mantén activada la depuració sense fil</string>
+    <string name="settings_trusted_wifi">Depuració sense fil només a Wi-Fi de confiança</string>
+    <string name="settings_trusted_wifi_summary">Els inicis automàtics només activen la depuració sense fil mentre el dispositiu està connectat a una xarxa de confiança. Es desactiva quan el dispositiu surt d\'aquesta xarxa. Tsuyu necessita accés a la ubicació en tot moment per llegir el nom de la xarxa</string>
+    <string name="settings_trusted_networks">Xarxes de confiança</string>
+    <string name="settings_trusted_networks_add">Afegeix la xarxa actual</string>
+    <string name="settings_trusted_networks_unknown">No es pot llegir el nom de la xarxa. Connecteu-vos a una Wi-Fi, activeu la ubicació i permeteu l\'accés a la ubicació en tot moment.</string>
+    <string name="wadb_notification_trusted_wifi_required">Esperant una xarxa Wi-Fi de confiança</string>
     <string name="settings_keep_wireless_debugging_summary">Deixa activada la depuració sense fil després d\'iniciar Tsuyu. Els ordinadors vinculats prèviament a la mateixa xarxa poden connectar-se a ADB, per això només s\'ha de fer servir en xarxes de confiança</string>
     <string name="settings_auto_disable_usb_debugging">Desactiva automàticament la depuració per USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuració per USB quan Tsuyu s\'aturi</string>

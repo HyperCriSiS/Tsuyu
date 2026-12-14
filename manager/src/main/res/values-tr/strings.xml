@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Varsayılan (5555)</string>
     <string name="settings_tcp_port_hint">Varsayılan (5555) için boş bırakın</string>
     <string name="settings_keep_wireless_debugging">Kablosuz hata ayıklamayı açık tut</string>
+    <string name="settings_trusted_wifi">Yalnızca güvenilir Wi-Fi ağında kablosuz hata ayıklama</string>
+    <string name="settings_trusted_wifi_summary">Otomatik başlatmalar kablosuz hata ayıklamayı yalnızca cihaz güvenilir bir ağa bağlıyken açar. Cihaz bu ağdan ayrıldığında kapatılır. Tsuyu, ağ adını okumak için her zaman konum erişimine ihtiyaç duyar</string>
+    <string name="settings_trusted_networks">Güvenilir ağlar</string>
+    <string name="settings_trusted_networks_add">Mevcut ağı ekle</string>
+    <string name="settings_trusted_networks_unknown">Ağ adı okunamıyor. Bir Wi-Fi ağına bağlanın, konumu açın ve konum erişimine her zaman izin verin.</string>
+    <string name="wadb_notification_trusted_wifi_required">Güvenilir bir Wi-Fi ağı bekleniyor</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu başladıktan sonra Kablosuz hata ayıklamayı açık bırakır. Aynı ağdaki daha önce eşlenmiş bilgisayarlar ADB\'ye bağlanabilir, bu yüzden yalnızca güvendiğiniz ağlarda kullanın</string>
     <string name="settings_auto_disable_usb_debugging">USB hata ayıklamayı otomatik kapat</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu durduğunda USB hata ayıklamayı kapat</string>

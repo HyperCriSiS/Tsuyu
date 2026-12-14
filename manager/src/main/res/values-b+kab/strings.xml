@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Amezwar (5555)</string>
     <string name="settings_tcp_port_hint">Eǧǧ ṣṣef i wayen amezwar (5555)</string>
     <string name="settings_keep_wireless_debugging">Eǧǧ asefsad war ttawil yermed</string>
+    <string name="settings_trusted_wifi">Asefsad war ttawil deg Wi-Fi yettwattkal kan</string>
+    <string name="settings_trusted_wifi_summary">Tshil tawurmant tessenker asefsad war ttawil kan mi ibedd ibenk yeqqen ɣer uzeṭṭa yettwattkal. Ittwakkes mi yeffeɣ ibenk seg uzeṭṭa-nni. Tsuyu yesra anekcum ɣer wadig yal tikkelt akken ad d-iɣer isem n uzeṭṭa</string>
+    <string name="settings_trusted_networks">Izeṭṭa yettwattkalen</string>
+    <string name="settings_trusted_networks_add">Rnu azeṭṭa amiran</string>
+    <string name="settings_trusted_networks_unknown">Ulamek ad d-yettwaɣer yisem n uzeṭṭa. Qqen ɣer Wi-Fi, rmed adig sakin sireg anekcum ɣer wadig yal tikkelt.</string>
+    <string name="wadb_notification_trusted_wifi_required">Yettraju azeṭṭa Wi-Fi yettwattkal</string>
     <string name="settings_keep_wireless_debugging_summary">Eǧǧ asefsad war ttawil yermed seld ma yebda Tsuyu. Iselkimen yettwazemlen send ɣef yiwen uzeṭṭa zemren ad qqnen ɣer ADB, ihi seqdec-it kan ɣef yizeṭṭa iɣef tettekleḍ</string>
     <string name="settings_auto_disable_usb_debugging">Sens asefsad USB s wudem awurman</string>
     <string name="settings_auto_disable_usb_debugging_summary">Sens asefsad USB mi yeḥbes Tsuyu</string>

@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Standard (5555)</string>
     <string name="settings_tcp_port_hint">La stå tomt for standard (5555)</string>
     <string name="settings_keep_wireless_debugging">Behald trådlaus feilsøking på</string>
+    <string name="settings_trusted_wifi">Trådlaus feilsøking berre på påliteleg Wi-Fi</string>
+    <string name="settings_trusted_wifi_summary">Automatiske start slår på trådlaus feilsøking berre medan eininga er kopla til eit påliteleg nettverk. Ho blir slått av når eininga forlèt nettverket. Tsuyu treng tilgang til posisjon heile tida for å lese nettverksnamnet</string>
+    <string name="settings_trusted_networks">Pålitelege nettverk</string>
+    <string name="settings_trusted_networks_add">Legg til gjeldande nettverk</string>
+    <string name="settings_trusted_networks_unknown">Kan ikkje lese nettverksnamnet. Kopla til Wi-Fi, slå på posisjon og tillat tilgang til posisjon heile tida.</string>
+    <string name="wadb_notification_trusted_wifi_required">Ventar på eit påliteleg Wi-Fi-nettverk</string>
     <string name="settings_keep_wireless_debugging_summary">La trådlaus feilsøking stå på etter at Tsuyu har starta. Tidlegare parde datamaskiner på same nettverk kan då kople til ADB, så bruk dette berre på pålitelege nettverk</string>
     <string name="settings_auto_disable_usb_debugging">Slå av USB-feilsøking automatisk</string>
     <string name="settings_auto_disable_usb_debugging_summary">Slå av USB-feilsøking når Tsuyu stoppar</string>

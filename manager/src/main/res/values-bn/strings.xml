@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">ডিফল্ট (5555)</string>
     <string name="settings_tcp_port_hint">ডিফল্টের (5555) জন্য ফাঁকা রাখুন</string>
     <string name="settings_keep_wireless_debugging">ওয়্যারলেস ডিবাগিং চালু রাখুন</string>
+    <string name="settings_trusted_wifi">ওয়্যারলেস ডিবাগিং শুধু বিশ্বস্ত Wi-Fi-তে</string>
+    <string name="settings_trusted_wifi_summary">স্বয়ংক্রিয়ভাবে চালু হলে ওয়্যারলেস ডিবাগিং শুধু তখনই চালু হয় যখন ডিভাইস কোনো বিশ্বস্ত নেটওয়ার্কের সাথে সংযুক্ত থাকে। ডিভাইস সেই নেটওয়ার্ক ছেড়ে গেলে এটি বন্ধ হয়ে যায়। নেটওয়ার্কের নাম পড়তে Tsuyu-র সব সময় লোকেশন অ্যাক্সেস প্রয়োজন</string>
+    <string name="settings_trusted_networks">বিশ্বস্ত নেটওয়ার্ক</string>
+    <string name="settings_trusted_networks_add">বর্তমান নেটওয়ার্ক যোগ করুন</string>
+    <string name="settings_trusted_networks_unknown">নেটওয়ার্কের নাম পড়া যাচ্ছে না। Wi-Fi-তে সংযুক্ত হন, লোকেশন চালু করুন এবং সব সময় লোকেশন অ্যাক্সেসের অনুমতি দিন।</string>
+    <string name="wadb_notification_trusted_wifi_required">একটি বিশ্বস্ত Wi-Fi নেটওয়ার্কের জন্য অপেক্ষা করা হচ্ছে</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu চালু হওয়ার পরও ওয়্যারলেস ডিবাগিং চালু থাকবে। তখন একই নেটওয়ার্কের আগে পেয়ার করা কম্পিউটার ADB-তে কানেক্ট করতে পারবে, তাই শুধু বিশ্বস্ত নেটওয়ার্কে ব্যবহার করুন</string>
     <string name="settings_auto_disable_usb_debugging">USB ডিবাগিং নিজে থেকে বন্ধ করুন</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu বন্ধ হলে USB ডিবাগিং বন্ধ করুন</string>

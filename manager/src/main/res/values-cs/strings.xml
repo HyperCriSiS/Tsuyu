@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Výchozí (5555)</string>
     <string name="settings_tcp_port_hint">Nechte prázdné pro výchozí hodnotu (5555)</string>
     <string name="settings_keep_wireless_debugging">Ponechat bezdrátové ladění zapnuté</string>
+    <string name="settings_trusted_wifi">Bezdrátové ladění jen na důvěryhodné Wi-Fi</string>
+    <string name="settings_trusted_wifi_summary">Automatické starty zapnou bezdrátové ladění jen tehdy, když je zařízení připojeno k důvěryhodné síti. Po opuštění této sítě se vypne. Tsuyu potřebuje trvalý přístup k poloze, aby mohla přečíst název sítě</string>
+    <string name="settings_trusted_networks">Důvěryhodné sítě</string>
+    <string name="settings_trusted_networks_add">Přidat aktuální síť</string>
+    <string name="settings_trusted_networks_unknown">Název sítě nelze přečíst. Připojte se k Wi-Fi, zapněte polohu a povolte trvalý přístup k poloze.</string>
+    <string name="wadb_notification_trusted_wifi_required">Čekání na důvěryhodnou síť Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_summary">Po spuštění Tsuyu ponechá bezdrátové ladění zapnuté. Dříve spárované počítače ve stejné síti se pak mohou připojit k ADB, proto tuto volbu používejte jen v důvěryhodných sítích</string>
     <string name="settings_auto_disable_usb_debugging">Automaticky vypnout ladění přes USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Vypnout ladění přes USB, když se Tsuyu zastaví</string>

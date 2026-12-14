@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Implicit (5555)</string>
     <string name="settings_tcp_port_hint">Lasă gol pentru valoarea implicită (5555)</string>
     <string name="settings_keep_wireless_debugging">Păstrează depanarea wireless activată</string>
+    <string name="settings_trusted_wifi">Depanare wireless doar pe Wi-Fi de încredere</string>
+    <string name="settings_trusted_wifi_summary">Pornirile automate activează depanarea wireless doar cât timp dispozitivul este conectat la o rețea de încredere. Aceasta este dezactivată când dispozitivul părăsește rețeaua. Tsuyu are nevoie permanent de acces la locație pentru a citi numele rețelei</string>
+    <string name="settings_trusted_networks">Rețele de încredere</string>
+    <string name="settings_trusted_networks_add">Adaugă rețeaua curentă</string>
+    <string name="settings_trusted_networks_unknown">Numele rețelei nu poate fi citit. Conectează-te la Wi-Fi, activează locația și permite accesul la locație tot timpul.</string>
+    <string name="wadb_notification_trusted_wifi_required">Se așteaptă o rețea Wi-Fi de încredere</string>
     <string name="settings_keep_wireless_debugging_summary">Lasă depanarea wireless activată după pornirea Tsuyu. Computerele asociate anterior din aceeași rețea se pot conecta atunci la ADB, așa că folosește această opțiune doar în rețele de încredere</string>
     <string name="settings_auto_disable_usb_debugging">Dezactivează automat depanarea USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Dezactivează depanarea USB când Tsuyu se oprește</string>

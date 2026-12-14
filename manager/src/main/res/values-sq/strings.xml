@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">E parazgjedhur (5555)</string>
     <string name="settings_tcp_port_hint">Lëreni bosh për të parazgjedhurën (5555)</string>
     <string name="settings_keep_wireless_debugging">Mbaj korrigjimin me valë të aktivizuar</string>
+    <string name="settings_trusted_wifi">Korrigjimi me valë vetëm në Wi-Fi të besuar</string>
+    <string name="settings_trusted_wifi_summary">Nisjet automatike e aktivizojnë korrigjimin me valë vetëm kur pajisja është e lidhur me një rrjet të besuar. Çaktivizohet kur pajisja largohet nga ai rrjet. Tsuyu ka nevojë për qasje të vazhdueshme në vendndodhje për të lexuar emrin e rrjetit</string>
+    <string name="settings_trusted_networks">Rrjete të besuara</string>
+    <string name="settings_trusted_networks_add">Shto rrjetin aktual</string>
+    <string name="settings_trusted_networks_unknown">Emri i rrjetit nuk mund të lexohet. Lidhu me Wi-Fi, aktivizo vendndodhjen dhe lejo qasjen e vazhdueshme në vendndodhje.</string>
+    <string name="wadb_notification_trusted_wifi_required">Po pritet për një rrjet të besuar Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_summary">Korrigjimi me valë mbetet i aktivizuar pasi niset Tsuyu. Kompjuterët e çiftuar më parë në të njëjtin rrjet mund të lidhen atëherë me ADB, ndaj përdoreni vetëm në rrjete të besuara</string>
     <string name="settings_auto_disable_usb_debugging">Çaktivizo automatikisht korrigjimin e USB-së</string>
     <string name="settings_auto_disable_usb_debugging_summary">Çaktivizo korrigjimin e USB-së kur ndalon Tsuyu</string>

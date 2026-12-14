@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Standard (5555)</string>
     <string name="settings_tcp_port_hint">Za standard (5555) prozne wóstajiś</string>
     <string name="settings_keep_wireless_debugging">Bźezdrotowe debugowanje zašaltowane wóstajiś</string>
+    <string name="settings_trusted_wifi">Bźezdrotowe debugowanje jano na dowěrjonem Wi-Fi</string>
+    <string name="settings_trusted_wifi_summary">Awtomatiske startowanja zašaltuju bźezdrotowe debugowanje jano, mjaztym až grat jo z dowěrjonym seśu zwězany. Wuša se, gaž grat toś ten seś spušćijo. Tsuyu trjeba pśecej pśistup k městnoseju, aby mě seśi cytał</string>
+    <string name="settings_trusted_networks">Dowěrjone seśe</string>
+    <string name="settings_trusted_networks_add">Aktualny seś pśidaś</string>
+    <string name="settings_trusted_networks_unknown">Mě seśi njedajo se cytaś. Zwězajśo se z Wi-Fi, zašaltujśo městno a dowólśo pśecej pśistup k městnoseju.</string>
+    <string name="wadb_notification_trusted_wifi_required">Cakanje na dowěrjony Wi-Fi-seś</string>
     <string name="settings_keep_wireless_debugging_summary">Bźezdrotowe debugowanje wóstanjo pó startowanju Tsuyu zašaltowane. Do togo parowane licadła we samsnej seśi se mógu pótom z ADB zwězaś, a togodla wužywajśo to jano w dowěry gódnych seśach</string>
     <string name="settings_auto_disable_usb_debugging">USB-debugowanje awtomatiski wótšaltowaś</string>
     <string name="settings_auto_disable_usb_debugging_summary">USB-debugowanje wótšaltowaś, gaž se Tsuyu zastajijo</string>

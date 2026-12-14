@@ -18,6 +18,7 @@ import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.TrustedWifi
 
 object AdbStarter {
     suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null) {
@@ -64,7 +65,7 @@ object AdbStarter {
                 }
             }
         } finally {
-            if (!ShizukuSettings.getKeepWirelessDebugging())
+            if (!ShizukuSettings.getKeepWirelessDebugging() || !TrustedWifi.mayEnable(context))
                 SettingsHelper.putGlobal(context, "adb_wifi_enabled", 0)
         }
     }

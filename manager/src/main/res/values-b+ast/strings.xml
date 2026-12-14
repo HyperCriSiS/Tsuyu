@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Por defeutu (5555)</string>
     <string name="settings_tcp_port_hint">Dexa en blanco pal valor por defeutu (5555)</string>
     <string name="settings_keep_wireless_debugging">Caltener activada la depuración inalámbrica</string>
+    <string name="settings_trusted_wifi">Depuración inalámbrica namás nuna Wi-Fi de confianza</string>
+    <string name="settings_trusted_wifi_summary">Los anicios automáticos activen la depuración inalámbrica namás mentres el preséu tea coneutáu a una rede de confianza. Desactívase cuando\'l preséu dexa esa rede. Tsuyu necesita accesu a la ubicación en tou momentu pa lleer el nome de la rede</string>
+    <string name="settings_trusted_networks">Redes de confianza</string>
+    <string name="settings_trusted_networks_add">Amestar la rede actual</string>
+    <string name="settings_trusted_networks_unknown">Nun se pue lleer el nome de la rede. Coneuta a una Wi-Fi, activa la ubicación y permite l\'accesu a la ubicación en tou momentu.</string>
+    <string name="wadb_notification_trusted_wifi_required">Esperando por una rede Wi-Fi de confianza</string>
     <string name="settings_keep_wireless_debugging_summary">Dexa activada la depuración inalámbrica dempués d\'aniciar Tsuyu. Los ordenadores enllazaos enantes na mesma rede puen conectase entós a ADB, polo que usa esto namás en redes de confianza</string>
     <string name="settings_auto_disable_usb_debugging">Desactivar la depuración USB automáticamente</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuración USB cuando Tsuyu pare</string>

@@ -1,5 +1,8 @@
 package moe.shizuku.manager.settings
 
+import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
+import android.Manifest.permission.ACCESS_COARSE_LOCATION
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.pm.PackageManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -58,6 +61,9 @@ import android.widget.EditText
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.ShizukuSystemApis
+import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.util.ResourceUtils
 import rikka.html.text.HtmlCompat
 import rikka.material.app.LocaleDelegate
@@ -87,6 +93,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private lateinit var batteryOptimizationListener: ActivityResultLauncher<Intent>
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
     private var batteryOptimizationContinuation: CancellableContinuation<Boolean>? = null
+
+    private val backgroundLocationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    private val locationRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        if (it[ACCESS_FINE_LOCATION] == true) backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
+    }
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (ShizukuStateMachine.isRunning()) {
@@ -223,6 +234,22 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         // Wireless debugging only exists where Shizuku can start over TLS.
         findPreference<Preference>(ShizukuSettings.Keys.KEY_KEEP_WIRELESS_DEBUGGING)!!.isVisible =
             EnvironmentUtils.isTlsSupported()
+
+        findPreference<Preference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
+            isVisible = EnvironmentUtils.isTlsSupported()
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue == true) requestLocation()
+                true
+            }
+        }
+        findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.apply {
+            isVisible = EnvironmentUtils.isTlsSupported()
+            summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString()
+            setOnPreferenceClickListener {
+                showTrustedNetworks(it)
+                true
+            }
+        }
 
         // The prompt needs the device credential option of Android 11.
         findPreference<Preference>(KEY_CONFIRM_GRANTS)!!.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
@@ -396,6 +423,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         when (key) {
             AppsCache.KEY_ENABLED -> if (!sharedPreferences.getBoolean(key, true)) AppsCache.clear()
             KEY_WATCHDOG -> watchdogPreference.isChecked = ShizukuSettings.isWatchdogRunning()
+            KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING -> TrustedWifi.updateWatch(requireContext())
             KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
             UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
                 updateBackgroundState()
@@ -429,6 +457,45 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         recyclerView.fixEdgeEffect()
 
         return recyclerView
+    }
+
+    // Android shows the network name only with location access, in the background only with "all the time".
+    private fun requestLocation() {
+        val context = requireContext()
+        // The server grants both without a prompt where adb may do that. Otherwise Android asks.
+        runCatching {
+            for (permission in arrayOf(ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION)) {
+                ShizukuSystemApis.grantRuntimePermission(context.packageName, permission, UserHandleCompat.myUserId())
+            }
+        }
+        if (context.checkSelfPermission(ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            locationRequest.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION))
+        } else if (context.checkSelfPermission(ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
+        }
+    }
+
+    private fun showTrustedNetworks(preference: Preference) {
+        val context = requireContext()
+        val names = ShizukuSettings.getTrustedNetworks().sorted().toTypedArray()
+        val kept = names.toMutableSet()
+        fun save(networks: Set<String>) {
+            ShizukuSettings.getPreferences().edit().putStringSet(KEY_TRUSTED_NETWORKS, networks).apply()
+            preference.summary = networks.sorted().joinToString()
+        }
+        AppAlertDialogBuilder(context)
+            .setTitle(R.string.settings_trusted_networks)
+            .setMultiChoiceItems(names, BooleanArray(names.size) { true }) { _, which, checked ->
+                if (checked) kept += names[which] else kept -= names[which]
+            }
+            .setPositiveButton(android.R.string.ok) { _, _ -> save(kept) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton(R.string.settings_trusted_networks_add) { _, _ ->
+                val ssid = TrustedWifi.currentSsid(context)
+                if (ssid != null) save(kept + ssid)
+                else SnackbarHelper.show(context, requireView(), context.getString(R.string.settings_trusted_networks_unknown))
+            }
+            .show()
     }
 
     private fun needsRestart(setting: String, newValue: Any? = null): Boolean {

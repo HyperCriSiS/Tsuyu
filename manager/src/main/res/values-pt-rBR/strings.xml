@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Padrão (5555)</string>
     <string name="settings_tcp_port_hint">Deixe em branco para usar o padrão (5555)</string>
     <string name="settings_keep_wireless_debugging">Manter a depuração sem fio ativada</string>
+    <string name="settings_trusted_wifi">Depuração sem fio somente em Wi-Fi confiável</string>
+    <string name="settings_trusted_wifi_summary">As inicializações automáticas ativam a depuração sem fio apenas enquanto o dispositivo estiver conectado a uma rede confiável. Ela é desativada quando o dispositivo sai dessa rede. O Tsuyu precisa de acesso ao local o tempo todo para ler o nome da rede</string>
+    <string name="settings_trusted_networks">Redes confiáveis</string>
+    <string name="settings_trusted_networks_add">Adicionar rede atual</string>
+    <string name="settings_trusted_networks_unknown">Não é possível ler o nome da rede. Conecte-se ao Wi-Fi, ative a localização e permita o acesso ao local o tempo todo.</string>
+    <string name="wadb_notification_trusted_wifi_required">Aguardando uma rede Wi-Fi confiável</string>
     <string name="settings_keep_wireless_debugging_summary">Deixa a depuração sem fio ativada depois que o Tsuyu inicia. Computadores já pareados na mesma rede poderão se conectar ao ADB, então use apenas em redes confiáveis</string>
     <string name="settings_auto_disable_usb_debugging">Desativar a depuração USB automaticamente</string>
     <string name="settings_auto_disable_usb_debugging_summary">Desativa a depuração USB quando o Tsuyu for parado</string>

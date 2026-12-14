@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Rukojol (5555)</string>
     <string name="settings_tcp_port_hint">Taya\' ch\'ayon richin ri rukojol (5555)</string>
     <string name="settings_keep_wireless_debugging">Tayaka\' kan ri depuración inalámbrica</string>
+    <string name="settings_trusted_wifi">Depuración inalámbrica xa xe pa Wi-Fi confiable</string>
+    <string name="settings_trusted_wifi_summary">Toq nikirisäx pa rukowäch, nitzij ri depuración inalámbrica xa xe toq ri samajib\'äl k\'o pa jun chokoy confiable. Nuqasäx toq nel pa ri chokoy. Tsuyu nrajo\' ri ubicación chi kajtz\'ij richin nuk\'ayij ri rub\'i\' ri chokoy</string>
+    <string name="settings_trusted_networks">Taq chokoy confiable</string>
+    <string name="settings_trusted_networks_add">Titz\'aqatisäx ri chokoy wakami</string>
+    <string name="settings_trusted_networks_unknown">Man nuk\'ayij ta ri rub\'i\' ri chokoy. Tichap rib\' pa Wi-Fi, tikirisaj ri ubicación y tiya\' b\'ey chi ri ubicación junelïk.</string>
+    <string name="wadb_notification_trusted_wifi_required">Nijoyob\'a\' jun Wi-Fi confiable</string>
     <string name="settings_keep_wireless_debugging_summary">Taya\' kan yakon ri depuración inalámbrica chi rij nikirisäx Tsuyu. Ri kematz\'ib\' junamatäl chik pa junan ch\'akulaj nikitikïr nikijunamaj rik\'in ADB, rma ri\' xa xe tawokisaj pa ch\'akulaj chi nawojb\'ej</string>
     <string name="settings_auto_disable_usb_debugging">Tachupu\' rakän ri depuración por USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tachupu\' ri depuración por USB toq nik\'is Tsuyu</string>

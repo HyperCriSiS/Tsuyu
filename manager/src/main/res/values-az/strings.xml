@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Defolt (5555)</string>
     <string name="settings_tcp_port_hint">Defolt (5555) üçün boş buraxın</string>
     <string name="settings_keep_wireless_debugging">Simsiz sazlamanı aktiv saxla</string>
+    <string name="settings_trusted_wifi">Simsiz sazlama yalnız etibarlı Wi-Fi-da</string>
+    <string name="settings_trusted_wifi_summary">Avtomatik başlatma simsiz sazlamanı yalnız cihaz etibarlı şəbəkəyə qoşulu olduqda aktiv edir. Cihaz həmin şəbəkədən ayrıldıqda söndürülür. Tsuyu şəbəkə adını oxumaq üçün həmişə məkana çıxış tələb edir</string>
+    <string name="settings_trusted_networks">Etibarlı şəbəkələr</string>
+    <string name="settings_trusted_networks_add">Cari şəbəkəni əlavə et</string>
+    <string name="settings_trusted_networks_unknown">Şəbəkə adı oxuna bilmir. Wi-Fi şəbəkəsinə qoşulun, məkanı aktiv edin və məkana həmişə çıxışa icazə verin.</string>
+    <string name="wadb_notification_trusted_wifi_required">Etibarlı Wi-Fi şəbəkəsi gözlənilir</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu başladıqdan sonra simsiz sazlamanı aktiv saxlayır. Eyni şəbəkədə əvvəl cütləşdirilmiş kompüterlər ADB-yə qoşula bilər, ona görə bunu yalnız etibarlı şəbəkələrdə istifadə edin</string>
     <string name="settings_auto_disable_usb_debugging">USB sazlamasını avtomatik söndür</string>
     <string name="settings_auto_disable_usb_debugging_summary">Tsuyu dayananda USB sazlamasını söndürür</string>

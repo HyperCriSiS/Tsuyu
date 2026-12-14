@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">ברירת מחדל (5555)</string>
     <string name="settings_tcp_port_hint">יש להשאיר ריק לברירת המחדל (5555)</string>
     <string name="settings_keep_wireless_debugging">להשאיר ניפוי באגים אלחוטי מופעל</string>
+    <string name="settings_trusted_wifi">ניפוי באגים אלחוטי רק ב-Wi-Fi מהימן</string>
+    <string name="settings_trusted_wifi_summary">הפעלות אוטומטיות מפעילות ניפוי באגים אלחוטי רק כשהמכשיר מחובר לרשת מהימנה. הוא מבוטל כשהמכשיר עוזב את הרשת. Tsuyu זקוק לגישה למיקום בכל זמן כדי לקרוא את שם הרשת</string>
+    <string name="settings_trusted_networks">רשתות מהימנות</string>
+    <string name="settings_trusted_networks_add">הוספת הרשת הנוכחית</string>
+    <string name="settings_trusted_networks_unknown">לא ניתן לקרוא את שם הרשת. יש להתחבר ל-Wi-Fi, להפעיל מיקום ולאפשר גישה למיקום בכל זמן.</string>
+    <string name="wadb_notification_trusted_wifi_required">ממתין ל-Wi-Fi מהימן</string>
     <string name="settings_keep_wireless_debugging_summary">משאיר את ניפוי הבאגים האלחוטי מופעל אחרי ש-Tsuyu מופעל. מחשבים שהותאמו בעבר באותה רשת יוכלו אז להתחבר ל-ADB, ולכן כדאי להשתמש באפשרות הזו רק ברשתות מהימנות</string>
     <string name="settings_auto_disable_usb_debugging">כיבוי אוטומטי של ניפוי באגים ב-USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">כיבוי ניפוי באגים ב-USB כש-Tsuyu נעצר</string>

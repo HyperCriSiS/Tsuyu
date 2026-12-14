@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Standaard (5555)</string>
     <string name="settings_tcp_port_hint">Laat leeg voor de standaard (5555)</string>
     <string name="settings_keep_wireless_debugging">Draadloze foutopsporing aanhouden</string>
+    <string name="settings_trusted_wifi">Draadloze foutopsporing alleen op vertrouwd wifi</string>
+    <string name="settings_trusted_wifi_summary">Bij automatisch starten wordt draadloze foutopsporing alleen ingeschakeld zolang het apparaat is verbonden met een vertrouwd netwerk. Het wordt uitgeschakeld zodra het apparaat dat netwerk verlaat. Tsuyu heeft altijd toegang tot de locatie nodig om de netwerknaam te lezen</string>
+    <string name="settings_trusted_networks">Vertrouwde netwerken</string>
+    <string name="settings_trusted_networks_add">Huidig netwerk toevoegen</string>
+    <string name="settings_trusted_networks_unknown">De netwerknaam kan niet worden gelezen. Maak verbinding met wifi, zet locatie aan en sta altijd toegang tot de locatie toe.</string>
+    <string name="wadb_notification_trusted_wifi_required">Wachten op een vertrouwd wifi-netwerk</string>
     <string name="settings_keep_wireless_debugging_summary">Laat draadloze foutopsporing aan nadat Tsuyu is gestart. Eerder gekoppelde computers op hetzelfde netwerk kunnen dan verbinding maken met ADB, dus gebruik dit alleen op vertrouwde netwerken</string>
     <string name="settings_auto_disable_usb_debugging">USB-foutopsporing automatisch uitschakelen</string>
     <string name="settings_auto_disable_usb_debugging_summary">Schakel USB-foutopsporing uit wanneer Tsuyu stopt</string>

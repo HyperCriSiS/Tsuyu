@@ -37,6 +37,7 @@ object ShizukuReceiverStarter {
 
     enum class WorkerState {
         AWAITING_WIFI,
+        AWAITING_TRUSTED_WIFI,
         AWAITING_RETRY,
         RUNNING,
         STOPPED
@@ -145,6 +146,7 @@ object ShizukuReceiverStarter {
         if (state == WorkerState.STOPPED) return
         val msgId = when (state) {
             WorkerState.AWAITING_WIFI -> R.string.wadb_notification_wifi_required
+            WorkerState.AWAITING_TRUSTED_WIFI -> R.string.wadb_notification_trusted_wifi_required
             WorkerState.AWAITING_RETRY -> R.string.wadb_notification_retry
             else -> null
         }

@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">По умолчанию (5555)</string>
     <string name="settings_tcp_port_hint">Оставьте пустым, чтобы использовать значение по умолчанию (5555)</string>
     <string name="settings_keep_wireless_debugging">Не отключать отладку по Wi-Fi</string>
+    <string name="settings_trusted_wifi">Беспроводная отладка только в доверенной сети Wi-Fi</string>
+    <string name="settings_trusted_wifi_summary">Автоматический запуск включает беспроводную отладку, только пока устройство подключено к доверенной сети. Когда устройство покидает эту сеть, отладка отключается. Для чтения названия сети Tsuyu требуется постоянный доступ к местоположению</string>
+    <string name="settings_trusted_networks">Доверенные сети</string>
+    <string name="settings_trusted_networks_add">Добавить текущую сеть</string>
+    <string name="settings_trusted_networks_unknown">Не удаётся прочитать название сети. Подключитесь к Wi-Fi, включите геолокацию и разрешите постоянный доступ к местоположению.</string>
+    <string name="wadb_notification_trusted_wifi_required">Ожидание доверенной сети Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_summary">Отладка по Wi-Fi остаётся включённой после запуска Tsuyu. Ранее подключённые компьютеры в той же сети смогут подключаться к ADB, поэтому используйте это только в доверенных сетях</string>
     <string name="settings_auto_disable_usb_debugging">Автоматически отключать отладку по USB</string>
     <string name="settings_auto_disable_usb_debugging_summary">Отключать отладку по USB, когда Tsuyu останавливается</string>

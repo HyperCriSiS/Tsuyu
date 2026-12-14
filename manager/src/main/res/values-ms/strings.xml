@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">Lalai (5555)</string>
     <string name="settings_tcp_port_hint">Biarkan kosong untuk lalai (5555)</string>
     <string name="settings_keep_wireless_debugging">Kekalkan penyahpepijatan wayarles hidup</string>
+    <string name="settings_trusted_wifi">Penyahpepijatan wayarles hanya pada Wi-Fi dipercayai</string>
+    <string name="settings_trusted_wifi_summary">Permulaan automatik hanya menghidupkan penyahpepijatan wayarles semasa peranti disambungkan ke rangkaian dipercayai. Ia dimatikan apabila peranti meninggalkan rangkaian itu. Tsuyu memerlukan akses lokasi sepanjang masa untuk membaca nama rangkaian</string>
+    <string name="settings_trusted_networks">Rangkaian dipercayai</string>
+    <string name="settings_trusted_networks_add">Tambah rangkaian semasa</string>
+    <string name="settings_trusted_networks_unknown">Tidak dapat membaca nama rangkaian. Sambung ke Wi-Fi, hidupkan lokasi dan benarkan akses lokasi sepanjang masa.</string>
+    <string name="wadb_notification_trusted_wifi_required">Menunggu rangkaian Wi-Fi dipercayai</string>
     <string name="settings_keep_wireless_debugging_summary">Biarkan penyahpepijatan wayarles hidup selepas Tsuyu dimulakan. Komputer yang telah digandingkan pada rangkaian yang sama kemudian boleh menyambung ke ADB, jadi gunakan ini pada rangkaian yang dipercayai sahaja</string>
     <string name="settings_auto_disable_usb_debugging">Matikan Penyahpepijatan USB secara automatik</string>
     <string name="settings_auto_disable_usb_debugging_summary">Matikan Penyahpepijatan USB apabila Tsuyu berhenti</string>

@@ -14,6 +14,7 @@ import moe.shizuku.manager.receiver.BootReminderReceiver
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.TrustedWifi
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.core.util.BuildUtils.atLeast30
 import rikka.material.app.LocaleDelegate
@@ -55,6 +56,7 @@ class ShizukuApplication : Application() {
         AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())
 
         DeathCause.watch(context)
+        TrustedWifi.updateWatch(context)
 
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
     }

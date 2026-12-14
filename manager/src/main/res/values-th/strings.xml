@@ -139,6 +139,12 @@
     <string name="settings_tcp_port_default">ค่าเริ่มต้น (5555)</string>
     <string name="settings_tcp_port_hint">เว้นว่างไว้เพื่อใช้ค่าเริ่มต้น (5555)</string>
     <string name="settings_keep_wireless_debugging">เปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายไว้</string>
+    <string name="settings_trusted_wifi">แก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายเฉพาะใน Wi-Fi ที่เชื่อถือได้</string>
+    <string name="settings_trusted_wifi_summary">การเริ่มอัตโนมัติจะเปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายเฉพาะเมื่ออุปกรณ์เชื่อมต่อกับเครือข่ายที่เชื่อถือได้ และจะปิดเมื่ออุปกรณ์ออกจากเครือข่ายนั้น Tsuyu ต้องการสิทธิ์เข้าถึงตำแหน่งตลอดเวลาเพื่ออ่านชื่อเครือข่าย</string>
+    <string name="settings_trusted_networks">เครือข่ายที่เชื่อถือได้</string>
+    <string name="settings_trusted_networks_add">เพิ่มเครือข่ายปัจจุบัน</string>
+    <string name="settings_trusted_networks_unknown">อ่านชื่อเครือข่ายไม่ได้ เชื่อมต่อ Wi-Fi เปิดตำแหน่ง และอนุญาตการเข้าถึงตำแหน่งตลอดเวลา</string>
+    <string name="wadb_notification_trusted_wifi_required">กำลังรอเครือข่าย Wi-Fi ที่เชื่อถือได้</string>
     <string name="settings_keep_wireless_debugging_summary">เปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายค้างไว้หลังเริ่ม Tsuyu คอมพิวเตอร์ที่เคยจับคู่ไว้ในเครือข่ายเดียวกันจะเชื่อมต่อ ADB ได้ จึงควรใช้เฉพาะในเครือข่ายที่เชื่อถือได้</string>
     <string name="settings_auto_disable_usb_debugging">ปิดการแก้ไขข้อบกพร่องผ่าน USB โดยอัตโนมัติ</string>
     <string name="settings_auto_disable_usb_debugging_summary">ปิดการแก้ไขข้อบกพร่องผ่าน USB เมื่อ Tsuyu หยุดทำงาน</string>
