@@ -13,6 +13,10 @@
 
         <item name="appColorPrimary">@color/app_color_light</item>
 
+        <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>
+        <item name="secondaryButtonBackgroundColor">?colorSurface</item>
+        <item name="secondaryButtonTextColor">?colorPrimary</item>
+
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
@@ -53,6 +57,10 @@
         <item name="colorSecondary">#DFD0A3</item>
         <item name="colorSecondaryContainer">#3A3122</item>
         <item name="colorOnSecondaryContainer">#DFD0A3</item>
+
+        <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>
+        <item name="secondaryButtonBackgroundColor">#11161D</item>
+        <item name="secondaryButtonTextColor">?colorOnPrimaryContainer</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>

@@ -29,6 +29,21 @@
         <item name="iconPadding">12dp</item>
     </style>
 
+    <!-- Secondary action: field-colored fill, thin gold border that brightens when pressed -->
+    <style name="SecondaryButton" parent="Widget.Material3Expressive.Button.OutlinedButton">
+        <item name="backgroundTint">@color/secondary_button_background_color</item>
+        <item name="android:textColor">@color/secondary_button_text_color</item>
+        <item name="iconTint">@color/secondary_button_text_color</item>
+        <item name="strokeColor">@color/secondary_button_stroke_color</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/secondary_button_ripple_color</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SecondaryButton</item>
+    </style>
+
+    <style name="ShapeAppearance.SecondaryButton" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerSize">6dp</item>
+    </style>
+
     <style name="CardTitle">
         <item name="android:textAppearance">?textAppearanceBodyLarge</item>
         <item name="android:textColor">?android:textColorPrimary</item>
