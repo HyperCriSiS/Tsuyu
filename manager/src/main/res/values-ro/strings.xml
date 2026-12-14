@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">După 4 ore</string>
     <string name="log_idle_stop">Oprit după o perioadă de inactivitate</string>
     <string name="settings_remind_after_boot">Amintește-mi să pornesc după repornire</string>
+    <string name="settings_remind_after_boot_summary_boot">„Pornire la boot” raportează singură problemele</string>
     <string name="home_automation_allow_intents">Permite intențiile de pornire și oprire</string>
     <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Permite Tsuyu să repornească fără Wi-Fi. (Tsuyu trebuie să fi rulat o dată de la pornirea dispozitivului.)"</string>

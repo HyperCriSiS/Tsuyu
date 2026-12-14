@@ -70,7 +70,7 @@ object ShizukuReceiverStarter {
                     showPermissionErrorNotification(context)
                 }
         } else {
-            BootLog.add(BootLog.Event.FAILED, "background start not supported")
+            bootFailed(context, "background start not supported")
             Log.w(AppConstants.TAG, "Background start not supported")
         }
     }
@@ -160,9 +160,16 @@ object ShizukuReceiverStarter {
         nm.notify(NOTIFICATION_ID, buildNotification(context, msg, prepareOnly))
     }
 
+    /** A boot start that ends without a worker to retry it says so, with "Attempt now". */
+    private fun bootFailed(context: Context, detail: String) {
+        if (!BootLog.add(BootLog.Event.FAILED, detail)) return
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.notify(NOTIFICATION_ID, buildNotification(context, context.getString(R.string.boot_log_failed, detail)))
+    }
+
     private fun rootStart(context: Context) {
         if (!Shell.getShell().isRoot) {
-            BootLog.add(BootLog.Event.FAILED, "no root")
+            bootFailed(context, "no root")
             //NotificationHelper.notify(context, AppConstants.NOTIFICATION_ID_STATUS, AppConstants.NOTIFICATION_CHANNEL_STATUS, R.string.notification_service_start_no_root)
             Shell.getCachedShell()?.close()
             return
@@ -173,8 +180,9 @@ object ShizukuReceiverStarter {
             val result = Shell.cmd(Starter.internalCommand).exec()
             if (!result.isSuccess) throw IllegalStateException(result.err.joinToString(" ").ifEmpty { "su exit ${result.code}" })
             BootLog.add(BootLog.Event.STARTED, "root")
+            (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
         } catch (e: Exception) {
-            BootLog.add(BootLog.Event.FAILED, e.message ?: e.javaClass.simpleName)
+            bootFailed(context, e.message ?: e.javaClass.simpleName)
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
             ShizukuStateMachine.update()
         }

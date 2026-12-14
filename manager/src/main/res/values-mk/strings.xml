@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">По 4 часа</string>
     <string name="log_idle_stop">Запрен по неактивност</string>
     <string name="settings_remind_after_boot">Потсети ме да стартувам по рестартирање</string>
+    <string name="settings_remind_after_boot_summary_boot">„Стартувај при вклучување“ сам пријавува проблеми</string>
     <string name="home_automation_allow_intents">Дозволи intents за стартување и запирање</string>
     <string name="settings_tcp_mode">TCP-режим</string>
     <string name="settings_tcp_mode_summary">"Овозможува Tsuyu да се рестартира без Wi-Fi. (Tsuyu мора да работел еднаш откако е вклучен уредот.)"</string>

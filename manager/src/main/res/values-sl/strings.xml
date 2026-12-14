@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">Po 4 urah</string>
     <string name="log_idle_stop">Ustavljeno po nedejavnosti</string>
     <string name="settings_remind_after_boot">Opomni me na zagon po ponovnem zagonu naprave</string>
+    <string name="settings_remind_after_boot_summary_boot">»Zaženi ob zagonu naprave« težave sporoča sam</string>
     <string name="home_automation_allow_intents">Dovoli intente za zagon in ustavitev</string>
     <string name="settings_tcp_mode">Način TCP</string>
     <string name="settings_tcp_mode_summary">"Tsuyu omogoča vnovičen zagon brez Wi-Fi. (Tsuyu mora biti od zagona naprave vsaj enkrat delovati.)"</string>

@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">4 گھنٹے بعد</string>
     <string name="log_idle_stop">غیر فعال رہنے کے بعد رک گیا</string>
     <string name="settings_remind_after_boot">ری بوٹ کے بعد شروع کرنے کی یاد دہانی کرائیں</string>
+    <string name="settings_remind_after_boot_summary_boot">«بوٹ پر شروع کریں» مسائل کی اطلاع خود دیتا ہے</string>
     <string name="home_automation_allow_intents">شروع اور بند کرنے والے Intents کی اجازت دیں</string>
     <string name="settings_tcp_mode">TCP موڈ</string>
     <string name="settings_tcp_mode_summary">"Tsuyu کو Wi-Fi کے بغیر دوبارہ شروع ہونے دیتا ہے۔ (ڈیوائس شروع ہونے کے بعد Tsuyu کا ایک بار چلا ہونا ضروری ہے۔)"</string>

@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">Nach 4 Stunden</string>
     <string name="log_idle_stop">Nach Inaktivität gestoppt</string>
     <string name="settings_remind_after_boot">Nach einem Neustart ans Starten erinnern</string>
+    <string name="settings_remind_after_boot_summary_boot">„Beim Booten starten“ meldet Probleme selbst</string>
     <string name="home_automation_allow_intents">Intents zum Starten und Stoppen erlauben</string>
     <string name="settings_tcp_mode">TCP-Modus</string>
     <string name="settings_tcp_mode_summary">"Tsuyu kann ohne WLAN neu starten. (Tsuyu muss seit dem letzten Neustart des Geräts einmal gelaufen sein.)"</string>

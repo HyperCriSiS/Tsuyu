@@ -1,8 +1,6 @@
 package moe.shizuku.manager.utils
 
-import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
-import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 
 /**
  * Records the steps of the last automatic start, so the app can show why a start on boot worked or failed.
@@ -22,10 +20,11 @@ object BootLog {
         add(Event.BOOT, ShizukuStateMachine.currentBoot().toString())
     }
 
+    /** Returns whether the step was recorded, see [accepts]. */
     @Synchronized
-    fun add(event: Event, detail: String = "") {
+    fun add(event: Event, detail: String = ""): Boolean {
         val current = if (event == Event.BOOT) emptyList() else ofBoot(entries(), ShizukuStateMachine.currentBoot())
-        if (!accepts(current.map { it.event }, event)) return
+        if (!accepts(current.map { it.event }, event)) return false
         val lines = raw().lines().filter { it.isNotEmpty() }.takeLast(MAX_ENTRIES - 1)
         val line = "${System.currentTimeMillis()}\t${event.name}\t${detail.replace('\n', ' ').replace('\t', ' ')}"
         ShizukuSettings.getPreferences().edit().putString(KEY, (lines + line).joinToString("\n")).apply()
@@ -37,8 +36,7 @@ object BootLog {
             // The boot and the start are recorded where they happen.
             Event.BOOT, Event.STARTED -> null
         }?.let { ActivityLog.add(it, detail) }
-        // Reached once per boot at most, see accepts().
-        if (event == Event.FAILED) ShizukuReceiverStarter.remind(ShizukuApplication.appContext)
+        return true
     }
 
     /**

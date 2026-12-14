@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">Selepas 4 jam</string>
     <string name="log_idle_stop">Dihentikan selepas melahu</string>
     <string name="settings_remind_after_boot">Ingatkan saya untuk mula selepas but semula</string>
+    <string name="settings_remind_after_boot_summary_boot">“Mula semasa but” melaporkan masalah sendiri</string>
     <string name="home_automation_allow_intents">Benarkan intent mula dan henti</string>
     <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Membolehkan Tsuyu dimulakan semula tanpa Wi-Fi. (Tsuyu mesti telah berjalan sekali sejak peranti dihidupkan.)"</string>

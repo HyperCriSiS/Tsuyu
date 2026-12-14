@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">Ná 4 uur</string>
     <string name="log_idle_stop">Gestop ná onaktiwiteit</string>
     <string name="settings_remind_after_boot">Herinner my om ná herbegin te begin</string>
+    <string name="settings_remind_after_boot_summary_boot">“Begin by selflaai” meld self probleme</string>
     <string name="home_automation_allow_intents">Laat begin- en stop-intents toe</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Laat Tsuyu sonder Wi-Fi herbegin. (Tsuyu moes sedert die toestel begin het een keer geloop het.)"</string>

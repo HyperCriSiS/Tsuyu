@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">Po 4 hodinách</string>
     <string name="log_idle_stop">Zastaveno po nečinnosti</string>
     <string name="settings_remind_after_boot">Připomenout spuštění po restartu zařízení</string>
+    <string name="settings_remind_after_boot_summary_boot">„Spustit při startu systému“ hlásí problémy samo</string>
     <string name="home_automation_allow_intents">Povolit intenty pro spuštění a zastavení</string>
     <string name="settings_tcp_mode">Režim TCP</string>
     <string name="settings_tcp_mode_summary">"Umožní restartovat Tsuyu bez Wi-Fi. (Tsuyu musí být od spuštění zařízení alespoň jednou spuštěn.)"</string>

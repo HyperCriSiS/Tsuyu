@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">Efter 4 timmar</string>
     <string name="log_idle_stop">Stoppades efter inaktivitet</string>
     <string name="settings_remind_after_boot">Påminn mig om att starta efter omstart</string>
+    <string name="settings_remind_after_boot_summary_boot">”Starta vid uppstart” rapporterar själv problem</string>
     <string name="home_automation_allow_intents">Tillåt intents för start och stopp</string>
     <string name="settings_tcp_mode">TCP-läge</string>
     <string name="settings_tcp_mode_summary">"Låter Tsuyu startas om utan Wi-Fi. (Tsuyu måste ha körts en gång sedan enheten startades.)"</string>

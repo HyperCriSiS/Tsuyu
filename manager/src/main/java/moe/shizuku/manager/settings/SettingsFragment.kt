@@ -155,6 +155,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                                 if (result) {
                                     ShizukuSettings.setStartOnBoot(context, newValue)
                                     isChecked = ShizukuSettings.getStartOnBoot(context)
+                                    syncBootReminder()
                                     if (newValue) (activity as? HomeActivity)?.requestLocalNetwork()
                                 }
                             }
@@ -183,6 +184,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
         }
 
+        syncBootReminder()
         findPreference<Preference>(KEY_REMIND_AFTER_BOOT)!!.setOnPreferenceChangeListener { _, newValue ->
             val enable = newValue as Boolean
             context.packageManager.setComponentEnabled(ComponentName(context, BootReminderReceiver::class.java), enable)
@@ -437,6 +439,19 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     }
 
     // Background search needs "Check for updates" to be on.
+    // The reminder is for devices without start on boot. The stored value stays, the receiver follows both.
+    private fun syncBootReminder() {
+        val context = requireContext()
+        val startOnBoot = ShizukuSettings.getStartOnBoot(context)
+        findPreference<Preference>(KEY_REMIND_AFTER_BOOT)!!.apply {
+            isEnabled = !startOnBoot
+            summary = if (startOnBoot) context.getString(R.string.settings_remind_after_boot_summary_boot) else null
+        }
+        context.packageManager.setComponentEnabled(
+            ComponentName(context, BootReminderReceiver::class.java), !startOnBoot && ShizukuSettings.getRemindAfterBoot()
+        )
+    }
+
     private fun updateBackgroundState() {
         findPreference<Preference>(UpdateCheckWorker.KEY_ENABLED)!!.isEnabled =
             ShizukuSettings.getUpdateMode() != ShizukuSettings.UpdateMode.OFF

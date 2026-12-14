@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">Μετά από 4 ώρες</string>
     <string name="log_idle_stop">Σταμάτησε λόγω αδράνειας</string>
     <string name="settings_remind_after_boot">Υπενθύμιση έναρξης μετά από επανεκκίνηση</string>
+    <string name="settings_remind_after_boot_summary_boot">Η «Έναρξη κατά την εκκίνηση» αναφέρει η ίδια τα προβλήματα</string>
     <string name="home_automation_allow_intents">Να επιτρέπονται τα intents έναρξης και διακοπής</string>
     <string name="settings_tcp_mode">Λειτουργία TCP</string>
     <string name="settings_tcp_mode_summary">"Επιτρέπει στο Tsuyu να επανεκκινεί χωρίς Wi-Fi. (Το Tsuyu πρέπει να έχει εκτελεστεί μία φορά από την εκκίνηση της συσκευής.)"</string>

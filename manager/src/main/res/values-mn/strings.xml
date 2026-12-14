@@ -135,6 +135,7 @@
     <string name="idle_stop_4h">4 цагийн дараа</string>
     <string name="log_idle_stop">Идэвхгүй байсны дараа зогслоо</string>
     <string name="settings_remind_after_boot">Дахин ассаны дараа эхлүүлэхийг сануулах</string>
+    <string name="settings_remind_after_boot_summary_boot">“Асахад эхлүүлэх” асуудлыг өөрөө мэдэгддэг</string>
     <string name="home_automation_allow_intents">Эхлүүлэх, зогсоох intent-ийг зөвшөөрөх</string>
     <string name="settings_tcp_mode">TCP горим</string>
     <string name="settings_tcp_mode_summary">"Tsuyu-г Wi-Fi-гүйгээр дахин эхлүүлэх боломж олгоно. (Төхөөрөмж асснаас хойш Tsuyu нэг удаа ажилласан байх ёстой.)"</string>
