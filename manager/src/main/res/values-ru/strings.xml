@@ -391,6 +391,10 @@
     <string name="access_log_entry">Количество: %1$d, последний раз: %2$s</string>
     <string name="access_log_shell">Команды оболочки</string>
     <string name="access_log_user_service">Пользовательская служба</string>
+    <string name="settings_usage_indicator">Индикатор использования</string>
+    <string name="settings_usage_indicator_summary">Показывать уведомление, пока приложение использует Tsuyu</string>
+    <string name="usage_notification_one">%1$s использует Tsuyu</string>
+    <string name="usage_notification_many">Приложений, использующих Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">Остановлен после отключения отладки по USB</string>
     <string name="home_check_death_usb_changed">Остановлен после изменения USB-подключения</string>
     <string name="home_check_death_screen_off">Остановлен после выключения экрана</string>

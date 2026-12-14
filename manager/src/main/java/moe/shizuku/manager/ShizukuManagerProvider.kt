@@ -1,6 +1,8 @@
 package moe.shizuku.manager
 
+import android.os.Binder
 import android.os.Bundle
+import android.os.Process
 import androidx.core.os.bundleOf
 import kotlinx.coroutines.android.asCoroutineDispatcher
 import kotlinx.coroutines.flow.first
@@ -12,9 +14,11 @@ import kotlinx.coroutines.TimeoutCancellationException
 import moe.shizuku.api.BinderContainer
 import moe.shizuku.manager.utils.Logger.LOGGER
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.UsageInsight
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.USER_SERVICE_ARG_TOKEN
 import rikka.shizuku.ShizukuProvider
+import rikka.shizuku.server.ServerConstants
 import rikka.shizuku.server.ktx.workerHandler
 
 class ShizukuManagerProvider : ShizukuProvider() {
@@ -31,6 +35,13 @@ class ShizukuManagerProvider : ShizukuProvider() {
 
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         if (extras == null) return null
+
+        if (method == ServerConstants.PROVIDER_METHOD_USAGE) {
+            // Only the server, which runs as shell or root, reports what the apps do.
+            val uid = Binder.getCallingUid()
+            if (uid == Process.SHELL_UID || uid == Process.ROOT_UID) UsageInsight.onServerEvent(extras)
+            return Bundle()
+        }
 
         return if (method == METHOD_SEND_USER_SERVICE) {
             try {

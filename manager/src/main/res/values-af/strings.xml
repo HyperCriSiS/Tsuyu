@@ -389,6 +389,10 @@
     <string name="access_log_entry">Aantal: %1$d, laaste: %2$s</string>
     <string name="access_log_shell">Shell-opdragte</string>
     <string name="access_log_user_service">Gebruikerdiens</string>
+    <string name="settings_usage_indicator">Gebruiksaanwyser</string>
+    <string name="settings_usage_indicator_summary">Wys \'n kennisgewing terwyl \'n program Tsuyu gebruik</string>
+    <string name="usage_notification_one">%1$s gebruik Tsuyu</string>
+    <string name="usage_notification_many">%1$d programme gebruik Tsuyu</string>
     <string name="home_check_death_usb_debugging">Gestop nadat USB-ontfouting afgeskakel is</string>
     <string name="home_check_death_usb_changed">Gestop nadat die USB-verbinding verander het</string>
     <string name="home_check_death_screen_off">Gestop nadat die skerm afgegaan het</string>

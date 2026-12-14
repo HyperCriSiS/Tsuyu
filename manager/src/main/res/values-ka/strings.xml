@@ -389,6 +389,10 @@
     <string name="access_log_entry">რაოდენობა: %1$d, ბოლოს: %2$s</string>
     <string name="access_log_shell">Shell-ის ბრძანებები</string>
     <string name="access_log_user_service">მომხმარებლის სერვისი</string>
+    <string name="settings_usage_indicator">გამოყენების ინდიკატორი</string>
+    <string name="settings_usage_indicator_summary">შეტყობინების ჩვენება, სანამ აპი იყენებს Tsuyu-ს</string>
+    <string name="usage_notification_one">%1$s იყენებს Tsuyu-ს</string>
+    <string name="usage_notification_many">%1$d აპი იყენებს Tsuyu-ს</string>
     <string name="home_check_death_usb_debugging">გაჩერდა USB გამართვის გამორთვის შემდეგ</string>
     <string name="home_check_death_usb_changed">გაჩერდა USB კავშირის ცვლილების შემდეგ</string>
     <string name="home_check_death_screen_off">გაჩერდა ეკრანის გამორთვის შემდეგ</string>

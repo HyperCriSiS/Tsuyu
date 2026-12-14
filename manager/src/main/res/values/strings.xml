@@ -462,4 +462,8 @@
     <string name="access_log_entry">Count: %1$d, last: %2$s</string>
     <string name="access_log_shell">Shell commands</string>
     <string name="access_log_user_service">User service</string>
+    <string name="settings_usage_indicator">Usage indicator</string>
+    <string name="settings_usage_indicator_summary">Show a notification while an app is using Tsuyu</string>
+    <string name="usage_notification_one">%1$s is using Tsuyu</string>
+    <string name="usage_notification_many">%1$d apps are using Tsuyu</string>
 </resources>

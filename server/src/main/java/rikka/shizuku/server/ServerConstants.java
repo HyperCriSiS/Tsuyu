@@ -42,6 +42,13 @@ public class ServerConstants {
 
     /** Record which system services the apps use. Turning it off drops what was recorded. */
     public static final int USAGE_OPTION_ACCESS_LOG = 1;
+    /** Tell the manager which apps are using the server, see {@link #PROVIDER_METHOD_USAGE}. */
+    public static final int USAGE_OPTION_INDICATOR = 1 << 1;
+
+    /** Method the server calls on the provider of the manager to report what the apps do. */
+    public static final String PROVIDER_METHOD_USAGE = "usage";
+    /** ArrayList of String: a package name for each app that is using the server right now. */
+    public static final String EXTRA_ACTIVE = "active";
 
     /** Names in the access log that are no system service. */
     public static final String ACCESS_SHELL = "shell";

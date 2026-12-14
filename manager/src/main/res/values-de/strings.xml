@@ -389,6 +389,10 @@
     <string name="access_log_entry">Anzahl: %1$d, zuletzt: %2$s</string>
     <string name="access_log_shell">Shell-Befehle</string>
     <string name="access_log_user_service">Benutzerdienst</string>
+    <string name="settings_usage_indicator">Nutzungsanzeige</string>
+    <string name="settings_usage_indicator_summary">Benachrichtigung anzeigen, während eine App Tsuyu nutzt</string>
+    <string name="usage_notification_one">%1$s nutzt Tsuyu</string>
+    <string name="usage_notification_many">%1$d Apps nutzen Tsuyu</string>
     <string name="home_check_death_usb_debugging">Gestoppt, nachdem USB-Debugging ausgeschaltet wurde</string>
     <string name="home_check_death_usb_changed">Gestoppt, nachdem sich die USB-Verbindung geändert hat</string>
     <string name="home_check_death_screen_off">Gestoppt, nachdem das Display ausgegangen ist</string>

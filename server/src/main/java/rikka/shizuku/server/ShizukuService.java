@@ -57,6 +57,7 @@ import rikka.parcelablelist.ParcelableListSlice;
 import rikka.rish.RishConfig;
 import rikka.shizuku.ShizukuApiConstants;
 import rikka.shizuku.server.api.IContentProviderUtils;
+import rikka.shizuku.server.ktx.HandlerKt;
 import rikka.shizuku.server.util.HandlerUtil;
 import rikka.shizuku.server.util.InstalledPackagesCompat;
 import rikka.shizuku.server.util.UserHandleCompat;
@@ -571,9 +572,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setUsageOptions");
             usageOptions = data.readInt();
-            if ((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) == 0) {
-                usageLog.clear();
-            }
+            usageLog.setNamesRecorded((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0);
+            HandlerKt.getWorkerHandler().post(usageIndicatorReset);
             reply.writeNoException();
             return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_getAccessLog) {
@@ -599,32 +599,101 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         String used = usedName(code, data, callingUid);
         boolean res = super.onTransact(code, data, reply, flags);
         // Reached only if the call was allowed: a denied one throws.
-        if (used != null) {
-            usageLog.record(callingUid, used, System.currentTimeMillis());
+        if (used != null && usageLog.record(callingUid, used, System.currentTimeMillis())
+                && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
+            HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
         }
         return res;
     }
 
+    /** The UIDs the manager shows as using the server. Null to send them in any case. Worker thread only. */
+    private List<Integer> shownUids = new ArrayList<>();
+
+    /**
+     * Tells the manager which apps are using the server whenever that changes. Started by the first use
+     * of an app and scheduled again only while an app is active.
+     */
+    private final Runnable usageIndicatorCheck = new Runnable() {
+
+        @Override
+        public void run() {
+            Handler handler = HandlerKt.getWorkerHandler();
+            handler.removeCallbacks(this);
+            long now = System.currentTimeMillis();
+            List<Integer> active = (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0
+                    ? usageLog.active(now) : new ArrayList<>();
+            if (!active.equals(shownUids)) {
+                shownUids = active;
+                ArrayList<String> packages = new ArrayList<>();
+                for (int uid : active) {
+                    List<String> names = PackageManagerApis.getPackagesForUidNoThrow(uid);
+                    packages.add(names.isEmpty() ? String.valueOf(uid) : names.get(0));
+                }
+                Bundle extras = new Bundle();
+                extras.putStringArrayList(ServerConstants.EXTRA_ACTIVE, packages);
+                sendUsageToManager(extras);
+            }
+            long delay = active.isEmpty() ? -1 : usageLog.nextCheckDelay(now);
+            if (delay >= 0) {
+                handler.postDelayed(this, delay);
+            }
+        }
+    };
+
+    /** The manager sent its settings, so it may have started anew and lost what it showed. */
+    private final Runnable usageIndicatorReset = () -> {
+        shownUids = null;
+        usageIndicatorCheck.run();
+    };
+
+    /** Calls the provider of the manager in every user, which also starts the app if it does not run. */
+    private static void sendUsageToManager(Bundle extras) {
+        String name = MANAGER_APPLICATION_ID + ".shizuku";
+        for (int userId : UserManagerApis.getUserIdsNoThrow()) {
+            IContentProvider provider = null;
+            try {
+                provider = ActivityManagerApis.getContentProviderExternal(name, userId, null, name);
+                if (provider != null) {
+                    IContentProviderUtils.callCompat(provider, null, name, ServerConstants.PROVIDER_METHOD_USAGE, null, extras);
+                }
+            } catch (Throwable tr) {
+                LOGGER.w(tr, "sendUsageToManager: user %d", userId);
+            } finally {
+                if (provider != null) {
+                    try {
+                        ActivityManagerApis.removeContentProviderExternal(name, null);
+                    } catch (Throwable tr) {
+                        LOGGER.w(tr, "removeContentProviderExternal");
+                    }
+                }
+            }
+        }
+    }
+
     /**
      * What a transaction of an app uses: the interface of the system service it calls, the shell or a user
-     * service. Null if it uses nothing or nothing is recorded. Only the target of a call is read, never
-     * its arguments.
+     * service; empty if the name is not known or not needed. Null if it uses nothing or nothing is
+     * recorded. Only the target of a call is read, never its arguments.
      */
     @Nullable
     private String usedName(int code, Parcel data, int callingUid) {
-        if ((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) == 0
+        if (usageOptions == 0
                 || callingUid == OsUtils.getUid()
                 || UserHandleCompat.getAppId(callingUid) == managerAppId) {
             return null;
         }
         switch (code) {
             case ShizukuApiConstants.BINDER_TRANSACTION_transact:
+                if ((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) == 0) {
+                    return "";
+                }
                 int position = data.dataPosition();
                 try {
                     data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
-                    return data.readStrongBinder().getInterfaceDescriptor();
+                    String descriptor = data.readStrongBinder().getInterfaceDescriptor();
+                    return descriptor == null ? "" : descriptor;
                 } catch (Throwable tr) {
-                    return null;
+                    return "";
                 } finally {
                     data.setDataPosition(position);
                 }

@@ -389,6 +389,10 @@
     <string name="access_log_entry">Numri: %1$d, së fundi: %2$s</string>
     <string name="access_log_shell">Komanda shell</string>
     <string name="access_log_user_service">Shërbim përdoruesi</string>
+    <string name="settings_usage_indicator">Treguesi i përdorimit</string>
+    <string name="settings_usage_indicator_summary">Shfaq një njoftim ndërsa një aplikacion përdor Tsuyu</string>
+    <string name="usage_notification_one">%1$s po përdor Tsuyu</string>
+    <string name="usage_notification_many">%1$d aplikacione po përdorin Tsuyu</string>
     <string name="home_check_death_usb_debugging">Ndaloi pasi u çaktivizua korrigjimi i USB-së</string>
     <string name="home_check_death_usb_changed">Ndaloi pasi ndryshoi lidhja USB</string>
     <string name="home_check_death_screen_off">Ndaloi pasi u fik ekrani</string>

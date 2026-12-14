@@ -59,6 +59,9 @@ class ShizukuApplication : Application() {
         DeathCause.watch(context)
         TrustedWifi.updateWatch(context)
         Shizuku.addBinderReceivedListenerSticky { UsageInsight.pushOptions() }
+        // What the usage indicator shows is stale without the server and when this process starts anew.
+        Shizuku.addBinderDeadListener { UsageInsight.showIndicator(emptyList()) }
+        UsageInsight.showIndicator(emptyList())
 
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
     }

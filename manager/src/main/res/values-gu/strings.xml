@@ -389,6 +389,10 @@
     <string name="access_log_entry">સંખ્યા: %1$d, છેલ્લે: %2$s</string>
     <string name="access_log_shell">શેલ આદેશો</string>
     <string name="access_log_user_service">વપરાશકર્તા સેવા</string>
+    <string name="settings_usage_indicator">વપરાશ સૂચક</string>
+    <string name="settings_usage_indicator_summary">કોઈ ઍપ Tsuyu વાપરતી હોય ત્યારે નોટિફિકેશન બતાવો</string>
+    <string name="usage_notification_one">%1$s Tsuyu વાપરી રહી છે</string>
+    <string name="usage_notification_many">%1$d ઍપ Tsuyu વાપરી રહી છે</string>
     <string name="home_check_death_usb_debugging">USB ડિબગીંગ બંધ થયા પછી બંધ થયું</string>
     <string name="home_check_death_usb_changed">USB કનેક્શન બદલાયા પછી બંધ થયું</string>
     <string name="home_check_death_screen_off">સ્ક્રીન બંધ થયા પછી બંધ થયું</string>

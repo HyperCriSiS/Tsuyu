@@ -390,6 +390,10 @@
     <string name="access_log_entry">מספר: %1$d, לאחרונה: %2$s</string>
     <string name="access_log_shell">פקודות Shell</string>
     <string name="access_log_user_service">שירות משתמש</string>
+    <string name="settings_usage_indicator">מחוון שימוש</string>
+    <string name="settings_usage_indicator_summary">הצגת התראה כל עוד אפליקציה משתמשת ב-Tsuyu</string>
+    <string name="usage_notification_one">%1$s משתמשת ב-Tsuyu</string>
+    <string name="usage_notification_many">אפליקציות שמשתמשות ב-Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">נעצר אחרי כיבוי ניפוי הבאגים ב-USB</string>
     <string name="home_check_death_usb_changed">נעצר אחרי שינוי בחיבור ה-USB</string>
     <string name="home_check_death_screen_off">נעצר אחרי כיבוי המסך</string>

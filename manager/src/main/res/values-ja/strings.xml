@@ -388,6 +388,10 @@
     <string name="access_log_entry">回数: %1$d、最終: %2$s</string>
     <string name="access_log_shell">シェルコマンド</string>
     <string name="access_log_user_service">ユーザーサービス</string>
+    <string name="settings_usage_indicator">使用中インジケーター</string>
+    <string name="settings_usage_indicator_summary">アプリが Tsuyu を使用している間、通知を表示</string>
+    <string name="usage_notification_one">%1$s が Tsuyu を使用中</string>
+    <string name="usage_notification_many">%1$d 個のアプリが Tsuyu を使用中</string>
     <string name="home_check_death_usb_debugging">USB デバッグがオフになった後に停止しました</string>
     <string name="home_check_death_usb_changed">USB 接続が変わった後に停止しました</string>
     <string name="home_check_death_screen_off">画面がオフになった後に停止しました</string>

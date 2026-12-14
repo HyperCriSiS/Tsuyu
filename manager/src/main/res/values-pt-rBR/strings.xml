@@ -390,6 +390,10 @@
     <string name="access_log_entry">Quantidade: %1$d, último: %2$s</string>
     <string name="access_log_shell">Comandos de shell</string>
     <string name="access_log_user_service">Serviço de usuário</string>
+    <string name="settings_usage_indicator">Indicador de uso</string>
+    <string name="settings_usage_indicator_summary">Mostrar uma notificação enquanto um app usa o Tsuyu</string>
+    <string name="usage_notification_one">%1$s está usando o Tsuyu</string>
+    <string name="usage_notification_many">%1$d apps estão usando o Tsuyu</string>
     <string name="home_check_death_usb_debugging">Parou depois que a depuração USB foi desativada</string>
     <string name="home_check_death_usb_changed">Parou depois que a conexão USB mudou</string>
     <string name="home_check_death_screen_off">Parou depois que a tela foi desligada</string>

@@ -389,6 +389,10 @@
     <string name="access_log_entry">Antal: %1$d, senast: %2$s</string>
     <string name="access_log_shell">Skalkommandon</string>
     <string name="access_log_user_service">Användartjänst</string>
+    <string name="settings_usage_indicator">Användningsindikator</string>
+    <string name="settings_usage_indicator_summary">Visa en avisering medan en app använder Tsuyu</string>
+    <string name="usage_notification_one">%1$s använder Tsuyu</string>
+    <string name="usage_notification_many">%1$d appar använder Tsuyu</string>
     <string name="home_check_death_usb_debugging">Stoppades efter att USB-felsökning stängdes av</string>
     <string name="home_check_death_usb_changed">Stoppades efter att USB-anslutningen ändrades</string>
     <string name="home_check_death_screen_off">Stoppades efter att skärmen stängdes av</string>

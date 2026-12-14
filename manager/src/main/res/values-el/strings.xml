@@ -389,6 +389,10 @@
     <string name="access_log_entry">Πλήθος: %1$d, τελευταία: %2$s</string>
     <string name="access_log_shell">Εντολές shell</string>
     <string name="access_log_user_service">Υπηρεσία χρήστη</string>
+    <string name="settings_usage_indicator">Ένδειξη χρήσης</string>
+    <string name="settings_usage_indicator_summary">Εμφάνιση ειδοποίησης όσο μια εφαρμογή χρησιμοποιεί το Tsuyu</string>
+    <string name="usage_notification_one">Η εφαρμογή %1$s χρησιμοποιεί το Tsuyu</string>
+    <string name="usage_notification_many">%1$d εφαρμογές χρησιμοποιούν το Tsuyu</string>
     <string name="home_check_death_usb_debugging">Σταμάτησε μετά την απενεργοποίηση του εντοπισμού σφαλμάτων USB</string>
     <string name="home_check_death_usb_changed">Σταμάτησε μετά από αλλαγή της σύνδεσης USB</string>
     <string name="home_check_death_screen_off">Σταμάτησε μετά το σβήσιμο της οθόνης</string>

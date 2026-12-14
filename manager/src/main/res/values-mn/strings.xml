@@ -389,6 +389,10 @@
     <string name="access_log_entry">Тоо: %1$d, сүүлд: %2$s</string>
     <string name="access_log_shell">Shell тушаал</string>
     <string name="access_log_user_service">Хэрэглэгчийн үйлчилгээ</string>
+    <string name="settings_usage_indicator">Ашиглалтын заагч</string>
+    <string name="settings_usage_indicator_summary">Апп Tsuyu-г ашиглаж байх үед мэдэгдэл харуулах</string>
+    <string name="usage_notification_one">%1$s Tsuyu-г ашиглаж байна</string>
+    <string name="usage_notification_many">%1$d апп Tsuyu-г ашиглаж байна</string>
     <string name="home_check_death_usb_debugging">USB дебаг унтарсны дараа зогслоо</string>
     <string name="home_check_death_usb_changed">USB холболт өөрчлөгдсөний дараа зогслоо</string>
     <string name="home_check_death_screen_off">Дэлгэц унтарсны дараа зогслоо</string>

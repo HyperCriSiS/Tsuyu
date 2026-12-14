@@ -389,6 +389,10 @@
     <string name="access_log_entry">تعداد: %1$d، آخری: %2$s</string>
     <string name="access_log_shell">شیل کمانڈز</string>
     <string name="access_log_user_service">یوزر سروس</string>
+    <string name="settings_usage_indicator">استعمال کا اشارہ</string>
+    <string name="settings_usage_indicator_summary">جب کوئی ایپ Tsuyu استعمال کر رہی ہو تو اطلاع دکھائیں</string>
+    <string name="usage_notification_one">%1$s Tsuyu استعمال کر رہی ہے</string>
+    <string name="usage_notification_many">%1$d ایپس Tsuyu استعمال کر رہی ہیں</string>
     <string name="home_check_death_usb_debugging">USB ڈیبگنگ بند ہونے کے بعد رک گیا</string>
     <string name="home_check_death_usb_changed">USB کنکشن بدلنے کے بعد رک گیا</string>
     <string name="home_check_death_screen_off">اسکرین بند ہونے کے بعد رک گیا</string>

@@ -393,6 +393,10 @@
     <string name="access_log_entry">العدد: %1$d، آخر مرة: %2$s</string>
     <string name="access_log_shell">أوامر Shell</string>
     <string name="access_log_user_service">خدمة المستخدم</string>
+    <string name="settings_usage_indicator">مؤشر الاستخدام</string>
+    <string name="settings_usage_indicator_summary">عرض إشعار أثناء استخدام تطبيق لـ Tsuyu</string>
+    <string name="usage_notification_one">%1$s يستخدم Tsuyu</string>
+    <string name="usage_notification_many">التطبيقات التي تستخدم Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">توقف بعد إيقاف تصحيح أخطاء USB</string>
     <string name="home_check_death_usb_changed">توقف بعد تغيّر اتصال USB</string>
     <string name="home_check_death_screen_off">توقف بعد إطفاء الشاشة</string>

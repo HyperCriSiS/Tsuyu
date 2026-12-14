@@ -389,6 +389,10 @@
     <string name="access_log_entry">تعداد: %1$d، آخرین: %2$s</string>
     <string name="access_log_shell">فرمان‌های Shell</string>
     <string name="access_log_user_service">سرویس کاربر</string>
+    <string name="settings_usage_indicator">نشانگر استفاده</string>
+    <string name="settings_usage_indicator_summary">نمایش اعلان هنگامی که برنامه‌ای از Tsuyu استفاده می‌کند</string>
+    <string name="usage_notification_one">%1$s در حال استفاده از Tsuyu است</string>
+    <string name="usage_notification_many">%1$d برنامه در حال استفاده از Tsuyu هستند</string>
     <string name="home_check_death_usb_debugging">پس از خاموش شدن اشکال‌زدایی USB متوقف شد</string>
     <string name="home_check_death_usb_changed">پس از تغییر اتصال USB متوقف شد</string>
     <string name="home_check_death_screen_off">پس از خاموش شدن صفحه متوقف شد</string>

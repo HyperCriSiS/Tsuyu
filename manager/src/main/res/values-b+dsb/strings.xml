@@ -391,6 +391,10 @@
     <string name="access_log_entry">Licba: %1$d, slědny raz: %2$s</string>
     <string name="access_log_shell">Shell-pśikaze</string>
     <string name="access_log_user_service">Wužywarska słužba</string>
+    <string name="settings_usage_indicator">Wužywański pokazowak</string>
+    <string name="settings_usage_indicator_summary">Powěźeńku pokazaś, mjaztym až nałoženje Tsuyu wužywa</string>
+    <string name="usage_notification_one">%1$s wužywa Tsuyu</string>
+    <string name="usage_notification_many">Nałoženja, kótarež wužywaju Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">Zastajone, za tym až USB-debugowanje jo se wótšaltowało</string>
     <string name="home_check_death_usb_changed">Zastajone, za tym až USB-zwisk jo se změnił</string>
     <string name="home_check_death_screen_off">Zastajone, za tym až wobrazowka jo se wótšaltowała</string>

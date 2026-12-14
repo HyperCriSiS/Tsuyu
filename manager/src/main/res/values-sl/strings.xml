@@ -391,6 +391,10 @@
     <string name="access_log_entry">Število: %1$d, nazadnje: %2$s</string>
     <string name="access_log_shell">Ukazi lupine</string>
     <string name="access_log_user_service">Uporabniška storitev</string>
+    <string name="settings_usage_indicator">Kazalnik uporabe</string>
+    <string name="settings_usage_indicator_summary">Prikaži obvestilo, medtem ko aplikacija uporablja Tsuyu</string>
+    <string name="usage_notification_one">%1$s uporablja Tsuyu</string>
+    <string name="usage_notification_many">Aplikacije, ki uporabljajo Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">Ustavljeno po izklopu odpravljanja napak prek USB</string>
     <string name="home_check_death_usb_changed">Ustavljeno po spremembi povezave USB</string>
     <string name="home_check_death_screen_off">Ustavljeno po izklopu zaslona</string>

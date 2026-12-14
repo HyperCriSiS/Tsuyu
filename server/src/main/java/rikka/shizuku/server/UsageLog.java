@@ -1,14 +1,16 @@
 package rikka.shizuku.server;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
- * What the apps used through the server, by UID: the name of a system service or the shell, how often and
- * when. Never arguments or data. Kept in memory only and capped: the app and the name that were used
- * longest ago make room for new ones. Times are {@code System.currentTimeMillis()} values.
+ * What the apps did with their access, by UID: when they last used it and, if names are recorded, what
+ * they used (the name of a system service or the shell), how often and when. Never arguments or data.
+ * Kept in memory only and capped: the app and the name that were used longest ago make room for new
+ * ones. Times are {@code System.currentTimeMillis()} values.
  */
 final class UsageLog {
 
@@ -16,6 +18,8 @@ final class UsageLog {
     static final int MAX_NAMES = 32;
     /** A name comes from the binder an app passes, so it can be anything. */
     static final int MAX_NAME_LENGTH = 100;
+    /** An app counts as using the server for this long after its last use. */
+    static final long ACTIVE_WINDOW = 10 * 1000;
 
     static final class Access {
 
@@ -30,7 +34,14 @@ final class UsageLog {
         }
     }
 
-    private final Map<Integer, Map<String, Access>> apps = lru(MAX_APPS);
+    private static final class App {
+
+        long last;
+        final Map<String, Access> accesses = lru(MAX_NAMES);
+    }
+
+    private final Map<Integer, App> apps = lru(MAX_APPS);
+    private boolean namesRecorded;
 
     private static <K, V> Map<K, V> lru(int max) {
         return new LinkedHashMap<K, V>(16, 0.75f, true) {
@@ -42,30 +53,78 @@ final class UsageLog {
         };
     }
 
-    synchronized void record(int uid, String name, long now) {
-        if (name.length() > MAX_NAME_LENGTH) {
-            name = name.substring(0, MAX_NAME_LENGTH);
+    // Also true while the clock was set back, so that an app does not look active for hours.
+    private static boolean isActive(long last, long now) {
+        return Math.abs(now - last) < ACTIVE_WINDOW;
+    }
+
+    /** Turning the names off drops the recorded ones. */
+    synchronized void setNamesRecorded(boolean namesRecorded) {
+        this.namesRecorded = namesRecorded;
+        if (!namesRecorded) {
+            for (App app : apps.values()) {
+                app.accesses.clear();
+            }
         }
-        Map<String, Access> accesses = apps.get(uid);
-        if (accesses == null) {
-            apps.put(uid, accesses = lru(MAX_NAMES));
+    }
+
+    /**
+     * @param name what was used, empty if it has no name
+     * @return true if the app was not active before
+     */
+    synchronized boolean record(int uid, String name, long now) {
+        App app = apps.get(uid);
+        if (app == null) {
+            apps.put(uid, app = new App());
         }
-        Access access = accesses.get(name);
-        if (access == null) {
-            accesses.put(name, access = new Access(name, now));
+        boolean becameActive = !isActive(app.last, now);
+        app.last = now;
+        if (namesRecorded && !name.isEmpty()) {
+            if (name.length() > MAX_NAME_LENGTH) {
+                name = name.substring(0, MAX_NAME_LENGTH);
+            }
+            Access access = app.accesses.get(name);
+            if (access == null) {
+                app.accesses.put(name, access = new Access(name, now));
+            }
+            access.last = now;
+            if (access.count < Integer.MAX_VALUE) {
+                access.count++;
+            }
         }
-        access.last = now;
-        if (access.count < Integer.MAX_VALUE) {
-            access.count++;
+        return becameActive;
+    }
+
+    /** The UIDs that are active, in ascending order. */
+    synchronized List<Integer> active(long now) {
+        List<Integer> res = new ArrayList<>();
+        for (Map.Entry<Integer, App> entry : apps.entrySet()) {
+            if (isActive(entry.getValue().last, now)) {
+                res.add(entry.getKey());
+            }
         }
+        Collections.sort(res);
+        return res;
+    }
+
+    /** The delay until the first active app stops being active, -1 if none is active. */
+    synchronized long nextCheckDelay(long now) {
+        long delay = -1;
+        for (App app : apps.values()) {
+            if (isActive(app.last, now)) {
+                long remaining = Math.min(ACTIVE_WINDOW, app.last + ACTIVE_WINDOW - now);
+                delay = delay < 0 ? remaining : Math.min(delay, remaining);
+            }
+        }
+        return delay;
     }
 
     /** A copy of what the UID used. */
     synchronized List<Access> get(int uid) {
         List<Access> res = new ArrayList<>();
-        Map<String, Access> accesses = apps.get(uid);
-        if (accesses != null) {
-            for (Access access : accesses.values()) {
+        App app = apps.get(uid);
+        if (app != null) {
+            for (Access access : app.accesses.values()) {
                 Access copy = new Access(access.name, access.first);
                 copy.last = access.last;
                 copy.count = access.count;
@@ -76,10 +135,9 @@ final class UsageLog {
     }
 
     synchronized void clear(int uid) {
-        apps.remove(uid);
-    }
-
-    synchronized void clear() {
-        apps.clear();
+        App app = apps.get(uid);
+        if (app != null) {
+            app.accesses.clear();
+        }
     }
 }

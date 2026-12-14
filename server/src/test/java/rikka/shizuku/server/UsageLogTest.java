@@ -1,15 +1,28 @@
 package rikka.shizuku.server;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import org.junit.Before;
 import org.junit.Test;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class UsageLogTest {
 
+    private static final long WINDOW = UsageLog.ACTIVE_WINDOW;
+    // Any time at which a new app, whose last use is 0, is not active.
+    private static final long T = 1000 * WINDOW;
+
     private final UsageLog log = new UsageLog();
+
+    @Before
+    public void recordNames() {
+        log.setNamesRecorded(true);
+    }
 
     private UsageLog.Access find(int uid, String name) {
         for (UsageLog.Access access : log.get(uid)) {
@@ -71,14 +84,64 @@ public class UsageLogTest {
     }
 
     @Test
-    public void clearDropsOneUidOrAll() {
+    public void clearDropsTheNamesOfOneUid() {
         log.record(10001, "a", 1);
         log.record(10002, "a", 1);
         log.clear(10001);
         assertTrue(log.get(10001).isEmpty());
         assertEquals(1, log.get(10002).size());
-        log.clear();
-        assertTrue(log.get(10002).isEmpty());
+    }
+
+    @Test
+    public void namesAreRecordedOnlyWhileTurnedOnAndDroppedWhenTurnedOff() {
+        log.setNamesRecorded(false);
+        assertTrue(log.get(10001).isEmpty());
+        assertTrue(log.record(10001, "a", T));
+        assertTrue(log.get(10001).isEmpty());
+        assertEquals(Collections.singletonList(10001), log.active(T));
+    }
+
+    @Test
+    public void useWithoutANameCountsAsActivityOnly() {
+        assertTrue(log.record(10001, "", T));
+        assertTrue(log.get(10001).isEmpty());
+        assertEquals(Collections.singletonList(10001), log.active(T));
+    }
+
+    @Test
+    public void appBecomesActiveOncePerBurst() {
+        assertTrue(log.record(10001, "a", T));
+        assertFalse(log.record(10001, "a", T + WINDOW - 1));
+        // Every use starts the window again.
+        assertFalse(log.record(10001, "a", T + 2 * WINDOW - 2));
+        assertTrue(log.record(10001, "a", T + 3 * WINDOW - 2));
+    }
+
+    @Test
+    public void appIsActiveForTheWindowAfterItsLastUse() {
+        log.record(10002, "a", T);
+        log.record(10001, "a", T + 5);
+        assertEquals(Arrays.asList(10001, 10002), log.active(T + WINDOW - 1));
+        assertEquals(Collections.singletonList(10001), log.active(T + WINDOW));
+        assertTrue(log.active(T + WINDOW + 5).isEmpty());
+    }
+
+    @Test
+    public void nextCheckIsWhenTheFirstActiveAppStops() {
+        assertEquals(-1, log.nextCheckDelay(T));
+        log.record(10001, "a", T);
+        log.record(10002, "a", T + 5);
+        assertEquals(WINDOW - 1, log.nextCheckDelay(T + 1));
+        assertEquals(5, log.nextCheckDelay(T + WINDOW));
+        assertEquals(-1, log.nextCheckDelay(T + WINDOW + 5));
+    }
+
+    @Test
+    public void clockSetBackDoesNotKeepAnAppActive() {
+        log.record(10001, "a", T);
+        assertTrue(log.active(T - WINDOW).isEmpty());
+        assertEquals(WINDOW, log.nextCheckDelay(T - WINDOW + 1));
+        assertTrue(log.record(10001, "a", T - WINDOW));
     }
 
     @Test

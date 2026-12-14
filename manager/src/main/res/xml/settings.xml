@@ -90,6 +90,11 @@
             android:key="announce_state"
             android:title="@string/settings_announce_state" />
 
+        <SwitchPreferenceCompat
+            android:key="usage_indicator"
+            android:summary="@string/settings_usage_indicator_summary"
+            android:title="@string/settings_usage_indicator" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

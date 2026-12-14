@@ -391,6 +391,10 @@
     <string name="access_log_entry">Liczba: %1$d, ostatnio: %2$s</string>
     <string name="access_log_shell">Polecenia powłoki</string>
     <string name="access_log_user_service">Usługa użytkownika</string>
+    <string name="settings_usage_indicator">Wskaźnik użycia</string>
+    <string name="settings_usage_indicator_summary">Pokazuj powiadomienie, gdy aplikacja korzysta z Tsuyu</string>
+    <string name="usage_notification_one">%1$s korzysta z Tsuyu</string>
+    <string name="usage_notification_many">Aplikacje korzystające z Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">Zatrzymano po wyłączeniu debugowania USB</string>
     <string name="home_check_death_usb_changed">Zatrzymano po zmianie połączenia USB</string>
     <string name="home_check_death_screen_off">Zatrzymano po wyłączeniu ekranu</string>

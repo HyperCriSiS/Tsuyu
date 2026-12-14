@@ -392,6 +392,10 @@
     <string name="access_log_entry">Líon: %1$d, is déanaí: %2$s</string>
     <string name="access_log_shell">Orduithe shell</string>
     <string name="access_log_user_service">Seirbhís úsáideora</string>
+    <string name="settings_usage_indicator">Táscaire úsáide</string>
+    <string name="settings_usage_indicator_summary">Taispeáin fógra fad is atá aip ag úsáid Tsuyu</string>
+    <string name="usage_notification_one">Tá %1$s ag úsáid Tsuyu</string>
+    <string name="usage_notification_many">Aipeanna atá ag úsáid Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">Stopadh tar éis dífhabhtú USB a chasadh as</string>
     <string name="home_check_death_usb_changed">Stopadh tar éis athrú ar an nasc USB</string>
     <string name="home_check_death_screen_off">Stopadh tar éis an scáileán a mhúchadh</string>

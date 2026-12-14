@@ -390,6 +390,10 @@
     <string name="access_log_entry">Număr: %1$d, ultima dată: %2$s</string>
     <string name="access_log_shell">Comenzi shell</string>
     <string name="access_log_user_service">Serviciu de utilizator</string>
+    <string name="settings_usage_indicator">Indicator de utilizare</string>
+    <string name="settings_usage_indicator_summary">Afișează o notificare cât timp o aplicație folosește Tsuyu</string>
+    <string name="usage_notification_one">%1$s folosește Tsuyu</string>
+    <string name="usage_notification_many">Aplicații care folosesc Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">S-a oprit după dezactivarea depanării USB</string>
     <string name="home_check_death_usb_changed">S-a oprit după schimbarea conexiunii USB</string>
     <string name="home_check_death_screen_off">S-a oprit după stingerea ecranului</string>

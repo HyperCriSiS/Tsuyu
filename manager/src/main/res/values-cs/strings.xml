@@ -391,6 +391,10 @@
     <string name="access_log_entry">Počet: %1$d, naposledy: %2$s</string>
     <string name="access_log_shell">Příkazy shellu</string>
     <string name="access_log_user_service">Uživatelská služba</string>
+    <string name="settings_usage_indicator">Indikátor používání</string>
+    <string name="settings_usage_indicator_summary">Zobrazit oznámení, když aplikace používá Tsuyu</string>
+    <string name="usage_notification_one">%1$s používá Tsuyu</string>
+    <string name="usage_notification_many">Aplikace používající Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">Zastaveno po vypnutí ladění přes USB</string>
     <string name="home_check_death_usb_changed">Zastaveno po změně připojení USB</string>
     <string name="home_check_death_screen_off">Zastaveno po vypnutí obrazovky</string>

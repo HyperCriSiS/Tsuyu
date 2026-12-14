@@ -388,6 +388,10 @@
     <string name="access_log_entry">Jumlah: %1$d, terakhir: %2$s</string>
     <string name="access_log_shell">Perintah shell</string>
     <string name="access_log_user_service">Layanan pengguna</string>
+    <string name="settings_usage_indicator">Indikator penggunaan</string>
+    <string name="settings_usage_indicator_summary">Tampilkan notifikasi selama aplikasi menggunakan Tsuyu</string>
+    <string name="usage_notification_one">%1$s sedang menggunakan Tsuyu</string>
+    <string name="usage_notification_many">%1$d aplikasi sedang menggunakan Tsuyu</string>
     <string name="home_check_death_usb_debugging">Berhenti setelah Proses debug USB dinonaktifkan</string>
     <string name="home_check_death_usb_changed">Berhenti setelah koneksi USB berubah</string>
     <string name="home_check_death_screen_off">Berhenti setelah layar mati</string>

@@ -388,6 +388,10 @@
     <string name="access_log_entry">Số lần: %1$d, lần cuối: %2$s</string>
     <string name="access_log_shell">Lệnh shell</string>
     <string name="access_log_user_service">Dịch vụ người dùng</string>
+    <string name="settings_usage_indicator">Chỉ báo sử dụng</string>
+    <string name="settings_usage_indicator_summary">Hiện thông báo khi có ứng dụng đang dùng Tsuyu</string>
+    <string name="usage_notification_one">%1$s đang dùng Tsuyu</string>
+    <string name="usage_notification_many">%1$d ứng dụng đang dùng Tsuyu</string>
     <string name="home_check_death_usb_debugging">Đã dừng sau khi gỡ lỗi USB bị tắt</string>
     <string name="home_check_death_usb_changed">Đã dừng sau khi kết nối USB thay đổi</string>
     <string name="home_check_death_screen_off">Đã dừng sau khi màn hình tắt</string>

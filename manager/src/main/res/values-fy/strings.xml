@@ -389,6 +389,10 @@
     <string name="access_log_entry">Oantal: %1$d, lêst: %2$s</string>
     <string name="access_log_shell">Shell-kommando\'s</string>
     <string name="access_log_user_service">Brûkerstsjinst</string>
+    <string name="settings_usage_indicator">Gebrûksyndikator</string>
+    <string name="settings_usage_indicator_summary">In melding toane wylst in app Tsuyu brûkt</string>
+    <string name="usage_notification_one">%1$s brûkt Tsuyu</string>
+    <string name="usage_notification_many">%1$d apps brûke Tsuyu</string>
     <string name="home_check_death_usb_debugging">Stoppe nei\'t USB-debugging útskeakele waard</string>
     <string name="home_check_death_usb_changed">Stoppe nei\'t de USB-ferbining feroare</string>
     <string name="home_check_death_screen_off">Stoppe nei\'t it skerm útgie</string>

@@ -389,6 +389,10 @@
     <string name="access_log_entry">Tal: %1$d, sist: %2$s</string>
     <string name="access_log_shell">Shell-kommandoar</string>
     <string name="access_log_user_service">Brukarteneste</string>
+    <string name="settings_usage_indicator">Bruksindikator</string>
+    <string name="settings_usage_indicator_summary">Vis eit varsel medan ein app brukar Tsuyu</string>
+    <string name="usage_notification_one">%1$s brukar Tsuyu</string>
+    <string name="usage_notification_many">%1$d appar brukar Tsuyu</string>
     <string name="home_check_death_usb_debugging">Stoppa etter at USB-feilsøking vart slått av</string>
     <string name="home_check_death_usb_changed">Stoppa etter at USB-tilkoplinga vart endra</string>
     <string name="home_check_death_screen_off">Stoppa etter at skjermen vart slått av</string>

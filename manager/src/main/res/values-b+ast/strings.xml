@@ -390,6 +390,10 @@
     <string name="access_log_entry">Cuenta: %1$d, últimu: %2$s</string>
     <string name="access_log_shell">Comandos de shell</string>
     <string name="access_log_user_service">Serviciu d\'usuariu</string>
+    <string name="settings_usage_indicator">Indicador d\'usu</string>
+    <string name="settings_usage_indicator_summary">Amosar un avisu mentes una aplicación usa Tsuyu</string>
+    <string name="usage_notification_one">%1$s ta usando Tsuyu</string>
+    <string name="usage_notification_many">%1$d aplicaciones tán usando Tsuyu</string>
     <string name="home_check_death_usb_debugging">Paró dempués de desactivase la depuración USB</string>
     <string name="home_check_death_usb_changed">Paró dempués de camudar la conexón USB</string>
     <string name="home_check_death_screen_off">Paró dempués d\'apagase la pantalla</string>

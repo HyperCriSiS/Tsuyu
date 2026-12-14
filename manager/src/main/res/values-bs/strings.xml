@@ -390,6 +390,10 @@
     <string name="access_log_entry">Broj: %1$d, posljednji put: %2$s</string>
     <string name="access_log_shell">Shell naredbe</string>
     <string name="access_log_user_service">Korisnička usluga</string>
+    <string name="settings_usage_indicator">Indikator korištenja</string>
+    <string name="settings_usage_indicator_summary">Prikaži obavještenje dok aplikacija koristi Tsuyu</string>
+    <string name="usage_notification_one">%1$s koristi Tsuyu</string>
+    <string name="usage_notification_many">Aplikacije koje koriste Tsuyu: %1$d</string>
     <string name="home_check_death_usb_debugging">Zaustavljeno nakon isključivanja USB otklanjanja grešaka</string>
     <string name="home_check_death_usb_changed">Zaustavljeno nakon promjene USB veze</string>
     <string name="home_check_death_screen_off">Zaustavljeno nakon isključivanja ekrana</string>
