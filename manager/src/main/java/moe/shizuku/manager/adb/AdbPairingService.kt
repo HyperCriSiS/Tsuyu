@@ -1,10 +1,12 @@
 package moe.shizuku.manager.adb
 
 import moe.shizuku.manager.utils.ActivityLog
+import android.Manifest
 import android.annotation.TargetApi
 import android.app.*
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -18,6 +20,8 @@ import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.home.HomeActivity
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter
+import moe.shizuku.manager.utils.ShizukuStateMachine
 import rikka.core.ktx.unsafeLazy
 import java.net.ConnectException
 
@@ -191,6 +195,14 @@ class AdbPairingService : Service() {
             text = getString(R.string.notification_adb_pairing_succeed_text)
 
             stopSearch()
+
+            // Start right away where the app can do so on its own; otherwise the notification offers it.
+            if (!ShizukuStateMachine.isRunning() &&
+                ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ADB &&
+                checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
+            ) {
+                ShizukuReceiverStarter.start(applicationContext, true)
+            }
         } else {
             title = getString(R.string.notification_adb_pairing_failed_title)
             ActivityLog.add(ActivityLog.Event.PAIRING_FAILED, exception?.message ?: exception?.javaClass?.simpleName ?: "")
