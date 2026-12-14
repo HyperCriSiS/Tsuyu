@@ -12,6 +12,9 @@
 
     <style name="ThemeOverlay.DynamicColors.Light" parent="ThemeOverlay.Material3.DynamicColors.Light.Shizuku"/>
 
-    <style name="ThemeOverlay.DynamicColors.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark.Shizuku"/>
+    <style name="ThemeOverlay.DynamicColors.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark.Shizuku">
+        <!-- With system colors the secondary button fill follows the dynamic palette -->
+        <item name="secondaryButtonBackgroundColor">?colorSurface</item>
+    </style>
 
 </resources>
