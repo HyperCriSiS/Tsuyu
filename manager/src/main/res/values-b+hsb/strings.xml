@@ -215,6 +215,8 @@
     <string name="permission_description">Dowola nałožkej, Tsuyu wužiwać.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> dowolić, zo by %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Přeco dowolić</string>
+    <string name="grant_dialog_button_allow_one_hour">Na 1 hodźinu dowolić</string>
+    <string name="grant_dialog_button_allow_one_time">Jenož tónkróć</string>
     <string name="grant_dialog_button_deny">"Wotpokazać"</string>
     <string name="start_with_root_failed">Startowanje njeje móžno: přistup roota njeje so dał abo tutón grat nima root.</string>
     <string name="wadb_notification_title">Tsuyu so startuje…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Hišće žadyn nałožk Tsuyu njeje žadał.</string>
     <string name="home_apps_allow_all">Wšě zapinyć</string>
     <string name="home_apps_revoke_all">Wšě wupinyć</string>
+    <string name="home_apps_pause_all">Wšě pawzować</string>
+    <string name="home_apps_paused">Pawzowane</string>
+    <string name="home_apps_resume">Pokročować</string>
     <string name="home_apps_allowed">Dowolene</string>
+    <string name="home_apps_allowed_until">Dowolene hač do %1$s</string>
     <string name="home_apps_wants_access">Žada přistup</string>
     <string name="activity_log_title">Aktiwita</string>
     <string name="activity_log_empty">Hišće ničo zaznamjenjene.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: žadanje wotpokazane</string>
     <string name="log_access_granted">%1$s: přistup dowoleny</string>
     <string name="log_access_revoked">%1$s: přistup zebrany</string>
+    <string name="log_apps_paused">Wšě nałožki pawzowane</string>
+    <string name="log_apps_resumed">Nałožki pokročowane</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Podawki zaznamjenić</string>
     <string name="settings_activity_log_summary">Startowanja, zastajenja a přistupy za rajtark Log</string>

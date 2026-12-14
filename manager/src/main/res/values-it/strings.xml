@@ -215,6 +215,8 @@
     <string name="permission_description">Consente all\'app di usare Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Consentire a <b>%1$s</b> di %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Consenti sempre</string>
+    <string name="grant_dialog_button_allow_one_hour">Consenti per 1 ora</string>
+    <string name="grant_dialog_button_allow_one_time">Solo questa volta</string>
     <string name="grant_dialog_button_deny">"Nega"</string>
     <string name="start_with_root_failed">Impossibile avviare: l\'accesso root non è stato concesso, oppure il dispositivo non ha il root.</string>
     <string name="wadb_notification_title">Avvio di Tsuyu in corso…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Nessuna app ha ancora richiesto Tsuyu.</string>
     <string name="home_apps_allow_all">Attiva tutto</string>
     <string name="home_apps_revoke_all">Disattiva tutto</string>
+    <string name="home_apps_pause_all">Sospendi tutto</string>
+    <string name="home_apps_paused">In pausa</string>
+    <string name="home_apps_resume">Riprendi</string>
     <string name="home_apps_allowed">Consentite</string>
+    <string name="home_apps_allowed_until">Consentite fino alle %1$s</string>
     <string name="home_apps_wants_access">Richiedono l\'accesso</string>
     <string name="activity_log_title">Attività</string>
     <string name="activity_log_empty">Ancora nulla di registrato.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: richiesta negata</string>
     <string name="log_access_granted">%1$s: accesso consentito</string>
     <string name="log_access_revoked">%1$s: accesso revocato</string>
+    <string name="log_apps_paused">Tutte le app in pausa</string>
+    <string name="log_apps_resumed">App riattivate</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Registra eventi</string>
     <string name="settings_activity_log_summary">Avvii, arresti e accessi per la scheda Log</string>

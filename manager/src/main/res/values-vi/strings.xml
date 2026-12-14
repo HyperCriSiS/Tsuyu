@@ -215,6 +215,8 @@
     <string name="permission_description">Cho phép ứng dụng dùng Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Cho phép <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Luôn cho phép</string>
+    <string name="grant_dialog_button_allow_one_hour">Cho phép trong 1 giờ</string>
+    <string name="grant_dialog_button_allow_one_time">Chỉ lần này</string>
     <string name="grant_dialog_button_deny">"Từ chối"</string>
     <string name="start_with_root_failed">Không thể khởi động: chưa được cấp quyền root hoặc thiết bị này chưa root.</string>
     <string name="wadb_notification_title">Đang khởi động Tsuyu…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Chưa có ứng dụng nào yêu cầu Tsuyu.</string>
     <string name="home_apps_allow_all">Bật tất cả</string>
     <string name="home_apps_revoke_all">Tắt tất cả</string>
+    <string name="home_apps_pause_all">Tạm dừng tất cả</string>
+    <string name="home_apps_paused">Đã tạm dừng</string>
+    <string name="home_apps_resume">Tiếp tục</string>
     <string name="home_apps_allowed">Đã cho phép</string>
+    <string name="home_apps_allowed_until">Đã cho phép đến %1$s</string>
     <string name="home_apps_wants_access">Yêu cầu truy cập</string>
     <string name="activity_log_title">Hoạt động</string>
     <string name="activity_log_empty">Chưa ghi nhận gì.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: đã từ chối yêu cầu</string>
     <string name="log_access_granted">%1$s: đã cho phép truy cập</string>
     <string name="log_access_revoked">%1$s: đã thu hồi quyền truy cập</string>
+    <string name="log_apps_paused">Đã tạm dừng tất cả ứng dụng</string>
+    <string name="log_apps_resumed">Đã tiếp tục các ứng dụng</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Ghi lại sự kiện</string>
     <string name="settings_activity_log_summary">Lần khởi động, lần dừng và quyền truy cập cho thẻ Log</string>

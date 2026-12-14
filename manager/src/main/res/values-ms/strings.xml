@@ -215,6 +215,8 @@
     <string name="permission_description">Benarkan apl menggunakan Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Benarkan <b>%1$s</b> untuk %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Benarkan sepanjang masa</string>
+    <string name="grant_dialog_button_allow_one_hour">Benarkan selama 1 jam</string>
+    <string name="grant_dialog_button_allow_one_time">Kali ini sahaja</string>
     <string name="grant_dialog_button_deny">"Tolak"</string>
     <string name="start_with_root_failed">Tidak dapat dimulakan: akses root tidak diberikan, atau peranti ini tidak di-root.</string>
     <string name="wadb_notification_title">Memulakan Tsuyu…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Belum ada apl yang meminta Tsuyu.</string>
     <string name="home_apps_allow_all">Hidupkan semua</string>
     <string name="home_apps_revoke_all">Matikan semua</string>
+    <string name="home_apps_pause_all">Jeda semua</string>
+    <string name="home_apps_paused">Dijeda</string>
+    <string name="home_apps_resume">Sambung semula</string>
     <string name="home_apps_allowed">Dibenarkan</string>
+    <string name="home_apps_allowed_until">Dibenarkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>
     <string name="activity_log_title">Aktiviti</string>
     <string name="activity_log_empty">Belum ada yang direkodkan.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: permintaan ditolak</string>
     <string name="log_access_granted">%1$s: akses dibenarkan</string>
     <string name="log_access_revoked">%1$s: akses dialih keluar</string>
+    <string name="log_apps_paused">Semua apl dijeda</string>
+    <string name="log_apps_resumed">Apl disambung semula</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Rekod peristiwa</string>
     <string name="settings_activity_log_summary">Permulaan, penghentian dan akses untuk tab Log</string>

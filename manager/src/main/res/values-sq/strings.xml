@@ -215,6 +215,8 @@
     <string name="permission_description">Lejon aplikacionin të përdorë Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Të lejohet <b>%1$s</b> të %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Lejo gjithmonë</string>
+    <string name="grant_dialog_button_allow_one_hour">Lejo për 1 orë</string>
+    <string name="grant_dialog_button_allow_one_time">Vetëm këtë herë</string>
     <string name="grant_dialog_button_deny">"Refuzo"</string>
     <string name="start_with_root_failed">Nuk niset dot: qasja root nuk u dha, ose pajisja nuk ka root.</string>
     <string name="wadb_notification_title">Tsuyu po niset…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Asnjë aplikacion nuk ka kërkuar ende Tsuyu.</string>
     <string name="home_apps_allow_all">Aktivizo të gjitha</string>
     <string name="home_apps_revoke_all">Çaktivizo të gjitha</string>
+    <string name="home_apps_pause_all">Vendos të gjitha në pauzë</string>
+    <string name="home_apps_paused">Në pauzë</string>
+    <string name="home_apps_resume">Vazhdo</string>
     <string name="home_apps_allowed">Të lejuara</string>
+    <string name="home_apps_allowed_until">Të lejuara deri në %1$s</string>
     <string name="home_apps_wants_access">Kërkon qasje</string>
     <string name="activity_log_title">Veprimtaria</string>
     <string name="activity_log_empty">Ende nuk është regjistruar asgjë.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: kërkesa u refuzua</string>
     <string name="log_access_granted">%1$s: qasja u lejua</string>
     <string name="log_access_revoked">%1$s: qasja u hoq</string>
+    <string name="log_apps_paused">Të gjitha aplikacionet në pauzë</string>
+    <string name="log_apps_resumed">Aplikacionet vazhduan</string>
     <string name="settings_log">Regjistri</string>
     <string name="settings_activity_log">Regjistro ngjarjet</string>
     <string name="settings_activity_log_summary">Nisjet, ndalimet dhe qasjet për skedën Regjistri</string>

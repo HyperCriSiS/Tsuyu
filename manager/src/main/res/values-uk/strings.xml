@@ -215,6 +215,8 @@
     <string name="permission_description">Дозволяє застосунку використовувати Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Дозволити <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Дозволити завжди</string>
+    <string name="grant_dialog_button_allow_one_hour">Дозволити на 1 годину</string>
+    <string name="grant_dialog_button_allow_one_time">Лише цього разу</string>
     <string name="grant_dialog_button_deny">"Заборонити"</string>
     <string name="start_with_root_failed">Не вдається запустити: доступ root не надано або на пристрої немає root.</string>
     <string name="wadb_notification_title">Tsuyu запускається…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Жоден застосунок ще не запитував Tsuyu.</string>
     <string name="home_apps_allow_all">Увімкнути всі</string>
     <string name="home_apps_revoke_all">Вимкнути всі</string>
+    <string name="home_apps_pause_all">Призупинити всі</string>
+    <string name="home_apps_paused">Призупинено</string>
+    <string name="home_apps_resume">Відновити</string>
     <string name="home_apps_allowed">Дозволено</string>
+    <string name="home_apps_allowed_until">Дозволено до %1$s</string>
     <string name="home_apps_wants_access">Запитує доступ</string>
     <string name="activity_log_title">Активність</string>
     <string name="activity_log_empty">Поки нічого не записано.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: запит відхилено</string>
     <string name="log_access_granted">%1$s: доступ дозволено</string>
     <string name="log_access_revoked">%1$s: доступ скасовано</string>
+    <string name="log_apps_paused">Усі застосунки призупинено</string>
+    <string name="log_apps_resumed">Застосунки відновлено</string>
     <string name="settings_log">Журнал</string>
     <string name="settings_activity_log">Записувати події</string>
     <string name="settings_activity_log_summary">Запуски, зупинки й доступ для вкладки «Журнал»</string>

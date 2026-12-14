@@ -215,6 +215,8 @@
     <string name="permission_description">Аппад Tsuyu-г ашиглахыг зөвшөөрнө.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b>-д %2$s зөвшөөрөх үү?]]></string>
     <string name="grant_dialog_button_allow_always">Үргэлж зөвшөөрөх</string>
+    <string name="grant_dialog_button_allow_one_hour">1 цагийн турш зөвшөөрөх</string>
+    <string name="grant_dialog_button_allow_one_time">Зөвхөн энэ удаа</string>
     <string name="grant_dialog_button_deny">"Татгалзах"</string>
     <string name="start_with_root_failed">Эхлүүлж чадсангүй: root эрх олгогдоогүй эсвэл төхөөрөмж root-лоогүй байна.</string>
     <string name="wadb_notification_title">Tsuyu-г эхлүүлж байна…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Одоогоор Tsuyu-г хүссэн апп алга.</string>
     <string name="home_apps_allow_all">Бүгдийг асаах</string>
     <string name="home_apps_revoke_all">Бүгдийг унтраах</string>
+    <string name="home_apps_pause_all">Бүгдийг түр зогсоох</string>
+    <string name="home_apps_paused">Түр зогсоосон</string>
+    <string name="home_apps_resume">Үргэлжлүүлэх</string>
     <string name="home_apps_allowed">Зөвшөөрсөн</string>
+    <string name="home_apps_allowed_until">%1$s хүртэл зөвшөөрсөн</string>
     <string name="home_apps_wants_access">Хандалт хүсэж байна</string>
     <string name="activity_log_title">Үйл ажиллагаа</string>
     <string name="activity_log_empty">Одоогоор юу ч бүртгэгдээгүй.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: хүсэлтээс татгалзсан</string>
     <string name="log_access_granted">%1$s: хандалтыг зөвшөөрсөн</string>
     <string name="log_access_revoked">%1$s: хандалтыг цуцалсан</string>
+    <string name="log_apps_paused">Бүх аппыг түр зогсоосон</string>
+    <string name="log_apps_resumed">Аппуудыг үргэлжлүүлсэн</string>
     <string name="settings_log">Лог</string>
     <string name="settings_activity_log">Үйл явдал бүртгэх</string>
     <string name="settings_activity_log_summary">Лог табын эхлэх, зогсох болон хандалтын бүртгэл</string>

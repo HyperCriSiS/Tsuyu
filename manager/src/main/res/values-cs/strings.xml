@@ -215,6 +215,8 @@
     <string name="permission_description">Umožňuje aplikaci používat Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Povolit aplikaci <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Povolit trvale</string>
+    <string name="grant_dialog_button_allow_one_hour">Povolit na 1 hodinu</string>
+    <string name="grant_dialog_button_allow_one_time">Pouze tentokrát</string>
     <string name="grant_dialog_button_deny">"Zamítnout"</string>
     <string name="start_with_root_failed">Spuštění není možné: přístup root nebyl udělen, nebo zařízení nemá root.</string>
     <string name="wadb_notification_title">Tsuyu se spouští…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Zatím o Tsuyu nežádala žádná aplikace.</string>
     <string name="home_apps_allow_all">Zapnout vše</string>
     <string name="home_apps_revoke_all">Vypnout vše</string>
+    <string name="home_apps_pause_all">Pozastavit vše</string>
+    <string name="home_apps_paused">Pozastaveno</string>
+    <string name="home_apps_resume">Obnovit</string>
     <string name="home_apps_allowed">Povoleno</string>
+    <string name="home_apps_allowed_until">Povoleno do %1$s</string>
     <string name="home_apps_wants_access">Žádá o přístup</string>
     <string name="activity_log_title">Aktivita</string>
     <string name="activity_log_empty">Zatím nic nezaznamenáno.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: žádost zamítnuta</string>
     <string name="log_access_granted">%1$s: přístup povolen</string>
     <string name="log_access_revoked">%1$s: přístup odebrán</string>
+    <string name="log_apps_paused">Všechny aplikace pozastaveny</string>
+    <string name="log_apps_resumed">Aplikace obnoveny</string>
     <string name="settings_log">Protokol</string>
     <string name="settings_activity_log">Zaznamenávat události</string>
     <string name="settings_activity_log_summary">Spuštění, zastavení a přístupy pro kartu Protokol</string>

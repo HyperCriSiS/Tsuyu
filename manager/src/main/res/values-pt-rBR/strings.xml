@@ -215,6 +215,8 @@
     <string name="permission_description">Permite que o app use o Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Permitir que <b>%1$s</b> possa %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Permitir sempre</string>
+    <string name="grant_dialog_button_allow_one_hour">Permitir por 1 hora</string>
+    <string name="grant_dialog_button_allow_one_time">Apenas desta vez</string>
     <string name="grant_dialog_button_deny">"Negar"</string>
     <string name="start_with_root_failed">Não foi possível iniciar: o acesso root não foi concedido ou este dispositivo não tem root.</string>
     <string name="wadb_notification_title">Iniciando o Tsuyu…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Nenhum app solicitou o Tsuyu ainda.</string>
     <string name="home_apps_allow_all">Ativar todos</string>
     <string name="home_apps_revoke_all">Desativar todos</string>
+    <string name="home_apps_pause_all">Pausar todos</string>
+    <string name="home_apps_paused">Pausado</string>
+    <string name="home_apps_resume">Retomar</string>
     <string name="home_apps_allowed">Permitido</string>
+    <string name="home_apps_allowed_until">Permitido até %1$s</string>
     <string name="home_apps_wants_access">Quer acesso</string>
     <string name="activity_log_title">Atividade</string>
     <string name="activity_log_empty">Nada registrado ainda.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: solicitação negada</string>
     <string name="log_access_granted">%1$s: acesso permitido</string>
     <string name="log_access_revoked">%1$s: acesso removido</string>
+    <string name="log_apps_paused">Todos os apps pausados</string>
+    <string name="log_apps_resumed">Apps retomados</string>
     <string name="settings_log">Registro</string>
     <string name="settings_activity_log">Registrar eventos</string>
     <string name="settings_activity_log_summary">Inícios, paradas e acessos para a guia Registro</string>

@@ -215,6 +215,8 @@
     <string name="permission_description">Permite que l\'aplicación use Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[¿Permitir a <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Permitir siempre</string>
+    <string name="grant_dialog_button_allow_one_hour">Permitir 1 hora</string>
+    <string name="grant_dialog_button_allow_one_time">Namás esta vegada</string>
     <string name="grant_dialog_button_deny">"Refugar"</string>
     <string name="start_with_root_failed">Nun se pue aniciar: nun se concedió l\'accesu root, o esti preséu nun tien root.</string>
     <string name="wadb_notification_title">Aniciando Tsuyu…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Inda nenguna aplicación pidió Tsuyu.</string>
     <string name="home_apps_allow_all">Activar too</string>
     <string name="home_apps_revoke_all">Desactivar too</string>
+    <string name="home_apps_pause_all">Posar too</string>
+    <string name="home_apps_paused">En posa</string>
+    <string name="home_apps_resume">Siguir</string>
     <string name="home_apps_allowed">Permitíes</string>
+    <string name="home_apps_allowed_until">Permitíes hasta %1$s</string>
     <string name="home_apps_wants_access">Quier accesu</string>
     <string name="activity_log_title">Actividá</string>
     <string name="activity_log_empty">Inda nun se rexistró nada.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: solicitú refugada</string>
     <string name="log_access_granted">%1$s: accesu permitíu</string>
     <string name="log_access_revoked">%1$s: accesu quitáu</string>
+    <string name="log_apps_paused">Toles aplicaciones en posa</string>
+    <string name="log_apps_resumed">Aplicaciones reanudaes</string>
     <string name="settings_log">Rexistru</string>
     <string name="settings_activity_log">Rexistrar eventos</string>
     <string name="settings_activity_log_summary">Anicios, paraes y accesos pa la llingüeta Rexistru</string>

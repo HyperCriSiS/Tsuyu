@@ -215,6 +215,8 @@
     <string name="permission_description">Дозволува апликацијата да го користи Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Да се дозволи на <b>%1$s</b> да %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Дозволи секогаш</string>
+    <string name="grant_dialog_button_allow_one_hour">Дозволи 1 час</string>
+    <string name="grant_dialog_button_allow_one_time">Само овој пат</string>
     <string name="grant_dialog_button_deny">"Одбиј"</string>
     <string name="start_with_root_failed">Не може да се стартува: root-пристапот не е доделен или уредот нема root.</string>
     <string name="wadb_notification_title">Tsuyu се стартува…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Ниедна апликација сè уште не го побарала Tsuyu.</string>
     <string name="home_apps_allow_all">Вклучи ги сите</string>
     <string name="home_apps_revoke_all">Исклучи ги сите</string>
+    <string name="home_apps_pause_all">Паузирај ги сите</string>
+    <string name="home_apps_paused">Паузирано</string>
+    <string name="home_apps_resume">Продолжи</string>
     <string name="home_apps_allowed">Дозволени</string>
+    <string name="home_apps_allowed_until">Дозволени до %1$s</string>
     <string name="home_apps_wants_access">Бара пристап</string>
     <string name="activity_log_title">Активност</string>
     <string name="activity_log_empty">Сè уште ништо не е забележано.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: барањето е одбиено</string>
     <string name="log_access_granted">%1$s: пристапот е дозволен</string>
     <string name="log_access_revoked">%1$s: пристапот е отстранет</string>
+    <string name="log_apps_paused">Сите апликации се паузирани</string>
+    <string name="log_apps_resumed">Апликациите продолжија</string>
     <string name="settings_log">Лог</string>
     <string name="settings_activity_log">Евидентирај настани</string>
     <string name="settings_activity_log_summary">Стартувања, запирања и пристап за картичката Лог</string>

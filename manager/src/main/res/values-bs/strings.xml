@@ -215,6 +215,8 @@
     <string name="permission_description">Dozvoljava aplikaciji da koristi Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Dozvoliti aplikaciji <b>%1$s</b> da %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Dozvoli uvijek</string>
+    <string name="grant_dialog_button_allow_one_hour">Dozvoli na 1 sat</string>
+    <string name="grant_dialog_button_allow_one_time">Samo ovaj put</string>
     <string name="grant_dialog_button_deny">"Odbij"</string>
     <string name="start_with_root_failed">Pokretanje nije moguće: root pristup nije odobren ili uređaj nije rootovan.</string>
     <string name="wadb_notification_title">Tsuyu se pokreće…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Nijedna aplikacija još nije zatražila Tsuyu.</string>
     <string name="home_apps_allow_all">Uključi sve</string>
     <string name="home_apps_revoke_all">Isključi sve</string>
+    <string name="home_apps_pause_all">Pauziraj sve</string>
+    <string name="home_apps_paused">Pauzirano</string>
+    <string name="home_apps_resume">Nastavi</string>
     <string name="home_apps_allowed">Dozvoljeno</string>
+    <string name="home_apps_allowed_until">Dozvoljeno do %1$s</string>
     <string name="home_apps_wants_access">Traži pristup</string>
     <string name="activity_log_title">Aktivnost</string>
     <string name="activity_log_empty">Još ništa nije zabilježeno.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: zahtjev je odbijen</string>
     <string name="log_access_granted">%1$s: pristup je dozvoljen</string>
     <string name="log_access_revoked">%1$s: pristup je uklonjen</string>
+    <string name="log_apps_paused">Sve aplikacije su pauzirane</string>
+    <string name="log_apps_resumed">Aplikacije su nastavljene</string>
     <string name="settings_log">Zapisnik</string>
     <string name="settings_activity_log">Bilježi događaje</string>
     <string name="settings_activity_log_summary">Pokretanja, zaustavljanja i pristupi za karticu Zapisnik</string>

@@ -215,6 +215,8 @@
     <string name="permission_description">Tsuyuను ఉపయోగించడానికి యాప్‌ను అనుమతించండి.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b>ను %2$s అనుమతించాలా?]]></string>
     <string name="grant_dialog_button_allow_always">ఎల్లప్పుడూ అనుమతించు</string>
+    <string name="grant_dialog_button_allow_one_hour">1 గంట పాటు అనుమతించు</string>
+    <string name="grant_dialog_button_allow_one_time">ఈ ఒక్కసారి మాత్రమే</string>
     <string name="grant_dialog_button_deny">"తిరస్కరించు"</string>
     <string name="start_with_root_failed">ప్రారంభించడం సాధ్యం కాలేదు: root యాక్సెస్ ఇవ్వబడలేదు, లేదా ఈ పరికరం root చేయబడలేదు.</string>
     <string name="wadb_notification_title">Tsuyu ప్రారంభమవుతోంది…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">ఇంకా ఏ యాప్ Tsuyuను అభ్యర్థించలేదు.</string>
     <string name="home_apps_allow_all">అన్నింటినీ ఆన్ చేయి</string>
     <string name="home_apps_revoke_all">అన్నింటినీ ఆఫ్ చేయి</string>
+    <string name="home_apps_pause_all">అన్నింటినీ పాజ్ చేయి</string>
+    <string name="home_apps_paused">పాజ్ చేయబడింది</string>
+    <string name="home_apps_resume">కొనసాగించు</string>
     <string name="home_apps_allowed">అనుమతించినవి</string>
+    <string name="home_apps_allowed_until">%1$s వరకు అనుమతించినవి</string>
     <string name="home_apps_wants_access">యాక్సెస్ కోరుతున్నవి</string>
     <string name="activity_log_title">కార్యకలాపం</string>
     <string name="activity_log_empty">ఇంకా ఏమీ రికార్డ్ కాలేదు.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: అభ్యర్థన తిరస్కరించబడింది</string>
     <string name="log_access_granted">%1$s: యాక్సెస్ అనుమతించబడింది</string>
     <string name="log_access_revoked">%1$s: యాక్సెస్ తొలగించబడింది</string>
+    <string name="log_apps_paused">అన్ని యాప్‌లు పాజ్ చేయబడ్డాయి</string>
+    <string name="log_apps_resumed">యాప్‌లు కొనసాగించబడ్డాయి</string>
     <string name="settings_log">లాగ్</string>
     <string name="settings_activity_log">ఈవెంట్‌లను రికార్డ్ చేయి</string>
     <string name="settings_activity_log_summary">లాగ్ ట్యాబ్ కోసం ప్రారంభాలు, ఆపడాలు, యాక్సెస్</string>

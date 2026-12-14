@@ -215,6 +215,8 @@
     <string name="permission_description">Sallii sovelluksen käyttää Tsuyua.</string>
     <string name="permission_warning_template"><![CDATA[Sallitaanko sovelluksen <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Salli aina</string>
+    <string name="grant_dialog_button_allow_one_hour">Salli 1 tunniksi</string>
+    <string name="grant_dialog_button_allow_one_time">Vain tämän kerran</string>
     <string name="grant_dialog_button_deny">"Estä"</string>
     <string name="start_with_root_failed">Käynnistys ei onnistu: root-käyttöoikeutta ei myönnetty tai laitteessa ei ole rootia.</string>
     <string name="wadb_notification_title">Tsuyu käynnistyy…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Mikään sovellus ei ole vielä pyytänyt Tsuyua.</string>
     <string name="home_apps_allow_all">Ota kaikki käyttöön</string>
     <string name="home_apps_revoke_all">Poista kaikki käytöstä</string>
+    <string name="home_apps_pause_all">Keskeytä kaikki</string>
+    <string name="home_apps_paused">Keskeytetty</string>
+    <string name="home_apps_resume">Jatka</string>
     <string name="home_apps_allowed">Sallitut</string>
+    <string name="home_apps_allowed_until">Sallitut %1$s asti</string>
     <string name="home_apps_wants_access">Pyytää käyttöoikeutta</string>
     <string name="activity_log_title">Toiminta</string>
     <string name="activity_log_empty">Mitään ei ole vielä tallennettu.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: pyyntö estetty</string>
     <string name="log_access_granted">%1$s: käyttöoikeus sallittu</string>
     <string name="log_access_revoked">%1$s: käyttöoikeus poistettu</string>
+    <string name="log_apps_paused">Kaikki sovellukset keskeytetty</string>
+    <string name="log_apps_resumed">Sovelluksia jatkettu</string>
     <string name="settings_log">Loki</string>
     <string name="settings_activity_log">Tallenna tapahtumat</string>
     <string name="settings_activity_log_summary">Käynnistykset, pysäytykset ja käyttöoikeudet Loki-välilehdelle</string>

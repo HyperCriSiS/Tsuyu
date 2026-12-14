@@ -215,6 +215,8 @@
     <string name="permission_description">מאפשר לאפליקציה להשתמש ב-Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[לאפשר ל-<b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">אפשר תמיד</string>
+    <string name="grant_dialog_button_allow_one_hour">אפשר לשעה אחת</string>
+    <string name="grant_dialog_button_allow_one_time">רק הפעם</string>
     <string name="grant_dialog_button_deny">"לא לאפשר"</string>
     <string name="start_with_root_failed">לא ניתן להפעיל: הגישה ל-root לא אושרה, או שהמכשיר אינו עם root.</string>
     <string name="wadb_notification_title">Tsuyu עולה…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">אף אפליקציה עדיין לא ביקשה את Tsuyu.</string>
     <string name="home_apps_allow_all">הפעלת הכול</string>
     <string name="home_apps_revoke_all">כיבוי הכול</string>
+    <string name="home_apps_pause_all">השהיית הכול</string>
+    <string name="home_apps_paused">מושהה</string>
+    <string name="home_apps_resume">המשך</string>
     <string name="home_apps_allowed">מורשות</string>
+    <string name="home_apps_allowed_until">מורשות עד %1$s</string>
     <string name="home_apps_wants_access">מבקשות גישה</string>
     <string name="activity_log_title">פעילות</string>
     <string name="activity_log_empty">עדיין לא נרשם דבר.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: הבקשה נדחתה</string>
     <string name="log_access_granted">%1$s: הגישה אושרה</string>
     <string name="log_access_revoked">%1$s: הגישה בוטלה</string>
+    <string name="log_apps_paused">כל האפליקציות הושהו</string>
+    <string name="log_apps_resumed">האפליקציות חודשו</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">הקלטת אירועים</string>
     <string name="settings_activity_log_summary">הפעלות, עצירות וגישות עבור הכרטיסייה Log</string>

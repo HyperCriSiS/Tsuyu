@@ -215,6 +215,8 @@
     <string name="permission_description">アプリによる Tsuyu の使用を許可します。</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> に %2$s を許可しますか？]]></string>
     <string name="grant_dialog_button_allow_always">常に許可</string>
+    <string name="grant_dialog_button_allow_one_hour">1 時間だけ許可</string>
+    <string name="grant_dialog_button_allow_one_time">今回のみ</string>
     <string name="grant_dialog_button_deny">"許可しない"</string>
     <string name="start_with_root_failed">起動できません。root アクセスが許可されなかったか、このデバイスが root 化されていません。</string>
     <string name="wadb_notification_title">Tsuyu を起動しています…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Tsuyu をリクエストしたアプリはまだありません。</string>
     <string name="home_apps_allow_all">すべてオンにする</string>
     <string name="home_apps_revoke_all">すべてオフにする</string>
+    <string name="home_apps_pause_all">すべて一時停止</string>
+    <string name="home_apps_paused">一時停止中</string>
+    <string name="home_apps_resume">再開</string>
     <string name="home_apps_allowed">許可済み</string>
+    <string name="home_apps_allowed_until">%1$s まで許可</string>
     <string name="home_apps_wants_access">アクセスをリクエスト中</string>
     <string name="activity_log_title">アクティビティ</string>
     <string name="activity_log_empty">まだ記録がありません。</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: リクエストを拒否</string>
     <string name="log_access_granted">%1$s: アクセスを許可</string>
     <string name="log_access_revoked">%1$s: アクセスを取り消し</string>
+    <string name="log_apps_paused">すべてのアプリを一時停止しました</string>
+    <string name="log_apps_resumed">アプリを再開しました</string>
     <string name="settings_log">ログ</string>
     <string name="settings_activity_log">イベントを記録</string>
     <string name="settings_activity_log_summary">開始、停止、アクセスを「ログ」タブに記録します</string>

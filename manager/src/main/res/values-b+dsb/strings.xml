@@ -215,6 +215,8 @@
     <string name="permission_description">Dowólujo aplikaciji, Tsuyu wužywaś.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> dowóliś, aby %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Pśecej dowóliś</string>
+    <string name="grant_dialog_button_allow_one_hour">Na 1 góźinu dowóliś</string>
+    <string name="grant_dialog_button_allow_one_time">Jano toś ten raz</string>
     <string name="grant_dialog_button_deny">"Wótpokazaś"</string>
     <string name="start_with_root_failed">Startowanje njejo móžno: Root-pśistup njejo se dał abo rěd njejo rootowany.</string>
     <string name="wadb_notification_title">Tsuyu se zachopijo…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Dotychměst njejo žedna aplikacija wó Tsuyu pšosyła.</string>
     <string name="home_apps_allow_all">Wšykne zašaltowaś</string>
     <string name="home_apps_revoke_all">Wšykne wótšaltowaś</string>
+    <string name="home_apps_pause_all">Wšykne pawzěrowaś</string>
+    <string name="home_apps_paused">Pawzěrowane</string>
+    <string name="home_apps_resume">Pókšacowaś</string>
     <string name="home_apps_allowed">Dowólone</string>
+    <string name="home_apps_allowed_until">Dowólone až do %1$s</string>
     <string name="home_apps_wants_access">Žada sebje pśistup</string>
     <string name="activity_log_title">Aktiwita</string>
     <string name="activity_log_empty">Hyšći nic njejo se zapisało.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: napšašowanje wótpokazane</string>
     <string name="log_access_granted">%1$s: pśistup dowólony</string>
     <string name="log_access_revoked">%1$s: pśistup wótpórany</string>
+    <string name="log_apps_paused">Wšykne aplikacije pawzěrowane</string>
+    <string name="log_apps_resumed">Aplikacije pókšacowane</string>
     <string name="settings_log">Protokol</string>
     <string name="settings_activity_log">Tšojenja zapisaś</string>
     <string name="settings_activity_log_summary">Startowanja, zastajenja a pśistupy za rejtarik Protokol</string>

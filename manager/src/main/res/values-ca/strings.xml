@@ -215,6 +215,8 @@
     <string name="permission_description">Permet que l\'aplicació faci servir Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Vols permetre que <b>%1$s</b> pugui %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Permet sempre</string>
+    <string name="grant_dialog_button_allow_one_hour">Permet durant 1 hora</string>
+    <string name="grant_dialog_button_allow_one_time">Només aquesta vegada</string>
     <string name="grant_dialog_button_deny">"Denega"</string>
     <string name="start_with_root_failed">No es pot iniciar: no s\'ha concedit l\'accés root o el dispositiu no té root.</string>
     <string name="wadb_notification_title">Tsuyu s\'està iniciant…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Cap aplicació ha sol·licitat Tsuyu encara.</string>
     <string name="home_apps_allow_all">Activa-ho tot</string>
     <string name="home_apps_revoke_all">Desactiva-ho tot</string>
+    <string name="home_apps_pause_all">Posa-ho tot en pausa</string>
+    <string name="home_apps_paused">En pausa</string>
+    <string name="home_apps_resume">Reprèn</string>
     <string name="home_apps_allowed">Permeses</string>
+    <string name="home_apps_allowed_until">Permeses fins a %1$s</string>
     <string name="home_apps_wants_access">Volen accés</string>
     <string name="activity_log_title">Activitat</string>
     <string name="activity_log_empty">Encara no s\'ha registrat res.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: sol·licitud denegada</string>
     <string name="log_access_granted">%1$s: accés permès</string>
     <string name="log_access_revoked">%1$s: accés retirat</string>
+    <string name="log_apps_paused">Totes les aplicacions en pausa</string>
+    <string name="log_apps_resumed">Aplicacions represes</string>
     <string name="settings_log">Registre</string>
     <string name="settings_activity_log">Registra els esdeveniments</string>
     <string name="settings_activity_log_summary">Inicis, aturades i accessos per a la pestanya Registre</string>

@@ -215,6 +215,8 @@
     <string name="permission_description">ایپ کو Tsuyu استعمال کرنے کی اجازت دیں۔</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> کو %2$s کی اجازت دیں؟]]></string>
     <string name="grant_dialog_button_allow_always">ہمیشہ اجازت دیں</string>
+    <string name="grant_dialog_button_allow_one_hour">1 گھنٹے کے لیے اجازت دیں</string>
+    <string name="grant_dialog_button_allow_one_time">صرف اس بار</string>
     <string name="grant_dialog_button_deny">"مسترد کریں"</string>
     <string name="start_with_root_failed">شروع نہیں ہو سکا: root تک رسائی نہیں دی گئی، یا یہ ڈیوائس روٹڈ نہیں ہے۔</string>
     <string name="wadb_notification_title">Tsuyu شروع ہو رہا ہے…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">ابھی تک کسی ایپ نے Tsuyu نہیں مانگا۔</string>
     <string name="home_apps_allow_all">سب آن کریں</string>
     <string name="home_apps_revoke_all">سب بند کریں</string>
+    <string name="home_apps_pause_all">سب موقوف کریں</string>
+    <string name="home_apps_paused">موقوف ہے</string>
+    <string name="home_apps_resume">دوبارہ شروع کریں</string>
     <string name="home_apps_allowed">اجازت یافتہ</string>
+    <string name="home_apps_allowed_until">%1$s تک اجازت یافتہ</string>
     <string name="home_apps_wants_access">رسائی چاہتی ہے</string>
     <string name="activity_log_title">سرگرمی</string>
     <string name="activity_log_empty">ابھی تک کچھ ریکارڈ نہیں ہوا۔</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: درخواست مسترد ہوئی</string>
     <string name="log_access_granted">%1$s: رسائی کی اجازت دی گئی</string>
     <string name="log_access_revoked">%1$s: رسائی ختم کر دی گئی</string>
+    <string name="log_apps_paused">تمام ایپس موقوف کر دی گئیں</string>
+    <string name="log_apps_resumed">ایپس دوبارہ شروع کر دی گئیں</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">واقعات ریکارڈ کریں</string>
     <string name="settings_activity_log_summary">Log ٹیب کے لیے آغاز، رکنا اور رسائی</string>

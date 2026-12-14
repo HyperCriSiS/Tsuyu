@@ -215,6 +215,8 @@
     <string name="permission_description">Zezwala aplikacji na korzystanie z Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Zezwolić aplikacji <b>%1$s</b> na: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Zezwalaj zawsze</string>
+    <string name="grant_dialog_button_allow_one_hour">Zezwalaj przez 1 godzinę</string>
+    <string name="grant_dialog_button_allow_one_time">Tylko tym razem</string>
     <string name="grant_dialog_button_deny">"Odmów"</string>
     <string name="start_with_root_failed">Nie można uruchomić: nie przyznano dostępu do roota lub urządzenie nie ma roota.</string>
     <string name="wadb_notification_title">Uruchamianie Tsuyu…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Żadna aplikacja nie poprosiła jeszcze o Tsuyu.</string>
     <string name="home_apps_allow_all">Włącz wszystkie</string>
     <string name="home_apps_revoke_all">Wyłącz wszystkie</string>
+    <string name="home_apps_pause_all">Wstrzymaj wszystkie</string>
+    <string name="home_apps_paused">Wstrzymano</string>
+    <string name="home_apps_resume">Wznów</string>
     <string name="home_apps_allowed">Dozwolone</string>
+    <string name="home_apps_allowed_until">Dozwolone do %1$s</string>
     <string name="home_apps_wants_access">Żąda dostępu</string>
     <string name="activity_log_title">Aktywność</string>
     <string name="activity_log_empty">Nic jeszcze nie zapisano.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: żądanie odrzucone</string>
     <string name="log_access_granted">%1$s: dostęp dozwolony</string>
     <string name="log_access_revoked">%1$s: dostęp cofnięty</string>
+    <string name="log_apps_paused">Wszystkie aplikacje wstrzymane</string>
+    <string name="log_apps_resumed">Aplikacje wznowione</string>
     <string name="settings_log">Dziennik</string>
     <string name="settings_activity_log">Zapisuj zdarzenia</string>
     <string name="settings_activity_log_summary">Uruchomienia, zatrzymania i dostęp na karcie Dziennik</string>

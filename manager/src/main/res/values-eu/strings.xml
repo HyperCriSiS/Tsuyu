@@ -215,6 +215,8 @@
     <string name="permission_description">Aplikazioari Tsuyu erabiltzea baimentzen dio.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> aplikazioari baimendu: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Baimendu beti</string>
+    <string name="grant_dialog_button_allow_one_hour">Baimendu ordubetez</string>
+    <string name="grant_dialog_button_allow_one_time">Oraingoan soilik</string>
     <string name="grant_dialog_button_deny">"Ukatu"</string>
     <string name="start_with_root_failed">Ezin da hasi: ez da root sarbiderik eman edo gailua ez dago rootatuta.</string>
     <string name="wadb_notification_title">Tsuyu hasten…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Ez da aplikaziorik Tsuyu eskatzen hasi oraindik.</string>
     <string name="home_apps_allow_all">Aktibatu guztiak</string>
     <string name="home_apps_revoke_all">Desaktibatu guztiak</string>
+    <string name="home_apps_pause_all">Pausatu guztiak</string>
+    <string name="home_apps_paused">Pausatuta</string>
+    <string name="home_apps_resume">Berrekin</string>
     <string name="home_apps_allowed">Baimenduta</string>
+    <string name="home_apps_allowed_until">%1$s arte baimenduta</string>
     <string name="home_apps_wants_access">Sarbidea eskatzen du</string>
     <string name="activity_log_title">Jarduera</string>
     <string name="activity_log_empty">Ez da ezer erregistratu oraindik.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: eskaera ukatu da</string>
     <string name="log_access_granted">%1$s: sarbidea baimendu da</string>
     <string name="log_access_revoked">%1$s: sarbidea kendu da</string>
+    <string name="log_apps_paused">Aplikazio guztiak pausatuta</string>
+    <string name="log_apps_resumed">Aplikazioak berraktibatu dira</string>
     <string name="settings_log">Erregistroa</string>
     <string name="settings_activity_log">Erregistratu gertaerak</string>
     <string name="settings_activity_log_summary">Hasierak, geldiarazteak eta sarbideak Erregistroa fitxarako</string>

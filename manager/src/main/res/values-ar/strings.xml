@@ -215,6 +215,8 @@
     <string name="permission_description">السماح للتطبيق باستخدام Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[هل تريد السماح لتطبيق <b>%1$s</b> بـ%2$s؟]]></string>
     <string name="grant_dialog_button_allow_always">السماح دائمًا</string>
+    <string name="grant_dialog_button_allow_one_hour">السماح لمدة ساعة واحدة</string>
+    <string name="grant_dialog_button_allow_one_time">هذه المرة فقط</string>
     <string name="grant_dialog_button_deny">"رفض"</string>
     <string name="start_with_root_failed">يتعذّر التشغيل: لم يتم منح إذن الوصول إلى root، أو أن هذا الجهاز غير مفعّل عليه root.</string>
     <string name="wadb_notification_title">جارٍ تشغيل Tsuyu…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">لم يطلب أي تطبيق Tsuyu حتى الآن.</string>
     <string name="home_apps_allow_all">تفعيل الكل</string>
     <string name="home_apps_revoke_all">إيقاف الكل</string>
+    <string name="home_apps_pause_all">إيقاف الكل مؤقتًا</string>
+    <string name="home_apps_paused">متوقف مؤقتًا</string>
+    <string name="home_apps_resume">استئناف</string>
     <string name="home_apps_allowed">مسموح</string>
+    <string name="home_apps_allowed_until">مسموح حتى %1$s</string>
     <string name="home_apps_wants_access">يطلب الوصول</string>
     <string name="activity_log_title">النشاط</string>
     <string name="activity_log_empty">لم يتم تسجيل أي شيء بعد.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: تم رفض الطلب</string>
     <string name="log_access_granted">%1$s: تم السماح بالوصول</string>
     <string name="log_access_revoked">%1$s: تمت إزالة الوصول</string>
+    <string name="log_apps_paused">تم إيقاف كل التطبيقات مؤقتًا</string>
+    <string name="log_apps_resumed">تم استئناف التطبيقات</string>
     <string name="settings_log">السجل</string>
     <string name="settings_activity_log">تسجيل الأحداث</string>
     <string name="settings_activity_log_summary">مرات التشغيل والإيقاف والوصول لعلامة تبويب السجل</string>

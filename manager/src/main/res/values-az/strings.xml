@@ -215,6 +215,8 @@
     <string name="permission_description">Tətbiqə Tsuyu istifadə etməyə icazə verin.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> tətbiqinə bu əməliyyata icazə verilsin: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Həmişə icazə ver</string>
+    <string name="grant_dialog_button_allow_one_hour">1 saatlıq icazə ver</string>
+    <string name="grant_dialog_button_allow_one_time">Yalnız bu dəfə</string>
     <string name="grant_dialog_button_deny">"İcazə vermə"</string>
     <string name="start_with_root_failed">Başlatmaq mümkün olmadı: root girişinə icazə verilməyib və ya bu cihazda root yoxdur.</string>
     <string name="wadb_notification_title">Tsuyu başlayır…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Hələ heç bir tətbiq Tsuyu tələb etməyib.</string>
     <string name="home_apps_allow_all">Hamısını aktiv et</string>
     <string name="home_apps_revoke_all">Hamısını deaktiv et</string>
+    <string name="home_apps_pause_all">Hamısını dayandır</string>
+    <string name="home_apps_paused">Dayandırılıb</string>
+    <string name="home_apps_resume">Davam et</string>
     <string name="home_apps_allowed">İcazəli</string>
+    <string name="home_apps_allowed_until">%1$s vaxtınadək icazəli</string>
     <string name="home_apps_wants_access">Giriş istəyir</string>
     <string name="activity_log_title">Fəaliyyət</string>
     <string name="activity_log_empty">Hələ heç nə qeydə alınmayıb.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: sorğu rədd edildi</string>
     <string name="log_access_granted">%1$s: girişə icazə verildi</string>
     <string name="log_access_revoked">%1$s: giriş ləğv edildi</string>
+    <string name="log_apps_paused">Bütün tətbiqlər dayandırıldı</string>
+    <string name="log_apps_resumed">Tətbiqlər davam etdirildi</string>
     <string name="settings_log">Jurnal</string>
     <string name="settings_activity_log">Hadisələri qeydə al</string>
     <string name="settings_activity_log_summary">Jurnal nişanı üçün başlatmalar, dayandırmalar və girişlər</string>

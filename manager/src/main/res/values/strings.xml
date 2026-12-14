@@ -269,6 +269,8 @@
     <string name="permission_description">Allow the app to use Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Allow <b>%1$s</b> to %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Allow all the time</string>
+    <string name="grant_dialog_button_allow_one_hour">Allow for 1 hour</string>
+    <string name="grant_dialog_button_allow_one_time">Only this time</string>
     <string name="grant_dialog_button_deny">"Deny"</string>
 
     <!-- Starter -->
@@ -358,7 +360,11 @@
     <string name="home_apps_empty">No app has asked for Tsuyu yet.</string>
     <string name="home_apps_allow_all">Turn all on</string>
     <string name="home_apps_revoke_all">Turn all off</string>
+    <string name="home_apps_pause_all">Pause all</string>
+    <string name="home_apps_paused">Paused</string>
+    <string name="home_apps_resume">Resume</string>
     <string name="home_apps_allowed">Allowed</string>
+    <string name="home_apps_allowed_until">Allowed until %1$s</string>
     <string name="home_apps_wants_access">Wants access</string>
     <string name="activity_log_title">Activity</string>
     <string name="activity_log_empty">Nothing recorded yet.</string>
@@ -370,6 +376,8 @@
     <string name="log_request_denied">%1$s: request denied</string>
     <string name="log_access_granted">%1$s: access allowed</string>
     <string name="log_access_revoked">%1$s: access removed</string>
+    <string name="log_apps_paused">All apps paused</string>
+    <string name="log_apps_resumed">Apps resumed</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Record events</string>
     <string name="settings_activity_log_summary">Starts, stops and access for the Log tab</string>

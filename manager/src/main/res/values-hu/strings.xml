@@ -215,6 +215,8 @@
     <string name="permission_description">Engedélyezi az alkalmazásnak a Tsuyu használatát.</string>
     <string name="permission_warning_template"><![CDATA[Engedélyezi, hogy a(z) <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Mindig engedélyez</string>
+    <string name="grant_dialog_button_allow_one_hour">Engedélyezés 1 órára</string>
+    <string name="grant_dialog_button_allow_one_time">Csak most</string>
     <string name="grant_dialog_button_deny">"Tiltás"</string>
     <string name="start_with_root_failed">Az indítás nem sikerült: a root hozzáférés nem lett megadva, vagy az eszköz nincs rootolva.</string>
     <string name="wadb_notification_title">A Tsuyu indul…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Még egy alkalmazás sem kérte a Tsuyu-t.</string>
     <string name="home_apps_allow_all">Összes bekapcsolása</string>
     <string name="home_apps_revoke_all">Összes kikapcsolása</string>
+    <string name="home_apps_pause_all">Összes szüneteltetése</string>
+    <string name="home_apps_paused">Szüneteltetve</string>
+    <string name="home_apps_resume">Folytatás</string>
     <string name="home_apps_allowed">Engedélyezve</string>
+    <string name="home_apps_allowed_until">Engedélyezve eddig: %1$s</string>
     <string name="home_apps_wants_access">Hozzáférést kér</string>
     <string name="activity_log_title">Tevékenység</string>
     <string name="activity_log_empty">Még nincs rögzített esemény.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: kérés elutasítva</string>
     <string name="log_access_granted">%1$s: hozzáférés engedélyezve</string>
     <string name="log_access_revoked">%1$s: hozzáférés visszavonva</string>
+    <string name="log_apps_paused">Minden alkalmazás szüneteltetve</string>
+    <string name="log_apps_resumed">Alkalmazások folytatva</string>
     <string name="settings_log">Napló</string>
     <string name="settings_activity_log">Események rögzítése</string>
     <string name="settings_activity_log_summary">Indítások, leállítások és hozzáférések a Napló lapon</string>

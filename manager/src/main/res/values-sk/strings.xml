@@ -215,6 +215,8 @@
     <string name="permission_description">Umožní aplikácii používať Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Povoliť aplikácii <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Povoliť vždy</string>
+    <string name="grant_dialog_button_allow_one_hour">Povoliť na 1 hodinu</string>
+    <string name="grant_dialog_button_allow_one_time">Iba tentoraz</string>
     <string name="grant_dialog_button_deny">"Zamietnuť"</string>
     <string name="start_with_root_failed">Spustenie nie je možné: prístup root nebol udelený alebo zariadenie nemá root.</string>
     <string name="wadb_notification_title">Tsuyu sa spúšťa…</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Tsuyu zatiaľ nepožiadala žiadna aplikácia.</string>
     <string name="home_apps_allow_all">Zapnúť všetko</string>
     <string name="home_apps_revoke_all">Vypnúť všetko</string>
+    <string name="home_apps_pause_all">Pozastaviť všetko</string>
+    <string name="home_apps_paused">Pozastavené</string>
+    <string name="home_apps_resume">Obnoviť</string>
     <string name="home_apps_allowed">Povolené</string>
+    <string name="home_apps_allowed_until">Povolené do %1$s</string>
     <string name="home_apps_wants_access">Žiada o prístup</string>
     <string name="activity_log_title">Aktivita</string>
     <string name="activity_log_empty">Zatiaľ nič nie je zaznamenané.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: žiadosť zamietnutá</string>
     <string name="log_access_granted">%1$s: prístup povolený</string>
     <string name="log_access_revoked">%1$s: prístup odobraný</string>
+    <string name="log_apps_paused">Všetky aplikácie pozastavené</string>
+    <string name="log_apps_resumed">Aplikácie obnovené</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Zaznamenávať udalosti</string>
     <string name="settings_activity_log_summary">Spustenia, zastavenia a prístupy pre kartu Log</string>

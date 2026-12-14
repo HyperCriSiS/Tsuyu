@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.core.view.isVisible
 import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
@@ -15,6 +16,9 @@ import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AppIconCache
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
+
+/** How "Pause all" remembers an app. A reinstalled app has another UID and is not turned on again. */
+internal fun pausedEntry(packageName: String, uid: Int) = "$packageName:$uid"
 
 /** The apps that use Tsuyu, with a switch each, right on the status tab. */
 class HomeAppsViewHolder(
@@ -41,16 +45,32 @@ class HomeAppsViewHolder(
     private fun granted(pi: PackageInfo) =
         runCatching { AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid) }.getOrDefault(false)
 
-    private fun setGranted(pi: PackageInfo, on: Boolean) {
+    /** Milliseconds the timed grant of the app still lasts, 0 without one. */
+    private fun timedRemaining(pi: PackageInfo) =
+        runCatching { AuthorizationManager.timedRemaining(pi.applicationInfo!!.uid) }.getOrDefault(0)
+
+    /** Allowed for good or for a limited time. */
+    private fun isOn(pi: PackageInfo) = granted(pi) || timedRemaining(pi) > 0
+
+    private fun entry(pi: PackageInfo) = pausedEntry(pi.packageName, pi.applicationInfo!!.uid)
+
+    /** The apps that "Pause all" turned off, so that "Resume" turns exactly these back on. */
+    private var paused: Set<String>
+        get() = ShizukuSettings.getPreferences().getStringSet("paused_apps", emptySet())!!
+        set(value) = ShizukuSettings.getPreferences().edit().putStringSet("paused_apps", value).apply()
+
+    private fun setGranted(pi: PackageInfo, on: Boolean, log: Boolean = true) {
         val ai = pi.applicationInfo!!
         val label = ai.loadLabel(itemView.context.packageManager).toString()
         try {
             if (on) {
                 AuthorizationManager.grant(pi.packageName, ai.uid)
-                ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
+                if (log) ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
+                // Turned on by hand while paused: no longer waiting for "Resume".
+                paused.let { if (entry(pi) in it) paused = it - entry(pi) }
             } else {
                 AuthorizationManager.revoke(pi.packageName, ai.uid)
-                ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
+                if (log) ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
             }
         } catch (ignored: Exception) {
             // adb without the needed permission (the card above explains this), or the service died.
@@ -60,17 +80,44 @@ class HomeAppsViewHolder(
     override fun onBind() {
         val context = itemView.context
         val apps = data
-        val count = apps.count { granted(it) }
+        val count = apps.count { isOn(it) }
         binding.summary.isVisible = true
-        binding.summary.text = if (apps.isEmpty()) context.getString(R.string.home_apps_empty)
-        else context.getString(R.string.home_apps_summary, count, apps.size)
+        val pausedApps = paused
+        binding.summary.text = when {
+            apps.isEmpty() -> context.getString(R.string.home_apps_empty)
+            pausedApps.isEmpty() -> context.getString(R.string.home_apps_summary, count, apps.size)
+            else -> context.getString(R.string.home_apps_paused) + "\n" + context.getString(R.string.home_apps_summary, count, apps.size)
+        }
         binding.rows.removeAllViews()
 
         val allGranted = count == apps.size
         binding.action.isVisible = apps.size > 1
         binding.action.setText(if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all)
         binding.action.setOnClickListener {
-            apps.filter { granted(it) == allGranted }.forEach { setGranted(it, !allGranted) }
+            apps.filter { isOn(it) == allGranted }.forEach { setGranted(it, !allGranted) }
+            onChanged()
+        }
+
+        binding.action2.isVisible = pausedApps.isNotEmpty() || count > 0
+        binding.action2.setText(if (pausedApps.isEmpty()) R.string.home_apps_pause_all else R.string.home_apps_resume)
+        binding.action2.setOnClickListener {
+            if (pausedApps.isEmpty()) {
+                val on = apps.filter { isOn(it) }
+                // A timed grant just ends: "Resume" would turn it into a permanent one.
+                val permanent = on.filter { granted(it) }
+                on.forEach { setGranted(it, false, log = false) }
+                // Keep only what was really turned off, for adb without the needed permission.
+                paused = permanent.filterNot { granted(it) }.map { entry(it) }.toSet()
+                if (on.any { !isOn(it) }) ActivityLog.add(ActivityLog.Event.APPS_PAUSED)
+            } else {
+                // Apps that were uninstalled since are not in the list anymore.
+                val stored = apps.filter { entry(it) in pausedApps }
+                stored.forEach { setGranted(it, true, log = false) }
+                // What could not be turned on stays for the next try.
+                val failed = stored.filterNot { granted(it) }
+                paused = failed.map { entry(it) }.toSet()
+                if (failed.size < stored.size) ActivityLog.add(ActivityLog.Event.APPS_RESUMED)
+            }
             onChanged()
         }
 
@@ -81,13 +128,18 @@ class HomeAppsViewHolder(
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
             fun refresh() {
-                val on = granted(pi)
+                val timed = if (granted(pi)) 0 else timedRemaining(pi)
+                val on = timed > 0 || granted(pi)
                 row.switchWidget.isChecked = on
-                row.summary.setText(if (on) R.string.home_apps_allowed else R.string.home_apps_wants_access)
+                // The app may use another language than the system, so format with the app's locale.
+                row.summary.text = if (timed > 0) context.getString(R.string.home_apps_allowed_until,
+                    java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, context.resources.configuration.locales[0])
+                        .format(System.currentTimeMillis() + timed))
+                else context.getString(if (on) R.string.home_apps_allowed else R.string.home_apps_wants_access)
             }
             refresh()
             row.root.setOnClickListener {
-                setGranted(pi, !granted(pi))
+                setGranted(pi, !isOn(pi))
                 refresh()
                 onChanged()
             }

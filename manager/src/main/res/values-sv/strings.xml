@@ -215,6 +215,8 @@
     <string name="permission_description">Tillåter appen att använda Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Tillåt <b>%1$s</b> att %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Tillåt alltid</string>
+    <string name="grant_dialog_button_allow_one_hour">Tillåt i 1 timme</string>
+    <string name="grant_dialog_button_allow_one_time">Bara den här gången</string>
     <string name="grant_dialog_button_deny">"Neka"</string>
     <string name="start_with_root_failed">Det går inte att starta: root-åtkomst beviljades inte, eller så är enheten inte rootad.</string>
     <string name="wadb_notification_title">Tsuyu startar …</string>
@@ -292,7 +294,11 @@
     <string name="home_apps_empty">Ingen app har begärt Tsuyu ännu.</string>
     <string name="home_apps_allow_all">Aktivera alla</string>
     <string name="home_apps_revoke_all">Inaktivera alla</string>
+    <string name="home_apps_pause_all">Pausa alla</string>
+    <string name="home_apps_paused">Pausad</string>
+    <string name="home_apps_resume">Återuppta</string>
     <string name="home_apps_allowed">Tillåtna</string>
+    <string name="home_apps_allowed_until">Tillåtna till %1$s</string>
     <string name="home_apps_wants_access">Vill ha åtkomst</string>
     <string name="activity_log_title">Aktivitet</string>
     <string name="activity_log_empty">Inget har registrerats ännu.</string>
@@ -304,6 +310,8 @@
     <string name="log_request_denied">%1$s: begäran nekad</string>
     <string name="log_access_granted">%1$s: åtkomst tillåten</string>
     <string name="log_access_revoked">%1$s: åtkomst borttagen</string>
+    <string name="log_apps_paused">Alla appar pausade</string>
+    <string name="log_apps_resumed">Appar återupptagna</string>
     <string name="settings_log">Logg</string>
     <string name="settings_activity_log">Registrera händelser</string>
     <string name="settings_activity_log_summary">Starter, stopp och åtkomst för fliken Logg</string>
