@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="start"
+        android:shortcutShortLabel="@string/start">
+        <intent
+            android:action="moe.shizuku.manager.shortcut.START"
+            android:targetClass="moe.shizuku.manager.ShortcutActivity"
+            android:targetPackage="moe.shizuku.privileged.api" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="stop"
+        android:shortcutShortLabel="@string/stop">
+        <intent
+            android:action="moe.shizuku.manager.shortcut.STOP"
+            android:targetClass="moe.shizuku.manager.ShortcutActivity"
+            android:targetPackage="moe.shizuku.privileged.api" />
+    </shortcut>
+
+    <!-- The home screen goes below the apps list, so Back leads there. -->
+    <shortcut
+        android:shortcutId="apps"
+        android:shortcutShortLabel="@string/tab_apps">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="moe.shizuku.manager.MainActivity"
+            android:targetPackage="moe.shizuku.privileged.api" />
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="moe.shizuku.manager.management.ApplicationManagementActivity"
+            android:targetPackage="moe.shizuku.privileged.api" />
+    </shortcut>
+
+</shortcuts>
