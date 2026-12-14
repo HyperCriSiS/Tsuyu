@@ -345,4 +345,8 @@
     <string name="notification_update_text">Tocca per installare</string>
     <string name="log_update_found">Aggiornamento %1$s trovato</string>
     <string name="log_update_failed">Aggiornamento automatico non riuscito: %1$s</string>
+    <string name="settings_confirm_grants">Conferma l\'accesso con il blocco schermo</string>
+    <string name="settings_confirm_grants_summary">Richiedi la biometria o il blocco schermo prima che un\'app ottenga l\'accesso</string>
+    <string name="settings_announce_state">Annuncia i cambi di stato</string>
+    <string name="settings_announce_state_summary">Invia il broadcast %1$s con l\'extra \"state\" (running, stopped, crashed) alle app di automazione</string>
 </resources>

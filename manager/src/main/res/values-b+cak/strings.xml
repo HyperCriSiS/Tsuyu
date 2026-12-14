@@ -344,4 +344,8 @@
     <string name="notification_update_text">Tapitzij richin nawokisaj</string>
     <string name="log_update_found">Xrik\'ïx ri k\'ak\'a\' b\'anoj %1$s</string>
     <string name="log_update_failed">Man xk\'ak\'arisäx ta rakän: %1$s</string>
+    <string name="settings_confirm_grants">Tajikib\'a\' ri nok rik\'in ri bloqueo de pantalla</string>
+    <string name="settings_confirm_grants_summary">Tak\'utuj ri biometría o ri bloqueo de pantalla chuwäch jun app nok</string>
+    <string name="settings_announce_state">Taya\' rutzijol toq nijalatäj ri rub\'anikil</string>
+    <string name="settings_announce_state_summary">Tataqa\' ri broadcast %1$s rik\'in ri extra \"state\" (running, stopped, crashed) chi ke ri app richin automatización</string>
 </resources>

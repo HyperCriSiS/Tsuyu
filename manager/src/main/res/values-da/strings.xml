@@ -344,4 +344,8 @@
     <string name="notification_update_text">Tryk for at installere</string>
     <string name="log_update_found">Opdatering %1$s fundet</string>
     <string name="log_update_failed">Automatisk opdatering mislykkedes: %1$s</string>
+    <string name="settings_confirm_grants">Bekræft adgang med skærmlås</string>
+    <string name="settings_confirm_grants_summary">Bed om biometri eller skærmlåsen, før en app får adgang</string>
+    <string name="settings_announce_state">Annoncer tilstandsændringer</string>
+    <string name="settings_announce_state_summary">Send broadcastet %1$s med ekstraen \"state\" (running, stopped, crashed) til automatiseringsapps</string>
 </resources>

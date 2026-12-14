@@ -344,4 +344,8 @@
     <string name="notification_update_text">Toca per instal·lar</string>
     <string name="log_update_found">S\'ha trobat l\'actualització %1$s</string>
     <string name="log_update_failed">L\'actualització automàtica ha fallat: %1$s</string>
+    <string name="settings_confirm_grants">Confirma l\'accés amb el bloqueig de pantalla</string>
+    <string name="settings_confirm_grants_summary">Demana la biometria o el bloqueig de pantalla abans que una aplicació obtingui accés</string>
+    <string name="settings_announce_state">Anuncia els canvis d\'estat</string>
+    <string name="settings_announce_state_summary">Envia l\'emissió %1$s amb l\'extra \"state\" (running, stopped, crashed) a les aplicacions d\'automatització</string>
 </resources>

@@ -345,4 +345,8 @@
     <string name="notification_update_text">Toque para instalar</string>
     <string name="log_update_found">Atualização %1$s encontrada</string>
     <string name="log_update_failed">Falha na atualização automática: %1$s</string>
+    <string name="settings_confirm_grants">Confirmar acesso com o bloqueio de ecrã</string>
+    <string name="settings_confirm_grants_summary">Pedir biometria ou o bloqueio de ecrã antes de uma app obter acesso</string>
+    <string name="settings_announce_state">Anunciar alterações de estado</string>
+    <string name="settings_announce_state_summary">Enviar a difusão %1$s com o extra \"state\" (running, stopped, crashed) para apps de automatização</string>
 </resources>

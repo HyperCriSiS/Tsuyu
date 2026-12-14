@@ -1,6 +1,7 @@
 package moe.shizuku.manager.utils
 
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
 import android.util.Log
@@ -19,6 +20,8 @@ object ShizukuStateMachine {
 
     enum class State { STARTING, RUNNING, STOPPING, STOPPED, CRASHED }
 
+    const val ACTION_STATE_CHANGED = "moe.shizuku.privileged.api.STATE_CHANGED"
+
     private var state = AtomicReference<State>(State.STOPPED)
     private val listeners = CopyOnWriteArrayList<(State) -> Unit>()
 
@@ -36,7 +39,10 @@ object ShizukuStateMachine {
     private fun transition(transform: (State) -> State) {
         val oldState = state.getAndUpdate(transform)
         val newState = transform(oldState)
-        ActivityLog.onServiceState(newState)
+        // For automation apps: "running", "stopped" or "crashed", and nothing else.
+        if (ActivityLog.onServiceState(newState) && ShizukuSettings.getAnnounceState()) {
+            appContext.sendBroadcast(Intent(ACTION_STATE_CHANGED).putExtra("state", newState.name.lowercase()))
+        }
         if(oldState != newState) {
             if (newState == State.RUNNING) ShizukuSettings.setServerExpectedBoot(currentBoot())
             listeners.forEach { it(newState) }

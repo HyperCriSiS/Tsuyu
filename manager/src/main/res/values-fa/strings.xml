@@ -344,4 +344,8 @@
     <string name="notification_update_text">برای نصب ضربه بزنید</string>
     <string name="log_update_found">به‌روزرسانی %1$s پیدا شد</string>
     <string name="log_update_failed">به‌روزرسانی خودکار ناموفق بود: %1$s</string>
+    <string name="settings_confirm_grants">تأیید دسترسی با قفل صفحه</string>
+    <string name="settings_confirm_grants_summary">پیش از دسترسی یافتن برنامه، زیست‌سنجشی یا قفل صفحه درخواست شود</string>
+    <string name="settings_announce_state">اعلام تغییرات وضعیت</string>
+    <string name="settings_announce_state_summary">ارسال همه‌پخشی %1$s با مقدار اضافی \"state\" (running, stopped, crashed) به برنامه‌های خودکارسازی</string>
 </resources>

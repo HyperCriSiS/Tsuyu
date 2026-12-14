@@ -346,4 +346,8 @@
     <string name="notification_update_text">Нажмите, чтобы установить</string>
     <string name="log_update_found">Найдено обновление %1$s</string>
     <string name="log_update_failed">Не удалось обновить автоматически: %1$s</string>
+    <string name="settings_confirm_grants">Подтверждать доступ блокировкой экрана</string>
+    <string name="settings_confirm_grants_summary">Запрашивать биометрию или блокировку экрана, прежде чем приложение получит доступ</string>
+    <string name="settings_announce_state">Сообщать об изменениях состояния</string>
+    <string name="settings_announce_state_summary">Отправлять приложениям автоматизации широковещательное сообщение %1$s с дополнительным параметром \"state\" (running, stopped, crashed)</string>
 </resources>

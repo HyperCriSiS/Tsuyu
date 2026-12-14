@@ -343,4 +343,8 @@
     <string name="notification_update_text">Nhấn để cài đặt</string>
     <string name="log_update_found">Đã tìm thấy bản cập nhật %1$s</string>
     <string name="log_update_failed">Tự động cập nhật không thành công: %1$s</string>
+    <string name="settings_confirm_grants">Xác nhận quyền truy cập bằng khóa màn hình</string>
+    <string name="settings_confirm_grants_summary">Yêu cầu sinh trắc học hoặc khóa màn hình trước khi ứng dụng được cấp quyền truy cập</string>
+    <string name="settings_announce_state">Thông báo thay đổi trạng thái</string>
+    <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed) đến các ứng dụng tự động hóa</string>
 </resources>

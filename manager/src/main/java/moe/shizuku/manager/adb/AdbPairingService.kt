@@ -18,6 +18,8 @@ import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.home.HomeActivity
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter
+import moe.shizuku.manager.utils.ShizukuStateMachine
 import rikka.core.ktx.unsafeLazy
 import java.net.ConnectException
 
@@ -183,6 +185,7 @@ class AdbPairingService : Service() {
         val title: String
         val text: String?
 
+        var autoStarted = false
         if (success) {
             Log.i(tag, "Pair succeed")
             ActivityLog.add(ActivityLog.Event.PAIRED)
@@ -191,6 +194,12 @@ class AdbPairingService : Service() {
             text = getString(R.string.notification_adb_pairing_succeed_text)
 
             stopSearch()
+
+            // Start right away where the app can do so on its own; otherwise the notification offers it.
+            autoStarted = !ShizukuStateMachine.isRunning() &&
+                ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ADB &&
+                ShizukuReceiverStarter.canStartInBackground(this)
+            if (autoStarted) ShizukuReceiverStarter.start(applicationContext)
         } else {
             title = getString(R.string.notification_adb_pairing_failed_title)
             ActivityLog.add(ActivityLog.Event.PAIRING_FAILED, exception?.message ?: exception?.javaClass?.simpleName ?: "")
@@ -229,7 +238,7 @@ class AdbPairingService : Service() {
                         addAction(retryNotificationAction)
                     } else {
                         setContentIntent(launchPendingIntent)
-                        addAction(startNotificationAction)
+                        if (!autoStarted) addAction(startNotificationAction)
                         setAutoCancel(true)
                     }
                 }

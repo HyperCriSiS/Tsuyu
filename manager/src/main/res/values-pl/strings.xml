@@ -346,4 +346,8 @@
     <string name="notification_update_text">Dotknij, aby zainstalować</string>
     <string name="log_update_found">Znaleziono aktualizację %1$s</string>
     <string name="log_update_failed">Automatyczna aktualizacja nie powiodła się: %1$s</string>
+    <string name="settings_confirm_grants">Potwierdzaj dostęp blokadą ekranu</string>
+    <string name="settings_confirm_grants_summary">Wymagaj biometrii lub blokady ekranu, zanim aplikacja uzyska dostęp</string>
+    <string name="settings_announce_state">Ogłaszaj zmiany stanu</string>
+    <string name="settings_announce_state_summary">Wysyłaj broadcast %1$s z dodatkiem \"state\" (running, stopped, crashed) do aplikacji automatyzujących</string>
 </resources>

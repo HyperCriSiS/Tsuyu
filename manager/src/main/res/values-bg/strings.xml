@@ -344,4 +344,8 @@
     <string name="notification_update_text">Докоснете за инсталиране</string>
     <string name="log_update_found">Намерена е актуализация %1$s</string>
     <string name="log_update_failed">Автоматичната актуализация не бе успешна: %1$s</string>
+    <string name="settings_confirm_grants">Потвърждаване на достъпа със заключване на екрана</string>
+    <string name="settings_confirm_grants_summary">Изискване на биометрични данни или заключване на екрана, преди приложение да получи достъп</string>
+    <string name="settings_announce_state">Обявяване на промените в състоянието</string>
+    <string name="settings_announce_state_summary">Изпращане на broadcast %1$s с extra \"state\" (running, stopped, crashed) до приложенията за автоматизация</string>
 </resources>

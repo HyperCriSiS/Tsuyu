@@ -344,4 +344,8 @@
     <string name="notification_update_text">ইনস্টল করতে ট্যাপ করুন</string>
     <string name="log_update_found">আপডেট %1$s পাওয়া গেছে</string>
     <string name="log_update_failed">নিজে থেকে আপডেট ব্যর্থ হয়েছে: %1$s</string>
+    <string name="settings_confirm_grants">স্ক্রিন লক দিয়ে অ্যাক্সেস নিশ্চিত করুন</string>
+    <string name="settings_confirm_grants_summary">কোনো অ্যাপ অ্যাক্সেস পাওয়ার আগে বায়োমেট্রিক্স বা স্ক্রিন লক চাওয়া হবে</string>
+    <string name="settings_announce_state">অবস্থার পরিবর্তন জানান</string>
+    <string name="settings_announce_state_summary">অটোমেশন অ্যাপগুলিতে \"state\" এক্সট্রা (running, stopped, crashed) সহ %1$s ব্রডকাস্ট পাঠান</string>
 </resources>

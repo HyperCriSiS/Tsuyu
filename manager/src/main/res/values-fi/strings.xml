@@ -344,4 +344,8 @@
     <string name="notification_update_text">Napauta asentaaksesi</string>
     <string name="log_update_found">Päivitys %1$s löytyi</string>
     <string name="log_update_failed">Automaattinen päivitys epäonnistui: %1$s</string>
+    <string name="settings_confirm_grants">Vahvista käyttöoikeus näytön lukituksella</string>
+    <string name="settings_confirm_grants_summary">Pyydä biometristä tunnistusta tai näytön lukitusta ennen kuin sovellus saa käyttöoikeuden</string>
+    <string name="settings_announce_state">Ilmoita tilan muutoksista</string>
+    <string name="settings_announce_state_summary">Lähetä automaatiosovelluksille lähetys %1$s, jossa on lisätieto \"state\" (running, stopped, crashed)</string>
 </resources>

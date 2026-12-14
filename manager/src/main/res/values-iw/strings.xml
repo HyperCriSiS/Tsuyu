@@ -345,4 +345,8 @@
     <string name="notification_update_text">הקשה להתקנה</string>
     <string name="log_update_found">נמצא עדכון %1$s</string>
     <string name="log_update_failed">העדכון האוטומטי נכשל: %1$s</string>
+    <string name="settings_confirm_grants">אישור גישה באמצעות נעילת המסך</string>
+    <string name="settings_confirm_grants_summary">בקשת זיהוי ביומטרי או נעילת המסך לפני שאפליקציה מקבלת גישה</string>
+    <string name="settings_announce_state">הכרזה על שינויי מצב</string>
+    <string name="settings_announce_state_summary">שליחת השידור %1$s עם התוספת \"state\" (running, stopped, crashed) לאפליקציות אוטומציה</string>
 </resources>

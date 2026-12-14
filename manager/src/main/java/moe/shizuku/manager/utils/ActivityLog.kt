@@ -53,16 +53,16 @@ object ActivityLog {
 
     /**
      * Records a start or stop once, however often the app learns about it: the app sees the running
-     * server again on every launch, and sees a stop only while it runs.
+     * server again on every launch, and sees a stop only while it runs. Returns whether this was news.
      */
     @Synchronized
-    fun onServiceState(state: ShizukuStateMachine.State) {
+    fun onServiceState(state: ShizukuStateMachine.State): Boolean {
         val running = when (state) {
             ShizukuStateMachine.State.RUNNING -> true
             ShizukuStateMachine.State.STOPPED, ShizukuStateMachine.State.CRASHED -> false
-            else -> return
+            else -> return false
         }
-        if (prefs.getBoolean(KEY_RUNNING, false) == running) return
+        if (prefs.getBoolean(KEY_RUNNING, false) == running) return false
         prefs.edit().putBoolean(KEY_RUNNING, running).apply()
         when (state) {
             ShizukuStateMachine.State.RUNNING ->
@@ -70,6 +70,7 @@ object ActivityLog {
             ShizukuStateMachine.State.CRASHED -> add(Event.SERVICE_CRASHED)
             else -> add(Event.SERVICE_STOPPED)
         }
+        return true
     }
 
     /** Called on every app start; records the first start after an update. */

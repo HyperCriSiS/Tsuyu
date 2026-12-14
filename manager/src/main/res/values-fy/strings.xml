@@ -344,4 +344,8 @@
     <string name="notification_update_text">Tik om te ynstallearjen</string>
     <string name="log_update_found">Update %1$s fûn</string>
     <string name="log_update_failed">Automatyske update mislearre: %1$s</string>
+    <string name="settings_confirm_grants">Tagong befêstigje mei skermbeskoatteling</string>
+    <string name="settings_confirm_grants_summary">Freegje om biometry of de skermbeskoatteling foardat in app tagong krijt</string>
+    <string name="settings_announce_state">Steatwizigingen oankundigje</string>
+    <string name="settings_announce_state_summary">Stjoer de broadcast %1$s mei de ekstra \"state\" (running, stopped, crashed) nei automatisearringsapps</string>
 </resources>
