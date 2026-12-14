@@ -63,8 +63,7 @@
         <item name="thumbTint">@color/switch_thumb_color</item>
         <item name="track">@drawable/switch_track</item>
         <item name="trackTint">@null</item>
-        <item name="trackDecoration">@drawable/switch_track_decoration</item>
-        <item name="trackDecorationTint">@color/switch_track_decoration_color</item>
+        <item name="trackDecoration">@null</item>
     </style>
 
     <style name="CardTitle">
