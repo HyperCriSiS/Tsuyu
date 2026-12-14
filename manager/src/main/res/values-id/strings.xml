@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Mulai ulang Tsuyu otomatis jika mengalami crash</string>
     <string name="settings_restart_after_update">Mulai ulang layanan setelah pembaruan</string>
     <string name="settings_restart_after_update_summary">Mulai ulang Tsuyu setelah pembaruan aplikasi jika sedang berjalan</string>
+    <string name="settings_liveness_probe">Periksa apakah Tsuyu merespons</string>
+    <string name="settings_liveness_probe_summary">Mulai ulang Tsuyu saat berhenti merespons</string>
+    <string name="log_unresponsive">Tsuyu berhenti merespons</string>
+    <string name="settings_idle_stop">Hentikan saat tidak ada aplikasi yang menggunakan Tsuyu</string>
+    <string name="idle_stop_15m">Setelah 15 menit</string>
+    <string name="idle_stop_1h">Setelah 1 jam</string>
+    <string name="idle_stop_4h">Setelah 4 jam</string>
+    <string name="log_idle_stop">Dihentikan setelah tidak aktif</string>
     <string name="settings_remind_after_boot">Ingatkan saya untuk memulai setelah perangkat dimulai ulang</string>
     <string name="home_automation_allow_intents">Izinkan intent mulai dan berhenti</string>
     <string name="settings_tcp_mode">Mode TCP</string>

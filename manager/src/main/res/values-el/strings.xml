@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Αυτόματη επανεκκίνηση του Tsuyu σε περίπτωση κατάρρευσης</string>
     <string name="settings_restart_after_update">Επανεκκίνηση υπηρεσίας μετά από ενημερώσεις</string>
     <string name="settings_restart_after_update_summary">Επανεκκίνηση του Tsuyu μετά από ενημέρωση της εφαρμογής, αν εκτελούνταν</string>
+    <string name="settings_liveness_probe">Έλεγχος ότι το Tsuyu αποκρίνεται</string>
+    <string name="settings_liveness_probe_summary">Επανεκκίνηση του Tsuyu όταν σταματήσει να αποκρίνεται</string>
+    <string name="log_unresponsive">Το Tsuyu σταμάτησε να αποκρίνεται</string>
+    <string name="settings_idle_stop">Διακοπή όταν καμία εφαρμογή δεν χρησιμοποιεί το Tsuyu</string>
+    <string name="idle_stop_15m">Μετά από 15 λεπτά</string>
+    <string name="idle_stop_1h">Μετά από 1 ώρα</string>
+    <string name="idle_stop_4h">Μετά από 4 ώρες</string>
+    <string name="log_idle_stop">Σταμάτησε λόγω αδράνειας</string>
     <string name="settings_remind_after_boot">Υπενθύμιση έναρξης μετά από επανεκκίνηση</string>
     <string name="home_automation_allow_intents">Να επιτρέπονται τα intents έναρξης και διακοπής</string>
     <string name="settings_tcp_mode">Λειτουργία TCP</string>

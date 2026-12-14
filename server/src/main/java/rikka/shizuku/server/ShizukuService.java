@@ -598,6 +598,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             usageLog.clear(data.readInt());
             reply.writeNoException();
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_setIdleTimeout) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("setIdleTimeout");
+            long timeout = data.readLong();
+            if (UserHandleCompat.getUserId(callingUid) == 0) {
+                mainHandler.post(() -> setIdleTimeout(timeout));
+            }
+            return true;
         }
         boolean app = callingUid != OsUtils.getUid() && UserHandleCompat.getAppId(callingUid) != managerAppId;
         String used = app ? usedName(code) : null;
@@ -619,6 +627,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 }
             }
             int recorded = usageLog.record(callingUid, used, now);
+            usageLog.used(SystemClock.elapsedRealtime());
             if ((recorded & UsageLog.STORE_DUE) != 0) {
                 configManager.markUsed(callingUid, now);
             }
@@ -786,6 +795,78 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
+    private long idleTimeout;
+    /** When a user service or a remote process was last seen. */
+    private long lastBusy;
+
+    private long idleDelay() {
+        long now = SystemClock.elapsedRealtime();
+        boolean busy = getUserServiceManager().hasUserServices() || IdleStop.hasLiveChildren();
+        if (busy) {
+            lastBusy = now;
+        }
+        return IdleStop.delay(idleTimeout, busy, Math.max(usageLog.lastUse(), lastBusy), now);
+    }
+
+    /** Stops the server once it was idle for the timeout the manager sent. Not scheduled while that is 0. */
+    private final Runnable idleCheck = new Runnable() {
+
+        @Override
+        public void run() {
+            long delay = idleDelay();
+            if (delay == 0) {
+                LOGGER.i("idle for %d ms, exiting", idleTimeout);
+                IdleStop.stopping = true;
+                // Told first, so that the manager does not take the death for a crash.
+                tellManagersIdleStop(false);
+                // That took a while, and an app may have called meanwhile.
+                delay = idleDelay();
+                if (delay == 0) {
+                    configManager.flush();
+                    System.exit(0);
+                }
+                LOGGER.i("in use again, not exiting");
+                IdleStop.stopping = false;
+                tellManagersIdleStop(true);
+                // A manager that was started by the first call has no binder yet.
+                sendBinderToManager();
+            }
+            mainHandler.postDelayed(this, delay);
+        }
+    };
+
+    /** Calls the provider of the manager in every user, the main user last: its manager is the one that restarts the server. */
+    private static void tellManagersIdleStop(boolean canceled) {
+        String name = MANAGER_APPLICATION_ID + ".shizuku";
+        Bundle extras = new Bundle();
+        extras.putBoolean(ServerConstants.EXTRA_CANCELED, canceled);
+        List<Integer> userIds = new ArrayList<>(UserManagerApis.getUserIdsNoThrow());
+        userIds.remove((Integer) 0);
+        userIds.add(0);
+        for (int userId : userIds) {
+            try {
+                IContentProvider provider = ActivityManagerApis.getContentProviderExternal(name, userId, null, name);
+                if (provider != null) {
+                    IContentProviderUtils.callCompat(provider, null, name, ServerConstants.PROVIDER_METHOD_IDLE_STOP, null, extras);
+                    ActivityManagerApis.removeContentProviderExternal(name, null);
+                }
+            } catch (Throwable tr) {
+                LOGGER.w(tr, "failed to tell the manager in user %d about the idle stop", userId);
+            }
+        }
+    }
+
+    private void setIdleTimeout(long timeout) {
+        if (timeout == idleTimeout) {
+            return;
+        }
+        idleTimeout = timeout;
+        mainHandler.removeCallbacks(idleCheck);
+        if (timeout > 0) {
+            mainHandler.postDelayed(idleCheck, timeout);
+        }
+    }
+
     void sendBinderToClient() {
         for (int userId : UserManagerApis.getUserIdsNoThrow()) {
             sendBinderToClient(this, userId);
@@ -843,6 +924,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     }
 
     static boolean sendBinderToUserApp(Binder binder, String packageName, int userId) {
+        if (IdleStop.stopping) {
+            return false;
+        }
         try {
             DeviceIdleControllerApis.addPowerSaveTempWhitelistApp(packageName, 30 * 1000, userId,
                     316/* PowerExemptionManager#REASON_SHELL */, "shell");

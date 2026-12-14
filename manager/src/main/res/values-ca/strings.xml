@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Reinicia Tsuyu automàticament si falla</string>
     <string name="settings_restart_after_update">Reinicia el servei després de les actualitzacions</string>
     <string name="settings_restart_after_update_summary">Reinicia Tsuyu després d\'actualitzar l\'aplicació si s\'estava executant</string>
+    <string name="settings_liveness_probe">Comprova que Tsuyu respon</string>
+    <string name="settings_liveness_probe_summary">Reinicia Tsuyu quan deixi de respondre</string>
+    <string name="log_unresponsive">Tsuyu ha deixat de respondre</string>
+    <string name="settings_idle_stop">Atura quan cap aplicació faci servir Tsuyu</string>
+    <string name="idle_stop_15m">Després de 15 minuts</string>
+    <string name="idle_stop_1h">Després d\'1 hora</string>
+    <string name="idle_stop_4h">Després de 4 hores</string>
+    <string name="log_idle_stop">Aturat després d\'un període d\'inactivitat</string>
     <string name="settings_remind_after_boot">Recorda\'m que l\'iniciï després de reiniciar</string>
     <string name="home_automation_allow_intents">Permet els intents d\'inici i aturada</string>
     <string name="settings_tcp_mode">Mode TCP</string>

@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Автоматично перезапускати Tsuyu після збою</string>
     <string name="settings_restart_after_update">Перезапускати службу після оновлень</string>
     <string name="settings_restart_after_update_summary">Перезапускати Tsuyu після оновлення застосунку, якщо він працював</string>
+    <string name="settings_liveness_probe">Перевіряти, чи відповідає Tsuyu</string>
+    <string name="settings_liveness_probe_summary">Перезапускати Tsuyu, коли він перестає відповідати</string>
+    <string name="log_unresponsive">Tsuyu перестав відповідати</string>
+    <string name="settings_idle_stop">Зупиняти, коли жоден застосунок не використовує Tsuyu</string>
+    <string name="idle_stop_15m">Через 15 хвилин</string>
+    <string name="idle_stop_1h">Через 1 годину</string>
+    <string name="idle_stop_4h">Через 4 години</string>
+    <string name="log_idle_stop">Зупинено після простою</string>
     <string name="settings_remind_after_boot">Нагадувати про запуск після перезавантаження</string>
     <string name="home_automation_allow_intents">Дозволити інтенти запуску й зупинки</string>
     <string name="settings_tcp_mode">Режим TCP</string>

@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Tsuyu automatysk opnij starte nei in crash</string>
     <string name="settings_restart_after_update">Tsjinst opnij starte nei updates</string>
     <string name="settings_restart_after_update_summary">Tsuyu nei in app-update opnij starte as it draaide</string>
+    <string name="settings_liveness_probe">Kontrolearje oft Tsuyu reagearret</string>
+    <string name="settings_liveness_probe_summary">Tsuyu opnij starte as it net mear reagearret</string>
+    <string name="log_unresponsive">Tsuyu reagearret net mear</string>
+    <string name="settings_idle_stop">Stopje as gjin app Tsuyu brûkt</string>
+    <string name="idle_stop_15m">Nei 15 minuten</string>
+    <string name="idle_stop_1h">Nei 1 oere</string>
+    <string name="idle_stop_4h">Nei 4 oeren</string>
+    <string name="log_idle_stop">Stoppe nei ynaktiviteit</string>
     <string name="settings_remind_after_boot">Nei opnij opstarten oan starten herinnerje</string>
     <string name="home_automation_allow_intents">Intents foar starten en stopjen tastean</string>
     <string name="settings_tcp_mode">TCP-modus</string>

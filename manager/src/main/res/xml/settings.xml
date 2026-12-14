@@ -36,6 +36,12 @@
 
         <SwitchPreferenceCompat
             android:dependency="watchdog"
+            android:key="liveness_probe"
+            android:summary="@string/settings_liveness_probe_summary"
+            android:title="@string/settings_liveness_probe" />
+
+        <SwitchPreferenceCompat
+            android:dependency="watchdog"
             android:key="start_on_app"
             android:summary="@string/settings_start_on_app_summary"
             android:title="@string/settings_start_on_app" />
@@ -50,6 +56,14 @@
             android:key="restart_after_update"
             android:summary="@string/settings_restart_after_update_summary"
             android:title="@string/settings_restart_after_update" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:entries="@array/idle_stop"
+            android:entryValues="@array/idle_stop_value"
+            android:key="idle_stop"
+            android:summary="%s"
+            android:title="@string/settings_idle_stop" />
 
         <SwitchPreferenceCompat
             android:key="tcp_mode"

@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">إعادة تشغيل Tsuyu تلقائيًا عند تعطّله</string>
     <string name="settings_restart_after_update">إعادة تشغيل الخدمة بعد التحديثات</string>
     <string name="settings_restart_after_update_summary">إعادة تشغيل Tsuyu بعد تحديث التطبيق إذا كان يعمل</string>
+    <string name="settings_liveness_probe">التحقق من استجابة Tsuyu</string>
+    <string name="settings_liveness_probe_summary">إعادة تشغيل Tsuyu عند توقفه عن الاستجابة</string>
+    <string name="log_unresponsive">توقف Tsuyu عن الاستجابة</string>
+    <string name="settings_idle_stop">الإيقاف عند عدم استخدام أي تطبيق لـ Tsuyu</string>
+    <string name="idle_stop_15m">بعد 15 دقيقة</string>
+    <string name="idle_stop_1h">بعد ساعة واحدة</string>
+    <string name="idle_stop_4h">بعد 4 ساعات</string>
+    <string name="log_idle_stop">توقف بعد فترة من عدم النشاط</string>
     <string name="settings_remind_after_boot">تذكيري بالتشغيل بعد إعادة تشغيل الجهاز</string>
     <string name="home_automation_allow_intents">السماح بـ Intents التشغيل والإيقاف</string>
     <string name="settings_tcp_mode">وضع TCP</string>

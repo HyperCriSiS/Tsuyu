@@ -173,6 +173,14 @@ public class UsageLogTest {
     }
 
     @Test
+    public void lastUseIsTheLatestNotedUse() {
+        assertEquals(0, log.lastUse());
+        log.used(100);
+        log.used(250);
+        assertEquals(250, log.lastUse());
+    }
+
+    @Test
     public void getReturnsACopy() {
         log.record(10001, "a", 1);
         List<UsageLog.Access> before = log.get(10001);

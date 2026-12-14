@@ -42,6 +42,13 @@ class ShizukuManagerProvider : ShizukuProvider() {
             if (uid == Process.SHELL_UID || uid == Process.ROOT_UID) UsageInsight.onServerEvent(extras)
             return Bundle()
         }
+        if (method == ServerConstants.PROVIDER_METHOD_IDLE_STOP) {
+            val uid = Binder.getCallingUid()
+            if ((uid == Process.SHELL_UID || uid == Process.ROOT_UID) && ShizukuSettings.getIdleStop() > 0) {
+                ShizukuStateMachine.onIdleStop(extras.getBoolean(ServerConstants.EXTRA_CANCELED))
+            }
+            return Bundle()
+        }
 
         return if (method == METHOD_SEND_USER_SERVICE) {
             try {

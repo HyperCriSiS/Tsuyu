@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Tsuyu క్రాష్ అయితే ఆటోమేటిక్‌గా మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update">అప్‌డేట్‌ల తర్వాత సేవను మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update_summary">Tsuyu నడుస్తూ ఉంటే యాప్ అప్‌డేట్ తర్వాత మళ్లీ ప్రారంభించు</string>
+    <string name="settings_liveness_probe">Tsuyu స్పందిస్తోందో లేదో తనిఖీ చేయి</string>
+    <string name="settings_liveness_probe_summary">Tsuyu స్పందించడం ఆపినప్పుడు మళ్లీ ప్రారంభించు</string>
+    <string name="log_unresponsive">Tsuyu స్పందించడం ఆపింది</string>
+    <string name="settings_idle_stop">ఏ యాప్ Tsuyu ను ఉపయోగించనప్పుడు ఆపు</string>
+    <string name="idle_stop_15m">15 నిమిషాల తర్వాత</string>
+    <string name="idle_stop_1h">1 గంట తర్వాత</string>
+    <string name="idle_stop_4h">4 గంటల తర్వాత</string>
+    <string name="log_idle_stop">నిష్క్రియంగా ఉన్న తర్వాత ఆగింది</string>
     <string name="settings_remind_after_boot">రీబూట్ తర్వాత ప్రారంభించమని గుర్తు చేయి</string>
     <string name="home_automation_allow_intents">ప్రారంభించే, ఆపే intentలను అనుమతించు</string>
     <string name="settings_tcp_mode">TCP మోడ్</string>

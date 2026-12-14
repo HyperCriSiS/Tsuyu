@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Tsuyu ক্র্যাশ করলে নিজে থেকে আবার চালু করুন</string>
     <string name="settings_restart_after_update">আপডেটের পরে পরিষেবা আবার চালু করুন</string>
     <string name="settings_restart_after_update_summary">Tsuyu চালু থাকলে অ্যাপ আপডেটের পরে আবার চালু করুন</string>
+    <string name="settings_liveness_probe">Tsuyu সাড়া দিচ্ছে কি না পরীক্ষা করুন</string>
+    <string name="settings_liveness_probe_summary">Tsuyu সাড়া দেওয়া বন্ধ করলে আবার চালু করুন</string>
+    <string name="log_unresponsive">Tsuyu সাড়া দেওয়া বন্ধ করেছে</string>
+    <string name="settings_idle_stop">কোনো অ্যাপ Tsuyu ব্যবহার না করলে বন্ধ করুন</string>
+    <string name="idle_stop_15m">১৫ মিনিট পরে</string>
+    <string name="idle_stop_1h">১ ঘণ্টা পরে</string>
+    <string name="idle_stop_4h">৪ ঘণ্টা পরে</string>
+    <string name="log_idle_stop">নিষ্ক্রিয় থাকার পরে বন্ধ হয়েছে</string>
     <string name="settings_remind_after_boot">রিবুটের পরে চালু করার কথা মনে করিয়ে দিন</string>
     <string name="home_automation_allow_intents">চালু ও বন্ধ করার Intent-এর অনুমতি দিন</string>
     <string name="settings_tcp_mode">TCP মোড</string>

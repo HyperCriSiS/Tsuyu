@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Автоматично рестартиране на Tsuyu при срив</string>
     <string name="settings_restart_after_update">Рестартиране на услугата след актуализации</string>
     <string name="settings_restart_after_update_summary">Рестартиране на Tsuyu след актуализация на приложението, ако е работило</string>
+    <string name="settings_liveness_probe">Проверка дали Tsuyu отговаря</string>
+    <string name="settings_liveness_probe_summary">Рестартиране на Tsuyu, когато спре да отговаря</string>
+    <string name="log_unresponsive">Tsuyu спря да отговаря</string>
+    <string name="settings_idle_stop">Спиране, когато никое приложение не използва Tsuyu</string>
+    <string name="idle_stop_15m">След 15 минути</string>
+    <string name="idle_stop_1h">След 1 час</string>
+    <string name="idle_stop_4h">След 4 часа</string>
+    <string name="log_idle_stop">Спрян след неактивност</string>
     <string name="settings_remind_after_boot">Напомняне за стартиране след рестартиране</string>
     <string name="home_automation_allow_intents">Разрешаване на Intent за стартиране и спиране</string>
     <string name="settings_tcp_mode">TCP режим</string>

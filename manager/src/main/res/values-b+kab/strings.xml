@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Ales aseddu n Tsuyu s wudem awurman ma yexdem tuccḍa</string>
     <string name="settings_restart_after_update">Ales aseddu n zzerb deffir ileqqmen</string>
     <string name="settings_restart_after_update_summary">Ales aseddu n Tsuyu deffir uleqqem n usnas ma yella iteddu</string>
+    <string name="settings_liveness_probe">Senqed ma yella Tsuyu yettarra-d</string>
+    <string name="settings_liveness_probe_summary">Ales aseddu n Tsuyu ma yeḥbes tiririt</string>
+    <string name="log_unresponsive">Tsuyu yeḥbes tiririt</string>
+    <string name="settings_idle_stop">Seḥbes ma ulac asnas i yesseqdacen Tsuyu</string>
+    <string name="idle_stop_15m">Deffir 15 n tesdatin</string>
+    <string name="idle_stop_1h">Deffir 1 n usrag</string>
+    <string name="idle_stop_4h">Deffir 4 n yisragen</string>
+    <string name="log_idle_stop">Yeḥbes deffir war armud</string>
     <string name="settings_remind_after_boot">Smekti-yi-d ad bduɣ deffir wallus n usenker</string>
     <string name="home_automation_allow_intents">Sireg intents n usenker d uḥbas</string>
     <string name="settings_tcp_mode">Askar TCP</string>

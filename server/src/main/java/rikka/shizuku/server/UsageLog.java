@@ -50,6 +50,21 @@ final class UsageLog {
 
     private final Map<Integer, App> apps = lru(MAX_APPS);
     private boolean namesRecorded;
+    private volatile long lastUse;
+
+    /**
+     * Notes that an app used the server.
+     *
+     * @param elapsed {@code SystemClock.elapsedRealtime()}, which no change of the clock moves
+     */
+    void used(long elapsed) {
+        lastUse = elapsed;
+    }
+
+    /** When an app last used the server, in elapsed realtime, 0 for never. */
+    long lastUse() {
+        return lastUse;
+    }
 
     private static <K, V> Map<K, V> lru(int max) {
         return new LinkedHashMap<K, V>(16, 0.75f, true) {

@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Tsuyu がクラッシュしたとき、自動的に再起動します</string>
     <string name="settings_restart_after_update">アップデート後にサービスを再起動</string>
     <string name="settings_restart_after_update_summary">Tsuyu が実行中だった場合、アプリのアップデート後に再起動します</string>
+    <string name="settings_liveness_probe">Tsuyu の応答を確認</string>
+    <string name="settings_liveness_probe_summary">Tsuyu が応答しなくなったとき、再起動します</string>
+    <string name="log_unresponsive">Tsuyu が応答しなくなりました</string>
+    <string name="settings_idle_stop">Tsuyu を使用するアプリがないときに停止</string>
+    <string name="idle_stop_15m">15 分後</string>
+    <string name="idle_stop_1h">1 時間後</string>
+    <string name="idle_stop_4h">4 時間後</string>
+    <string name="log_idle_stop">アイドル状態が続いたため停止しました</string>
     <string name="settings_remind_after_boot">再起動後に開始するよう通知</string>
     <string name="home_automation_allow_intents">起動・停止のインテントを許可</string>
     <string name="settings_tcp_mode">TCP モード</string>

@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Riavvia Tsuyu automaticamente in caso di arresto anomalo</string>
     <string name="settings_restart_after_update">Riavvia il servizio dopo gli aggiornamenti</string>
     <string name="settings_restart_after_update_summary">Riavvia Tsuyu dopo un aggiornamento dell\'app se era in esecuzione</string>
+    <string name="settings_liveness_probe">Controlla che Tsuyu risponda</string>
+    <string name="settings_liveness_probe_summary">Riavvia Tsuyu quando smette di rispondere</string>
+    <string name="log_unresponsive">Tsuyu ha smesso di rispondere</string>
+    <string name="settings_idle_stop">Arresta quando nessuna app usa Tsuyu</string>
+    <string name="idle_stop_15m">Dopo 15 minuti</string>
+    <string name="idle_stop_1h">Dopo 1 ora</string>
+    <string name="idle_stop_4h">Dopo 4 ore</string>
+    <string name="log_idle_stop">Arrestato dopo un periodo di inattività</string>
     <string name="settings_remind_after_boot">Ricordami di avviare dopo il riavvio</string>
     <string name="home_automation_allow_intents">Consenti gli intent di avvio e arresto</string>
     <string name="settings_tcp_mode">Modalità TCP</string>

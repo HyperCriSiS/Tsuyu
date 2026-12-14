@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Tsuyu-ს ავტომატურად გადატვირთვა გაუმართაობისას</string>
     <string name="settings_restart_after_update">სერვისის გადატვირთვა განახლებების შემდეგ</string>
     <string name="settings_restart_after_update_summary">Tsuyu-ს გადატვირთვა აპის განახლების შემდეგ, თუ გაშვებული იყო</string>
+    <string name="settings_liveness_probe">შემოწმება, პასუხობს თუ არა Tsuyu</string>
+    <string name="settings_liveness_probe_summary">Tsuyu-ს გადატვირთვა, როცა აღარ პასუხობს</string>
+    <string name="log_unresponsive">Tsuyu აღარ პასუხობს</string>
+    <string name="settings_idle_stop">გაჩერება, როცა Tsuyu-ს არცერთი აპი არ იყენებს</string>
+    <string name="idle_stop_15m">15 წუთის შემდეგ</string>
+    <string name="idle_stop_1h">1 საათის შემდეგ</string>
+    <string name="idle_stop_4h">4 საათის შემდეგ</string>
+    <string name="log_idle_stop">გაჩერდა უმოქმედობის შემდეგ</string>
     <string name="settings_remind_after_boot">გადატვირთვის შემდეგ გაშვების შეხსენება</string>
     <string name="home_automation_allow_intents">გაშვებისა და შეჩერების Intent-ების დაშვება</string>
     <string name="settings_tcp_mode">TCP რეჟიმი</string>

@@ -126,6 +126,14 @@
     <string name="settings_watchdog_summary">Berrabiarazi Tsuyu automatikoki huts egiten badu</string>
     <string name="settings_restart_after_update">Berrabiarazi zerbitzua eguneratzeen ondoren</string>
     <string name="settings_restart_after_update_summary">Berrabiarazi Tsuyu aplikazioa eguneratu ondoren, martxan bazegoen</string>
+    <string name="settings_liveness_probe">Egiaztatu Tsuyuk erantzuten duela</string>
+    <string name="settings_liveness_probe_summary">Berrabiarazi Tsuyu erantzuteari uzten dionean</string>
+    <string name="log_unresponsive">Tsuyuk erantzuteari utzi dio</string>
+    <string name="settings_idle_stop">Gelditu aplikaziorik Tsuyu erabiltzen ez duenean</string>
+    <string name="idle_stop_15m">15 minuturen ondoren</string>
+    <string name="idle_stop_1h">Ordubeteren ondoren</string>
+    <string name="idle_stop_4h">4 orduren ondoren</string>
+    <string name="log_idle_stop">Jarduerarik gabe egon ondoren gelditu da</string>
     <string name="settings_remind_after_boot">Gogorarazi hasteko berrabiarazi ondoren</string>
     <string name="home_automation_allow_intents">Baimendu hasteko eta gelditzeko intent-ak</string>
     <string name="settings_tcp_mode">TCP modua</string>

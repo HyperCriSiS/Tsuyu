@@ -4,6 +4,9 @@ import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.IBinder
+import android.os.Parcel
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import java.util.concurrent.CopyOnWriteArrayList
@@ -15,6 +18,7 @@ import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import rikka.shizuku.Shizuku
+import rikka.shizuku.server.ServerConstants
 
 private val appContext = ShizukuApplication.appContext
 
@@ -48,6 +52,9 @@ object ShizukuStateMachine {
         if(oldState != newState) {
             if (newState == State.RUNNING) {
                 ShizukuSettings.setServerExpectedBoot(currentBoot())
+                // The server forgets the timeout when it stops. A fresh one has none, like the setting when off.
+                if (ShizukuSettings.getIdleStop() > 0) sendIdleTimeout()
+                idleStopAt = 0
                 appContext.getSystemService(NotificationManager::class.java).cancel(ShizukuReceiverStarter.REMINDER_ID)
             }
             listeners.forEach { it(newState) }
@@ -68,25 +75,64 @@ object ShizukuStateMachine {
         runCatching { Shizuku.exit() }
     }
 
-    fun setDead() = transition {
-        when (it) {
-            State.RUNNING -> State.CRASHED
-            State.STOPPING -> {
-                try {
-                    val permissionGranted = appContext.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
-                    val shouldDisableUsbDebugging = permissionGranted && ShizukuSettings.getAutoDisableUsbDebugging()
-                    if (shouldDisableUsbDebugging) {
-                        Settings.Global.putInt(appContext.contentResolver, Settings.Global.ADB_ENABLED, 0)
-                    }
-                } catch (e: Exception) {
-                    Log.w("ShizukuStateMachine", "Failed to disable USB debugging", e)
-                }
-                State.STOPPED
-            }
-            else -> it
+    /** Tells the server after how long without use it stops itself, 0 for never. */
+    fun sendIdleTimeout() {
+        val data = Parcel.obtain()
+        try {
+            data.writeInterfaceToken("moe.shizuku.server.IShizukuService")
+            data.writeLong(ShizukuSettings.getIdleStop() * 60_000L)
+            Shizuku.getBinder()?.transact(ServerConstants.BINDER_TRANSACTION_setIdleTimeout, data, null, IBinder.FLAG_ONEWAY)
+        } catch (e: Throwable) {
+            Log.w("ShizukuStateMachine", "Failed to send the idle timeout", e)
+        } finally {
+            data.recycle()
         }
     }
 
+    // When the server said that it exits because it was idle, 0 for not at all. Its death then is a
+    // deliberate stop. Holds once and not for long, so that a later crash is not taken for one.
+    @Volatile
+    private var idleStopAt = 0L
+    private const val IDLE_STOP_LIMIT_MS = 60_000L
+
+    fun isIdleStop(): Boolean = idleStopAt.let { it != 0L && SystemClock.elapsedRealtime() - it < IDLE_STOP_LIMIT_MS }
+
+    /** Called by the server right before it exits because it was idle, or when it stays after all. */
+    fun onIdleStop(canceled: Boolean) {
+        idleStopAt = if (canceled) 0 else SystemClock.elapsedRealtime()
+        // A manager that never got the binder sees no death.
+        if (!canceled && !Shizuku.pingBinder() && isDead()) {
+            ShizukuSettings.setServerExpectedBoot(-1)
+            set(State.STOPPED)
+        }
+    }
+
+    fun setDead() {
+        // Read once: the transition may ask twice.
+        val idle = isIdleStop()
+        // As after a stop by the user: the watchdog must not bring the server back.
+        if (idle) ShizukuSettings.setServerExpectedBoot(-1)
+        transition {
+            when (it) {
+                // Not through STOPPING: USB debugging stays on, so that a later start needs no computer.
+                State.RUNNING -> if (idle) State.STOPPED else State.CRASHED
+                State.STOPPING -> {
+                    try {
+                        val permissionGranted = appContext.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
+                        val shouldDisableUsbDebugging = permissionGranted && ShizukuSettings.getAutoDisableUsbDebugging()
+                        if (shouldDisableUsbDebugging) {
+                            Settings.Global.putInt(appContext.contentResolver, Settings.Global.ADB_ENABLED, 0)
+                        }
+                    } catch (e: Exception) {
+                        Log.w("ShizukuStateMachine", "Failed to disable USB debugging", e)
+                    }
+                    State.STOPPED
+                }
+                else -> it
+            }
+        }
+        idleStopAt = 0
+    }
     fun update(): State {
         val state = if (Shizuku.pingBinder()) State.RUNNING else State.STOPPED
         set(state)

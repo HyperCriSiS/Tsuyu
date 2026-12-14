@@ -33,6 +33,8 @@ public class ShizukuSettings {
         public static final String KEY_BOOT_MODE = "boot_mode";
         public static final String KEY_WATCHDOG = "watchdog";
         public static final String KEY_RESTART_AFTER_UPDATE = "restart_after_update";
+        public static final String KEY_IDLE_STOP = "idle_stop";
+        public static final String KEY_LIVENESS_PROBE = "liveness_probe";
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
         public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port";
         public static final String KEY_TCP_MODE = "tcp_mode";
@@ -257,6 +259,15 @@ public class ShizukuSettings {
         }
         getPreferences().edit().putBoolean(Keys.KEY_WATCHDOG, enable).apply();
         return;
+    }
+
+    public static boolean getLivenessProbe() {
+        return getPreferences().getBoolean(Keys.KEY_LIVENESS_PROBE, false);
+    }
+
+    // Minutes without use after which the server stops itself, 0 for never.
+    public static int getIdleStop() {
+        return getPreferences().getInt(Keys.KEY_IDLE_STOP, 0);
     }
 
     public static boolean getRestartAfterUpdate() {
