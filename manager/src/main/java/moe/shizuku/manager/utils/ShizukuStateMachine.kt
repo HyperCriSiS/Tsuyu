@@ -1,6 +1,7 @@
 package moe.shizuku.manager.utils
 
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
+import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
@@ -12,6 +13,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import rikka.shizuku.Shizuku
 
 private val appContext = ShizukuApplication.appContext
@@ -44,7 +46,10 @@ object ShizukuStateMachine {
             appContext.sendBroadcast(Intent(ACTION_STATE_CHANGED).putExtra("state", newState.name.lowercase()))
         }
         if(oldState != newState) {
-            if (newState == State.RUNNING) ShizukuSettings.setServerExpectedBoot(currentBoot())
+            if (newState == State.RUNNING) {
+                ShizukuSettings.setServerExpectedBoot(currentBoot())
+                appContext.getSystemService(NotificationManager::class.java).cancel(ShizukuReceiverStarter.REMINDER_ID)
+            }
             listeners.forEach { it(newState) }
             Log.d("ShizukuStateMachine", newState.toString())
         }

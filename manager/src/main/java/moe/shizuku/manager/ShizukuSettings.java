@@ -27,6 +27,7 @@ public class ShizukuSettings {
     public static final String NAME = "settings";
     public static class Keys {
         public static final String KEY_START_ON_BOOT = "start_on_boot";
+        public static final String KEY_REMIND_AFTER_BOOT = "remind_after_boot";
         public static final String KEY_WATCHDOG = "watchdog";
         public static final String KEY_RESTART_AFTER_UPDATE = "restart_after_update";
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
@@ -194,6 +195,10 @@ public class ShizukuSettings {
         getPreferences().edit().putBoolean(Keys.KEY_START_ON_BOOT, enable).apply();
     }
     
+    public static boolean getRemindAfterBoot() {
+        return getPreferences().getBoolean(Keys.KEY_REMIND_AFTER_BOOT, false);
+    }
+
     public static boolean getWatchdog() {
         return getPreferences().getBoolean(Keys.KEY_WATCHDOG, false);
     }

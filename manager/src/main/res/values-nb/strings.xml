@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Start Tsuyu på nytt automatisk hvis den krasjer</string>
     <string name="settings_restart_after_update">Start tjenesten på nytt etter oppdateringer</string>
     <string name="settings_restart_after_update_summary">Start Tsuyu på nytt etter en appoppdatering hvis den kjørte</string>
+    <string name="settings_remind_after_boot">Minn meg på å starte etter omstart</string>
     <string name="home_automation_allow_intents">Tillat intents for start og stopp</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Lar Tsuyu starte på nytt uten Wi-Fi. (Tsuyu må ha kjørt én gang siden enheten startet.)"</string>

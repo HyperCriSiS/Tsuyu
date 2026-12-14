@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Tsuyu 當機後自動重新啟動</string>
     <string name="settings_restart_after_update">更新後重新啟動服務</string>
     <string name="settings_restart_after_update_summary">如果 Tsuyu 先前正在執行，則在應用程式更新後重新啟動</string>
+    <string name="settings_remind_after_boot">重新開機後提醒我啟動</string>
     <string name="home_automation_allow_intents">允許啟動和停止 Intent</string>
     <string name="settings_tcp_mode">TCP 模式</string>
     <string name="settings_tcp_mode_summary">"讓 Tsuyu 不需要 Wi-Fi 也能重新啟動。（裝置啟動後，Tsuyu 必須至少執行過一次。）"</string>

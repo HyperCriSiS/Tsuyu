@@ -48,6 +48,7 @@ import moe.shizuku.manager.ktx.isComponentEnabled
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.receiver.BootCompleteReceiver
+import moe.shizuku.manager.receiver.BootReminderReceiver
 import moe.shizuku.manager.receiver.NotifCancelReceiver
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.CustomTabsHelper
@@ -83,6 +84,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private lateinit var advancedCategory: PreferenceCategory
 
     private lateinit var batteryOptimizationListener: ActivityResultLauncher<Intent>
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
     private var batteryOptimizationContinuation: CancellableContinuation<Boolean>? = null
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
@@ -161,6 +163,15 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 isChecked = false
                 summary = context.getString(R.string.settings_start_on_boot_summary)
             }
+        }
+
+        findPreference<Preference>(KEY_REMIND_AFTER_BOOT)!!.setOnPreferenceChangeListener { _, newValue ->
+            val enable = newValue as Boolean
+            context.packageManager.setComponentEnabled(ComponentName(context, BootReminderReceiver::class.java), enable)
+            if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }
+            true
         }
 
         watchdogPreference.apply {

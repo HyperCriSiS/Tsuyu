@@ -1,6 +1,8 @@
 package moe.shizuku.manager.utils
 
+import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 
 /**
  * Records the steps of the last automatic start, so the app can show why a start on boot worked or failed.
@@ -34,6 +36,8 @@ object BootLog {
             // The boot and the start are recorded where they happen.
             Event.BOOT, Event.STARTED -> null
         }?.let { ActivityLog.add(it, detail) }
+        // Reached once per boot at most, see accepts().
+        if (event == Event.FAILED) ShizukuReceiverStarter.remind(ShizukuApplication.appContext)
     }
 
     /**

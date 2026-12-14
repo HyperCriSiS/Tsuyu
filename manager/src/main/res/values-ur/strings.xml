@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">کریش ہونے پر Tsuyu کو خود بخود دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update">اپ ڈیٹس کے بعد سروس دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update_summary">اگر Tsuyu چل رہا تھا تو ایپ اپ ڈیٹ کے بعد اسے دوبارہ شروع کریں</string>
+    <string name="settings_remind_after_boot">ری بوٹ کے بعد شروع کرنے کی یاد دہانی کرائیں</string>
     <string name="home_automation_allow_intents">شروع اور بند کرنے والے Intents کی اجازت دیں</string>
     <string name="settings_tcp_mode">TCP موڈ</string>
     <string name="settings_tcp_mode_summary">"Tsuyu کو Wi-Fi کے بغیر دوبارہ شروع ہونے دیتا ہے۔ (ڈیوائس شروع ہونے کے بعد Tsuyu کا ایک بار چلا ہونا ضروری ہے۔)"</string>

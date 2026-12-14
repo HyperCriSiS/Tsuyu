@@ -249,6 +249,16 @@
             </intent-filter>
         </receiver>
 
+        <!-- Enabled together with the reminder setting. -->
+        <receiver
+            android:name=".receiver.BootReminderReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".receiver.PackageReplacedReceiver"
             android:exported="false">

@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Reiniciar o Tsuyu automaticamente se ele falhar</string>
     <string name="settings_restart_after_update">Reiniciar o serviço após atualizações</string>
     <string name="settings_restart_after_update_summary">Reiniciar o Tsuyu após uma atualização do app se ele estava em execução</string>
+    <string name="settings_remind_after_boot">Lembrar de iniciar após reiniciar o dispositivo</string>
     <string name="home_automation_allow_intents">Permitir intents de iniciar e parar</string>
     <string name="settings_tcp_mode">Modo TCP</string>
     <string name="settings_tcp_mode_summary">"Permite reiniciar o Tsuyu sem Wi-Fi. (O Tsuyu precisa ter sido executado uma vez desde que o dispositivo ligou.)"</string>

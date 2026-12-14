@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se kaatuu</string>
     <string name="settings_restart_after_update">Käynnistä palvelu uudelleen päivitysten jälkeen</string>
     <string name="settings_restart_after_update_summary">Käynnistä Tsuyu uudelleen sovelluspäivityksen jälkeen, jos se oli käynnissä</string>
+    <string name="settings_remind_after_boot">Muistuta käynnistämisestä laitteen uudelleenkäynnistyksen jälkeen</string>
     <string name="home_automation_allow_intents">Salli käynnistys- ja pysäytysintentit</string>
     <string name="settings_tcp_mode">TCP-tila</string>
     <string name="settings_tcp_mode_summary">"Sallii Tsuyun uudelleenkäynnistyksen ilman Wi-Fiä. (Tsuyun on pitänyt olla käynnissä kerran laitteen käynnistymisen jälkeen.)"</string>

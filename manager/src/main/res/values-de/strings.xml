@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Tsuyu nach einem Absturz automatisch neu starten</string>
     <string name="settings_restart_after_update">Dienst nach Updates neu starten</string>
     <string name="settings_restart_after_update_summary">Tsuyu nach einem App-Update neu starten, wenn es lief</string>
+    <string name="settings_remind_after_boot">Nach einem Neustart ans Starten erinnern</string>
     <string name="home_automation_allow_intents">Intents zum Starten und Stoppen erlauben</string>
     <string name="settings_tcp_mode">TCP-Modus</string>
     <string name="settings_tcp_mode_summary">"Tsuyu kann ohne WLAN neu starten. (Tsuyu muss seit dem letzten Neustart des Geräts einmal gelaufen sein.)"</string>

@@ -126,6 +126,7 @@
     <string name="settings_watchdog_summary">Tsuyu po spadnjenju awtomatisce znowa startować</string>
     <string name="settings_restart_after_update">Słužbu po aktualizacijach znowa startować</string>
     <string name="settings_restart_after_update_summary">Tsuyu po aktualizaciji nałoženja znowa startować, jeli je běžał</string>
+    <string name="settings_remind_after_boot">Po nowym startowanju na startowanje dopomnić</string>
     <string name="home_automation_allow_intents">Intenty za startowanje a zastajenje dowolić</string>
     <string name="settings_tcp_mode">Modus TCP</string>
     <string name="settings_tcp_mode_summary">"Dowola Tsuyu bjez WLAN znowa startować. (Tsuyu dyrbi so wot startowanja grata jónu běžało měć.)"</string>
