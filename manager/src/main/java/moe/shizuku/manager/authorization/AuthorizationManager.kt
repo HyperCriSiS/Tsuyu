@@ -71,6 +71,11 @@ object AuthorizationManager {
         }
     }
 
+    /** The user chose "Don't ask again": requests of the UID are denied without a dialog. */
+    fun denied(uid: Int): Boolean {
+        return !Shizuku.isPreV11() && (Shizuku.getFlagsForUid(uid, MASK_PERMISSION) and FLAG_DENIED) == FLAG_DENIED
+    }
+
     /** Milliseconds a timed grant of the UID still lasts, 0 if it has none. */
     fun timedRemaining(uid: Int): Long {
         if (Shizuku.isPreV11()) return 0

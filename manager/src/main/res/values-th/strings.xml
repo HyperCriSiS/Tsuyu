@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">อนุญาต 1 ชั่วโมง</string>
     <string name="grant_dialog_button_allow_one_time">เฉพาะครั้งนี้</string>
     <string name="grant_dialog_button_deny">"ปฏิเสธ"</string>
+    <string name="grant_dialog_button_deny_always">ปฏิเสธและไม่ต้องถามอีก</string>
     <string name="start_with_root_failed">เริ่มไม่ได้: ไม่ได้รับอนุญาตให้เข้าถึง root หรืออุปกรณ์นี้ไม่ได้ root</string>
     <string name="wadb_notification_title">กำลังเริ่ม Tsuyu…</string>
     <string name="wadb_notification_wifi_required">กำลังรอ Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">อนุญาตแล้ว</string>
     <string name="home_apps_allowed_until">อนุญาตถึง %1$s</string>
     <string name="home_apps_wants_access">ขอเข้าถึง</string>
+    <string name="home_apps_denied">ปฏิเสธแล้ว</string>
     <string name="activity_log_title">กิจกรรม</string>
     <string name="activity_log_empty">ยังไม่มีการบันทึก</string>
     <string name="activity_log_off">การบันทึกปิดอยู่ เปิดได้ในการตั้งค่า</string>

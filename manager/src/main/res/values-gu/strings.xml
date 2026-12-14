@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">1 કલાક માટે મંજૂરી આપો</string>
     <string name="grant_dialog_button_allow_one_time">ફક્ત આ વખતે</string>
     <string name="grant_dialog_button_deny">"નકારો"</string>
+    <string name="grant_dialog_button_deny_always">નકારો અને ફરી પૂછશો નહીં</string>
     <string name="start_with_root_failed">શરૂ કરી શકાતું નથી: root ઍક્સેસ આપવામાં આવી નથી, અથવા આ ઉપકરણ root કરેલું નથી.</string>
     <string name="wadb_notification_title">Tsuyu શરૂ થઈ રહ્યું છે…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi ની રાહ જોઈ રહ્યાં છીએ</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">મંજૂર</string>
     <string name="home_apps_allowed_until">%1$s સુધી મંજૂર</string>
     <string name="home_apps_wants_access">ઍક્સેસ માગે છે</string>
+    <string name="home_apps_denied">નકારેલ</string>
     <string name="activity_log_title">પ્રવૃત્તિ</string>
     <string name="activity_log_empty">હજી કંઈ નોંધાયું નથી.</string>
     <string name="activity_log_off">નોંધણી બંધ છે. તેને સેટિંગમાં ચાલુ કરો.</string>

@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">允许 1 小时</string>
     <string name="grant_dialog_button_allow_one_time">仅限这一次</string>
     <string name="grant_dialog_button_deny">"拒绝"</string>
+    <string name="grant_dialog_button_deny_always">拒绝且不再询问</string>
     <string name="start_with_root_failed">无法启动：未获得 root 权限，或此设备未 root。</string>
     <string name="wadb_notification_title">正在启动 Tsuyu…</string>
     <string name="wadb_notification_wifi_required">正在等待 WLAN</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">已允许</string>
     <string name="home_apps_allowed_until">已允许至 %1$s</string>
     <string name="home_apps_wants_access">请求访问</string>
+    <string name="home_apps_denied">已拒绝</string>
     <string name="activity_log_title">活动</string>
     <string name="activity_log_empty">暂无记录。</string>
     <string name="activity_log_off">记录已关闭。请在设置中开启。</string>

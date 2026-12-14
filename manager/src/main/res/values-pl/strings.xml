@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Zezwalaj przez 1 godzinę</string>
     <string name="grant_dialog_button_allow_one_time">Tylko tym razem</string>
     <string name="grant_dialog_button_deny">"Odmów"</string>
+    <string name="grant_dialog_button_deny_always">Odmów i nie pytaj ponownie</string>
     <string name="start_with_root_failed">Nie można uruchomić: nie przyznano dostępu do roota lub urządzenie nie ma roota.</string>
     <string name="wadb_notification_title">Uruchamianie Tsuyu…</string>
     <string name="wadb_notification_wifi_required">Oczekiwanie na Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Dozwolone</string>
     <string name="home_apps_allowed_until">Dozwolone do %1$s</string>
     <string name="home_apps_wants_access">Żąda dostępu</string>
+    <string name="home_apps_denied">Odmówiono</string>
     <string name="activity_log_title">Aktywność</string>
     <string name="activity_log_empty">Nic jeszcze nie zapisano.</string>
     <string name="activity_log_off">Zapisywanie jest wyłączone. Włącz je w ustawieniach.</string>

@@ -9,10 +9,11 @@ import java.util.List;
 
 public class ShizukuConfig {
 
-    public static final int LATEST_VERSION = 2;
+    public static final int LATEST_VERSION = 3;
 
+    /** 0 without a file. Before version 3 a runtime permission alone counted as a grant. */
     @SerializedName("version")
-    public int version = LATEST_VERSION;
+    public int version;
 
     @SerializedName("packages")
     public List<PackageEntry> packages = new ArrayList<>();

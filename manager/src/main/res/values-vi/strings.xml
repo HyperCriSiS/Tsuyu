@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Cho phép trong 1 giờ</string>
     <string name="grant_dialog_button_allow_one_time">Chỉ lần này</string>
     <string name="grant_dialog_button_deny">"Từ chối"</string>
+    <string name="grant_dialog_button_deny_always">Từ chối và không hỏi lại</string>
     <string name="start_with_root_failed">Không thể khởi động: chưa được cấp quyền root hoặc thiết bị này chưa root.</string>
     <string name="wadb_notification_title">Đang khởi động Tsuyu…</string>
     <string name="wadb_notification_wifi_required">Đang chờ Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Đã cho phép</string>
     <string name="home_apps_allowed_until">Đã cho phép đến %1$s</string>
     <string name="home_apps_wants_access">Yêu cầu truy cập</string>
+    <string name="home_apps_denied">Đã từ chối</string>
     <string name="activity_log_title">Hoạt động</string>
     <string name="activity_log_empty">Chưa ghi nhận gì.</string>
     <string name="activity_log_off">Tính năng ghi đang tắt. Hãy bật trong Cài đặt.</string>

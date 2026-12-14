@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">1 uur toestaan</string>
     <string name="grant_dialog_button_allow_one_time">Alleen deze keer</string>
     <string name="grant_dialog_button_deny">"Weigeren"</string>
+    <string name="grant_dialog_button_deny_always">Weigeren en niet meer vragen</string>
     <string name="start_with_root_failed">Starten mislukt: er zijn geen rootrechten verleend, of dit apparaat is niet geroot.</string>
     <string name="wadb_notification_title">Tsuyu wordt gestart…</string>
     <string name="wadb_notification_wifi_required">Wachten op wifi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Toegestaan</string>
     <string name="home_apps_allowed_until">Toegestaan tot %1$s</string>
     <string name="home_apps_wants_access">Wil toegang</string>
+    <string name="home_apps_denied">Geweigerd</string>
     <string name="activity_log_title">Activiteit</string>
     <string name="activity_log_empty">Nog niets vastgelegd.</string>
     <string name="activity_log_off">Vastleggen staat uit. Schakel het in bij Instellingen.</string>

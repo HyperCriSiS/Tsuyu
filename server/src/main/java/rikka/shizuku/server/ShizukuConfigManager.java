@@ -185,8 +185,15 @@ public class ShizukuConfigManager extends ConfigManager {
         }
 
         boolean checkReliable = isPermissionCheckReliable();
+        // Without a reliable check nothing can be adopted, so the next start tries again.
+        boolean adopt = config.version < ShizukuConfig.LATEST_VERSION && checkReliable;
+        // An app missed by a failed query would lose its grant, so only a complete run ends the adoption.
+        boolean complete = true;
         for (int userId : UserManagerApis.getUserIdsNoThrow()) {
-            for (PackageInfo pi : InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId)) {
+            List<PackageInfo> installed = InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId);
+            // Every user has packages, so an empty list is a failed query.
+            complete &= !installed.isEmpty();
+            for (PackageInfo pi : installed) {
                 if (pi == null
                         || pi.applicationInfo == null
                         || pi.requestedPermissions == null
@@ -200,19 +207,23 @@ public class ShizukuConfigManager extends ConfigManager {
                     allowed = Android17Compat.checkPermission(PERMISSION, uid) == PackageManager.PERMISSION_GRANTED;
                 } catch (Throwable e) {
                     LOGGER.w("checkPermission");
+                    complete = false;
                     continue;
                 }
 
                 List<String> packages = new ArrayList<>();
                 packages.add(pi.packageName);
 
-                int values = allowed ? ConfigManager.FLAG_ALLOWED : 0;
-                if (!checkReliable) {
-                    // Some ROMs report every runtime permission as denied, which would reset
-                    // all stored decisions. Keep them in that case only.
-                    ShizukuConfig.PackageEntry entry = findLocked(uid);
-                    int stored = entry == null ? 0 : entry.flags & ConfigManager.MASK_PERMISSION;
-                    if (stored != 0) values = stored;
+                ShizukuConfig.PackageEntry entry = findLocked(uid);
+                int stored = entry == null ? 0 : entry.flags & ConfigManager.MASK_PERMISSION;
+                int values = GrantSync.flags(stored, allowed, checkReliable, adopt);
+                if (allowed && (values & ConfigManager.FLAG_ALLOWED) == 0) {
+                    LOGGER.w("revoke the runtime permission of %s (uid %d): it was not granted in the manager", pi.packageName, uid);
+                    try {
+                        Android17Compat.revokeRuntimePermission(pi.packageName, PERMISSION, userId);
+                    } catch (Throwable tr) {
+                        LOGGER.w(tr, "revokeRuntimePermission");
+                    }
                 }
 
                 updateLocked(uid, packages, ConfigManager.MASK_PERMISSION, values);
@@ -220,9 +231,21 @@ public class ShizukuConfigManager extends ConfigManager {
             }
         }
 
+        if (adopt && complete) {
+            LOGGER.i("config version %d: adopted the runtime permission grants", config.version);
+            config.version = ShizukuConfig.LATEST_VERSION;
+            changed = true;
+        }
+
         if (changed) {
             scheduleWriteLocked();
         }
+    }
+
+    /** Writes what is pending right away, for the moment before the server exits. */
+    public void flush() {
+        HandlerKt.getWorkerHandler().removeCallbacks(mWriteRunner);
+        mWriteRunner.run();
     }
 
     // The manager always holds INTERNET, so a working check must report it as granted.
@@ -289,7 +312,7 @@ public class ShizukuConfigManager extends ConfigManager {
                 scheduleWriteLocked();
                 return true;
             default:
-                // Also take the runtime permission back, or the next server start would restore the grant.
+                // Also take the runtime permission back, so that none is left without a grant.
                 LOGGER.w("remove the grant for uid %d since the signing certificate changed", entry.uid);
                 int userId = UserHandleCompat.getUserId(entry.uid);
                 for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(entry.uid)) {
@@ -369,6 +392,7 @@ public class ShizukuConfigManager extends ConfigManager {
 
     private void updateLocked(int uid, List<String> packages, int mask, int values) {
         ShizukuConfig.PackageEntry entry = findLocked(uid);
+        int oldFlags = entry == null ? 0 : entry.flags;
         if (entry == null) {
             entry = new ShizukuConfig.PackageEntry(uid, mask & values);
             config.packages.add(entry);
@@ -393,7 +417,14 @@ public class ShizukuConfigManager extends ConfigManager {
                 entry.packages.add(packageName);
             }
         }
-        scheduleWriteLocked();
+        if (GrantSync.permissionChanged(oldFlags, entry.flags)) {
+            // The runtime permission changes right away. If the server ended before a delayed write, the
+            // next start would find a runtime permission without a stored grant and revoke it.
+            HandlerKt.getWorkerHandler().removeCallbacks(mWriteRunner);
+            HandlerKt.getWorkerHandler().post(mWriteRunner);
+        } else {
+            scheduleWriteLocked();
+        }
     }
 
     public void update(int uid, List<String> packages, int mask, int values) {

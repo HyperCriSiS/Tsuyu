@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Na 1 hodźinu dowolić</string>
     <string name="grant_dialog_button_allow_one_time">Jenož tónkróć</string>
     <string name="grant_dialog_button_deny">"Wotpokazać"</string>
+    <string name="grant_dialog_button_deny_always">Wotpokazać a hižo so njeprašeć</string>
     <string name="start_with_root_failed">Startowanje njeje móžno: přistup roota njeje so dał abo tutón grat nima root.</string>
     <string name="wadb_notification_title">Tsuyu so startuje…</string>
     <string name="wadb_notification_wifi_required">Čaka so na WLAN</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Dowolene</string>
     <string name="home_apps_allowed_until">Dowolene hač do %1$s</string>
     <string name="home_apps_wants_access">Žada přistup</string>
+    <string name="home_apps_denied">Wotpokazane</string>
     <string name="activity_log_title">Aktiwita</string>
     <string name="activity_log_empty">Hišće ničo zaznamjenjene.</string>
     <string name="activity_log_off">Zaznamjenjenje je wupinjene. Zapinće jo w nastajenjach.</string>

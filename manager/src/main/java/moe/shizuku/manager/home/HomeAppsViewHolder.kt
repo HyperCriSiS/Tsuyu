@@ -135,7 +135,11 @@ class HomeAppsViewHolder(
                 row.summary.text = if (timed > 0) context.getString(R.string.home_apps_allowed_until,
                     java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, context.resources.configuration.locales[0])
                         .format(System.currentTimeMillis() + timed))
-                else context.getString(if (on) R.string.home_apps_allowed else R.string.home_apps_wants_access)
+                else context.getString(when {
+                    on -> R.string.home_apps_allowed
+                    runCatching { AuthorizationManager.denied(ai.uid) }.getOrDefault(false) -> R.string.home_apps_denied
+                    else -> R.string.home_apps_wants_access
+                })
             }
             refresh()
             row.root.setOnClickListener {

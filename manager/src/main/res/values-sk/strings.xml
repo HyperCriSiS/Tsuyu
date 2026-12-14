@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">Povoliť na 1 hodinu</string>
     <string name="grant_dialog_button_allow_one_time">Iba tentoraz</string>
     <string name="grant_dialog_button_deny">"Zamietnuť"</string>
+    <string name="grant_dialog_button_deny_always">Zamietnuť a už sa nepýtať</string>
     <string name="start_with_root_failed">Spustenie nie je možné: prístup root nebol udelený alebo zariadenie nemá root.</string>
     <string name="wadb_notification_title">Tsuyu sa spúšťa…</string>
     <string name="wadb_notification_wifi_required">Čaká sa na Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Povolené</string>
     <string name="home_apps_allowed_until">Povolené do %1$s</string>
     <string name="home_apps_wants_access">Žiada o prístup</string>
+    <string name="home_apps_denied">Zamietnuté</string>
     <string name="activity_log_title">Aktivita</string>
     <string name="activity_log_empty">Zatiaľ nič nie je zaznamenané.</string>
     <string name="activity_log_off">Zaznamenávanie je vypnuté. Zapnete ho v Nastaveniach.</string>

@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">1 oere tastean</string>
     <string name="grant_dialog_button_allow_one_time">Allinnich dizze kear</string>
     <string name="grant_dialog_button_deny">"Wegerje"</string>
+    <string name="grant_dialog_button_deny_always">Wegerje en net mear freegje</string>
     <string name="start_with_root_failed">Starte is net mooglik: root-tagong is net jûn, of dit apparaat hat gjin root.</string>
     <string name="wadb_notification_title">Tsuyu start…</string>
     <string name="wadb_notification_wifi_required">Wachtsje op wifi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Tastien</string>
     <string name="home_apps_allowed_until">Tastien oant %1$s</string>
     <string name="home_apps_wants_access">Wol tagong</string>
+    <string name="home_apps_denied">Wegere</string>
     <string name="activity_log_title">Aktiviteit</string>
     <string name="activity_log_empty">Noch neat opnommen.</string>
     <string name="activity_log_off">Opnimme is út. Skeakelje it yn by Ynstellingen.</string>

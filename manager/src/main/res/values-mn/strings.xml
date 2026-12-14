@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">1 цагийн турш зөвшөөрөх</string>
     <string name="grant_dialog_button_allow_one_time">Зөвхөн энэ удаа</string>
     <string name="grant_dialog_button_deny">"Татгалзах"</string>
+    <string name="grant_dialog_button_deny_always">Татгалзаж, дахин бүү асуу</string>
     <string name="start_with_root_failed">Эхлүүлж чадсангүй: root эрх олгогдоогүй эсвэл төхөөрөмж root-лоогүй байна.</string>
     <string name="wadb_notification_title">Tsuyu-г эхлүүлж байна…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi хүлээж байна</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">Зөвшөөрсөн</string>
     <string name="home_apps_allowed_until">%1$s хүртэл зөвшөөрсөн</string>
     <string name="home_apps_wants_access">Хандалт хүсэж байна</string>
+    <string name="home_apps_denied">Татгалзсан</string>
     <string name="activity_log_title">Үйл ажиллагаа</string>
     <string name="activity_log_empty">Одоогоор юу ч бүртгэгдээгүй.</string>
     <string name="activity_log_off">Бүртгэл унтраалттай байна. Тохиргоонд асаана уу.</string>

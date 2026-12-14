@@ -218,6 +218,7 @@
     <string name="grant_dialog_button_allow_one_hour">允許 1 小時</string>
     <string name="grant_dialog_button_allow_one_time">僅限這一次</string>
     <string name="grant_dialog_button_deny">"拒絕"</string>
+    <string name="grant_dialog_button_deny_always">拒絕且不再詢問</string>
     <string name="start_with_root_failed">無法啟動：未取得 root 權限，或這部裝置未 root。</string>
     <string name="wadb_notification_title">正在啟動 Tsuyu…</string>
     <string name="wadb_notification_wifi_required">正在等待 Wi-Fi</string>
@@ -300,6 +301,7 @@
     <string name="home_apps_allowed">已允許</string>
     <string name="home_apps_allowed_until">已允許至 %1$s</string>
     <string name="home_apps_wants_access">要求存取</string>
+    <string name="home_apps_denied">已拒絕</string>
     <string name="activity_log_title">活動</string>
     <string name="activity_log_empty">尚無記錄。</string>
     <string name="activity_log_off">記錄功能已關閉。請在設定中開啟。</string>
