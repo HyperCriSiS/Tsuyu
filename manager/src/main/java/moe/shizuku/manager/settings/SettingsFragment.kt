@@ -68,6 +68,7 @@ import moe.shizuku.manager.utils.ShizukuSystemApis
 import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UserHandleCompat
+import moe.shizuku.manager.utils.UsageInsight
 import rikka.core.util.ResourceUtils
 import rikka.html.text.HtmlCompat
 import rikka.material.app.LocaleDelegate
@@ -285,6 +286,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         // Opening the TCP port at boot only makes sense where TCP mode can be chosen and is on.
         bootModePreference = findPreference(KEY_BOOT_MODE)!!
         bootModePreference.isVisible = EnvironmentUtils.isTlsSupported() && tcpModePreference.isChecked
+        findPreference<IntegerSimpleMenuPreference>(UsageInsight.KEY_REVOKE_UNUSED)!!.entries = arrayOf<CharSequence>(
+            context.getString(R.string.off),
+            context.getString(R.string.revoke_unused_after_days, 30),
+            context.getString(R.string.revoke_unused_after_days, 90),
+        )
 
         tcpPortPreference.apply {
             isVisible = tcpModePreference.isVisible && tcpModePreference.isChecked
@@ -455,6 +461,15 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             // The running watchdog picks the change up when it is started again.
             KEY_START_ON_APP -> if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
             KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING -> TrustedWifi.updateWatch(requireContext())
+            UsageInsight.KEY_ACCESS_LOG, UsageInsight.KEY_REVOKE_UNUSED -> UsageInsight.pushOptions()
+            UsageInsight.KEY_INDICATOR -> {
+                UsageInsight.pushOptions()
+                if (sharedPreferences.getBoolean(key, false)) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                } else UsageInsight.showIndicator(emptyList())
+            }
             KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
             UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
                 updateBackgroundState()

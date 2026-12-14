@@ -17,6 +17,7 @@ import moe.shizuku.manager.management.AppEntry
 import moe.shizuku.manager.management.AppsFilterBar
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AppIconCache
+import moe.shizuku.manager.utils.UsageInsight
 import rikka.recyclerview.BaseViewHolder
 import java.io.File
 import rikka.recyclerview.BaseViewHolder.Creator
@@ -162,11 +163,16 @@ class HomeAppsViewHolder(
                 })
             }
             refresh()
-            row.root.setOnClickListener {
+            val toggle = View.OnClickListener {
                 setGranted(pi, !isOn(pi))
                 refresh()
                 onChanged()
             }
+            // With the access log on, the row shows it and only the switch changes the access.
+            if (UsageInsight.isAccessLogEnabled()) {
+                row.switchWidget.setOnClickListener(toggle)
+                row.root.setOnClickListener { showAccessLog(context, app.label, ai.uid) }
+            } else row.root.setOnClickListener(toggle)
             row.root.tag = entry(pi)
             binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }

@@ -57,6 +57,7 @@ import rikka.parcelablelist.ParcelableListSlice;
 import rikka.rish.RishConfig;
 import rikka.shizuku.ShizukuApiConstants;
 import rikka.shizuku.server.api.IContentProviderUtils;
+import rikka.shizuku.server.ktx.HandlerKt;
 import rikka.shizuku.server.util.HandlerUtil;
 import rikka.shizuku.server.util.InstalledPackagesCompat;
 import rikka.shizuku.server.util.UserHandleCompat;
@@ -121,6 +122,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final ShizukuClientManager clientManager;
     private final ShizukuConfigManager configManager;
     private final int managerAppId;
+    private final UsageLog usageLog = new UsageLog();
+    private volatile int usageOptions;
+    private volatile int revokeUnusedDays;
+    private final long startTime = SystemClock.elapsedRealtime();
 
     public ShizukuService() {
         super();
@@ -443,7 +448,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             LOGGER.w("updateFlagsForUid is allowed to be called only from the manager");
             return;
         }
+        setFlagsForUid(uid, mask, value);
+    }
 
+    private void setFlagsForUid(int uid, int mask, int value) throws RemoteException {
         int userId = UserHandleCompat.getUserId(uid);
         // An entry without packages counts as stale and is dropped at the next server start.
         List<String> packages = new ArrayList<>();
@@ -550,7 +558,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     @Override
     public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
         //LOGGER.d("transact: code=%d, calling uid=%d", code, Binder.getCallingUid());
-        expireTimedGrant(Binder.getCallingUid());
+        int callingUid = Binder.getCallingUid();
+        expireTimedGrant(callingUid);
         if (code == ServerConstants.BINDER_TRANSACTION_getApplications) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             int userId = data.readInt();
@@ -558,8 +567,223 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             reply.writeNoException();
             result.writeToParcel(reply, android.os.Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_setUsageOptions) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("setUsageOptions");
+            if (UserHandleCompat.getUserId(callingUid) == 0) {
+                usageOptions = data.readInt();
+                revokeUnusedDays = data.readInt();
+                usageLog.setNamesRecorded((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0);
+                HandlerKt.getWorkerHandler().post(usageIndicatorReset);
+                HandlerKt.getWorkerHandler().post(revokeUnusedCheck);
+            }
+            reply.writeNoException();
+            return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_getAccessLog) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("getAccessLog");
+            List<UsageLog.Access> accesses = usageLog.get(data.readInt());
+            reply.writeNoException();
+            reply.writeInt(accesses.size());
+            for (UsageLog.Access access : accesses) {
+                reply.writeString(access.name);
+                reply.writeInt(access.count);
+                reply.writeLong(access.first);
+                reply.writeLong(access.last);
+            }
+            return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_clearAccessLog) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("clearAccessLog");
+            usageLog.clear(data.readInt());
+            reply.writeNoException();
+            return true;
         }
-        return super.onTransact(code, data, reply, flags);
+        boolean app = callingUid != OsUtils.getUid() && UserHandleCompat.getAppId(callingUid) != managerAppId;
+        String used = app ? usedName(code) : null;
+        IBinder target = used != null && code == ShizukuApiConstants.BINDER_TRANSACTION_transact
+                && (usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0 ? peekTarget(data) : null;
+        boolean res = super.onTransact(code, data, reply, flags);
+        // Reached only if the call was allowed: a denied one throws.
+        long now = System.currentTimeMillis();
+        if (used != null) {
+            if (target != null) {
+                // transactRemote has asked the binder, which comes from the app, for its descriptor. As
+                // long as the binder is held the answer is cached, so the app is not asked a second time.
+                try {
+                    String descriptor = target.getInterfaceDescriptor();
+                    if (descriptor != null) {
+                        used = descriptor;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            int recorded = usageLog.record(callingUid, used, now);
+            if ((recorded & UsageLog.STORE_DUE) != 0) {
+                configManager.markUsed(callingUid, now);
+            }
+            if ((recorded & UsageLog.BECAME_ACTIVE) != 0 && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
+                HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
+            }
+        } else if (app && (code == ServerConstants.TRANSACTION_attachApplication
+                || code == ServerConstants.TRANSACTION_attachApplicationLegacy)
+                && usageLog.storeDue(callingUid, now)) {
+            // An app that only talks to its user service or remote process never comes by here again.
+            // Its processes still attach, which keeps its grant from looking unused.
+            configManager.markUsed(callingUid, now);
+        }
+        return res;
+    }
+
+    /** The grants that were revoked as unused and are not in the log of the manager yet. Worker thread only. */
+    private final ArrayList<String> revokedToReport = new ArrayList<>();
+
+    /**
+     * Revokes the grants that were not used for the time chosen in the manager. Runs whenever the manager
+     * sends its settings, which it does at every server start, and once a day. Nothing is revoked on the
+     * first day the server runs, and an app with a live process, user service or remote process (which
+     * ends with its process) counts as using its grant.
+     */
+    private final Runnable revokeUnusedCheck = new Runnable() {
+
+        @Override
+        public void run() {
+            Handler handler = HandlerKt.getWorkerHandler();
+            handler.removeCallbacks(this);
+            int days = SystemClock.elapsedRealtime() - startTime < UnusedGrants.DAY ? 0 : revokeUnusedDays;
+            long now = System.currentTimeMillis();
+            for (int uid : configManager.unusedGrants(now, days)) {
+                List<String> names = PackageManagerApis.getPackagesForUidNoThrow(uid);
+                if (names.isEmpty()) {
+                    // The app is gone.
+                    configManager.remove(uid);
+                    continue;
+                }
+                if (!clientManager.findClients(uid).isEmpty() || getUserServiceManager().hasUserServices(uid)) {
+                    configManager.markUsed(uid, now);
+                    continue;
+                }
+                LOGGER.i("revoke the grant of uid %d: not used for %d days", uid, days);
+                try {
+                    setFlagsForUid(uid, ConfigManager.MASK_PERMISSION, 0);
+                    revokedToReport.add(names.get(0));
+                } catch (Throwable tr) {
+                    LOGGER.w(tr, "revoke the unused grant of uid %d", uid);
+                }
+            }
+            if (!revokedToReport.isEmpty()) {
+                Bundle extras = new Bundle();
+                extras.putStringArrayList(ServerConstants.EXTRA_REVOKED, new ArrayList<>(revokedToReport));
+                // What the manager did not get is sent again with the next run.
+                if (sendUsageToManager(extras)) {
+                    revokedToReport.clear();
+                }
+            }
+            handler.postDelayed(this, UnusedGrants.DAY);
+        }
+    };
+
+    /** The UIDs the manager shows as using the server. Null to send them in any case. Worker thread only. */
+    private List<Integer> shownUids = new ArrayList<>();
+
+    /**
+     * Tells the manager which apps are using the server whenever that changes. Started by the first use
+     * of an app and scheduled again only while an app is active.
+     */
+    private final Runnable usageIndicatorCheck = new Runnable() {
+
+        @Override
+        public void run() {
+            Handler handler = HandlerKt.getWorkerHandler();
+            handler.removeCallbacks(this);
+            long now = System.currentTimeMillis();
+            List<Integer> active = (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0
+                    ? usageLog.active(now) : new ArrayList<>();
+            boolean sent = true;
+            if (!active.equals(shownUids)) {
+                ArrayList<String> packages = new ArrayList<>();
+                for (int uid : active) {
+                    List<String> names = PackageManagerApis.getPackagesForUidNoThrow(uid);
+                    packages.add(names.isEmpty() ? String.valueOf(uid) : names.get(0));
+                }
+                Bundle extras = new Bundle();
+                extras.putStringArrayList(ServerConstants.EXTRA_ACTIVE, packages);
+                sent = sendUsageToManager(extras);
+                if (sent) {
+                    shownUids = active;
+                }
+            }
+            // What the manager did not get, while it is updated for example, is sent again.
+            long delay = !sent ? UsageLog.ACTIVE_WINDOW : active.isEmpty() ? -1 : usageLog.nextCheckDelay(now);
+            if (delay >= 0) {
+                handler.postDelayed(this, delay);
+            }
+        }
+    };
+
+    /** The manager sent its settings, so it may have started anew and lost what it showed. */
+    private final Runnable usageIndicatorReset = () -> {
+        shownUids = null;
+        usageIndicatorCheck.run();
+    };
+
+    /**
+     * Calls the provider of the manager in the main user, which also starts the app if it does not run.
+     *
+     * @return whether the manager got it
+     */
+    private static boolean sendUsageToManager(Bundle extras) {
+        String name = MANAGER_APPLICATION_ID + ".shizuku";
+        IContentProvider provider = null;
+        try {
+            provider = ActivityManagerApis.getContentProviderExternal(name, 0, null, name);
+            return provider != null
+                    && IContentProviderUtils.callCompat(provider, null, name, ServerConstants.PROVIDER_METHOD_USAGE, null, extras) != null;
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "sendUsageToManager");
+            return false;
+        } finally {
+            if (provider != null) {
+                try {
+                    ActivityManagerApis.removeContentProviderExternal(name, null);
+                } catch (Throwable tr) {
+                    LOGGER.w(tr, "removeContentProviderExternal");
+                }
+            }
+        }
+    }
+
+    /**
+     * What a transaction of an app uses: the shell, a user service or, as an empty name, a system service.
+     * Null if it uses nothing.
+     */
+    @Nullable
+    private static String usedName(int code) {
+        switch (code) {
+            case ShizukuApiConstants.BINDER_TRANSACTION_transact:
+                return "";
+            case ServerConstants.TRANSACTION_newProcess:
+            case ServerConstants.TRANSACTION_rishCreateHost:
+                return ServerConstants.ACCESS_SHELL;
+            case ServerConstants.TRANSACTION_addUserService:
+                return ServerConstants.ACCESS_USER_SERVICE;
+            default:
+                return null;
+        }
+    }
+
+    /** The binder a transactRemote call is for. Reads nothing else and leaves the parcel as it was. */
+    @Nullable
+    private static IBinder peekTarget(Parcel data) {
+        int position = data.dataPosition();
+        try {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            return data.readStrongBinder();
+        } catch (Throwable tr) {
+            return null;
+        } finally {
+            data.setDataPosition(position);
+        }
     }
 
     void sendBinderToClient() {

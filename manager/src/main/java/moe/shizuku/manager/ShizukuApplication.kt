@@ -15,6 +15,7 @@ import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UsageInsight
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.core.util.BuildUtils.atLeast30
 import rikka.material.app.LocaleDelegate
@@ -57,6 +58,10 @@ class ShizukuApplication : Application() {
 
         DeathCause.watch(context)
         TrustedWifi.updateWatch(context)
+        Shizuku.addBinderReceivedListenerSticky { UsageInsight.pushOptions() }
+        // What the usage indicator shows is stale without the server and when this process starts anew.
+        Shizuku.addBinderDeadListener { UsageInsight.showIndicator(emptyList()) }
+        UsageInsight.showIndicator(emptyList())
 
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
     }

@@ -455,4 +455,18 @@
     <string name="settings_confirm_grants_summary">Ask for biometrics or the screen lock before an app gets access</string>
     <string name="settings_announce_state">Announce state changes</string>
     <string name="settings_announce_state_summary">Send the broadcast %1$s with the extra \"state\" (running, stopped, crashed) to automation apps</string>
+    <string name="settings_access_log">Access log</string>
+    <string name="settings_access_log_summary">Record which system services each app uses through Tsuyu, never the content. Tap an app to see them.</string>
+    <string name="access_log_title">Recent access</string>
+    <string name="access_log_empty">Nothing recorded since the service started.</string>
+    <string name="access_log_entry">Count: %1$d, last: %2$s</string>
+    <string name="access_log_shell">Shell commands</string>
+    <string name="access_log_user_service">User service</string>
+    <string name="settings_usage_indicator">Usage indicator</string>
+    <string name="settings_usage_indicator_summary">Show a notification while an app is using Tsuyu</string>
+    <string name="usage_notification_one">%1$s is using Tsuyu</string>
+    <string name="usage_notification_many">%1$d apps are using Tsuyu</string>
+    <string name="settings_revoke_unused">Remove access from unused apps</string>
+    <string name="revoke_unused_after_days">After %1$d days</string>
+    <string name="log_access_revoked_unused">%1$s: access removed, not used for a long time</string>
 </resources>

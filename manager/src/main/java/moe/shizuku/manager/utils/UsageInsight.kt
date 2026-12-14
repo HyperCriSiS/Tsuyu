@@ -1,0 +1,110 @@
+package moe.shizuku.manager.utils
+
+import android.app.PendingIntent
+import android.content.Intent
+import android.os.Bundle
+import android.os.Parcel
+import androidx.core.app.NotificationChannelCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import moe.shizuku.manager.MainActivity
+import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuApplication
+import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.authorization.sanitizeLabel
+import rikka.shizuku.Shizuku
+import rikka.shizuku.server.ServerConstants
+
+/** What the apps do with their access: sends the settings to the server and reads what it recorded. */
+object UsageInsight {
+
+    const val KEY_ACCESS_LOG = "access_log"
+    const val KEY_INDICATOR = "usage_indicator"
+    /** Days after which an unused grant is revoked, 0 for never. */
+    const val KEY_REVOKE_UNUSED = "revoke_unused"
+    private const val CHANNEL = "usage"
+    private const val NOTIFICATION_ID = 1451
+
+    data class Access(val name: String, val count: Int, val first: Long, val last: Long)
+
+    fun isAccessLogEnabled(): Boolean = ShizukuSettings.getPreferences().getBoolean(KEY_ACCESS_LOG, false)
+
+    private fun isIndicatorEnabled(): Boolean = ShizukuSettings.getPreferences().getBoolean(KEY_INDICATOR, false)
+
+    private fun <T> transact(code: Int, write: (Parcel) -> Unit, read: (Parcel) -> T): T {
+        val data = Parcel.obtain()
+        val reply = Parcel.obtain()
+        return try {
+            data.writeInterfaceToken("moe.shizuku.server.IShizukuService")
+            write(data)
+            Shizuku.getBinder()!!.transact(code, data, reply, 0)
+            reply.readException()
+            read(reply)
+        } finally {
+            reply.recycle()
+            data.recycle()
+        }
+    }
+
+    /**
+     * The server forgets the settings when it stops, so they are sent on every start and change. It
+     * answers with the apps that are using it, see [onServerEvent].
+     */
+    fun pushOptions() {
+        val options = (if (isAccessLogEnabled()) ServerConstants.USAGE_OPTION_ACCESS_LOG else 0) or
+            (if (isIndicatorEnabled()) ServerConstants.USAGE_OPTION_INDICATOR else 0)
+        val days = ShizukuSettings.getPreferences().getInt(KEY_REVOKE_UNUSED, 0)
+        runCatching {
+            transact(ServerConstants.BINDER_TRANSACTION_setUsageOptions, { it.writeInt(options); it.writeInt(days) }) {}
+        }
+    }
+
+    /** What the server reports through the provider. */
+    fun onServerEvent(extras: Bundle) {
+        extras.getStringArrayList(ServerConstants.EXTRA_ACTIVE)?.let { showIndicator(it) }
+        extras.getStringArrayList(ServerConstants.EXTRA_REVOKED)?.forEach {
+            ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED_UNUSED, label(it))
+        }
+    }
+
+    // An app of another user is not visible here and is shown by its package name.
+    private fun label(packageName: String): String {
+        val pm = ShizukuApplication.appContext.packageManager
+        return sanitizeLabel(runCatching { pm.getApplicationInfo(packageName, 0).loadLabel(pm) }.getOrDefault(packageName))
+    }
+
+    /** Shows which apps are using Tsuyu right now, or removes the notification if none is. */
+    fun showIndicator(packages: List<String>) {
+        val context = ShizukuApplication.appContext
+        val nm = NotificationManagerCompat.from(context)
+        if (packages.isEmpty() || !isIndicatorEnabled()) {
+            nm.cancel(NOTIFICATION_ID)
+            return
+        }
+        nm.createNotificationChannel(
+            NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW)
+                .setName(context.getString(R.string.settings_usage_indicator)).build()
+        )
+        val title = if (packages.size > 1) context.getString(R.string.usage_notification_many, packages.size)
+        else context.getString(R.string.usage_notification_one, label(packages[0]))
+        val intent = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val notification = NotificationCompat.Builder(context, CHANNEL)
+            .setSmallIcon(R.drawable.ic_system_icon)
+            .setContentTitle(title)
+            .setContentIntent(PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            .setOngoing(true)
+            .setShowWhen(false)
+            .build()
+        // Fails without the notification permission.
+        runCatching { nm.notify(NOTIFICATION_ID, notification) }
+    }
+
+    fun accessLog(uid: Int): List<Access> =
+        transact(ServerConstants.BINDER_TRANSACTION_getAccessLog, { it.writeInt(uid) }) { reply ->
+            List(reply.readInt()) { Access(reply.readString().orEmpty(), reply.readInt(), reply.readLong(), reply.readLong()) }
+        }
+
+    fun clearAccessLog(uid: Int) =
+        transact(ServerConstants.BINDER_TRANSACTION_clearAccessLog, { it.writeInt(uid) }) {}
+}

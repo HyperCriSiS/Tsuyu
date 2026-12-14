@@ -90,6 +90,18 @@
             android:key="announce_state"
             android:title="@string/settings_announce_state" />
 
+        <SwitchPreferenceCompat
+            android:key="usage_indicator"
+            android:summary="@string/settings_usage_indicator_summary"
+            android:title="@string/settings_usage_indicator" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:entryValues="@array/revoke_unused_value"
+            android:key="revoke_unused"
+            android:summary="%s"
+            android:title="@string/settings_revoke_unused" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -187,6 +199,11 @@
             android:key="activity_log"
             android:summary="@string/settings_activity_log_summary"
             android:title="@string/settings_activity_log" />
+
+        <SwitchPreferenceCompat
+            android:key="access_log"
+            android:summary="@string/settings_access_log_summary"
+            android:title="@string/settings_access_log" />
 
     </PreferenceCategory>
 

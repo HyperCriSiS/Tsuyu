@@ -18,6 +18,10 @@ public class ShizukuConfig {
     @SerializedName("packages")
     public List<PackageEntry> packages = new ArrayList<>();
 
+    /** When the file was last written, as wall clock time: about when the server last ran. 0 in older files. */
+    @SerializedName("lastSeen")
+    public long lastSeen;
+
     public static class PackageEntry extends ConfigPackageEntry {
 
         @SerializedName("uid")
@@ -32,6 +36,10 @@ public class ShizukuConfig {
         /** SHA-256 digests of the signing certificates the grant was given to. Null in older files. */
         @SerializedName("signers")
         public List<String> signers;
+
+        /** When the grant was given or last used, as wall clock time. 0 in older files. */
+        @SerializedName("lastUsed")
+        public long lastUsed;
 
         public PackageEntry(int uid, int flags) {
             this.uid = uid;

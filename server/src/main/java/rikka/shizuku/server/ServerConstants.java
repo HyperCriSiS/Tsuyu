@@ -1,5 +1,7 @@
 package rikka.shizuku.server;
 
+import android.os.IBinder;
+
 import moe.shizuku.server.BuildConfig;
 
 public class ServerConstants {
@@ -29,4 +31,42 @@ public class ServerConstants {
     public static final int TIMED_SECONDS_SHIFT = 8;
 
     public static final int BINDER_TRANSACTION_getApplications = 10001;
+
+    /**
+     * Manager of the main user only, so that another user or a work profile does not overwrite its
+     * settings. Takes an int of USAGE_OPTION flags and the days after which an unused grant is revoked,
+     * 0 for never.
+     */
+    public static final int BINDER_TRANSACTION_setUsageOptions = 10002;
+    /**
+     * Manager only. Takes the UID and returns a count, then per entry the name (String), how often it was
+     * used (int) and the first and last time (long, wall clock).
+     */
+    public static final int BINDER_TRANSACTION_getAccessLog = 10003;
+    /** Manager only. Takes the UID. */
+    public static final int BINDER_TRANSACTION_clearAccessLog = 10004;
+
+    // Codes of IShizukuService.aidl, whose generated constants are not visible outside their package,
+    // of the attachApplication of clients before API 13 and of the first rish call, see Service.
+    static final int TRANSACTION_newProcess = IBinder.FIRST_CALL_TRANSACTION + 7;
+    static final int TRANSACTION_addUserService = IBinder.FIRST_CALL_TRANSACTION + 11;
+    static final int TRANSACTION_attachApplication = IBinder.FIRST_CALL_TRANSACTION + 17;
+    static final int TRANSACTION_attachApplicationLegacy = 14;
+    static final int TRANSACTION_rishCreateHost = 30000;
+
+    /** Record which system services the apps use. Turning it off drops what was recorded. */
+    public static final int USAGE_OPTION_ACCESS_LOG = 1;
+    /** Tell the manager which apps are using the server, see {@link #PROVIDER_METHOD_USAGE}. */
+    public static final int USAGE_OPTION_INDICATOR = 1 << 1;
+
+    /** Method the server calls on the provider of the manager to report what the apps do. */
+    public static final String PROVIDER_METHOD_USAGE = "usage";
+    /** ArrayList of String: a package name for each app that is using the server right now. */
+    public static final String EXTRA_ACTIVE = "active";
+    /** ArrayList of String: a package name for each app whose unused grant was just revoked. */
+    public static final String EXTRA_REVOKED = "revoked";
+
+    /** Names in the access log that are no system service. */
+    public static final String ACCESS_SHELL = "shell";
+    public static final String ACCESS_USER_SERVICE = "user_service";
 }
