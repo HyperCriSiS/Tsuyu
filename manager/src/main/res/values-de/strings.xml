@@ -154,8 +154,8 @@
     <string name="bug_report_dialog_before_reporting">Bitte vorher:</string>
     <string name="bug_report_dialog_update">Prüfen, ob die ^1 installiert ist.</string>
     <string name="bug_report_dialog_link_update">neueste Version</string>
-    <string name="bug_report_dialog_wiki">Das ^1 lesen und die passenden Schritte zur Fehlerbehebung ausprobieren.</string>
-    <string name="bug_report_dialog_link_wiki">Wiki</string>
+    <string name="bug_report_dialog_wiki">Die ^1 lesen und die passenden Schritte zur Fehlerbehebung ausprobieren.</string>
+    <string name="bug_report_dialog_link_wiki">Hilfeseite</string>
     <string name="bug_report_dialog_issues">In den ^1 nachsehen, ob der Fehler schon gemeldet ist.</string>
     <string name="bug_report_dialog_link_issues">bestehenden Meldungen</string>
     <string name="bug_report_dialog_method">Wer ein Konto hat, meldet den Fehler bitte auf ^1.</string>
