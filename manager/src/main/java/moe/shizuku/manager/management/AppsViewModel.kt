@@ -14,6 +14,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.sanitizeLabel
 import rikka.lifecycle.Resource
 
 class AppsViewModel(application: Application) : AndroidViewModel(application) {
@@ -30,13 +31,17 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val list: MutableList<PackageInfo> = ArrayList()
+                val cache = ArrayList<AppEntry>()
                 var count = 0
                 for (pi in AuthorizationManager.getPackages(
                     exclude = listOf(appContext.packageName)
                 )) {
                     list.add(pi)
-                    if (AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)) count++
+                    val granted = AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)
+                    if (granted) count++
+                    cache.add(AppEntry(pi.packageName, sanitizeLabel(pi.applicationInfo!!.loadLabel(appContext.packageManager)), granted))
                 }
+                AppsCache.save(cache)
                 if (!onlyCount) _packages.postValue(Resource.success(list))
                 _grantedCount.postValue(Resource.success(count))
             } catch (e: CancellationException) {

@@ -301,6 +301,8 @@
     <string name="apps_search_hint">Tikanöx app</string>
     <string name="apps_sort_name">Chi rub\'i\'</string>
     <string name="apps_sort_allowed_first">Nab\'ey ri k\'o b\'ey chike</string>
+    <string name="home_apps_stopped">Titikirisäx Tsuyu richin nijal ri okem</string>
+    <string name="settings_apps_while_stopped">Tik\'ut ri kicholajem app toq pa\'äl</string>
     <string name="home_apps_allowed">K\'o b\'ey chike</string>
     <string name="home_apps_allowed_until">K\'o b\'ey chike k\'a %1$s</string>
     <string name="home_apps_wants_access">Nrajo\' nok</string>

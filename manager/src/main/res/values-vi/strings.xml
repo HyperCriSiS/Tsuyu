@@ -301,6 +301,8 @@
     <string name="apps_search_hint">Tìm ứng dụng</string>
     <string name="apps_sort_name">Theo tên</string>
     <string name="apps_sort_allowed_first">Đã cho phép trước</string>
+    <string name="home_apps_stopped">Khởi động Tsuyu để thay đổi quyền truy cập</string>
+    <string name="settings_apps_while_stopped">Hiện danh sách ứng dụng khi đã dừng</string>
     <string name="home_apps_allowed">Đã cho phép</string>
     <string name="home_apps_allowed_until">Đã cho phép đến %1$s</string>
     <string name="home_apps_wants_access">Yêu cầu truy cập</string>

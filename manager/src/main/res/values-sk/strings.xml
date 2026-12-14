@@ -301,6 +301,8 @@
     <string name="apps_search_hint">Hľadať aplikácie</string>
     <string name="apps_sort_name">Podľa názvu</string>
     <string name="apps_sort_allowed_first">Najprv povolené</string>
+    <string name="home_apps_stopped">Ak chcete zmeniť prístup, spustite Tsuyu</string>
+    <string name="settings_apps_while_stopped">Zobraziť zoznam aplikácií, aj keď nebeží</string>
     <string name="home_apps_allowed">Povolené</string>
     <string name="home_apps_allowed_until">Povolené do %1$s</string>
     <string name="home_apps_wants_access">Žiada o prístup</string>

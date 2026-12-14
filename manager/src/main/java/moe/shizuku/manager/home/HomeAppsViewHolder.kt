@@ -9,7 +9,6 @@ import androidx.core.view.isVisible
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.authorization.AuthorizationManager
-import moe.shizuku.manager.databinding.AppsFilterBarBinding
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
@@ -40,10 +39,7 @@ class HomeAppsViewHolder(
         }
     }
 
-    private val filterBar = AppsFilterBarBinding.inflate(LayoutInflater.from(root.context), binding.root, false).let {
-        binding.root.addView(it.root, binding.root.indexOfChild(binding.rows))
-        AppsFilterBar(it, ::bindRows)
-    }
+    private val filterBar = AppsFilterBar.attach(binding, ::bindRows)
 
     init {
         binding.title.setText(R.string.tab_apps)
@@ -164,6 +160,42 @@ class HomeAppsViewHolder(
                 refresh()
                 onChanged()
             }
+            binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        }
+    }
+}
+
+/** The apps of the last run, read-only, while the service is stopped. */
+class CachedAppsViewHolder(binding: HomeSectionBinding, root: View) : HomeSectionViewHolder(binding, root) {
+
+    companion object {
+        val CREATOR = creator(::CachedAppsViewHolder)
+    }
+
+    private val filterBar = AppsFilterBar.attach(binding, ::bindRows)
+
+    @Suppress("UNCHECKED_CAST")
+    private val apps get() = data as List<AppEntry>
+
+    override fun onBind() {
+        setHeader(R.string.tab_apps, itemView.context.getString(R.string.home_apps_stopped))
+        filterBar.show(apps.size)
+        bindRows()
+    }
+
+    private fun bindRows() {
+        val context = itemView.context
+        val pm = context.packageManager
+        binding.rows.removeAllViews()
+        for (app in filterBar.apply(apps) { it }) {
+            val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
+            row.title.text = app.label
+            row.summary.isVisible = app.granted
+            row.summary.setText(R.string.home_apps_allowed)
+            // Without the service only apps that Android lets Tsuyu see have an icon.
+            row.icon.setImageDrawable(runCatching { pm.getApplicationIcon(app.packageName) }.getOrDefault(pm.defaultActivityIcon))
+            row.switchWidget.isChecked = app.granted
+            row.switchWidget.isEnabled = false
             binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
     }

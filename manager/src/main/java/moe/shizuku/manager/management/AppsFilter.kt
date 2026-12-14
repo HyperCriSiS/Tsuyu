@@ -1,10 +1,12 @@
 package moe.shizuku.manager.management
 
+import android.view.LayoutInflater
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.databinding.AppsFilterBarBinding
+import moe.shizuku.manager.databinding.HomeSectionBinding
 
 /** What the apps list knows about an app. */
 data class AppEntry(val packageName: String, val label: String, val granted: Boolean)
@@ -29,6 +31,15 @@ fun <T> filterApps(items: List<T>, query: String, sort: AppsSort, entry: (T) -> 
 
 /** The search field and the sort choice above an apps list. The sort choice is remembered. */
 class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> Unit) {
+
+    companion object {
+        /** Puts a bar above the rows of a home card. */
+        fun attach(section: HomeSectionBinding, onChange: () -> Unit): AppsFilterBar {
+            val bar = AppsFilterBarBinding.inflate(LayoutInflater.from(section.root.context), section.root, false)
+            section.root.addView(bar.root, section.root.indexOfChild(section.rows))
+            return AppsFilterBar(bar, onChange)
+        }
+    }
 
     var sort: AppsSort
         get() = runCatching { AppsSort.valueOf(ShizukuSettings.getPreferences().getString("apps_sort", null)!!) }

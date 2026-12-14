@@ -301,6 +301,8 @@
     <string name="apps_search_hint">Поиск приложений</string>
     <string name="apps_sort_name">По названию</string>
     <string name="apps_sort_allowed_first">Сначала разрешённые</string>
+    <string name="home_apps_stopped">Запустите Tsuyu, чтобы изменить доступ</string>
+    <string name="settings_apps_while_stopped">Показывать список приложений, когда служба остановлена</string>
     <string name="home_apps_allowed">Разрешено</string>
     <string name="home_apps_allowed_until">Разрешено до %1$s</string>
     <string name="home_apps_wants_access">Запрашивает доступ</string>

@@ -301,6 +301,8 @@
     <string name="apps_search_hint">ઍપ શોધો</string>
     <string name="apps_sort_name">નામ પ્રમાણે</string>
     <string name="apps_sort_allowed_first">મંજૂર પહેલા</string>
+    <string name="home_apps_stopped">ઍક્સેસ બદલવા માટે Tsuyu શરૂ કરો</string>
+    <string name="settings_apps_while_stopped">બંધ હોય ત્યારે ઍપની સૂચિ બતાવો</string>
     <string name="home_apps_allowed">મંજૂર</string>
     <string name="home_apps_allowed_until">%1$s સુધી મંજૂર</string>
     <string name="home_apps_wants_access">ઍક્સેસ માગે છે</string>

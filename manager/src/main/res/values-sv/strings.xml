@@ -301,6 +301,8 @@
     <string name="apps_search_hint">Sök appar</string>
     <string name="apps_sort_name">Efter namn</string>
     <string name="apps_sort_allowed_first">Tillåtna först</string>
+    <string name="home_apps_stopped">Starta Tsuyu för att ändra åtkomst</string>
+    <string name="settings_apps_while_stopped">Visa applistan när tjänsten är stoppad</string>
     <string name="home_apps_allowed">Tillåtna</string>
     <string name="home_apps_allowed_until">Tillåtna till %1$s</string>
     <string name="home_apps_wants_access">Vill ha åtkomst</string>

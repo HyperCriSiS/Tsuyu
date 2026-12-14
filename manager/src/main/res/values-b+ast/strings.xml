@@ -301,6 +301,8 @@
     <string name="apps_search_hint">Buscar aplicaciones</string>
     <string name="apps_sort_name">Por nome</string>
     <string name="apps_sort_allowed_first">Permitíes primero</string>
+    <string name="home_apps_stopped">Anicia Tsuyu pa camudar l\'accesu</string>
+    <string name="settings_apps_while_stopped">Amosar la llista d\'aplicaciones mentanto ta paráu</string>
     <string name="home_apps_allowed">Permitíes</string>
     <string name="home_apps_allowed_until">Permitíes hasta %1$s</string>
     <string name="home_apps_wants_access">Quier accesu</string>
