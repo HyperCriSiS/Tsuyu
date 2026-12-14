@@ -466,4 +466,7 @@
     <string name="settings_usage_indicator_summary">Show a notification while an app is using Tsuyu</string>
     <string name="usage_notification_one">%1$s is using Tsuyu</string>
     <string name="usage_notification_many">%1$d apps are using Tsuyu</string>
+    <string name="settings_revoke_unused">Remove access from unused apps</string>
+    <string name="revoke_unused_after_days">After %1$d days</string>
+    <string name="log_access_revoked_unused">%1$s: access removed, not used for a long time</string>
 </resources>

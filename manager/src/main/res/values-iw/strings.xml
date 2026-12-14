@@ -394,6 +394,9 @@
     <string name="settings_usage_indicator_summary">הצגת התראה כל עוד אפליקציה משתמשת ב-Tsuyu</string>
     <string name="usage_notification_one">%1$s משתמשת ב-Tsuyu</string>
     <string name="usage_notification_many">אפליקציות שמשתמשות ב-Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">ביטול הגישה של אפליקציות שאינן בשימוש</string>
+    <string name="revoke_unused_after_days">אחרי %1$d ימים</string>
+    <string name="log_access_revoked_unused">%1$s: הגישה בוטלה, לא הייתה בשימוש זמן רב</string>
     <string name="home_check_death_usb_debugging">נעצר אחרי כיבוי ניפוי הבאגים ב-USB</string>
     <string name="home_check_death_usb_changed">נעצר אחרי שינוי בחיבור ה-USB</string>
     <string name="home_check_death_screen_off">נעצר אחרי כיבוי המסך</string>

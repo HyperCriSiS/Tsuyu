@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">შეტყობინების ჩვენება, სანამ აპი იყენებს Tsuyu-ს</string>
     <string name="usage_notification_one">%1$s იყენებს Tsuyu-ს</string>
     <string name="usage_notification_many">%1$d აპი იყენებს Tsuyu-ს</string>
+    <string name="settings_revoke_unused">გამოუყენებელი აპებისთვის წვდომის გაუქმება</string>
+    <string name="revoke_unused_after_days">%1$d დღის შემდეგ</string>
+    <string name="log_access_revoked_unused">%1$s: წვდომა გაუქმებულია, დიდი ხანია არ გამოუყენებია</string>
     <string name="home_check_death_usb_debugging">გაჩერდა USB გამართვის გამორთვის შემდეგ</string>
     <string name="home_check_death_usb_changed">გაჩერდა USB კავშირის ცვლილების შემდეგ</string>
     <string name="home_check_death_screen_off">გაჩერდა ეკრანის გამორთვის შემდეგ</string>

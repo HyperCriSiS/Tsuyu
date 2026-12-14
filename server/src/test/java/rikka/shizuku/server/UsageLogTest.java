@@ -24,6 +24,14 @@ public class UsageLogTest {
         log.setNamesRecorded(true);
     }
 
+    private boolean becomesActive(int uid, long now) {
+        return (log.record(uid, "a", now) & UsageLog.BECAME_ACTIVE) != 0;
+    }
+
+    private boolean storeDue(int uid, long now) {
+        return (log.record(uid, "a", now) & UsageLog.STORE_DUE) != 0;
+    }
+
     private UsageLog.Access find(int uid, String name) {
         for (UsageLog.Access access : log.get(uid)) {
             if (access.name.equals(name)) {
@@ -96,25 +104,37 @@ public class UsageLogTest {
     public void namesAreRecordedOnlyWhileTurnedOnAndDroppedWhenTurnedOff() {
         log.setNamesRecorded(false);
         assertTrue(log.get(10001).isEmpty());
-        assertTrue(log.record(10001, "a", T));
+        assertTrue(becomesActive(10001, T));
         assertTrue(log.get(10001).isEmpty());
         assertEquals(Collections.singletonList(10001), log.active(T));
     }
 
     @Test
     public void useWithoutANameCountsAsActivityOnly() {
-        assertTrue(log.record(10001, "", T));
+        assertEquals(UsageLog.BECAME_ACTIVE | UsageLog.STORE_DUE, log.record(10001, "", T));
         assertTrue(log.get(10001).isEmpty());
         assertEquals(Collections.singletonList(10001), log.active(T));
     }
 
     @Test
     public void appBecomesActiveOncePerBurst() {
-        assertTrue(log.record(10001, "a", T));
-        assertFalse(log.record(10001, "a", T + WINDOW - 1));
+        assertTrue(becomesActive(10001, T));
+        assertFalse(becomesActive(10001, T + WINDOW - 1));
         // Every use starts the window again.
-        assertFalse(log.record(10001, "a", T + 2 * WINDOW - 2));
-        assertTrue(log.record(10001, "a", T + 3 * WINDOW - 2));
+        assertFalse(becomesActive(10001, T + 2 * WINDOW - 2));
+        assertTrue(becomesActive(10001, T + 3 * WINDOW - 2));
+    }
+
+    @Test
+    public void lastUseIsStoredAtMostOncePerIntervalAndUid() {
+        long hour = UsageLog.STORE_INTERVAL;
+        assertTrue(storeDue(10001, T));
+        assertFalse(storeDue(10001, T + hour - 1));
+        assertTrue(storeDue(10002, T + hour - 1));
+        assertTrue(storeDue(10001, T + hour));
+        assertFalse(storeDue(10001, T + hour + 1));
+        // The clock was set back.
+        assertTrue(storeDue(10001, T - hour));
     }
 
     @Test
@@ -141,7 +161,7 @@ public class UsageLogTest {
         log.record(10001, "a", T);
         assertTrue(log.active(T - WINDOW).isEmpty());
         assertEquals(WINDOW, log.nextCheckDelay(T - WINDOW + 1));
-        assertTrue(log.record(10001, "a", T - WINDOW));
+        assertTrue(becomesActive(10001, T - WINDOW));
     }
 
     @Test

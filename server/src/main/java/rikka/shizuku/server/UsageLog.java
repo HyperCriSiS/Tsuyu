@@ -20,6 +20,13 @@ final class UsageLog {
     static final int MAX_NAME_LENGTH = 100;
     /** An app counts as using the server for this long after its last use. */
     static final long ACTIVE_WINDOW = 10 * 1000;
+    /** The time of the last use of an app is stored at most this often. */
+    static final long STORE_INTERVAL = 60 * 60 * 1000;
+
+    /** Results of {@link #record}: the app was not active before. */
+    static final int BECAME_ACTIVE = 1;
+    /** Results of {@link #record}: it is time to store that the app used its grant. */
+    static final int STORE_DUE = 1 << 1;
 
     static final class Access {
 
@@ -37,6 +44,7 @@ final class UsageLog {
     private static final class App {
 
         long last;
+        long stored;
         final Map<String, Access> accesses = lru(MAX_NAMES);
     }
 
@@ -70,15 +78,19 @@ final class UsageLog {
 
     /**
      * @param name what was used, empty if it has no name
-     * @return true if the app was not active before
+     * @return {@link #BECAME_ACTIVE} and {@link #STORE_DUE}, as they apply
      */
-    synchronized boolean record(int uid, String name, long now) {
+    synchronized int record(int uid, String name, long now) {
         App app = apps.get(uid);
         if (app == null) {
             apps.put(uid, app = new App());
         }
-        boolean becameActive = !isActive(app.last, now);
+        int res = isActive(app.last, now) ? 0 : BECAME_ACTIVE;
         app.last = now;
+        if (Math.abs(now - app.stored) >= STORE_INTERVAL) {
+            app.stored = now;
+            res |= STORE_DUE;
+        }
         if (namesRecorded && !name.isEmpty()) {
             if (name.length() > MAX_NAME_LENGTH) {
                 name = name.substring(0, MAX_NAME_LENGTH);
@@ -92,7 +104,7 @@ final class UsageLog {
                 access.count++;
             }
         }
-        return becameActive;
+        return res;
     }
 
     /** The UIDs that are active, in ascending order. */

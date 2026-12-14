@@ -397,6 +397,9 @@
     <string name="settings_usage_indicator_summary">عرض إشعار أثناء استخدام تطبيق لـ Tsuyu</string>
     <string name="usage_notification_one">%1$s يستخدم Tsuyu</string>
     <string name="usage_notification_many">التطبيقات التي تستخدم Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">إزالة الوصول من التطبيقات غير المستخدمة</string>
+    <string name="revoke_unused_after_days">بعد %1$d يومًا</string>
+    <string name="log_access_revoked_unused">%1$s: تمت إزالة الوصول لعدم الاستخدام منذ مدة طويلة</string>
     <string name="home_check_death_usb_debugging">توقف بعد إيقاف تصحيح أخطاء USB</string>
     <string name="home_check_death_usb_changed">توقف بعد تغيّر اتصال USB</string>
     <string name="home_check_death_screen_off">توقف بعد إطفاء الشاشة</string>

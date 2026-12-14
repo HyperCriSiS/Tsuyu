@@ -1,7 +1,6 @@
 package moe.shizuku.manager.utils
 
 import android.app.PendingIntent
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Parcel
@@ -21,6 +20,8 @@ object UsageInsight {
 
     const val KEY_ACCESS_LOG = "access_log"
     const val KEY_INDICATOR = "usage_indicator"
+    /** Days after which an unused grant is revoked, 0 for never. */
+    const val KEY_REVOKE_UNUSED = "revoke_unused"
     private const val CHANNEL = "usage"
     private const val NOTIFICATION_ID = 1451
 
@@ -52,12 +53,24 @@ object UsageInsight {
     fun pushOptions() {
         val options = (if (isAccessLogEnabled()) ServerConstants.USAGE_OPTION_ACCESS_LOG else 0) or
             (if (isIndicatorEnabled()) ServerConstants.USAGE_OPTION_INDICATOR else 0)
-        runCatching { transact(ServerConstants.BINDER_TRANSACTION_setUsageOptions, { it.writeInt(options) }) {} }
+        val days = ShizukuSettings.getPreferences().getInt(KEY_REVOKE_UNUSED, 0)
+        runCatching {
+            transact(ServerConstants.BINDER_TRANSACTION_setUsageOptions, { it.writeInt(options); it.writeInt(days) }) {}
+        }
     }
 
     /** What the server reports through the provider. */
     fun onServerEvent(extras: Bundle) {
         extras.getStringArrayList(ServerConstants.EXTRA_ACTIVE)?.let { showIndicator(it) }
+        extras.getStringArrayList(ServerConstants.EXTRA_REVOKED)?.forEach {
+            ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED_UNUSED, label(it))
+        }
+    }
+
+    // An app of another user is not visible here and is shown by its package name.
+    private fun label(packageName: String): String {
+        val pm = ShizukuApplication.appContext.packageManager
+        return sanitizeLabel(runCatching { pm.getApplicationInfo(packageName, 0).loadLabel(pm) }.getOrDefault(packageName))
     }
 
     /** Shows which apps are using Tsuyu right now, or removes the notification if none is. */
@@ -72,11 +85,8 @@ object UsageInsight {
             NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW)
                 .setName(context.getString(R.string.settings_usage_indicator)).build()
         )
-        val pm = context.packageManager
         val title = if (packages.size > 1) context.getString(R.string.usage_notification_many, packages.size)
-        else context.getString(R.string.usage_notification_one,
-            // An app of another user is not visible here and is shown by its package name.
-            sanitizeLabel(runCatching { pm.getApplicationInfo(packages[0], 0).loadLabel(pm) }.getOrDefault(packages[0])))
+        else context.getString(R.string.usage_notification_one, label(packages[0]))
         val intent = Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val notification = NotificationCompat.Builder(context, CHANNEL)

@@ -95,6 +95,13 @@
             android:summary="@string/settings_usage_indicator_summary"
             android:title="@string/settings_usage_indicator" />
 
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:entryValues="@array/revoke_unused_value"
+            android:key="revoke_unused"
+            android:summary="%s"
+            android:title="@string/settings_revoke_unused" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

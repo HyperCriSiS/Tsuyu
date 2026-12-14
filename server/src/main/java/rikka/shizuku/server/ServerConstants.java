@@ -30,7 +30,10 @@ public class ServerConstants {
 
     public static final int BINDER_TRANSACTION_getApplications = 10001;
 
-    /** Manager only. Takes an int of USAGE_OPTION flags. */
+    /**
+     * Manager only. Takes an int of USAGE_OPTION flags and the days after which an unused grant is
+     * revoked, 0 for never.
+     */
     public static final int BINDER_TRANSACTION_setUsageOptions = 10002;
     /**
      * Manager only. Takes the UID and returns a count, then per entry the name (String), how often it was
@@ -49,6 +52,8 @@ public class ServerConstants {
     public static final String PROVIDER_METHOD_USAGE = "usage";
     /** ArrayList of String: a package name for each app that is using the server right now. */
     public static final String EXTRA_ACTIVE = "active";
+    /** ArrayList of String: a package name for each app whose unused grant was just revoked. */
+    public static final String EXTRA_REVOKED = "revoked";
 
     /** Names in the access log that are no system service. */
     public static final String ACCESS_SHELL = "shell";

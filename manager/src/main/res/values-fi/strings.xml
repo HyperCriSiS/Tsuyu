@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Näytä ilmoitus, kun sovellus käyttää Tsuyua</string>
     <string name="usage_notification_one">%1$s käyttää Tsuyua</string>
     <string name="usage_notification_many">%1$d sovellusta käyttää Tsuyua</string>
+    <string name="settings_revoke_unused">Poista käyttöoikeus käyttämättömiltä sovelluksilta</string>
+    <string name="revoke_unused_after_days">%1$d päivän jälkeen</string>
+    <string name="log_access_revoked_unused">%1$s: käyttöoikeus poistettu, ei käytetty pitkään aikaan</string>
     <string name="home_check_death_usb_debugging">Pysähtyi, kun USB-vianetsintä poistettiin käytöstä</string>
     <string name="home_check_death_usb_changed">Pysähtyi, kun USB-yhteys muuttui</string>
     <string name="home_check_death_screen_off">Pysähtyi, kun näyttö sammui</string>

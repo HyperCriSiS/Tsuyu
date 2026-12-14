@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Erakutsi jakinarazpen bat aplikazio batek Tsuyu erabiltzen duen bitartean</string>
     <string name="usage_notification_one">%1$s Tsuyu erabiltzen ari da</string>
     <string name="usage_notification_many">%1$d aplikazio Tsuyu erabiltzen ari dira</string>
+    <string name="settings_revoke_unused">Kendu sarbidea erabiltzen ez diren aplikazioei</string>
+    <string name="revoke_unused_after_days">%1$d egunen ondoren</string>
+    <string name="log_access_revoked_unused">%1$s: sarbidea kendu da, aspaldi ez da erabili</string>
     <string name="home_check_death_usb_debugging">Gelditu egin da USB bidezko arazketa desaktibatu ondoren</string>
     <string name="home_check_death_usb_changed">Gelditu egin da USB konexioa aldatu ondoren</string>
     <string name="home_check_death_screen_off">Gelditu egin da pantaila itzali ondoren</string>

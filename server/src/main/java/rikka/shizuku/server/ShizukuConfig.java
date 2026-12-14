@@ -33,6 +33,10 @@ public class ShizukuConfig {
         @SerializedName("signers")
         public List<String> signers;
 
+        /** When the grant was given or last used, as wall clock time. 0 in older files. */
+        @SerializedName("lastUsed")
+        public long lastUsed;
+
         public PackageEntry(int uid, int flags) {
             this.uid = uid;
             this.flags = flags;

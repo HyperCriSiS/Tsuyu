@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Tətbiq Tsuyu istifadə edərkən bildiriş göstər</string>
     <string name="usage_notification_one">%1$s Tsuyu istifadə edir</string>
     <string name="usage_notification_many">%1$d tətbiq Tsuyu istifadə edir</string>
+    <string name="settings_revoke_unused">İstifadə olunmayan tətbiqlərin girişini ləğv et</string>
+    <string name="revoke_unused_after_days">%1$d gündən sonra</string>
+    <string name="log_access_revoked_unused">%1$s: giriş ləğv edildi, uzun müddət istifadə olunmayıb</string>
     <string name="home_check_death_usb_debugging">USB sazlaması söndürüldükdən sonra dayandı</string>
     <string name="home_check_death_usb_changed">USB bağlantısı dəyişdikdən sonra dayandı</string>
     <string name="home_check_death_screen_off">Ekran söndükdən sonra dayandı</string>

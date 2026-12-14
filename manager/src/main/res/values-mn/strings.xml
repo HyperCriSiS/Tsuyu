@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Апп Tsuyu-г ашиглаж байх үед мэдэгдэл харуулах</string>
     <string name="usage_notification_one">%1$s Tsuyu-г ашиглаж байна</string>
     <string name="usage_notification_many">%1$d апп Tsuyu-г ашиглаж байна</string>
+    <string name="settings_revoke_unused">Ашиглаагүй аппын хандалтыг цуцлах</string>
+    <string name="revoke_unused_after_days">%1$d хоногийн дараа</string>
+    <string name="log_access_revoked_unused">%1$s: удаан ашиглаагүй тул хандалтыг цуцалсан</string>
     <string name="home_check_death_usb_debugging">USB дебаг унтарсны дараа зогслоо</string>
     <string name="home_check_death_usb_changed">USB холболт өөрчлөгдсөний дараа зогслоо</string>
     <string name="home_check_death_screen_off">Дэлгэц унтарсны дараа зогслоо</string>

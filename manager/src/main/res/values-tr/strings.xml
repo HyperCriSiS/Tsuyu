@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Bir uygulama Tsuyu\'yu kullanırken bildirim göster</string>
     <string name="usage_notification_one">%1$s Tsuyu\'yu kullanıyor</string>
     <string name="usage_notification_many">%1$d uygulama Tsuyu\'yu kullanıyor</string>
+    <string name="settings_revoke_unused">Kullanılmayan uygulamaların erişimini kaldır</string>
+    <string name="revoke_unused_after_days">%1$d gün sonra</string>
+    <string name="log_access_revoked_unused">%1$s: erişim kaldırıldı, uzun süredir kullanılmıyor</string>
     <string name="home_check_death_usb_debugging">USB hata ayıklama kapatıldıktan sonra durdu</string>
     <string name="home_check_death_usb_changed">USB bağlantısı değiştikten sonra durdu</string>
     <string name="home_check_death_screen_off">Ekran kapandıktan sonra durdu</string>

@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">In melding toane wylst in app Tsuyu brûkt</string>
     <string name="usage_notification_one">%1$s brûkt Tsuyu</string>
     <string name="usage_notification_many">%1$d apps brûke Tsuyu</string>
+    <string name="settings_revoke_unused">Tagong fan net-brûkte apps ynlûke</string>
+    <string name="revoke_unused_after_days">Nei %1$d dagen</string>
+    <string name="log_access_revoked_unused">%1$s: tagong ynlutsen, lang net brûkt</string>
     <string name="home_check_death_usb_debugging">Stoppe nei\'t USB-debugging útskeakele waard</string>
     <string name="home_check_death_usb_changed">Stoppe nei\'t de USB-ferbining feroare</string>
     <string name="home_check_death_screen_off">Stoppe nei\'t it skerm útgie</string>

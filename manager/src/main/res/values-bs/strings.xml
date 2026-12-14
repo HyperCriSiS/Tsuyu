@@ -394,6 +394,9 @@
     <string name="settings_usage_indicator_summary">Prikaži obavještenje dok aplikacija koristi Tsuyu</string>
     <string name="usage_notification_one">%1$s koristi Tsuyu</string>
     <string name="usage_notification_many">Aplikacije koje koriste Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">Ukloni pristup nekorištenim aplikacijama</string>
+    <string name="revoke_unused_after_days">Nakon %1$d dana</string>
+    <string name="log_access_revoked_unused">%1$s: pristup je uklonjen, dugo nije korišten</string>
     <string name="home_check_death_usb_debugging">Zaustavljeno nakon isključivanja USB otklanjanja grešaka</string>
     <string name="home_check_death_usb_changed">Zaustavljeno nakon promjene USB veze</string>
     <string name="home_check_death_screen_off">Zaustavljeno nakon isključivanja ekrana</string>

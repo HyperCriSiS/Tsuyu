@@ -395,6 +395,9 @@
     <string name="settings_usage_indicator_summary">Показывать уведомление, пока приложение использует Tsuyu</string>
     <string name="usage_notification_one">%1$s использует Tsuyu</string>
     <string name="usage_notification_many">Приложений, использующих Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">Отзывать доступ у неиспользуемых приложений</string>
+    <string name="revoke_unused_after_days">Через %1$d дней</string>
+    <string name="log_access_revoked_unused">%1$s: доступ отозван, давно не использовалось</string>
     <string name="home_check_death_usb_debugging">Остановлен после отключения отладки по USB</string>
     <string name="home_check_death_usb_changed">Остановлен после изменения USB-подключения</string>
     <string name="home_check_death_screen_off">Остановлен после выключения экрана</string>

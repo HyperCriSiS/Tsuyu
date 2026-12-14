@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Tik\'ut jun rutzijol toq jun app nukusaj Tsuyu</string>
     <string name="usage_notification_one">%1$s nukusaj Tsuyu</string>
     <string name="usage_notification_many">Taq app nikikusaj Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">Telesäx ri nok chi ke ri app man e okisan ta</string>
+    <string name="revoke_unused_after_days">Chi rij %1$d q\'ij</string>
+    <string name="log_access_revoked_unused">%1$s: xeleso ri b\'ey chi nok, man okisan ta</string>
     <string name="home_check_death_usb_debugging">Xk\'is toq xchup ri depuración por USB</string>
     <string name="home_check_death_usb_changed">Xk\'is toq xjalatäj ri conexión USB</string>
     <string name="home_check_death_screen_off">Xk\'is toq xchup ri pantalla</string>

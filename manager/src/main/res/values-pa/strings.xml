@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">ਜਦੋਂ ਕੋਈ ਐਪ Tsuyu ਵਰਤ ਰਹੀ ਹੋਵੇ ਤਾਂ ਸੂਚਨਾ ਦਿਖਾਓ</string>
     <string name="usage_notification_one">%1$s Tsuyu ਵਰਤ ਰਹੀ ਹੈ</string>
     <string name="usage_notification_many">%1$d ਐਪਾਂ Tsuyu ਵਰਤ ਰਹੀਆਂ ਹਨ</string>
+    <string name="settings_revoke_unused">ਨਾ ਵਰਤੀਆਂ ਐਪਾਂ ਦੀ ਪਹੁੰਚ ਹਟਾਓ</string>
+    <string name="revoke_unused_after_days">%1$d ਦਿਨਾਂ ਬਾਅਦ</string>
+    <string name="log_access_revoked_unused">%1$s: ਪਹੁੰਚ ਹਟਾ ਦਿੱਤੀ ਗਈ, ਲੰਮੇ ਸਮੇਂ ਤੋਂ ਨਹੀਂ ਵਰਤੀ ਗਈ</string>
     <string name="home_check_death_usb_debugging">USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਹੋਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋ ਗਿਆ</string>
     <string name="home_check_death_usb_changed">USB ਕਨੈਕਸ਼ਨ ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋ ਗਿਆ</string>
     <string name="home_check_death_screen_off">ਸਕਰੀਨ ਬੰਦ ਹੋਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋ ਗਿਆ</string>

@@ -395,6 +395,9 @@
     <string name="settings_usage_indicator_summary">Zobraziť upozornenie, keď aplikácia používa Tsuyu</string>
     <string name="usage_notification_one">%1$s používa Tsuyu</string>
     <string name="usage_notification_many">Aplikácie používajúce Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">Odobrať prístup nepoužívaným aplikáciám</string>
+    <string name="revoke_unused_after_days">Po %1$d dňoch</string>
+    <string name="log_access_revoked_unused">%1$s: prístup odobraný, dlho nepoužívané</string>
     <string name="home_check_death_usb_debugging">Zastavené po vypnutí ladenia cez USB</string>
     <string name="home_check_death_usb_changed">Zastavené po zmene pripojenia USB</string>
     <string name="home_check_death_screen_off">Zastavené po vypnutí obrazovky</string>

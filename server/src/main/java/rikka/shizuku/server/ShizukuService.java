@@ -124,6 +124,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final int managerAppId;
     private final UsageLog usageLog = new UsageLog();
     private volatile int usageOptions;
+    private volatile int revokeUnusedDays;
 
     // The codes of IShizukuService.aidl and of rish (its first code, see Service). The generated
     // constants are not visible here.
@@ -452,7 +453,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             LOGGER.w("updateFlagsForUid is allowed to be called only from the manager");
             return;
         }
+        setFlagsForUid(uid, mask, value);
+    }
 
+    private void setFlagsForUid(int uid, int mask, int value) throws RemoteException {
         int userId = UserHandleCompat.getUserId(uid);
         // An entry without packages counts as stale and is dropped at the next server start.
         List<String> packages = new ArrayList<>();
@@ -572,8 +576,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setUsageOptions");
             usageOptions = data.readInt();
+            revokeUnusedDays = data.readInt();
             usageLog.setNamesRecorded((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0);
             HandlerKt.getWorkerHandler().post(usageIndicatorReset);
+            HandlerKt.getWorkerHandler().post(revokeUnusedCheck);
             reply.writeNoException();
             return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_getAccessLog) {
@@ -599,12 +605,51 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         String used = usedName(code, data, callingUid);
         boolean res = super.onTransact(code, data, reply, flags);
         // Reached only if the call was allowed: a denied one throws.
-        if (used != null && usageLog.record(callingUid, used, System.currentTimeMillis())
-                && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
-            HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
+        if (used != null) {
+            long now = System.currentTimeMillis();
+            int recorded = usageLog.record(callingUid, used, now);
+            if ((recorded & UsageLog.STORE_DUE) != 0) {
+                configManager.markUsed(callingUid, now);
+            }
+            if ((recorded & UsageLog.BECAME_ACTIVE) != 0 && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
+                HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
+            }
         }
         return res;
     }
+
+    /**
+     * Revokes the grants that were not used for the time chosen in the manager. Runs whenever the manager
+     * sends its settings, which it does at every server start, and once a day while turned on.
+     */
+    private final Runnable revokeUnusedCheck = new Runnable() {
+
+        @Override
+        public void run() {
+            Handler handler = HandlerKt.getWorkerHandler();
+            handler.removeCallbacks(this);
+            int days = revokeUnusedDays;
+            ArrayList<String> revoked = new ArrayList<>();
+            for (int uid : configManager.unusedGrants(System.currentTimeMillis(), days)) {
+                LOGGER.i("revoke the grant of uid %d: not used for %d days", uid, days);
+                List<String> names = PackageManagerApis.getPackagesForUidNoThrow(uid);
+                try {
+                    setFlagsForUid(uid, ConfigManager.MASK_PERMISSION, 0);
+                    revoked.add(names.isEmpty() ? String.valueOf(uid) : names.get(0));
+                } catch (Throwable tr) {
+                    LOGGER.w(tr, "revoke the unused grant of uid %d", uid);
+                }
+            }
+            if (!revoked.isEmpty()) {
+                Bundle extras = new Bundle();
+                extras.putStringArrayList(ServerConstants.EXTRA_REVOKED, revoked);
+                sendUsageToManager(extras);
+            }
+            if (days > 0) {
+                handler.postDelayed(this, UnusedGrants.DAY);
+            }
+        }
+    };
 
     /** The UIDs the manager shows as using the server. Null to send them in any case. Worker thread only. */
     private List<Integer> shownUids = new ArrayList<>();
@@ -672,14 +717,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     /**
      * What a transaction of an app uses: the interface of the system service it calls, the shell or a user
-     * service; empty if the name is not known or not needed. Null if it uses nothing or nothing is
-     * recorded. Only the target of a call is read, never its arguments.
+     * service; empty if the name is not known or not needed. Null if it uses nothing. Only the target of
+     * a call is read, never its arguments.
      */
     @Nullable
     private String usedName(int code, Parcel data, int callingUid) {
-        if (usageOptions == 0
-                || callingUid == OsUtils.getUid()
-                || UserHandleCompat.getAppId(callingUid) == managerAppId) {
+        if (callingUid == OsUtils.getUid() || UserHandleCompat.getAppId(callingUid) == managerAppId) {
             return null;
         }
         switch (code) {

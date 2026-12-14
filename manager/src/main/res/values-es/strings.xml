@@ -394,6 +394,9 @@
     <string name="settings_usage_indicator_summary">Mostrar una notificación mientras una app usa Tsuyu</string>
     <string name="usage_notification_one">%1$s está usando Tsuyu</string>
     <string name="usage_notification_many">%1$d apps están usando Tsuyu</string>
+    <string name="settings_revoke_unused">Retirar el acceso a las apps sin usar</string>
+    <string name="revoke_unused_after_days">Después de %1$d días</string>
+    <string name="log_access_revoked_unused">%1$s: acceso retirado, sin usar desde hace tiempo</string>
     <string name="home_check_death_usb_debugging">Se detuvo tras desactivarse la depuración por USB</string>
     <string name="home_check_death_usb_changed">Se detuvo tras cambiar la conexión USB</string>
     <string name="home_check_death_screen_off">Se detuvo tras apagarse la pantalla</string>

@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Vis eit varsel medan ein app brukar Tsuyu</string>
     <string name="usage_notification_one">%1$s brukar Tsuyu</string>
     <string name="usage_notification_many">%1$d appar brukar Tsuyu</string>
+    <string name="settings_revoke_unused">Fjern tilgang frå ubrukte appar</string>
+    <string name="revoke_unused_after_days">Etter %1$d dagar</string>
+    <string name="log_access_revoked_unused">%1$s: tilgang fjerna, ikkje brukt på lenge</string>
     <string name="home_check_death_usb_debugging">Stoppa etter at USB-feilsøking vart slått av</string>
     <string name="home_check_death_usb_changed">Stoppa etter at USB-tilkoplinga vart endra</string>
     <string name="home_check_death_screen_off">Stoppa etter at skjermen vart slått av</string>

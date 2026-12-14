@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Sken ilɣa mi ara yesseqdac usnas Tsuyu</string>
     <string name="usage_notification_one">%1$s yesseqdac Tsuyu</string>
     <string name="usage_notification_many">Isnasen i yesseqdacen Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">Kkes anekcum i yisnasen ur nettwaseqdec ara</string>
+    <string name="revoke_unused_after_days">Deffir %1$d n wussan</string>
+    <string name="log_access_revoked_unused">%1$s: anekcum yettwakkes, ur yettwaseqdec ara aṭas aya</string>
     <string name="home_check_death_usb_debugging">Yeḥbes mi yensa usefsad USB</string>
     <string name="home_check_death_usb_changed">Yeḥbes mi ibeddel uqqen USB</string>
     <string name="home_check_death_screen_off">Yeḥbes mi yensa ugdil</string>

@@ -393,6 +393,9 @@
     <string name="settings_usage_indicator_summary">Mostra una notificació mentre una aplicació utilitza Tsuyu</string>
     <string name="usage_notification_one">%1$s està utilitzant Tsuyu</string>
     <string name="usage_notification_many">%1$d aplicacions estan utilitzant Tsuyu</string>
+    <string name="settings_revoke_unused">Retira l\'accés de les aplicacions no utilitzades</string>
+    <string name="revoke_unused_after_days">Després de %1$d dies</string>
+    <string name="log_access_revoked_unused">%1$s: accés retirat, no s\'ha utilitzat des de fa temps</string>
     <string name="home_check_death_usb_debugging">S\'ha aturat després de desactivar la depuració per USB</string>
     <string name="home_check_death_usb_changed">S\'ha aturat després d\'un canvi de la connexió USB</string>
     <string name="home_check_death_screen_off">S\'ha aturat després d\'apagar-se la pantalla</string>

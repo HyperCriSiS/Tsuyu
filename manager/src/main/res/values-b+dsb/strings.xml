@@ -395,6 +395,9 @@
     <string name="settings_usage_indicator_summary">Powěźeńku pokazaś, mjaztym až nałoženje Tsuyu wužywa</string>
     <string name="usage_notification_one">%1$s wužywa Tsuyu</string>
     <string name="usage_notification_many">Nałoženja, kótarež wužywaju Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">Pśistup njewužywanym nałoženjam wótpóraś</string>
+    <string name="revoke_unused_after_days">Pó %1$d dnjach</string>
+    <string name="log_access_revoked_unused">%1$s: pśistup wótpórany, dłujko njewužywane</string>
     <string name="home_check_death_usb_debugging">Zastajone, za tym až USB-debugowanje jo se wótšaltowało</string>
     <string name="home_check_death_usb_changed">Zastajone, za tym až USB-zwisk jo se změnił</string>
     <string name="home_check_death_screen_off">Zastajone, za tym až wobrazowka jo se wótšaltowała</string>

@@ -392,6 +392,9 @@
     <string name="settings_usage_indicator_summary">Tunjukkan pemberitahuan semasa apl menggunakan Tsuyu</string>
     <string name="usage_notification_one">%1$s sedang menggunakan Tsuyu</string>
     <string name="usage_notification_many">%1$d apl sedang menggunakan Tsuyu</string>
+    <string name="settings_revoke_unused">Alih keluar akses daripada apl yang tidak digunakan</string>
+    <string name="revoke_unused_after_days">Selepas %1$d hari</string>
+    <string name="log_access_revoked_unused">%1$s: akses dialih keluar, sudah lama tidak digunakan</string>
     <string name="home_check_death_usb_debugging">Berhenti selepas Penyahpepijatan USB dimatikan</string>
     <string name="home_check_death_usb_changed">Berhenti selepas sambungan USB berubah</string>
     <string name="home_check_death_screen_off">Berhenti selepas skrin dimatikan</string>

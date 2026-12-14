@@ -396,6 +396,9 @@
     <string name="settings_usage_indicator_summary">Taispeáin fógra fad is atá aip ag úsáid Tsuyu</string>
     <string name="usage_notification_one">Tá %1$s ag úsáid Tsuyu</string>
     <string name="usage_notification_many">Aipeanna atá ag úsáid Tsuyu: %1$d</string>
+    <string name="settings_revoke_unused">Bain rochtain ó aipeanna nach n-úsáidtear</string>
+    <string name="revoke_unused_after_days">Tar éis %1$d lá</string>
+    <string name="log_access_revoked_unused">%1$s: rochtain bainte, gan úsáid le fada</string>
     <string name="home_check_death_usb_debugging">Stopadh tar éis dífhabhtú USB a chasadh as</string>
     <string name="home_check_death_usb_changed">Stopadh tar éis athrú ar an nasc USB</string>
     <string name="home_check_death_screen_off">Stopadh tar éis an scáileán a mhúchadh</string>
