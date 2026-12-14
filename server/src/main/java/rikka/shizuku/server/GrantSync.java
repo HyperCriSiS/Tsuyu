@@ -26,4 +26,9 @@ final class GrantSync {
         // "Don't ask again" has no runtime permission behind it and must outlive the server.
         return stored & ConfigManager.FLAG_DENIED;
     }
+
+    /** Whether a change of the flags of an entry has to be written at once instead of with the usual delay. */
+    static boolean permissionChanged(int oldFlags, int newFlags) {
+        return ((oldFlags ^ newFlags) & ConfigManager.MASK_PERMISSION) != 0;
+    }
 }

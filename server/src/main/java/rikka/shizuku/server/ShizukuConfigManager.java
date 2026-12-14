@@ -187,13 +187,13 @@ public class ShizukuConfigManager extends ConfigManager {
         boolean checkReliable = isPermissionCheckReliable();
         // Without a reliable check nothing can be adopted, so the next start tries again.
         boolean adopt = config.version < ShizukuConfig.LATEST_VERSION && checkReliable;
-        if (adopt) {
-            LOGGER.i("config version %d: adopting the runtime permission grants once", config.version);
-            config.version = ShizukuConfig.LATEST_VERSION;
-            changed = true;
-        }
+        // An app missed by a failed query would lose its grant, so only a complete run ends the adoption.
+        boolean complete = true;
         for (int userId : UserManagerApis.getUserIdsNoThrow()) {
-            for (PackageInfo pi : InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId)) {
+            List<PackageInfo> installed = InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId);
+            // Every user has packages, so an empty list is a failed query.
+            complete &= !installed.isEmpty();
+            for (PackageInfo pi : installed) {
                 if (pi == null
                         || pi.applicationInfo == null
                         || pi.requestedPermissions == null
@@ -207,6 +207,7 @@ public class ShizukuConfigManager extends ConfigManager {
                     allowed = Android17Compat.checkPermission(PERMISSION, uid) == PackageManager.PERMISSION_GRANTED;
                 } catch (Throwable e) {
                     LOGGER.w("checkPermission");
+                    complete = false;
                     continue;
                 }
 
@@ -230,9 +231,21 @@ public class ShizukuConfigManager extends ConfigManager {
             }
         }
 
+        if (adopt && complete) {
+            LOGGER.i("config version %d: adopted the runtime permission grants", config.version);
+            config.version = ShizukuConfig.LATEST_VERSION;
+            changed = true;
+        }
+
         if (changed) {
             scheduleWriteLocked();
         }
+    }
+
+    /** Writes what is pending right away, for the moment before the server exits. */
+    public void flush() {
+        HandlerKt.getWorkerHandler().removeCallbacks(mWriteRunner);
+        mWriteRunner.run();
     }
 
     // The manager always holds INTERNET, so a working check must report it as granted.
@@ -379,6 +392,7 @@ public class ShizukuConfigManager extends ConfigManager {
 
     private void updateLocked(int uid, List<String> packages, int mask, int values) {
         ShizukuConfig.PackageEntry entry = findLocked(uid);
+        int oldFlags = entry == null ? 0 : entry.flags;
         if (entry == null) {
             entry = new ShizukuConfig.PackageEntry(uid, mask & values);
             config.packages.add(entry);
@@ -403,7 +417,14 @@ public class ShizukuConfigManager extends ConfigManager {
                 entry.packages.add(packageName);
             }
         }
-        scheduleWriteLocked();
+        if (GrantSync.permissionChanged(oldFlags, entry.flags)) {
+            // The runtime permission changes right away. If the server ended before a delayed write, the
+            // next start would find a runtime permission without a stored grant and revoke it.
+            HandlerKt.getWorkerHandler().removeCallbacks(mWriteRunner);
+            HandlerKt.getWorkerHandler().post(mWriteRunner);
+        } else {
+            scheduleWriteLocked();
+        }
     }
 
     public void update(int uid, List<String> packages, int mask, int values) {
