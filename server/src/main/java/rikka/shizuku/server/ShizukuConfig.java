@@ -28,6 +28,10 @@ public class ShizukuConfig {
         @SerializedName("packages")
         public List<String> packages;
 
+        /** SHA-256 digests of the signing certificates the grant was given to. Null in older files. */
+        @SerializedName("signers")
+        public List<String> signers;
+
         public PackageEntry(int uid, int flags) {
             this.uid = uid;
             this.flags = flags;
