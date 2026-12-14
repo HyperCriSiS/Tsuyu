@@ -11,5 +11,4 @@
     android:focusable="true"
     android:descendantFocusability="afterDescendants"
     app:cardBackgroundColor="?colorSurfaceContainerLow"
-    app:cardCornerRadius="28dp"
     app:contentPadding="24dp" />

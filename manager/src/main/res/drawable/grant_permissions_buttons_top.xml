@@ -8,8 +8,8 @@
             <corners
                 android:bottomLeftRadius="4dp"
                 android:bottomRightRadius="4dp"
-                android:topLeftRadius="12dp"
-                android:topRightRadius="12dp" />
+                android:topLeftRadius="6dp"
+                android:topRightRadius="6dp" />
         </shape>
     </item>
 

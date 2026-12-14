@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 32dp touch area like the Material thumb: 24dp square when checked, 16dp otherwise -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <inset android:inset="4dp">
+            <shape>
+                <size
+                    android:width="24dp"
+                    android:height="24dp" />
+                <corners android:radius="2dp" />
+                <solid android:color="@android:color/white" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:inset="8dp">
+            <shape>
+                <size
+                    android:width="16dp"
+                    android:height="16dp" />
+                <corners android:radius="2dp" />
+                <solid android:color="@android:color/white" />
+            </shape>
+        </inset>
+    </item>
+</selector>

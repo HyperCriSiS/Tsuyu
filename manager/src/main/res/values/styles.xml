@@ -27,6 +27,11 @@
         <item name="android:textColor">@color/button_text_color</item>
         <item name="iconTint">@color/button_text_color</item>
         <item name="iconPadding">12dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SecondaryButton</item>
+    </style>
+
+    <style name="PrimaryButton" parent="Widget.Material3Expressive.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.SecondaryButton</item>
     </style>
 
     <!-- Secondary action: field-colored fill, thin gold border that brightens when pressed -->
@@ -42,6 +47,21 @@
 
     <style name="ShapeAppearance.SecondaryButton" parent="ShapeAppearance.Material3.Corner.Small">
         <item name="cornerSize">6dp</item>
+    </style>
+
+    <!-- Rectangular switch: 4dp track, 2dp thumb, colors stay with the Material tints -->
+    <style name="Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:thumb">@drawable/switch_thumb</item>
+        <item name="track">@drawable/switch_track</item>
+        <item name="trackDecoration">@drawable/switch_track_decoration</item>
+    </style>
+
+    <style name="NavigationIndicator" parent="Widget.Material3Expressive.BottomNavigationView.ActiveIndicator">
+        <item name="shapeAppearance">@style/ShapeAppearance.NavigationIndicator</item>
+    </style>
+
+    <style name="ShapeAppearance.NavigationIndicator" parent="ShapeAppearance.SecondaryButton">
+        <item name="cornerSize">8dp</item>
     </style>
 
     <style name="CardTitle">
@@ -62,7 +82,7 @@
     <style name="CardIcon">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:background">@drawable/shape_circle_icon_background</item>
+        <item name="android:background">@drawable/shape_icon_background</item>
         <item name="android:tint">?colorOnPrimaryContainer</item>
         <item name="android:tintMode">src_in</item>
         <item name="android:backgroundTint">?colorPrimaryContainer</item>
@@ -93,7 +113,6 @@
         <item name="android:focusable">true</item>
         <item name="android:clipChildren">false</item>
         <item name="android:clipToPadding">false</item>
-        <item name="cardCornerRadius">28dp</item>
         <item name="contentPadding">24dp</item>
         <item name="cardBackgroundColor">?colorSecondaryContainer</item>
     </style>
@@ -141,6 +160,7 @@
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
+        <item name="shapeCornerSizeExtraLarge">10dp</item>
     </style>
 
     <style name="Preference.Rikka.Material3.Empty" parent="@style/Preference.Rikka.Material3">

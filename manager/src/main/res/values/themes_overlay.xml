@@ -15,6 +15,7 @@
     <style name="ThemeOverlay.DynamicColors.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark.Shizuku">
         <!-- With system colors the secondary button fill follows the dynamic palette -->
         <item name="secondaryButtonBackgroundColor">?colorSurface</item>
+        <item name="statusCardSummaryColor">?colorOnSurfaceVariant</item>
     </style>
 
 </resources>

@@ -50,8 +50,12 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
 
         fun color(attr: Int) = MaterialColors.getColor(itemView, attr)
         (itemView as MaterialCardView).setCardBackgroundColor(
-            color(if (running) com.google.android.material.R.attr.colorPrimaryContainer else com.google.android.material.R.attr.colorSurfaceContainerLow)
+            color(if (running) com.google.android.material.R.attr.colorSecondaryContainer else com.google.android.material.R.attr.colorSurfaceContainerLow)
         )
+
+        val summaryColor = color(if (running) R.attr.statusCardSummaryColor else com.google.android.material.R.attr.colorOnSurfaceVariant)
+        binding.text1.setTextColor(summaryColor)
+        binding.text2.setTextColor(summaryColor)
 
         binding.title.text = context.getString(
             if (running) R.string.home_status_service_is_running else R.string.home_status_service_not_running,

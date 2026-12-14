@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The stroke is centered on the outline, so 3dp gives a 4dp outer corner -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <size
+        android:width="52dp"
+        android:height="32dp" />
+    <corners android:radius="3dp" />
+    <stroke
+        android:width="2dp"
+        android:color="@android:color/white" />
+</shape>
