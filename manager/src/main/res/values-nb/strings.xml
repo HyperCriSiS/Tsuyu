@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Ingen app har bedt om Tsuyu ennå.</string>
     <string name="home_apps_allow_all">Slå på alle</string>
     <string name="home_apps_revoke_all">Slå av alle</string>
+    <string name="home_apps_pause_all">Sett alle på pause</string>
+    <string name="home_apps_paused">På pause</string>
+    <string name="home_apps_resume">Gjenoppta</string>
     <string name="home_apps_allowed">Tillatt</string>
     <string name="home_apps_wants_access">Ber om tilgang</string>
     <string name="activity_log_title">Aktivitet</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: forespørsel avslått</string>
     <string name="log_access_granted">%1$s: tilgang tillatt</string>
     <string name="log_access_revoked">%1$s: tilgang fjernet</string>
+    <string name="log_apps_paused">Alle apper satt på pause</string>
+    <string name="log_apps_resumed">Apper gjenopptatt</string>
     <string name="settings_log">Logg</string>
     <string name="settings_activity_log">Registrer hendelser</string>
     <string name="settings_activity_log_summary">Starter, stopp og tilgang for Logg-fanen</string>

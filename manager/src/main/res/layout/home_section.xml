@@ -25,6 +25,20 @@
         <TextView
             android:textAlignment="viewStart"
             android:textDirection="locale"
+            android:id="@+id/action2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:padding="4dp"
+            android:textAppearance="?textAppearanceLabelLarge"
+            android:textColor="?colorPrimary"
+            android:visibility="gone"
+            tools:text="Pause all" />
+
+        <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
             android:id="@+id/action"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

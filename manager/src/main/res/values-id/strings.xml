@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Belum ada aplikasi yang meminta Tsuyu.</string>
     <string name="home_apps_allow_all">Aktifkan semua</string>
     <string name="home_apps_revoke_all">Nonaktifkan semua</string>
+    <string name="home_apps_pause_all">Jeda semua</string>
+    <string name="home_apps_paused">Dijeda</string>
+    <string name="home_apps_resume">Lanjutkan</string>
     <string name="home_apps_allowed">Diizinkan</string>
     <string name="home_apps_wants_access">Meminta akses</string>
     <string name="activity_log_title">Aktivitas</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: permintaan ditolak</string>
     <string name="log_access_granted">%1$s: akses diizinkan</string>
     <string name="log_access_revoked">%1$s: akses dicabut</string>
+    <string name="log_apps_paused">Semua aplikasi dijeda</string>
+    <string name="log_apps_resumed">Aplikasi dilanjutkan</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Catat peristiwa</string>
     <string name="settings_activity_log_summary">Mulai, berhenti, dan akses untuk tab Log</string>

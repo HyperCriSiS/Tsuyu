@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Ulac asnas i yessuteren Tsuyu ar tura.</string>
     <string name="home_apps_allow_all">Rmed akk</string>
     <string name="home_apps_revoke_all">Sens akk</string>
+    <string name="home_apps_pause_all">Seḥbes akk</string>
+    <string name="home_apps_paused">Yeḥbes</string>
+    <string name="home_apps_resume">Kemmel</string>
     <string name="home_apps_allowed">Yettwasireg</string>
     <string name="home_apps_wants_access">Yebɣa anekcum</string>
     <string name="activity_log_title">Armud</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: usuter yettwagi</string>
     <string name="log_access_granted">%1$s: anekcum yettwasireg</string>
     <string name="log_access_revoked">%1$s: anekcum yettwakkes</string>
+    <string name="log_apps_paused">Akk isnasen ḥebsen</string>
+    <string name="log_apps_resumed">Isnasen kemmlen</string>
     <string name="settings_log">Aɣmis</string>
     <string name="settings_activity_log">Sekles tidyanin</string>
     <string name="settings_activity_log_summary">Tibdarin, iḥebsen d unekcum i yiccer n Uɣmis</string>

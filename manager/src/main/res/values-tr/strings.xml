@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Henüz hiçbir uygulama Tsuyu\'yu istemedi.</string>
     <string name="home_apps_allow_all">Tümünü aç</string>
     <string name="home_apps_revoke_all">Tümünü kapat</string>
+    <string name="home_apps_pause_all">Tümünü duraklat</string>
+    <string name="home_apps_paused">Duraklatıldı</string>
+    <string name="home_apps_resume">Devam ettir</string>
     <string name="home_apps_allowed">İzin verildi</string>
     <string name="home_apps_wants_access">Erişim istiyor</string>
     <string name="activity_log_title">Etkinlik</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: istek reddedildi</string>
     <string name="log_access_granted">%1$s: erişime izin verildi</string>
     <string name="log_access_revoked">%1$s: erişim kaldırıldı</string>
+    <string name="log_apps_paused">Tüm uygulamalar duraklatıldı</string>
+    <string name="log_apps_resumed">Uygulamalar devam ettirildi</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Olayları kaydet</string>
     <string name="settings_activity_log_summary">Log sekmesi için başlatmalar, durdurmalar ve erişimler</string>

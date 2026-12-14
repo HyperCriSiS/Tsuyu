@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Hələ heç bir tətbiq Tsuyu tələb etməyib.</string>
     <string name="home_apps_allow_all">Hamısını aktiv et</string>
     <string name="home_apps_revoke_all">Hamısını deaktiv et</string>
+    <string name="home_apps_pause_all">Hamısını dayandır</string>
+    <string name="home_apps_paused">Dayandırılıb</string>
+    <string name="home_apps_resume">Davam et</string>
     <string name="home_apps_allowed">İcazəli</string>
     <string name="home_apps_wants_access">Giriş istəyir</string>
     <string name="activity_log_title">Fəaliyyət</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: sorğu rədd edildi</string>
     <string name="log_access_granted">%1$s: girişə icazə verildi</string>
     <string name="log_access_revoked">%1$s: giriş ləğv edildi</string>
+    <string name="log_apps_paused">Bütün tətbiqlər dayandırıldı</string>
+    <string name="log_apps_resumed">Tətbiqlər davam etdirildi</string>
     <string name="settings_log">Jurnal</string>
     <string name="settings_activity_log">Hadisələri qeydə al</string>
     <string name="settings_activity_log_summary">Jurnal nişanı üçün başlatmalar, dayandırmalar və girişlər</string>

@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Tsuyu še ni zahtevala nobena aplikacija.</string>
     <string name="home_apps_allow_all">Vklopi vse</string>
     <string name="home_apps_revoke_all">Izklopi vse</string>
+    <string name="home_apps_pause_all">Začasno ustavi vse</string>
+    <string name="home_apps_paused">Začasno ustavljeno</string>
+    <string name="home_apps_resume">Nadaljuj</string>
     <string name="home_apps_allowed">Dovoljeno</string>
     <string name="home_apps_wants_access">Zahteva dostop</string>
     <string name="activity_log_title">Dejavnost</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: zahteva zavrnjena</string>
     <string name="log_access_granted">%1$s: dostop dovoljen</string>
     <string name="log_access_revoked">%1$s: dostop odvzet</string>
+    <string name="log_apps_paused">Vse aplikacije začasno ustavljene</string>
+    <string name="log_apps_resumed">Aplikacije se nadaljujejo</string>
     <string name="settings_log">Dnevnik</string>
     <string name="settings_activity_log">Beleži dogodke</string>
     <string name="settings_activity_log_summary">Zagoni, ustavitve in dostopi za zavihek Dnevnik</string>

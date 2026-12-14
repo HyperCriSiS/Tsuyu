@@ -294,6 +294,9 @@
     <string name="home_apps_empty">ابھی تک کسی ایپ نے Tsuyu نہیں مانگا۔</string>
     <string name="home_apps_allow_all">سب آن کریں</string>
     <string name="home_apps_revoke_all">سب بند کریں</string>
+    <string name="home_apps_pause_all">سب موقوف کریں</string>
+    <string name="home_apps_paused">موقوف ہے</string>
+    <string name="home_apps_resume">دوبارہ شروع کریں</string>
     <string name="home_apps_allowed">اجازت یافتہ</string>
     <string name="home_apps_wants_access">رسائی چاہتی ہے</string>
     <string name="activity_log_title">سرگرمی</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: درخواست مسترد ہوئی</string>
     <string name="log_access_granted">%1$s: رسائی کی اجازت دی گئی</string>
     <string name="log_access_revoked">%1$s: رسائی ختم کر دی گئی</string>
+    <string name="log_apps_paused">تمام ایپس موقوف کر دی گئیں</string>
+    <string name="log_apps_resumed">ایپس دوبارہ شروع کر دی گئیں</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">واقعات ریکارڈ کریں</string>
     <string name="settings_activity_log_summary">Log ٹیب کے لیے آغاز، رکنا اور رسائی</string>

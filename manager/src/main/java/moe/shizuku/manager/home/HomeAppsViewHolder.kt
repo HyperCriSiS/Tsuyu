@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.core.view.isVisible
 import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
@@ -41,16 +42,23 @@ class HomeAppsViewHolder(
     private fun granted(pi: PackageInfo) =
         runCatching { AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid) }.getOrDefault(false)
 
-    private fun setGranted(pi: PackageInfo, on: Boolean) {
+    /** The UIDs that "Pause all" turned off, so that "Resume" turns exactly these back on. */
+    private var paused: Set<String>
+        get() = ShizukuSettings.getPreferences().getStringSet("paused_apps", emptySet())!!
+        set(value) = ShizukuSettings.getPreferences().edit().putStringSet("paused_apps", value).apply()
+
+    private fun setGranted(pi: PackageInfo, on: Boolean, log: Boolean = true) {
         val ai = pi.applicationInfo!!
         val label = ai.loadLabel(itemView.context.packageManager).toString()
         try {
             if (on) {
                 AuthorizationManager.grant(pi.packageName, ai.uid)
-                ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
+                if (log) ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
+                // Turned on by hand while paused: no longer waiting for "Resume".
+                paused.let { if (ai.uid.toString() in it) paused = it - ai.uid.toString() }
             } else {
                 AuthorizationManager.revoke(pi.packageName, ai.uid)
-                ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
+                if (log) ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
             }
         } catch (ignored: Exception) {
             // adb without the needed permission (the card above explains this), or the service died.
@@ -62,8 +70,12 @@ class HomeAppsViewHolder(
         val apps = data
         val count = apps.count { granted(it) }
         binding.summary.isVisible = true
-        binding.summary.text = if (apps.isEmpty()) context.getString(R.string.home_apps_empty)
-        else context.getString(R.string.home_apps_summary, count, apps.size)
+        val pausedUids = paused
+        binding.summary.text = when {
+            apps.isEmpty() -> context.getString(R.string.home_apps_empty)
+            pausedUids.isEmpty() -> context.getString(R.string.home_apps_summary, count, apps.size)
+            else -> context.getString(R.string.home_apps_paused) + "\n" + context.getString(R.string.home_apps_summary, count, apps.size)
+        }
         binding.rows.removeAllViews()
 
         val allGranted = count == apps.size
@@ -71,6 +83,24 @@ class HomeAppsViewHolder(
         binding.action.setText(if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all)
         binding.action.setOnClickListener {
             apps.filter { granted(it) == allGranted }.forEach { setGranted(it, !allGranted) }
+            onChanged()
+        }
+
+        binding.action2.isVisible = pausedUids.isNotEmpty() || count > 0
+        binding.action2.setText(if (pausedUids.isEmpty()) R.string.home_apps_pause_all else R.string.home_apps_resume)
+        binding.action2.setOnClickListener {
+            if (pausedUids.isEmpty()) {
+                val allowed = apps.filter { granted(it) }
+                allowed.forEach { setGranted(it, false, log = false) }
+                // Keep only what was really turned off, for adb without the needed permission.
+                paused = allowed.filterNot { granted(it) }.map { it.applicationInfo!!.uid.toString() }.toSet()
+                if (paused.isNotEmpty()) ActivityLog.add(ActivityLog.Event.APPS_PAUSED)
+            } else {
+                // Apps that were uninstalled since are not in the list anymore.
+                apps.filter { it.applicationInfo!!.uid.toString() in pausedUids }.forEach { setGranted(it, true, log = false) }
+                paused = emptySet()
+                ActivityLog.add(ActivityLog.Event.APPS_RESUMED)
+            }
             onChanged()
         }
 

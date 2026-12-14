@@ -294,6 +294,9 @@
     <string name="home_apps_empty">ਹਾਲੇ ਤੱਕ ਕਿਸੇ ਐਪ ਨੇ Tsuyu ਨਹੀਂ ਮੰਗਿਆ।</string>
     <string name="home_apps_allow_all">ਸਭ ਚਾਲੂ ਕਰੋ</string>
     <string name="home_apps_revoke_all">ਸਭ ਬੰਦ ਕਰੋ</string>
+    <string name="home_apps_pause_all">ਸਭ ਰੋਕੋ</string>
+    <string name="home_apps_paused">ਰੋਕਿਆ ਹੋਇਆ</string>
+    <string name="home_apps_resume">ਮੁੜ ਚਾਲੂ ਕਰੋ</string>
     <string name="home_apps_allowed">ਇਜਾਜ਼ਤ ਹੈ</string>
     <string name="home_apps_wants_access">ਪਹੁੰਚ ਮੰਗ ਰਹੀ ਹੈ</string>
     <string name="activity_log_title">ਸਰਗਰਮੀ</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: ਬੇਨਤੀ ਰੱਦ ਕੀਤੀ ਗਈ</string>
     <string name="log_access_granted">%1$s: ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿੱਤੀ ਗਈ</string>
     <string name="log_access_revoked">%1$s: ਪਹੁੰਚ ਹਟਾ ਦਿੱਤੀ ਗਈ</string>
+    <string name="log_apps_paused">ਸਾਰੀਆਂ ਐਪਾਂ ਰੋਕੀਆਂ ਗਈਆਂ</string>
+    <string name="log_apps_resumed">ਐਪਾਂ ਮੁੜ ਚਾਲੂ ਕੀਤੀਆਂ ਗਈਆਂ</string>
     <string name="settings_log">ਲੌਗ</string>
     <string name="settings_activity_log">ਘਟਨਾਵਾਂ ਰਿਕਾਰਡ ਕਰੋ</string>
     <string name="settings_activity_log_summary">ਲੌਗ ਟੈਬ ਲਈ ਸ਼ੁਰੂ ਹੋਣਾ, ਬੰਦ ਹੋਣਾ ਅਤੇ ਪਹੁੰਚ</string>

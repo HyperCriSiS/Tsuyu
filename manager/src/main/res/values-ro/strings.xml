@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Nicio aplicație nu a solicitat încă Tsuyu.</string>
     <string name="home_apps_allow_all">Activează toate</string>
     <string name="home_apps_revoke_all">Dezactivează toate</string>
+    <string name="home_apps_pause_all">Întrerupe toate</string>
+    <string name="home_apps_paused">Întrerupt</string>
+    <string name="home_apps_resume">Reia</string>
     <string name="home_apps_allowed">Permisă</string>
     <string name="home_apps_wants_access">Solicită acces</string>
     <string name="activity_log_title">Activitate</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: cerere refuzată</string>
     <string name="log_access_granted">%1$s: acces permis</string>
     <string name="log_access_revoked">%1$s: acces eliminat</string>
+    <string name="log_apps_paused">Toate aplicațiile întrerupte</string>
+    <string name="log_apps_resumed">Aplicații reluate</string>
     <string name="settings_log">Jurnal</string>
     <string name="settings_activity_log">Înregistrează evenimentele</string>
     <string name="settings_activity_log_summary">Porniri, opriri și accesări pentru fila Jurnal</string>

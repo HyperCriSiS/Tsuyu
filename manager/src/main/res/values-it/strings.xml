@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Nessuna app ha ancora richiesto Tsuyu.</string>
     <string name="home_apps_allow_all">Attiva tutto</string>
     <string name="home_apps_revoke_all">Disattiva tutto</string>
+    <string name="home_apps_pause_all">Sospendi tutto</string>
+    <string name="home_apps_paused">In pausa</string>
+    <string name="home_apps_resume">Riprendi</string>
     <string name="home_apps_allowed">Consentite</string>
     <string name="home_apps_wants_access">Richiedono l\'accesso</string>
     <string name="activity_log_title">Attività</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: richiesta negata</string>
     <string name="log_access_granted">%1$s: accesso consentito</string>
     <string name="log_access_revoked">%1$s: accesso revocato</string>
+    <string name="log_apps_paused">Tutte le app in pausa</string>
+    <string name="log_apps_resumed">App riattivate</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Registra eventi</string>
     <string name="settings_activity_log_summary">Avvii, arresti e accessi per la scheda Log</string>

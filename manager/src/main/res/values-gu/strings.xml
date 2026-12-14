@@ -294,6 +294,9 @@
     <string name="home_apps_empty">હજી સુધી કોઈ ઍપે Tsuyu માગ્યું નથી.</string>
     <string name="home_apps_allow_all">બધું ચાલુ કરો</string>
     <string name="home_apps_revoke_all">બધું બંધ કરો</string>
+    <string name="home_apps_pause_all">બધું થોભાવો</string>
+    <string name="home_apps_paused">થોભાવેલ</string>
+    <string name="home_apps_resume">ફરી શરૂ કરો</string>
     <string name="home_apps_allowed">મંજૂર</string>
     <string name="home_apps_wants_access">ઍક્સેસ માગે છે</string>
     <string name="activity_log_title">પ્રવૃત્તિ</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: વિનંતી નકારી</string>
     <string name="log_access_granted">%1$s: ઍક્સેસ મંજૂર</string>
     <string name="log_access_revoked">%1$s: ઍક્સેસ રદ કરી</string>
+    <string name="log_apps_paused">બધી ઍપ થોભાવી</string>
+    <string name="log_apps_resumed">ઍપ ફરી શરૂ કરી</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">ઘટનાઓ નોંધો</string>
     <string name="settings_activity_log_summary">Log ટૅબ માટે શરૂ, બંધ અને ઍક્સેસ</string>

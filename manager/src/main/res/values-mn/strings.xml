@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Одоогоор Tsuyu-г хүссэн апп алга.</string>
     <string name="home_apps_allow_all">Бүгдийг асаах</string>
     <string name="home_apps_revoke_all">Бүгдийг унтраах</string>
+    <string name="home_apps_pause_all">Бүгдийг түр зогсоох</string>
+    <string name="home_apps_paused">Түр зогсоосон</string>
+    <string name="home_apps_resume">Үргэлжлүүлэх</string>
     <string name="home_apps_allowed">Зөвшөөрсөн</string>
     <string name="home_apps_wants_access">Хандалт хүсэж байна</string>
     <string name="activity_log_title">Үйл ажиллагаа</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: хүсэлтээс татгалзсан</string>
     <string name="log_access_granted">%1$s: хандалтыг зөвшөөрсөн</string>
     <string name="log_access_revoked">%1$s: хандалтыг цуцалсан</string>
+    <string name="log_apps_paused">Бүх аппыг түр зогсоосон</string>
+    <string name="log_apps_resumed">Аппуудыг үргэлжлүүлсэн</string>
     <string name="settings_log">Лог</string>
     <string name="settings_activity_log">Үйл явдал бүртгэх</string>
     <string name="settings_activity_log_summary">Лог табын эхлэх, зогсох болон хандалтын бүртгэл</string>

@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Majun app xutz\'onoj chik Tsuyu.</string>
     <string name="home_apps_allow_all">Tayaka\' ronojel</string>
     <string name="home_apps_revoke_all">Tachupu\' ronojel</string>
+    <string name="home_apps_pause_all">Taq\'ata\' ronojel</string>
+    <string name="home_apps_paused">Q\'aton</string>
+    <string name="home_apps_resume">Titikïr chik</string>
     <string name="home_apps_allowed">K\'o b\'ey chike</string>
     <string name="home_apps_wants_access">Nrajo\' nok</string>
     <string name="activity_log_title">B\'anoj</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: man xya\' ta b\'ey chike ri tz\'onoj</string>
     <string name="log_access_granted">%1$s: xya\' b\'ey chi nok</string>
     <string name="log_access_revoked">%1$s: xeleso ri b\'ey chi nok</string>
+    <string name="log_apps_paused">Xeq\'at ronojel ri app</string>
+    <string name="log_apps_resumed">Xetikïr chik ri app</string>
     <string name="settings_log">Tz\'ib\'anïk</string>
     <string name="settings_activity_log">Tatz\'ib\'aj ri b\'anoj</string>
     <string name="settings_activity_log_summary">Ri kirisaj, ri k\'isb\'äl y ri nok richin ri tab Tz\'ib\'anïk</string>

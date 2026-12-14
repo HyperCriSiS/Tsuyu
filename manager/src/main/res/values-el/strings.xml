@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Καμία εφαρμογή δεν έχει ζητήσει ακόμη το Tsuyu.</string>
     <string name="home_apps_allow_all">Ενεργοποίηση όλων</string>
     <string name="home_apps_revoke_all">Απενεργοποίηση όλων</string>
+    <string name="home_apps_pause_all">Παύση όλων</string>
+    <string name="home_apps_paused">Σε παύση</string>
+    <string name="home_apps_resume">Συνέχιση</string>
     <string name="home_apps_allowed">Επιτρέπεται</string>
     <string name="home_apps_wants_access">Ζητά πρόσβαση</string>
     <string name="activity_log_title">Δραστηριότητα</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: το αίτημα απορρίφθηκε</string>
     <string name="log_access_granted">%1$s: η πρόσβαση επιτράπηκε</string>
     <string name="log_access_revoked">%1$s: η πρόσβαση αφαιρέθηκε</string>
+    <string name="log_apps_paused">Όλες οι εφαρμογές σε παύση</string>
+    <string name="log_apps_resumed">Οι εφαρμογές συνεχίστηκαν</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Καταγραφή συμβάντων</string>
     <string name="settings_activity_log_summary">Εκκινήσεις, διακοπές και πρόσβαση για την καρτέλα Log</string>

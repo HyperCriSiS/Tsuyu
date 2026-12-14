@@ -294,6 +294,9 @@
     <string name="home_apps_empty">아직 Tsuyu를 요청한 앱이 없어요.</string>
     <string name="home_apps_allow_all">모두 켜기</string>
     <string name="home_apps_revoke_all">모두 끄기</string>
+    <string name="home_apps_pause_all">모두 일시중지</string>
+    <string name="home_apps_paused">일시중지됨</string>
+    <string name="home_apps_resume">재개</string>
     <string name="home_apps_allowed">허용됨</string>
     <string name="home_apps_wants_access">접근 요청</string>
     <string name="activity_log_title">활동</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: 요청 거부됨</string>
     <string name="log_access_granted">%1$s: 접근 허용됨</string>
     <string name="log_access_revoked">%1$s: 접근 해제됨</string>
+    <string name="log_apps_paused">모든 앱이 일시중지됨</string>
+    <string name="log_apps_resumed">앱이 재개됨</string>
     <string name="settings_log">로그</string>
     <string name="settings_activity_log">이벤트 기록</string>
     <string name="settings_activity_log_summary">로그 탭에 표시할 시작, 중지, 접근 기록</string>

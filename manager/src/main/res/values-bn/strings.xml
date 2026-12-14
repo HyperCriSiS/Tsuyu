@@ -294,6 +294,9 @@
     <string name="home_apps_empty">এখনো কোনো অ্যাপ Tsuyu চায়নি।</string>
     <string name="home_apps_allow_all">সব চালু করুন</string>
     <string name="home_apps_revoke_all">সব বন্ধ করুন</string>
+    <string name="home_apps_pause_all">সব বিরত রাখুন</string>
+    <string name="home_apps_paused">বিরত আছে</string>
+    <string name="home_apps_resume">আবার চালু করুন</string>
     <string name="home_apps_allowed">অনুমোদিত</string>
     <string name="home_apps_wants_access">অ্যাক্সেস চায়</string>
     <string name="activity_log_title">কার্যকলাপ</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: অনুরোধ প্রত্যাখ্যাত</string>
     <string name="log_access_granted">%1$s: অ্যাক্সেস অনুমোদিত</string>
     <string name="log_access_revoked">%1$s: অ্যাক্সেস প্রত্যাহার করা হয়েছে</string>
+    <string name="log_apps_paused">সব অ্যাপ বিরত রাখা হয়েছে</string>
+    <string name="log_apps_resumed">অ্যাপ আবার চালু করা হয়েছে</string>
     <string name="settings_log">লগ</string>
     <string name="settings_activity_log">ঘটনা রেকর্ড করুন</string>
     <string name="settings_activity_log_summary">লগ ট্যাবের জন্য চালু, বন্ধ ও অ্যাক্সেস</string>

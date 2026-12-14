@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Cap aplicació ha sol·licitat Tsuyu encara.</string>
     <string name="home_apps_allow_all">Activa-ho tot</string>
     <string name="home_apps_revoke_all">Desactiva-ho tot</string>
+    <string name="home_apps_pause_all">Posa-ho tot en pausa</string>
+    <string name="home_apps_paused">En pausa</string>
+    <string name="home_apps_resume">Reprèn</string>
     <string name="home_apps_allowed">Permeses</string>
     <string name="home_apps_wants_access">Volen accés</string>
     <string name="activity_log_title">Activitat</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: sol·licitud denegada</string>
     <string name="log_access_granted">%1$s: accés permès</string>
     <string name="log_access_revoked">%1$s: accés retirat</string>
+    <string name="log_apps_paused">Totes les aplicacions en pausa</string>
+    <string name="log_apps_resumed">Aplicacions represes</string>
     <string name="settings_log">Registre</string>
     <string name="settings_activity_log">Registra els esdeveniments</string>
     <string name="settings_activity_log_summary">Inicis, aturades i accessos per a la pestanya Registre</string>

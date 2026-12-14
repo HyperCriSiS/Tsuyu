@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Níor iarr aip ar bith Tsuyu go fóill.</string>
     <string name="home_apps_allow_all">Cas gach ceann air</string>
     <string name="home_apps_revoke_all">Cas gach ceann as</string>
+    <string name="home_apps_pause_all">Cuir gach ceann ar sos</string>
+    <string name="home_apps_paused">Ar sos</string>
+    <string name="home_apps_resume">Lean ar aghaidh</string>
     <string name="home_apps_allowed">Ceadaithe</string>
     <string name="home_apps_wants_access">Ag iarraidh rochtana</string>
     <string name="activity_log_title">Gníomhaíocht</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: iarratas diúltaithe</string>
     <string name="log_access_granted">%1$s: rochtain ceadaithe</string>
     <string name="log_access_revoked">%1$s: rochtain bainte</string>
+    <string name="log_apps_paused">Gach aip ar sos</string>
+    <string name="log_apps_resumed">Aipeanna atosaithe</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Taifead imeachtaí</string>
     <string name="settings_activity_log_summary">Tosuithe, stopanna agus rochtain don chluaisín Log</string>

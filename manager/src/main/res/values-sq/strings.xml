@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Asnjë aplikacion nuk ka kërkuar ende Tsuyu.</string>
     <string name="home_apps_allow_all">Aktivizo të gjitha</string>
     <string name="home_apps_revoke_all">Çaktivizo të gjitha</string>
+    <string name="home_apps_pause_all">Vendos të gjitha në pauzë</string>
+    <string name="home_apps_paused">Në pauzë</string>
+    <string name="home_apps_resume">Vazhdo</string>
     <string name="home_apps_allowed">Të lejuara</string>
     <string name="home_apps_wants_access">Kërkon qasje</string>
     <string name="activity_log_title">Veprimtaria</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: kërkesa u refuzua</string>
     <string name="log_access_granted">%1$s: qasja u lejua</string>
     <string name="log_access_revoked">%1$s: qasja u hoq</string>
+    <string name="log_apps_paused">Të gjitha aplikacionet në pauzë</string>
+    <string name="log_apps_resumed">Aplikacionet vazhduan</string>
     <string name="settings_log">Regjistri</string>
     <string name="settings_activity_log">Regjistro ngjarjet</string>
     <string name="settings_activity_log_summary">Nisjet, ndalimet dhe qasjet për skedën Regjistri</string>

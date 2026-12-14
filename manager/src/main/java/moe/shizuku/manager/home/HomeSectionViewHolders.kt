@@ -259,6 +259,8 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.REQUEST_DENIED -> context.getString(R.string.log_request_denied, e.detail)
                 ActivityLog.Event.ACCESS_GRANTED -> context.getString(R.string.log_access_granted, e.detail)
                 ActivityLog.Event.ACCESS_REVOKED -> context.getString(R.string.log_access_revoked, e.detail)
+                ActivityLog.Event.APPS_PAUSED -> context.getString(R.string.log_apps_paused)
+                ActivityLog.Event.APPS_RESUMED -> context.getString(R.string.log_apps_resumed)
             }
             val mark = when (e.event) {
                 ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED,

@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Nog geen app heeft Tsuyu aangevraagd.</string>
     <string name="home_apps_allow_all">Alles inschakelen</string>
     <string name="home_apps_revoke_all">Alles uitschakelen</string>
+    <string name="home_apps_pause_all">Alles pauzeren</string>
+    <string name="home_apps_paused">Gepauzeerd</string>
+    <string name="home_apps_resume">Hervatten</string>
     <string name="home_apps_allowed">Toegestaan</string>
     <string name="home_apps_wants_access">Wil toegang</string>
     <string name="activity_log_title">Activiteit</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: verzoek geweigerd</string>
     <string name="log_access_granted">%1$s: toegang toegestaan</string>
     <string name="log_access_revoked">%1$s: toegang ingetrokken</string>
+    <string name="log_apps_paused">Alle apps gepauzeerd</string>
+    <string name="log_apps_resumed">Apps hervat</string>
     <string name="settings_log">Log</string>
     <string name="settings_activity_log">Gebeurtenissen vastleggen</string>
     <string name="settings_activity_log_summary">Starts, stops en toegang voor het tabblad Log</string>

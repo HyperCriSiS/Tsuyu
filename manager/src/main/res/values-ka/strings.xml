@@ -294,6 +294,9 @@
     <string name="home_apps_empty">ჯერ არც ერთ აპს არ უთხოვია Tsuyu.</string>
     <string name="home_apps_allow_all">ყველას ჩართვა</string>
     <string name="home_apps_revoke_all">ყველას გამორთვა</string>
+    <string name="home_apps_pause_all">ყველას შეჩერება</string>
+    <string name="home_apps_paused">შეჩერებულია</string>
+    <string name="home_apps_resume">გაგრძელება</string>
     <string name="home_apps_allowed">დაშვებული</string>
     <string name="home_apps_wants_access">ითხოვს წვდომას</string>
     <string name="activity_log_title">აქტივობა</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: მოთხოვნა უარყოფილია</string>
     <string name="log_access_granted">%1$s: წვდომა დაშვებულია</string>
     <string name="log_access_revoked">%1$s: წვდომა გაუქმებულია</string>
+    <string name="log_apps_paused">ყველა აპი შეჩერებულია</string>
+    <string name="log_apps_resumed">აპები გაგრძელდა</string>
     <string name="settings_log">ჟურნალი</string>
     <string name="settings_activity_log">მოვლენების ჩაწერა</string>
     <string name="settings_activity_log_summary">გაშვებები, გაჩერებები და წვდომა ჟურნალის ჩანართისთვის</string>

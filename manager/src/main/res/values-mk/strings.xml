@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Ниедна апликација сè уште не го побарала Tsuyu.</string>
     <string name="home_apps_allow_all">Вклучи ги сите</string>
     <string name="home_apps_revoke_all">Исклучи ги сите</string>
+    <string name="home_apps_pause_all">Паузирај ги сите</string>
+    <string name="home_apps_paused">Паузирано</string>
+    <string name="home_apps_resume">Продолжи</string>
     <string name="home_apps_allowed">Дозволени</string>
     <string name="home_apps_wants_access">Бара пристап</string>
     <string name="activity_log_title">Активност</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: барањето е одбиено</string>
     <string name="log_access_granted">%1$s: пристапот е дозволен</string>
     <string name="log_access_revoked">%1$s: пристапот е отстранет</string>
+    <string name="log_apps_paused">Сите апликации се паузирани</string>
+    <string name="log_apps_resumed">Апликациите продолжија</string>
     <string name="settings_log">Лог</string>
     <string name="settings_activity_log">Евидентирај настани</string>
     <string name="settings_activity_log_summary">Стартувања, запирања и пристап за картичката Лог</string>

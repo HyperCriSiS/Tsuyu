@@ -294,6 +294,9 @@
     <string name="home_apps_empty">Inda nenguna aplicación pidió Tsuyu.</string>
     <string name="home_apps_allow_all">Activar too</string>
     <string name="home_apps_revoke_all">Desactivar too</string>
+    <string name="home_apps_pause_all">Posar too</string>
+    <string name="home_apps_paused">En posa</string>
+    <string name="home_apps_resume">Siguir</string>
     <string name="home_apps_allowed">Permitíes</string>
     <string name="home_apps_wants_access">Quier accesu</string>
     <string name="activity_log_title">Actividá</string>
@@ -306,6 +309,8 @@
     <string name="log_request_denied">%1$s: solicitú refugada</string>
     <string name="log_access_granted">%1$s: accesu permitíu</string>
     <string name="log_access_revoked">%1$s: accesu quitáu</string>
+    <string name="log_apps_paused">Toles aplicaciones en posa</string>
+    <string name="log_apps_resumed">Aplicaciones reanudaes</string>
     <string name="settings_log">Rexistru</string>
     <string name="settings_activity_log">Rexistrar eventos</string>
     <string name="settings_activity_log_summary">Anicios, paraes y accesos pa la llingüeta Rexistru</string>
