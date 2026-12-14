@@ -38,6 +38,15 @@ object ShizukuReceiverStarter {
         STOPPED
     }
 
+    // Whether start() can bring the server up without the app in the foreground.
+    fun canStartInBackground(context: Context): Boolean = when (ShizukuSettings.getLastLaunchMode()) {
+        LaunchMethod.ROOT -> true
+        LaunchMethod.ADB ->
+            context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED &&
+                (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
+        else -> false
+    }
+
     fun start(context: Context, forceStart: Boolean = false) {
         if ((UserHandleCompat.myUserId() > 0 || ShizukuStateMachine.isRunning()) && !forceStart) return
 
