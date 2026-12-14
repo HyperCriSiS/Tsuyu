@@ -82,8 +82,10 @@ public class ShizukuConfigManager extends ConfigManager {
             }
 
             try {
-                // The umask of the starting shell decides the default mode.
+                // The umask of the starting shell decides the default mode. A root server hands the file
+                // to shell, so a later adb start can still read the grants.
                 Os.fchmod(stream.getFD(), 0600);
+                if (Os.getuid() == 0) Os.fchown(stream.getFD(), 2000, 2000);
                 String json = GSON_OUT.toJson(config);
                 stream.write(json.getBytes());
 
@@ -100,7 +102,10 @@ public class ShizukuConfigManager extends ConfigManager {
 
         @Override
         public void run() {
-            write(config);
+            // Binder threads change config while it is serialized here.
+            synchronized (ShizukuConfigManager.this) {
+                write(config);
+            }
         }
     };
 
