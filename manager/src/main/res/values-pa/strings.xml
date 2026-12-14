@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">4 ਘੰਟੇ ਬਾਅਦ</string>
     <string name="log_idle_stop">ਵਿਹਲਾ ਰਹਿਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋਇਆ</string>
     <string name="settings_remind_after_boot">ਰੀਬੂਟ ਤੋਂ ਬਾਅਦ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਯਾਦ ਕਰਵਾਓ</string>
+    <string name="settings_remind_after_boot_summary_boot">“ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ” ਸਮੱਸਿਆਵਾਂ ਬਾਰੇ ਆਪ ਦੱਸਦਾ ਹੈ</string>
+    <string name="notification_service_start_open_app">ਸ਼ੁਰੂ ਕਰਨ ਲਈ Tsuyu ਖੋਲ੍ਹੋ</string>
     <string name="home_automation_allow_intents">ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਕਰਨ ਵਾਲੇ Intents ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="settings_tcp_mode">TCP ਮੋਡ</string>
     <string name="settings_tcp_mode_summary">"Tsuyu ਨੂੰ Wi-Fi ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਸ਼ੁਰੂ ਹੋਣ ਦਿੰਦਾ ਹੈ। (ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ Tsuyu ਇੱਕ ਵਾਰ ਚੱਲਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।)"</string>

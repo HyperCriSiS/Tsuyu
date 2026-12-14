@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">Pas 4 orësh</string>
     <string name="log_idle_stop">U ndal pas një periudhe pa aktivitet</string>
     <string name="settings_remind_after_boot">Më kujto ta nis pas rindezjes</string>
+    <string name="settings_remind_after_boot_summary_boot">“Nise gjatë ndezjes” i raporton vetë problemet</string>
+    <string name="notification_service_start_open_app">Hap Tsuyu për ta nisur</string>
     <string name="home_automation_allow_intents">Lejo intentet e nisjes dhe ndalimit</string>
     <string name="settings_tcp_mode">Modaliteti TCP</string>
     <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.)"</string>

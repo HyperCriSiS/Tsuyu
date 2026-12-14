@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">Pó 4 góźinach</string>
     <string name="log_idle_stop">Pó njeaktiwnosći zastajony</string>
     <string name="settings_remind_after_boot">Pó nowem startowanju na zachopjenje dopomnjeś</string>
+    <string name="settings_remind_after_boot_summary_boot">„Pśi startowanju systema zachopiś“ problemy sam k wěsći dawa</string>
+    <string name="notification_service_start_open_app">Wócyńśo Tsuyu, aby jen startował</string>
     <string name="home_automation_allow_intents">Intenty za zachopjenje a zastajenje dowóliś</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Zmóžnijo Tsuyu bźez Wi-Fi znowa zachopiś. (Tsuyu musy wót startowanja rěda jaden raz běžaś.)"</string>

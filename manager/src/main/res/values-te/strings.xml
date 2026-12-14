@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">4 గంటల తర్వాత</string>
     <string name="log_idle_stop">నిష్క్రియంగా ఉన్న తర్వాత ఆగింది</string>
     <string name="settings_remind_after_boot">రీబూట్ తర్వాత ప్రారంభించమని గుర్తు చేయి</string>
+    <string name="settings_remind_after_boot_summary_boot">“బూట్ అయినప్పుడు ప్రారంభించు” సమస్యలను స్వయంగా తెలియజేస్తుంది</string>
+    <string name="notification_service_start_open_app">ప్రారంభించడానికి Tsuyuను తెరవండి</string>
     <string name="home_automation_allow_intents">ప్రారంభించే, ఆపే intentలను అనుమతించు</string>
     <string name="settings_tcp_mode">TCP మోడ్</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi లేకుండా Tsuyu మళ్లీ ప్రారంభం కావడానికి వీలు కల్పిస్తుంది. (పరికరం ప్రారంభమైనప్పటి నుండి Tsuyu ఒకసారి రన్ అయి ఉండాలి.)"</string>

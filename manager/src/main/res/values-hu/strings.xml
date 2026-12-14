@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">4 óra után</string>
     <string name="log_idle_stop">Tétlenség után leállt</string>
     <string name="settings_remind_after_boot">Emlékeztetés az indításra újraindítás után</string>
+    <string name="settings_remind_after_boot_summary_boot">Az „Indítás rendszerindításkor” maga jelzi a problémákat</string>
+    <string name="notification_service_start_open_app">Az indításhoz nyissa meg a Tsuyu alkalmazást</string>
     <string name="home_automation_allow_intents">Indító és leállító intentek engedélyezése</string>
     <string name="settings_tcp_mode">TCP-mód</string>
     <string name="settings_tcp_mode_summary">"Lehetővé teszi a Tsuyu újraindítását Wi-Fi nélkül. (A Tsuyu-nak az eszköz indítása óta egyszer futnia kellett.)"</string>

@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">بعد 4 ساعات</string>
     <string name="log_idle_stop">توقف بعد فترة من عدم النشاط</string>
     <string name="settings_remind_after_boot">تذكيري بالتشغيل بعد إعادة تشغيل الجهاز</string>
+    <string name="settings_remind_after_boot_summary_boot">«التشغيل عند بدء النظام» يبلّغ عن المشكلات بنفسه</string>
+    <string name="notification_service_start_open_app">افتح Tsuyu لتشغيله</string>
     <string name="home_automation_allow_intents">السماح بـ Intents التشغيل والإيقاف</string>
     <string name="settings_tcp_mode">وضع TCP</string>
     <string name="settings_tcp_mode_summary">"يتيح لتطبيق Tsuyu إعادة التشغيل بدون Wi-Fi. (يجب أن يكون Tsuyu قد عمل مرة واحدة منذ بدء تشغيل الجهاز.)"</string>

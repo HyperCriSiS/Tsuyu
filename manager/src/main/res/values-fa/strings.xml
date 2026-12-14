@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">پس از ۴ ساعت</string>
     <string name="log_idle_stop">پس از بی‌کاری متوقف شد</string>
     <string name="settings_remind_after_boot">یادآوری شروع پس از راه‌اندازی مجدد</string>
+    <string name="settings_remind_after_boot_summary_boot">«شروع هنگام راه‌اندازی» خودش مشکلات را گزارش می‌کند</string>
+    <string name="notification_service_start_open_app">برای شروع، Tsuyu را باز کنید</string>
     <string name="home_automation_allow_intents">اجازه به intentهای شروع و توقف</string>
     <string name="settings_tcp_mode">حالت TCP</string>
     <string name="settings_tcp_mode_summary">"به Tsuyu اجازه می‌دهد بدون Wi-Fi دوباره شروع شود. (Tsuyu باید از زمان روشن شدن دستگاه یک بار اجرا شده باشد.)"</string>

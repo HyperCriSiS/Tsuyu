@@ -9,7 +9,7 @@ import moe.shizuku.manager.ShizukuSettings
 class BootReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
-        // With start on boot, the reminder follows only when that start fails.
+        // Start on boot reports its own problems.
         if (!ShizukuSettings.getStartOnBoot(context)) ShizukuReceiverStarter.remind(context)
     }
 }

@@ -50,7 +50,8 @@ class ShizukuApplication : Application() {
         ShizukuSettings.migrateAutomationIntents(context)
         // The setting travels with a backup, the component state does not.
         context.packageManager.setComponentEnabled(
-            ComponentName(context, BootReminderReceiver::class.java), ShizukuSettings.getRemindAfterBoot()
+            ComponentName(context, BootReminderReceiver::class.java),
+            ShizukuSettings.getRemindAfterBoot() && !ShizukuSettings.getStartOnBoot(context)
         )
         runCatching { ActivityLog.onAppStart(context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "") }
         LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()

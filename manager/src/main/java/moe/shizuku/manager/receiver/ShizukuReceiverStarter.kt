@@ -70,7 +70,7 @@ object ShizukuReceiverStarter {
                     showPermissionErrorNotification(context)
                 }
         } else {
-            BootLog.add(BootLog.Event.FAILED, "background start not supported")
+            bootFailed(context, "background start not supported", root = false)
             Log.w(AppConstants.TAG, "Background start not supported")
         }
     }
@@ -160,9 +160,40 @@ object ShizukuReceiverStarter {
         nm.notify(NOTIFICATION_ID, buildNotification(context, msg, prepareOnly))
     }
 
+    /**
+     * A boot start that ends without a worker to retry it says so. "Attempt now" repeats a root start;
+     * without root only the app itself can start the server, so it opens the app.
+     */
+    private fun bootFailed(context: Context, detail: String, root: Boolean) {
+        if (!BootLog.add(BootLog.Event.FAILED, detail)) return
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
+        )
+        val open = PendingIntent.getActivity(
+            context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE
+        )
+        val attempt = if (!root) open else PendingIntent.getBroadcast(
+            context, 0, Intent(context, NotifAttemptReceiver::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val msg = context.getString(if (root) R.string.notification_service_start_no_root else R.string.notification_service_start_open_app)
+        nm.notify(
+            NOTIFICATION_ID,
+            NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_system_icon)
+                .setContentTitle(context.getString(R.string.notification_service_start_failed))
+                .setContentText(msg)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(msg))
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .addAction(R.drawable.ic_server_restart, context.getString(R.string.wadb_notification_attempt_now), attempt)
+                .build()
+        )
+    }
+
     private fun rootStart(context: Context) {
         if (!Shell.getShell().isRoot) {
-            BootLog.add(BootLog.Event.FAILED, "no root")
+            bootFailed(context, "no root", root = true)
             //NotificationHelper.notify(context, AppConstants.NOTIFICATION_ID_STATUS, AppConstants.NOTIFICATION_CHANNEL_STATUS, R.string.notification_service_start_no_root)
             Shell.getCachedShell()?.close()
             return
@@ -173,8 +204,9 @@ object ShizukuReceiverStarter {
             val result = Shell.cmd(Starter.internalCommand).exec()
             if (!result.isSuccess) throw IllegalStateException(result.err.joinToString(" ").ifEmpty { "su exit ${result.code}" })
             BootLog.add(BootLog.Event.STARTED, "root")
+            (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
         } catch (e: Exception) {
-            BootLog.add(BootLog.Event.FAILED, e.message ?: e.javaClass.simpleName)
+            bootFailed(context, e.message ?: e.javaClass.simpleName, root = true)
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
             ShizukuStateMachine.update()
         }

@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">Na 4 uur</string>
     <string name="log_idle_stop">Gestopt na inactiviteit</string>
     <string name="settings_remind_after_boot">Herinneren aan starten na opnieuw opstarten</string>
+    <string name="settings_remind_after_boot_summary_boot">“Starten bij opstarten” meldt problemen zelf</string>
+    <string name="notification_service_start_open_app">Open Tsuyu om het te starten</string>
     <string name="home_automation_allow_intents">Intents voor starten en stoppen toestaan</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Hiermee kan Tsuyu zonder wifi opnieuw starten. (Tsuyu moet sinds het opstarten van het apparaat één keer zijn gestart.)"</string>

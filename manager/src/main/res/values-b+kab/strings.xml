@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">Deffir 4 n yisragen</string>
     <string name="log_idle_stop">Yeḥbes deffir war armud</string>
     <string name="settings_remind_after_boot">Smekti-yi-d ad bduɣ deffir wallus n usenker</string>
+    <string name="settings_remind_after_boot_summary_boot">«Bdu deg uselkem» yettbeggin-d uguren s yiman-is</string>
+    <string name="notification_service_start_open_app">Ldi Tsuyu akken ad t-tsenkreḍ</string>
     <string name="home_automation_allow_intents">Sireg intents n usenker d uḥbas</string>
     <string name="settings_tcp_mode">Askar TCP</string>
     <string name="settings_tcp_mode_summary">"Yettaǧǧa Tsuyu ad yales aseddu war Wi-Fi. (Tsuyu ilaq ad yeddu yiwet n tikkelt seld ma yebda yibenk.)"</string>

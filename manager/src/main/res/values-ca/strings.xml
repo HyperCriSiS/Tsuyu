@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">Després de 4 hores</string>
     <string name="log_idle_stop">Aturat després d\'un període d\'inactivitat</string>
     <string name="settings_remind_after_boot">Recorda\'m que l\'iniciï després de reiniciar</string>
+    <string name="settings_remind_after_boot_summary_boot">«Inicia en arrencar» ja informa dels problemes</string>
+    <string name="notification_service_start_open_app">Obre Tsuyu per iniciar-lo</string>
     <string name="home_automation_allow_intents">Permet els intents d\'inici i aturada</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Permet que Tsuyu es reiniciï sense Wi-Fi. (Tsuyu s\'ha d\'haver executat una vegada des que ha arrencat el dispositiu.)"</string>

@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">৪ ঘণ্টা পরে</string>
     <string name="log_idle_stop">নিষ্ক্রিয় থাকার পরে বন্ধ হয়েছে</string>
     <string name="settings_remind_after_boot">রিবুটের পরে চালু করার কথা মনে করিয়ে দিন</string>
+    <string name="settings_remind_after_boot_summary_boot">“বুটের সময় চালু করুন” নিজেই সমস্যার কথা জানায়</string>
+    <string name="notification_service_start_open_app">চালু করতে Tsuyu খুলুন</string>
     <string name="home_automation_allow_intents">চালু ও বন্ধ করার Intent-এর অনুমতি দিন</string>
     <string name="settings_tcp_mode">TCP মোড</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi ছাড়াই Tsuyu আবার চালু হতে দেয়। (ডিভাইস চালু হওয়ার পর Tsuyu অন্তত একবার চলে থাকতে হবে।)"</string>

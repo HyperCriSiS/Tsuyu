@@ -135,6 +135,8 @@
     <string name="idle_stop_4h">אחרי 4 שעות</string>
     <string name="log_idle_stop">נעצר לאחר חוסר פעילות</string>
     <string name="settings_remind_after_boot">תזכורת להפעלה לאחר אתחול</string>
+    <string name="settings_remind_after_boot_summary_boot">„הפעלה באתחול” מדווחת על בעיות בעצמה</string>
+    <string name="notification_service_start_open_app">יש לפתוח את Tsuyu כדי להפעיל אותו</string>
     <string name="home_automation_allow_intents">אישור Intents להפעלה ולעצירה</string>
     <string name="settings_tcp_mode">מצב TCP</string>
     <string name="settings_tcp_mode_summary">"מאפשר ל-Tsuyu לפעול מחדש בלי Wi-Fi. (Tsuyu צריך לפעול פעם אחת מאז הפעלת המכשיר.)"</string>
