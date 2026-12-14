@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">استفاده از رنگ‌های سیستم</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">راه‌اندازی مجدد خودکار Tsuyu در صورت از کار افتادن</string>
+    <string name="settings_restart_after_update">راه‌اندازی مجدد سرویس پس از به‌روزرسانی‌ها</string>
+    <string name="settings_restart_after_update_summary">راه‌اندازی مجدد Tsuyu پس از به‌روزرسانی برنامه، اگر در حال اجرا بود</string>
     <string name="settings_tcp_mode">حالت TCP</string>
     <string name="settings_tcp_mode_summary">"به Tsuyu اجازه می‌دهد بدون Wi-Fi دوباره شروع شود. (Tsuyu باید از زمان روشن شدن دستگاه یک بار اجرا شده باشد.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port بلافاصله بسته می‌شود. برای روشن کردن دوباره حالت TCP به Wi-Fi نیاز است. ادامه می‌دهید؟"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">با اشکال‌زدایی بی‌سیم جفت شد</string>
     <string name="log_pairing_failed">جفت‌سازی ناموفق بود: %1$s</string>
     <string name="log_app_updated">Tsuyu به %1$s به‌روزرسانی شد</string>
+    <string name="log_update_restart">راه‌اندازی مجدد Tsuyu پس از به‌روزرسانی</string>
     <string name="boot_log_boot">دستگاه روشن شد</string>
     <string name="boot_log_attempt">شروع هنگام راه‌اندازی: تلاش %1$s</string>
     <string name="boot_log_waiting_wifi">شروع هنگام راه‌اندازی: در انتظار Wi-Fi</string>

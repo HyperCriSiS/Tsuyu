@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Systemowe barby wužiwać</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu po spadnjenju awtomatisce znowa startować</string>
+    <string name="settings_restart_after_update">Słužbu po aktualizacijach znowa startować</string>
+    <string name="settings_restart_after_update_summary">Tsuyu po aktualizaciji nałoženja znowa startować, jeli je běžał</string>
     <string name="settings_tcp_mode">Modus TCP</string>
     <string name="settings_tcp_mode_summary">"Dowola Tsuyu bjez WLAN znowa startować. (Tsuyu dyrbi so wot startowanja grata jónu běžało měć.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP so hnydom začinja. Zo byšće modus TCP znowa zapinył, trjebaće WLAN. Pokročować?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Z bjezdrótnym debugowanjom zwjazany</string>
     <string name="log_pairing_failed">Zwjazanje je so njeporadźiło: %1$s</string>
     <string name="log_app_updated">Tsuyu na %1$s aktualizowane</string>
+    <string name="log_update_restart">Tsuyu so po aktualizaciji znowa startuje</string>
     <string name="boot_log_boot">Grat je so startował</string>
     <string name="boot_log_attempt">Startowanje při startowanju grata: pospyt %1$s</string>
     <string name="boot_log_waiting_wifi">Startowanje při startowanju grata: čaka so na WLAN</string>

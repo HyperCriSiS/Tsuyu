@@ -227,6 +227,14 @@
         </receiver>
 
         <receiver
+            android:name=".receiver.PackageReplacedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".receiver.ManualStartReceiver"
             android:enabled="true"
             android:exported="true">

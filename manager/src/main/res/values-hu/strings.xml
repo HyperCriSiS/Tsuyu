@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Rendszerszínek használata</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">A Tsuyu automatikus újraindítása összeomlás után</string>
+    <string name="settings_restart_after_update">Szolgáltatás újraindítása frissítések után</string>
+    <string name="settings_restart_after_update_summary">A Tsuyu újraindítása alkalmazásfrissítés után, ha futott</string>
     <string name="settings_tcp_mode">TCP-mód</string>
     <string name="settings_tcp_mode_summary">"Lehetővé teszi a Tsuyu újraindítását Wi-Fi nélkül. (A Tsuyu-nak az eszköz indítása óta egyszer futnia kellett.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP-port azonnal lezárul. A TCP-mód újbóli bekapcsolásához Wi-Fi kell. Folytatja?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Párosítva a vezeték nélküli hibakereséssel</string>
     <string name="log_pairing_failed">A párosítás sikertelen: %1$s</string>
     <string name="log_app_updated">A Tsuyu frissítve erre: %1$s</string>
+    <string name="log_update_restart">A Tsuyu újraindítása frissítés után</string>
     <string name="boot_log_boot">Az eszköz elindult</string>
     <string name="boot_log_attempt">Indítás rendszerindításkor: %1$s. próbálkozás</string>
     <string name="boot_log_waiting_wifi">Indítás rendszerindításkor: várakozás a Wi-Fi-re</string>

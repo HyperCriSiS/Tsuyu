@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">სისტემის ფერების გამოყენება</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu-ს ავტომატურად გადატვირთვა გაუმართაობისას</string>
+    <string name="settings_restart_after_update">სერვისის გადატვირთვა განახლებების შემდეგ</string>
+    <string name="settings_restart_after_update_summary">Tsuyu-ს გადატვირთვა აპის განახლების შემდეგ, თუ გაშვებული იყო</string>
     <string name="settings_tcp_mode">TCP რეჟიმი</string>
     <string name="settings_tcp_mode_summary">"Tsuyu-ს საშუალებას აძლევს, Wi-Fi-ის გარეშე გადაიტვირთოს. (მოწყობილობის ჩართვის შემდეგ Tsuyu ერთხელ მაინც უნდა ყოფილიყო გაშვებული.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP პორტი დაუყოვნებლივ დაიხურება. TCP რეჟიმის ხელახლა ჩასართავად Wi-Fi გჭირდებათ. გაგრძელდეს?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">დაწყვილდა უსადენო გამართვასთან</string>
     <string name="log_pairing_failed">დაწყვილება ვერ მოხერხდა: %1$s</string>
     <string name="log_app_updated">Tsuyu განახლდა ვერსიამდე %1$s</string>
+    <string name="log_update_restart">Tsuyu-ს გადატვირთვა განახლების შემდეგ</string>
     <string name="boot_log_boot">მოწყობილობა ჩაირთო</string>
     <string name="boot_log_attempt">გაშვება ჩატვირთვისას: მცდელობა %1$s</string>
     <string name="boot_log_waiting_wifi">გაშვება ჩატვირთვისას: Wi-Fi-ის მოლოდინი</string>

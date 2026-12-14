@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">استخدام ألوان النظام</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">إعادة تشغيل Tsuyu تلقائيًا عند تعطّله</string>
+    <string name="settings_restart_after_update">إعادة تشغيل الخدمة بعد التحديثات</string>
+    <string name="settings_restart_after_update_summary">إعادة تشغيل Tsuyu بعد تحديث التطبيق إذا كان يعمل</string>
     <string name="settings_tcp_mode">وضع TCP</string>
     <string name="settings_tcp_mode_summary">"يتيح لتطبيق Tsuyu إعادة التشغيل بدون Wi-Fi. (يجب أن يكون Tsuyu قد عمل مرة واحدة منذ بدء تشغيل الجهاز.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"يتم إغلاق منفذ TCP فورًا. يتطلب تفعيل وضع TCP مرة أخرى اتصالًا بشبكة Wi-Fi. هل تريد المتابعة؟"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">تم الإقران عبر التصحيح اللاسلكي</string>
     <string name="log_pairing_failed">تعذّر الإقران: %1$s</string>
     <string name="log_app_updated">تم تحديث Tsuyu إلى %1$s</string>
+    <string name="log_update_restart">إعادة تشغيل Tsuyu بعد التحديث</string>
     <string name="boot_log_boot">تم بدء تشغيل الجهاز</string>
     <string name="boot_log_attempt">التشغيل عند بدء النظام: المحاولة %1$s</string>
     <string name="boot_log_waiting_wifi">التشغيل عند بدء النظام: في انتظار Wi-Fi</string>

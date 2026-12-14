@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">سسٹم کے رنگ استعمال کریں</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">کریش ہونے پر Tsuyu کو خود بخود دوبارہ شروع کریں</string>
+    <string name="settings_restart_after_update">اپ ڈیٹس کے بعد سروس دوبارہ شروع کریں</string>
+    <string name="settings_restart_after_update_summary">اگر Tsuyu چل رہا تھا تو ایپ اپ ڈیٹ کے بعد اسے دوبارہ شروع کریں</string>
     <string name="settings_tcp_mode">TCP موڈ</string>
     <string name="settings_tcp_mode_summary">"Tsuyu کو Wi-Fi کے بغیر دوبارہ شروع ہونے دیتا ہے۔ (ڈیوائس شروع ہونے کے بعد Tsuyu کا ایک بار چلا ہونا ضروری ہے۔)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP پورٹ فوراً بند ہو جائے گی۔ TCP موڈ دوبارہ آن کرنے کے لیے Wi-Fi درکار ہوگا۔ جاری رکھیں؟"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">وائرلیس ڈیبگنگ کے ساتھ جوڑی بن گئی</string>
     <string name="log_pairing_failed">جوڑی بنانا ناکام: %1$s</string>
     <string name="log_app_updated">Tsuyu %1$s پر اپ ڈیٹ ہو گیا</string>
+    <string name="log_update_restart">اپ ڈیٹ کے بعد Tsuyu دوبارہ شروع ہو رہا ہے</string>
     <string name="boot_log_boot">ڈیوائس شروع ہوئی</string>
     <string name="boot_log_attempt">بوٹ پر آغاز: کوشش %1$s</string>
     <string name="boot_log_waiting_wifi">بوٹ پر آغاز: Wi-Fi کا انتظار ہے</string>

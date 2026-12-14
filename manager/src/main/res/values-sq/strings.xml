@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Përdor ngjyrat e sistemit</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Rinise automatikisht Tsuyu nëse ndërpritet</string>
+    <string name="settings_restart_after_update">Rinise shërbimin pas përditësimeve</string>
+    <string name="settings_restart_after_update_summary">Rinise Tsuyu pas një përditësimi të aplikacionit nëse ishte në punë</string>
     <string name="settings_tcp_mode">Modaliteti TCP</string>
     <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Porta TCP mbyllet menjëherë. Për ta aktivizuar përsëri modalitetin TCP nevojitet Wi-Fi. Të vazhdohet?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">U çiftua me korrigjimin me valë</string>
     <string name="log_pairing_failed">Çiftimi dështoi: %1$s</string>
     <string name="log_app_updated">Tsuyu u përditësua në %1$s</string>
+    <string name="log_update_restart">Tsuyu po riniset pas përditësimit</string>
     <string name="boot_log_boot">Pajisja u ndez</string>
     <string name="boot_log_attempt">Nisja gjatë ndezjes: përpjekja %1$s</string>
     <string name="boot_log_waiting_wifi">Nisja gjatë ndezjes: po pritet për Wi-Fi</string>

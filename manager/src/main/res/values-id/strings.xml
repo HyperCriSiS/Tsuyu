@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Gunakan warna sistem</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Mulai ulang Tsuyu otomatis jika mengalami crash</string>
+    <string name="settings_restart_after_update">Mulai ulang layanan setelah pembaruan</string>
+    <string name="settings_restart_after_update_summary">Mulai ulang Tsuyu setelah pembaruan aplikasi jika sedang berjalan</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Memungkinkan Tsuyu dimulai ulang tanpa Wi-Fi. (Tsuyu harus sudah berjalan sekali sejak perangkat dihidupkan.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP langsung ditutup. Mengaktifkan mode TCP lagi memerlukan Wi-Fi. Lanjutkan?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Tersambung dengan Proses debug nirkabel</string>
     <string name="log_pairing_failed">Penyambungan gagal: %1$s</string>
     <string name="log_app_updated">Tsuyu diperbarui ke %1$s</string>
+    <string name="log_update_restart">Memulai ulang Tsuyu setelah pembaruan</string>
     <string name="boot_log_boot">Perangkat dihidupkan</string>
     <string name="boot_log_attempt">Mulai saat perangkat dihidupkan: percobaan %1$s</string>
     <string name="boot_log_waiting_wifi">Mulai saat perangkat dihidupkan: menunggu Wi-Fi</string>

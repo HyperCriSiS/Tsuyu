@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Käytä järjestelmän värejä</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se kaatuu</string>
+    <string name="settings_restart_after_update">Käynnistä palvelu uudelleen päivitysten jälkeen</string>
+    <string name="settings_restart_after_update_summary">Käynnistä Tsuyu uudelleen sovelluspäivityksen jälkeen, jos se oli käynnissä</string>
     <string name="settings_tcp_mode">TCP-tila</string>
     <string name="settings_tcp_mode_summary">"Sallii Tsuyun uudelleenkäynnistyksen ilman Wi-Fiä. (Tsuyun on pitänyt olla käynnissä kerran laitteen käynnistymisen jälkeen.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan heti. TCP-tilan ottaminen uudelleen käyttöön vaatii Wi-Fin. Jatketaanko?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Laitepari muodostettu langattoman vianetsinnän kanssa</string>
     <string name="log_pairing_failed">Laiteparin muodostus epäonnistui: %1$s</string>
     <string name="log_app_updated">Tsuyu päivitettiin versioon %1$s</string>
+    <string name="log_update_restart">Käynnistetään Tsuyu uudelleen päivityksen jälkeen</string>
     <string name="boot_log_boot">Laite käynnistyi</string>
     <string name="boot_log_attempt">Käynnistys laitteen käynnistyessä: yritys %1$s</string>
     <string name="boot_log_waiting_wifi">Käynnistys laitteen käynnistyessä: odotetaan Wi-Fiä</string>

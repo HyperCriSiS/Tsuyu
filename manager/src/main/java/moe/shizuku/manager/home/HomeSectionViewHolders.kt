@@ -250,6 +250,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.PAIRED -> context.getString(R.string.log_paired)
                 ActivityLog.Event.PAIRING_FAILED -> context.getString(R.string.log_pairing_failed, e.detail)
                 ActivityLog.Event.APP_UPDATED -> context.getString(R.string.log_app_updated, e.detail)
+                ActivityLog.Event.UPDATE_RESTART -> context.getString(R.string.log_update_restart)
                 ActivityLog.Event.UPDATE_FOUND -> context.getString(R.string.log_update_found, e.detail)
                 ActivityLog.Event.UPDATE_FAILED -> context.getString(R.string.log_update_failed, e.detail)
                 ActivityLog.Event.SERVICE_STOPPED -> context.getString(R.string.log_service_stopped)

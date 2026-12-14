@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">システムの色を使用</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu がクラッシュしたとき、自動的に再起動します</string>
+    <string name="settings_restart_after_update">アップデート後にサービスを再起動</string>
+    <string name="settings_restart_after_update_summary">Tsuyu が実行中だった場合、アプリのアップデート後に再起動します</string>
     <string name="settings_tcp_mode">TCP モード</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi なしで Tsuyu を再起動できるようにします。(デバイスの起動後に、Tsuyu を一度実行しておく必要があります。)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP ポートはすぐに閉じられます。TCP モードをもう一度オンにするには Wi-Fi が必要です。続行しますか？"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">ワイヤレス デバッグとペア設定しました</string>
     <string name="log_pairing_failed">ペア設定に失敗しました: %1$s</string>
     <string name="log_app_updated">Tsuyu を %1$s に更新しました</string>
+    <string name="log_update_restart">アップデート後に Tsuyu を再起動しています</string>
     <string name="boot_log_boot">デバイスが起動しました</string>
     <string name="boot_log_attempt">起動時の開始: %1$s 回目の試行</string>
     <string name="boot_log_waiting_wifi">起動時の開始: Wi-Fi を待っています</string>

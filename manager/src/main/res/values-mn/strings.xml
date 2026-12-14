@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Системийн өнгө ашиглах</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu гэнэт зогсвол автоматаар дахин эхлүүлэх</string>
+    <string name="settings_restart_after_update">Шинэчлэлтийн дараа үйлчилгээг дахин эхлүүлэх</string>
+    <string name="settings_restart_after_update_summary">Tsuyu ажиллаж байсан бол апп шинэчлэгдсэний дараа дахин эхлүүлэх</string>
     <string name="settings_tcp_mode">TCP горим</string>
     <string name="settings_tcp_mode_summary">"Tsuyu-г Wi-Fi-гүйгээр дахин эхлүүлэх боломж олгоно. (Төхөөрөмж асснаас хойш Tsuyu нэг удаа ажилласан байх ёстой.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP порт нэн даруй хаагдана. TCP горимыг дахин асаахад Wi-Fi хэрэгтэй. Үргэлжлүүлэх үү?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Утасгүй дебагтай хослууллаа</string>
     <string name="log_pairing_failed">Хослуулалт амжилтгүй боллоо: %1$s</string>
     <string name="log_app_updated">Tsuyu %1$s хувилбар руу шинэчлэгдлээ</string>
+    <string name="log_update_restart">Шинэчлэлтийн дараа Tsuyu-г дахин эхлүүлж байна</string>
     <string name="boot_log_boot">Төхөөрөмж асав</string>
     <string name="boot_log_attempt">Асахад эхлүүлэх: %1$s-р оролдлого</string>
     <string name="boot_log_waiting_wifi">Асахад эхлүүлэх: Wi-Fi хүлээж байна</string>

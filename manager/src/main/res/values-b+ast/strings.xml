@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Usar los colores del sistema</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Reaniciar Tsuyu automáticamente si falla</string>
+    <string name="settings_restart_after_update">Reaniciar el serviciu tres los anovamientos</string>
+    <string name="settings_restart_after_update_summary">Reaniciar Tsuyu tres un anovamientu de l\'aplicación si taba n\'execución</string>
     <string name="settings_tcp_mode">Mou TCP</string>
     <string name="settings_tcp_mode_summary">"Dexa que Tsuyu se reanicie ensin Wi-Fi. (Tsuyu tien d\'haber funcionáu una vegada dende qu\'arrancó el preséu.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"El puertu TCP zárrase ensiguida. Pa volver activar el mou TCP fai falta Wi-Fi. ¿Siguir?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Enllazáu cola depuración inalámbrica</string>
     <string name="log_pairing_failed">Falló l\'enllaz: %1$s</string>
     <string name="log_app_updated">Tsuyu anováu a %1$s</string>
+    <string name="log_update_restart">Reaniciando Tsuyu tres l\'anovamientu</string>
     <string name="boot_log_boot">El preséu arrancó</string>
     <string name="boot_log_attempt">Aniciu al arrancar: intentu %1$s</string>
     <string name="boot_log_waiting_wifi">Aniciu al arrancar: esperando al Wi-Fi</string>

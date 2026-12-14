@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Systemowe barwy wužywaś</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu awtomatiski znowa zachopiś, jolic se zawali</string>
+    <string name="settings_restart_after_update">Słužbu pó aktualizacijach znowa zachopiś</string>
+    <string name="settings_restart_after_update_summary">Tsuyu pó aktualizaciji nałoženja znowa zachopiś, jolic jo běžał</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Zmóžnijo Tsuyu bźez Wi-Fi znowa zachopiś. (Tsuyu musy wót startowanja rěda jaden raz běžaś.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-port se pónamakajucy zacynijo. Aby se TCP-modus zasej zašaltował, jo Wi-Fi trěbne. Pókšacowaś?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Z bźezdrotowym debugowanim parowany</string>
     <string name="log_pairing_failed">Parowanje njejo se raźiło: %1$s</string>
     <string name="log_app_updated">Tsuyu na %1$s aktualizěrowany</string>
+    <string name="log_update_restart">Tsuyu se pó aktualizaciji znowa zachopijo</string>
     <string name="boot_log_boot">Rěd zachopjony</string>
     <string name="boot_log_attempt">Startowanje pśi startowanju systema: wopyt %1$s</string>
     <string name="boot_log_waiting_wifi">Startowanje pśi startowanju systema: cakanje na Wi-Fi</string>

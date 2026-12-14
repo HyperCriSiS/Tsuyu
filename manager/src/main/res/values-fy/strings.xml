@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Systeemkleuren brûke</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu automatysk opnij starte nei in crash</string>
+    <string name="settings_restart_after_update">Tsjinst opnij starte nei updates</string>
+    <string name="settings_restart_after_update_summary">Tsuyu nei in app-update opnij starte as it draaide</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Lit Tsuyu sûnder wifi opnij starte. (Tsuyu moat sûnt it opstarten fan it apparaat ien kear rûn hawwe.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"De TCP-port slút daliks. Foar it wer ynskeakeljen fan TCP-modus is wifi nedich. Trochgean?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Keppele mei draadloze debugging</string>
     <string name="log_pairing_failed">Keppelje mislearre: %1$s</string>
     <string name="log_app_updated">Tsuyu bywurke nei %1$s</string>
+    <string name="log_update_restart">Tsuyu wurdt nei de update opnij starten</string>
     <string name="boot_log_boot">Apparaat is opstart</string>
     <string name="boot_log_attempt">Starte by opstarten: besykjen %1$s</string>
     <string name="boot_log_waiting_wifi">Starte by opstarten: wachtet op wifi</string>

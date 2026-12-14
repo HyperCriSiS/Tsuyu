@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">ਸਿਸਟਮ ਰੰਗ ਵਰਤੋ</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu ਕਰੈਸ਼ ਹੋਣ ਉੱਤੇ ਇਸਨੂੰ ਆਪਣੇ-ਆਪ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="settings_restart_after_update">ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਸੇਵਾ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="settings_restart_after_update_summary">ਜੇ Tsuyu ਚੱਲ ਰਿਹਾ ਸੀ ਤਾਂ ਐਪ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਇਸਨੂੰ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_tcp_mode">TCP ਮੋਡ</string>
     <string name="settings_tcp_mode_summary">"Tsuyu ਨੂੰ Wi-Fi ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਸ਼ੁਰੂ ਹੋਣ ਦਿੰਦਾ ਹੈ। (ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ Tsuyu ਇੱਕ ਵਾਰ ਚੱਲਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP ਪੋਰਟ ਤੁਰੰਤ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ। TCP ਮੋਡ ਨੂੰ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰਨ ਲਈ Wi-Fi ਦੀ ਲੋੜ ਹੈ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਨਾਲ ਜੋੜਾਬੱਧ ਹੋਇਆ</string>
     <string name="log_pairing_failed">ਜੋੜਾਬੱਧ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ: %1$s</string>
     <string name="log_app_updated">Tsuyu %1$s ਤੱਕ ਅੱਪਡੇਟ ਹੋਇਆ</string>
+    <string name="log_update_restart">ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ Tsuyu ਮੁੜ-ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ</string>
     <string name="boot_log_boot">ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਇਆ</string>
     <string name="boot_log_attempt">ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰਨਾ: ਕੋਸ਼ਿਸ਼ %1$s</string>
     <string name="boot_log_waiting_wifi">ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰਨਾ: Wi-Fi ਦੀ ਉਡੀਕ ਹੈ</string>

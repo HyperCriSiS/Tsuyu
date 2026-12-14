@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Erabili sistemaren koloreak</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Berrabiarazi Tsuyu automatikoki huts egiten badu</string>
+    <string name="settings_restart_after_update">Berrabiarazi zerbitzua eguneratzeen ondoren</string>
+    <string name="settings_restart_after_update_summary">Berrabiarazi Tsuyu aplikazioa eguneratu ondoren, martxan bazegoen</string>
     <string name="settings_tcp_mode">TCP modua</string>
     <string name="settings_tcp_mode_summary">"Tsuyu Wi-Fi gabe berrabiarazteko aukera ematen du. (Tsuyu behin exekutatu behar da gailua piztu zenetik.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portua berehala ixten da. TCP modua berriro aktibatzeko Wi-Fi behar da. Jarraitu?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Hari gabeko arazketarekin parekatu da</string>
     <string name="log_pairing_failed">Parekatzeak huts egin du: %1$s</string>
     <string name="log_app_updated">Tsuyu %1$s bertsiora eguneratu da</string>
+    <string name="log_update_restart">Tsuyu berrabiarazten eguneratzearen ondoren</string>
     <string name="boot_log_boot">Gailua abiarazi da</string>
     <string name="boot_log_attempt">Abiaraztean hastea: %1$s. saiakera</string>
     <string name="boot_log_waiting_wifi">Abiaraztean hastea: Wi-Firen zain</string>

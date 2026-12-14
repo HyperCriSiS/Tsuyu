@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">Guna warna sistem</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Mulakan semula Tsuyu secara automatik jika ia ranap</string>
+    <string name="settings_restart_after_update">Mulakan semula perkhidmatan selepas kemas kini</string>
+    <string name="settings_restart_after_update_summary">Mulakan semula Tsuyu selepas kemas kini apl jika ia sedang berjalan</string>
     <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Membolehkan Tsuyu dimulakan semula tanpa Wi-Fi. (Tsuyu mesti telah berjalan sekali sejak peranti dihidupkan.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ditutup serta-merta. Menghidupkan semula mod TCP memerlukan Wi-Fi. Teruskan?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">Digandingkan dengan Penyahpepijatan wayarles</string>
     <string name="log_pairing_failed">Penggandingan gagal: %1$s</string>
     <string name="log_app_updated">Tsuyu dikemas kini kepada %1$s</string>
+    <string name="log_update_restart">Memulakan semula Tsuyu selepas kemas kini</string>
     <string name="boot_log_boot">Peranti dihidupkan</string>
     <string name="boot_log_attempt">Mula semasa but: percubaan %1$s</string>
     <string name="boot_log_waiting_wifi">Mula semasa but: menunggu Wi-Fi</string>

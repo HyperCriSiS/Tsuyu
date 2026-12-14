@@ -51,6 +51,8 @@ object ShizukuStateMachine {
     // A deliberate stop: the watchdog must not bring the server back.
     fun stopByUser() {
         ShizukuSettings.setServerExpectedBoot(-1)
+        // A pending start (after a boot or an update) must not bring it back either.
+        androidx.work.WorkManager.getInstance(appContext).cancelUniqueWork("adb_start_worker")
         set(State.STOPPING)
         runCatching { Shizuku.exit() }
     }

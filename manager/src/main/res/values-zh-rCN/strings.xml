@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">使用系统颜色</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu 崩溃后自动重新启动</string>
+    <string name="settings_restart_after_update">更新后重新启动服务</string>
+    <string name="settings_restart_after_update_summary">如果 Tsuyu 之前正在运行，则在应用更新后重新启动</string>
     <string name="settings_tcp_mode">TCP 模式</string>
     <string name="settings_tcp_mode_summary">"让 Tsuyu 无需 WLAN 即可重新启动。（设备启动后，Tsuyu 必须至少运行过一次。）"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 端口会立即关闭。再次开启 TCP 模式需要 WLAN。要继续吗？"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">已与无线调试配对</string>
     <string name="log_pairing_failed">配对失败：%1$s</string>
     <string name="log_app_updated">Tsuyu 已更新到 %1$s</string>
+    <string name="log_update_restart">更新后正在重新启动 Tsuyu</string>
     <string name="boot_log_boot">设备已启动</string>
     <string name="boot_log_attempt">开机启动：第 %1$s 次尝试</string>
     <string name="boot_log_waiting_wifi">开机启动：正在等待 WLAN</string>

@@ -124,6 +124,8 @@
     <string name="settings_use_system_color">שימוש בצבעי המערכת</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">הפעלה מחדש אוטומטית של Tsuyu אם הוא קורס</string>
+    <string name="settings_restart_after_update">הפעלה מחדש של השירות לאחר עדכונים</string>
+    <string name="settings_restart_after_update_summary">הפעלה מחדש של Tsuyu לאחר עדכון האפליקציה, אם הוא פעל</string>
     <string name="settings_tcp_mode">מצב TCP</string>
     <string name="settings_tcp_mode_summary">"מאפשר ל-Tsuyu לפעול מחדש בלי Wi-Fi. (Tsuyu צריך לפעול פעם אחת מאז הפעלת המכשיר.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"יציאת ה-TCP תיסגר מיד. כדי להפעיל שוב את מצב TCP צריך Wi-Fi. להמשיך?"</string>
@@ -315,6 +317,7 @@
     <string name="log_paired">הותאם לניפוי באגים אלחוטי</string>
     <string name="log_pairing_failed">ההתאמה נכשלה: %1$s</string>
     <string name="log_app_updated">Tsuyu עודכן לגרסה %1$s</string>
+    <string name="log_update_restart">Tsuyu מופעל מחדש לאחר העדכון</string>
     <string name="boot_log_boot">המכשיר הופעל</string>
     <string name="boot_log_attempt">הפעלה באתחול: ניסיון %1$s</string>
     <string name="boot_log_waiting_wifi">הפעלה באתחול: ממתין ל-Wi-Fi</string>
