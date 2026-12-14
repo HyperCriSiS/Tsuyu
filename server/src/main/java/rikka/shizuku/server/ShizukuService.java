@@ -340,7 +340,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         } else {
             for (ClientRecord record : records) {
                 packages.add(record.packageName);
-                record.allowed = allowed;
+                // A one-time answer is for the requesting process only.
+                if (!onetime || record.pid == requestPid) {
+                    record.allowed = allowed;
+                }
                 if (record.pid == requestPid) {
                     record.dispatchRequestPermissionResult(requestCode, allowed);
                 }
