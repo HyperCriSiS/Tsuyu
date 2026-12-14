@@ -1,5 +1,6 @@
 package moe.shizuku.manager.home
 
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +18,7 @@ import moe.shizuku.manager.management.AppsFilterBar
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AppIconCache
 import rikka.recyclerview.BaseViewHolder
+import java.io.File
 import rikka.recyclerview.BaseViewHolder.Creator
 
 /** How "Pause all" remembers an app. A reinstalled app has another UID and is not turned on again. */
@@ -56,6 +58,9 @@ class HomeAppsViewHolder(
     /** Allowed for good or for a limited time. */
     private fun isOn(pi: PackageInfo) = granted(pi) || timedRemaining(pi) > 0
 
+    /** Built once per bind: labels and grants cost a call each, typing only filters. */
+    private var entries: List<Pair<PackageInfo, AppEntry>> = emptyList()
+
     private fun entry(pi: PackageInfo) = pausedEntry(pi.packageName, pi.applicationInfo!!.uid)
 
     /** The apps that "Pause all" turned off, so that "Resume" turns exactly these back on. */
@@ -84,7 +89,10 @@ class HomeAppsViewHolder(
     override fun onBind() {
         val context = itemView.context
         val apps = data
-        val count = apps.count { isOn(it) }
+        entries = apps.map {
+            it to AppEntry(it.packageName, it.applicationInfo!!.loadLabel(context.packageManager).toString(), isOn(it))
+        }
+        val count = entries.count { it.second.granted }
         binding.summary.isVisible = true
         val pausedApps = paused
         binding.summary.text = when {
@@ -133,13 +141,10 @@ class HomeAppsViewHolder(
         // The rows are rebuilt after every change: hand the focus of a remote or keyboard to the new row of the same app.
         val focused = binding.rows.focusedChild?.tag
         binding.rows.removeAllViews()
-        val shown = filterBar.apply(data) {
-            AppEntry(it.packageName, it.applicationInfo!!.loadLabel(context.packageManager).toString(), isOn(it))
-        }
-        for (pi in shown) {
+        for ((pi, app) in filterBar.apply(entries) { it.second }) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             val ai = pi.applicationInfo!!
-            row.title.text = ai.loadLabel(context.packageManager)
+            row.title.text = app.label
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
             fun refresh() {
@@ -178,10 +183,25 @@ class CachedAppsViewHolder(binding: HomeSectionBinding, root: View) : HomeSectio
 
     private val filterBar = AppsFilterBar.attach(binding, ::bindRows)
 
-    @Suppress("UNCHECKED_CAST")
-    private val apps get() = data as List<AppEntry>
+    private var apps: List<Pair<AppEntry, ApplicationInfo>> = emptyList()
+
+    /**
+     * The app as Android reports it. Tsuyu may not see the package, then the stored APK path stands in:
+     * it loads the icon and tells whether the app is still installed. Null once the app is gone.
+     */
+    private fun info(app: AppEntry): ApplicationInfo? =
+        runCatching { itemView.context.packageManager.getApplicationInfo(app.packageName, 0) }.getOrNull()
+            ?: ApplicationInfo().apply {
+                packageName = app.packageName
+                sourceDir = app.sourceDir
+                publicSourceDir = app.sourceDir
+                icon = app.icon
+                uid = app.uid
+            }.takeIf { File(app.sourceDir).exists() }
 
     override fun onBind() {
+        @Suppress("UNCHECKED_CAST")
+        apps = (data as List<AppEntry>).mapNotNull { app -> info(app)?.let { app to it } }
         setHeader(R.string.tab_apps, itemView.context.getString(R.string.home_apps_stopped))
         filterBar.show(apps.size)
         bindRows()
@@ -189,15 +209,13 @@ class CachedAppsViewHolder(binding: HomeSectionBinding, root: View) : HomeSectio
 
     private fun bindRows() {
         val context = itemView.context
-        val pm = context.packageManager
         binding.rows.removeAllViews()
-        for (app in filterBar.apply(apps) { it }) {
+        for ((app, ai) in filterBar.apply(apps) { it.first }) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             row.title.text = app.label
             row.summary.isVisible = app.granted
             row.summary.setText(R.string.home_apps_allowed)
-            // Without the service only apps that Android lets Tsuyu see have an icon.
-            row.icon.setImageDrawable(runCatching { pm.getApplicationIcon(app.packageName) }.getOrDefault(pm.defaultActivityIcon))
+            AppIconCache.loadIconBitmapAsync(context, ai, app.uid / 100000, row.icon)
             row.switchWidget.isChecked = app.granted
             row.switchWidget.isEnabled = false
             binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)

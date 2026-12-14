@@ -7,6 +7,7 @@ import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+import com.google.android.material.appbar.AppBarLayout
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppBarActivity
@@ -24,7 +25,8 @@ class ApplicationManagementActivity : AppBarActivity() {
 
     private val viewModel: AppsViewModel by viewModels()
     private val adapter = AppsAdapter()
-    private var packages: List<PackageInfo> = emptyList()
+    /** Built once per load: labels and grants cost a call each, typing only filters. */
+    private var entries: List<Pair<PackageInfo, AppEntry>> = emptyList()
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (ShizukuStateMachine.isDead() && !isFinishing)
@@ -42,22 +44,24 @@ class ApplicationManagementActivity : AppBarActivity() {
         val binding = AppsActivityBinding.inflate(layoutInflater, rootView, true)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        // The list is no longer the direct child the app bar would find on its own.
+        findViewById<AppBarLayout>(R.id.toolbar_container).liftOnScrollTargetViewId = android.R.id.list
 
         lateinit var filterBar: AppsFilterBar
         fun showApps() {
-            filterBar.show(packages.size)
-            adapter.updateData(filterBar.apply(packages) {
-                val ai = it.applicationInfo!!
-                AppEntry(it.packageName, ai.loadLabel(packageManager).toString(),
-                    runCatching { AuthorizationManager.granted(it.packageName, ai.uid) }.getOrDefault(false))
-            })
+            filterBar.show(entries.size)
+            adapter.updateData(filterBar.apply(entries) { it.second }.map { it.first })
         }
         filterBar = AppsFilterBar(binding.filterBar, ::showApps)
 
         viewModel.packages.observe(this) {
             when (it.status) {
                 Status.SUCCESS -> {
-                    packages = it.data!!
+                    entries = it.data!!.map { pi ->
+                        val ai = pi.applicationInfo!!
+                        pi to AppEntry(pi.packageName, ai.loadLabel(packageManager).toString(),
+                            runCatching { AuthorizationManager.granted(pi.packageName, ai.uid) }.getOrDefault(false))
+                    }
                     showApps()
                 }
                 Status.ERROR -> {

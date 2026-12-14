@@ -37,9 +37,11 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
                     exclude = listOf(appContext.packageName)
                 )) {
                     list.add(pi)
-                    val granted = AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)
+                    val ai = pi.applicationInfo!!
+                    val granted = AuthorizationManager.granted(pi.packageName, ai.uid)
                     if (granted) count++
-                    cache.add(AppEntry(pi.packageName, sanitizeLabel(pi.applicationInfo!!.loadLabel(appContext.packageManager)), granted))
+                    cache.add(AppEntry(pi.packageName, sanitizeLabel(ai.loadLabel(appContext.packageManager)), granted,
+                        ai.sourceDir.orEmpty(), ai.icon, ai.uid))
                 }
                 AppsCache.save(cache)
                 if (!onlyCount) _packages.postValue(Resource.success(list))

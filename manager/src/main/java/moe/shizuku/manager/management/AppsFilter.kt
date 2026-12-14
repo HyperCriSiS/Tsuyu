@@ -8,8 +8,15 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.databinding.AppsFilterBarBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
 
-/** What the apps list knows about an app. */
-data class AppEntry(val packageName: String, val label: String, val granted: Boolean)
+/** What the apps list knows about an app. The APK path, icon and UID let the stored list show the app without the service. */
+data class AppEntry(
+    val packageName: String,
+    val label: String,
+    val granted: Boolean,
+    val sourceDir: String = "",
+    val icon: Int = 0,
+    val uid: Int = 0,
+)
 
 enum class AppsSort { NAME, ALLOWED_FIRST }
 
