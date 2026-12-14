@@ -348,4 +348,6 @@
     <string name="log_update_failed">Automatická aktualizácia zlyhala: %1$s</string>
     <string name="settings_confirm_grants">Potvrdzovať prístup zámkou obrazovky</string>
     <string name="settings_confirm_grants_summary">Pred udelením prístupu aplikácii vyžadovať biometriu alebo zámku obrazovky</string>
+    <string name="settings_announce_state">Oznamovať zmeny stavu</string>
+    <string name="settings_announce_state_summary">Odosielať aplikáciám na automatizáciu broadcast %1$s s extra \"state\" (running, stopped, crashed)</string>
 </resources>

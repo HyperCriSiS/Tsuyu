@@ -346,4 +346,6 @@
     <string name="log_update_failed">Automatisch bijwerken mislukt: %1$s</string>
     <string name="settings_confirm_grants">Toegang bevestigen met schermvergrendeling</string>
     <string name="settings_confirm_grants_summary">Vraag om biometrie of de schermvergrendeling voordat een app toegang krijgt</string>
+    <string name="settings_announce_state">Statuswijzigingen aankondigen</string>
+    <string name="settings_announce_state_summary">Stuur de broadcast %1$s met de extra \"state\" (running, stopped, crashed) naar automatiseringsapps</string>
 </resources>

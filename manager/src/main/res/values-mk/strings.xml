@@ -346,4 +346,6 @@
     <string name="log_update_failed">Автоматското ажурирање не успеа: %1$s</string>
     <string name="settings_confirm_grants">Потврди пристап со заклучување на екранот</string>
     <string name="settings_confirm_grants_summary">Побарај биометрија или заклучување на екранот пред апликација да добие пристап</string>
+    <string name="settings_announce_state">Објавувај промени на состојбата</string>
+    <string name="settings_announce_state_summary">Испраќај broadcast %1$s со extra \"state\" (running, stopped, crashed) до апликациите за автоматизација</string>
 </resources>

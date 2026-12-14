@@ -52,6 +52,10 @@
             android:title="@string/settings_confirm_grants"
             android:summary="@string/settings_confirm_grants_summary" />
 
+        <SwitchPreferenceCompat
+            android:key="announce_state"
+            android:title="@string/settings_announce_state" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

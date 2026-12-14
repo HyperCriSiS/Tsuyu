@@ -348,4 +348,6 @@
     <string name="log_update_failed">Awtomatiska aktualizacija je so njeporadźiła: %1$s</string>
     <string name="settings_confirm_grants">Přistup ze zawěru wobrazowki wobkrućić</string>
     <string name="settings_confirm_grants_summary">Prjedy hač nałožk přistup dóstanje, so za biometriju abo zawěru wobrazowki prašeć</string>
+    <string name="settings_announce_state">Změny stawa wozjewić</string>
+    <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) nałožkam za awtomatizaciju pósłać</string>
 </resources>

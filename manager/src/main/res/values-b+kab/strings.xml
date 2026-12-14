@@ -346,4 +346,6 @@
     <string name="log_update_failed">Aleqqem awurman ur yeddi ara: %1$s</string>
     <string name="settings_confirm_grants">Sentem anekcum s usekkeṛ n ugdil</string>
     <string name="settings_confirm_grants_summary">Suter tabyumitrit neɣ asekkeṛ n ugdil send ad yesɛu usnas anekcum</string>
+    <string name="settings_announce_state">Selɣu ɣef ubeddel n waddad</string>
+    <string name="settings_announce_state_summary">Azen broadcast %1$s s extra \"state\" (running, stopped, crashed) i yisnasen n uwurman</string>
 </resources>

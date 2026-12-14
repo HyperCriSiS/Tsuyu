@@ -346,4 +346,6 @@
     <string name="log_update_failed">Η αυτόματη ενημέρωση απέτυχε: %1$s</string>
     <string name="settings_confirm_grants">Επιβεβαίωση πρόσβασης με κλείδωμα οθόνης</string>
     <string name="settings_confirm_grants_summary">Αίτημα για βιομετρικά ή κλείδωμα οθόνης πριν αποκτήσει πρόσβαση μια εφαρμογή</string>
+    <string name="settings_announce_state">Ανακοίνωση αλλαγών κατάστασης</string>
+    <string name="settings_announce_state_summary">Αποστολή του broadcast %1$s με το extra \"state\" (running, stopped, crashed) σε εφαρμογές αυτοματισμού</string>
 </resources>

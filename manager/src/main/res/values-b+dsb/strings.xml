@@ -348,4 +348,6 @@
     <string name="log_update_failed">Awtomatiska aktualizacija njejo se raźiła: %1$s</string>
     <string name="settings_confirm_grants">Pśistup ze zawrěśim wobrazowki wobkšuśiś</string>
     <string name="settings_confirm_grants_summary">Do togo, až aplikacija pśistup dostanjo, se za biometriju abo zawrěśim wobrazowki pšašaś</string>
+    <string name="settings_announce_state">Změny stawa k wěsći daś</string>
+    <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) aplikacijam za awtomatizaciju pósłaś</string>
 </resources>

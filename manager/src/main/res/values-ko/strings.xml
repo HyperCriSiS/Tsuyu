@@ -345,4 +345,6 @@
     <string name="log_update_failed">자동 업데이트 실패: %1$s</string>
     <string name="settings_confirm_grants">화면 잠금으로 액세스 확인</string>
     <string name="settings_confirm_grants_summary">앱에 액세스를 허용하기 전에 생체 인식 또는 화면 잠금을 요청합니다</string>
+    <string name="settings_announce_state">상태 변경 알림</string>
+    <string name="settings_announce_state_summary">자동화 앱에 \"state\" 엑스트라(running, stopped, crashed)가 포함된 브로드캐스트 %1$s을(를) 보냅니다</string>
 </resources>

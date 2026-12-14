@@ -345,4 +345,6 @@
     <string name="log_update_failed">自動アップデートに失敗しました: %1$s</string>
     <string name="settings_confirm_grants">画面ロックでアクセスを確認</string>
     <string name="settings_confirm_grants_summary">アプリにアクセスを許可する前に、生体認証または画面ロックを求めます</string>
+    <string name="settings_announce_state">状態の変化を通知</string>
+    <string name="settings_announce_state_summary">自動化アプリに、エクストラ \"state\"(running、stopped、crashed)付きのブロードキャスト %1$s を送信します</string>
 </resources>

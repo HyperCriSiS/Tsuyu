@@ -346,4 +346,6 @@
     <string name="log_update_failed">Automatisk oppdatering mislukkast: %1$s</string>
     <string name="settings_confirm_grants">Stadfest tilgang med skjermlås</string>
     <string name="settings_confirm_grants_summary">Be om biometri eller skjermlåsen før ein app får tilgang</string>
+    <string name="settings_announce_state">Kunngjer tilstandsendringar</string>
+    <string name="settings_announce_state_summary">Send kringkastinga %1$s med ekstraen \"state\" (running, stopped, crashed) til automatiseringsappar</string>
 </resources>

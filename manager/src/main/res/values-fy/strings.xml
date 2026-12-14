@@ -346,4 +346,6 @@
     <string name="log_update_failed">Automatyske update mislearre: %1$s</string>
     <string name="settings_confirm_grants">Tagong befêstigje mei skermbeskoatteling</string>
     <string name="settings_confirm_grants_summary">Freegje om biometry of de skermbeskoatteling foardat in app tagong krijt</string>
+    <string name="settings_announce_state">Steatwizigingen oankundigje</string>
+    <string name="settings_announce_state_summary">Stjoer de broadcast %1$s mei de ekstra \"state\" (running, stopped, crashed) nei automatisearringsapps</string>
 </resources>

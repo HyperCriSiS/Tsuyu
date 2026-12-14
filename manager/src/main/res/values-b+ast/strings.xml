@@ -347,4 +347,6 @@
     <string name="log_update_failed">Falló l\'anovamientu automáticu: %1$s</string>
     <string name="settings_confirm_grants">Confirmar l\'accesu col bloquéu de pantalla</string>
     <string name="settings_confirm_grants_summary">Pidir la biometría o\'l bloquéu de pantalla enantes de qu\'una aplicación tenga accesu</string>
+    <string name="settings_announce_state">Anunciar los cambeos d\'estáu</string>
+    <string name="settings_announce_state_summary">Unviar la emisión %1$s col extra \"state\" (running, stopped, crashed) a les aplicaciones d\'automatización</string>
 </resources>

@@ -346,4 +346,6 @@
     <string name="log_update_failed">Përditësimi automatik dështoi: %1$s</string>
     <string name="settings_confirm_grants">Konfirmo qasjen me kyçjen e ekranit</string>
     <string name="settings_confirm_grants_summary">Kërko biometrinë ose kyçjen e ekranit përpara se një aplikacion të marrë qasje</string>
+    <string name="settings_announce_state">Njofto ndryshimet e gjendjes</string>
+    <string name="settings_announce_state_summary">Dërgo transmetimin %1$s me ekstranë \"state\" (running, stopped, crashed) te aplikacionet e automatizimit</string>
 </resources>

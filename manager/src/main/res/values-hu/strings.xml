@@ -346,4 +346,6 @@
     <string name="log_update_failed">Az automatikus frissítés sikertelen: %1$s</string>
     <string name="settings_confirm_grants">Hozzáférés megerősítése képernyőzárral</string>
     <string name="settings_confirm_grants_summary">Biometria vagy képernyőzár kérése, mielőtt egy alkalmazás hozzáférést kap</string>
+    <string name="settings_announce_state">Állapotváltozások közzététele</string>
+    <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed) az automatizáló alkalmazásoknak</string>
 </resources>

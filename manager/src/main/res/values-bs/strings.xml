@@ -347,4 +347,6 @@
     <string name="log_update_failed">Automatsko ažuriranje nije uspjelo: %1$s</string>
     <string name="settings_confirm_grants">Potvrdi pristup zaključavanjem ekrana</string>
     <string name="settings_confirm_grants_summary">Traži biometriju ili zaključavanje ekrana prije nego što aplikacija dobije pristup</string>
+    <string name="settings_announce_state">Objavi promjene stanja</string>
+    <string name="settings_announce_state_summary">Šalji broadcast %1$s s dodatkom \"state\" (running, stopped, crashed) aplikacijama za automatizaciju</string>
 </resources>

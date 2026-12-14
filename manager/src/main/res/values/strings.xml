@@ -412,4 +412,6 @@
     <string name="log_update_failed">Automatic update failed: %1$s</string>
     <string name="settings_confirm_grants">Confirm access with screen lock</string>
     <string name="settings_confirm_grants_summary">Ask for biometrics or the screen lock before an app gets access</string>
+    <string name="settings_announce_state">Announce state changes</string>
+    <string name="settings_announce_state_summary">Send the broadcast %1$s with the extra \"state\" (running, stopped, crashed) to automation apps</string>
 </resources>

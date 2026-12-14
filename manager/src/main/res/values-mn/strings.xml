@@ -346,4 +346,6 @@
     <string name="log_update_failed">Автомат шинэчлэлт амжилтгүй боллоо: %1$s</string>
     <string name="settings_confirm_grants">Хандалтыг дэлгэцийн түгжээгээр баталгаажуулах</string>
     <string name="settings_confirm_grants_summary">Апп хандалт авахаас өмнө биометр эсвэл дэлгэцийн түгжээг асууна</string>
+    <string name="settings_announce_state">Төлөвийн өөрчлөлтийг зарлах</string>
+    <string name="settings_announce_state_summary">Автоматжуулалтын аппуудад \"state\" extra-тай (running, stopped, crashed) %1$s broadcast илгээнэ</string>
 </resources>
