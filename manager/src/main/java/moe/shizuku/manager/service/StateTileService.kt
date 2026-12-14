@@ -3,6 +3,7 @@ package moe.shizuku.manager.service
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
+import android.os.SystemClock
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import kotlin.concurrent.thread
@@ -24,14 +25,27 @@ class StateTileService : TileService() {
 
     override fun onStopListening() = ShizukuStateMachine.removeListener(stateListener)
 
+    // Starting or stopping a privileged service must not work from the lock screen.
     override fun onClick() {
+        if (isLocked) unlockAndRun { toggle() } else toggle()
+    }
+
+    private fun toggle() {
+        thread { decide() }
+    }
+
+    private fun decide() {
         val context = applicationContext
+        // A tap can start a cold app process; give a running server time to hand over its binder first,
+        // or the tile would restart it instead of stopping it.
+        val deadline = SystemClock.elapsedRealtime() + BINDER_WAIT_MS
+        while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(100)
+
         if (ShizukuStateMachine.isRunning()) {
             ShizukuStateMachine.stopByUser()
         } else if (ShizukuReceiverStarter.canStartInBackground(context)) {
-            // A root start blocks until the shell returns.
-            thread { ShizukuReceiverStarter.start(context, true) }
-        } else {
+            ShizukuReceiverStarter.start(context, true)
+        } else mainExecutor.execute {
             val intent = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE))
@@ -40,5 +54,9 @@ class StateTileService : TileService() {
                 startActivityAndCollapse(intent)
             }
         }
+    }
+
+    private companion object {
+        const val BINDER_WAIT_MS = 2_000L
     }
 }
