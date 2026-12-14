@@ -20,7 +20,7 @@ object UserServiceProcesses {
      * that the starter of [managerPackage] launched. Such a process has the manager APK as its
      * CLASSPATH and either still shows the starter command line or, once app_process has
      * replaced that with the nice name, the single argument "package:suffix".
-     * Children of a user service inherit the environment but not this command line.
+     * The caller also requires a record token, see [hasToken].
      */
     @JvmStatic
     fun isUserService(cmdline: String, environ: String, managerPackage: String): Boolean {
@@ -31,16 +31,19 @@ object UserServiceProcesses {
         return STARTER_CLASS in args || (args.size == 1 && ':' in args[0])
     }
 
-    /** Whether the environment carries the given record token. */
+    /** Whether the environment carries the given record token, or any record token when [token] is null. */
     @JvmStatic
-    fun hasToken(environ: String, token: String) =
-        "${ServiceStarter.TOKEN_ENV}=$token" in entries(environ)
+    fun hasToken(environ: String, token: String?): Boolean {
+        val prefix = "${ServiceStarter.TOKEN_ENV}="
+        return entries(environ).any { if (token == null) it.startsWith(prefix) else it == prefix + token }
+    }
 
     private fun read(file: File) = file.inputStream().use { String(it.readBytes()) }
 
     /**
-     * Kills the user service processes that run with the uid of this process:
-     * the one started for [token], or all of them when [token] is null.
+     * Kills processes that run with the uid of this process. With a [token], everything that
+     * carries it: the user service of that record and the children that inherited it. Without,
+     * every user service process, which is what a previous server instance left behind.
      */
     @JvmStatic
     fun kill(managerPackage: String, token: String?) {
@@ -52,8 +55,8 @@ object UserServiceProcesses {
             try {
                 if (Os.stat(dir.path).st_uid != uid) return@forEach
                 val environ = read(File(dir, "environ"))
-                if (isUserService(read(File(dir, "cmdline")), environ, managerPackage)
-                    && (token == null || hasToken(environ, token))
+                if (hasToken(environ, token)
+                    && (token != null || isUserService(read(File(dir, "cmdline")), environ, managerPackage))
                 ) {
                     Log.i("ShizukuServer", "kill user service process $pid")
                     Process.killProcess(pid)

@@ -16,8 +16,13 @@ import rikka.shizuku.server.util.HandlerUtil;
 
 public class ShizukuUserServiceManager extends UserServiceManager {
 
-    // Time a removed user service gets to run its own destroy() before its process is killed
-    private static final long KILL_DELAY_MILLIS = 3000;
+    // Time a removed user service gets to run its own destroy() before its processes are killed:
+    // long when the client removed it, short when the app lost its grant or was uninstalled
+    private static final long KILL_DELAY_MILLIS = 10000;
+    private static final long URGENT_KILL_DELAY_MILLIS = 3000;
+
+    // Set on the thread that removes records because of a lost grant or a removed package
+    private final ThreadLocal<Boolean> urgent = new ThreadLocal<>();
 
     private final Map<UserServiceRecord, ApkChangedListener> apkChangedListeners = new ArrayMap<>();
     // Owning uid of every live record
@@ -41,9 +46,26 @@ public class ShizukuUserServiceManager extends UserServiceManager {
                 }
             }
         }
-        for (UserServiceRecord record : records) {
-            LOGGER.i("Remove user service %s for uid %d", record.token, uid);
-            record.removeSelf();
+        removeUrgently(() -> {
+            for (UserServiceRecord record : records) {
+                LOGGER.i("Remove user service %s for uid %d", record.token, uid);
+                record.removeSelf();
+            }
+        });
+    }
+
+    // Called when the package lost its grant
+    @Override
+    public void removeUserServicesForPackage(String packageName) {
+        removeUrgently(() -> super.removeUserServicesForPackage(packageName));
+    }
+
+    private void removeUrgently(Runnable removal) {
+        urgent.set(true);
+        try {
+            removal.run();
+        } finally {
+            urgent.remove();
         }
     }
 
@@ -84,7 +106,7 @@ public class ShizukuUserServiceManager extends UserServiceManager {
 
                 if (newSourceDir == null) {
                     LOGGER.v("remove record %s because package %s has been removed", record.token, packageName);
-                    record.removeSelf();
+                    removeUrgently(record::removeSelf);
                 } else {
                     LOGGER.v("update apk listener for record %s since package %s is upgrading", record.token, packageName);
                     ApkChangedObservers.stop(this);
@@ -105,7 +127,8 @@ public class ShizukuUserServiceManager extends UserServiceManager {
         // or has not attached yet would keep running with the server's rights, so kill what is left.
         String token = record.token;
         HandlerUtil.getMainHandler().postDelayed(
-                () -> UserServiceProcesses.kill(ShizukuService.MANAGER_APPLICATION_ID, token), KILL_DELAY_MILLIS);
+                () -> UserServiceProcesses.kill(ShizukuService.MANAGER_APPLICATION_ID, token),
+                urgent.get() != null ? URGENT_KILL_DELAY_MILLIS : KILL_DELAY_MILLIS);
         ApkChangedListener listener = apkChangedListeners.get(record);
         if (listener != null) {
             ApkChangedObservers.stop(listener);

@@ -21,12 +21,6 @@ public class UserServiceProcessesTest {
     }
 
     @Test
-    public void matchesAUserServiceStartedBeforeTheTokenVariableExisted() {
-        String env = "CLASSPATH=/data/app/" + MANAGER + "-1/base.apk\0";
-        assertTrue(UserServiceProcesses.isUserService(RENAMED, env, MANAGER));
-    }
-
-    @Test
     public void ignoresTheServerAndChildProcesses() {
         assertFalse(UserServiceProcesses.isUserService("shizuku_server\0\0\0", ENV, MANAGER));
         assertFalse(UserServiceProcesses.isUserService("sh\0", ENV, MANAGER));
@@ -49,5 +43,13 @@ public class UserServiceProcessesTest {
         assertFalse(UserServiceProcesses.hasToken(ENV, "token-"));
         assertFalse(UserServiceProcesses.hasToken(ENV, "token-12"));
         assertFalse(UserServiceProcesses.hasToken("CLASSPATH=x\0", "token-1"));
+    }
+
+    @Test
+    public void sweepNeedsSomeToken() {
+        assertTrue(UserServiceProcesses.hasToken(ENV, null));
+        // A client's own process that inherited the server environment and picked a similar name
+        assertFalse(UserServiceProcesses.hasToken("CLASSPATH=/data/app/" + MANAGER + "-1/base.apk\0", null));
+        assertFalse(UserServiceProcesses.hasToken("X_SHIZUKU_USER_SERVICE_TOKEN=a\0", null));
     }
 }
