@@ -42,7 +42,7 @@ class BugReportDialog : DialogFragment() {
             .setTitle(R.string.settings_report_bug)
             .setView(binding.root)
             .setPositiveButton("GitHub") { _, _ ->
-                CustomTabsHelper.launchUrlOrCopy(context, "https://github.com/HyperCriSiS/Tsuyu/issues/new/choose")
+                CustomTabsHelper.launchUrlOrCopy(context, "https://github.com/HyperCriSiS/Tsuyu/issues")
             }
             .setNeutralButton(android.R.string.cancel) { dialog, _ ->
                 dialog.cancel()

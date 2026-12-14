@@ -147,13 +147,18 @@ fun buildApkFilename(): String {
     return "$safeLabel-${getVersionName()}"
 }
 
+/** With [onUserAction], the install asks Android to skip the confirmation. If Android insists, the install is dropped and [onUserAction] runs. */
 fun Context.installPackage(
     apk: File,
+    onUserAction: (() -> Unit)? = null,
     cb: ((Boolean, String?) -> Unit)? = null
 ) {
     val installer = appContext.packageManager.packageInstaller
 
     val sessionParams = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
+    if (onUserAction != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+        sessionParams.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+    userActionHandler = onUserAction
     val sessionId = installer.createSession(sessionParams)
     val session = installer.openSession(sessionId)
 
@@ -180,6 +185,7 @@ fun Context.uninstallPackage(
 }
 
 private var callback: ((Boolean, String?) -> Unit)? = null
+private var userActionHandler: (() -> Unit)? = null
 
 val installerReceiver =
     object : BroadcastReceiver() {
@@ -193,7 +199,15 @@ val installerReceiver =
             when (status) {
                 PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                     val confirmationIntent = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
-                    if (confirmationIntent != null) {
+                    val handler = userActionHandler
+                    if (handler != null) {
+                        userActionHandler = null
+                        callback = null
+                        context.unregisterReceiver(this)
+                        val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+                        runCatching { context.packageManager.packageInstaller.abandonSession(sessionId) }
+                        handler()
+                    } else if (confirmationIntent != null) {
                         context.startActivity(confirmationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     }
                 }

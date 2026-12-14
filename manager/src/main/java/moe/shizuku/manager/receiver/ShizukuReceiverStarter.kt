@@ -19,6 +19,7 @@ import moe.shizuku.manager.AppConstants
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.LaunchMethod
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -48,6 +49,7 @@ object ShizukuReceiverStarter {
                     AdbStartWorker.enqueue(context)
                     updateNotification(context, WorkerState.AWAITING_WIFI)
                 } else {
+                    BootLog.add(BootLog.Event.FAILED, WRITE_SECURE_SETTINGS)
                     showPermissionErrorNotification(context)
                 }
         } else {
@@ -121,8 +123,11 @@ object ShizukuReceiverStarter {
 
         try {
             ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
-            Shell.cmd(Starter.internalCommand).exec()
+            val result = Shell.cmd(Starter.internalCommand).exec()
+            if (!result.isSuccess) throw IllegalStateException(result.err.joinToString(" ").ifEmpty { "su exit ${result.code}" })
+            BootLog.add(BootLog.Event.STARTED, "root")
         } catch (e: Exception) {
+            BootLog.add(BootLog.Event.FAILED, e.message ?: e.javaClass.simpleName)
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
             ShizukuStateMachine.update()
         }

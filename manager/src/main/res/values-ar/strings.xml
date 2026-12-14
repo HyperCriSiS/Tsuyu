@@ -1,279 +1,345 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- To translators: you can leave your here -->
-    <!-- Home - Status -->
-    <string name="home_status_service_is_running">%1$s يعمل بنجاح</string>
-    <string name="home_status_service_not_running">%1$s لا يعمل</string>
-    <string name="home_status_service_version">الإصدار %2$s, %1$s</string>
-    <string name="home_status_service_version_update"><![CDATA[الإصدار %2$s, %1$s<br>اعد تشغيل التطبيق من جديد للتحديث إلى الإصدار %3$s]]></string>
-    <!-- Home - Adb -->
+    <string name="home_status_service_is_running">%1$s قيد التشغيل</string>
+    <string name="home_status_service_not_running">%1$s غير قيد التشغيل</string>
+    <string name="home_status_service_version">الإصدار %2$s، %1$s</string>
+    <string name="home_status_service_version_update"><![CDATA[الإصدار %2$s، %1$s<br>أعِد التشغيل للتحديث إلى الإصدار %3$s]]></string>
     <string name="home_adb_title"><![CDATA[ابدأ بالاتصال بجهاز كمبيوتر]]></string>
-    <string name="home_adb_description"><![CDATA[بالنسبة للأجهزة التي لا تحتوي على الجذر (Root) ، تحتاج إلى استخدام adb لبدء Tsuyu (يتطلب اتصال الكمبيوتر). يجب تكرار هذه العملية في كل مرة يتم فيها إعادة تشغيل الجهاز. يرجى <b><a href="%1$s"> قراءة التعليمات </a></b>.]]></string>
-    <string name="home_adb_button_view_help">اقرأ التعليمات</string>
+    <string name="home_adb_description"><![CDATA[بدون root، يتم تشغيل Tsuyu باستخدام adb من جهاز كمبيوتر. يلزم ذلك مرة أخرى بعد كل إعادة تشغيل للجهاز. راجع <b><a href="%1$s">المساعدة</a></b> لمعرفة التفاصيل.]]></string>
+    <string name="home_adb_button_view_help">قراءة المساعدة</string>
     <string name="home_adb_button_view_command">عرض الأمر</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[font face=monospace>%1$s</font><br><br>* هناك بعض الاعتبارات الأخرى، يرجى تأكيد أنك قرأت التعليمات أولا.]]></string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* يُرجى قراءة المساعدة أولًا، فهي تتضمن مزيدًا من التفاصيل.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">نسخ</string>
     <string name="home_adb_dialog_view_command_button_send">إرسال</string>
-    <!-- Home - Wireless Adb -->
-    <string name="home_wireless_adb_title"><![CDATA[البدء باستخدام التصحيح اللاسلكي]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[على أندرويد 11 وما فوق ، يمكنك تفعيل التصحيح اللاسلكي وبدء Tsuyu مباشرة من جهازك ، دون الاحتياج إتصال بالكمبيوتر.<p>يرجى الإطلاع أولاً على التعليمات المفصلة خطوة بخطوة.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[على الأجهزة الأقدم من إصدار الأندرويد 11 ، يلزم الاتصال بجهاز كمبيوتر لتمكين المعالجة/التصحيح اللاسلكي.]]></string>
-    <string name="home_wireless_adb_view_guide_button">‌دليل خطوة بخطوة</string>
-    <!-- Adb -->
-    <string name="dialog_adb_discovery">البحث عن خدمة التصحيح اللاسلكي</string>
-    <string name="dialog_adb_discovery_message">يرجى تمكين \"التصحيح اللاسلكي\" في \"خيارات
-        المطور\". \"تصحيح لاسلكي\" يتم تعطيلها عندما تتغير الشبكة تلقائيا.
-        \n
-        \n ملاحظة، لا تعطل \"خيارات المطور\" أو \"تصحيح USB\"، أو سيتم إيقاف شيزوكو</string>
-    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">يرجى محاولة تعطيل
-        \"التصحيح اللاسلكي\" وتمكينه إذا استمر في البحث.</string>
+    <string name="home_wireless_adb_title"><![CDATA[التشغيل عبر التصحيح اللاسلكي]]></string>
+    <string name="home_wireless_adb_description"><![CDATA[في Android 11 والإصدارات الأحدث، يمكن تشغيل Tsuyu عبر التصحيح اللاسلكي مباشرةً على هذا الجهاز بدون كمبيوتر.<p>يُرجى قراءة الدليل التفصيلي أولًا.]]></string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[قبل Android 11، لا يمكن تفعيل التصحيح اللاسلكي إلا من جهاز كمبيوتر.]]></string>
+    <string name="home_wireless_adb_view_guide_button">دليل خطوة بخطوة</string>
+    <string name="dialog_adb_discovery">جارٍ البحث عن التصحيح اللاسلكي</string>
+    <string name="dialog_adb_discovery_message">يُرجى تفعيل \"التصحيح اللاسلكي\" في \"خيارات المطور\". يتوقف تلقائيًا عند تغيّر الشبكة.\n\nملاحظة: لا توقف \"خيارات المطور\" أو \"تصحيح أخطاء USB\"، وإلا سيتوقف Tsuyu.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">إذا لم ينتهِ البحث، أوقف \"التصحيح اللاسلكي\" ثم فعّله مرة أخرى.</string>
     <string name="dialog_adb_port">المنفذ</string>
-    <string name="dialog_adb_invalid_port">المنفذ هو عدد صحيح يتراوح من 1 إلى 65535.</string>
-    <string name="adb_pairing">الاقتران</string>
-    <string name="dialog_adb_pairing_title">إقران مع الجهاز</string>
-    <string name="dialog_adb_pairing_discovery">جاري البحث على جهاز للإتصال</string>
-    <string name="dialog_adb_pairing_paring_code">كود الاقتران</string>
-    <string name="paring_code_is_wrong">رمز الاقتران خاطئ.</string>
-    <string name="cannot_connect_port">لا يمكن الاتصال بخدمة تصحيح الأخطاء اللاسلكية.\n\nيرجى التأكد
-        من إدراج Shizuku في القائمة البيضاء لجميع جدران الحماية، أو تطبيقات حظر الإعلانات، أو VPN،
-        أو التطبيقات المماثلة التي يمكنها تقييد الوصول إلى الشبكة.</string>
-    <string name="dialog_wireless_adb_not_enabled">التصحيح اللاسلكي غير ممكّن.
-        \nملاحظة ، قبل Android 11 ، لتمكين التصحيح اللاسلكي ، يجب أن يكون الاتصال بالكمبيوتر أمرًا
-        ضروريًا.</string>
-    <string name="dialog_usb_debugging_not_enabled">لم يتم تمكين تصحيح أخطاء USB.\nيرجى تمكينه في
-        \"خيارات المطور\".</string>
-    <string name="dialog_adb_pairing_message">يرجى بدء عملية الاقتران من خلال تنفيذ الخطوات
-        التالية:\n- انتقل إلى \"خيارات المطور\"\n- قم بتمكين \"تصحيح أخطاء USB\" و\"تصحيح الأخطاء
-        اللاسلكية\"\n- انقر على الجانب الأيسر من \"تصحيح الأخطاء اللاسلكية\"\n- انقر على \"إقران
-        الجهاز برمز الاقتران\"\n- أدخل رمز الاقتران في الإشعار</string>
-    <string name="dialog_adb_pairing_accessibility_permission">في نظام Android 14، يؤدي تثبيت/تحديث
-        تطبيق Shizuku باستخدام مُثبِّت الحزم إلى إلغاء إذن ^1، وهو الإذن المطلوب لتفعيل خدمة إمكانية
-        الوصول للاقتران.\n\nلمنحه، شغِّل أمر ADB التالي:\n\n^2\n\nبعد تشغيل الأمر، يمكنك متابعة
-        عملية الاقتران.\n\nملاحظة: يمكنك تجاوز هذا الإجراء بتثبيت/تحديث Shizuku باستخدام ADB.</string>
-    <string name="dialog_adb_pairing_accessibility_enable">يرجى تفعيل خدمة إمكانية الوصول لبدء عملية
-        الاقتران. هذا يسمح لـ Shizuku باكتشاف رمز الاقتران.\n\nسيتم إيقاف خدمة إمكانية الوصول عند
-        العثور على الرمز أو بعد دقيقة واحدة لتوفير الطاقة.</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">يرجى بدء عملية الاقتران من خلال تنفيذ
-        الخطوات التالية:\n- انتقل إلى \"خيارات المطور\"\n- قم بتمكين \"تصحيح أخطاء USB\" و\"تصحيح
-        الأخطاء اللاسلكية\"\n- انقر على الجانب الأيسر من \"تصحيح الأخطاء اللاسلكية\"\n- انقر على
-        \"إقران الجهاز برمز الاقتران\". سيكتشف Shizuku رمز الاقتران تلقائيًا.</string>
-    <string name="adb_pairing_requires_multi_window">الرجاء إدخال وضع تقسيم الشاشة (متعدد النوافذ)
-        أولاً.</string>
-    <string name="adb_pairing_requires_multi_window_reason">يتطلب النظام أن يكون مربع حوار الاقتران
-        مرئيًا دائمًا. استخدام وضع تقسيم الشاشة هو الطريقة الوحيدة لإظهار هذا التطبيق ومربع حوار
-        النظام في آنٍ واحد.</string>
-    <string name="adb_error_key_store">غير قادر على إنشاء مفتاح لتصحيح الأخطاء اللاسلكية.\nقد يكون
-        هذا بسبب تعطل آلية KeyStore لهذا الجهاز.</string>
-    <string name="adb_stopping_tcp">إغلاق منفذ TCP</string>
-    <string name="adb_error_stop_tcp">فشل في إيقاف ADB عبر TCP</string>
-    <string name="adb_pair_required">يرجى المرور بخطوة الاقتران أولاً.</string>
-    <string name="enable">يُمكَِن</string>
-    <string name="development_settings">خيارات للمطور</string>
-    <string name="notification_settings">إعداد الإشعارات</string>
-    <string name="adb_pairing_tutorial_title">قم بإقران Shizuku بجهازك</string>
-    <string name="adb_pairing_tutorial_content_notification">سيساعدك إشعار من Shizuku على إكمال
-        الاقتران.</string>
-    <string name="adb_pairing_tutorial_content_steps">انتقل إلى \"خيارات المطور\"، ثم قم بتمكين
-        \"تصحيح أخطاء USB\" و\"تصحيح أخطاء اللاسلكي\".</string>
-    <string name="adb_pairing_tutorial_content_enter_pairing_code">انقر على الجانب الأيسر من \"تصحيح
-        الأخطاء اللاسلكية\"، ثم انقر على \"إقران الجهاز برمز الاقتران\". أدخل الرمز في الإشعار
-        لإكمال عملية الاقتران.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">تحتاج عملية الاقتران إلى
-        التفاعل مع إشعار من Shizuku. يرجى السماح لشيزوكو بنشر الإخطارات.</string>
-    <string name="adb_pairing_tutorial_content_miui">قد يحتاج مستخدمو MIUI إلى تبديل نمط الإعلام إلى
-        \"Android\" من \"Notification\" - \"Notification Shade\" في إعدادات النظام.</string>
-    <string name="adb_pairing_tutorial_content_miui_2">وإلا، فقد لا تتمكن من إدخال رمز الاقتران من
-        الإشعار.</string>
-    <string name="adb_pairing_tutorial_content_finish">ارجع إلى شيزوكو وابدأ في شيزوكو.</string>
-    <string name="adb_pairing_tutorial_content_network">يحتاج شيزوكو إلى الوصول إلى الشبكة المحلية.
-        يتم التحكم به من خلال أذونات الشبكة.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">بعض الأنظمة (مثل
-        MIUI) تمنع التطبيقات من الوصول إلى الشبكة عند عدم ظهورها، حتى لو كانت تستخدم خدمة الواجهة
-        الأمامية. يُرجى تعطيل ميزات تحسين أداء البطارية لتطبيق Shizuku على هذه الأنظمة.</string>
-    <!-- Home - Root -->
-    <string name="home_root_title"><![CDATA[ابدأ (للأجهزة المجذرة)]]></string>
-    <string name="home_root_description"><![CDATA[إذا كنت تستخدم Magisk، يمكنك تجربة %1$s. بالنسبة لمستخدمي الجذر، سيحل هذا الخيار محل Tsuyu في نهاية المطاف. ملاحظة: تحتاج التطبيقات الحالية إلى تغيير بسيط لاستخدام %2$s.]]></string>
-    <string name="home_root_button_start">البدء بالتشغيل</string>
-    <string name="home_root_button_restart">إعادة البدء بالتشغيل</string>
-    <!-- Home - Application management -->
-    <string name="home_app_management_title">الإدارة التطبيقية</string>
-    <plurals name="home_app_management_authorized_apps_count">
-        <item quantity="zero"><![CDATA[تطبيق %d معتمد]]></item>
-        <item quantity="one"><![CDATA[تطبيقات %d معتمدة]]></item>
-        <item quantity="two"><![CDATA[تطبيقات %d معتمدة]]></item>
-        <item quantity="few"><![CDATA[تطبيقات %d معتمدة]]></item>
-        <item quantity="many"><![CDATA[تطبيقات %d معتمدة]]></item>
-        <item quantity="other"><![CDATA[تطبيقات %d معتمدة]]></item>
-    </plurals>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[انقر لإدارة التطبيقات المصرح بها]]></string>
-    <string name="home_app_management_empty">ستظهر هنا التطبيقات التي طلبت أو أعلنت عن إذن Shizuku.</string>
-    <!-- Home - Automation -->
-    <string name="home_automation_title">التحكم في شيزوكو باستخدام تطبيقات الأتمتة</string>
-    <string name="home_automation_button_view_intents">عرض النوايا</string>
-    <!-- Home - Stealth mode -->
-    <!-- Home - Learn more -->
-    <string name="home_learn_more_title">دليل المطور</string>
-    <string name="home_learn_more_description">تعلم كيف تطور مع Shizuku</string>
-    <!-- Home - Adb permissions limited -->
-    <string name="home_adb_is_limited_title">أنت بحاجة إلى اتخاذ خطوة إضافية</string>
-    <string name="home_adb_is_limited_description">قامت الشركة المصنعة لجهازك بتقييد أذونات adb ولن تعمل التطبيقات التي تستخدم Shizuku بشكل صحيح.
-\n
-\nعادة ، يمكن رفع هذا القيد عن طريق تعديل بعض الخيارات في \"خيارات المطور\". يرجى قراءة التعليمات للحصول على تفاصيل حول كيفية القيام بذلك.
-\n
-\nقد تحتاج إلى إعادة تشغيل Tsuyu حتى تدخل العملية حيز التنفيذ.</string>
-    <!-- Home - Dialogs -->
-    <!-- Application management -->
-    <string name="app_management_dialog_adb_is_limited_title">إذن الADB محدود</string>
-    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[من المحتمل جدًا أن تحدد الشركة المصنعة للجهاز إذن adb. <p> قد يكون هناك حل لنظامك في <b><a href="%1$s">هذا المستند</a></b>.]]></string>
-    <string name="app_management_item_summary_requires_root">* يطلب Tsuyu الجذر (الروت) للعمل</string>
+    <string name="dialog_adb_invalid_port">يجب أن يكون المنفذ رقمًا من 1 إلى 65535.</string>
+    <string name="adb_pairing">الإقران</string>
+    <string name="dialog_adb_pairing_title">الإقران بالجهاز</string>
+    <string name="dialog_adb_pairing_discovery">جارٍ البحث عن خدمة الإقران</string>
+    <string name="dialog_adb_pairing_paring_code">رمز الإقران</string>
+    <string name="paring_code_is_wrong">رمز الإقران غير صحيح.</string>
+    <string name="cannot_connect_port">يتعذّر الاتصال بالتصحيح اللاسلكي.\n\nتأكد من السماح لتطبيق Tsuyu في أي جدار حماية أو مانع إعلانات أو VPN أو تطبيق مشابه يقيّد الوصول إلى الشبكة.</string>
+    <string name="dialog_wireless_adb_not_enabled">التصحيح اللاسلكي غير مفعّل.\nملاحظة: قبل Android 11، لا يمكن تفعيله إلا من جهاز كمبيوتر.</string>
+    <string name="dialog_usb_debugging_not_enabled">تصحيح أخطاء USB غير مفعّل.\nيُرجى تفعيله في \"خيارات المطور\".</string>
+    <string name="dialog_adb_pairing_message">للإقران:\n- افتح \"خيارات المطور\"\n- فعّل \"تصحيح أخطاء USB\" و\"التصحيح اللاسلكي\"\n- المس النص \"التصحيح اللاسلكي\"\n- المس \"إقران الجهاز باستخدام رمز الإقران\"\n- أدخل رمز الإقران في الإشعار</string>
+    <string name="dialog_adb_pairing_accessibility_permission">في Android 14، يؤدي تثبيت Tsuyu أو تحديثه باستخدام برنامج تثبيت الحِزم في النظام إلى إزالة الإذن ^1. يحتاج الإقران إلى هذا الإذن لتفعيل خدمة إمكانية الوصول.\n\nلمنحه، نفّذ أمر ADB هذا:\n\n^2\n\nثم تابع الإقران.\n\nملاحظة: يمكنك تجنّب ذلك بتثبيت Tsuyu أو تحديثه باستخدام ADB.</string>
+    <string name="dialog_adb_pairing_accessibility_enable">يُرجى تفعيل خدمة إمكانية الوصول لبدء الإقران. تتيح هذه الخدمة لتطبيق Tsuyu قراءة رمز الإقران.\n\nتتوقف الخدمة تلقائيًا بعد العثور على الرمز أو بعد دقيقة واحدة.</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">للإقران:\n- افتح \"خيارات المطور\"\n- فعّل \"تصحيح أخطاء USB\" و\"التصحيح اللاسلكي\"\n- المس النص \"التصحيح اللاسلكي\"\n- المس \"إقران الجهاز باستخدام رمز الإقران\". يقرأ Tsuyu رمز الإقران تلقائيًا.</string>
+    <string name="adb_pairing_requires_multi_window">يُرجى فتح وضع تقسيم الشاشة أولًا.</string>
+    <string name="adb_pairing_requires_multi_window_reason">يشترط Android أن يظل مربع حوار الإقران ظاهرًا. لا يعرض هذا التطبيق ومربع حوار النظام معًا إلا وضع تقسيم الشاشة.</string>
+    <string name="adb_error_key_store">يتعذّر إنشاء مفتاح للتصحيح اللاسلكي.\nقد يكون KeyStore في هذا الجهاز معطّلًا.</string>
+    <string name="adb_stopping_tcp">جارٍ إغلاق منفذ TCP</string>
+    <string name="adb_error_stop_tcp">يتعذّر إيقاف ADB عبر TCP</string>
+    <string name="adb_pair_required">يُرجى الإقران أولًا.</string>
+    <string name="enable">تفعيل</string>
+    <string name="development_settings">خيارات المطور</string>
+    <string name="notification_settings">إعدادات الإشعارات</string>
+    <string name="adb_pairing_tutorial_title">إقران Tsuyu بجهازك</string>
+    <string name="adb_pairing_tutorial_content_notification">يرشدك إشعار من Tsuyu خلال عملية الإقران.</string>
+    <string name="adb_pairing_tutorial_content_steps">افتح \"خيارات المطور\"، ثم فعّل \"تصحيح أخطاء USB\" و\"التصحيح اللاسلكي\".</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">المس النص \"التصحيح اللاسلكي\"، ثم المس \"إقران الجهاز باستخدام رمز الإقران\". أدخل الرمز في الإشعار.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">يتم الإقران عبر إشعار من Tsuyu. يُرجى السماح لتطبيق Tsuyu بعرض الإشعارات.</string>
+    <string name="adb_pairing_tutorial_content_miui">في MIUI، قد تحتاج إلى ضبط نمط الإشعارات على \"Android\" ضمن \"الإشعارات\" > \"مركز الإشعارات\" في إعدادات النظام.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">وإلا فقد لا تتمكن من إدخال رمز الإقران في الإشعار.</string>
+    <string name="adb_pairing_tutorial_content_finish">ارجع إلى Tsuyu وابدأ تشغيله.</string>
+    <string name="adb_pairing_tutorial_content_network">يحتاج Tsuyu إلى الوصول إلى الشبكة المحلية. يتحكم في ذلك إذن الشبكة.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">تحظر بعض الأنظمة (مثل MIUI) وصول التطبيقات إلى الشبكة في الخلفية، حتى مع وجود خدمة تعمل في المقدمة. في هذه الأنظمة، أوقف تحسين البطارية لتطبيق Tsuyu.</string>
+    <string name="home_root_title"><![CDATA[التشغيل باستخدام root]]></string>
+    <string name="home_root_description"><![CDATA[إذا كنت تستخدم Magisk، يمكنك تجربة %1$s. الهدف منه أن يحل مستقبلًا محل Tsuyu لمستخدمي root. تحتاج التطبيقات الحالية إلى تعديلات بسيطة لاستخدام %2$s.]]></string>
+    <string name="home_root_button_start">تشغيل</string>
+    <string name="home_root_button_restart">إعادة التشغيل</string>
+    <string name="home_app_management_title">إدارة التطبيقات</string>
+    <string name="home_app_management_view_authorized_apps"><![CDATA[المس لإدارة التطبيقات المسموح بها]]></string>
+    <string name="home_app_management_empty">تظهر هنا التطبيقات التي تطلب إذن Shizuku أو تصرّح به.</string>
+    <string name="home_automation_title">التحكم في Tsuyu باستخدام تطبيقات الأتمتة</string>
+    <string name="home_automation_description">يمكن لتطبيقات مثل Tasker وMacroDroid تشغيل Tsuyu وإيقافه تلقائيًا باستخدام Intents.</string>
+    <string name="home_automation_description_device_restriction">لاستخدام Intent التشغيل على هذا الجهاز، فعّل أولًا ADB عبر TCP بتنفيذ %1$s من جهاز كمبيوتر.</string>
+    <string name="home_automation_button_view_intents">عرض Intents</string>
+    <string name="home_automation_bottom_sheet_intents">Intents</string>
+    <string name="home_automation_bottom_sheet_label_action">الإجراء</string>
+    <string name="home_automation_bottom_sheet_label_package">الحزمة</string>
+    <string name="home_automation_bottom_sheet_label_class">الفئة</string>
+    <string name="home_automation_bottom_sheet_label_target">الهدف</string>
+    <string name="home_automation_bottom_sheet_label_extras">البيانات الإضافية</string>
+    <string name="home_automation_regenerate_token">إنشاء Token جديد؟</string>
+    <string name="home_automation_regenerate_token_message">ستحتاج إلى إعداد Intents مرة أخرى باستخدام Token الجديد.</string>
+    <string name="home_stealth_title">إخفاء Tsuyu عن التطبيقات الأخرى</string>
+    <string name="home_stealth_description">ملاحظة: قد تتوقف التطبيقات التي تعتمد على Shizuku عن العمل بشكل صحيح.</string>
+    <string name="home_learn_more_title">دليل المطورين</string>
+    <string name="home_learn_more_description">تعرّف على كيفية إنشاء تطبيقات باستخدام Shizuku</string>
+    <string name="home_adb_is_limited_title">يلزم اتخاذ خطوة أخرى</string>
+    <string name="home_adb_is_limited_description">تقيّد الشركة المصنّعة لجهازك أذونات adb، لذلك لن تعمل التطبيقات التي تستخدم Shizuku بشكل صحيح.\n\nعادةً ما يرفع أحد الخيارات في \"خيارات المطور\" هذا القيد. توضّح المساعدة كيفية ذلك.\n\nقد تحتاج إلى إعادة تشغيل Tsuyu بعد ذلك.</string>
+    <string name="home_dialog_reboot_required_title">إعادة التشغيل مطلوبة</string>
+    <string name="home_dialog_reboot_required_message">يحتاج Tsuyu إلى إعادة تشغيل الجهاز ليعمل بشكل صحيح. يُرجى إعادة تشغيل جهازك.</string>
+    <string name="home_dialog_duplicate_app_detected_title">تم اكتشاف تطبيق مكرر</string>
+    <string name="home_dialog_duplicate_app_detected_message">هناك إصدار آخر من هذا التطبيق مثبّت. يُرجى إلغاء تثبيت جميع الإصدارات الأخرى وإعادة تشغيل جهازك.</string>
+    <string name="home_dialog_button_exit">خروج</string>
+    <string name="app_management_dialog_adb_is_limited_title">أذونات adb محدودة</string>
+    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[من المرجّح أن الشركة المصنّعة لجهازك تقيّد أذونات adb.<p>قد تجد حلًا لنظامك في <b><a href="%1$s">هذا المستند</a></b>.]]></string>
+    <string name="app_management_item_summary_requires_root">* يتطلب تشغيل Tsuyu باستخدام root</string>
     <string name="app_management_toggle_all">تبديل الكل</string>
-    <!-- Terminal -->
-    <string name="home_terminal_title">استخدم Tsuyu في تطبيقات المحطة</string>
-    <string name="home_terminal_description">تشغيل أوامر shell في تطبيقات المحطة الطرفية من خلال
-        Tsuyu</string>
-    <string name="terminal_tutorial_miui">أبلغ المستخدمون أن MIUI يكسر إطار عمل الوصول إلى التخزين،
-        والذي تستخدمه وظيفة التصدير.</string>
-    <string name="terminal_tutorial_miui_2">إذا كنت تستخدم MIUI، فقد تحتاج إلى استخراج الملف من مجلد
-        الأصول في ملف APK الخاص بـ Shizuku.</string>
-    <string name="terminal_tutorial_1">تصدير الملفات إلى مجلد جديد.</string>
-    <string name="terminal_tutorial_1_description">سيتم تصدير ملفين: %1$s و %2$s. إذا كانت الملفات
-        موجودة بالفعل في المجلد المحدد، فسيتم حذفها.</string>
+    <string name="home_terminal_title">استخدام Tsuyu في تطبيقات Terminal</string>
+    <string name="home_terminal_description">تنفيذ أوامر Shell في تطبيقات Terminal عبر Tsuyu</string>
+    <string name="terminal_tutorial_miui">يفيد المستخدمون بأن MIUI تعطّل Storage Access Framework الذي يستخدمه التصدير.</string>
+    <string name="terminal_tutorial_miui_2">في MIUI، قد تحتاج إلى استخراج الملف من مجلد assets في ملف APK الخاص بتطبيق Tsuyu.</string>
+    <string name="terminal_tutorial_1">صدّر الملفات إلى مجلد جديد.</string>
+    <string name="terminal_tutorial_1_description">يتم تصدير ملفين: %1$s و%2$s. يتم استبدال الملفات التي تحمل هذين الاسمين في المجلد المحدد.</string>
     <string name="terminal_export_files">تصدير الملفات</string>
-    <string name="terminal_tutorial_2">استخدم تطبيق المحطة الطرفية الخاص بك لنسخ الملفات إلى دليل
-        الملفات الخاص به.</string>
-    <string name="terminal_tutorial_2_description">نصيحة: إذا كان دليل الصفحة الرئيسية لتطبيقك
-        الطرفي (~) موجودًا في دليل الملفات الخاصة، فإن وضع الملفات هناك سيسمح لك بتشغيل %1$s دون
-        كتابة المسار.\n\nوإلا، يمكنك إنشاء اسم مستعار لـ %2$s في ملف تكوين تطبيقك الطرفي %3$s .</string>
-    <string name="terminal_tutorial_3">افتح shell باستخدام الأمر التالي:</string>
-    <string name="rish_description"><![CDATA[باستخدام %1$s، يمكنك تشغيل أوامر shell في أي تطبيق طرفي. انقر فوق<p>لمعرفة المزيد حول كيفية استخدامه.]]></string>
-    <!-- Stealth -->
-    <!-- Settings -->
+    <string name="terminal_tutorial_2">استخدم تطبيق Terminal لنسخ الملفات إلى مجلد الملفات الخاص به.</string>
+    <string name="terminal_tutorial_2_description">نصيحة: إذا كان المجلد الرئيسي (~) لتطبيق Terminal داخل مجلد الملفات الخاص به، فضع الملفات هناك لتشغيل %1$s بدون مسار.\n\nوإلا فأنشئ اسمًا بديلًا (alias) لـ %2$s في ملف الإعدادات %3$s الخاص بتطبيق Terminal.</string>
+    <string name="terminal_tutorial_3">افتح Shell باستخدام هذا الأمر:</string>
+    <string name="rish_description"><![CDATA[باستخدام %1$s، يمكنك تنفيذ أوامر Shell في أي تطبيق Terminal.<p>المس لمعرفة كيفية استخدامه.]]></string>
+    <string name="stealth_warning_compatibility">قد لا تعمل بعض التطبيقات التي تستخدم Shizuku أثناء إخفاء Tsuyu، لأنها تتحقق من تثبيت Shizuku.</string>
+    <string name="stealth_warning_compatibility_2">كحل بديل، أظهِر Tsuyu لبعض الوقت. يؤدي ذلك إلى تثبيت تطبيق مؤقت باسم الحزمة الأصلي. أخفِ Tsuyu مرة أخرى عند الانتهاء.</string>
+    <string name="stealth_warning_compatibility_3">المس هذه البطاقة لنسخ مقتطف برمجي لمطوّر التطبيق. به يعمل التحقق من \"تثبيت Shizuku\" لديه حتى أثناء إخفاء Tsuyu.</string>
+    <string name="stealth_warning_detection">قد تتمكن بعض التطبيقات من اكتشاف Tsuyu حتى عند إخفائه.</string>
+    <string name="stealth_info_reconfigure">بعد تثبيت النسخة المخفية، أعِد إقران Tsuyu وإعداده.</string>
+    <string name="stealth_info_rish">بالنسبة إلى rish: صدّر الملفات مرة أخرى بعد تثبيت النسخة المخفية.</string>
+    <string name="stealth_info_intents">بالنسبة إلى Intents: استخدم اسم الحزمة الجديد في Intents.</string>
+    <string name="stealth_info_update">للنسخة المخفية توقيع مختلف، لذا لا يمكن تحديثها إلا من خلال التطبيق نفسه.</string>
+    <string name="stealth_package_name">اسم الحزمة (اختياري)</string>
+    <string name="stealth_package_name_helper_text">إذا تُرك فارغًا، تتم إضافة لاحقة عشوائية إلى اسم الحزمة.</string>
+    <string name="stealth_error_ends_with_period">لا يمكن أن ينتهي اسم الحزمة بنقطة.</string>
+    <string name="stealth_error_invalid_characters">يُسمح بالحروف والأرقام والنقاط فقط.</string>
+    <string name="stealth_error_needs_two_segments">يجب أن يتكوّن اسم الحزمة من جزأين على الأقل مفصولين بنقطة.</string>
+    <string name="stealth_error_segment_starts_with_number">لا يمكن أن يبدأ أي جزء برقم.</string>
+    <string name="stealth_choose_folder_message">اختر مجلدًا لحفظ ملف APK الجديد فيه.</string>
+    <string name="stealth_uninstall_required">إلغاء التثبيت مطلوب</string>
+    <string name="stealth_uninstall_message">سيطلب منك Android الآن إلغاء تثبيت Tsuyu. ثم ثبّت النسخة الجديدة.</string>
+    <string name="stealth_uninstall">إلغاء التثبيت</string>
+    <string name="stealth_hide">إخفاء</string>
+    <string name="stealth_unhide">إظهار</string>
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_behavior">سلوك</string>
-    <string name="settings_start_on_boot">البدء عند التمهيد</string>
-    <string name="settings_start_on_boot_summary">يتطلب Android 11+ أو الجذر</string>
-    <string name="settings_start_on_boot_bug">بسبب وجود خلل في نظامي التشغيل Android 11-12، لا يتذكر
-        التصحيح اللاسلكي أي شبكات معتمدة.\n\nستحتاج إلى إعادة تفويض الشبكة عند كل إعادة تشغيل من
-        خلال النقر على \"السماح\" عند ظهور مربع حوار التفويض.</string>
-    <string name="settings_use_system_color">استخدم لون سمة النظام</string>
-    <string name="settings_watchdog">مراقب</string>
-    <string name="settings_watchdog_summary">إعادة تشغيل Tsuyu تلقائيًا في حالة تعطله</string>
+    <string name="settings_behavior">السلوك</string>
+    <string name="settings_start_on_boot">التشغيل عند بدء النظام</string>
+    <string name="settings_start_on_boot_summary">يتطلب Android 11 أو إصدارًا أحدث، أو root</string>
+    <string name="settings_start_on_boot_bug">بسبب خطأ في Android 11 و12، ينسى التصحيح اللاسلكي الشبكات التي سمحت بها.\n\nبعد كل إعادة تشغيل، المس \"سماح\" عندما يسأل Android عن السماح بالتصحيح على هذه الشبكة.</string>
+    <string name="settings_use_system_color">استخدام ألوان النظام</string>
+    <string name="settings_watchdog">Watchdog</string>
+    <string name="settings_watchdog_summary">إعادة تشغيل Tsuyu تلقائيًا عند تعطّله</string>
     <string name="settings_tcp_mode">وضع TCP</string>
-    <string name="settings_tcp_mode_summary">"يسمح لـ Tsuyu بإعادة التشغيل دون اتصال Wi-Fi. (يجب
-        أن يكون Tsuyu قد بدأ مرة واحدة بعد إعادة التشغيل)"</string>
-    <string name="settings_tcp_mode_dialog_close_port">"سيتم إغلاق منفذ TCP فورًا. ستحتاج إلى اتصال
-        Wi-Fi لإعادة تشغيل وضع TCP. هل تريد المتابعة؟"</string>
-    <string name="settings_tcp_mode_closing_port">إغلاق منفذ TCP...</string>
-    <string name="settings_restart_dialog_title">مطلوب إعادة التشغيل</string>
-    <string name="settings_restart_dialog_message">يجب على Tsuyu إعادة التشغيل لتطبيق هذا الإعداد.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>يتطلب اتصالاً لاسلكياً. سيستمر شيزوكو بالعمل وينتظر اتصالاً لاسلكياً قبل إعادة التشغيل في الخلفية.</b>]]></string>
+    <string name="settings_tcp_mode_summary">"يتيح لتطبيق Tsuyu إعادة التشغيل بدون Wi-Fi. (يجب أن يكون Tsuyu قد عمل مرة واحدة منذ بدء تشغيل الجهاز.)"</string>
+    <string name="settings_tcp_mode_dialog_close_port">"يتم إغلاق منفذ TCP فورًا. يتطلب تفعيل وضع TCP مرة أخرى اتصالًا بشبكة Wi-Fi. هل تريد المتابعة؟"</string>
+    <string name="settings_tcp_mode_closing_port">جارٍ إغلاق منفذ TCP…</string>
+    <string name="settings_restart_dialog_title">إعادة التشغيل مطلوبة</string>
+    <string name="settings_restart_dialog_message">يحتاج Tsuyu إلى إعادة التشغيل لتطبيق هذا الإعداد.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>يلزم الاتصال بشبكة Wi-Fi. يستمر Tsuyu في العمل ويعيد التشغيل في الخلفية بمجرد الاتصال بشبكة Wi-Fi.</b>]]></string>
     <string name="settings_tcp_port">منفذ TCP</string>
-    <string name="settings_tcp_port_default">افتراضي (5555)</string>
-    <string name="settings_tcp_port_hint">اتركه فارغًا لاستخدام الإعداد الافتراضي (5555)</string>
+    <string name="settings_tcp_port_default">الافتراضي (5555)</string>
+    <string name="settings_tcp_port_hint">اتركه فارغًا لاستخدام الافتراضي (5555)</string>
+    <string name="settings_keep_wireless_debugging">إبقاء التصحيح اللاسلكي قيد التشغيل</string>
+    <string name="settings_keep_wireless_debugging_summary">يبقى التصحيح اللاسلكي قيد التشغيل بعد بدء Tsuyu. عندها يمكن لأجهزة الكمبيوتر التي تم إقرانها سابقًا على الشبكة نفسها الاتصال بـ ADB، لذا استخدم هذا الخيار على الشبكات الموثوقة فقط</string>
+    <string name="settings_auto_disable_usb_debugging">إيقاف تصحيح أخطاء USB تلقائيًا</string>
+    <string name="settings_auto_disable_usb_debugging_summary">إيقاف تصحيح أخطاء USB عند توقف Tsuyu</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_translation_contributors">المساهمون في الترجمة</string>
-    <string name="settings_translation">شارك في الترجمة</string>
-    <string name="settings_translation_summary">ساعدنا في ترجمة %s إلى لغتك</string>
     <string name="settings_user_interface">المظهر</string>
-    <string name="settings_black_night_theme">وضع السواد النقيّ</string>
-    <string name="settings_black_night_theme_summary">استخدم سمة السواد النقيّ إذ الوضع الليلي الذي
-        بالجهاز مفعل</string>
-    <string name="settings_support">يدعم</string>
-    <string name="settings_help">يساعد</string>
+    <string name="settings_black_night_theme">أسود حقيقي</string>
+    <string name="settings_black_night_theme_summary">استخدام اللون الأسود الحقيقي في المظهر الداكن</string>
+    <string name="settings_support">المساعدة والتحديثات</string>
+    <string name="settings_update_stable">مستقر</string>
+    <string name="settings_update_beta">تجريبي</string>
+    <string name="settings_help">المساعدة</string>
     <string name="settings_report_bug">الإبلاغ عن خطأ</string>
-    <string name="settings_advanced">متقدم</string>
-    <string name="settings_legacy_pairing">الاقتران القديم</string>
-    <string name="settings_legacy_pairing_summary">أدخل رمز الاقتران في مربع حوار بدلاً من الإشعار</string>
-    <!-- Bug Report Dialog -->
-    <string name="bug_report_dialog_before_reporting">أولاً، يرجى القيام بما يلي:</string>
+    <string name="settings_advanced">إعدادات متقدمة</string>
+    <string name="settings_legacy_pairing">الإقران القديم</string>
+    <string name="settings_legacy_pairing_summary">إدخال رمز الإقران في مربع حوار بدلًا من إشعار</string>
+    <string name="bug_report_dialog_before_reporting">يُرجى أولًا القيام بما يلي:</string>
     <string name="bug_report_dialog_update">تأكد من أنك تستخدم ^1.</string>
     <string name="bug_report_dialog_link_update">أحدث إصدار</string>
-    <string name="bug_report_dialog_wiki">اقرأ ^1 واتبع جميع خطوات استكشاف الأخطاء وإصلاحها ذات
-        الصلة.</string>
-    <string name="bug_report_dialog_link_wiki">ويكي</string>
-    <string name="bug_report_dialog_issues">ابحث في جميع ^1 لمعرفة ما إذا تم الإبلاغ عن الخطأ الخاص
-        بك بالفعل.</string>
-    <string name="bug_report_dialog_link_issues">المشكلات القائمة</string>
-    <string name="bug_report_dialog_method">يرجى تقديم مشكلة على ^1 إذا كان لديك حساب.</string>
-    <string name="bug_report_dialog_method_2">وإلا، يمكنك إرسال بريد إلكتروني.</string>
-    <string name="bug_report_dialog_button_email">بريد إلكتروني</string>
-    <!-- Snackbar -->
-    <string name="snackbar_invalid_port">يجب أن يكون المنفذ بين 1 و 65535</string>
-    <string name="snackbar_battery_optimization_home">يجب تعطيل تحسين البطارية حتى يعمل التشغيل عند
-        التمهيد/مراقبة التشغيل بشكل صحيح.</string>
-    <string name="snackbar_battery_optimization_settings">يرجى تعطيل تحسين البطارية لاستخدام هذه
-        الميزة.</string>
-    <string name="snackbar_action_fix">يصلح</string>
-    <!-- Updates -->
-    <!-- Toast -->
-    <string name="toast_no_email_app">لم يتم العثور على تطبيق البريد الإلكتروني</string>
-    <string name="toast_shizuku_already_starting">شيزوكو بدأت بالفعل في الخلفية</string>
-    <!-- Dark Mode Setting Override -->
-    <string name="dark_theme">سمة</string>
-    <string name="dark_theme_off">دائما خفيف</string>
-    <string name="dark_theme_on">دائما مظلمة</string>
-    <!-- About -->
+    <string name="bug_report_dialog_wiki">اقرأ ^1 وجرّب الخطوات المناسبة.</string>
+    <string name="bug_report_dialog_link_wiki">صفحة المساعدة</string>
+    <string name="bug_report_dialog_issues">ابحث في ^1 لمعرفة ما إذا كان الخطأ قد تم الإبلاغ عنه من قبل.</string>
+    <string name="bug_report_dialog_link_issues">المشكلات الموجودة</string>
+    <string name="bug_report_dialog_method">إذا كان لديك حساب، يُرجى الإبلاغ عن الخطأ على ^1.</string>
+    <string name="bug_report_dialog_method_2">وإلا يمكنك إرسال رسالة بريد إلكتروني.</string>
+    <string name="bug_report_dialog_button_email">البريد الإلكتروني</string>
+    <string name="snackbar_invalid_port">يجب أن يكون المنفذ بين 1 و65535</string>
+    <string name="snackbar_battery_optimization_home">يتطلب التشغيل عند بدء النظام وWatchdog إيقاف تحسين البطارية.</string>
+    <string name="snackbar_battery_optimization_settings">يُرجى إيقاف تحسين البطارية لاستخدام هذه الميزة.</string>
+    <string name="snackbar_action_fix">إصلاح</string>
+    <string name="snackbar_update_available">يتوفر تحديث</string>
+    <string name="snackbar_action_update">تحديث</string>
+    <string name="check_for_updates">البحث عن تحديثات</string>
+    <string name="update_latest_installed">أحدث إصدار مثبّت بالفعل</string>
+    <string name="update_check_failed">يتعذّر البحث عن تحديثات</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث…</string>
+    <string name="update_download_failed">يتعذّر تنزيل التحديث</string>
+    <string name="update_success">تم تثبيت التحديث</string>
+    <string name="update_failed">تعذّر التحديث</string>
+    <string name="toast_no_email_app">لم يتم العثور على تطبيق بريد إلكتروني</string>
+    <string name="toast_shizuku_already_starting">Tsuyu قيد التشغيل بالفعل في الخلفية</string>
+    <string name="toast_accessibility_tv_only">هذه الخدمة مخصّصة لأجهزة التلفاز فقط</string>
+    <string name="toast_pairing_timeout">انتهت مهلة الإقران</string>
+    <string name="dark_theme">المظهر</string>
+    <string name="dark_theme_off">فاتح دائمًا</string>
+    <string name="dark_theme_on">داكن دائمًا</string>
+    <string name="follow_system">اتباع النظام</string>
     <string name="action_about">حول</string>
-    <string name="about_dialog_button_close">يغلق</string>
-    <string name="about_view_source_code"><![CDATA[عرض التعليمات البرمجية المصدر في %s]]></string>
-    <!-- Start/Stop -->
+    <string name="about_dialog_button_close">إغلاق</string>
+    <string name="about_view_source_code"><![CDATA[عرض الشيفرة المصدرية على %s]]></string>
+    <string name="buy_me_a_coffee">اشترِ لي قهوة</string>
+    <string name="start">تشغيل</string>
+    <string name="stop">إيقاف</string>
     <string name="action_stop">إيقاف Tsuyu</string>
-    <string name="dialog_stop_message">سيتم إيقاف خدمة Tsuyu.</string>
-    <!-- Notification -->
-    <string name="notification_channel_service_status">بدء حالة الخدمة</string>
-    <string name="notification_service_starting">بدأت خدمة Tsuyu…</string>
-    <string name="notification_service_start_failed">فشل بدء تشغيل خدمة Tsuyu.</string>
-    <string name="notification_service_start_no_root">فشل في طلب إذن الجذر (الروت).</string>
-    <string name="notification_working">يعمل…</string>
-    <string name="notification_channel_adb_pairing">اقتران التصحيح/العلاج اللاسلكي</string>
-    <string name="notification_adb_pairing_input_paring_code">أدخل رمز الاقتران</string>
-    <string name="notification_adb_pairing_searching_for_service_title">البحث عن خدمة الاقتران</string>
-    <string name="notification_adb_pairing_service_found_title">تم العثور على خدمة الاقتران</string>
-    <string name="notification_adb_pairing_stop_searching">توقف عن البحث</string>
-    <string name="notification_adb_pairing_working_title">الاقتران قيد التقدم</string>
-    <string name="notification_adb_pairing_succeed_title">تم الاقتران بنجاح</string>
-    <string name="notification_adb_pairing_succeed_text">يمكنك بدء خدمة Tsuyu الآن.</string>
-    <string name="notification_adb_pairing_failed_title">فشل الاقتران</string>
-    <string name="notification_adb_pairing_retry">أعد المحاولة</string>
-    <!-- Permission related, appears in system permission UI -->
+    <string name="dialog_stop_message">سيتوقف Tsuyu.</string>
+    <string name="notification_channel_service_status">حالة التشغيل</string>
+    <string name="notification_service_starting">جارٍ تشغيل Tsuyu…</string>
+    <string name="notification_service_start_failed">تعذّر تشغيل Tsuyu.</string>
+    <string name="notification_service_start_no_root">لم يتم منح إذن الوصول إلى root.</string>
+    <string name="notification_working">جارٍ العمل…</string>
+    <string name="notification_channel_adb_pairing">إقران التصحيح اللاسلكي</string>
+    <string name="notification_adb_pairing_input_paring_code">أدخل رمز الإقران</string>
+    <string name="notification_adb_pairing_searching_for_service_title">جارٍ البحث عن خدمة الإقران</string>
+    <string name="notification_adb_pairing_service_found_title">تم العثور على خدمة الإقران</string>
+    <string name="notification_adb_pairing_stop_searching">إيقاف البحث</string>
+    <string name="notification_adb_pairing_working_title">جارٍ الإقران</string>
+    <string name="notification_adb_pairing_succeed_title">تم الإقران بنجاح</string>
+    <string name="notification_adb_pairing_succeed_text">يمكنك الآن تشغيل Tsuyu.</string>
+    <string name="notification_adb_pairing_failed_title">تعذّر الإقران</string>
+    <string name="notification_adb_pairing_retry">إعادة المحاولة</string>
+    <string name="notification_auth_missing_title">Token مطلوب</string>
+    <string name="notification_auth_missing_message">أضف البيان الإضافي \"auth\" إلى Intent. يمكنك العثور على Token بالمس على \"عرض Intents\" في التطبيق.</string>
+    <string name="notification_auth_invalid_title">Token غير صالح</string>
+    <string name="notification_auth_invalid_message">تأكد من أن Token في Intent يطابق الظاهر ضمن \"عرض Intents\" في التطبيق.</string>
     <string name="permission_label">الوصول إلى Tsuyu</string>
-    <string name="permission_description">اسمح للتطبيق باستخدام Tsuyu.</string>
-    <string name="permission_warning_template"><![CDATA[هل تريد السماح لـ <b>%1$s</b> بـ %2$s؟]]></string>
-    <string name="grant_dialog_button_allow_always">السماح في كل وقت</string>
-    <string name="grant_dialog_button_deny">"منع"</string>
-    <!-- Starter -->
-    <string name="starter">مفتاح التشغيل</string>
-    <string name="start_with_root_failed">لا يمكن بدء الخدمة لأنه لم يتم منح إذن الجذر (الروت) أو قد
-        يكون هذا الجهاز ليس مزوّدًا بحق الوصول إلى الجذر (الروت).</string>
-    <!-- WADB Starter -->
-    <string name="wadb_notification_title">بداية شيزوكو…</string>
-    <string name="wadb_notification_wifi_required">في انتظار اتصال Wi-Fi قبل المتابعة</string>
-    <string name="wadb_notification_retry">في انتظار إعادة المحاولة</string>
-    <string name="wadb_error_title">حدث خطأ أثناء بدء التشغيل</string>
-    <string name="wadb_error_notify_dev">انقر هنا لإعلام المطور.</string>
-    <string name="wadb_permission_error_notification_title">خطأ في الإذن</string>
-    <string name="wadb_permission_error_notification_content">يحتاج شيزوكو إلى WRITE_SECURE_SETTINGS
-        للبدء عند بدء التشغيل. انقر لمعرفة كيفية تفعيله.</string>
-    <string name="wadb_notification_channel">خدمة بدء التشغيل التلقائي لـ ADB</string>
-    <!-- Watchdog -->
-    <string name="watchdog_running">مراقب يعمل</string>
-    <string name="watchdog_turn_off">إيقاف التشغيل</string>
-    <string name="watchdog_shizuku_crashed_title">تحطمت شيزوكو مؤخرًا</string>
-    <string name="watchdog_shizuku_crashed_text">أعاد برنامج المراقبة تشغيل الخدمة. انقر لمعرفة
-        المزيد عن الحلول الممكنة لمنع الأعطال المستقبلية.</string>
+    <string name="permission_description">السماح للتطبيق باستخدام Tsuyu.</string>
+    <string name="permission_warning_template"><![CDATA[هل تريد السماح لتطبيق <b>%1$s</b> بـ%2$s؟]]></string>
+    <string name="grant_dialog_button_allow_always">السماح دائمًا</string>
+    <string name="grant_dialog_button_deny">"رفض"</string>
+    <string name="start_with_root_failed">يتعذّر التشغيل: لم يتم منح إذن الوصول إلى root، أو أن هذا الجهاز غير مفعّل عليه root.</string>
+    <string name="wadb_notification_title">جارٍ تشغيل Tsuyu…</string>
+    <string name="wadb_notification_wifi_required">في انتظار Wi-Fi</string>
+    <string name="wadb_notification_retry">في انتظار المحاولة التالية</string>
+    <string name="wadb_error_title">تعذّر التشغيل عند بدء النظام</string>
+    <string name="wadb_error_notify_dev">المس للإبلاغ عن ذلك للمطوّر.</string>
+    <string name="wadb_permission_error_notification_title">الإذن غير متوفر</string>
+    <string name="wadb_permission_error_notification_content">يحتاج التشغيل عند بدء النظام إلى إذن WRITE_SECURE_SETTINGS. المس لمعرفة كيفية منحه.</string>
+    <string name="wadb_notification_channel">التشغيل التلقائي عبر ADB</string>
+    <string name="watchdog_running">Watchdog قيد التشغيل</string>
+    <string name="watchdog_turn_off">إيقاف</string>
+    <string name="watchdog_shizuku_crashed_title">توقف Tsuyu عن العمل</string>
+    <string name="watchdog_shizuku_crashed_text">أعاد Watchdog تشغيل Tsuyu. المس لمعرفة كيفية منع تكرار التعطل.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">إيقاف التنبيهات</string>
-    <!-- Misc -->
-    <string name="dialog_cannot_open_browser_title">لا يمكن بدء المتصفح</string>
-    <string name="toast_copied_to_clipboard">تم نسخها إلى الحافظة</string>
-    <string name="accessibility_service_description">يوفر دعمًا للاقتران للأجهزة (مثل أجهزة
-        التلفزيون التي تعمل بنظام أندرويد 14+) التي لا يمكن فيها استخدام الإشعارات أو تقسيم
-        الشاشة.\n\nيُمكّن شيزوكو من استخراج رمز الاقتران من شاشة اقتران تصحيح أخطاء الشبكة
-        اللاسلكية. سيُعطّل تلقائيًا بمجرد العثور على رمز الاقتران.</string>
-    <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s لا يدعم النسخة الحديثة من Shizuku</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[تم إهمال Legacy Shizuku منذ آذار (مارس) 2019. أيضًا ، لا يعمل Shizuku القديم على أنظمة Android الأحدث. <p> يُرجى مطالبة مطور <b> %1$s </b> بالتحديث.]]></string>
-    <string name="dialog_requesting_legacy_title">يطلب %1$s تطبيق Shizuku القديم</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[يحتوي <b> %1$s </b> على دعم Shizuku الحديث ، لكنه يتطلب شيزوكو القديم. قد يكون هذا بسبب عدم تشغيل Shizuku ، يرجى التحقق في تطبيق Tsuyu. <p> تم إيقاف Legacy Shizuku منذ آذار (مارس) 2019.]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">افتح Shizuku</string>
-    <string name="wadb_notification_attempt_now">حاول الآن</string>
+    <string name="success">تم بنجاح</string>
+    <string name="error">خطأ</string>
+    <string name="off">متوقف</string>
+    <string name="choose_folder">اختيار مجلد</string>
+    <string name="dialog_cannot_open_browser_title">يتعذّر فتح المتصفح</string>
+    <string name="toast_copied_to_clipboard">تم النسخ إلى الحافظة</string>
+    <string name="accessibility_service_description">تساعد في الإقران على الأجهزة التي لا تتوفر فيها الإشعارات أو تقسيم الشاشة، مثل أجهزة التلفاز بنظام Android 14 أو أحدث.\n\nيستخدمها Tsuyu لقراءة رمز الإقران من شاشة التصحيح اللاسلكي. تتوقف الخدمة تلقائيًا بعد العثور على الرمز.</string>
+    <string name="dialog_legacy_not_support_title">%1$s لا يدعم إصدار Shizuku الحالي</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[لم يعد إصدار Shizuku القديم مدعومًا منذ مارس 2019، ولا يعمل على إصدارات Android الأحدث.<p>يُرجى مطالبة مطوّر <b>%1$s</b> بتحديث.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s يطلب إصدار Shizuku القديم</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> يدعم إصدار Shizuku الحالي لكنه يطلب الإصدار القديم. من المرجّح أن Tsuyu غير قيد التشغيل، يُرجى التحقق في التطبيق.<p>لم يعد إصدار Shizuku القديم مدعومًا منذ مارس 2019.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">فتح Tsuyu</string>
+    <string name="wadb_notification_attempt_now">المحاولة الآن</string>
+    <string name="tab_status">الحالة</string>
+    <string name="tab_apps">التطبيقات</string>
+    <string name="tab_log">السجل</string>
+    <string name="tab_tools">الأدوات</string>
+    <string name="home_status_badge_on">نشط</string>
+    <string name="home_status_badge_off">متوقف</string>
+    <string name="home_status_stopped_summary">لا تعمل التطبيقات التي تستخدم Tsuyu إلا أثناء تشغيله.</string>
+    <string name="home_status_boot_started">تم التشغيل تلقائيًا عند بدء النظام، %1$s</string>
+    <string name="home_method_wireless">عبر التصحيح اللاسلكي</string>
+    <string name="home_method_root">عبر root</string>
+    <string name="home_method_computer">عبر جهاز كمبيوتر</string>
+    <string name="home_button_start">تشغيل</string>
+    <string name="home_button_restart">إعادة التشغيل</string>
+    <string name="action_stop_short">إيقاف</string>
+    <string name="home_setup_title">إعداد Tsuyu</string>
+    <string name="home_setup_summary">مطلوب مرة واحدة فقط.</string>
+    <string name="home_setup_dev_options">تفعيل خيارات المطور</string>
+    <string name="home_setup_dev_options_summary">في \"حول الهاتف\"، المس \"رقم الإصدار\" سبع مرات.</string>
+    <string name="home_setup_dev_options_done">خيارات المطور مفعّلة</string>
+    <string name="home_setup_pair">الإقران بهذا الجهاز</string>
+    <string name="home_setup_pair_summary">أدخل رمز الإقران من \"التصحيح اللاسلكي\" في الإشعار.</string>
+    <string name="home_setup_start">تشغيل Tsuyu</string>
+    <string name="home_setup_start_summary">المس \"تشغيل\" في الأعلى.</string>
+    <string name="home_check_title">جاهز للتشغيل</string>
+    <string name="home_check_root">الوصول إلى root متاح</string>
+    <string name="home_check_dev_options_off">خيارات المطور متوقفة</string>
+    <string name="home_check_wifi">متصل بشبكة Wi-Fi</string>
+    <string name="home_check_no_wifi">غير متصل بشبكة Wi-Fi</string>
+    <string name="home_check_no_wifi_summary">يحتاج التصحيح اللاسلكي إلى شبكة Wi-Fi.</string>
+    <string name="home_check_last_start_ok">نجح آخر تشغيل تلقائي، %1$s</string>
+    <string name="home_check_last_start_failed">تعذّر آخر تشغيل تلقائي، %1$s</string>
+    <string name="home_check_last_start_waiting">التشغيل التلقائي في انتظار Wi-Fi</string>
+    <string name="button_open">فتح</string>
+    <string name="button_pair">إقران</string>
+    <string name="button_command">الأمر</string>
+    <string name="home_other_title">طرق أخرى للتشغيل</string>
+    <string name="home_other_root">التشغيل باستخدام root</string>
+    <string name="home_other_wireless">التشغيل عبر التصحيح اللاسلكي</string>
+    <string name="home_other_pair">الإقران للتصحيح اللاسلكي</string>
+    <string name="home_other_computer">التشغيل من جهاز كمبيوتر</string>
+    <string name="home_other_computer_summary">نفّذ أمر adb واحدًا.</string>
+    <string name="home_other_guide">دليل خطوة بخطوة</string>
+    <string name="home_apps_summary">%1$d من %2$d مسموح</string>
+    <string name="home_apps_empty">لم يطلب أي تطبيق Tsuyu حتى الآن.</string>
+    <string name="home_apps_allow_all">تفعيل الكل</string>
+    <string name="home_apps_revoke_all">إيقاف الكل</string>
+    <string name="home_apps_allowed">مسموح</string>
+    <string name="home_apps_wants_access">يطلب الوصول</string>
+    <string name="activity_log_title">النشاط</string>
+    <string name="activity_log_empty">لم يتم تسجيل أي شيء بعد.</string>
+    <string name="activity_log_off">التسجيل متوقف. فعّله من الإعدادات.</string>
+    <string name="activity_log_clear">محو</string>
+    <string name="log_service_stopped">توقف Tsuyu</string>
+    <string name="log_service_crashed">توقف Tsuyu بشكل غير متوقع</string>
+    <string name="log_request_allowed">%1$s: تمت الموافقة على الطلب</string>
+    <string name="log_request_denied">%1$s: تم رفض الطلب</string>
+    <string name="log_access_granted">%1$s: تم السماح بالوصول</string>
+    <string name="log_access_revoked">%1$s: تمت إزالة الوصول</string>
+    <string name="settings_log">السجل</string>
+    <string name="settings_activity_log">تسجيل الأحداث</string>
+    <string name="settings_activity_log_summary">مرات التشغيل والإيقاف والوصول لعلامة تبويب السجل</string>
+    <string name="activity_log_filter_all">الكل</string>
+    <string name="activity_log_filter_service">الخدمة</string>
+    <string name="activity_log_filter_boot">بدء النظام</string>
+    <string name="activity_log_filter_apps">التطبيقات</string>
+    <string name="activity_log_filter_empty">لم يتم تسجيل أي شيء في هذه الفئة.</string>
+    <string name="log_service_started_via">تم تشغيل Tsuyu عبر %1$s</string>
+    <string name="log_watchdog_restart">Watchdog يعيد تشغيل Tsuyu</string>
+    <string name="log_paired">تم الإقران عبر التصحيح اللاسلكي</string>
+    <string name="log_pairing_failed">تعذّر الإقران: %1$s</string>
+    <string name="log_app_updated">تم تحديث Tsuyu إلى %1$s</string>
+    <string name="boot_log_boot">تم بدء تشغيل الجهاز</string>
+    <string name="boot_log_attempt">التشغيل عند بدء النظام: المحاولة %1$s</string>
+    <string name="boot_log_waiting_wifi">التشغيل عند بدء النظام: في انتظار Wi-Fi</string>
+    <string name="boot_log_port">التشغيل عند بدء النظام: تم العثور على التصحيح اللاسلكي على المنفذ %1$s</string>
+    <string name="boot_log_started">تم تشغيل Tsuyu</string>
+    <string name="boot_log_failed">تعذّر التشغيل عند بدء النظام: %1$s</string>
+    <string name="settings_update_background">البحث في الخلفية</string>
+    <string name="settings_update_background_summary">البحث عن تحديثات بانتظام، حتى عند إغلاق Tsuyu</string>
+    <string name="settings_update_interval">الفاصل الزمني</string>
+    <string name="update_interval_6h">كل 6 ساعات</string>
+    <string name="update_interval_12h">كل 12 ساعة</string>
+    <string name="update_interval_daily">يوميًا</string>
+    <string name="update_interval_weekly">أسبوعيًا</string>
+    <string name="update_interval_custom">مخصّص</string>
+    <string name="update_interval_custom_title">الفاصل الزمني بالساعات</string>
+    <plurals name="update_interval_hours">
+        <item quantity="zero">كل %1$d ساعة</item>
+        <item quantity="one">كل ساعة</item>
+        <item quantity="two">كل ساعتين</item>
+        <item quantity="few">كل %1$d ساعات</item>
+        <item quantity="many">كل %1$d ساعة</item>
+        <item quantity="other">كل %1$d ساعة</item>
+    </plurals>
+    <string name="settings_update_auto_install">تثبيت التحديثات تلقائيًا</string>
+    <string name="settings_update_auto_install_summary">التثبيت بدون سؤال حيثما يسمح Android بذلك (Android 12 والإصدارات الأحدث). وإلا يظهر إشعار.</string>
+    <string name="notification_channel_updates">التحديثات</string>
+    <string name="notification_update_title">Tsuyu %1$s متوفر</string>
+    <string name="notification_update_text">المس للتثبيت</string>
+    <string name="log_update_found">تم العثور على التحديث %1$s</string>
+    <string name="log_update_failed">تعذّر التحديث التلقائي: %1$s</string>
 </resources>

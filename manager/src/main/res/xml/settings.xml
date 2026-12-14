@@ -58,10 +58,6 @@
             android:key="translation_contributors"
             android:title="@string/settings_translation_contributors" />
 
-        <Preference
-            android:key="translation"
-            android:title="@string/settings_translation" />
-
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -97,6 +93,27 @@
             android:summary="%s"
             android:title="@string/check_for_updates" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="update_background"
+            android:summary="@string/settings_update_background_summary"
+            android:title="@string/settings_update_background" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="24"
+            android:dependency="update_background"
+            android:entries="@array/update_interval"
+            android:entryValues="@array/update_interval_value"
+            android:key="update_interval"
+            android:title="@string/settings_update_interval" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:dependency="update_background"
+            android:key="update_auto_install"
+            android:summary="@string/settings_update_auto_install_summary"
+            android:title="@string/settings_update_auto_install" />
+
         <Preference
             android:key="help"
             android:title="@string/settings_help" />
@@ -104,6 +121,18 @@
         <Preference
             android:key="report_bug"
             android:title="@string/settings_report_bug" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_log"
+        android:title="@string/settings_log">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="activity_log"
+            android:summary="@string/settings_activity_log_summary"
+            android:title="@string/settings_activity_log" />
 
     </PreferenceCategory>
 

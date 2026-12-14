@@ -1,5 +1,6 @@
 package moe.shizuku.manager.authorization
 
+import moe.shizuku.manager.utils.ActivityLog
 import android.app.Dialog
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -108,10 +109,12 @@ class RequestPermissionActivity : AppActivity() {
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
             button1.setOnClickListener {
                 setResult(uid, pid, requestCode, allowed = true, onetime = false)
+                ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, label.toString())
                 dialog.dismiss()
             }
             button3.setOnClickListener {
                 setResult(uid, pid, requestCode, allowed = false, onetime = true)
+                ActivityLog.add(ActivityLog.Event.REQUEST_DENIED, label.toString())
                 dialog.dismiss()
             }
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,

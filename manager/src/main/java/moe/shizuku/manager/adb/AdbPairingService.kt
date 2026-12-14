@@ -1,5 +1,6 @@
 package moe.shizuku.manager.adb
 
+import moe.shizuku.manager.utils.ActivityLog
 import android.annotation.TargetApi
 import android.app.*
 import android.content.Context
@@ -184,6 +185,7 @@ class AdbPairingService : Service() {
 
         if (success) {
             Log.i(tag, "Pair succeed")
+            ActivityLog.add(ActivityLog.Event.PAIRED)
 
             title = getString(R.string.notification_adb_pairing_succeed_title)
             text = getString(R.string.notification_adb_pairing_succeed_text)
@@ -191,6 +193,7 @@ class AdbPairingService : Service() {
             stopSearch()
         } else {
             title = getString(R.string.notification_adb_pairing_failed_title)
+            ActivityLog.add(ActivityLog.Event.PAIRING_FAILED, exception?.message ?: exception?.javaClass?.simpleName ?: "")
 
             text = when (exception) {
                 is ConnectException -> {

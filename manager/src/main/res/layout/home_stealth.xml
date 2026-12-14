@@ -17,6 +17,8 @@
             android:src="@drawable/ic_visibility_off_outline_24" />
 
         <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
             style="@style/CardTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -27,6 +29,8 @@
     </LinearLayout>
 
     <TextView
+            android:textAlignment="viewStart"
+            android:textDirection="locale"
         style="@style/CardSummary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
