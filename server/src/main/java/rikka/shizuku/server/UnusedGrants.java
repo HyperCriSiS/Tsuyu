@@ -12,6 +12,22 @@ final class UnusedGrants {
     }
 
     /**
+     * Only the time the server runs counts, so the time it did not is added to the last use of a grant
+     * when the server starts.
+     *
+     * @param lastSeen when the server last wrote its config, 0 if that is not known
+     * @return the last use to go on with: never earlier than before and never later than now, unless
+     * the clock is behind. Without a valid time of the last run the grant starts counting now.
+     */
+    static long afterDowntime(long lastUsed, long lastSeen, long now) {
+        if (lastUsed < MIN_TIME || now < MIN_TIME) {
+            return lastUsed;
+        }
+        long shifted = lastSeen < MIN_TIME || lastSeen > now ? now : Math.min(now, lastUsed + (now - lastSeen));
+        return Math.max(lastUsed, shifted);
+    }
+
+    /**
      * @param lastUsed when the grant was last used, 0 if that is not known yet
      * @param days     the period chosen in the manager, 0 to never revoke
      * @return whether the grant was not used for longer than the period. Never without a valid time of

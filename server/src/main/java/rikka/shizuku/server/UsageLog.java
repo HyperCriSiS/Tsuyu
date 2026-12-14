@@ -76,19 +76,37 @@ final class UsageLog {
         }
     }
 
+    private App app(int uid) {
+        App app = apps.get(uid);
+        if (app == null) {
+            apps.put(uid, app = new App());
+        }
+        return app;
+    }
+
+    /**
+     * For a sign of life that is no use to show, like a process that attaches.
+     *
+     * @return whether it is time to store that the app used its grant
+     */
+    synchronized boolean storeDue(int uid, long now) {
+        App app = app(uid);
+        if (Math.abs(now - app.stored) < STORE_INTERVAL) {
+            return false;
+        }
+        app.stored = now;
+        return true;
+    }
+
     /**
      * @param name what was used, empty if it has no name
      * @return {@link #BECAME_ACTIVE} and {@link #STORE_DUE}, as they apply
      */
     synchronized int record(int uid, String name, long now) {
-        App app = apps.get(uid);
-        if (app == null) {
-            apps.put(uid, app = new App());
-        }
+        App app = app(uid);
         int res = isActive(app.last, now) ? 0 : BECAME_ACTIVE;
         app.last = now;
-        if (Math.abs(now - app.stored) >= STORE_INTERVAL) {
-            app.stored = now;
+        if (storeDue(uid, now)) {
             res |= STORE_DUE;
         }
         if (namesRecorded && !name.isEmpty()) {

@@ -119,6 +119,7 @@ public class ShizukuConfigManager extends ConfigManager {
             // Binder threads change config, so serialize under the lock but keep the slow write outside it.
             String json;
             synchronized (ShizukuConfigManager.this) {
+                config.lastSeen = System.currentTimeMillis();
                 json = GSON_OUT.toJson(config);
             }
             write(json);
@@ -237,9 +238,13 @@ public class ShizukuConfigManager extends ConfigManager {
             changed = true;
         }
 
-        if (changed) {
-            scheduleWriteLocked();
+        // The time the server did not run does not count for unused grants. The write that follows
+        // in any case notes that it runs again.
+        long now = System.currentTimeMillis();
+        for (ShizukuConfig.PackageEntry entry : config.packages) {
+            entry.lastUsed = UnusedGrants.afterDowntime(entry.lastUsed, config.lastSeen, now);
         }
+        scheduleWriteLocked();
     }
 
     /** Writes what is pending right away, for the moment before the server exits. */
@@ -452,17 +457,18 @@ public class ShizukuConfigManager extends ConfigManager {
     /**
      * The UIDs whose grant was not used for the given days, none for 0. A grant without a time of its
      * last use, from before that was stored, starts counting now. Denied entries are left alone.
+     * Every call ends in a write, which notes that the server still runs.
      */
     public List<Integer> unusedGrants(long now, int days) {
         List<Integer> res = new ArrayList<>();
         synchronized (this) {
+            scheduleWriteLocked();
             for (ShizukuConfig.PackageEntry entry : config.packages) {
                 if (!entry.isAllowed()) {
                     continue;
                 }
                 if (entry.lastUsed < UnusedGrants.MIN_TIME && now >= UnusedGrants.MIN_TIME) {
                     entry.lastUsed = now;
-                    scheduleWriteLocked();
                 } else if (UnusedGrants.isUnused(entry.lastUsed, now, days)) {
                     res.add(entry.uid);
                 }

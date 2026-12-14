@@ -34,6 +34,10 @@ public class ShizukuUserServiceManager extends UserServiceManager {
         UserServiceProcesses.kill(ShizukuService.MANAGER_APPLICATION_ID, null);
     }
 
+    public boolean hasUserServices(int uid) {
+        return recordUids.containsValue(uid);
+    }
+
     /**
      * Removes all user services started by the given uid, also when none of its processes is attached.
      */

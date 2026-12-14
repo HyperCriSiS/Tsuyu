@@ -138,6 +138,14 @@ public class UsageLogTest {
     }
 
     @Test
+    public void signOfLifeSharesTheStoreIntervalButIsNoActivity() {
+        assertTrue(log.storeDue(10001, T));
+        assertFalse(log.storeDue(10001, T + 1));
+        assertTrue(log.active(T + 1).isEmpty());
+        assertFalse(storeDue(10001, T + 2));
+    }
+
+    @Test
     public void appIsActiveForTheWindowAfterItsLastUse() {
         log.record(10002, "a", T);
         log.record(10001, "a", T + 5);

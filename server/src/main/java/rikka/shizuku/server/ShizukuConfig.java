@@ -18,6 +18,10 @@ public class ShizukuConfig {
     @SerializedName("packages")
     public List<PackageEntry> packages = new ArrayList<>();
 
+    /** When the file was last written, as wall clock time: about when the server last ran. 0 in older files. */
+    @SerializedName("lastSeen")
+    public long lastSeen;
+
     public static class PackageEntry extends ConfigPackageEntry {
 
         @SerializedName("uid")
