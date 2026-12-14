@@ -7,6 +7,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.system.Os;
 import android.util.AtomicFile;
 
 import androidx.annotation.Nullable;
@@ -81,6 +82,8 @@ public class ShizukuConfigManager extends ConfigManager {
             }
 
             try {
+                // The umask of the starting shell decides the default mode.
+                Os.fchmod(stream.getFD(), 0600);
                 String json = GSON_OUT.toJson(config);
                 stream.write(json.getBytes());
 
