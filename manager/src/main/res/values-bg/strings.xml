@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Изискване на биометрични данни или заключване на екрана, преди приложение да получи достъп</string>
     <string name="settings_announce_state">Обявяване на промените в състоянието</string>
     <string name="settings_announce_state_summary">Изпращане на broadcast %1$s с extra \"state\" (running, stopped, crashed) до приложенията за автоматизация</string>
+    <string name="settings_access_log">Дневник на достъпа</string>
+    <string name="settings_access_log_summary">Записване кои системни услуги използва всяко приложение чрез Tsuyu, никога съдържанието. Докоснете приложение, за да ги видите.</string>
+    <string name="access_log_title">Скорошен достъп</string>
+    <string name="access_log_empty">Нищо не е записано, откакто услугата е стартирана.</string>
+    <string name="access_log_entry">Брой: %1$d, последно: %2$s</string>
+    <string name="access_log_shell">Shell команди</string>
+    <string name="access_log_user_service">Потребителска услуга</string>
     <string name="home_check_death_usb_debugging">Спря, след като USB отстраняването на грешки беше изключено</string>
     <string name="home_check_death_usb_changed">Спря, след като USB връзката се промени</string>
     <string name="home_check_death_screen_off">Спря, след като екранът се изключи</string>

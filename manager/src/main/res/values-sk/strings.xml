@@ -384,6 +384,13 @@
     <string name="settings_confirm_grants_summary">Pred udelením prístupu aplikácii vyžadovať biometriu alebo zámku obrazovky</string>
     <string name="settings_announce_state">Oznamovať zmeny stavu</string>
     <string name="settings_announce_state_summary">Odosielať aplikáciám na automatizáciu broadcast %1$s s extra \"state\" (running, stopped, crashed)</string>
+    <string name="settings_access_log">Protokol prístupov</string>
+    <string name="settings_access_log_summary">Zaznamenávať, ktoré systémové služby každá aplikácia cez Tsuyu používa, nikdy obsah. Klepnutím na aplikáciu ich zobrazíte.</string>
+    <string name="access_log_title">Nedávny prístup</string>
+    <string name="access_log_empty">Od spustenia služby nie je nič zaznamenané.</string>
+    <string name="access_log_entry">Počet: %1$d, naposledy: %2$s</string>
+    <string name="access_log_shell">Príkazy shellu</string>
+    <string name="access_log_user_service">Používateľská služba</string>
     <string name="home_check_death_usb_debugging">Zastavené po vypnutí ladenia cez USB</string>
     <string name="home_check_death_usb_changed">Zastavené po zmene pripojenia USB</string>
     <string name="home_check_death_screen_off">Zastavené po vypnutí obrazovky</string>

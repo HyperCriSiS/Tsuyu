@@ -381,6 +381,13 @@
     <string name="settings_confirm_grants_summary">Minta biometrik atau kunci layar sebelum aplikasi mendapat akses</string>
     <string name="settings_announce_state">Umumkan perubahan status</string>
     <string name="settings_announce_state_summary">Kirim siaran %1$s dengan ekstra \"state\" (running, stopped, crashed) ke aplikasi otomatisasi</string>
+    <string name="settings_access_log">Log akses</string>
+    <string name="settings_access_log_summary">Catat layanan sistem mana yang digunakan setiap aplikasi melalui Tsuyu, tidak pernah isinya. Ketuk aplikasi untuk melihatnya.</string>
+    <string name="access_log_title">Akses terbaru</string>
+    <string name="access_log_empty">Belum ada yang tercatat sejak layanan dimulai.</string>
+    <string name="access_log_entry">Jumlah: %1$d, terakhir: %2$s</string>
+    <string name="access_log_shell">Perintah shell</string>
+    <string name="access_log_user_service">Layanan pengguna</string>
     <string name="home_check_death_usb_debugging">Berhenti setelah Proses debug USB dinonaktifkan</string>
     <string name="home_check_death_usb_changed">Berhenti setelah koneksi USB berubah</string>
     <string name="home_check_death_screen_off">Berhenti setelah layar mati</string>

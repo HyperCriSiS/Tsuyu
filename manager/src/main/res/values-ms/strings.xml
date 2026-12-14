@@ -381,6 +381,13 @@
     <string name="settings_confirm_grants_summary">Minta biometrik atau kunci skrin sebelum apl mendapat akses</string>
     <string name="settings_announce_state">Umumkan perubahan keadaan</string>
     <string name="settings_announce_state_summary">Hantar siaran %1$s dengan tambahan \"state\" (running, stopped, crashed) kepada apl automasi</string>
+    <string name="settings_access_log">Log akses</string>
+    <string name="settings_access_log_summary">Rekod perkhidmatan sistem yang digunakan oleh setiap apl melalui Tsuyu, tidak sekali-kali kandungannya. Ketik apl untuk melihatnya.</string>
+    <string name="access_log_title">Akses terbaharu</string>
+    <string name="access_log_empty">Tiada yang direkodkan sejak perkhidmatan bermula.</string>
+    <string name="access_log_entry">Bilangan: %1$d, terakhir: %2$s</string>
+    <string name="access_log_shell">Perintah shell</string>
+    <string name="access_log_user_service">Perkhidmatan pengguna</string>
     <string name="home_check_death_usb_debugging">Berhenti selepas Penyahpepijatan USB dimatikan</string>
     <string name="home_check_death_usb_changed">Berhenti selepas sambungan USB berubah</string>
     <string name="home_check_death_screen_off">Berhenti selepas skrin dimatikan</string>

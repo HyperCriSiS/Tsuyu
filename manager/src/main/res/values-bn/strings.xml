@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">কোনো অ্যাপ অ্যাক্সেস পাওয়ার আগে বায়োমেট্রিক্স বা স্ক্রিন লক চাওয়া হবে</string>
     <string name="settings_announce_state">অবস্থার পরিবর্তন জানান</string>
     <string name="settings_announce_state_summary">অটোমেশন অ্যাপগুলিতে \"state\" এক্সট্রা (running, stopped, crashed) সহ %1$s ব্রডকাস্ট পাঠান</string>
+    <string name="settings_access_log">অ্যাক্সেস লগ</string>
+    <string name="settings_access_log_summary">প্রতিটি অ্যাপ Tsuyu-র মাধ্যমে কোন সিস্টেম পরিষেবা ব্যবহার করে তা রেকর্ড করুন, বিষয়বস্তু কখনোই নয়। দেখতে একটি অ্যাপে আলতো চাপুন।</string>
+    <string name="access_log_title">সাম্প্রতিক অ্যাক্সেস</string>
+    <string name="access_log_empty">পরিষেবা শুরু হওয়ার পর থেকে কিছু রেকর্ড হয়নি।</string>
+    <string name="access_log_entry">সংখ্যা: %1$d, সর্বশেষ: %2$s</string>
+    <string name="access_log_shell">শেল কমান্ড</string>
+    <string name="access_log_user_service">ইউজার সার্ভিস</string>
     <string name="home_check_death_usb_debugging">USB ডিবাগিং বন্ধ করার পরে বন্ধ হয়েছে</string>
     <string name="home_check_death_usb_changed">USB সংযোগ বদলানোর পরে বন্ধ হয়েছে</string>
     <string name="home_check_death_screen_off">স্ক্রিন বন্ধ হওয়ার পরে বন্ধ হয়েছে</string>

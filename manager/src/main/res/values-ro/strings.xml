@@ -383,6 +383,13 @@
     <string name="settings_confirm_grants_summary">Solicită date biometrice sau blocarea ecranului înainte ca o aplicație să primească acces</string>
     <string name="settings_announce_state">Anunță schimbările de stare</string>
     <string name="settings_announce_state_summary">Trimite difuzarea %1$s cu extra \"state\" (running, stopped, crashed) către aplicațiile de automatizare</string>
+    <string name="settings_access_log">Jurnal de acces</string>
+    <string name="settings_access_log_summary">Înregistrează ce servicii de sistem folosește fiecare aplicație prin Tsuyu, niciodată conținutul. Atinge o aplicație pentru a le vedea.</string>
+    <string name="access_log_title">Acces recent</string>
+    <string name="access_log_empty">Nu s-a înregistrat nimic de la pornirea serviciului.</string>
+    <string name="access_log_entry">Număr: %1$d, ultima dată: %2$s</string>
+    <string name="access_log_shell">Comenzi shell</string>
+    <string name="access_log_user_service">Serviciu de utilizator</string>
     <string name="home_check_death_usb_debugging">S-a oprit după dezactivarea depanării USB</string>
     <string name="home_check_death_usb_changed">S-a oprit după schimbarea conexiunii USB</string>
     <string name="home_check_death_screen_off">S-a oprit după stingerea ecranului</string>

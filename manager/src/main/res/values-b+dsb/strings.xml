@@ -384,6 +384,13 @@
     <string name="settings_confirm_grants_summary">Do togo, až aplikacija pśistup dostanjo, se za biometriju abo zawrěśim wobrazowki pšašaś</string>
     <string name="settings_announce_state">Změny stawa k wěsći daś</string>
     <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) aplikacijam za awtomatizaciju pósłaś</string>
+    <string name="settings_access_log">Pśistupny protokol</string>
+    <string name="settings_access_log_summary">Zapisaś, kótare systemowe słužby kužde nałoženje pśez Tsuyu wužywa, nigdy wopśimjeśe. Pótusniśo nałoženje, aby je wiźeł.</string>
+    <string name="access_log_title">Nejnowšy pśistup</string>
+    <string name="access_log_empty">Wót startowanja słužby njejo se nic zapisało.</string>
+    <string name="access_log_entry">Licba: %1$d, slědny raz: %2$s</string>
+    <string name="access_log_shell">Shell-pśikaze</string>
+    <string name="access_log_user_service">Wužywarska słužba</string>
     <string name="home_check_death_usb_debugging">Zastajone, za tym až USB-debugowanje jo se wótšaltowało</string>
     <string name="home_check_death_usb_changed">Zastajone, za tym až USB-zwisk jo se změnił</string>
     <string name="home_check_death_screen_off">Zastajone, za tym až wobrazowka jo se wótšaltowała</string>

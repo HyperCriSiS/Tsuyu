@@ -383,6 +383,13 @@
     <string name="settings_confirm_grants_summary">Pedir datos biométricos o el bloqueo de pantalla antes de que una aplicación obtenga acceso</string>
     <string name="settings_announce_state">Anunciar cambios de estado</string>
     <string name="settings_announce_state_summary">Enviar la emisión %1$s con el extra \"state\" (running, stopped, crashed) a las aplicaciones de automatización</string>
+    <string name="settings_access_log">Registro de acceso</string>
+    <string name="settings_access_log_summary">Registrar qué servicios del sistema usa cada app a través de Tsuyu, nunca el contenido. Toca una app para verlos.</string>
+    <string name="access_log_title">Acceso reciente</string>
+    <string name="access_log_empty">No se ha registrado nada desde que se inició el servicio.</string>
+    <string name="access_log_entry">Veces: %1$d, último: %2$s</string>
+    <string name="access_log_shell">Comandos de shell</string>
+    <string name="access_log_user_service">Servicio de usuario</string>
     <string name="home_check_death_usb_debugging">Se detuvo tras desactivarse la depuración por USB</string>
     <string name="home_check_death_usb_changed">Se detuvo tras cambiar la conexión USB</string>
     <string name="home_check_death_screen_off">Se detuvo tras apagarse la pantalla</string>

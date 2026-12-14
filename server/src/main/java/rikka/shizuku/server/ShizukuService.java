@@ -121,6 +121,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final ShizukuClientManager clientManager;
     private final ShizukuConfigManager configManager;
     private final int managerAppId;
+    private final UsageLog usageLog = new UsageLog();
+    private volatile int usageOptions;
+
+    // The codes of IShizukuService.aidl and of rish (its first code, see Service). The generated
+    // constants are not visible here.
+    private static final int TRANSACTION_newProcess = 7;
+    private static final int TRANSACTION_addUserService = 11;
+    private static final int TRANSACTION_rishCreateHost = 30000;
 
     public ShizukuService() {
         super();
@@ -550,7 +558,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     @Override
     public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
         //LOGGER.d("transact: code=%d, calling uid=%d", code, Binder.getCallingUid());
-        expireTimedGrant(Binder.getCallingUid());
+        int callingUid = Binder.getCallingUid();
+        expireTimedGrant(callingUid);
         if (code == ServerConstants.BINDER_TRANSACTION_getApplications) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             int userId = data.readInt();
@@ -558,8 +567,75 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             reply.writeNoException();
             result.writeToParcel(reply, android.os.Parcelable.PARCELABLE_WRITE_RETURN_VALUE);
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_setUsageOptions) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("setUsageOptions");
+            usageOptions = data.readInt();
+            if ((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) == 0) {
+                usageLog.clear();
+            }
+            reply.writeNoException();
+            return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_getAccessLog) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("getAccessLog");
+            List<UsageLog.Access> accesses = usageLog.get(data.readInt());
+            reply.writeNoException();
+            reply.writeInt(accesses.size());
+            for (UsageLog.Access access : accesses) {
+                reply.writeString(access.name);
+                reply.writeInt(access.count);
+                reply.writeLong(access.first);
+                reply.writeLong(access.last);
+            }
+            return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_clearAccessLog) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("clearAccessLog");
+            usageLog.clear(data.readInt());
+            reply.writeNoException();
+            return true;
         }
-        return super.onTransact(code, data, reply, flags);
+        String used = usedName(code, data, callingUid);
+        boolean res = super.onTransact(code, data, reply, flags);
+        // Reached only if the call was allowed: a denied one throws.
+        if (used != null) {
+            usageLog.record(callingUid, used, System.currentTimeMillis());
+        }
+        return res;
+    }
+
+    /**
+     * What a transaction of an app uses: the interface of the system service it calls, the shell or a user
+     * service. Null if it uses nothing or nothing is recorded. Only the target of a call is read, never
+     * its arguments.
+     */
+    @Nullable
+    private String usedName(int code, Parcel data, int callingUid) {
+        if ((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) == 0
+                || callingUid == OsUtils.getUid()
+                || UserHandleCompat.getAppId(callingUid) == managerAppId) {
+            return null;
+        }
+        switch (code) {
+            case ShizukuApiConstants.BINDER_TRANSACTION_transact:
+                int position = data.dataPosition();
+                try {
+                    data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+                    return data.readStrongBinder().getInterfaceDescriptor();
+                } catch (Throwable tr) {
+                    return null;
+                } finally {
+                    data.setDataPosition(position);
+                }
+            case TRANSACTION_newProcess:
+            case TRANSACTION_rishCreateHost:
+                return ServerConstants.ACCESS_SHELL;
+            case TRANSACTION_addUserService:
+                return ServerConstants.ACCESS_USER_SERVICE;
+            default:
+                return null;
+        }
     }
 
     void sendBinderToClient() {

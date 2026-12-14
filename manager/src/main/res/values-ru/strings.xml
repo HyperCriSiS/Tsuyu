@@ -384,6 +384,13 @@
     <string name="settings_confirm_grants_summary">Запрашивать биометрию или блокировку экрана, прежде чем приложение получит доступ</string>
     <string name="settings_announce_state">Сообщать об изменениях состояния</string>
     <string name="settings_announce_state_summary">Отправлять приложениям автоматизации широковещательное сообщение %1$s с дополнительным параметром \"state\" (running, stopped, crashed)</string>
+    <string name="settings_access_log">Журнал доступа</string>
+    <string name="settings_access_log_summary">Записывать, какие системные службы каждое приложение использует через Tsuyu, но никогда содержимое. Нажмите на приложение, чтобы посмотреть.</string>
+    <string name="access_log_title">Недавний доступ</string>
+    <string name="access_log_empty">С момента запуска службы ничего не записано.</string>
+    <string name="access_log_entry">Количество: %1$d, последний раз: %2$s</string>
+    <string name="access_log_shell">Команды оболочки</string>
+    <string name="access_log_user_service">Пользовательская служба</string>
     <string name="home_check_death_usb_debugging">Остановлен после отключения отладки по USB</string>
     <string name="home_check_death_usb_changed">Остановлен после изменения USB-подключения</string>
     <string name="home_check_death_screen_off">Остановлен после выключения экрана</string>

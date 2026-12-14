@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Be om biometri eller skjermlåsen før en app får tilgang</string>
     <string name="settings_announce_state">Kunngjør tilstandsendringer</string>
     <string name="settings_announce_state_summary">Send kringkastingen %1$s med ekstraen \"state\" (running, stopped, crashed) til automatiseringsapper</string>
+    <string name="settings_access_log">Tilgangslogg</string>
+    <string name="settings_access_log_summary">Registrer hvilke systemtjenester hver app bruker via Tsuyu, aldri innholdet. Trykk på en app for å se dem.</string>
+    <string name="access_log_title">Nylig tilgang</string>
+    <string name="access_log_empty">Ingenting er registrert siden tjenesten startet.</string>
+    <string name="access_log_entry">Antall: %1$d, sist: %2$s</string>
+    <string name="access_log_shell">Shell-kommandoer</string>
+    <string name="access_log_user_service">Brukertjeneste</string>
     <string name="home_check_death_usb_debugging">Stoppet etter at USB-feilsøking ble slått av</string>
     <string name="home_check_death_usb_changed">Stoppet etter at USB-tilkoblingen ble endret</string>
     <string name="home_check_death_screen_off">Stoppet etter at skjermen ble slått av</string>

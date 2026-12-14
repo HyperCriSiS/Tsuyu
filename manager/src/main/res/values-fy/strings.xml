@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Freegje om biometry of de skermbeskoatteling foardat in app tagong krijt</string>
     <string name="settings_announce_state">Steatwizigingen oankundigje</string>
     <string name="settings_announce_state_summary">Stjoer de broadcast %1$s mei de ekstra \"state\" (running, stopped, crashed) nei automatisearringsapps</string>
+    <string name="settings_access_log">Tagongslog</string>
+    <string name="settings_access_log_summary">Opnimme hokker systeemtsjinsten elke app fia Tsuyu brûkt, nea de ynhâld. Tik op in app om se te besjen.</string>
+    <string name="access_log_title">Resinte tagong</string>
+    <string name="access_log_empty">Neat opnommen sûnt de tsjinst start is.</string>
+    <string name="access_log_entry">Oantal: %1$d, lêst: %2$s</string>
+    <string name="access_log_shell">Shell-kommando\'s</string>
+    <string name="access_log_user_service">Brûkerstsjinst</string>
     <string name="home_check_death_usb_debugging">Stoppe nei\'t USB-debugging útskeakele waard</string>
     <string name="home_check_death_usb_changed">Stoppe nei\'t de USB-ferbining feroare</string>
     <string name="home_check_death_screen_off">Stoppe nei\'t it skerm útgie</string>

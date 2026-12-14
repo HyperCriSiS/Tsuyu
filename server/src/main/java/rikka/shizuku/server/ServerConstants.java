@@ -29,4 +29,21 @@ public class ServerConstants {
     public static final int TIMED_SECONDS_SHIFT = 8;
 
     public static final int BINDER_TRANSACTION_getApplications = 10001;
+
+    /** Manager only. Takes an int of USAGE_OPTION flags. */
+    public static final int BINDER_TRANSACTION_setUsageOptions = 10002;
+    /**
+     * Manager only. Takes the UID and returns a count, then per entry the name (String), how often it was
+     * used (int) and the first and last time (long, wall clock).
+     */
+    public static final int BINDER_TRANSACTION_getAccessLog = 10003;
+    /** Manager only. Takes the UID. */
+    public static final int BINDER_TRANSACTION_clearAccessLog = 10004;
+
+    /** Record which system services the apps use. Turning it off drops what was recorded. */
+    public static final int USAGE_OPTION_ACCESS_LOG = 1;
+
+    /** Names in the access log that are no system service. */
+    public static final String ACCESS_SHELL = "shell";
+    public static final String ACCESS_USER_SERVICE = "user_service";
 }

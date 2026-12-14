@@ -385,6 +385,13 @@
     <string name="settings_confirm_grants_summary">Iarr bithmhéadracht nó an glas scáileáin sula bhfaigheann aip rochtain</string>
     <string name="settings_announce_state">Fógair athruithe stádais</string>
     <string name="settings_announce_state_summary">Seol an craoladh %1$s leis an mbreis \"state\" (running, stopped, crashed) chuig aipeanna uathoibrithe</string>
+    <string name="settings_access_log">Log rochtana</string>
+    <string name="settings_access_log_summary">Taifead na seirbhísí córais a úsáideann gach aip trí Tsuyu, ach ní an t-ábhar riamh. Tapáil aip chun iad a fheiceáil.</string>
+    <string name="access_log_title">Rochtain le déanaí</string>
+    <string name="access_log_empty">Níor taifeadadh aon rud ó thosaigh an tseirbhís.</string>
+    <string name="access_log_entry">Líon: %1$d, is déanaí: %2$s</string>
+    <string name="access_log_shell">Orduithe shell</string>
+    <string name="access_log_user_service">Seirbhís úsáideora</string>
     <string name="home_check_death_usb_debugging">Stopadh tar éis dífhabhtú USB a chasadh as</string>
     <string name="home_check_death_usb_changed">Stopadh tar éis athrú ar an nasc USB</string>
     <string name="home_check_death_screen_off">Stopadh tar éis an scáileán a mhúchadh</string>

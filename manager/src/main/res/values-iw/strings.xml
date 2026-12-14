@@ -383,6 +383,13 @@
     <string name="settings_confirm_grants_summary">בקשת זיהוי ביומטרי או נעילת המסך לפני שאפליקציה מקבלת גישה</string>
     <string name="settings_announce_state">הכרזה על שינויי מצב</string>
     <string name="settings_announce_state_summary">שליחת השידור %1$s עם התוספת \"state\" (running, stopped, crashed) לאפליקציות אוטומציה</string>
+    <string name="settings_access_log">יומן גישה</string>
+    <string name="settings_access_log_summary">תיעוד שירותי המערכת שכל אפליקציה משתמשת בהם דרך Tsuyu, לעולם לא התוכן. יש להקיש על אפליקציה כדי לראות אותם.</string>
+    <string name="access_log_title">גישה אחרונה</string>
+    <string name="access_log_empty">לא נרשם דבר מאז שהשירות הופעל.</string>
+    <string name="access_log_entry">מספר: %1$d, לאחרונה: %2$s</string>
+    <string name="access_log_shell">פקודות Shell</string>
+    <string name="access_log_user_service">שירות משתמש</string>
     <string name="home_check_death_usb_debugging">נעצר אחרי כיבוי ניפוי הבאגים ב-USB</string>
     <string name="home_check_death_usb_changed">נעצר אחרי שינוי בחיבור ה-USB</string>
     <string name="home_check_death_screen_off">נעצר אחרי כיבוי המסך</string>

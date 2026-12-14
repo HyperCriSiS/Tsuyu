@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Tətbiqə giriş verilməzdən əvvəl biometrik məlumat və ya ekran kilidi tələb et</string>
     <string name="settings_announce_state">Vəziyyət dəyişikliklərini bildir</string>
     <string name="settings_announce_state_summary">Avtomatlaşdırma tətbiqlərinə \"state\" əlavəsi (running, stopped, crashed) ilə %1$s yayımını göndər</string>
+    <string name="settings_access_log">Giriş jurnalı</string>
+    <string name="settings_access_log_summary">Hər tətbiqin Tsuyu vasitəsilə hansı sistem xidmətlərindən istifadə etdiyini qeydə al, məzmunu heç vaxt. Baxmaq üçün tətbiqə toxunun.</string>
+    <string name="access_log_title">Son girişlər</string>
+    <string name="access_log_empty">Xidmət başlayandan bəri heç nə qeydə alınmayıb.</string>
+    <string name="access_log_entry">Say: %1$d, sonuncu: %2$s</string>
+    <string name="access_log_shell">Shell əmrləri</string>
+    <string name="access_log_user_service">İstifadəçi xidməti</string>
     <string name="home_check_death_usb_debugging">USB sazlaması söndürüldükdən sonra dayandı</string>
     <string name="home_check_death_usb_changed">USB bağlantısı dəyişdikdən sonra dayandı</string>
     <string name="home_check_death_screen_off">Ekran söndükdən sonra dayandı</string>

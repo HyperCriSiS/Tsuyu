@@ -188,6 +188,11 @@
             android:summary="@string/settings_activity_log_summary"
             android:title="@string/settings_activity_log" />
 
+        <SwitchPreferenceCompat
+            android:key="access_log"
+            android:summary="@string/settings_access_log_summary"
+            android:title="@string/settings_access_log" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

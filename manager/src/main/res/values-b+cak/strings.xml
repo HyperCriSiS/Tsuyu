@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Tak\'utuj ri biometría o ri bloqueo de pantalla chuwäch jun app nok</string>
     <string name="settings_announce_state">Taya\' rutzijol toq nijalatäj ri rub\'anikil</string>
     <string name="settings_announce_state_summary">Tataqa\' ri broadcast %1$s rik\'in ri extra \"state\" (running, stopped, crashed) chi ke ri app richin automatización</string>
+    <string name="settings_access_log">Tz\'ib\'anïk richin nok</string>
+    <string name="settings_access_log_summary">Titz\'ib\'äx achike taq samaj richin ri q\'inoj nukusaj jujun app rik\'in Tsuyu, man ri rupam ta. Tachapa\' jun app richin natz\'ët.</string>
+    <string name="access_log_title">K\'ak\'a\' taq nok</string>
+    <string name="access_log_empty">Majun xtz\'ib\'äx chik toq xkirisäx ri samaj.</string>
+    <string name="access_log_entry">Ajilab\'äl: %1$d, k\'isb\'äl: %2$s</string>
+    <string name="access_log_shell">Taq taqoj shell</string>
+    <string name="access_log_user_service">Samaj richin okisanel</string>
     <string name="home_check_death_usb_debugging">Xk\'is toq xchup ri depuración por USB</string>
     <string name="home_check_death_usb_changed">Xk\'is toq xjalatäj ri conexión USB</string>
     <string name="home_check_death_screen_off">Xk\'is toq xchup ri pantalla</string>

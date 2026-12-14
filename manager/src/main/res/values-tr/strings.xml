@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Bir uygulama erişim almadan önce biyometri veya ekran kilidi iste</string>
     <string name="settings_announce_state">Durum değişikliklerini duyur</string>
     <string name="settings_announce_state_summary">Otomasyon uygulamalarına \"state\" ekstrasıyla (running, stopped, crashed) %1$s yayınını gönder</string>
+    <string name="settings_access_log">Erişim günlüğü</string>
+    <string name="settings_access_log_summary">Her uygulamanın Tsuyu üzerinden hangi sistem hizmetlerini kullandığını kaydet, içeriği asla. Görmek için bir uygulamaya dokunun.</string>
+    <string name="access_log_title">Son erişimler</string>
+    <string name="access_log_empty">Hizmet başladığından beri bir şey kaydedilmedi.</string>
+    <string name="access_log_entry">Sayı: %1$d, son: %2$s</string>
+    <string name="access_log_shell">Kabuk komutları</string>
+    <string name="access_log_user_service">Kullanıcı hizmeti</string>
     <string name="home_check_death_usb_debugging">USB hata ayıklama kapatıldıktan sonra durdu</string>
     <string name="home_check_death_usb_changed">USB bağlantısı değiştikten sonra durdu</string>
     <string name="home_check_death_screen_off">Ekran kapandıktan sonra durdu</string>

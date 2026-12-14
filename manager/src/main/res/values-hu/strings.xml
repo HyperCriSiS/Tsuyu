@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Biometria vagy képernyőzár kérése, mielőtt egy alkalmazás hozzáférést kap</string>
     <string name="settings_announce_state">Állapotváltozások közzététele</string>
     <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed) az automatizáló alkalmazásoknak</string>
+    <string name="settings_access_log">Hozzáférési napló</string>
+    <string name="settings_access_log_summary">Rögzíti, hogy az egyes alkalmazások mely rendszerszolgáltatásokat használják a Tsuyu-n keresztül, a tartalmat soha. Koppintson egy alkalmazásra a megtekintéshez.</string>
+    <string name="access_log_title">Legutóbbi hozzáférések</string>
+    <string name="access_log_empty">A szolgáltatás indulása óta nincs rögzített hozzáférés.</string>
+    <string name="access_log_entry">Darabszám: %1$d, legutóbb: %2$s</string>
+    <string name="access_log_shell">Shell-parancsok</string>
+    <string name="access_log_user_service">Felhasználói szolgáltatás</string>
     <string name="home_check_death_usb_debugging">Leállt az USB-hibakeresés kikapcsolása után</string>
     <string name="home_check_death_usb_changed">Leállt az USB-kapcsolat megváltozása után</string>
     <string name="home_check_death_screen_off">Leállt a képernyő kikapcsolása után</string>

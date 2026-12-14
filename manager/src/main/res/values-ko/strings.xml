@@ -381,6 +381,13 @@
     <string name="settings_confirm_grants_summary">앱에 액세스를 허용하기 전에 생체 인식 또는 화면 잠금을 요청합니다</string>
     <string name="settings_announce_state">상태 변경 알림</string>
     <string name="settings_announce_state_summary">자동화 앱에 \"state\" 엑스트라(running, stopped, crashed)가 포함된 브로드캐스트 %1$s을(를) 보냅니다</string>
+    <string name="settings_access_log">접근 기록</string>
+    <string name="settings_access_log_summary">각 앱이 Tsuyu를 통해 사용하는 시스템 서비스를 기록해요. 내용은 절대 기록하지 않아요. 앱을 탭하면 볼 수 있어요.</string>
+    <string name="access_log_title">최근 접근</string>
+    <string name="access_log_empty">서비스가 시작된 이후 기록된 내용이 없어요.</string>
+    <string name="access_log_entry">횟수: %1$d, 마지막: %2$s</string>
+    <string name="access_log_shell">셸 명령</string>
+    <string name="access_log_user_service">사용자 서비스</string>
     <string name="home_check_death_usb_debugging">USB 디버깅이 꺼진 후 중지됨</string>
     <string name="home_check_death_usb_changed">USB 연결이 바뀐 후 중지됨</string>
     <string name="home_check_death_screen_off">화면이 꺼진 후 중지됨</string>

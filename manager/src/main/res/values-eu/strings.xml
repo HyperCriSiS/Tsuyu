@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Eskatu biometria edo pantailaren blokeoa aplikazio batek sarbidea lortu aurretik</string>
     <string name="settings_announce_state">Iragarri egoera-aldaketak</string>
     <string name="settings_announce_state_summary">Bidali %1$s igorpena \"state\" gehigarriarekin (running, stopped, crashed) automatizazio-aplikazioei</string>
+    <string name="settings_access_log">Sarbide-erregistroa</string>
+    <string name="settings_access_log_summary">Erregistratu aplikazio bakoitzak Tsuyu bidez zein sistema-zerbitzu erabiltzen dituen, inoiz ez edukia. Sakatu aplikazio bat ikusteko.</string>
+    <string name="access_log_title">Azken sarbideak</string>
+    <string name="access_log_empty">Ez da ezer erregistratu zerbitzua abiarazi zenetik.</string>
+    <string name="access_log_entry">Kopurua: %1$d, azkena: %2$s</string>
+    <string name="access_log_shell">Shell komandoak</string>
+    <string name="access_log_user_service">Erabiltzaile-zerbitzua</string>
     <string name="home_check_death_usb_debugging">Gelditu egin da USB bidezko arazketa desaktibatu ondoren</string>
     <string name="home_check_death_usb_changed">Gelditu egin da USB konexioa aldatu ondoren</string>
     <string name="home_check_death_screen_off">Gelditu egin da pantaila itzali ondoren</string>

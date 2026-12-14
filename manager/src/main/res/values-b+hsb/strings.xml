@@ -384,6 +384,13 @@
     <string name="settings_confirm_grants_summary">Prjedy hač nałožk přistup dóstanje, so za biometriju abo zawěru wobrazowki prašeć</string>
     <string name="settings_announce_state">Změny stawa wozjewić</string>
     <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) nałožkam za awtomatizaciju pósłać</string>
+    <string name="settings_access_log">Přistupny protokol</string>
+    <string name="settings_access_log_summary">Zaznamjenić, kotre systemowe słužby kóždy nałožk přez Tsuyu wužiwa, ženje wobsah. Podótkńće so nałožka, zo byšće je widźał.</string>
+    <string name="access_log_title">Najnowši přistup</string>
+    <string name="access_log_empty">Wot startowanja słužby ničo zaznamjenjene.</string>
+    <string name="access_log_entry">Ličba: %1$d, posledni raz: %2$s</string>
+    <string name="access_log_shell">Shell-přikazy</string>
+    <string name="access_log_user_service">Wužiwarska słužba</string>
     <string name="home_check_death_usb_debugging">Zastajene, po tym zo je so USB-debugowanje wupinyło</string>
     <string name="home_check_death_usb_changed">Zastajene, po tym zo je so USB-zwisk změnił</string>
     <string name="home_check_death_screen_off">Zastajene, po tym zo je so wobrazowka wupinyła</string>

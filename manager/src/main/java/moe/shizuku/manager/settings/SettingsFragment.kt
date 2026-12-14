@@ -68,6 +68,7 @@ import moe.shizuku.manager.utils.ShizukuSystemApis
 import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UserHandleCompat
+import moe.shizuku.manager.utils.UsageInsight
 import rikka.core.util.ResourceUtils
 import rikka.html.text.HtmlCompat
 import rikka.material.app.LocaleDelegate
@@ -455,6 +456,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             // The running watchdog picks the change up when it is started again.
             KEY_START_ON_APP -> if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
             KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING -> TrustedWifi.updateWatch(requireContext())
+            UsageInsight.KEY_ACCESS_LOG -> UsageInsight.pushOptions()
             KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
             UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
                 updateBackgroundState()

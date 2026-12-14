@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">Vraag om biometrie of de schermvergrendeling voordat een app toegang krijgt</string>
     <string name="settings_announce_state">Statuswijzigingen aankondigen</string>
     <string name="settings_announce_state_summary">Stuur de broadcast %1$s met de extra \"state\" (running, stopped, crashed) naar automatiseringsapps</string>
+    <string name="settings_access_log">Toegangslogboek</string>
+    <string name="settings_access_log_summary">Vastleggen welke systeemservices elke app via Tsuyu gebruikt, nooit de inhoud. Tik op een app om ze te bekijken.</string>
+    <string name="access_log_title">Recente toegang</string>
+    <string name="access_log_empty">Niets vastgelegd sinds de service is gestart.</string>
+    <string name="access_log_entry">Aantal: %1$d, laatst: %2$s</string>
+    <string name="access_log_shell">Shell-opdrachten</string>
+    <string name="access_log_user_service">Gebruikersservice</string>
     <string name="home_check_death_usb_debugging">Gestopt nadat USB-foutopsporing was uitgeschakeld</string>
     <string name="home_check_death_usb_changed">Gestopt nadat de USB-verbinding was gewijzigd</string>
     <string name="home_check_death_screen_off">Gestopt nadat het scherm was uitgegaan</string>

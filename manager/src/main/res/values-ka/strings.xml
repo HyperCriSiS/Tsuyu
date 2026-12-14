@@ -382,6 +382,13 @@
     <string name="settings_confirm_grants_summary">ბიომეტრიის ან ეკრანის დაბლოკვის მოთხოვნა, სანამ აპი წვდომას მიიღებს</string>
     <string name="settings_announce_state">მდგომარეობის ცვლილებების გამოცხადება</string>
     <string name="settings_announce_state_summary">ავტომატიზაციის აპებისთვის %1$s მაუწყებლობის გაგზავნა დამატებითი მნიშვნელობით \"state\" (running, stopped, crashed)</string>
+    <string name="settings_access_log">წვდომის ჟურნალი</string>
+    <string name="settings_access_log_summary">ჩაიწეროს, რომელ სისტემურ სერვისებს იყენებს თითოეული აპი Tsuyu-ს მეშვეობით, შიგთავსი არასდროს. სანახავად შეეხეთ აპს.</string>
+    <string name="access_log_title">ბოლო წვდომები</string>
+    <string name="access_log_empty">სერვისის გაშვების შემდეგ არაფერი ჩაწერილა.</string>
+    <string name="access_log_entry">რაოდენობა: %1$d, ბოლოს: %2$s</string>
+    <string name="access_log_shell">Shell-ის ბრძანებები</string>
+    <string name="access_log_user_service">მომხმარებლის სერვისი</string>
     <string name="home_check_death_usb_debugging">გაჩერდა USB გამართვის გამორთვის შემდეგ</string>
     <string name="home_check_death_usb_changed">გაჩერდა USB კავშირის ცვლილების შემდეგ</string>
     <string name="home_check_death_screen_off">გაჩერდა ეკრანის გამორთვის შემდეგ</string>

@@ -1,0 +1,61 @@
+package moe.shizuku.manager.home
+
+import android.content.Context
+import android.view.LayoutInflater
+import android.widget.LinearLayout
+import androidx.core.view.isVisible
+import androidx.core.widget.NestedScrollView
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import moe.shizuku.manager.R
+import moe.shizuku.manager.authorization.sanitizeLabel
+import moe.shizuku.manager.databinding.HomeRowBinding
+import moe.shizuku.manager.databinding.HomeSectionBinding
+import moe.shizuku.manager.utils.UsageInsight
+import rikka.shizuku.server.ServerConstants
+
+/** A sheet with what the app used through Tsuyu since the service started: names, counts and times only. */
+fun showAccessLog(context: Context, label: CharSequence, uid: Int) {
+    val inflater = LayoutInflater.from(context)
+    val sheet = HomeSectionBinding.inflate(inflater)
+    // The app may use another language than the system, so format with the app's locale.
+    val dateFormat = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
+        context.resources.configuration.locales[0])
+
+    fun bind() {
+        // The binder call fails when the service died; the sheet is empty then.
+        val accesses = runCatching { UsageInsight.accessLog(uid) }.getOrDefault(emptyList()).sortedByDescending { it.last }
+        sheet.title.setText(R.string.access_log_title)
+        sheet.summary.isVisible = true
+        sheet.summary.text = if (accesses.isEmpty()) "$label\n${context.getString(R.string.access_log_empty)}" else label
+        sheet.action.isVisible = accesses.isNotEmpty()
+        sheet.action.setText(R.string.activity_log_clear)
+        sheet.action.setOnClickListener {
+            runCatching { UsageInsight.clearAccessLog(uid) }
+            bind()
+        }
+        sheet.rows.removeAllViews()
+        for (access in accesses) {
+            val row = HomeRowBinding.inflate(inflater, sheet.rows, false)
+            row.icon.isVisible = false
+            row.title.text = when (access.name) {
+                ServerConstants.ACCESS_SHELL -> context.getString(R.string.access_log_shell)
+                ServerConstants.ACCESS_USER_SERVICE -> context.getString(R.string.access_log_user_service)
+                // The name comes from the app.
+                else -> sanitizeLabel(access.name)
+            }
+            row.summary.isVisible = true
+            row.summary.text = context.getString(R.string.access_log_entry, access.count, dateFormat.format(access.last))
+            sheet.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        }
+    }
+    bind()
+
+    val padding = (24 * context.resources.displayMetrics.density).toInt()
+    BottomSheetDialog(context).apply {
+        setContentView(NestedScrollView(context).apply {
+            setPadding(padding, padding, padding, padding)
+            addView(sheet.root)
+        })
+        show()
+    }
+}

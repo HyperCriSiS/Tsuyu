@@ -381,6 +381,13 @@
     <string name="settings_confirm_grants_summary">Yêu cầu sinh trắc học hoặc khóa màn hình trước khi ứng dụng được cấp quyền truy cập</string>
     <string name="settings_announce_state">Thông báo thay đổi trạng thái</string>
     <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed) đến các ứng dụng tự động hóa</string>
+    <string name="settings_access_log">Nhật ký truy cập</string>
+    <string name="settings_access_log_summary">Ghi lại dịch vụ hệ thống mà mỗi ứng dụng dùng qua Tsuyu, không bao giờ ghi nội dung. Nhấn vào ứng dụng để xem.</string>
+    <string name="access_log_title">Truy cập gần đây</string>
+    <string name="access_log_empty">Chưa ghi nhận gì kể từ khi dịch vụ khởi động.</string>
+    <string name="access_log_entry">Số lần: %1$d, lần cuối: %2$s</string>
+    <string name="access_log_shell">Lệnh shell</string>
+    <string name="access_log_user_service">Dịch vụ người dùng</string>
     <string name="home_check_death_usb_debugging">Đã dừng sau khi gỡ lỗi USB bị tắt</string>
     <string name="home_check_death_usb_changed">Đã dừng sau khi kết nối USB thay đổi</string>
     <string name="home_check_death_screen_off">Đã dừng sau khi màn hình tắt</string>

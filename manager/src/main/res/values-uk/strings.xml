@@ -384,6 +384,13 @@
     <string name="settings_confirm_grants_summary">Запитувати біометрію або блокування екрана, перш ніж застосунок отримає доступ</string>
     <string name="settings_announce_state">Сповіщати про зміни стану</string>
     <string name="settings_announce_state_summary">Надсилати застосункам автоматизації широкомовне повідомлення %1$s з додатковим параметром \"state\" (running, stopped, crashed)</string>
+    <string name="settings_access_log">Журнал доступу</string>
+    <string name="settings_access_log_summary">Записувати, які системні служби кожен застосунок використовує через Tsuyu, але ніколи вміст. Торкніться застосунку, щоб переглянути.</string>
+    <string name="access_log_title">Нещодавній доступ</string>
+    <string name="access_log_empty">Від запуску служби нічого не записано.</string>
+    <string name="access_log_entry">Кількість: %1$d, востаннє: %2$s</string>
+    <string name="access_log_shell">Команди оболонки</string>
+    <string name="access_log_user_service">Служба користувача</string>
     <string name="home_check_death_usb_debugging">Зупинено після вимкнення налагодження USB</string>
     <string name="home_check_death_usb_changed">Зупинено після зміни USB-підключення</string>
     <string name="home_check_death_screen_off">Зупинено після вимкнення екрана</string>
