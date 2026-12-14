@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Riavvia Tsuyu automaticamente in caso di arresto anomalo</string>
     <string name="settings_restart_after_update">Riavvia il servizio dopo gli aggiornamenti</string>
     <string name="settings_restart_after_update_summary">Riavvia Tsuyu dopo un aggiornamento dell\'app se era in esecuzione</string>
+    <string name="settings_remind_after_boot">Ricordami di avviare dopo il riavvio</string>
+    <string name="home_automation_allow_intents">Consenti gli intent di avvio e arresto</string>
     <string name="settings_tcp_mode">Modalità TCP</string>
     <string name="settings_tcp_mode_summary">"Permette a Tsuyu di riavviarsi senza Wi-Fi. (Tsuyu deve essere stato eseguito almeno una volta dall\'accensione del dispositivo.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"La porta TCP si chiude subito. Per riattivare la modalità TCP serve il Wi-Fi. Continuare?"</string>

@@ -33,4 +33,13 @@ class BootLogTest {
     fun aNewBootIsAlwaysRecorded() {
         assertTrue(BootLog.accepts(listOf(BOOT, STARTED), BOOT))
     }
+
+    @Test
+    fun aLogOfAnEarlierBootDoesNotCount() {
+        val log = listOf(BootLog.Entry(0, BOOT, "7"), BootLog.Entry(1, ATTEMPT, "1"))
+        assertTrue(BootLog.ofBoot(log, 7) == log)
+        assertTrue(BootLog.ofBoot(log, 8).isEmpty())
+        // Written before the boot count was stored.
+        assertTrue(BootLog.ofBoot(listOf(BootLog.Entry(0, BOOT, "")), 8).isEmpty())
+    }
 }

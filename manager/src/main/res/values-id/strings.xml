@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Mulai ulang Tsuyu otomatis jika mengalami crash</string>
     <string name="settings_restart_after_update">Mulai ulang layanan setelah pembaruan</string>
     <string name="settings_restart_after_update_summary">Mulai ulang Tsuyu setelah pembaruan aplikasi jika sedang berjalan</string>
+    <string name="settings_remind_after_boot">Ingatkan saya untuk memulai setelah perangkat dimulai ulang</string>
+    <string name="home_automation_allow_intents">Izinkan intent mulai dan berhenti</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Memungkinkan Tsuyu dimulai ulang tanpa Wi-Fi. (Tsuyu harus sudah berjalan sekali sejak perangkat dihidupkan.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP langsung ditutup. Mengaktifkan mode TCP lagi memerlukan Wi-Fi. Lanjutkan?"</string>

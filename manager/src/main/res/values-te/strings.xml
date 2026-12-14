@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Tsuyu క్రాష్ అయితే ఆటోమేటిక్‌గా మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update">అప్‌డేట్‌ల తర్వాత సేవను మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update_summary">Tsuyu నడుస్తూ ఉంటే యాప్ అప్‌డేట్ తర్వాత మళ్లీ ప్రారంభించు</string>
+    <string name="settings_remind_after_boot">రీబూట్ తర్వాత ప్రారంభించమని గుర్తు చేయి</string>
+    <string name="home_automation_allow_intents">ప్రారంభించే, ఆపే intentలను అనుమతించు</string>
     <string name="settings_tcp_mode">TCP మోడ్</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi లేకుండా Tsuyu మళ్లీ ప్రారంభం కావడానికి వీలు కల్పిస్తుంది. (పరికరం ప్రారంభమైనప్పటి నుండి Tsuyu ఒకసారి రన్ అయి ఉండాలి.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP పోర్ట్ వెంటనే మూసివేయబడుతుంది. TCP మోడ్‌ను మళ్లీ ఆన్ చేయడానికి Wi-Fi అవసరం. కొనసాగించాలా?"</string>

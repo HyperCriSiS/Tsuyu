@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Redémarrer automatiquement Tsuyu en cas de plantage</string>
     <string name="settings_restart_after_update">Redémarrer le service après les mises à jour</string>
     <string name="settings_restart_after_update_summary">Redémarrer Tsuyu après une mise à jour de l\'application s\'il était en cours d\'exécution</string>
+    <string name="settings_remind_after_boot">Me rappeler de démarrer après un redémarrage</string>
+    <string name="home_automation_allow_intents">Autoriser les intents de démarrage et d\'arrêt</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Permet à Tsuyu de redémarrer sans Wi-Fi. (Tsuyu doit avoir été exécuté une fois depuis le démarrage de l\'appareil.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Le port TCP se ferme immédiatement. Réactiver le mode TCP nécessite le Wi-Fi. Continuer ?"</string>

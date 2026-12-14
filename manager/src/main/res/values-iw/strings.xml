@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">הפעלה מחדש אוטומטית של Tsuyu אם הוא קורס</string>
     <string name="settings_restart_after_update">הפעלה מחדש של השירות לאחר עדכונים</string>
     <string name="settings_restart_after_update_summary">הפעלה מחדש של Tsuyu לאחר עדכון האפליקציה, אם הוא פעל</string>
+    <string name="settings_remind_after_boot">תזכורת להפעלה לאחר אתחול</string>
+    <string name="home_automation_allow_intents">אישור Intents להפעלה ולעצירה</string>
     <string name="settings_tcp_mode">מצב TCP</string>
     <string name="settings_tcp_mode_summary">"מאפשר ל-Tsuyu לפעול מחדש בלי Wi-Fi. (Tsuyu צריך לפעול פעם אחת מאז הפעלת המכשיר.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"יציאת ה-TCP תיסגר מיד. כדי להפעיל שוב את מצב TCP צריך Wi-Fi. להמשיך?"</string>

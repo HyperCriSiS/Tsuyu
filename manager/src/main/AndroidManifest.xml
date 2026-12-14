@@ -106,7 +106,17 @@
                 <!-- and possibly additional review steps. To avoid problems, remove it temporarily. -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
+        <!-- Own task: the launcher clears the task a shortcut starts in. -->
+        <activity
+            android:name=".ShortcutActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity
             android:name=".management.ApplicationManagementActivity"
             android:label="@string/home_app_management_title" />
@@ -239,6 +249,16 @@
             </intent-filter>
         </receiver>
 
+        <!-- Enabled together with the reminder setting. -->
+        <receiver
+            android:name=".receiver.BootReminderReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".receiver.PackageReplacedReceiver"
             android:exported="false">
@@ -247,9 +267,10 @@
             </intent-filter>
         </receiver>
 
+        <!-- Off until the user allows automation intents on the home screen. -->
         <receiver
             android:name=".receiver.ManualStartReceiver"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true">
             <intent-filter>
                 <action android:name="${applicationId}.START" />
@@ -258,7 +279,7 @@
 
         <receiver
             android:name=".receiver.ManualStopReceiver"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true">
             <intent-filter>
                 <action android:name="${applicationId}.STOP" />

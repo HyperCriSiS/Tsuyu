@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Rinise automatikisht Tsuyu nëse ndërpritet</string>
     <string name="settings_restart_after_update">Rinise shërbimin pas përditësimeve</string>
     <string name="settings_restart_after_update_summary">Rinise Tsuyu pas një përditësimi të aplikacionit nëse ishte në punë</string>
+    <string name="settings_remind_after_boot">Më kujto ta nis pas rindezjes</string>
+    <string name="home_automation_allow_intents">Lejo intentet e nisjes dhe ndalimit</string>
     <string name="settings_tcp_mode">Modaliteti TCP</string>
     <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Porta TCP mbyllet menjëherë. Për ta aktivizuar përsëri modalitetin TCP nevojitet Wi-Fi. Të vazhdohet?"</string>

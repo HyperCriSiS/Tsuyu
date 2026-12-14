@@ -16,6 +16,8 @@ import androidx.core.app.NotificationCompat
 import com.topjohnwu.superuser.Shell
 import moe.shizuku.manager.R
 import moe.shizuku.manager.AppConstants
+import moe.shizuku.manager.MainActivity
+import moe.shizuku.manager.ShortcutActivity
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.LaunchMethod
 import moe.shizuku.manager.starter.Starter
@@ -29,6 +31,8 @@ import moe.shizuku.manager.worker.AdbStartWorker
 object ShizukuReceiverStarter {
 
     const val NOTIFICATION_ID = 1447
+    const val REMINDER_ID = 1449
+    private const val REMINDER_CHANNEL_ID = "start_reminder"
     private const val CHANNEL_ID = "AdbStartWorker"
 
     enum class WorkerState {
@@ -62,8 +66,34 @@ object ShizukuReceiverStarter {
                     showPermissionErrorNotification(context)
                 }
         } else {
+            BootLog.add(BootLog.Event.FAILED, "background start not supported")
             Log.w(AppConstants.TAG, "Background start not supported")
         }
+    }
+
+    /** The opt-in reminder after a reboot: the server is down, with an action that starts it. */
+    fun remind(context: Context) {
+        if (!ShizukuSettings.getRemindAfterBoot() || UserHandleCompat.myUserId() > 0) return
+
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.createNotificationChannel(
+            NotificationChannel(REMINDER_CHANNEL_ID, context.getString(R.string.settings_remind_after_boot), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        fun activity(intent: Intent) = PendingIntent.getActivity(
+            context, 0, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE
+        )
+        val start = Intent(context, ShortcutActivity::class.java).setAction(ShortcutActivity.ACTION_START)
+
+        nm.notify(
+            REMINDER_ID,
+            NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_system_icon)
+                .setContentTitle(context.getString(R.string.home_status_service_not_running, context.getString(R.string.app_name)))
+                .setContentIntent(activity(Intent(context, MainActivity::class.java)))
+                .setAutoCancel(true)
+                .addAction(R.drawable.ic_server_start_24dp, context.getString(R.string.start), activity(start))
+                .build()
+        )
     }
 
     fun buildNotification(context: Context, msg: String? = null): Notification {
@@ -125,6 +155,7 @@ object ShizukuReceiverStarter {
 
     private fun rootStart(context: Context) {
         if (!Shell.getShell().isRoot) {
+            BootLog.add(BootLog.Event.FAILED, "no root")
             //NotificationHelper.notify(context, AppConstants.NOTIFICATION_ID_STATUS, AppConstants.NOTIFICATION_CHANNEL_STATUS, R.string.notification_service_start_no_root)
             Shell.getCachedShell()?.close()
             return

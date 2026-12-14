@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Tsuyu ক্র্যাশ করলে নিজে থেকে আবার চালু করুন</string>
     <string name="settings_restart_after_update">আপডেটের পরে পরিষেবা আবার চালু করুন</string>
     <string name="settings_restart_after_update_summary">Tsuyu চালু থাকলে অ্যাপ আপডেটের পরে আবার চালু করুন</string>
+    <string name="settings_remind_after_boot">রিবুটের পরে চালু করার কথা মনে করিয়ে দিন</string>
+    <string name="home_automation_allow_intents">চালু ও বন্ধ করার Intent-এর অনুমতি দিন</string>
     <string name="settings_tcp_mode">TCP মোড</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi ছাড়াই Tsuyu আবার চালু হতে দেয়। (ডিভাইস চালু হওয়ার পর Tsuyu অন্তত একবার চলে থাকতে হবে।)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP পোর্ট সঙ্গে সঙ্গে বন্ধ হয়ে যাবে। TCP মোড আবার চালু করতে Wi-Fi লাগবে। চালিয়ে যাবেন?"</string>

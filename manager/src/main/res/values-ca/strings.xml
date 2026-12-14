@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Reinicia Tsuyu automàticament si falla</string>
     <string name="settings_restart_after_update">Reinicia el servei després de les actualitzacions</string>
     <string name="settings_restart_after_update_summary">Reinicia Tsuyu després d\'actualitzar l\'aplicació si s\'estava executant</string>
+    <string name="settings_remind_after_boot">Recorda\'m que l\'iniciï després de reiniciar</string>
+    <string name="home_automation_allow_intents">Permet els intents d\'inici i aturada</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Permet que Tsuyu es reiniciï sense Wi-Fi. (Tsuyu s\'ha d\'haver executat una vegada des que ha arrencat el dispositiu.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"El port TCP es tanca immediatament. Per tornar a activar el mode TCP cal Wi-Fi. Vols continuar?"</string>

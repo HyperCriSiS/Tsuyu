@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Automatski ponovo pokreni Tsuyu ako se sruši</string>
     <string name="settings_restart_after_update">Ponovo pokreni uslugu nakon ažuriranja</string>
     <string name="settings_restart_after_update_summary">Ponovo pokreni Tsuyu nakon ažuriranja aplikacije ako je bio pokrenut</string>
+    <string name="settings_remind_after_boot">Podsjeti me na pokretanje nakon ponovnog pokretanja uređaja</string>
+    <string name="home_automation_allow_intents">Dozvoli intente za pokretanje i zaustavljanje</string>
     <string name="settings_tcp_mode">TCP način rada</string>
     <string name="settings_tcp_mode_summary">"Omogućava ponovno pokretanje aplikacije Tsuyu bez Wi-Fi mreže. (Tsuyu mora biti pokrenut barem jednom od podizanja uređaja.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port se odmah zatvara. Za ponovno uključivanje TCP načina rada potreban je Wi-Fi. Nastaviti?"</string>

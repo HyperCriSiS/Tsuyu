@@ -2,12 +2,15 @@ package moe.shizuku.manager
 
 import moe.shizuku.manager.utils.ActivityLog
 import android.app.Application
+import android.content.ComponentName
 import android.content.Context
 import android.os.Build
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import com.topjohnwu.superuser.Shell
 import moe.shizuku.manager.ktx.logd
+import moe.shizuku.manager.ktx.setComponentEnabled
+import moe.shizuku.manager.receiver.BootReminderReceiver
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -42,6 +45,11 @@ class ShizukuApplication : Application() {
 
     private fun init(context: Context) {
         ShizukuSettings.initialize(context)
+        ShizukuSettings.migrateAutomationIntents(context)
+        // The setting travels with a backup, the component state does not.
+        context.packageManager.setComponentEnabled(
+            ComponentName(context, BootReminderReceiver::class.java), ShizukuSettings.getRemindAfterBoot()
+        )
         runCatching { ActivityLog.onAppStart(context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "") }
         LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
         AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())

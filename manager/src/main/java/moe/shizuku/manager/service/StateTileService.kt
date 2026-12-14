@@ -1,6 +1,7 @@
 package moe.shizuku.manager.service
 
 import android.app.PendingIntent
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.SystemClock
@@ -32,26 +33,11 @@ class StateTileService : TileService() {
     }
 
     private fun toggle() {
-        thread { decide() }
+        thread { switchServer(applicationContext, null, ::openApp) }
     }
 
-    private fun decide() {
-        val context = applicationContext
-        // A tap can start a cold app process; give a running server time to hand over its binder first,
-        // or the tile would restart it instead of stopping it.
-        val deadline = SystemClock.elapsedRealtime() + BINDER_WAIT_MS
-        while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(100)
-
-        val state = ShizukuStateMachine.get()
-        if (state == ShizukuStateMachine.State.STARTING || state == ShizukuStateMachine.State.STOPPING) {
-            // A second tap must not interrupt a start or stop that is still running.
-            return
-        }
-        if (ShizukuStateMachine.isRunning()) {
-            ShizukuStateMachine.stopByUser()
-        } else if (ShizukuReceiverStarter.canStartInBackground(context)) {
-            ShizukuReceiverStarter.start(context)
-        } else ContextCompat.getMainExecutor(this).execute {
+    private fun openApp() {
+        ContextCompat.getMainExecutor(this).execute {
             val intent = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE))
@@ -62,7 +48,31 @@ class StateTileService : TileService() {
         }
     }
 
-    private companion object {
-        const val BINDER_WAIT_MS = 2_000L
+    companion object {
+        private const val BINDER_WAIT_MS = 2_000L
+
+        /**
+         * Starts ([start] true) or stops (false) the server; null toggles it. Blocks for up to [BINDER_WAIT_MS].
+         * [openApp] runs when a start needs the app in the foreground.
+         */
+        fun switchServer(context: Context, start: Boolean?, openApp: () -> Unit) {
+            // The caller can be a cold app process; give a running server time to hand over its binder first,
+            // or it would be restarted instead of stopped.
+            val deadline = SystemClock.elapsedRealtime() + BINDER_WAIT_MS
+            while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(100)
+
+            val state = ShizukuStateMachine.get()
+            if (state == ShizukuStateMachine.State.STARTING || state == ShizukuStateMachine.State.STOPPING) {
+                // A second request must not interrupt a start or stop that is still running.
+                return
+            }
+            val running = ShizukuStateMachine.isRunning()
+            if (start == running) return
+            if (running) {
+                ShizukuStateMachine.stopByUser()
+            } else if (ShizukuReceiverStarter.canStartInBackground(context)) {
+                ShizukuReceiverStarter.start(context)
+            } else openApp()
+        }
     }
 }

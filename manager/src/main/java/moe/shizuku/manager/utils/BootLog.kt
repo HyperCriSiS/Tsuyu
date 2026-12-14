@@ -1,6 +1,8 @@
 package moe.shizuku.manager.utils
 
+import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 
 /**
  * Records the steps of the last automatic start, so the app can show why a start on boot worked or failed.
@@ -17,12 +19,13 @@ object BootLog {
 
     fun startBoot() {
         ShizukuSettings.getPreferences().edit().remove(KEY).apply()
-        add(Event.BOOT)
+        add(Event.BOOT, ShizukuStateMachine.currentBoot().toString())
     }
 
     @Synchronized
     fun add(event: Event, detail: String = "") {
-        if (!accepts(entries().map { it.event }, event)) return
+        val current = if (event == Event.BOOT) emptyList() else ofBoot(entries(), ShizukuStateMachine.currentBoot())
+        if (!accepts(current.map { it.event }, event)) return
         val lines = raw().lines().filter { it.isNotEmpty() }.takeLast(MAX_ENTRIES - 1)
         val line = "${System.currentTimeMillis()}\t${event.name}\t${detail.replace('\n', ' ').replace('\t', ' ')}"
         ShizukuSettings.getPreferences().edit().putString(KEY, (lines + line).joinToString("\n")).apply()
@@ -34,6 +37,8 @@ object BootLog {
             // The boot and the start are recorded where they happen.
             Event.BOOT, Event.STARTED -> null
         }?.let { ActivityLog.add(it, detail) }
+        // Reached once per boot at most, see accepts().
+        if (event == Event.FAILED) ShizukuReceiverStarter.remind(ShizukuApplication.appContext)
     }
 
     /**
@@ -42,6 +47,10 @@ object BootLog {
      */
     internal fun accepts(current: List<Event>, event: Event) = event == Event.BOOT ||
         (current.firstOrNull() == Event.BOOT && Event.STARTED !in current && Event.FAILED !in current)
+
+    /** A log left over from an earlier boot says nothing about this one: [Event.BOOT] carries the boot count. */
+    internal fun ofBoot(entries: List<Entry>, boot: Int) =
+        entries.takeIf { it.firstOrNull()?.detail == boot.toString() }.orEmpty()
 
     fun entries(): List<Entry> = raw().lines().mapNotNull { line ->
         val parts = line.split('\t', limit = 3)

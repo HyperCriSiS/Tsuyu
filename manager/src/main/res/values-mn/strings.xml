@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Tsuyu гэнэт зогсвол автоматаар дахин эхлүүлэх</string>
     <string name="settings_restart_after_update">Шинэчлэлтийн дараа үйлчилгээг дахин эхлүүлэх</string>
     <string name="settings_restart_after_update_summary">Tsuyu ажиллаж байсан бол апп шинэчлэгдсэний дараа дахин эхлүүлэх</string>
+    <string name="settings_remind_after_boot">Дахин ассаны дараа эхлүүлэхийг сануулах</string>
+    <string name="home_automation_allow_intents">Эхлүүлэх, зогсоох intent-ийг зөвшөөрөх</string>
     <string name="settings_tcp_mode">TCP горим</string>
     <string name="settings_tcp_mode_summary">"Tsuyu-г Wi-Fi-гүйгээр дахин эхлүүлэх боломж олгоно. (Төхөөрөмж асснаас хойш Tsuyu нэг удаа ажилласан байх ёстой.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP порт нэн даруй хаагдана. TCP горимыг дахин асаахад Wi-Fi хэрэгтэй. Үргэлжлүүлэх үү?"</string>

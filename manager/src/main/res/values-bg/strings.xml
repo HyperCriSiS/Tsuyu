@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Автоматично рестартиране на Tsuyu при срив</string>
     <string name="settings_restart_after_update">Рестартиране на услугата след актуализации</string>
     <string name="settings_restart_after_update_summary">Рестартиране на Tsuyu след актуализация на приложението, ако е работило</string>
+    <string name="settings_remind_after_boot">Напомняне за стартиране след рестартиране</string>
+    <string name="home_automation_allow_intents">Разрешаване на Intent за стартиране и спиране</string>
     <string name="settings_tcp_mode">TCP режим</string>
     <string name="settings_tcp_mode_summary">"Позволява на Tsuyu да се рестартира без Wi-Fi. (Tsuyu трябва да е работило поне веднъж, откакто устройството е стартирало.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP портът се затваря веднага. За да включите TCP режима отново, е нужен Wi-Fi. Продължаване?"</string>

@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Ales aseddu n Tsuyu s wudem awurman ma yexdem tuccḍa</string>
     <string name="settings_restart_after_update">Ales aseddu n zzerb deffir ileqqmen</string>
     <string name="settings_restart_after_update_summary">Ales aseddu n Tsuyu deffir uleqqem n usnas ma yella iteddu</string>
+    <string name="settings_remind_after_boot">Smekti-yi-d ad bduɣ deffir wallus n usenker</string>
+    <string name="home_automation_allow_intents">Sireg intents n usenker d uḥbas</string>
     <string name="settings_tcp_mode">Askar TCP</string>
     <string name="settings_tcp_mode_summary">"Yettaǧǧa Tsuyu ad yales aseddu war Wi-Fi. (Tsuyu ilaq ad yeddu yiwet n tikkelt seld ma yebda yibenk.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ad yettwakkes din-neɣ. Akken ad tarmeḍ askar TCP daɣen yesra Wi-Fi. Kemmel?"</string>

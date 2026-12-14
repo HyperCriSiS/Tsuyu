@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Atosaigh Tsuyu go huathoibríoch má thuairteann sé</string>
     <string name="settings_restart_after_update">Atosaigh an tseirbhís tar éis nuashonruithe</string>
     <string name="settings_restart_after_update_summary">Atosaigh Tsuyu tar éis nuashonrú aipe má bhí sé ar siúl</string>
+    <string name="settings_remind_after_boot">Cuir i gcuimhne dom tosú tar éis atosaithe</string>
+    <string name="home_automation_allow_intents">Ceadaigh intinní tosaithe agus stoptha</string>
     <string name="settings_tcp_mode">Mód TCP</string>
     <string name="settings_tcp_mode_summary">"Ligeann sé do Tsuyu atosú gan Wi-Fi. (Caithfidh Tsuyu a bheith ag rith uair amháin ó thosaigh an gléas.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Dúntar an port TCP láithreach. Teastaíonn Wi-Fi chun mód TCP a chasadh air arís. Lean ar aghaidh?"</string>

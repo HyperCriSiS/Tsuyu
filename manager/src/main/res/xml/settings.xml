@@ -17,6 +17,10 @@
             android:title="@string/settings_start_on_boot" />
 
         <SwitchPreferenceCompat
+            android:key="remind_after_boot"
+            android:title="@string/settings_remind_after_boot" />
+
+        <SwitchPreferenceCompat
             android:key="watchdog"
             android:summary="@string/settings_watchdog_summary"
             android:title="@string/settings_watchdog" />

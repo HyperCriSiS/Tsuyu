@@ -160,6 +160,8 @@
     <string name="settings_watchdog_summary">Automatically restart Tsuyu if it crashes</string>
     <string name="settings_restart_after_update">Restart service after updates</string>
     <string name="settings_restart_after_update_summary">Restart Tsuyu after an app update if it was running</string>
+    <string name="settings_remind_after_boot">Remind me to start after reboot</string>
+    <string name="home_automation_allow_intents">Allow start and stop intents</string>
     <string name="settings_tcp_mode">TCP mode</string>
     <string name="settings_tcp_mode_summary">"Lets Tsuyu restart without Wi-Fi. (Tsuyu must have run once since the device started.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"The TCP port closes immediately. Turning TCP mode on again needs Wi-Fi. Continue?"</string>

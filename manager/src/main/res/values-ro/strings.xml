@@ -126,6 +126,8 @@
     <string name="settings_watchdog_summary">Repornește Tsuyu automat dacă se blochează</string>
     <string name="settings_restart_after_update">Repornește serviciul după actualizări</string>
     <string name="settings_restart_after_update_summary">Repornește Tsuyu după o actualizare a aplicației dacă rula</string>
+    <string name="settings_remind_after_boot">Amintește-mi să pornesc după repornire</string>
+    <string name="home_automation_allow_intents">Permite intențiile de pornire și oprire</string>
     <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Permite Tsuyu să repornească fără Wi-Fi. (Tsuyu trebuie să fi rulat o dată de la pornirea dispozitivului.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Portul TCP se închide imediat. Reactivarea modului TCP necesită Wi-Fi. Continui?"</string>
