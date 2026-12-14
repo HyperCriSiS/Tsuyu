@@ -50,7 +50,7 @@ Obtainium installs Tsuyu from the releases of this repository and keeps it up to
 
 ## 🚀 Usage
 
-Setup and troubleshooting work the same as in thedjchi's fork, so his [wiki](https://github.com/thedjchi/Shizuku/wiki) applies to Tsuyu as well.
+The app guides you through setup. For start on boot, crashes, automation and troubleshooting, see the [help page](HELP.md).
 
 ## 🔒 Privacy
 
