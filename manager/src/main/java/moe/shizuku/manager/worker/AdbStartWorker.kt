@@ -8,6 +8,7 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ServiceInfo
 import android.database.ContentObserver
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
@@ -149,9 +150,11 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                             null,
                             prepareOnly
                         )
+                        // Android 14 refuses a foreground service without a type.
                         val foregroundInfo = ForegroundInfo(
                             ShizukuReceiverStarter.NOTIFICATION_ID,
-                            notification
+                            notification,
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
                         )
                         setForegroundAsync(foregroundInfo)
 
