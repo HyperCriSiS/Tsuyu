@@ -408,6 +408,10 @@
     <string name="settings_confirm_grants_summary">Zahtevaj biometrijo ali zaklepanje zaslona, preden aplikacija dobi dostop</string>
     <string name="settings_announce_state">Objavljaj spremembe stanja</string>
     <string name="settings_announce_state_summary">Pošiljaj oddajo %1$s z dodatkom \"state\" (running, stopped, crashed) aplikacijam za avtomatizacijo</string>
+    <string name="stealth_key_saved">Ključ za podpisovanje je bil shranjen poleg APK-ja kot %1$s. Skrita različica bo to datoteko zahtevala pred prvo posodobitvijo. Ne delite je z nikomer.</string>
+    <string name="stealth_key_needed">Skrita različica za posodobitev potrebuje svoj ključ za podpisovanje. Izberite datoteko %1$s, ki je bila shranjena skupaj z APK-jem.</string>
+    <string name="stealth_key_mismatch">Ta datoteka ni ključ za podpisovanje te aplikacije.</string>
+    <string name="notification_channel_auth_errors">Napake pri preverjanju pristnosti</string>
     <string name="settings_access_log">Dnevnik dostopa</string>
     <string name="settings_access_log_summary">Beleži, katere sistemske storitve uporablja vsaka aplikacija prek Tsuyu, nikoli vsebine. Tapnite aplikacijo za ogled.</string>
     <string name="access_log_title">Nedavni dostop</string>

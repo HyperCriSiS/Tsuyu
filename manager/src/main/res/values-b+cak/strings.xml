@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Tak\'utuj ri biometría o ri bloqueo de pantalla chuwäch jun app nok</string>
     <string name="settings_announce_state">Taya\' rutzijol toq nijalatäj ri rub\'anikil</string>
     <string name="settings_announce_state_summary">Tataqa\' ri broadcast %1$s rik\'in ri extra \"state\" (running, stopped, crashed) chi ke ri app richin automatización</string>
+    <string name="stealth_key_saved">Ri llave richin firma xyak chi naqaj ri APK rik\'in ri b\'i\'aj %1$s. Ri versión muqul nuk\'utuj re wuj re\' chuwäch ri nab\'ey k\'ak\'a\' b\'anoj. Man taya\' chi ke ch\'aqa\' chik.</string>
+    <string name="stealth_key_needed">Ri versión muqul nrajo\' ri llave richin firma richin nuk\'ak\'arisaj ri\'. Tacha\' ri wuj %1$s ri xyak rik\'in ri APK.</string>
+    <string name="stealth_key_mismatch">Re wuj re\' man ja ta ri llave richin firma richin re app re\'.</string>
+    <string name="notification_channel_auth_errors">Sachoj richin autenticación</string>
     <string name="settings_access_log">Tz\'ib\'anïk richin nok</string>
     <string name="settings_access_log_summary">Titz\'ib\'äx achike taq samaj richin ri q\'inoj nukusaj jujun app rik\'in Tsuyu, man ri rupam ta. Tachapa\' jun app richin natz\'ët.</string>
     <string name="access_log_title">K\'ak\'a\' taq nok</string>

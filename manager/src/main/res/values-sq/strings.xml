@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Kërko biometrinë ose kyçjen e ekranit përpara se një aplikacion të marrë qasje</string>
     <string name="settings_announce_state">Njofto ndryshimet e gjendjes</string>
     <string name="settings_announce_state_summary">Dërgo transmetimin %1$s me ekstranë \"state\" (running, stopped, crashed) te aplikacionet e automatizimit</string>
+    <string name="stealth_key_saved">Çelësi i nënshkrimit u ruajt pranë APK-së si %1$s. Versioni i fshehur e kërkon këtë skedar para përditësimit të tij të parë. Mos e ndani me askënd.</string>
+    <string name="stealth_key_needed">Versioni i fshehur ka nevojë për çelësin e tij të nënshkrimit që të përditësohet. Zgjidhni skedarin %1$s që u ruajt bashkë me APK-në.</string>
+    <string name="stealth_key_mismatch">Ky skedar nuk është çelësi i nënshkrimit të këtij aplikacioni.</string>
+    <string name="notification_channel_auth_errors">Gabime mirëfilltësimi</string>
     <string name="settings_access_log">Regjistri i qasjes</string>
     <string name="settings_access_log_summary">Regjistro cilat shërbime të sistemit përdor çdo aplikacion përmes Tsuyu, asnjëherë përmbajtjen. Prek një aplikacion për t\'i parë.</string>
     <string name="access_log_title">Qasja e fundit</string>

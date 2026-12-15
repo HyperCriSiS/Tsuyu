@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Pyydä biometristä tunnistusta tai näytön lukitusta ennen kuin sovellus saa käyttöoikeuden</string>
     <string name="settings_announce_state">Ilmoita tilan muutoksista</string>
     <string name="settings_announce_state_summary">Lähetä automaatiosovelluksille lähetys %1$s, jossa on lisätieto \"state\" (running, stopped, crashed)</string>
+    <string name="stealth_key_saved">Allekirjoitusavain tallennettiin APK:n viereen nimellä %1$s. Piilotettu versio pyytää tätä tiedostoa ennen ensimmäistä päivitystään. Älä jaa sitä.</string>
+    <string name="stealth_key_needed">Piilotettu versio tarvitsee allekirjoitusavaimensa päivittääkseen itsensä. Valitse tiedosto %1$s, joka tallennettiin APK:n kanssa.</string>
+    <string name="stealth_key_mismatch">Tämä tiedosto ei ole tämän sovelluksen allekirjoitusavain.</string>
+    <string name="notification_channel_auth_errors">Todennusvirheet</string>
     <string name="settings_access_log">Käyttöloki</string>
     <string name="settings_access_log_summary">Tallenna, mitä järjestelmäpalveluja kukin sovellus käyttää Tsuyun kautta, ei koskaan sisältöä. Napauta sovellusta nähdäksesi ne.</string>
     <string name="access_log_title">Viimeaikainen käyttö</string>

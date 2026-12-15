@@ -60,6 +60,12 @@ class ShizukuApplication : Application() {
         DeathCause.watch(context)
         TrustedWifi.updateWatch(context)
         Shizuku.addBinderReceivedListenerSticky { UsageInsight.pushOptions() }
+        // A restart in the background reads this mode, so it is saved here and not only while the home screen is open.
+        Shizuku.addBinderReceivedListenerSticky {
+            runCatching {
+                ShizukuSettings.setLastLaunchMode(if (Shizuku.getUid() == 0) ShizukuSettings.LaunchMethod.ROOT else ShizukuSettings.LaunchMethod.ADB)
+            }
+        }
         // Loads the state machine: its binder listener replaces a server that an app update left behind.
         ShizukuStateMachine.get()
         // What the usage indicator shows is stale without the server and when this process starts anew.

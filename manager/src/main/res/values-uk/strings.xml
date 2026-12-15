@@ -408,6 +408,10 @@
     <string name="settings_confirm_grants_summary">Запитувати біометрію або блокування екрана, перш ніж застосунок отримає доступ</string>
     <string name="settings_announce_state">Сповіщати про зміни стану</string>
     <string name="settings_announce_state_summary">Надсилати застосункам автоматизації широкомовне повідомлення %1$s з додатковим параметром \"state\" (running, stopped, crashed)</string>
+    <string name="stealth_key_saved">Ключ підпису збережено поруч з APK як %1$s. Прихована версія попросить цей файл перед першим оновленням. Нікому його не передавайте.</string>
+    <string name="stealth_key_needed">Прихованій версії потрібен її ключ підпису, щоб оновитися. Виберіть файл %1$s, збережений разом з APK.</string>
+    <string name="stealth_key_mismatch">Цей файл не є ключем підпису цього застосунку.</string>
+    <string name="notification_channel_auth_errors">Помилки автентифікації</string>
     <string name="settings_access_log">Журнал доступу</string>
     <string name="settings_access_log_summary">Записувати, які системні служби кожен застосунок використовує через Tsuyu, але ніколи вміст. Торкніться застосунку, щоб переглянути.</string>
     <string name="access_log_title">Нещодавній доступ</string>

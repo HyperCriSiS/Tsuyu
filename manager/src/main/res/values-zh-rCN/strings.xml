@@ -405,6 +405,10 @@
     <string name="settings_confirm_grants_summary">在应用获得访问权限前,要求进行生物识别或屏幕锁定验证</string>
     <string name="settings_announce_state">通告状态变化</string>
     <string name="settings_announce_state_summary">向自动化应用发送广播 %1$s,附带 extra \"state\"(running、stopped、crashed)</string>
+    <string name="stealth_key_saved">签名密钥已保存在 APK 旁边，文件名为 %1$s。隐藏版本在首次更新前会要求提供此文件。请勿分享。</string>
+    <string name="stealth_key_needed">隐藏版本需要其签名密钥才能自行更新。请选择与 APK 一起保存的文件 %1$s。</string>
+    <string name="stealth_key_mismatch">此文件不是本应用的签名密钥。</string>
+    <string name="notification_channel_auth_errors">身份验证错误</string>
     <string name="settings_access_log">访问日志</string>
     <string name="settings_access_log_summary">记录每个应用通过 Tsuyu 使用了哪些系统服务，绝不记录内容。点按应用即可查看。</string>
     <string name="access_log_title">最近的访问</string>

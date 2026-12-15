@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Demana la biometria o el bloqueig de pantalla abans que una aplicació obtingui accés</string>
     <string name="settings_announce_state">Anuncia els canvis d\'estat</string>
     <string name="settings_announce_state_summary">Envia l\'emissió %1$s amb l\'extra \"state\" (running, stopped, crashed) a les aplicacions d\'automatització</string>
+    <string name="stealth_key_saved">La clau de signatura s\'ha desat al costat de l\'APK com a %1$s. La versió amagada demana aquest fitxer abans de la primera actualització. No el comparteixis.</string>
+    <string name="stealth_key_needed">La versió amagada necessita la seva clau de signatura per actualitzar-se. Tria el fitxer %1$s que es va desar juntament amb l\'APK.</string>
+    <string name="stealth_key_mismatch">Aquest fitxer no és la clau de signatura d\'aquesta aplicació.</string>
+    <string name="notification_channel_auth_errors">Errors d\'autenticació</string>
     <string name="settings_access_log">Registre d\'accés</string>
     <string name="settings_access_log_summary">Registra quins serveis del sistema utilitza cada aplicació a través de Tsuyu, mai el contingut. Toca una aplicació per veure\'ls.</string>
     <string name="access_log_title">Accés recent</string>

@@ -110,6 +110,12 @@ public class ShizukuSettings {
             Context storageContext = getSettingsStorageContext(context);
             sPreferences = storageContext.getSharedPreferences(NAME, Context.MODE_PRIVATE);
             sLocalPreferences = storageContext.getSharedPreferences("local", Context.MODE_PRIVATE);
+            // The token used to be in the settings file, which a backup carries to other devices.
+            String token = sPreferences.getString("auth_token", null);
+            if (token != null) {
+                if (!sLocalPreferences.contains("auth_token")) sLocalPreferences.edit().putString("auth_token", token).apply();
+                sPreferences.edit().remove("auth_token").apply();
+            }
         }
     }
 
@@ -167,7 +173,7 @@ public class ShizukuSettings {
     }
 
     public static String getAuthToken() {
-        String authToken = getPreferences().getString("auth_token", null);
+        String authToken = sLocalPreferences.getString("auth_token", null);
         if (authToken == null || authToken.isEmpty()) {
             authToken = generateAuthToken();
         }
@@ -176,7 +182,7 @@ public class ShizukuSettings {
 
     public static String generateAuthToken() {
         String token = Token.generateToken();
-        getPreferences().edit().putString("auth_token", token).apply();
+        sLocalPreferences.edit().putString("auth_token", token).apply();
         // A token made here is no restored one, so it must not switch the intents on.
         sLocalPreferences.edit().remove(KEY_AUTOMATION_OFF_WITHOUT_TOKEN).apply();
         return token;
@@ -215,7 +221,7 @@ public class ShizukuSettings {
         // Without readable settings the token is unknown; decide on a later start.
         if (getPreferences() instanceof EmptySharedPreferencesImpl) return;
         int state = context.getPackageManager().getComponentEnabledSetting(new ComponentName(context, AUTOMATION_RECEIVERS[0]));
-        Boolean enable = automationIntentsAfterUpdate(state, getPreferences().getString("auth_token", null),
+        Boolean enable = automationIntentsAfterUpdate(state, sLocalPreferences.getString("auth_token", null),
             sLocalPreferences.getBoolean(KEY_AUTOMATION_OFF_WITHOUT_TOKEN, false));
         if (enable == null) return;
         setAutomationIntents(context, enable);

@@ -408,6 +408,10 @@
     <string name="settings_confirm_grants_summary">Před udělením přístupu aplikaci vyžadovat biometrii nebo zámek obrazovky</string>
     <string name="settings_announce_state">Oznamovat změny stavu</string>
     <string name="settings_announce_state_summary">Odesílat aplikacím pro automatizaci broadcast %1$s s extra \"state\" (running, stopped, crashed)</string>
+    <string name="stealth_key_saved">Podpisový klíč byl uložen vedle APK jako %1$s. Skrytá verze si tento soubor vyžádá před první aktualizací. Nikomu ho nedávejte.</string>
+    <string name="stealth_key_needed">Skrytá verze potřebuje k aktualizaci svůj podpisový klíč. Vyberte soubor %1$s, který byl uložen spolu s APK.</string>
+    <string name="stealth_key_mismatch">Tento soubor není podpisový klíč této aplikace.</string>
+    <string name="notification_channel_auth_errors">Chyby ověření</string>
     <string name="settings_access_log">Protokol přístupů</string>
     <string name="settings_access_log_summary">Zaznamenávat, které systémové služby každá aplikace přes Tsuyu používá, nikdy obsah. Klepnutím na aplikaci je zobrazíte.</string>
     <string name="access_log_title">Nedávný přístup</string>

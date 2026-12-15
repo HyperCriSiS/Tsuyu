@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Αίτημα για βιομετρικά ή κλείδωμα οθόνης πριν αποκτήσει πρόσβαση μια εφαρμογή</string>
     <string name="settings_announce_state">Ανακοίνωση αλλαγών κατάστασης</string>
     <string name="settings_announce_state_summary">Αποστολή του broadcast %1$s με το extra \"state\" (running, stopped, crashed) σε εφαρμογές αυτοματισμού</string>
+    <string name="stealth_key_saved">Το κλειδί υπογραφής αποθηκεύτηκε δίπλα στο APK ως %1$s. Η κρυφή έκδοση θα ζητήσει αυτό το αρχείο πριν από την πρώτη της ενημέρωση. Μην το μοιραστείτε.</string>
+    <string name="stealth_key_needed">Η κρυφή έκδοση χρειάζεται το κλειδί υπογραφής της για να ενημερωθεί. Επιλέξτε το αρχείο %1$s που αποθηκεύτηκε μαζί με το APK.</string>
+    <string name="stealth_key_mismatch">Αυτό το αρχείο δεν είναι το κλειδί υπογραφής αυτής της εφαρμογής.</string>
+    <string name="notification_channel_auth_errors">Σφάλματα ελέγχου ταυτότητας</string>
     <string name="settings_access_log">Αρχείο καταγραφής πρόσβασης</string>
     <string name="settings_access_log_summary">Καταγραφή των υπηρεσιών συστήματος που χρησιμοποιεί κάθε εφαρμογή μέσω του Tsuyu, ποτέ του περιεχομένου. Πατήστε μια εφαρμογή για να τις δείτε.</string>
     <string name="access_log_title">Πρόσφατη πρόσβαση</string>

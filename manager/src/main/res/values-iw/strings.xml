@@ -407,6 +407,10 @@
     <string name="settings_confirm_grants_summary">בקשת זיהוי ביומטרי או נעילת המסך לפני שאפליקציה מקבלת גישה</string>
     <string name="settings_announce_state">הכרזה על שינויי מצב</string>
     <string name="settings_announce_state_summary">שליחת השידור %1$s עם התוספת \"state\" (running, stopped, crashed) לאפליקציות אוטומציה</string>
+    <string name="stealth_key_saved">מפתח החתימה נשמר לצד ה-APK בשם %1$s. הגרסה המוסתרת תבקש את הקובץ הזה לפני העדכון הראשון שלה. אין לשתף אותו.</string>
+    <string name="stealth_key_needed">הגרסה המוסתרת צריכה את מפתח החתימה שלה כדי לעדכן את עצמה. יש לבחור את הקובץ %1$s שנשמר יחד עם ה-APK.</string>
+    <string name="stealth_key_mismatch">הקובץ הזה אינו מפתח החתימה של האפליקציה הזו.</string>
+    <string name="notification_channel_auth_errors">שגיאות אימות</string>
     <string name="settings_access_log">יומן גישה</string>
     <string name="settings_access_log_summary">תיעוד שירותי המערכת שכל אפליקציה משתמשת בהם דרך Tsuyu, לעולם לא התוכן. יש להקיש על אפליקציה כדי לראות אותם.</string>
     <string name="access_log_title">גישה אחרונה</string>

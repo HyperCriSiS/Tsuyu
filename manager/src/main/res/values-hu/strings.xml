@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Biometria vagy képernyőzár kérése, mielőtt egy alkalmazás hozzáférést kap</string>
     <string name="settings_announce_state">Állapotváltozások közzététele</string>
     <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed) az automatizáló alkalmazásoknak</string>
+    <string name="stealth_key_saved">Az aláírókulcs az APK mellé lett mentve %1$s néven. Az elrejtett verzió az első frissítése előtt kéri ezt a fájlt. Ne ossza meg senkivel.</string>
+    <string name="stealth_key_needed">Az elrejtett verziónak szüksége van az aláírókulcsára, hogy frissíthesse magát. Válassza ki az APK-val együtt mentett %1$s fájlt.</string>
+    <string name="stealth_key_mismatch">Ez a fájl nem ennek az alkalmazásnak az aláírókulcsa.</string>
+    <string name="notification_channel_auth_errors">Hitelesítési hibák</string>
     <string name="settings_access_log">Hozzáférési napló</string>
     <string name="settings_access_log_summary">Rögzíti, hogy az egyes alkalmazások mely rendszerszolgáltatásokat használják a Tsuyu-n keresztül, a tartalmat soha. Koppintson egy alkalmazásra a megtekintéshez.</string>
     <string name="access_log_title">Legutóbbi hozzáférések</string>

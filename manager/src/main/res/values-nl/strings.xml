@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Vraag om biometrie of de schermvergrendeling voordat een app toegang krijgt</string>
     <string name="settings_announce_state">Statuswijzigingen aankondigen</string>
     <string name="settings_announce_state_summary">Stuur de broadcast %1$s met de extra \"state\" (running, stopped, crashed) naar automatiseringsapps</string>
+    <string name="stealth_key_saved">De ondertekeningssleutel is naast de APK opgeslagen als %1$s. De verborgen versie vraagt om dit bestand vóór de eerste update. Deel het niet.</string>
+    <string name="stealth_key_needed">De verborgen versie heeft de ondertekeningssleutel nodig om zichzelf bij te werken. Kies het bestand %1$s dat samen met de APK is opgeslagen.</string>
+    <string name="stealth_key_mismatch">Dit bestand is niet de ondertekeningssleutel van deze app.</string>
+    <string name="notification_channel_auth_errors">Authenticatiefouten</string>
     <string name="settings_access_log">Toegangslogboek</string>
     <string name="settings_access_log_summary">Vastleggen welke systeemservices elke app via Tsuyu gebruikt, nooit de inhoud. Tik op een app om ze te bekijken.</string>
     <string name="access_log_title">Recente toegang</string>

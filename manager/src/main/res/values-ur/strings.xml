@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">ایپ کو رسائی ملنے سے پہلے بایومیٹرکس یا اسکرین لاک طلب کریں</string>
     <string name="settings_announce_state">حالت کی تبدیلیوں کا اعلان کریں</string>
     <string name="settings_announce_state_summary">آٹومیشن ایپس کو اضافی قدر \"state\" (running, stopped, crashed) کے ساتھ براڈکاسٹ %1$s بھیجیں</string>
+    <string name="stealth_key_saved">دستخطی کلید APK کے ساتھ %1$s کے نام سے محفوظ کر دی گئی ہے۔ چھپا ہوا ورژن اپنی پہلی اپ ڈیٹ سے پہلے یہ فائل مانگے گا۔ اسے کسی کے ساتھ شیئر نہ کریں۔</string>
+    <string name="stealth_key_needed">چھپے ہوئے ورژن کو خود کو اپ ڈیٹ کرنے کے لیے اپنی دستخطی کلید درکار ہے۔ APK کے ساتھ محفوظ کی گئی فائل %1$s منتخب کریں۔</string>
+    <string name="stealth_key_mismatch">یہ فائل اس ایپ کی دستخطی کلید نہیں ہے۔</string>
+    <string name="notification_channel_auth_errors">تصدیق کی خرابیاں</string>
     <string name="settings_access_log">رسائی لاگ</string>
     <string name="settings_access_log_summary">ریکارڈ کریں کہ ہر ایپ Tsuyu کے ذریعے کون سی سسٹم سروسز استعمال کرتی ہے، مواد کبھی نہیں۔ دیکھنے کے لیے ایپ پر ٹیپ کریں۔</string>
     <string name="access_log_title">حالیہ رسائی</string>

@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">কোনো অ্যাপ অ্যাক্সেস পাওয়ার আগে বায়োমেট্রিক্স বা স্ক্রিন লক চাওয়া হবে</string>
     <string name="settings_announce_state">অবস্থার পরিবর্তন জানান</string>
     <string name="settings_announce_state_summary">অটোমেশন অ্যাপগুলিতে \"state\" এক্সট্রা (running, stopped, crashed) সহ %1$s ব্রডকাস্ট পাঠান</string>
+    <string name="stealth_key_saved">সাইনিং কী APK-এর পাশে %1$s নামে সেভ করা হয়েছে। লুকানো ভার্সন প্রথম আপডেটের আগে এই ফাইলটি চাইবে। এটি কারও সাথে শেয়ার করবেন না।</string>
+    <string name="stealth_key_needed">নিজেকে আপডেট করতে লুকানো ভার্সনের সাইনিং কী দরকার। APK-এর সাথে সেভ করা %1$s ফাইলটি বেছে নিন।</string>
+    <string name="stealth_key_mismatch">এই ফাইলটি এই অ্যাপের সাইনিং কী নয়।</string>
+    <string name="notification_channel_auth_errors">অথেন্টিকেশন ত্রুটি</string>
     <string name="settings_access_log">অ্যাক্সেস লগ</string>
     <string name="settings_access_log_summary">প্রতিটি অ্যাপ Tsuyu-র মাধ্যমে কোন সিস্টেম পরিষেবা ব্যবহার করে তা রেকর্ড করুন, বিষয়বস্তু কখনোই নয়। দেখতে একটি অ্যাপে আলতো চাপুন।</string>
     <string name="access_log_title">সাম্প্রতিক অ্যাক্সেস</string>

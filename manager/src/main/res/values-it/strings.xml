@@ -407,6 +407,10 @@
     <string name="settings_confirm_grants_summary">Richiedi la biometria o il blocco schermo prima che un\'app ottenga l\'accesso</string>
     <string name="settings_announce_state">Annuncia i cambi di stato</string>
     <string name="settings_announce_state_summary">Invia il broadcast %1$s con l\'extra \"state\" (running, stopped, crashed) alle app di automazione</string>
+    <string name="stealth_key_saved">La chiave di firma è stata salvata accanto all\'APK come %1$s. La versione nascosta chiede questo file prima del suo primo aggiornamento. Non condividerlo.</string>
+    <string name="stealth_key_needed">La versione nascosta ha bisogno della sua chiave di firma per aggiornarsi. Scegli il file %1$s salvato insieme all\'APK.</string>
+    <string name="stealth_key_mismatch">Questo file non è la chiave di firma di questa app.</string>
+    <string name="notification_channel_auth_errors">Errori di autenticazione</string>
     <string name="settings_access_log">Registro degli accessi</string>
     <string name="settings_access_log_summary">Registra quali servizi di sistema usa ogni app tramite Tsuyu, mai il contenuto. Tocca un\'app per vederli.</string>
     <string name="access_log_title">Accessi recenti</string>

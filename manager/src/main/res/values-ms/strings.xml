@@ -405,6 +405,10 @@
     <string name="settings_confirm_grants_summary">Minta biometrik atau kunci skrin sebelum apl mendapat akses</string>
     <string name="settings_announce_state">Umumkan perubahan keadaan</string>
     <string name="settings_announce_state_summary">Hantar siaran %1$s dengan tambahan \"state\" (running, stopped, crashed) kepada apl automasi</string>
+    <string name="stealth_key_saved">Kunci tandatangan disimpan di sebelah APK sebagai %1$s. Versi tersembunyi meminta fail ini sebelum kemas kini pertamanya. Jangan kongsikannya.</string>
+    <string name="stealth_key_needed">Versi tersembunyi memerlukan kunci tandatangannya untuk mengemas kini dirinya. Pilih fail %1$s yang disimpan bersama APK.</string>
+    <string name="stealth_key_mismatch">Fail ini bukan kunci tandatangan apl ini.</string>
+    <string name="notification_channel_auth_errors">Ralat pengesahan</string>
     <string name="settings_access_log">Log akses</string>
     <string name="settings_access_log_summary">Rekod perkhidmatan sistem yang digunakan oleh setiap apl melalui Tsuyu, tidak sekali-kali kandungannya. Ketik apl untuk melihatnya.</string>
     <string name="access_log_title">Akses terbaharu</string>

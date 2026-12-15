@@ -1,9 +1,11 @@
 package moe.shizuku.manager.utils
 
 import android.content.pm.PackageManager
+import android.os.Build
 import com.android.apksig.ApkSigner
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.math.BigInteger
 import java.security.*
 import java.security.KeyStore.PrivateKeyEntry
@@ -53,29 +55,29 @@ object ApkSigner {
             .sign()
     }
 
-    fun getSigningKey(createIfNeeded: Boolean = false): PrivateKeyEntry =
-        if (keystoreFile.exists()) {
-            loadKey()
-        } else try {
-            getSelfSigningKey()
-        } catch (e: IOException) {
-            if (createIfNeeded) createSigningKey()
-            else throw IllegalStateException("Signing key does not exist")
+    /**
+     * The key lives only in this app's private files and is never packaged into an APK.
+     * A hidden copy gets it from the file the user saved while hiding, see [importKey].
+     */
+    fun getSigningKey(createIfNeeded: Boolean = false): PrivateKeyEntry {
+        if (keystoreFile.exists()) return loadKey()
+        // Hidden copies made by older versions carry their key as an asset.
+        val asset = try { appContext.assets.open(KEYSTORE_NAME) } catch (e: IOException) { null }
+        return when {
+            asset != null -> asset.use { importKey(it) }
+            createIfNeeded -> createSigningKey()
+            else -> throw IllegalStateException("Signing key does not exist")
         }
-
-    private fun getSelfSigningKey(): PrivateKeyEntry {
-        appContext.assets.open(KEYSTORE_NAME).use { input ->
-            keystoreFile.outputStream().use { output ->
-                input.copyTo(output)
-            }
-        }
-
-        val key = loadKey()
-        if (!key.matchesAppCert()) {
-            throw IllegalStateException("Signing key does not match app certificate")
-        }
-        return key
     }
+
+    /** Keeps the key only if it is the one this app was signed with. */
+    fun importKey(input: InputStream): PrivateKeyEntry {
+        keystoreFile.replaceIfAccepted(input) { loadKey(it).matchesAppCert() }
+        return loadKey()
+    }
+
+    /** Whether updates signed here would install over this app. Only a hidden copy needs that. */
+    fun canSignUpdates(): Boolean = runCatching { getSigningKey().matchesAppCert() }.getOrDefault(false)
 
     private fun createSigningKey(): PrivateKeyEntry {
         val keystoreParameters = generatePrivateKeyAndCert()
@@ -130,9 +132,9 @@ object ApkSigner {
         }
     }
 
-    private fun loadKey(): PrivateKeyEntry {
+    private fun loadKey(file: File = keystoreFile): PrivateKeyEntry {
         val ks = KeyStore.getInstance("BKS", BouncyCastleProvider.PROVIDER_NAME).apply {
-            load(keystoreFile.inputStream(), KEYSTORE_PASS.toCharArray())
+            file.inputStream().use { load(it, KEYSTORE_PASS.toCharArray()) }
         }
 
         return ks.getEntry(KEY_ALIAS, KeyStore.PasswordProtection(KEY_PASS.toCharArray()))
@@ -145,12 +147,15 @@ object ApkSigner {
     )
 
     private fun getAppCertificate(): X509Certificate {
-        val info = appContext.packageManager.getPackageInfo(
-            appContext.packageName,
-            PackageManager.GET_SIGNING_CERTIFICATES
-        )
-
-        val signers = info.signingInfo?.apkContentsSigners ?: emptyArray()
+        val pm = appContext.packageManager
+        // signingInfo exists only from Android 9; reading it below that throws an Error.
+        val signers =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                pm.getPackageInfo(appContext.packageName, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo?.apkContentsSigners
+            } else {
+                @Suppress("DEPRECATION")
+                pm.getPackageInfo(appContext.packageName, PackageManager.GET_SIGNATURES).signatures
+            } ?: emptyArray()
         require(signers.isNotEmpty()) { "No signing certificates found" }
 
         val certBytes = signers[0].toByteArray()

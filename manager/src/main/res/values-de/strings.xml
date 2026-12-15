@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Biometrie oder Displaysperre abfragen, bevor eine App Zugriff erhält</string>
     <string name="settings_announce_state">Statusänderungen melden</string>
     <string name="settings_announce_state_summary">Broadcast %1$s mit dem Extra \"state\" (running, stopped, crashed) an Automatisierungs-Apps senden</string>
+    <string name="stealth_key_saved">Der Signaturschlüssel wurde neben der APK als %1$s gespeichert. Die verborgene Version fragt vor ihrem ersten Update nach dieser Datei. Gib sie nicht weiter.</string>
+    <string name="stealth_key_needed">Die verborgene Version braucht ihren Signaturschlüssel, um sich zu aktualisieren. Wähle die Datei %1$s, die zusammen mit der APK gespeichert wurde.</string>
+    <string name="stealth_key_mismatch">Diese Datei ist nicht der Signaturschlüssel dieser App.</string>
+    <string name="notification_channel_auth_errors">Authentifizierungsfehler</string>
     <string name="settings_access_log">Zugriffsprotokoll</string>
     <string name="settings_access_log_summary">Aufzeichnen, welche Systemdienste jede App über Tsuyu nutzt, niemals Inhalte. Zum Ansehen auf eine App tippen.</string>
     <string name="access_log_title">Letzte Zugriffe</string>

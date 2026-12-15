@@ -406,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Изискване на биометрични данни или заключване на екрана, преди приложение да получи достъп</string>
     <string name="settings_announce_state">Обявяване на промените в състоянието</string>
     <string name="settings_announce_state_summary">Изпращане на broadcast %1$s с extra \"state\" (running, stopped, crashed) до приложенията за автоматизация</string>
+    <string name="stealth_key_saved">Ключът за подписване е запазен до APK файла като %1$s. Скритата версия ще поиска този файл преди първото си обновяване. Не го споделяйте.</string>
+    <string name="stealth_key_needed">Скритата версия се нуждае от ключа си за подписване, за да се обнови. Изберете файла %1$s, запазен заедно с APK файла.</string>
+    <string name="stealth_key_mismatch">Този файл не е ключът за подписване на това приложение.</string>
+    <string name="notification_channel_auth_errors">Грешки при удостоверяване</string>
     <string name="settings_access_log">Дневник на достъпа</string>
     <string name="settings_access_log_summary">Записване кои системни услуги използва всяко приложение чрез Tsuyu, никога съдържанието. Докоснете приложение, за да ги видите.</string>
     <string name="access_log_title">Скорошен достъп</string>

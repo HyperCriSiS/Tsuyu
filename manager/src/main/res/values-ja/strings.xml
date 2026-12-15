@@ -405,6 +405,10 @@
     <string name="settings_confirm_grants_summary">アプリにアクセスを許可する前に、生体認証または画面ロックを求めます</string>
     <string name="settings_announce_state">状態の変化を通知</string>
     <string name="settings_announce_state_summary">自動化アプリに、エクストラ \"state\"(running、stopped、crashed)付きのブロードキャスト %1$s を送信します</string>
+    <string name="stealth_key_saved">署名鍵は APK と同じ場所に %1$s として保存されました。隠したバージョンは最初の更新の前にこのファイルを要求します。他人と共有しないでください。</string>
+    <string name="stealth_key_needed">隠したバージョンが自身を更新するには署名鍵が必要です。APK と一緒に保存されたファイル %1$s を選択してください。</string>
+    <string name="stealth_key_mismatch">このファイルはこのアプリの署名鍵ではありません。</string>
+    <string name="notification_channel_auth_errors">認証エラー</string>
     <string name="settings_access_log">アクセスログ</string>
     <string name="settings_access_log_summary">各アプリが Tsuyu 経由で使用したシステムサービスを記録します。内容は記録しません。アプリをタップすると表示されます。</string>
     <string name="access_log_title">最近のアクセス</string>

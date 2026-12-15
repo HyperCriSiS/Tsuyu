@@ -408,6 +408,10 @@
     <string name="settings_confirm_grants_summary">Do togo, až aplikacija pśistup dostanjo, se za biometriju abo zawrěśim wobrazowki pšašaś</string>
     <string name="settings_announce_state">Změny stawa k wěsći daś</string>
     <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) aplikacijam za awtomatizaciju pósłaś</string>
+    <string name="stealth_key_saved">Signaturowy kluc jo se pódla APK ako %1$s składł. Schowana wersija se pśed prědneju aktualizaciju za toś teju dataju pšaša. Njeźělśo ju z nikim.</string>
+    <string name="stealth_key_needed">Schowana wersija trjeba swój signaturowy kluc, aby se aktualizěrowała. Wubjeŕśo dataju %1$s, kótaraž jo se gromaźe z APK składła.</string>
+    <string name="stealth_key_mismatch">Toś ta dataja njejo signaturowy kluc toś teje aplikacije.</string>
+    <string name="notification_channel_auth_errors">Zmólki awtentifikacije</string>
     <string name="settings_access_log">Pśistupny protokol</string>
     <string name="settings_access_log_summary">Zapisaś, kótare systemowe słužby kužde nałoženje pśez Tsuyu wužywa, nigdy wopśimjeśe. Pótusniśo nałoženje, aby je wiźeł.</string>
     <string name="access_log_title">Nejnowšy pśistup</string>
