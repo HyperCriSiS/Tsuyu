@@ -149,7 +149,7 @@ class AdbKey(private val adbKeyStore: AdbKeyStore, name: String) {
 
         val stored = adbKeyStore.get()
         return loadOrCreate(stored, {
-            KeyFactory.getInstance("RSA").generatePrivate(PKCS8EncodedKeySpec(decrypt(it, aad))) as RSAPrivateKey
+            KeyFactory.getInstance("RSA").generatePrivate(PKCS8EncodedKeySpec(decrypt(it, aad) ?: throw AEADBadTagException("Stored key is too short"))) as RSAPrivateKey
         }) {
             if (stored != null) Log.w(TAG, "The stored key cannot be decrypted anymore, creating a new one")
             val keyPairGenerator = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_RSA)
@@ -256,6 +256,8 @@ internal fun <T> loadOrCreate(stored: ByteArray?, decode: (ByteArray) -> T, crea
         try {
             return decode(stored)
         } catch (e: AEADBadTagException) {
+        } catch (e: InvalidKeyException) {
+            // Includes KeyPermanentlyInvalidatedException.
         } catch (e: Exception) {
             throw AdbKeyException(e)
         }

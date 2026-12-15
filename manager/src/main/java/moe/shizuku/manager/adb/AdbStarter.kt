@@ -53,7 +53,7 @@ object AdbStarter {
                         activePort = tcpPort
                         runCatching {
                             client.command("tcpip:$activePort")
-                        }.onFailure { if (it !is EOFException && it !is SocketException) throw it } // Expected when ADB restarts in TCP mode
+                        }.onFailure { if (it !is EOFException && it !is SocketException && it !is SocketTimeoutException && it !is AdbStreamRejectedException) throw it } // Expected when ADB restarts in TCP mode
                     }
                 }
                 if (prepareOnly) return@withContext

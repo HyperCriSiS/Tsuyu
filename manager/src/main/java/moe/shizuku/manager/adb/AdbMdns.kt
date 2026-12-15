@@ -182,10 +182,21 @@ internal class DiscoveryState(private val discover: () -> Unit, private val stop
     private fun reconcile() {
         if (wanted && state == State.IDLE) {
             state = State.STARTING
-            discover()
+            try {
+                discover()
+            } catch (e: Exception) {
+                Log.w(AdbMdns.TAG, "Failed to start discovery", e)
+                state = State.IDLE
+                wanted = false
+            }
         } else if (!wanted && state == State.ACTIVE) {
             state = State.STOPPING
-            stopDiscovery()
+            try {
+                stopDiscovery()
+            } catch (e: Exception) {
+                Log.w(AdbMdns.TAG, "Failed to stop discovery", e)
+                state = State.IDLE
+            }
         }
     }
 }

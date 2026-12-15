@@ -3,6 +3,7 @@ package moe.shizuku.manager.adb
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
+import java.security.InvalidKeyException
 import java.security.ProviderException
 import javax.crypto.AEADBadTagException
 
@@ -34,5 +35,10 @@ class AdbKeyLoadTest {
     @Test
     fun replacesAKeyWhoseEncryptionKeyIsGone() {
         assertEquals("new", loadOrCreate(byteArrayOf(1), { throw AEADBadTagException() }, create))
+    }
+
+    @Test
+    fun replacesAKeyWhoseEncryptionKeyIsInvalidated() {
+        assertEquals("new", loadOrCreate(byteArrayOf(1), { throw InvalidKeyException() }, create))
     }
 }
