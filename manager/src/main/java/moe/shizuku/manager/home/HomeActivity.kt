@@ -147,7 +147,7 @@ abstract class HomeActivity : AppBarActivity() {
             if (it.status == Status.SUCCESS) adapter.updateData()
         }
 
-        UpdateHelper.signingKeyRequest = ::askForSigningKey
+        UpdateHelper.signingKeyRequest = signingKeyRequest
 
         // Only on a fresh launch from the notification, not when the activity is recreated or reopened from Recents.
         val fresh = savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
@@ -269,9 +269,12 @@ abstract class HomeActivity : AppBarActivity() {
         homeModel.reload()
     }
 
+    private val signingKeyRequest: () -> Unit = { askForSigningKey() }
+
     override fun onDestroy() {
         ShizukuStateMachine.removeListener(stateListener)
-        UpdateHelper.signingKeyRequest = null
+        // A newer instance may already have taken the slot.
+        if (UpdateHelper.signingKeyRequest === signingKeyRequest) UpdateHelper.signingKeyRequest = null
         super.onDestroy()
     }
 

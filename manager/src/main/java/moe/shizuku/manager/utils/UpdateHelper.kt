@@ -246,6 +246,7 @@ object UpdateHelper {
 
         if (needsSigningKey()) {
             signingKeyRequest?.invoke()
+                ?: Toast.makeText(appContext, appContext.getString(R.string.stealth_key_needed, signingKeyFilename()), Toast.LENGTH_LONG).show()
             return
         }
 

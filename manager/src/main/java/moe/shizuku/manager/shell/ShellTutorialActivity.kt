@@ -56,10 +56,21 @@ class ShellTutorialActivity : AppBarActivity() {
                 val content = assets.open(name).use { it.readBytes() }.let {
                     if (name == SH_NAME) String(it).replace("MANAGER_PKG", applicationContext.packageName).toByteArray() else it
                 }
-                val target = existing[name]
-                    ?: DocumentsContract.createDocument(cr, doc, "application/octet-stream", name)
+                fun create() = DocumentsContract.createDocument(cr, doc, "application/octet-stream", name)
                     ?: throw IOException("Could not create $name in the selected folder")
-                copyVerified(content::inputStream, { cr.openOutputStream(target, "wt") }, { cr.openInputStream(target) })
+                var target = existing[name] ?: create()
+                val openOutput = {
+                    try {
+                        cr.openOutputStream(target, "wt")
+                    } catch (e: Exception) {
+                        // Some providers do not support truncating, so replace the existing file instead.
+                        if (existing[name] == null) throw e
+                        DocumentsContract.deleteDocument(cr, target)
+                        target = create()
+                        cr.openOutputStream(target)
+                    }
+                }
+                copyVerified(content::inputStream, openOutput, { cr.openInputStream(target) })
             }
 
             try {

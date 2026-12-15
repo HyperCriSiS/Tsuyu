@@ -89,9 +89,15 @@ class StealthTutorialViewModel(
                             File(app.applicationInfo.sourceDir)
                                 .changePackageName(_packageName!!, maybeCreateSigningKey = true)
                                 .also {
-                                    export(it, outDir!!, "application/vnd.android.package-archive", buildApkFilename())
+                                    val apkDoc = export(it, outDir!!, "application/vnd.android.package-archive", buildApkFilename())
                                     // The copy signs its own updates with this key and asks for the file then.
-                                    export(ApkSigner.keystoreFile, outDir, "application/octet-stream", signingKeyFilename())
+                                    try {
+                                        export(ApkSigner.keystoreFile, outDir, "application/octet-stream", signingKeyFilename())
+                                    } catch (e: Exception) {
+                                        // Without its key the APK cannot update itself, so do not leave it behind.
+                                        runCatching { DocumentsContract.deleteDocument(app.contentResolver, apkDoc) }
+                                        throw e
+                                    }
                                 }
                         }
                         ApkType.STUB -> createStubApk(ORIGINAL_PACKAGE_NAME)
@@ -105,7 +111,7 @@ class StealthTutorialViewModel(
         }
     }
 
-    private fun export(file: File, dir: Uri, mimeType: String, name: String) {
+    private fun export(file: File, dir: Uri, mimeType: String, name: String): Uri {
         val resolver = app.contentResolver
         val doc = DocumentsContract.createDocument(
             resolver,
@@ -119,6 +125,7 @@ class StealthTutorialViewModel(
             runCatching { DocumentsContract.deleteDocument(resolver, doc) }
             throw e
         }
+        return doc
     }
 
     override fun onCleared() {

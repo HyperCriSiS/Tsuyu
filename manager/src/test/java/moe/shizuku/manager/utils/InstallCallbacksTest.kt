@@ -31,11 +31,19 @@ class InstallCallbacksTest {
     @Test
     fun onlyAQuietInstallHasAUserActionHandler() {
         val callbacks = InstallCallbacks()
-        val quiet = callbacks.add(InstallCallbacks.Entry(null) {})
+        val quiet = callbacks.add(InstallCallbacks.Entry(null, {}))
         val manual = callbacks.add(InstallCallbacks.Entry(null, null))
         assertEquals(true, callbacks.get(quiet)?.onUserAction != null)
         assertNull(callbacks.get(manual)?.onUserAction)
         // An unknown key, as from a result that arrives after the process restarted, has no handler either.
         assertNull(callbacks.get(0))
+    }
+
+    @Test
+    fun aResultForAnotherSessionIsIgnored() {
+        val callbacks = InstallCallbacks()
+        val key = callbacks.add(InstallCallbacks.Entry(null, null, sessionId = 7))
+        assertNull(callbacks.remove(key, sessionId = 8))
+        assertEquals(true, callbacks.remove(key, sessionId = 7) != null)
     }
 }

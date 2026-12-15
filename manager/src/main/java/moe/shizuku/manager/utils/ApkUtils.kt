@@ -157,7 +157,7 @@ fun Context.installPackage(
     if (onUserAction != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
         sessionParams.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
     val sessionId = installer.createSession(sessionParams)
-    val key = callbacks.add(InstallCallbacks.Entry(cb, onUserAction))
+    val key = callbacks.add(InstallCallbacks.Entry(cb, onUserAction, sessionId))
     try {
         installer.openSession(sessionId).use { session ->
             apk.inputStream().use { input ->
@@ -207,14 +207,14 @@ private val installerReceiver =
             val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
             val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
             val key = intent.getIntExtra(EXTRA_CALLBACK, 0)
+            val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
 
             when (status) {
                 PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                     val confirmationIntent = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
-                    val handler = callbacks.get(key)?.onUserAction
+                    val handler = callbacks.get(key, sessionId)?.onUserAction
                     if (handler != null) {
                         callbacks.remove(key)
-                        val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
                         runCatching { context.packageManager.packageInstaller.abandonSession(sessionId) }
                         handler()
                     } else if (confirmationIntent != null) {
@@ -222,7 +222,7 @@ private val installerReceiver =
                     }
                 }
 
-                else -> callbacks.remove(key)?.onResult?.invoke(status == PackageInstaller.STATUS_SUCCESS, msg)
+                else -> callbacks.remove(key, sessionId)?.onResult?.invoke(status == PackageInstaller.STATUS_SUCCESS, msg)
             }
         }
     }
