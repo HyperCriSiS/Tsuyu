@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu çökəndə avtomatik yenidən başlat</string>
     <string name="settings_restart_after_update">Yeniləmələrdən sonra xidməti yenidən başlat</string>
     <string name="settings_restart_after_update_summary">Tsuyu işləyirdisə, tətbiq yeniləndikdən sonra yenidən başlat</string>
+    <string name="settings_keep_adb_authorization">ADB icazələrini saxla</string>
+    <string name="settings_keep_adb_authorization_summary">Android 7 gün ərzində qoşulmayan icazəli kompüterləri və tətbiqləri unudur. Onları saxlamaq üçün aktiv edin. Bütün cihaza aiddir</string>
     <string name="settings_liveness_probe">Tsuyu-nun cavab verdiyini yoxla</string>
     <string name="settings_liveness_probe_summary">Tsuyu cavab vermədikdə yenidən başlat</string>
     <string name="log_unresponsive">Tsuyu cavab vermir</string>

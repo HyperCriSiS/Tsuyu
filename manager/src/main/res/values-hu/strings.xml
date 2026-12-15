@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">A Tsuyu automatikus újraindítása összeomlás után</string>
     <string name="settings_restart_after_update">Szolgáltatás újraindítása frissítések után</string>
     <string name="settings_restart_after_update_summary">A Tsuyu újraindítása alkalmazásfrissítés után, ha futott</string>
+    <string name="settings_keep_adb_authorization">ADB-engedélyek megtartása</string>
+    <string name="settings_keep_adb_authorization_summary">Az Android elfelejti azokat az engedélyezett számítógépeket és alkalmazásokat, amelyek 7 napig nem csatlakoztak. Kapcsolja be a megtartásukhoz. Az egész eszközre érvényes</string>
     <string name="settings_liveness_probe">Annak ellenőrzése, hogy a Tsuyu válaszol-e</string>
     <string name="settings_liveness_probe_summary">A Tsuyu újraindítása, ha nem válaszol</string>
     <string name="log_unresponsive">A Tsuyu nem válaszol</string>

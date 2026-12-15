@@ -3,6 +3,7 @@ package moe.shizuku.manager.settings
 import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.content.pm.PackageManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -280,6 +281,13 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 showTrustedNetworks(it)
                 true
             }
+        }
+
+        // Shows and changes the setting of Android itself, so nothing is stored here.
+        findPreference<TwoStatePreference>("keep_adb_authorization")!!.apply {
+            isEnabled = context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
+            isChecked = SettingsHelper.isAdbKeyKept(context)
+            setOnPreferenceChangeListener { _, newValue -> SettingsHelper.setAdbKeyKept(context, newValue as Boolean) }
         }
 
         // The prompt needs the device credential option of Android 11.

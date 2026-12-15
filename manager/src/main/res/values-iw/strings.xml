@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">הפעלה מחדש אוטומטית של Tsuyu אם הוא קורס</string>
     <string name="settings_restart_after_update">הפעלה מחדש של השירות לאחר עדכונים</string>
     <string name="settings_restart_after_update_summary">הפעלה מחדש של Tsuyu לאחר עדכון האפליקציה, אם הוא פעל</string>
+    <string name="settings_keep_adb_authorization">שמירת הרשאות ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android שוכח מחשבים ואפליקציות מורשים שלא התחברו במשך 7 ימים. יש להפעיל כדי לשמור אותם. חל על כל המכשיר</string>
     <string name="settings_liveness_probe">בדיקה ש-Tsuyu מגיב</string>
     <string name="settings_liveness_probe_summary">הפעלה מחדש של Tsuyu כשהוא מפסיק להגיב</string>
     <string name="log_unresponsive">Tsuyu הפסיק להגיב</string>

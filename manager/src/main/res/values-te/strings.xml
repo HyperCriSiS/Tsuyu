@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu క్రాష్ అయితే ఆటోమేటిక్‌గా మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update">అప్‌డేట్‌ల తర్వాత సేవను మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update_summary">Tsuyu నడుస్తూ ఉంటే యాప్ అప్‌డేట్ తర్వాత మళ్లీ ప్రారంభించు</string>
+    <string name="settings_keep_adb_authorization">ADB అధికారాలను ఉంచండి</string>
+    <string name="settings_keep_adb_authorization_summary">7 రోజులు కనెక్ట్ కాని అధీకృత కంప్యూటర్‌లు, యాప్‌లను Android మర్చిపోతుంది. వాటిని ఉంచడానికి ఆన్ చేయండి. మొత్తం పరికరానికి వర్తిస్తుంది</string>
     <string name="settings_liveness_probe">Tsuyu స్పందిస్తోందో లేదో తనిఖీ చేయి</string>
     <string name="settings_liveness_probe_summary">Tsuyu స్పందించడం ఆపినప్పుడు మళ్లీ ప్రారంభించు</string>
     <string name="log_unresponsive">Tsuyu స్పందించడం ఆపింది</string>

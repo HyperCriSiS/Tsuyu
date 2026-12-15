@@ -82,7 +82,6 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }
             val listening = propertyPort > 0 && isPortListening(propertyPort)
             if (!listening) SettingsHelper.putGlobal(applicationContext, Settings.Global.ADB_ENABLED, 1)
-            SettingsHelper.putGlobal(applicationContext, "adb_allowed_connection_time", 0)
 
             // adbd needs a moment after being enabled. A port that stays closed is a stale property
             // left over from before a reboot.

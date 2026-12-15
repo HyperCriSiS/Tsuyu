@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se kaatuu</string>
     <string name="settings_restart_after_update">Käynnistä palvelu uudelleen päivitysten jälkeen</string>
     <string name="settings_restart_after_update_summary">Käynnistä Tsuyu uudelleen sovelluspäivityksen jälkeen, jos se oli käynnissä</string>
+    <string name="settings_keep_adb_authorization">Säilytä ADB-valtuutukset</string>
+    <string name="settings_keep_adb_authorization_summary">Android unohtaa valtuutetut tietokoneet ja sovellukset, jotka eivät ole muodostaneet yhteyttä 7 päivään. Ota käyttöön säilyttääksesi ne. Koskee koko laitetta</string>
     <string name="settings_liveness_probe">Tarkista, että Tsuyu vastaa</string>
     <string name="settings_liveness_probe_summary">Käynnistä Tsuyu uudelleen, kun se lakkaa vastaamasta</string>
     <string name="log_unresponsive">Tsuyu lakkasi vastaamasta</string>

@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">راه‌اندازی مجدد خودکار Tsuyu در صورت از کار افتادن</string>
     <string name="settings_restart_after_update">راه‌اندازی مجدد سرویس پس از به‌روزرسانی‌ها</string>
     <string name="settings_restart_after_update_summary">راه‌اندازی مجدد Tsuyu پس از به‌روزرسانی برنامه، اگر در حال اجرا بود</string>
+    <string name="settings_keep_adb_authorization">حفظ مجوزهای ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android رایانه‌ها و برنامه‌های مجازی را که ۷ روز وصل نشده‌اند فراموش می‌کند. برای نگه داشتن آن‌ها روشن کنید. برای کل دستگاه اعمال می‌شود</string>
     <string name="settings_liveness_probe">بررسی پاسخ‌گویی Tsuyu</string>
     <string name="settings_liveness_probe_summary">راه‌اندازی مجدد Tsuyu هنگامی که دیگر پاسخ نمی‌دهد</string>
     <string name="log_unresponsive">Tsuyu دیگر پاسخ نمی‌دهد</string>

@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Redémarrer automatiquement Tsuyu en cas de plantage</string>
     <string name="settings_restart_after_update">Redémarrer le service après les mises à jour</string>
     <string name="settings_restart_after_update_summary">Redémarrer Tsuyu après une mise à jour de l\'application s\'il était en cours d\'exécution</string>
+    <string name="settings_keep_adb_authorization">Conserver les autorisations ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android oublie les ordinateurs et applications autorisés qui ne se sont pas connectés depuis 7 jours. Activez pour les conserver. S\'applique à tout l\'appareil</string>
     <string name="settings_liveness_probe">Vérifier que Tsuyu répond</string>
     <string name="settings_liveness_probe_summary">Redémarrer Tsuyu quand il ne répond plus</string>
     <string name="log_unresponsive">Tsuyu ne répond plus</string>

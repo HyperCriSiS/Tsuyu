@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Автоматично рестартиране на Tsuyu при срив</string>
     <string name="settings_restart_after_update">Рестартиране на услугата след актуализации</string>
     <string name="settings_restart_after_update_summary">Рестартиране на Tsuyu след актуализация на приложението, ако е работило</string>
+    <string name="settings_keep_adb_authorization">Запазване на ADB упълномощаванията</string>
+    <string name="settings_keep_adb_authorization_summary">Android забравя упълномощените компютри и приложения, които не са се свързвали 7 дни. Включете, за да ги запазите. Важи за цялото устройство</string>
     <string name="settings_liveness_probe">Проверка дали Tsuyu отговаря</string>
     <string name="settings_liveness_probe_summary">Рестартиране на Tsuyu, когато спре да отговаря</string>
     <string name="log_unresponsive">Tsuyu спря да отговаря</string>

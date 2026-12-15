@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Repornește Tsuyu automat dacă se blochează</string>
     <string name="settings_restart_after_update">Repornește serviciul după actualizări</string>
     <string name="settings_restart_after_update_summary">Repornește Tsuyu după o actualizare a aplicației dacă rula</string>
+    <string name="settings_keep_adb_authorization">Păstrează autorizările ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android uită computerele și aplicațiile autorizate care nu s-au conectat timp de 7 zile. Activează pentru a le păstra. Se aplică întregului dispozitiv</string>
     <string name="settings_liveness_probe">Verifică dacă Tsuyu răspunde</string>
     <string name="settings_liveness_probe_summary">Repornește Tsuyu când nu mai răspunde</string>
     <string name="log_unresponsive">Tsuyu nu mai răspunde</string>

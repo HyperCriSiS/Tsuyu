@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu automatysk opnij starte nei in crash</string>
     <string name="settings_restart_after_update">Tsjinst opnij starte nei updates</string>
     <string name="settings_restart_after_update_summary">Tsuyu nei in app-update opnij starte as it draaide</string>
+    <string name="settings_keep_adb_authorization">ADB-autorisaasjes behâlde</string>
+    <string name="settings_keep_adb_authorization_summary">Android ferjit autorisearre kompjûters en apps dy\'t 7 dagen net ferbûn hawwe. Skeakelje yn om se te behâlden. Jildt foar it hiele apparaat</string>
     <string name="settings_liveness_probe">Kontrolearje oft Tsuyu reagearret</string>
     <string name="settings_liveness_probe_summary">Tsuyu opnij starte as it net mear reagearret</string>
     <string name="log_unresponsive">Tsuyu reagearret net mear</string>

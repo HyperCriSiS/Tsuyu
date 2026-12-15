@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Reaniciar Tsuyu automáticamente si falla</string>
     <string name="settings_restart_after_update">Reaniciar el serviciu tres los anovamientos</string>
     <string name="settings_restart_after_update_summary">Reaniciar Tsuyu tres un anovamientu de l\'aplicación si taba n\'execución</string>
+    <string name="settings_keep_adb_authorization">Caltener les autorizaciones d\'ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android escaez los ordenadores y aplicaciones autorizaos que nun se coneuten en 7 díes. Activa esto pa caltenelos. Aplícase a tol preséu</string>
     <string name="settings_liveness_probe">Comprobar que Tsuyu respuende</string>
     <string name="settings_liveness_probe_summary">Reaniciar Tsuyu cuando dexe de responder</string>
     <string name="log_unresponsive">Tsuyu dexó de responder</string>

@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Automatycznie uruchamiaj Tsuyu ponownie po awarii</string>
     <string name="settings_restart_after_update">Uruchamiaj usługę ponownie po aktualizacjach</string>
     <string name="settings_restart_after_update_summary">Uruchamiaj Tsuyu ponownie po aktualizacji aplikacji, jeśli działał</string>
+    <string name="settings_keep_adb_authorization">Zachowaj autoryzacje ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android zapomina autoryzowane komputery i aplikacje, które nie łączyły się przez 7 dni. Włącz, aby je zachować. Dotyczy całego urządzenia</string>
     <string name="settings_liveness_probe">Sprawdzaj, czy Tsuyu odpowiada</string>
     <string name="settings_liveness_probe_summary">Uruchamiaj Tsuyu ponownie, gdy przestanie odpowiadać</string>
     <string name="log_unresponsive">Tsuyu przestało odpowiadać</string>

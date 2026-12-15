@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
+import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.utils.SettingsPage
 
 object SettingsHelper {
@@ -37,7 +38,28 @@ object SettingsHelper {
 
     fun enableAdb(context: Context) {
         putGlobal(context, Settings.Global.ADB_ENABLED, 1)
-        putGlobal(context, "adb_allowed_connection_time", 0)
+    }
+
+    // After this time without a connection Android forgets an authorized adb key, 0 for never.
+    // The setting is device-wide, so only the user changes it, and a start never does.
+    private const val ADB_KEY_TIME = "adb_allowed_connection_time"
+    private const val KEY_ADB_KEY_TIME_BEFORE = "adb_key_time_before"
+    internal const val ADB_KEY_TIME_DEFAULT = 7 * 24 * 60 * 60 * 1000L
+
+    fun isAdbKeyKept(context: Context): Boolean =
+        Settings.Global.getLong(context.contentResolver, ADB_KEY_TIME, ADB_KEY_TIME_DEFAULT) == 0L
+
+    /** Turning off restores the value from [before], or the default of Android when it is not known (0). */
+    internal fun adbKeyTime(keep: Boolean, before: Long): Long = if (keep) 0 else if (before != 0L) before else ADB_KEY_TIME_DEFAULT
+
+    /** Returns false when the write was denied. */
+    fun setAdbKeyKept(context: Context, keep: Boolean): Boolean {
+        if (keep == isAdbKeyKept(context)) return true
+        val prefs = ShizukuSettings.getPreferences()
+        val current = Settings.Global.getLong(context.contentResolver, ADB_KEY_TIME, ADB_KEY_TIME_DEFAULT)
+        if (!putGlobal(context, ADB_KEY_TIME, adbKeyTime(keep, prefs.getLong(KEY_ADB_KEY_TIME_BEFORE, 0)))) return false
+        prefs.edit().apply { if (keep) putLong(KEY_ADB_KEY_TIME_BEFORE, current) else remove(KEY_ADB_KEY_TIME_BEFORE) }.apply()
+        return true
     }
 
     fun launchOrHighlightWirelessDebugging(context: Context) {
