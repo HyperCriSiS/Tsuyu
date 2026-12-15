@@ -25,6 +25,18 @@ public class ShizukuConfig {
     @SerializedName("lastSeen")
     public long lastSeen;
 
+    /**
+     * False while the file exists but could not be read or parsed. Then the start neither adopts nor
+     * revokes, and nothing is written until an explicit change, so a transient error costs no grant.
+     */
+    transient boolean loaded = true;
+
+    static ShizukuConfig notLoaded() {
+        ShizukuConfig config = new ShizukuConfig(new ArrayList<>());
+        config.loaded = false;
+        return config;
+    }
+
     public static class PackageEntry extends ConfigPackageEntry {
 
         @SerializedName("uid")

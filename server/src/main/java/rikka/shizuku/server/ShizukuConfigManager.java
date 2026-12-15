@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -53,6 +54,11 @@ public class ShizukuConfigManager extends ConfigManager {
         try {
             stream = ATOMIC_FILE.openRead();
         } catch (FileNotFoundException e) {
+            // An existing file that can't be opened is not a first start.
+            if (ATOMIC_FILE.getBaseFile().exists()) {
+                LOGGER.w("can't read config %s, running without it: %s", FILE, e);
+                return ShizukuConfig.notLoaded();
+            }
             LOGGER.i("no existing config file " + ATOMIC_FILE.getBaseFile() + "; starting empty");
             return new ShizukuConfig();
         }
@@ -69,14 +75,10 @@ public class ShizukuConfigManager extends ConfigManager {
         }
         if (config != null) return config;
 
-        // No first start: an empty config of version 0 would adopt every runtime permission as a grant and
-        // forget the stored denials. So the apps ask again. The file is kept for a look, and the empty
-        // config is written at once, since without a file the next start would adopt after all.
-        File broken = new File(FILE.getPath() + ".broken");
-        LOGGER.w("damaged config, starting empty; kept as %s: %s", broken, FILE.renameTo(broken));
-        config = new ShizukuConfig(new ArrayList<>());
-        write(GSON_OUT.toJson(config));
-        return config;
+        // No first start: an empty config of version 0 would adopt every runtime permission as a grant, and
+        // one of the latest version would revoke them all. The file stays as it is for the next start.
+        LOGGER.w("damaged config %s, running without it", FILE);
+        return ShizukuConfig.notLoaded();
     }
 
     public static void write(String json) {
@@ -123,6 +125,8 @@ public class ShizukuConfigManager extends ConfigManager {
             // Binder threads change config, so serialize under the lock but keep the slow write outside it.
             String json;
             synchronized (ShizukuConfigManager.this) {
+                // Keep the unread file until the user changes something.
+                if (!config.loaded) return;
                 config.lastSeen = System.currentTimeMillis();
                 json = GSON_OUT.toJson(config);
             }
@@ -194,7 +198,7 @@ public class ShizukuConfigManager extends ConfigManager {
         boolean adopt = config.version < ShizukuConfig.LATEST_VERSION && checkReliable;
         // An app missed by a failed query would lose its grant, so only a complete run ends the adoption.
         boolean complete = true;
-        for (int userId : UserManagerApis.getUserIdsNoThrow()) {
+        for (int userId : config.loaded ? UserManagerApis.getUserIdsNoThrow() : Collections.<Integer>emptyList()) {
             List<PackageInfo> installed = InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId);
             // Every user has packages, so an empty list is a failed query.
             complete &= !installed.isEmpty();
@@ -439,6 +443,8 @@ public class ShizukuConfigManager extends ConfigManager {
 
     public void update(int uid, List<String> packages, int mask, int values) {
         synchronized (this) {
+            // An explicit change replaces an unreadable file with a fresh one.
+            config.loaded = true;
             updateLocked(uid, packages, mask, values);
         }
     }

@@ -5,6 +5,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.google.gson.Gson;
+
 import org.junit.Test;
 
 import java.io.StringReader;
@@ -22,6 +24,15 @@ public class ShizukuConfigTest {
         assertNull(parse(""));
         assertNull(parse("{\"version\":3,\"packages\":[{\"uid\":10123,\"fl"));
         assertNull(parse("not json"));
+    }
+
+    @Test
+    public void unreadConfigIsMarkedAndNeverWritten() {
+        ShizukuConfig config = ShizukuConfig.notLoaded();
+        assertFalse(config.loaded);
+        assertTrue(config.packages.isEmpty());
+        assertFalse(new Gson().toJson(config).contains("loaded"));
+        assertTrue(parse("{\"version\":3,\"packages\":[]}").loaded);
     }
 
     @Test
