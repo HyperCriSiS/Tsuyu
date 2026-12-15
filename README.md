@@ -2,7 +2,7 @@
 
 # Tsuyu
 
-**A Shizuku build with fixes for Android 17 and start on boot, shared for anyone who needs them now.**
+**A Shizuku build with fixes for Android 17 and start on boot, finer control over app access and a new look.**
 
 [![CI](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/ci.yml/badge.svg)](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/HyperCriSiS/Tsuyu?label=Release)](https://github.com/HyperCriSiS/Tsuyu/releases/latest)
@@ -11,27 +11,55 @@
 
 Tsuyu is a build of [Shizuku](https://github.com/RikkaApps/Shizuku), based on the fork by [thedjchi](https://github.com/thedjchi/Shizuku). Shizuku lets other apps use system APIs with ADB or root privileges.
 
-I ran into a few problems on my phone: Shizuku did not start on its own after a reboot, and Android 17 broke the start over wireless debugging. Maintenance of the fork is paused for now, so instead of waiting I fixed these issues in my own build. I share it here in case it helps someone else. The app itself is the work of the projects in the credits below. This repository only adds fixes on top.
+I ran into a few problems on my phone: Shizuku did not start on its own after a reboot, and Android 17 broke the start over wireless debugging. Maintenance of the fork is paused for now, so instead of waiting I fixed these issues in my own build. I share it here in case it helps someone else. Over time a few more things I missed found their way in. The app itself is the work of the projects in the credits below; this repository adds fixes and features on top.
 
 > [!IMPORTANT]
 > Tsuyu keeps the package name of Shizuku, so apps that support Shizuku work with it unchanged. It is signed with a different key, so uninstall Shizuku first. Pairing, settings and app permissions need to be set up again afterwards.
 
 <p align="center">
-  <img src="docs/screenshot-light.png" alt="Tsuyu home screen in light mode" width="280">
   <img src="docs/screenshot-dark.png" alt="Tsuyu home screen in dark mode" width="280">
+  <img src="docs/screenshot-light.png" alt="Tsuyu home screen in light mode" width="280">
 </p>
+
+<details>
+<summary>More screenshots</summary>
+
+<p align="center">
+  <img src="docs/screens/permission-dialog.png" alt="Permission dialog" width="240">
+  <img src="docs/screens/log.png" alt="Log" width="240">
+  <img src="docs/screens/tools.png" alt="Tools" width="240">
+</p>
+<p align="center">
+  <img src="docs/screens/settings-1.png" alt="Settings, start and reliability" width="240">
+  <img src="docs/screens/settings-2.png" alt="Settings, connection" width="240">
+</p>
+
+</details>
 
 ## ✨ Features
 
 Everything from thedjchi's fork, such as start on boot, TCP mode, the watchdog, start and stop intents, stealth mode and Android TV support. On top of that:
 
+**Access control**
+- Permission dialog with "Allow all the time", "Allow for 1 hour", "Only this time", "Deny" and "Deny and don't ask again".
+- Optional screen-lock confirmation before an app gets access.
+- Pause and resume all apps at once.
+- Only grants made in Tsuyu count, and grants are bound to the app's signing certificate.
+- Optional: revoke access of apps that did not use Tsuyu for 30 or 90 days, a per-app access log and a notification while an app uses Tsuyu.
+
+**Starting and running**
 - Starts over wireless debugging on Android 17, including QPR3 and Samsung devices.
 - Start on boot works on any Wi-Fi, including hotspots and networks without internet access.
-- A TCP port that is gone after a reboot no longer blocks the start.
-- Permissions you granted to apps survive a server restart.
-- Option to keep wireless debugging on after Shizuku has started.
-- More robust pairing and ADB connections.
-- The automation sheet shows the receiver class for Tasker and MacroDroid.
+- Restarts with the new version after an app update, and the status card shows why it last started.
+- Quick Settings tile and launcher shortcuts for start and stop.
+- Optional: wireless debugging only on trusted Wi-Fi, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
+- Clear hints when the service stops unexpectedly.
+
+**Everyday use**
+- Golden Times design in dark and light, with the settings grouped by topic.
+- Apps list with search and sort, also visible while Tsuyu is stopped.
+- Remote and keyboard navigation for Android TV.
+- 56 languages.
 
 ## 📦 Installation
 
