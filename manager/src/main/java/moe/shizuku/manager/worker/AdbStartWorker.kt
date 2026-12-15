@@ -283,7 +283,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 (applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
                 return Result.success()
             } else {
-                BootLog.add(BootLog.Event.FAILED, e.message ?: e.javaClass.simpleName)
+                // Not FAILED: that ends the log, and the retry that follows may still succeed.
+                BootLog.add(BootLog.Event.RETRY, e.message ?: e.javaClass.simpleName)
                 updateNotification(
                     applicationContext,
                     WorkerState.AWAITING_RETRY,

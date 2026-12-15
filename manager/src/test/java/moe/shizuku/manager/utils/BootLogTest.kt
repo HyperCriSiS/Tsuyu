@@ -3,6 +3,7 @@ package moe.shizuku.manager.utils
 import moe.shizuku.manager.utils.BootLog.Event.ATTEMPT
 import moe.shizuku.manager.utils.BootLog.Event.BOOT
 import moe.shizuku.manager.utils.BootLog.Event.FAILED
+import moe.shizuku.manager.utils.BootLog.Event.RETRY
 import moe.shizuku.manager.utils.BootLog.Event.STARTED
 import moe.shizuku.manager.utils.BootLog.Event.WAITING_WIFI
 import org.junit.Assert.assertFalse
@@ -21,6 +22,20 @@ class BootLogTest {
     fun ignoresRestartsAfterTheBootStartFinished() {
         assertFalse(BootLog.accepts(listOf(BOOT, ATTEMPT, STARTED), ATTEMPT))
         assertFalse(BootLog.accepts(listOf(BOOT, ATTEMPT, FAILED), STARTED))
+    }
+
+    @Test
+    fun aStartThatWorksAfterARetryIsRecorded() {
+        assertTrue(BootLog.accepts(listOf(BOOT, ATTEMPT, RETRY), ATTEMPT))
+        assertTrue(BootLog.accepts(listOf(BOOT, ATTEMPT, RETRY, ATTEMPT, RETRY, ATTEMPT), STARTED))
+    }
+
+    @Test
+    fun aLongWaitKeepsTheBootLine() {
+        val lines = (0..100).toList()
+        val kept = BootLog.trim(lines)
+        assertTrue(kept.size == 30 && kept.first() == 0 && kept.last() == 100)
+        assertTrue(BootLog.trim(listOf(0, 1)) == listOf(0, 1))
     }
 
     @Test
