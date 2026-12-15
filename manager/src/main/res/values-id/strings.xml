@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Nonaktif</string>
     <string name="home_status_stopped_summary">Aplikasi yang memakai Tsuyu hanya berfungsi saat Tsuyu berjalan.</string>
     <string name="home_status_boot_started">Dimulai otomatis saat perangkat dihidupkan, %1$s</string>
+    <string name="home_status_started_update">Dimulai ulang setelah pembaruan, %1$s</string>
+    <string name="home_status_started_watchdog">Dimulai ulang oleh Watchdog, %1$s</string>
+    <string name="home_status_started_app">Dimulai saat %1$s dibuka, %2$s</string>
+    <string name="home_status_started_unresponsive">Dimulai ulang karena Tsuyu berhenti merespons, %1$s</string>
     <string name="home_method_wireless">lewat Proses debug nirkabel</string>
     <string name="home_method_root">lewat root</string>
     <string name="home_method_computer">lewat komputer</string>

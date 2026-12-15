@@ -29,6 +29,7 @@ import moe.shizuku.manager.utils.LivenessProbe
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartOnApp
+import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.worker.AdbStartWorker
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
@@ -51,7 +52,7 @@ class WatchdogService : Service() {
         ) return@Runnable
         if (ShizukuStateMachine.update() != ShizukuStateMachine.State.RUNNING) {
             ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
-            ShizukuReceiverStarter.start(applicationContext)
+            ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
         }
     }
 
@@ -63,14 +64,18 @@ class WatchdogService : Service() {
             handler.postDelayed(this, APP_OPEN_CHECK_MS)
             val since = appOpenSince
             appOpenSince = System.currentTimeMillis()
+            val opened = StartOnApp.openedApps(applicationContext, since, appOpenSince)
+            val chosen = ShizukuSettings.getStartOnAppPackages()
             val start = StartOnApp.shouldStart(
                 ShizukuSettings.getStartOnApp(),
                 ShizukuStateMachine.isDead(),
                 ShizukuReceiverStarter.canStartInBackground(applicationContext),
-                StartOnApp.openedApps(applicationContext, since, appOpenSince),
-                ShizukuSettings.getStartOnAppPackages()
+                opened,
+                chosen
             )
-            if (start && !AdbStartWorker.isPending(applicationContext)) ShizukuReceiverStarter.start(applicationContext)
+            if (start && !AdbStartWorker.isPending(applicationContext)) ShizukuReceiverStarter.start(
+                applicationContext, reason = StartReason.Reason.APP, detail = opened.first { it in chosen }
+            )
         }
     }
 
@@ -115,7 +120,7 @@ class WatchdogService : Service() {
         if (!ShizukuStateMachine.isRunning() || AdbStartWorker.isPending(applicationContext)) return
         ActivityLog.add(ActivityLog.Event.UNRESPONSIVE)
         // The starter kills the old server itself, as after an app update. A root start blocks.
-        thread { ShizukuReceiverStarter.start(applicationContext, true) }
+        thread { ShizukuReceiverStarter.start(applicationContext, true, reason = StartReason.Reason.UNRESPONSIVE) }
     }
 
     private fun armLivenessCheck() {
@@ -144,7 +149,7 @@ class WatchdogService : Service() {
         if (it == ShizukuStateMachine.State.CRASHED) {
             showCrashNotification()
             ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
-            ShizukuReceiverStarter.start(applicationContext)
+            ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
         }
     }
 

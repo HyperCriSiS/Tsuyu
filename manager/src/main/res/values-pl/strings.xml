@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Wyłączone</string>
     <string name="home_status_stopped_summary">Aplikacje korzystające z Tsuyu działają tylko wtedy, gdy ono działa.</string>
     <string name="home_status_boot_started">Uruchomiono automatycznie przy starcie systemu, %1$s</string>
+    <string name="home_status_started_update">Uruchomiono ponownie po aktualizacji, %1$s</string>
+    <string name="home_status_started_watchdog">Uruchomiono ponownie przez Watchdog, %1$s</string>
+    <string name="home_status_started_app">Uruchomiono po otwarciu aplikacji %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Uruchomiono ponownie, ponieważ Tsuyu przestało odpowiadać, %1$s</string>
     <string name="home_method_wireless">przez debugowanie bezprzewodowe</string>
     <string name="home_method_root">przez roota</string>
     <string name="home_method_computer">przez komputer</string>

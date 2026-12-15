@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Deaktiv</string>
     <string name="home_status_stopped_summary">Tsuyu istifadə edən tətbiqlər yalnız o işləyərkən işləyir.</string>
     <string name="home_status_boot_started">Yükləmə zamanı avtomatik başladı, %1$s</string>
+    <string name="home_status_started_update">Yeniləmədən sonra yenidən başladıldı, %1$s</string>
+    <string name="home_status_started_watchdog">Watchdog tərəfindən yenidən başladıldı, %1$s</string>
+    <string name="home_status_started_app">%1$s açıldıqda başladı, %2$s</string>
+    <string name="home_status_started_unresponsive">Tsuyu cavab vermədiyi üçün yenidən başladıldı, %1$s</string>
     <string name="home_method_wireless">simsiz sazlama ilə</string>
     <string name="home_method_root">root ilə</string>
     <string name="home_method_computer">kompüter ilə</string>

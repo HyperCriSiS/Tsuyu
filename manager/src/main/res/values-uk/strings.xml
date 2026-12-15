@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Вимкнено</string>
     <string name="home_status_stopped_summary">Застосунки, що використовують Tsuyu, працюють лише поки він запущений.</string>
     <string name="home_status_boot_started">Автоматично запущено під час завантаження, %1$s</string>
+    <string name="home_status_started_update">Перезапущено після оновлення, %1$s</string>
+    <string name="home_status_started_watchdog">Перезапущено Watchdog, %1$s</string>
+    <string name="home_status_started_app">Запущено під час відкриття %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Перезапущено, оскільки Tsuyu перестав відповідати, %1$s</string>
     <string name="home_method_wireless">через бездротове налагодження</string>
     <string name="home_method_root">через root</string>
     <string name="home_method_computer">через комп’ютер</string>

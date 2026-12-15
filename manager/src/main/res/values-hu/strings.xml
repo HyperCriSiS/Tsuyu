@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Ki</string>
     <string name="home_status_stopped_summary">A Tsuyu-t használó alkalmazások csak akkor működnek, amíg az fut.</string>
     <string name="home_status_boot_started">Automatikusan elindult rendszerindításkor, %1$s</string>
+    <string name="home_status_started_update">Újraindult frissítés után, %1$s</string>
+    <string name="home_status_started_watchdog">A Watchdog újraindította, %1$s</string>
+    <string name="home_status_started_app">Elindult a(z) %1$s megnyitásakor, %2$s</string>
+    <string name="home_status_started_unresponsive">Újraindult, mert a Tsuyu nem válaszolt, %1$s</string>
     <string name="home_method_wireless">vezeték nélküli hibakereséssel</string>
     <string name="home_method_root">roottal</string>
     <string name="home_method_computer">számítógépről</string>

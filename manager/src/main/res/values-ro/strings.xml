@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Oprit</string>
     <string name="home_status_stopped_summary">Aplicațiile care folosesc Tsuyu funcționează doar cât timp rulează.</string>
     <string name="home_status_boot_started">Pornit automat la boot, %1$s</string>
+    <string name="home_status_started_update">Repornit după o actualizare, %1$s</string>
+    <string name="home_status_started_watchdog">Repornit de Watchdog, %1$s</string>
+    <string name="home_status_started_app">Pornit la deschiderea aplicației %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Repornit deoarece Tsuyu nu mai răspundea, %1$s</string>
     <string name="home_method_wireless">prin depanare wireless</string>
     <string name="home_method_root">cu root</string>
     <string name="home_method_computer">de la un computer</string>

@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Av</string>
     <string name="home_status_stopped_summary">Appar som använder Tsuyu fungerar bara medan den körs.</string>
     <string name="home_status_boot_started">Startades automatiskt vid uppstart, %1$s</string>
+    <string name="home_status_started_update">Startades om efter en uppdatering, %1$s</string>
+    <string name="home_status_started_watchdog">Startades om av Watchdog, %1$s</string>
+    <string name="home_status_started_app">Startades när %1$s öppnades, %2$s</string>
+    <string name="home_status_started_unresponsive">Startades om eftersom Tsuyu slutade svara, %1$s</string>
     <string name="home_method_wireless">via trådlös felsökning</string>
     <string name="home_method_root">via root</string>
     <string name="home_method_computer">via en dator</string>

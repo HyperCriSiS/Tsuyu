@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Ανενεργό</string>
     <string name="home_status_stopped_summary">Οι εφαρμογές που χρησιμοποιούν το Tsuyu λειτουργούν μόνο όσο αυτό εκτελείται.</string>
     <string name="home_status_boot_started">Ξεκίνησε αυτόματα κατά την εκκίνηση, %1$s</string>
+    <string name="home_status_started_update">Επανεκκινήθηκε μετά από ενημέρωση, %1$s</string>
+    <string name="home_status_started_watchdog">Επανεκκινήθηκε από το Watchdog, %1$s</string>
+    <string name="home_status_started_app">Ξεκίνησε όταν άνοιξε η εφαρμογή %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Επανεκκινήθηκε επειδή το Tsuyu σταμάτησε να αποκρίνεται, %1$s</string>
     <string name="home_method_wireless">μέσω ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="home_method_root">μέσω root</string>
     <string name="home_method_computer">μέσω υπολογιστή</string>

@@ -68,7 +68,7 @@ object UsageInsight {
     }
 
     // An app of another user is not visible here and is shown by its package name.
-    private fun label(packageName: String): String {
+    fun label(packageName: String): String {
         val pm = ShizukuApplication.appContext.packageManager
         return sanitizeLabel(runCatching { pm.getApplicationInfo(packageName, 0).loadLabel(pm) }.getOrDefault(packageName))
     }

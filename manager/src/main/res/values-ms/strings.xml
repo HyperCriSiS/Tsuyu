@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Mati</string>
     <string name="home_status_stopped_summary">Apl yang menggunakan Tsuyu hanya berfungsi semasa ia berjalan.</string>
     <string name="home_status_boot_started">Dimulakan secara automatik semasa but, %1$s</string>
+    <string name="home_status_started_update">Dimulakan semula selepas kemas kini, %1$s</string>
+    <string name="home_status_started_watchdog">Dimulakan semula oleh Watchdog, %1$s</string>
+    <string name="home_status_started_app">Dimulakan apabila %1$s dibuka, %2$s</string>
+    <string name="home_status_started_unresponsive">Dimulakan semula kerana Tsuyu berhenti bertindak balas, %1$s</string>
     <string name="home_method_wireless">melalui Penyahpepijatan wayarles</string>
     <string name="home_method_root">melalui root</string>
     <string name="home_method_computer">melalui komputer</string>

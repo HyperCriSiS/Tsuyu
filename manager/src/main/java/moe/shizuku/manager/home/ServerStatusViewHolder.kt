@@ -15,7 +15,8 @@ import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeServerStatusBinding
 import moe.shizuku.manager.model.ServiceStatus
 import moe.shizuku.manager.ktx.toHtml
-import moe.shizuku.manager.utils.BootLog
+import moe.shizuku.manager.utils.StartReason
+import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
@@ -74,11 +75,17 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
             context.getString(R.string.home_status_stopped_summary)
         }
 
-        val log = BootLog.entries()
-        val bootStart = log.lastOrNull()?.takeIf { running && it.event == BootLog.Event.STARTED && log.first().event == BootLog.Event.BOOT }
-        binding.text2.isVisible = bootStart != null
-        if (bootStart != null) {
-            binding.text2.text = context.getString(R.string.home_status_boot_started, DateFormat.getTimeFormat(context).format(bootStart.time))
+        val start = if (running) StartReason.current() else null
+        binding.text2.isVisible = start != null
+        if (start != null) {
+            val time = DateFormat.getTimeFormat(context).format(start.time)
+            binding.text2.text = when (start.reason) {
+                StartReason.Reason.BOOT -> context.getString(R.string.home_status_boot_started, time)
+                StartReason.Reason.UPDATE -> context.getString(R.string.home_status_started_update, time)
+                StartReason.Reason.WATCHDOG -> context.getString(R.string.home_status_started_watchdog, time)
+                StartReason.Reason.APP -> context.getString(R.string.home_status_started_app, UsageInsight.label(start.detail), time)
+                StartReason.Reason.UNRESPONSIVE -> context.getString(R.string.home_status_started_unresponsive, time)
+            }
         }
 
         binding.button1.isVisible = !running && canStart

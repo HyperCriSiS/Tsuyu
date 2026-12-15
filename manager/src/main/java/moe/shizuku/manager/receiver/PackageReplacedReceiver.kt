@@ -8,6 +8,7 @@ import kotlin.concurrent.thread
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.utils.UserHandleCompat
 
 /** After an app update the running server still executes the old code, so replace it. */
@@ -29,7 +30,7 @@ class PackageReplacedReceiver : BroadcastReceiver() {
                 ActivityLog.add(ActivityLog.Event.UPDATE_RESTART)
                 // The starter kills the old server itself. Both start paths switch to STARTING first,
                 // so its death is not taken for a crash.
-                ShizukuReceiverStarter.start(appContext, true)
+                ShizukuReceiverStarter.start(appContext, true, reason = StartReason.Reason.UPDATE)
             } finally {
                 pendingResult.finish()
             }

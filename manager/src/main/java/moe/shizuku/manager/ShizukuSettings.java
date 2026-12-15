@@ -75,6 +75,10 @@ public class ShizukuSettings {
         return sPreferences;
     }
 
+    public static SharedPreferences getLocalPreferences() {
+        return sLocalPreferences;
+    }
+
     @NonNull
     private static Context getSettingsStorageContext(@NonNull Context context) {
         Context storageContext;

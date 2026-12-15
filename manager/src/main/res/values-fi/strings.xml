@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Pois päältä</string>
     <string name="home_status_stopped_summary">Tsuyua käyttävät sovellukset toimivat vain, kun se on käynnissä.</string>
     <string name="home_status_boot_started">Käynnistyi automaattisesti laitteen käynnistyessä, %1$s</string>
+    <string name="home_status_started_update">Käynnistettiin uudelleen päivityksen jälkeen, %1$s</string>
+    <string name="home_status_started_watchdog">Watchdog käynnisti uudelleen, %1$s</string>
+    <string name="home_status_started_app">Käynnistyi, kun %1$s avattiin, %2$s</string>
+    <string name="home_status_started_unresponsive">Käynnistettiin uudelleen, koska Tsuyu lakkasi vastaamasta, %1$s</string>
     <string name="home_method_wireless">langattomalla vianetsinnällä</string>
     <string name="home_method_root">rootilla</string>
     <string name="home_method_computer">tietokoneelta</string>

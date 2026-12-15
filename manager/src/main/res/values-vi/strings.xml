@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Tắt</string>
     <string name="home_status_stopped_summary">Các ứng dụng dùng Tsuyu chỉ hoạt động khi Tsuyu đang chạy.</string>
     <string name="home_status_boot_started">Tự động khởi động cùng thiết bị, %1$s</string>
+    <string name="home_status_started_update">Đã khởi động lại sau khi cập nhật, %1$s</string>
+    <string name="home_status_started_watchdog">Đã được Watchdog khởi động lại, %1$s</string>
+    <string name="home_status_started_app">Đã khởi động khi mở %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Đã khởi động lại vì Tsuyu ngừng phản hồi, %1$s</string>
     <string name="home_method_wireless">qua gỡ lỗi không dây</string>
     <string name="home_method_root">qua root</string>
     <string name="home_method_computer">qua máy tính</string>

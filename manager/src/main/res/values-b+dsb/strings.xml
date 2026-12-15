@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Wótšaltowany</string>
     <string name="home_status_stopped_summary">Aplikacije, kótarež Tsuyu wužywaju, funkcioněruju jano, mjaztym až Tsuyu běžy.</string>
     <string name="home_status_boot_started">Awtomatiski pśi startowanju systema zachopjony, %1$s</string>
+    <string name="home_status_started_update">Pó aktualizaciji znowa zachopjony, %1$s</string>
+    <string name="home_status_started_watchdog">Wót Watchdog znowa zachopjony, %1$s</string>
+    <string name="home_status_started_app">Zachopjony, gaž jo se %1$s wócyniło, %2$s</string>
+    <string name="home_status_started_unresponsive">Znowa zachopjony, dokulaž Tsuyu wěcej njejo wótegronił, %1$s</string>
     <string name="home_method_wireless">pśez bźezdrotowe debugowanje</string>
     <string name="home_method_root">pśez root</string>
     <string name="home_method_computer">pśez licadło</string>

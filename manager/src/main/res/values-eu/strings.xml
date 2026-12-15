@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Desaktibatuta</string>
     <string name="home_status_stopped_summary">Tsuyu erabiltzen duten aplikazioek martxan dagoen bitartean soilik funtzionatzen dute.</string>
     <string name="home_status_boot_started">Abiaraztean automatikoki hasi da, %1$s</string>
+    <string name="home_status_started_update">Eguneratze baten ondoren berrabiarazi da, %1$s</string>
+    <string name="home_status_started_watchdog">Watchdog-ek berrabiarazi du, %1$s</string>
+    <string name="home_status_started_app">%1$s irekitzean hasi da, %2$s</string>
+    <string name="home_status_started_unresponsive">Berrabiarazi da Tsuyuk erantzuteari utzi diolako, %1$s</string>
     <string name="home_method_wireless">hari gabeko arazketaren bidez</string>
     <string name="home_method_root">rootaren bidez</string>
     <string name="home_method_computer">ordenagailu baten bidez</string>

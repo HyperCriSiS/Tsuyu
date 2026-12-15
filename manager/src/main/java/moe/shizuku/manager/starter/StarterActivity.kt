@@ -28,6 +28,7 @@ import moe.shizuku.manager.adb.AdbKeyException
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.app.AppBarActivity
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.databinding.StarterActivityBinding
 import rikka.lifecycle.Resource
 import rikka.lifecycle.Status
@@ -122,6 +123,7 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
     fun start(root: Boolean, port: Int) {
         if (started) return
         started = true
+        StartReason.onStart()
 
         viewModelScope.launch(handler) {
             if (root) startRoot()
