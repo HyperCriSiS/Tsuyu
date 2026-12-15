@@ -6,12 +6,14 @@ import android.content.Intent
 import android.os.SystemClock
 import kotlin.concurrent.thread
 import moe.shizuku.manager.ShizukuSettings
-import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.ShizukuStateMachine
-import moe.shizuku.manager.utils.StartReason
+import moe.shizuku.manager.utils.UpdateRestart
 import moe.shizuku.manager.utils.UserHandleCompat
 
-/** After an app update the running server still executes the old code, so replace it. */
+/**
+ * After an app update the running server still executes the old code, so replace it. The broadcast
+ * does not always arrive, see [UpdateRestart] for the check that does not depend on it.
+ */
 class PackageReplacedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
@@ -25,12 +27,8 @@ class PackageReplacedReceiver : BroadcastReceiver() {
                 // No binder means no server, and a stopped server stays stopped.
                 val deadline = SystemClock.elapsedRealtime() + BINDER_WAIT_MS
                 while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(250)
-                if (!ShizukuStateMachine.isRunning() || !ShizukuReceiverStarter.canStartInBackground(appContext)) return@thread
-
-                ActivityLog.add(ActivityLog.Event.UPDATE_RESTART)
-                // The starter kills the old server itself. Both start paths switch to STARTING first,
-                // so its death is not taken for a crash.
-                ShizukuReceiverStarter.start(appContext, true, reason = StartReason.Reason.UPDATE)
+                // Shared with the check on every received binder, so the two never restart twice.
+                UpdateRestart.check(appContext)
             } finally {
                 pendingResult.finish()
             }

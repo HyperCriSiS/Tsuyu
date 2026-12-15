@@ -60,6 +60,8 @@ class ShizukuApplication : Application() {
         DeathCause.watch(context)
         TrustedWifi.updateWatch(context)
         Shizuku.addBinderReceivedListenerSticky { UsageInsight.pushOptions() }
+        // Loads the state machine: its binder listener replaces a server that an app update left behind.
+        ShizukuStateMachine.get()
         // What the usage indicator shows is stale without the server and when this process starts anew.
         Shizuku.addBinderDeadListener { UsageInsight.showIndicator(emptyList()) }
         UsageInsight.showIndicator(emptyList())
