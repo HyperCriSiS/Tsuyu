@@ -19,13 +19,14 @@ import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -41,7 +42,8 @@ class AdbPairDialogFragment : DialogFragment() {
 
     private lateinit var binding: AdbPairDialogBinding
 
-    private val viewModel: ViewModel by activityViewModels()
+    // Owned by this dialog: each one starts without an old result, and closing it ends discovery and pairing.
+    private val viewModel: ViewModel by viewModels()
 
     private val localNetworkPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -156,6 +158,9 @@ class AdbPairDialogFragment : DialogFragment() {
                         Toast.makeText(context, context.getString(R.string.adb_error_key_store), Toast.LENGTH_LONG)
                             .apply { setGravity(Gravity.CENTER, 0, 0) }.show()
                     }
+                    else -> {
+                        binding.pairingCode.error = context.getString(R.string.notification_adb_pairing_failed_title)
+                    }
                 }
             }
         }
@@ -196,8 +201,11 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
         adbMdns.start()
     }
 
+    private var job: Job? = null
+
     fun run(port: Int, password: String) {
-        GlobalScope.launch(Dispatchers.IO) {
+        if (job?.isActive == true) return
+        job = viewModelScope.launch(Dispatchers.IO) {
             val host = resolvedHost
 
             val key = try {
@@ -214,9 +222,7 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
                 _result.postValue(it)
                 it.printStackTrace()
             }.onSuccess {
-                if (it) {
-                    _result.postValue(null)
-                }
+                _result.postValue(if (it) null else AdbException("Pairing rejected"))
             }
         }
     }

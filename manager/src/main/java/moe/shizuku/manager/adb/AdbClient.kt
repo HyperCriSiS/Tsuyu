@@ -1,6 +1,7 @@
 package moe.shizuku.manager.adb
 
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import moe.shizuku.manager.adb.AdbProtocol.ADB_AUTH_RSAPUBLICKEY
 import moe.shizuku.manager.adb.AdbProtocol.ADB_AUTH_SIGNATURE
 import moe.shizuku.manager.adb.AdbProtocol.ADB_AUTH_TOKEN
@@ -14,7 +15,6 @@ import moe.shizuku.manager.adb.AdbProtocol.A_STLS
 import moe.shizuku.manager.adb.AdbProtocol.A_STLS_VERSION
 import moe.shizuku.manager.adb.AdbProtocol.A_VERSION
 import moe.shizuku.manager.adb.AdbProtocol.A_WRTE
-import moe.shizuku.manager.ktx.logd
 import rikka.core.util.BuildUtils
 import java.io.Closeable
 import java.io.DataInputStream
@@ -27,8 +27,22 @@ import javax.net.ssl.SSLSocket
 
 private const val TAG = "AdbClient"
 
-class AdbClient(private val host: String, private val port: Int, private val key: AdbKey) : Closeable {
+// adb's own upper limit for one payload.
+private const val MAX_PAYLOAD = 1024 * 1024
 
+private const val AUTHORIZATION_TIMEOUT = 5 * 60_000
+
+class AdbClient @VisibleForTesting internal constructor(
+    private val host: String,
+    private val port: Int,
+    private val key: AdbKey,
+    // Limit for each read of a command.
+    private val readTimeout: Int
+) : Closeable {
+
+    constructor(host: String, port: Int, key: AdbKey) : this(host, port, key, 60_000)
+
+    @Volatile
     private lateinit var socket: Socket
     private lateinit var plainInputStream: DataInputStream
     private lateinit var plainOutputStream: DataOutputStream
@@ -42,7 +56,12 @@ class AdbClient(private val host: String, private val port: Int, private val key
     private val inputStream get() = if (useTls) tlsInputStream else plainInputStream
     private val outputStream get() = if (useTls) tlsOutputStream else plainOutputStream
 
-    fun connect() {
+    // Closing the plain socket also ends a read on the TLS socket wrapped around it.
+    private fun abort() {
+        if (::socket.isInitialized) socket.close()
+    }
+
+    suspend fun connect() = cancellableIo(::abort) {
         // Retries reuse this client: start from a clean plain connection.
         if (::socket.isInitialized) runCatching { socket.close() }
         useTls = false
@@ -76,24 +95,24 @@ class AdbClient(private val host: String, private val port: Int, private val key
 
             message = read()
         } else if (message.command == A_AUTH) {
-            if (message.command != A_AUTH && message.arg0 != ADB_AUTH_TOKEN) error("not A_AUTH ADB_AUTH_TOKEN")
+            if (message.arg0 != ADB_AUTH_TOKEN) error("not A_AUTH ADB_AUTH_TOKEN")
             write(A_AUTH, ADB_AUTH_SIGNATURE, 0, key.sign(message.data))
 
             message = read()
             if (message.command != A_CNXN) {
                 write(A_AUTH, ADB_AUTH_RSAPUBLICKEY, 0, key.adbPublicKey)
-                // adbd answers only after the user allows the key, so wait without a limit.
-                socket.soTimeout = 0
+                // adbd answers only after the user allows the key, so leave time for that.
+                socket.soTimeout = AUTHORIZATION_TIMEOUT
                 message = read()
             }
         }
 
         if (message.command != A_CNXN) error("not A_CNXN")
-        socket.soTimeout = 0
-        if (useTls) tlsSocket.soTimeout = 0
+        socket.soTimeout = readTimeout
+        if (useTls) tlsSocket.soTimeout = readTimeout
     }
 
-    fun command(cmd: String, listener: ((ByteArray) -> Unit)? = null) {
+    suspend fun command(cmd: String, listener: ((ByteArray) -> Unit)? = null) = cancellableIo(::abort) {
         val localId = 1
         write(A_OPEN, localId, 0, cmd)
 
@@ -116,10 +135,7 @@ class AdbClient(private val host: String, private val port: Int, private val key
                     }
                 }
             }
-            A_CLSE -> {
-                val remoteId = message.arg0
-                write(A_CLSE, localId, remoteId)
-            }
+            A_CLSE -> throw AdbStreamRejectedException(cmd.substringBefore(':'))
             else -> {
                 error("not A_OKAY or A_CLSE")
             }
@@ -133,7 +149,6 @@ class AdbClient(private val host: String, private val port: Int, private val key
     private fun write(message: AdbMessage) {
         outputStream.write(message.toByteArray())
         outputStream.flush()
-        Log.d(TAG, "write ${message.toStringShort()}")
     }
 
     private fun read(): AdbMessage {
@@ -147,16 +162,11 @@ class AdbClient(private val host: String, private val port: Int, private val key
         val dataLength = buffer.int
         val checksum = buffer.int
         val magic = buffer.int
-        val data: ByteArray?
-        if (dataLength >= 0) {
-            data = ByteArray(dataLength)
-            inputStream.readFully(data, 0, dataLength)
-        } else {
-            data = null
-        }
+        if (dataLength !in 0..MAX_PAYLOAD) error("bad data length $dataLength")
+        val data = ByteArray(dataLength)
+        inputStream.readFully(data, 0, dataLength)
         val message = AdbMessage(command, arg0, arg1, dataLength, checksum, magic, data)
         message.validateOrThrow()
-        Log.d(TAG, "read ${message.toStringShort()}")
         return message
     }
 
