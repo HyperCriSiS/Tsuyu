@@ -47,26 +47,6 @@ private class PeerInfo(
             put(type)
             put(data)
         }
-
-        Log.d(TAG, "write PeerInfo ${toStringShort()}")
-    }
-
-    override fun toString(): String {
-        return "PeerInfo(${toStringShort()})"
-    }
-
-    fun toStringShort(): String {
-        return "type=$type, data=${data.contentToString()}"
-    }
-
-    companion object {
-
-        fun readFrom(buffer: ByteBuffer): PeerInfo {
-            val type = buffer.get()
-            val data = ByteArray(kMaxPeerInfoSize - 1)
-            buffer.get(data)
-            return PeerInfo(type, data)
-        }
     }
 }
 
@@ -287,8 +267,6 @@ class AdbPairingClient(private val host: String, private val port: Int, private 
             Log.e(TAG, "Got size=${decrypted.size} PeerInfo.size=$kMaxPeerInfoSize")
             return false
         }
-        val theirPeerInfo = PeerInfo.readFrom(ByteBuffer.wrap(decrypted))
-        Log.d(TAG, theirPeerInfo.toString())
         return true
     }
 
