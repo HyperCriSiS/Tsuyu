@@ -1,6 +1,8 @@
 package moe.shizuku.manager.stealth
 
 import android.app.Application
+import android.net.Uri
+import android.provider.DocumentsContract
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
@@ -10,7 +12,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.utils.ApkUtils.*
+import moe.shizuku.manager.utils.copyVerified
 import java.io.File
+import java.io.IOException
 
 sealed class UiState {
     data class Idle(
@@ -72,7 +76,8 @@ class StealthTutorialViewModel(
         _packageName = packageName ?: app.packageName.appendRandomSuffix()
     }
 
-    fun createApk(apkType: ApkType) {
+    /** [outDir] is the folder a clone is saved to. It travels with the job, so a rotation cannot lose it. */
+    fun createApk(apkType: ApkType, outDir: Uri? = null) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 _uiState.postValue(UiState.Loading)
@@ -82,6 +87,9 @@ class StealthTutorialViewModel(
                         ApkType.CLONE -> {
                             File(app.applicationInfo.sourceDir)
                                 .changePackageName(_packageName!!, maybeCreateSigningKey = true)
+                                .also {
+                                    export(it, outDir!!, "application/vnd.android.package-archive", buildApkFilename())
+                                }
                         }
                         ApkType.STUB -> createStubApk(ORIGINAL_PACKAGE_NAME)
                     }
@@ -94,30 +102,51 @@ class StealthTutorialViewModel(
         }
     }
 
+    private fun export(file: File, dir: Uri, mimeType: String, name: String) {
+        val resolver = app.contentResolver
+        val doc = DocumentsContract.createDocument(
+            resolver,
+            DocumentsContract.buildDocumentUriUsingTree(dir, DocumentsContract.getTreeDocumentId(dir)),
+            mimeType,
+            name,
+        ) ?: throw IOException("Could not create file in selected folder")
+        try {
+            copyVerified(file::inputStream, { resolver.openOutputStream(doc) }, { resolver.openInputStream(doc) })
+        } catch (e: Exception) {
+            runCatching { DocumentsContract.deleteDocument(resolver, doc) }
+            throw e
+        }
+    }
+
     override fun onCleared() {
         super.onCleared()
         workDir.deleteRecursively()
     }
 }
 
-fun String.validatePackageName(): Int? =
-    when {
-        this.isBlank() -> null
+/** Null for a valid name. Blank input is valid: a name is generated then. Surrounding spaces do not count. */
+fun String.validatePackageName(): Int? {
+    val name = trim()
+    val segments = name.split('.')
+    return when {
+        name.isEmpty() -> null
 
-        !this.matches(Regex("^[a-zA-Z0-9.]+$")) ->
+        !name.matches(Regex("^[a-zA-Z0-9_.]+$")) ->
             R.string.stealth_error_invalid_characters
 
-        this.split('.').any { it.firstOrNull()?.isDigit() == true } ->
-            R.string.stealth_error_segment_starts_with_number
+        name.endsWith('.') ->
+            R.string.stealth_error_ends_with_period
 
-        this.split('.').size < 2 ->
+        segments.size < 2 ->
             R.string.stealth_error_needs_two_segments
 
-        this.endsWith('.') ->
-            R.string.stealth_error_ends_with_period
+        // Also true for an empty part, as in ".a" or "a..b".
+        segments.any { it.firstOrNull()?.isLetter() != true } ->
+            R.string.stealth_error_segment_starts_with_number
 
         else -> null
     }
+}
 
 private fun String.appendRandomSuffix(): String {
     val letters = ('a'..'z')

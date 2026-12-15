@@ -3,10 +3,8 @@ package moe.shizuku.manager.stealth
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Color
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.DocumentsContract
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.Toast
@@ -23,7 +21,6 @@ import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-import java.io.File
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppBarActivity
 import moe.shizuku.manager.databinding.StealthTutorialActivityBinding
@@ -33,8 +30,6 @@ import rikka.core.util.ClipboardUtils
 class StealthTutorialActivity : AppBarActivity() {
     private val viewModel: StealthTutorialViewModel by viewModels()
     private lateinit var binding: StealthTutorialActivityBinding
-
-    private lateinit var outDir: Uri
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,8 +62,8 @@ class StealthTutorialActivity : AppBarActivity() {
                         try {
                             val apk = state.apk
                             when (state.apkType) {
+                                // Already written to the chosen folder and read back.
                                 ApkType.CLONE -> {
-                                    export(apk)
                                     viewModel.refresh()
                                     showUninstallDialog()
                                 }
@@ -78,6 +73,7 @@ class StealthTutorialActivity : AppBarActivity() {
                                 }
                             }
                         } catch (e: Exception) {
+                            viewModel.refresh()
                             showErrorDialog(e)
                         }
                     }
@@ -138,19 +134,13 @@ class StealthTutorialActivity : AppBarActivity() {
         }
     }
 
-    override fun onDestroy() {
-        runCatching {
-            unregisterReceiver(installerReceiver)
-        }
-        super.onDestroy()
-    }
-
     private fun onClick(action: Action) {
         when (action) {
             Action.HIDE -> {
                 val packageName =
                     binding.packageNameEditText.text
                         .toString()
+                        .trim()
                         .ifEmpty { null }
                 viewModel.setPackageName(packageName)
 
@@ -174,34 +164,8 @@ class StealthTutorialActivity : AppBarActivity() {
     private val pickFolderLauncher =
         registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { folder ->
             if (folder == null) return@registerForActivityResult
-            outDir = folder
-
-            viewModel.createApk(ApkType.CLONE)
+            viewModel.createApk(ApkType.CLONE, folder)
         }
-
-    private fun export(apk: File) {
-        val docUri =
-            DocumentsContract.buildDocumentUriUsingTree(
-                outDir,
-                DocumentsContract.getTreeDocumentId(outDir),
-            )
-
-        val doc =
-            DocumentsContract.createDocument(
-                contentResolver,
-                docUri,
-                "application/vnd.android.package-archive",
-                buildApkFilename()
-            )
-
-        if (doc == null) throw Exception("Could not create file in selected folder")
-
-        contentResolver.openOutputStream(doc)?.use { output ->
-            apk.inputStream().use { input ->
-                input.copyTo(output)
-            }
-        }
-    }
 
     private fun showUninstallDialog() {
         AppAlertDialogBuilder(this)
@@ -214,6 +178,8 @@ class StealthTutorialActivity : AppBarActivity() {
     }
 
     private fun handleInstallerResult(isSuccess: Boolean, msg: String?) {
+        // The result can arrive after this screen is gone.
+        if (isDestroyed) return
         viewModel.refresh()
         if (isSuccess) {
             Toast.makeText(
