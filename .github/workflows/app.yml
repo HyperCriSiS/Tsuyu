@@ -24,9 +24,6 @@ jobs:
       attestations: write
       artifact-metadata: write
 
-    env:
-      KEYSTORE: ${{ secrets.KEYSTORE }}
-
     outputs:
       sha: ${{ steps.buildWithGradle.outputs.sha }}
       versionName: ${{ steps.buildWithGradle.outputs.versionName }}
@@ -46,20 +43,18 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Validate Signing Config
-        run: |
-          if [ "${{ inputs.debug }}" = "false" ] && [ "$KEYSTORE" = "" ]; then
-            echo "::error::Signing secrets not configured. Signing secrets are required for release builds."
-            exit 1
-          fi
-
       - name: Create signing.properties
-        if: ${{ !inputs.debug && env.KEYSTORE != '' }}
+        if: ${{ !inputs.debug }}
         env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
           KEYSTORE_ALIAS_PASSWORD: ${{ secrets.KEYSTORE_ALIAS_PASSWORD }}
         run: |
+          if [ "$KEYSTORE" = "" ]; then
+            echo "::error::Signing secrets not configured. Signing secrets are required for release builds."
+            exit 1
+          fi
           # Pass secrets through the environment so special characters are not
           # parsed by the shell, and escape backslashes for the properties format.
           esc() { printf '%s' "$1" | sed 's/\\/\\\\/g'; }
