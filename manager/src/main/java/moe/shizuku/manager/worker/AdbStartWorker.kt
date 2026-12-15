@@ -62,7 +62,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         }
         val state = if (unreadable) WorkerState.AWAITING_WIFI_NAME else WorkerState.AWAITING_TRUSTED_WIFI
         updateNotification(applicationContext, state, prepareOnly)
-        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force)
+        // Once the old server is gone, a server of any start will do.
+        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force && Shizuku.pingBinder())
         return Result.success()
     }
 

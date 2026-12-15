@@ -207,7 +207,10 @@ object ShizukuReceiverStarter {
 
     private fun rootStart(context: Context) {
         // One at a time: a second request while this one runs wants the same server.
-        if (!rootStarting.compareAndSet(false, true)) return
+        if (!rootStarting.compareAndSet(false, true)) {
+            Log.i(AppConstants.TAG, "Root start already running, request dropped")
+            return
+        }
         try {
             rootStartLocked(context)
         } finally {
@@ -242,6 +245,7 @@ object ShizukuReceiverStarter {
         } catch (e: Exception) {
             bootFailed(context, e.message ?: e.javaClass.simpleName, root = true)
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
+        } finally {
             ShizukuStateMachine.startEnded(start)
         }
     }

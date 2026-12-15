@@ -50,6 +50,7 @@ object ShizukuStateMachine {
                 val starting = get() == State.STARTING
                 if (SystemClock.elapsedRealtime() < stopStartUntil) {
                     stopStartUntil = 0
+                    ActivityLog.add(ActivityLog.Event.SERVICE_STOPPED, "stopped during start")
                     set(State.STOPPING)
                     runCatching { Shizuku.exit() }
                     return@OnBinderReceivedListener
@@ -102,9 +103,12 @@ object ShizukuStateMachine {
         return start
     }
 
-    /** A start ended without its binder: gives STARTING back, unless a newer start owns the state by now. */
+    /** A start ended: gives STARTING back, unless a newer start owns the state by now. */
     fun startEnded(start: Int) {
-        if (starts.get() == start && get() == State.STARTING) update()
+        if (starts.get() != start) return
+        // Its start command is done, so no server of it is left to stop.
+        stopStartUntil = 0
+        if (get() == State.STARTING) update()
     }
 
     fun currentBoot(): Int = Settings.Global.getInt(appContext.contentResolver, Settings.Global.BOOT_COUNT, -1)

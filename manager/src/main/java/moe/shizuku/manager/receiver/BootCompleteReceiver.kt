@@ -17,15 +17,10 @@ class BootCompleteReceiver : BroadcastReceiver() {
 
         ActivityLog.onBoot()
         if (ShizukuSettings.getStartOnBoot(context)) BootLog.startBoot()
-        // A root start blocks on the shell, so it runs off the main thread. The receiver stays until it is done.
+        // A root start blocks on the shell for longer than a receiver may run, so it runs on its own thread.
         val appContext = context.applicationContext
-        val pendingResult = goAsync()
         thread {
-            try {
-                ShizukuReceiverStarter.start(appContext, prepareOnly = ShizukuSettings.getBootPrepareOnly(), reason = StartReason.Reason.BOOT)
-            } finally {
-                pendingResult.finish()
-            }
+            ShizukuReceiverStarter.start(appContext, prepareOnly = ShizukuSettings.getBootPrepareOnly(), reason = StartReason.Reason.BOOT)
         }
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
     }
