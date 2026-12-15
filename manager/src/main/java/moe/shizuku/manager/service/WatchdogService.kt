@@ -2,7 +2,6 @@ package moe.shizuku.manager.service
 
 import moe.shizuku.manager.utils.ActivityLog
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
@@ -21,6 +20,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import moe.shizuku.manager.R
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.ShizukuSettings
@@ -203,15 +203,7 @@ class WatchdogService : Service() {
 
     private fun buildNotification(): Notification {
         val channelId = "shizuku_watchdog"
-        val channelName = "Watchdog"
-
-        val channel = NotificationChannel(
-            channelId,
-            channelName,
-            NotificationManager.IMPORTANCE_LOW
-        )
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.createNotificationChannel(channel)
+        ShizukuReceiverStarter.createChannel(this, channelId, "Watchdog", NotificationManager.IMPORTANCE_LOW)
 
         val launchIntent = Intent(this, MainActivity::class.java).apply {
             addFlags(
@@ -246,15 +238,8 @@ class WatchdogService : Service() {
 
     private fun showCrashNotification() {
         val channelId = CRASH_CHANNEL_ID
-        val channelName = "Crash Reports"
-
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val channel = NotificationChannel(
-            channelId,
-            channelName,
-            NotificationManager.IMPORTANCE_DEFAULT
-        )
-        nm.createNotificationChannel(channel)
+        ShizukuReceiverStarter.createChannel(this, channelId, "Crash Reports", NotificationManager.IMPORTANCE_DEFAULT)
 
         val learnMoreIntent = Intent(Intent.ACTION_VIEW).apply {
             setData(Uri.parse("https://github.com/HyperCriSiS/Tsuyu/blob/master/HELP.md#tsuyu-keeps-stopping"))
@@ -292,7 +277,7 @@ class WatchdogService : Service() {
         @JvmStatic
         fun start(context: Context) {
             try {
-                context.startForegroundService(Intent(context, WatchdogService::class.java))
+                ContextCompat.startForegroundService(context, Intent(context, WatchdogService::class.java))
             } catch (e: Exception) {
                 Log.e("ShizukuApplication", "Failed to start WatchdogService: ${e.message}" )
             }

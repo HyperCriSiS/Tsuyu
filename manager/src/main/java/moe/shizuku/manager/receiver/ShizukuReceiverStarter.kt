@@ -2,7 +2,6 @@ package moe.shizuku.manager.receiver
 
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -12,7 +11,9 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
+import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import com.topjohnwu.superuser.Shell
 import moe.shizuku.manager.R
 import moe.shizuku.manager.AppConstants
@@ -46,6 +47,12 @@ object ShizukuReceiverStarter {
         RUNNING,
         STOPPED
     }
+
+    /** Channels exist since Android 8; before that this does nothing. */
+    fun createChannel(context: Context, id: String, name: String, importance: Int) =
+        NotificationManagerCompat.from(context).createNotificationChannel(
+            NotificationChannelCompat.Builder(id, importance).setName(name).build()
+        )
 
     // Whether start() can bring the server up without the app in the foreground.
     fun canStartInBackground(context: Context): Boolean = when (ShizukuSettings.getLastLaunchMode()) {
@@ -88,9 +95,7 @@ object ShizukuReceiverStarter {
         if (!ShizukuSettings.getRemindAfterBoot() || UserHandleCompat.myUserId() > 0) return
 
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(
-            NotificationChannel(REMINDER_CHANNEL_ID, context.getString(R.string.settings_remind_after_boot), NotificationManager.IMPORTANCE_DEFAULT)
-        )
+        createChannel(context, REMINDER_CHANNEL_ID, context.getString(R.string.settings_remind_after_boot), NotificationManager.IMPORTANCE_DEFAULT)
         fun activity(intent: Intent) = PendingIntent.getActivity(
             context, 0, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE
         )
@@ -110,13 +115,7 @@ object ShizukuReceiverStarter {
 
     // prepareOnly travels with the actions, so "Attempt now" repeats the same kind of start.
     fun buildNotification(context: Context, msg: String? = null, prepareOnly: Boolean = false): Notification {
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            context.getString(R.string.wadb_notification_title),
-            NotificationManager.IMPORTANCE_LOW
-        )
-        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(channel)
+        createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
 
         val cancelIntent = Intent(context, NotifCancelReceiver::class.java)
         val cancelPendingIntent = PendingIntent.getBroadcast(
@@ -176,9 +175,7 @@ object ShizukuReceiverStarter {
         UpdateRestart.onStartFailed()
         if (!BootLog.add(BootLog.Event.FAILED, detail)) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
-        )
+        createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
         val open = PendingIntent.getActivity(
             context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE
         )
@@ -222,14 +219,8 @@ object ShizukuReceiverStarter {
     }
 
     private fun showPermissionErrorNotification(context: Context) {
-
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            context.getString(R.string.wadb_notification_title),
-            NotificationManager.IMPORTANCE_LOW
-        )
+        createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(channel)
 
         val webpageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/HyperCriSiS/Tsuyu/blob/master/HELP.md#start-on-boot"))
         val pendingWebpageIntent = PendingIntent.getActivity(
