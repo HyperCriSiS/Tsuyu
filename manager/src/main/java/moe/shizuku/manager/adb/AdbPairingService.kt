@@ -11,8 +11,11 @@ import android.os.IBinder
 import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
@@ -73,6 +76,9 @@ class AdbPairingService : Service() {
     }
 
     private var started = false
+
+    // Ends with the service, so a pairing cut short closes its socket and reports nothing.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onCreate() {
         super.onCreate()
@@ -150,6 +156,7 @@ class AdbPairingService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         stopSearch()
+        scope.cancel()
     }
 
     private fun onStart(): Notification {
@@ -158,7 +165,7 @@ class AdbPairingService : Service() {
     }
 
     private fun onInput(code: String, host: String, port: Int): Notification {
-        GlobalScope.launch(Dispatchers.IO) {
+        scope.launch {
             val key = try {
                 AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
             } catch (e: Throwable) {
@@ -167,9 +174,11 @@ class AdbPairingService : Service() {
                 return@launch
             }
 
-            runCatching {
+            val result = runCatching {
                 AdbPairingClient(host, port, code, key).use { it.start() }
-            }.onFailure {
+            }
+            ensureActive()
+            result.onFailure {
                 handleResult(false, it)
             }.onSuccess {
                 handleResult(it, null)

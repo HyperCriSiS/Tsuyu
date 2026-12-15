@@ -9,6 +9,7 @@ import java.io.Closeable
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.IOException
+import java.net.InetSocketAddress
 import java.net.Socket
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -153,6 +154,7 @@ class AdbPairingClient(private val host: String, private val port: Int, private 
         Stopped
     }
 
+    @Volatile
     private lateinit var socket: Socket
     private lateinit var inputStream: DataInputStream
     private lateinit var outputStream: DataOutputStream
@@ -161,33 +163,28 @@ class AdbPairingClient(private val host: String, private val port: Int, private 
     private lateinit var pairingContext: PairingContext
     private var state: State = State.Ready
 
-    fun start(): Boolean {
+    suspend fun start(): Boolean = cancellableIo({ if (::socket.isInitialized) socket.close() }) {
         setupTlsConnection()
 
         state = State.ExchangingMsgs
-
-        if (!doExchangeMsgs()) {
-            state = State.Stopped
-            return false
-        }
-
-        state = State.ExchangingPeerInfo
-
-        if (!doExchangePeerInfo()) {
-            state = State.Stopped
-            return false
-        }
+        val exchanged = doExchangeMsgs()
+        if (exchanged) state = State.ExchangingPeerInfo
+        val paired = exchanged && doExchangePeerInfo()
 
         state = State.Stopped
-        return true
+        paired
     }
 
     private fun setupTlsConnection() {
-        socket = Socket(host, port)
+        // Every step is an immediate answer from adbd, so none may hang.
+        socket = Socket()
+        socket.connect(InetSocketAddress(host, port), 5000)
+        socket.soTimeout = 10_000
         socket.tcpNoDelay = true
 
         val sslContext = key.sslContext
         val sslSocket = sslContext.socketFactory.createSocket(socket, host, port, true) as SSLSocket
+        sslSocket.soTimeout = 10_000
         sslSocket.startHandshake()
         Log.d(TAG, "Handshake succeeded.")
 
