@@ -232,7 +232,9 @@ private fun Context.createInstallerPendingIntent(
         IntentFilter().apply {
             addAction(installerAction)
         }
-    registerReceiver(installerReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+    // The three-argument call exists only from Android 8; the result action is app-private there anyway.
+    if (Build.VERSION.SDK_INT >= 26) registerReceiver(installerReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+    else registerReceiver(installerReceiver, filter)
 
     val callbackIntent =
         Intent(installerAction).apply {
