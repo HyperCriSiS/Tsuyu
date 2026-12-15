@@ -18,11 +18,13 @@ class AdbMdns(
     private val observer: Observer<Pair<String, Int>>
 ) {
 
-    private var registered = false
-    private var running = false
     private var serviceName: String? = null
     private val listener = DiscoveryListener(this)
     private val nsdManager: NsdManager = context.getSystemService(NsdManager::class.java)
+    private val discovery = DiscoveryState(
+        { nsdManager.discoverServices(serviceType, NsdManager.PROTOCOL_DNS_SD, listener) },
+        { nsdManager.stopServiceDiscovery(listener) }
+    )
 
     // Before Android 14, NsdManager fails a resolve with FAILURE_ALREADY_ACTIVE while another
     // one is pending, so services found together are resolved one after another there.
@@ -30,29 +32,9 @@ class AdbMdns(
         nsdManager.resolveService(it, ResolveListener(this))
     }
 
-    fun start() {
-        if (running) return
-        running = true
-        if (!registered) {
-            nsdManager.discoverServices(serviceType, NsdManager.PROTOCOL_DNS_SD, listener)
-        }
-    }
+    fun start() = discovery.start()
 
-    fun stop() {
-        if (!running) return
-        running = false
-        if (registered) {
-            nsdManager.stopServiceDiscovery(listener)
-        }
-    }
-
-    private fun onDiscoveryStart() {
-        registered = true
-    }
-
-    private fun onDiscoveryStop() {
-        registered = false
-    }
+    fun stop() = discovery.stop()
 
     private fun onServiceFound(info: NsdServiceInfo) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -68,7 +50,7 @@ class AdbMdns(
 
     private fun onServiceResolved(resolvedService: NsdServiceInfo) {
         val host = resolvedService.host?.hostAddress ?: return
-        if (running && NetworkInterface.getNetworkInterfaces()
+        if (discovery.wanted && NetworkInterface.getNetworkInterfaces()
                 .asSequence()
                 .any { networkInterface ->
                     networkInterface.inetAddresses
@@ -95,21 +77,26 @@ class AdbMdns(
         override fun onDiscoveryStarted(serviceType: String) {
             Log.v(TAG, "onDiscoveryStarted: $serviceType")
 
-            adbMdns.onDiscoveryStart()
+            adbMdns.discovery.onStarted()
         }
 
         override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
             Log.v(TAG, "onStartDiscoveryFailed: $serviceType, $errorCode")
+
+            adbMdns.discovery.onStartFailed()
         }
 
         override fun onDiscoveryStopped(serviceType: String) {
             Log.v(TAG, "onDiscoveryStopped: $serviceType")
 
-            adbMdns.onDiscoveryStop()
+            adbMdns.discovery.onStopped()
         }
 
         override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {
             Log.v(TAG, "onStopDiscoveryFailed: $serviceType, $errorCode")
+
+            // NsdManager drops the listener here as well, so it is free for a new search.
+            adbMdns.discovery.onStopped()
         }
 
         override fun onServiceFound(serviceInfo: NsdServiceInfo) {
@@ -144,6 +131,62 @@ class AdbMdns(
         const val TLS_CONNECT = "_adb-tls-connect._tcp"
         const val TLS_PAIRING = "_adb-tls-pairing._tcp"
         const val TAG = "AdbMdns"
+    }
+}
+
+/**
+ * Brings the search NsdManager runs in line with the one that is wanted. Its calls are asynchronous
+ * and one listener carries one search, so a stop or start that comes too early waits for the callback.
+ */
+internal class DiscoveryState(private val discover: () -> Unit, private val stopDiscovery: () -> Unit) {
+
+    private enum class State { IDLE, STARTING, ACTIVE, STOPPING }
+
+    private var state = State.IDLE
+
+    @get:Synchronized
+    var wanted = false
+        private set
+
+    @Synchronized
+    fun start() {
+        wanted = true
+        reconcile()
+    }
+
+    @Synchronized
+    fun stop() {
+        wanted = false
+        reconcile()
+    }
+
+    @Synchronized
+    fun onStarted() {
+        state = State.ACTIVE
+        reconcile()
+    }
+
+    @Synchronized
+    fun onStopped() {
+        state = State.IDLE
+        reconcile()
+    }
+
+    /** A failed start is not repeated on its own; the next [start] tries again. */
+    @Synchronized
+    fun onStartFailed() {
+        state = State.IDLE
+        wanted = false
+    }
+
+    private fun reconcile() {
+        if (wanted && state == State.IDLE) {
+            state = State.STARTING
+            discover()
+        } else if (!wanted && state == State.ACTIVE) {
+            state = State.STOPPING
+            stopDiscovery()
+        }
     }
 }
 
