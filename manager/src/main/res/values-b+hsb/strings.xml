@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu po spadnjenju awtomatisce znowa startować</string>
     <string name="settings_restart_after_update">Słužbu po aktualizacijach znowa startować</string>
     <string name="settings_restart_after_update_summary">Tsuyu po aktualizaciji nałoženja znowa startować, jeli je běžał</string>
+    <string name="settings_keep_adb_authorization">ADB-awtorizacije wobchować</string>
+    <string name="settings_keep_adb_authorization_summary">Android zabudźe awtorizowane kompjutery a aplikacije, kotrež so 7 dnjow njejsu zwjazali. Zapinće to, zo byšće je wobchował. Płaći za cyły grat</string>
     <string name="settings_liveness_probe">Kontrolować, hač Tsuyu wotmołwja</string>
     <string name="settings_liveness_probe_summary">Tsuyu znowa startować, hdyž hižo njewotmołwja</string>
     <string name="log_unresponsive">Tsuyu hižo njewotmołwja</string>

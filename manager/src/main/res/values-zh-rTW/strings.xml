@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu 當機後自動重新啟動</string>
     <string name="settings_restart_after_update">更新後重新啟動服務</string>
     <string name="settings_restart_after_update_summary">如果 Tsuyu 先前正在執行，則在應用程式更新後重新啟動</string>
+    <string name="settings_keep_adb_authorization">保留 ADB 授權</string>
+    <string name="settings_keep_adb_authorization_summary">Android 會忘記 7 天未連線的已授權電腦和應用程式。開啟後會保留它們。套用於整部裝置</string>
     <string name="settings_liveness_probe">檢查 Tsuyu 是否有回應</string>
     <string name="settings_liveness_probe_summary">Tsuyu 停止回應時重新啟動</string>
     <string name="log_unresponsive">Tsuyu 已停止回應</string>

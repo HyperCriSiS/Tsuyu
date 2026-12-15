@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Takirisaj chik Tsuyu rakän we nik\'ayew</string>
     <string name="settings_restart_after_update">Takirisaj chik ri samaj chi rij ri k\'ak\'arisanïk</string>
     <string name="settings_restart_after_update_summary">Takirisaj chik Tsuyu chi rij ri ruk\'ak\'arisaxik ri chokoy we nisamäj</string>
+    <string name="settings_keep_adb_authorization">Tayaka\' kan ri autorización richin ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android numestaj ri kematz\'ib\' chuqa\' ri chokoy autorizado toq man yeok ta pa 7 q\'ij. Tatzija\' richin yek\'oje\' kan. Nisamäj pa ronojel ri okisab\'äl</string>
     <string name="settings_liveness_probe">Tinik\'öx we nisamäj Tsuyu</string>
     <string name="settings_liveness_probe_summary">Takirisaj chik Tsuyu we man nisamäj ta chik</string>
     <string name="log_unresponsive">Tsuyu man nisamäj ta chik</string>

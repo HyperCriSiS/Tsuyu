@@ -117,6 +117,12 @@
             android:title="@string/settings_auto_disable_usb_debugging"
             android:summary="@string/settings_auto_disable_usb_debugging_summary" />
 
+        <SwitchPreferenceCompat
+            android:key="keep_adb_authorization"
+            android:persistent="false"
+            android:title="@string/settings_keep_adb_authorization"
+            android:summary="@string/settings_keep_adb_authorization_summary" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

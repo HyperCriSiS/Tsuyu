@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Rinise automatikisht Tsuyu nëse ndërpritet</string>
     <string name="settings_restart_after_update">Rinise shërbimin pas përditësimeve</string>
     <string name="settings_restart_after_update_summary">Rinise Tsuyu pas një përditësimi të aplikacionit nëse ishte në punë</string>
+    <string name="settings_keep_adb_authorization">Ruaj autorizimet e ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android i harron kompjuterët dhe aplikacionet e autorizuara që nuk janë lidhur për 7 ditë. Aktivizojeni për t\'i ruajtur. Vlen për të gjithë pajisjen</string>
     <string name="settings_liveness_probe">Kontrollo që Tsuyu përgjigjet</string>
     <string name="settings_liveness_probe_summary">Rinise Tsuyu kur nuk përgjigjet më</string>
     <string name="log_unresponsive">Tsuyu nuk përgjigjet më</string>

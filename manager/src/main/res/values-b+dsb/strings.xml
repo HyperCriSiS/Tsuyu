@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu awtomatiski znowa zachopiś, jolic se zawali</string>
     <string name="settings_restart_after_update">Słužbu pó aktualizacijach znowa zachopiś</string>
     <string name="settings_restart_after_update_summary">Tsuyu pó aktualizaciji nałoženja znowa zachopiś, jolic jo běžał</string>
+    <string name="settings_keep_adb_authorization">ADB-awtorizacije wobchowaś</string>
+    <string name="settings_keep_adb_authorization_summary">Android zabydnjo awtorizěrowane licadła a nałoženja, kótarež se 7 dnjow njejsu zwězali. Zašaltujśo to, aby je wobchował. Płaśi za ceły rěd</string>
     <string name="settings_liveness_probe">Kontrolěrowaś, lěc Tsuyu wótegronijo</string>
     <string name="settings_liveness_probe_summary">Tsuyu znowa zachopiś, gaž wěcej njewótegronijo</string>
     <string name="log_unresponsive">Tsuyu wěcej njewótegronijo</string>

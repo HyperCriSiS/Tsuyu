@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Ales aseddu n Tsuyu s wudem awurman ma yexdem tuccḍa</string>
     <string name="settings_restart_after_update">Ales aseddu n zzerb deffir ileqqmen</string>
     <string name="settings_restart_after_update_summary">Ales aseddu n Tsuyu deffir uleqqem n usnas ma yella iteddu</string>
+    <string name="settings_keep_adb_authorization">Eǧǧ tisirag n ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android itettu iselkimen d yisnasen yettwasirgen ur neqqin ara deg 7 n wussan. Rmed akken ad ten-teǧǧeḍ. Yerza ibenk meṛṛa</string>
     <string name="settings_liveness_probe">Senqed ma yella Tsuyu yettarra-d</string>
     <string name="settings_liveness_probe_summary">Ales aseddu n Tsuyu ma yeḥbes tiririt</string>
     <string name="log_unresponsive">Tsuyu yeḥbes tiririt</string>

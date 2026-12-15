@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Atosaigh Tsuyu go huathoibríoch má thuairteann sé</string>
     <string name="settings_restart_after_update">Atosaigh an tseirbhís tar éis nuashonruithe</string>
     <string name="settings_restart_after_update_summary">Atosaigh Tsuyu tar éis nuashonrú aipe má bhí sé ar siúl</string>
+    <string name="settings_keep_adb_authorization">Coinnigh údaruithe ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Déanann Android dearmad ar ríomhairí agus aipeanna údaraithe nár cheangail le 7 lá. Cas air chun iad a choinneáil. Baineann sé leis an ngléas ar fad</string>
     <string name="settings_liveness_probe">Seiceáil go bhfuil Tsuyu ag freagairt</string>
     <string name="settings_liveness_probe_summary">Atosaigh Tsuyu nuair a stopann sé de bheith ag freagairt</string>
     <string name="log_unresponsive">Stop Tsuyu de bheith ag freagairt</string>

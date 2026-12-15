@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">เริ่ม Tsuyu ใหม่โดยอัตโนมัติหากหยุดทำงาน</string>
     <string name="settings_restart_after_update">เริ่มบริการใหม่หลังการอัปเดต</string>
     <string name="settings_restart_after_update_summary">เริ่ม Tsuyu ใหม่หลังอัปเดตแอป หากกำลังทำงานอยู่</string>
+    <string name="settings_keep_adb_authorization">เก็บการอนุญาต ADB ไว้</string>
+    <string name="settings_keep_adb_authorization_summary">Android จะลืมคอมพิวเตอร์และแอปที่ได้รับอนุญาตซึ่งไม่ได้เชื่อมต่อเป็นเวลา 7 วัน เปิดเพื่อเก็บไว้ มีผลกับทั้งอุปกรณ์</string>
     <string name="settings_liveness_probe">ตรวจสอบว่า Tsuyu ตอบสนอง</string>
     <string name="settings_liveness_probe_summary">เริ่ม Tsuyu ใหม่เมื่อหยุดตอบสนอง</string>
     <string name="log_unresponsive">Tsuyu หยุดตอบสนอง</string>

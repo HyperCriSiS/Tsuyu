@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Genstart automatisk Tsuyu, hvis den går ned</string>
     <string name="settings_restart_after_update">Genstart tjenesten efter opdateringer</string>
     <string name="settings_restart_after_update_summary">Genstart Tsuyu efter en appopdatering, hvis den kørte</string>
+    <string name="settings_keep_adb_authorization">Behold ADB-godkendelser</string>
+    <string name="settings_keep_adb_authorization_summary">Android glemmer godkendte computere og apps, der ikke har oprettet forbindelse i 7 dage. Slå til for at beholde dem. Gælder for hele enheden</string>
     <string name="settings_liveness_probe">Kontrollér, at Tsuyu svarer</string>
     <string name="settings_liveness_probe_summary">Genstart Tsuyu, når den holder op med at svare</string>
     <string name="log_unresponsive">Tsuyu holdt op med at svare</string>

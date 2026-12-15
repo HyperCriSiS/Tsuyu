@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu-ს ავტომატურად გადატვირთვა გაუმართაობისას</string>
     <string name="settings_restart_after_update">სერვისის გადატვირთვა განახლებების შემდეგ</string>
     <string name="settings_restart_after_update_summary">Tsuyu-ს გადატვირთვა აპის განახლების შემდეგ, თუ გაშვებული იყო</string>
+    <string name="settings_keep_adb_authorization">ADB ავტორიზაციების შენარჩუნება</string>
+    <string name="settings_keep_adb_authorization_summary">Android ივიწყებს ავტორიზებულ კომპიუტერებსა და აპებს, რომლებიც 7 დღის განმავლობაში არ დაკავშირებულა. ჩართეთ მათ შესანარჩუნებლად. მოქმედებს მთელ მოწყობილობაზე</string>
     <string name="settings_liveness_probe">შემოწმება, პასუხობს თუ არა Tsuyu</string>
     <string name="settings_liveness_probe_summary">Tsuyu-ს გადატვირთვა, როცა აღარ პასუხობს</string>
     <string name="log_unresponsive">Tsuyu აღარ პასუხობს</string>

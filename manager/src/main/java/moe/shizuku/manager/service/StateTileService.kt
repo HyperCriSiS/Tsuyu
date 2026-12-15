@@ -61,18 +61,24 @@ class StateTileService : TileService() {
             val deadline = SystemClock.elapsedRealtime() + BINDER_WAIT_MS
             while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(100)
 
-            val state = ShizukuStateMachine.get()
-            if (state == ShizukuStateMachine.State.STARTING || state == ShizukuStateMachine.State.STOPPING) {
-                // A second request must not interrupt a start or stop that is still running.
-                return
+            when (switchFor(start, ShizukuStateMachine.get())) {
+                Switch.STOP -> ShizukuStateMachine.stopByUser()
+                Switch.START -> if (ShizukuReceiverStarter.canStartInBackground(context)) {
+                    ShizukuReceiverStarter.start(context)
+                } else openApp()
+                Switch.NONE -> Unit
             }
-            val running = ShizukuStateMachine.isRunning()
-            if (start == running) return
-            if (running) {
-                ShizukuStateMachine.stopByUser()
-            } else if (ShizukuReceiverStarter.canStartInBackground(context)) {
-                ShizukuReceiverStarter.start(context)
-            } else openApp()
+        }
+
+        internal enum class Switch { NONE, STOP, START }
+
+        internal fun switchFor(start: Boolean?, state: ShizukuStateMachine.State): Switch = when {
+            // A stop also ends a start that is queued or on its way.
+            start == false -> if (state == ShizukuStateMachine.State.STOPPING) Switch.NONE else Switch.STOP
+            // Any other request must not interrupt a start or stop that is still running.
+            state == ShizukuStateMachine.State.STARTING || state == ShizukuStateMachine.State.STOPPING -> Switch.NONE
+            state == ShizukuStateMachine.State.RUNNING -> if (start == null) Switch.STOP else Switch.NONE
+            else -> Switch.START
         }
     }
 }

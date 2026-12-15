@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu çökerse otomatik olarak yeniden başlat</string>
     <string name="settings_restart_after_update">Güncellemelerden sonra hizmeti yeniden başlat</string>
     <string name="settings_restart_after_update_summary">Tsuyu çalışıyorsa uygulama güncellemesinden sonra yeniden başlat</string>
+    <string name="settings_keep_adb_authorization">ADB yetkilerini koru</string>
+    <string name="settings_keep_adb_authorization_summary">Android, 7 gün boyunca bağlanmayan yetkili bilgisayarları ve uygulamaları unutur. Korumak için açın. Tüm cihaz için geçerlidir</string>
     <string name="settings_liveness_probe">Tsuyu yanıt veriyor mu, denetle</string>
     <string name="settings_liveness_probe_summary">Tsuyu yanıt vermeyi bıraktığında yeniden başlat</string>
     <string name="log_unresponsive">Tsuyu yanıt vermeyi bıraktı</string>

@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Starta om Tsuyu automatiskt om den kraschar</string>
     <string name="settings_restart_after_update">Starta om tjänsten efter uppdateringar</string>
     <string name="settings_restart_after_update_summary">Starta om Tsuyu efter en appuppdatering om den kördes</string>
+    <string name="settings_keep_adb_authorization">Behåll ADB-auktoriseringar</string>
+    <string name="settings_keep_adb_authorization_summary">Android glömmer auktoriserade datorer och appar som inte har anslutit på 7 dagar. Slå på för att behålla dem. Gäller hela enheten</string>
     <string name="settings_liveness_probe">Kontrollera att Tsuyu svarar</string>
     <string name="settings_liveness_probe_summary">Starta om Tsuyu när den slutar svara</string>
     <string name="log_unresponsive">Tsuyu slutade svara</string>

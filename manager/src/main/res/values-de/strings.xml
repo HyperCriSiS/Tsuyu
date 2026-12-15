@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu nach einem Absturz automatisch neu starten</string>
     <string name="settings_restart_after_update">Dienst nach Updates neu starten</string>
     <string name="settings_restart_after_update_summary">Tsuyu nach einem App-Update neu starten, wenn es lief</string>
+    <string name="settings_keep_adb_authorization">ADB-Autorisierungen behalten</string>
+    <string name="settings_keep_adb_authorization_summary">Android vergisst autorisierte Computer und Apps, die sich 7 Tage nicht verbunden haben. Einschalten, um sie zu behalten. Gilt für das ganze Gerät</string>
     <string name="settings_liveness_probe">Prüfen, ob Tsuyu reagiert</string>
     <string name="settings_liveness_probe_summary">Tsuyu neu starten, wenn es nicht mehr reagiert</string>
     <string name="log_unresponsive">Tsuyu reagiert nicht mehr</string>

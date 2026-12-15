@@ -18,6 +18,7 @@ import moe.shizuku.manager.receiver.NotifCancelReceiver
 import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.starter.StarterActivity
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import rikka.core.content.asActivity
@@ -69,33 +70,40 @@ object StartActions {
         context.sendBroadcast(Intent(context, NotifCancelReceiver::class.java))
 
         val fm = context.asActivity<FragmentActivity>().supportFragmentManager
+        val adbWasEnabled = SettingsHelper.isAdbEnabled(context)
         SettingsHelper.enableAdb(context)
         if (!SettingsHelper.isAdbEnabled(context)) {
             WadbEnableUsbDebuggingDialogFragment().show(fm)
             return
         }
 
-        val tcpPort = EnvironmentUtils.getAdbTcpPort()
-        val tcpMode = ShizukuSettings.getTcpMode()
+        scope.launch {
+            // The port property outlives a reboot. A port that nothing listens on would only fail the start,
+            // so where wireless debugging exists it is searched instead. adbd needs a moment after being enabled.
+            val tcpPort = EnvironmentUtils.getAdbTcpPort().takeIf {
+                it <= 0 || !EnvironmentUtils.isTlsSupported() || isPortListening(it, waitMs = if (adbWasEnabled) 0 else 2_000)
+            } ?: -1
+            val tcpMode = ShizukuSettings.getTcpMode()
 
-        // If ADB is NOT listening to a TCP port and the device doesn't support TLS, inform the user
-        if (tcpPort <= 0 && !EnvironmentUtils.isTlsSupported()) {
-            WadbNotEnabledDialogFragment().show(fm)
-        // If ADB IS NOT listening to a TCP port but the device supports TLS, start mDns discovery
-        } else if (tcpPort <= 0) {
-            AdbDialogFragment().show(fm)
-        // If ADB IS listening to a TCP port but the user wants TLS instead, start mDns discovery.
-        // Close the port only right after the user turned TCP mode off, not one opened by others.
-        } else if (!tcpMode) {
-            if (ShizukuSettings.getCloseTcpPort()) scope.launch {
-                AdbStarter.stopTcp(context, tcpPort)
+            // If ADB is NOT listening to a TCP port and the device doesn't support TLS, inform the user
+            if (tcpPort <= 0 && !EnvironmentUtils.isTlsSupported()) {
+                WadbNotEnabledDialogFragment().show(fm)
+            // If ADB IS NOT listening to a TCP port but the device supports TLS, start mDns discovery
+            } else if (tcpPort <= 0) {
+                AdbDialogFragment().show(fm)
+            // If ADB IS listening to a TCP port but the user wants TLS instead, start mDns discovery.
+            // Close the port only right after the user turned TCP mode off, not one opened by others.
+            } else if (!tcpMode) {
+                if (ShizukuSettings.getCloseTcpPort()) launch {
+                    AdbStarter.stopTcp(context, tcpPort)
+                }
+                AdbDialogFragment().show(fm)
+            // Otherwise ADB IS listening to a TCP port and the user wants to keep it open. Start Shizuku via TCP
+            } else {
+                context.startActivity(Intent(context, StarterActivity::class.java).apply {
+                    putExtra(StarterActivity.EXTRA_PORT, tcpPort)
+                })
             }
-            AdbDialogFragment().show(fm)
-        // Otherwise ADB IS listening to a TCP port and the user wants to keep it open. Start Shizuku via TCP
-        } else {
-            context.startActivity(Intent(context, StarterActivity::class.java).apply {
-                putExtra(StarterActivity.EXTRA_PORT, tcpPort)
-            })
         }
     }
 

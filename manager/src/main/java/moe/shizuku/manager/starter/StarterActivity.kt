@@ -154,7 +154,7 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
 
-            ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
+            ShizukuStateMachine.startBegins()
             suspendCancellableCoroutine { cont ->
                 Shell.cmd(Starter.internalCommand)
                     .to(object : CallbackList<String?>() {

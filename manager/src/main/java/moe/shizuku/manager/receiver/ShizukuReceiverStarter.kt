@@ -2,7 +2,6 @@ package moe.shizuku.manager.receiver
 
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -10,10 +9,16 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
+import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import com.topjohnwu.superuser.Shell
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 import moe.shizuku.manager.R
 import moe.shizuku.manager.AppConstants
 import moe.shizuku.manager.MainActivity
@@ -37,6 +42,7 @@ object ShizukuReceiverStarter {
     private const val REMINDER_CHANNEL_ID = "start_reminder"
     const val EXTRA_PREPARE_ONLY = "prepare_only"
     private const val CHANNEL_ID = "AdbStartWorker"
+    private const val ROOT_BINDER_WAIT_MS = 30_000L
 
     enum class WorkerState {
         AWAITING_WIFI,
@@ -46,6 +52,12 @@ object ShizukuReceiverStarter {
         RUNNING,
         STOPPED
     }
+
+    /** Channels exist since Android 8; before that this does nothing. */
+    fun createChannel(context: Context, id: String, name: String, importance: Int) =
+        NotificationManagerCompat.from(context).createNotificationChannel(
+            NotificationChannelCompat.Builder(id, importance).setName(name).build()
+        )
 
     // Whether start() can bring the server up without the app in the foreground.
     fun canStartInBackground(context: Context): Boolean = when (ShizukuSettings.getLastLaunchMode()) {
@@ -66,11 +78,12 @@ object ShizukuReceiverStarter {
         StartReason.onStart(reason, detail)
 
         if (ShizukuSettings.getLastLaunchMode() == LaunchMethod.ROOT) {
-            rootStart(context)
+            // A root start blocks until the binder of the server is here, and that arrives on the main thread.
+            if (Looper.myLooper() == Looper.getMainLooper()) thread { rootStart(context) } else rootStart(context)
         } else if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
             && ShizukuSettings.getLastLaunchMode() == LaunchMethod.ADB) {
                 if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
-                    AdbStartWorker.enqueue(context, prepareOnly = prepareOnly)
+                    AdbStartWorker.enqueue(context, prepareOnly = prepareOnly, force = forceStart)
                     updateNotification(context, WorkerState.AWAITING_WIFI, prepareOnly)
                 } else {
                     UpdateRestart.onStartFailed()
@@ -88,9 +101,7 @@ object ShizukuReceiverStarter {
         if (!ShizukuSettings.getRemindAfterBoot() || UserHandleCompat.myUserId() > 0) return
 
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(
-            NotificationChannel(REMINDER_CHANNEL_ID, context.getString(R.string.settings_remind_after_boot), NotificationManager.IMPORTANCE_DEFAULT)
-        )
+        createChannel(context, REMINDER_CHANNEL_ID, context.getString(R.string.settings_remind_after_boot), NotificationManager.IMPORTANCE_DEFAULT)
         fun activity(intent: Intent) = PendingIntent.getActivity(
             context, 0, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE
         )
@@ -110,13 +121,7 @@ object ShizukuReceiverStarter {
 
     // prepareOnly travels with the actions, so "Attempt now" repeats the same kind of start.
     fun buildNotification(context: Context, msg: String? = null, prepareOnly: Boolean = false): Notification {
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            context.getString(R.string.wadb_notification_title),
-            NotificationManager.IMPORTANCE_LOW
-        )
-        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(channel)
+        createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
 
         val cancelIntent = Intent(context, NotifCancelReceiver::class.java)
         val cancelPendingIntent = PendingIntent.getBroadcast(
@@ -176,9 +181,7 @@ object ShizukuReceiverStarter {
         UpdateRestart.onStartFailed()
         if (!BootLog.add(BootLog.Event.FAILED, detail)) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
-        )
+        createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
         val open = PendingIntent.getActivity(
             context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE
         )
@@ -200,7 +203,22 @@ object ShizukuReceiverStarter {
         )
     }
 
+    private val rootStarting = AtomicBoolean()
+
     private fun rootStart(context: Context) {
+        // One at a time: a second request while this one runs wants the same server.
+        if (!rootStarting.compareAndSet(false, true)) {
+            Log.i(AppConstants.TAG, "Root start already running, request dropped")
+            return
+        }
+        try {
+            rootStartLocked(context)
+        } finally {
+            rootStarting.set(false)
+        }
+    }
+
+    private fun rootStartLocked(context: Context) {
         if (!Shell.getShell().isRoot) {
             bootFailed(context, "no root", root = true)
             //NotificationHelper.notify(context, AppConstants.NOTIFICATION_ID_STATUS, AppConstants.NOTIFICATION_CHANNEL_STATUS, R.string.notification_service_start_no_root)
@@ -208,28 +226,33 @@ object ShizukuReceiverStarter {
             return
         }
 
+        val start = ShizukuStateMachine.startBegins()
         try {
-            ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
             val result = Shell.cmd(Starter.internalCommand).exec()
             if (!result.isSuccess) throw IllegalStateException(result.err.joinToString(" ").ifEmpty { "su exit ${result.code}" })
-            BootLog.add(BootLog.Event.STARTED, "root")
-            (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
+            // The starter returns before the server runs, so only the binder of the server proves the start.
+            val deadline = SystemClock.elapsedRealtime() + ROOT_BINDER_WAIT_MS
+            while (ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING && SystemClock.elapsedRealtime() < deadline) Thread.sleep(250)
+            when (ShizukuStateMachine.get()) {
+                ShizukuStateMachine.State.RUNNING -> {
+                    BootLog.add(BootLog.Event.STARTED, "root")
+                    (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
+                }
+                ShizukuStateMachine.State.STARTING -> throw IllegalStateException("no binder from the server")
+                // Stopped by the user meanwhile.
+                else -> Unit
+            }
         } catch (e: Exception) {
             bootFailed(context, e.message ?: e.javaClass.simpleName, root = true)
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
-            ShizukuStateMachine.update()
+        } finally {
+            ShizukuStateMachine.startEnded(start)
         }
     }
 
     private fun showPermissionErrorNotification(context: Context) {
-
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            context.getString(R.string.wadb_notification_title),
-            NotificationManager.IMPORTANCE_LOW
-        )
+        createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(channel)
 
         val webpageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/HyperCriSiS/Tsuyu/blob/master/HELP.md#start-on-boot"))
         val pendingWebpageIntent = PendingIntent.getActivity(

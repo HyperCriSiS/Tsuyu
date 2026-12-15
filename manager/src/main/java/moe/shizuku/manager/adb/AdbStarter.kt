@@ -19,16 +19,19 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UpdateRestart
+import rikka.shizuku.Shizuku
 
 object AdbStarter {
     // prepareOnly: switch adbd to the TCP port and stop there, without starting the server.
-    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null, prepareOnly: Boolean = false) {
+    // Returns the number of the start for ShizukuStateMachine.startEnded, null with prepareOnly.
+    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null, prepareOnly: Boolean = false): Int? {
         suspend fun AdbClient.runCommand(cmd: String) {
             command(cmd) { log?.invoke(String(it)) }
         }
 
+        val start = if (prepareOnly) null else ShizukuStateMachine.startBegins()
         try {
-            if (!prepareOnly) ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
             log?.invoke("Starting with wireless adb...\n")
         
             withContext(Dispatchers.IO) {
@@ -66,10 +69,14 @@ object AdbStarter {
                     client.runCommand("shell:${Starter.internalCommand}")
                 }
             }
+        } catch (e: CancellationException) {
+            start?.let { ShizukuStateMachine.startEnded(it) }
+            throw e
         } finally {
             if (!ShizukuSettings.getKeepWirelessDebugging() || !TrustedWifi.mayEnable(context))
                 SettingsHelper.putGlobal(context, "adb_wifi_enabled", 0)
         }
+        return start
     }
 
     suspend fun stopTcp(context: Context, port: Int) {
@@ -77,7 +84,11 @@ object AdbStarter {
             SettingsHelper.enableAdb(context)
             if (!SettingsHelper.isAdbEnabled(context)) throw IllegalStateException("ADB is not enabled")
 
-            ShizukuStateMachine.set(ShizukuStateMachine.State.STOPPING)
+            // adbd restarts on "usb:" and takes a server that it started with it. Without such a server
+            // there is no death that would end STOPPING.
+            if (runCatching { UpdateRestart.sameKind(Shizuku.getUid(), root = false) }.getOrDefault(false)) {
+                ShizukuStateMachine.set(ShizukuStateMachine.State.STOPPING)
+            }
             val key = AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
             withContext(Dispatchers.IO) {
                 AdbClient("127.0.0.1", port, key).use { client ->
@@ -99,7 +110,7 @@ object AdbStarter {
             }
         }
         // adbd restarts on "usb:", so the command often ends in an error even though the port closed.
-        if (EnvironmentUtils.getAdbTcpPort() <= 0) ShizukuSettings.setCloseTcpPort(false)
+        if (EnvironmentUtils.getAdbTcpPort() <= 0) ShizukuSettings.clearCloseTcpPort()
     }
 
     private suspend fun connectWithRetry(client: AdbClient) {

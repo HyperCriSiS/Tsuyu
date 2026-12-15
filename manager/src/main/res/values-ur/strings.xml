@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">کریش ہونے پر Tsuyu کو خود بخود دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update">اپ ڈیٹس کے بعد سروس دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update_summary">اگر Tsuyu چل رہا تھا تو ایپ اپ ڈیٹ کے بعد اسے دوبارہ شروع کریں</string>
+    <string name="settings_keep_adb_authorization">ADB کی اجازتیں برقرار رکھیں</string>
+    <string name="settings_keep_adb_authorization_summary">Android ان مجاز کمپیوٹرز اور ایپس کو بھول جاتا ہے جو 7 دن تک منسلک نہیں ہوئے۔ انہیں برقرار رکھنے کے لیے آن کریں۔ پورے آلے پر لاگو ہوتا ہے</string>
     <string name="settings_liveness_probe">جانچیں کہ Tsuyu جواب دے رہا ہے</string>
     <string name="settings_liveness_probe_summary">جب Tsuyu جواب دینا بند کر دے تو اسے دوبارہ شروع کریں</string>
     <string name="log_unresponsive">Tsuyu نے جواب دینا بند کر دیا</string>

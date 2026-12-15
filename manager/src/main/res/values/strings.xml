@@ -166,6 +166,8 @@
     <string name="settings_watchdog_summary">Automatically restart Tsuyu if it crashes</string>
     <string name="settings_restart_after_update">Restart service after updates</string>
     <string name="settings_restart_after_update_summary">Restart Tsuyu after an app update if it was running</string>
+    <string name="settings_keep_adb_authorization">Keep ADB authorizations</string>
+    <string name="settings_keep_adb_authorization_summary">Android forgets authorized computers and apps that did not connect for 7 days. Turn on to keep them. Applies to the whole device</string>
     <string name="settings_liveness_probe">Check that Tsuyu responds</string>
     <string name="settings_liveness_probe_summary">Restart Tsuyu when it stops responding</string>
     <string name="log_unresponsive">Tsuyu stopped responding</string>

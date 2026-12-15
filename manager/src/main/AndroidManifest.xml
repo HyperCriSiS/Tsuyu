@@ -228,6 +228,17 @@
                     The watchdog service is opt-in and toggleable via settings, so users can choose to disable it at any time if not desired." />
         </service>
 
+        <!-- Runs the start worker while it waits for the unlock. Android 14 needs a type for that. -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="specialUse"
+            tools:node="merge">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Starting the API service needs wireless debugging, which Android only allows on an unlocked device.
+                    After a reboot the start waits in the foreground until the user unlocks the device, then finishes and stops." />
+        </service>
+
         <service
             android:name=".service.StateTileService"
             android:exported="true"
