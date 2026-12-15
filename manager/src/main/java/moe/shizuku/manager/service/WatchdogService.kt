@@ -143,13 +143,21 @@ class WatchdogService : Service() {
         }
     }
 
+    // A crash whose restart has not come up yet. The notification says "restarted", so it waits for the new server.
+    @Volatile
+    private var recovering = false
+
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         armAppOpenCheck()
         armLivenessCheck()
         if (it == ShizukuStateMachine.State.CRASHED) {
-            showCrashNotification()
+            recovering = true
             ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
             ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
+        } else if (it == ShizukuStateMachine.State.RUNNING && recovering) {
+            recovering = false
+            // Not when the user started it in the end.
+            if (StartReason.current()?.reason == StartReason.Reason.WATCHDOG) showCrashNotification()
         }
     }
 
