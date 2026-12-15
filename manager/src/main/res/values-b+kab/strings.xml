@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">Suter tabyumitrit neɣ asekkeṛ n ugdil send ad yesɛu usnas anekcum</string>
     <string name="settings_announce_state">Selɣu ɣef ubeddel n waddad</string>
     <string name="settings_announce_state_summary">Azen broadcast %1$s s extra \"state\" (running, stopped, crashed) i yisnasen n uwurman</string>
+    <string name="notification_channel_auth_errors">Tuccḍiwin n usesteb</string>
     <string name="settings_access_log">Aɣmis n unekcum</string>
     <string name="settings_access_log_summary">Sekles anwi imeẓla n unagraw i yesseqdac yal asnas s Tsuyu, werǧin agbur. Sit ɣef usnas i wakken ad ten-twaliḍ.</string>
     <string name="access_log_title">Anekcum aneggaru</string>

@@ -407,6 +407,7 @@
     <string name="settings_confirm_grants_summary">Traži biometriju ili zaključavanje ekrana prije nego što aplikacija dobije pristup</string>
     <string name="settings_announce_state">Objavi promjene stanja</string>
     <string name="settings_announce_state_summary">Šalji broadcast %1$s s dodatkom \"state\" (running, stopped, crashed) aplikacijama za automatizaciju</string>
+    <string name="notification_channel_auth_errors">Greške autentifikacije</string>
     <string name="settings_access_log">Zapisnik pristupa</string>
     <string name="settings_access_log_summary">Bilježi koje sistemske usluge svaka aplikacija koristi putem Tsuyu, nikad sadržaj. Dodirnite aplikaciju da ih vidite.</string>
     <string name="access_log_title">Nedavni pristup</string>

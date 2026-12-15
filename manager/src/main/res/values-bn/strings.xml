@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">কোনো অ্যাপ অ্যাক্সেস পাওয়ার আগে বায়োমেট্রিক্স বা স্ক্রিন লক চাওয়া হবে</string>
     <string name="settings_announce_state">অবস্থার পরিবর্তন জানান</string>
     <string name="settings_announce_state_summary">অটোমেশন অ্যাপগুলিতে \"state\" এক্সট্রা (running, stopped, crashed) সহ %1$s ব্রডকাস্ট পাঠান</string>
+    <string name="notification_channel_auth_errors">অথেন্টিকেশন ত্রুটি</string>
     <string name="settings_access_log">অ্যাক্সেস লগ</string>
     <string name="settings_access_log_summary">প্রতিটি অ্যাপ Tsuyu-র মাধ্যমে কোন সিস্টেম পরিষেবা ব্যবহার করে তা রেকর্ড করুন, বিষয়বস্তু কখনোই নয়। দেখতে একটি অ্যাপে আলতো চাপুন।</string>
     <string name="access_log_title">সাম্প্রতিক অ্যাক্সেস</string>

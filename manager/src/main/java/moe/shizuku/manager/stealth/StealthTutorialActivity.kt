@@ -217,9 +217,9 @@ class StealthTutorialActivity : AppBarActivity() {
                     return
                 }
                 AppAlertDialogBuilder(this@StealthTutorialActivity)
-                    .setTitle("${getString(android.R.string.cancel)}?")
-                    .setPositiveButton("Yes") { _, _ -> finish() }
-                    .setNegativeButton("No", null)
+                    .setTitle("${getString(R.string.home_dialog_button_exit)}?")
+                    .setPositiveButton(R.string.home_dialog_button_exit) { _, _ -> finish() }
+                    .setNegativeButton(android.R.string.cancel, null)
                     .show()
             }
         }

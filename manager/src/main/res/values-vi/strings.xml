@@ -405,6 +405,7 @@
     <string name="settings_confirm_grants_summary">Yêu cầu sinh trắc học hoặc khóa màn hình trước khi ứng dụng được cấp quyền truy cập</string>
     <string name="settings_announce_state">Thông báo thay đổi trạng thái</string>
     <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed) đến các ứng dụng tự động hóa</string>
+    <string name="notification_channel_auth_errors">Lỗi xác thực</string>
     <string name="settings_access_log">Nhật ký truy cập</string>
     <string name="settings_access_log_summary">Ghi lại dịch vụ hệ thống mà mỗi ứng dụng dùng qua Tsuyu, không bao giờ ghi nội dung. Nhấn vào ứng dụng để xem.</string>
     <string name="access_log_title">Truy cập gần đây</string>

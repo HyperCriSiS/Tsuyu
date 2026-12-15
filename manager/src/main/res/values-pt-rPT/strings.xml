@@ -407,6 +407,7 @@
     <string name="settings_confirm_grants_summary">Pedir biometria ou o bloqueio de ecrã antes de uma app obter acesso</string>
     <string name="settings_announce_state">Anunciar alterações de estado</string>
     <string name="settings_announce_state_summary">Enviar a difusão %1$s com o extra \"state\" (running, stopped, crashed) para apps de automatização</string>
+    <string name="notification_channel_auth_errors">Erros de autenticação</string>
     <string name="settings_access_log">Registo de acesso</string>
     <string name="settings_access_log_summary">Registar que serviços do sistema cada app utiliza através do Tsuyu, nunca o conteúdo. Toque numa app para os ver.</string>
     <string name="access_log_title">Acesso recente</string>

@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">Biometrie oder Displaysperre abfragen, bevor eine App Zugriff erhält</string>
     <string name="settings_announce_state">Statusänderungen melden</string>
     <string name="settings_announce_state_summary">Broadcast %1$s mit dem Extra \"state\" (running, stopped, crashed) an Automatisierungs-Apps senden</string>
+    <string name="notification_channel_auth_errors">Authentifizierungsfehler</string>
     <string name="settings_access_log">Zugriffsprotokoll</string>
     <string name="settings_access_log_summary">Aufzeichnen, welche Systemdienste jede App über Tsuyu nutzt, niemals Inhalte. Zum Ansehen auf eine App tippen.</string>
     <string name="access_log_title">Letzte Zugriffe</string>

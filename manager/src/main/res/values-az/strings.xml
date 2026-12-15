@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">Tətbiqə giriş verilməzdən əvvəl biometrik məlumat və ya ekran kilidi tələb et</string>
     <string name="settings_announce_state">Vəziyyət dəyişikliklərini bildir</string>
     <string name="settings_announce_state_summary">Avtomatlaşdırma tətbiqlərinə \"state\" əlavəsi (running, stopped, crashed) ilə %1$s yayımını göndər</string>
+    <string name="notification_channel_auth_errors">Kimlik doğrulama xətaları</string>
     <string name="settings_access_log">Giriş jurnalı</string>
     <string name="settings_access_log_summary">Hər tətbiqin Tsuyu vasitəsilə hansı sistem xidmətlərindən istifadə etdiyini qeydə al, məzmunu heç vaxt. Baxmaq üçün tətbiqə toxunun.</string>
     <string name="access_log_title">Son girişlər</string>

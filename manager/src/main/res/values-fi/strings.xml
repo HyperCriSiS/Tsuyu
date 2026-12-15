@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">Pyydä biometristä tunnistusta tai näytön lukitusta ennen kuin sovellus saa käyttöoikeuden</string>
     <string name="settings_announce_state">Ilmoita tilan muutoksista</string>
     <string name="settings_announce_state_summary">Lähetä automaatiosovelluksille lähetys %1$s, jossa on lisätieto \"state\" (running, stopped, crashed)</string>
+    <string name="notification_channel_auth_errors">Todennusvirheet</string>
     <string name="settings_access_log">Käyttöloki</string>
     <string name="settings_access_log_summary">Tallenna, mitä järjestelmäpalveluja kukin sovellus käyttää Tsuyun kautta, ei koskaan sisältöä. Napauta sovellusta nähdäksesi ne.</string>
     <string name="access_log_title">Viimeaikainen käyttö</string>

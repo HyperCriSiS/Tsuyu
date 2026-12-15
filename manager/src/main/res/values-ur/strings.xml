@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">ایپ کو رسائی ملنے سے پہلے بایومیٹرکس یا اسکرین لاک طلب کریں</string>
     <string name="settings_announce_state">حالت کی تبدیلیوں کا اعلان کریں</string>
     <string name="settings_announce_state_summary">آٹومیشن ایپس کو اضافی قدر \"state\" (running, stopped, crashed) کے ساتھ براڈکاسٹ %1$s بھیجیں</string>
+    <string name="notification_channel_auth_errors">تصدیق کی خرابیاں</string>
     <string name="settings_access_log">رسائی لاگ</string>
     <string name="settings_access_log_summary">ریکارڈ کریں کہ ہر ایپ Tsuyu کے ذریعے کون سی سسٹم سروسز استعمال کرتی ہے، مواد کبھی نہیں۔ دیکھنے کے لیے ایپ پر ٹیپ کریں۔</string>
     <string name="access_log_title">حالیہ رسائی</string>

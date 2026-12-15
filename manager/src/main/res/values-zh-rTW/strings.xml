@@ -405,6 +405,7 @@
     <string name="settings_confirm_grants_summary">在應用程式取得存取權前,要求生物辨識或螢幕鎖定驗證</string>
     <string name="settings_announce_state">公告狀態變更</string>
     <string name="settings_announce_state_summary">向自動化應用程式傳送廣播 %1$s,附帶 extra \"state\"(running、stopped、crashed)</string>
+    <string name="notification_channel_auth_errors">驗證錯誤</string>
     <string name="settings_access_log">存取記錄</string>
     <string name="settings_access_log_summary">記錄每個應用程式透過 Tsuyu 使用了哪些系統服務，絕不記錄內容。輕觸應用程式即可查看。</string>
     <string name="access_log_title">最近的存取</string>

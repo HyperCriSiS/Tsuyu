@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">Biometria vagy képernyőzár kérése, mielőtt egy alkalmazás hozzáférést kap</string>
     <string name="settings_announce_state">Állapotváltozások közzététele</string>
     <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed) az automatizáló alkalmazásoknak</string>
+    <string name="notification_channel_auth_errors">Hitelesítési hibák</string>
     <string name="settings_access_log">Hozzáférési napló</string>
     <string name="settings_access_log_summary">Rögzíti, hogy az egyes alkalmazások mely rendszerszolgáltatásokat használják a Tsuyu-n keresztül, a tartalmat soha. Koppintson egy alkalmazásra a megtekintéshez.</string>
     <string name="access_log_title">Legutóbbi hozzáférések</string>

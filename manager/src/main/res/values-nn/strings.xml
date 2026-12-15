@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">Be om biometri eller skjermlåsen før ein app får tilgang</string>
     <string name="settings_announce_state">Kunngjer tilstandsendringar</string>
     <string name="settings_announce_state_summary">Send kringkastinga %1$s med ekstraen \"state\" (running, stopped, crashed) til automatiseringsappar</string>
+    <string name="notification_channel_auth_errors">Autentiseringsfeil</string>
     <string name="settings_access_log">Tilgangslogg</string>
     <string name="settings_access_log_summary">Registrer kva systemtenester kvar app brukar via Tsuyu, aldri innhaldet. Trykk på ein app for å sjå dei.</string>
     <string name="access_log_title">Nyleg tilgang</string>

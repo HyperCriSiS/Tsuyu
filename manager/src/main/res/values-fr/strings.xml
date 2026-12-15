@@ -407,6 +407,7 @@
     <string name="settings_confirm_grants_summary">Demander la biométrie ou le verrouillage de l\'écran avant qu\'une application obtienne l\'accès</string>
     <string name="settings_announce_state">Annoncer les changements d\'état</string>
     <string name="settings_announce_state_summary">Envoyer la diffusion %1$s avec l\'extra \"state\" (running, stopped, crashed) aux applications d\'automatisation</string>
+    <string name="notification_channel_auth_errors">Erreurs d\'authentification</string>
     <string name="settings_access_log">Journal d\'accès</string>
     <string name="settings_access_log_summary">Enregistrer les services système que chaque application utilise via Tsuyu, jamais le contenu. Touchez une application pour les voir.</string>
     <string name="access_log_title">Accès récents</string>

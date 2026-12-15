@@ -407,6 +407,7 @@
     <string name="settings_confirm_grants_summary">Pidir la biometría o\'l bloquéu de pantalla enantes de qu\'una aplicación tenga accesu</string>
     <string name="settings_announce_state">Anunciar los cambeos d\'estáu</string>
     <string name="settings_announce_state_summary">Unviar la emisión %1$s col extra \"state\" (running, stopped, crashed) a les aplicaciones d\'automatización</string>
+    <string name="notification_channel_auth_errors">Errores d\'autenticación</string>
     <string name="settings_access_log">Rexistru d\'accesu</string>
     <string name="settings_access_log_summary">Rexistrar qué servicios del sistema usa cada aplicación per Tsuyu, nunca\'l conteníu. Toca una aplicación pa velos.</string>
     <string name="access_log_title">Accesu recién</string>

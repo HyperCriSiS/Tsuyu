@@ -405,6 +405,7 @@
     <string name="settings_confirm_grants_summary">アプリにアクセスを許可する前に、生体認証または画面ロックを求めます</string>
     <string name="settings_announce_state">状態の変化を通知</string>
     <string name="settings_announce_state_summary">自動化アプリに、エクストラ \"state\"(running、stopped、crashed)付きのブロードキャスト %1$s を送信します</string>
+    <string name="notification_channel_auth_errors">認証エラー</string>
     <string name="settings_access_log">アクセスログ</string>
     <string name="settings_access_log_summary">各アプリが Tsuyu 経由で使用したシステムサービスを記録します。内容は記録しません。アプリをタップすると表示されます。</string>
     <string name="access_log_title">最近のアクセス</string>

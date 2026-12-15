@@ -479,6 +479,7 @@
     <string name="settings_confirm_grants_summary">Ask for biometrics or the screen lock before an app gets access</string>
     <string name="settings_announce_state">Announce state changes</string>
     <string name="settings_announce_state_summary">Send the broadcast %1$s with the extra \"state\" (running, stopped, crashed) to automation apps</string>
+    <string name="notification_channel_auth_errors">Authentication errors</string>
     <string name="settings_access_log">Access log</string>
     <string name="settings_access_log_summary">Record which system services each app uses through Tsuyu, never the content. Tap an app to see them.</string>
     <string name="access_log_title">Recent access</string>

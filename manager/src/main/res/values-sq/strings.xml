@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">Kërko biometrinë ose kyçjen e ekranit përpara se një aplikacion të marrë qasje</string>
     <string name="settings_announce_state">Njofto ndryshimet e gjendjes</string>
     <string name="settings_announce_state_summary">Dërgo transmetimin %1$s me ekstranë \"state\" (running, stopped, crashed) te aplikacionet e automatizimit</string>
+    <string name="notification_channel_auth_errors">Gabime mirëfilltësimi</string>
     <string name="settings_access_log">Regjistri i qasjes</string>
     <string name="settings_access_log_summary">Regjistro cilat shërbime të sistemit përdor çdo aplikacion përmes Tsuyu, asnjëherë përmbajtjen. Prek një aplikacion për t\'i parë.</string>
     <string name="access_log_title">Qasja e fundit</string>

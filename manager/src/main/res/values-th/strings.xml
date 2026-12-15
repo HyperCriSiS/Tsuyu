@@ -405,6 +405,7 @@
     <string name="settings_confirm_grants_summary">ขอข้อมูลไบโอเมตริกหรือการล็อกหน้าจอก่อนที่แอปจะได้รับสิทธิ์เข้าถึง</string>
     <string name="settings_announce_state">ประกาศการเปลี่ยนสถานะ</string>
     <string name="settings_announce_state_summary">ส่งบรอดแคสต์ %1$s พร้อมข้อมูลเพิ่มเติม \"state\" (running, stopped, crashed) ไปยังแอปอัตโนมัติ</string>
+    <string name="notification_channel_auth_errors">ข้อผิดพลาดในการตรวจสอบสิทธิ์</string>
     <string name="settings_access_log">บันทึกการเข้าถึง</string>
     <string name="settings_access_log_summary">บันทึกว่าแต่ละแอปใช้บริการระบบใดผ่าน Tsuyu โดยไม่บันทึกเนื้อหา แตะแอปเพื่อดู</string>
     <string name="access_log_title">การเข้าถึงล่าสุด</string>

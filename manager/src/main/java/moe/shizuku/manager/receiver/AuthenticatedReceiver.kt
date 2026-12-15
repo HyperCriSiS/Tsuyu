@@ -16,7 +16,6 @@ abstract class AuthenticatedReceiver : BroadcastReceiver() {
 
     companion object {
         private const val CHANNEL_ID = "auth_errors"
-        private const val CHANNEL_NAME = "Authentication Errors"
         private const val NOTIFICATION_ID = 1450
         private const val NOTIFY_INTERVAL_MS = 60_000L
 
@@ -55,7 +54,7 @@ abstract class AuthenticatedReceiver : BroadcastReceiver() {
         val titleStr = getString(title)
         val messageStr = getString(message)
 
-        ShizukuReceiverStarter.createChannel(this, CHANNEL_ID, CHANNEL_NAME, NotificationManager.IMPORTANCE_HIGH)
+        ShizukuReceiverStarter.createChannel(this, CHANNEL_ID, getString(R.string.notification_channel_auth_errors), NotificationManager.IMPORTANCE_HIGH)
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         val launchIntent = Intent(this, MainActivity::class.java).apply {

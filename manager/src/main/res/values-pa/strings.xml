@@ -406,6 +406,7 @@
     <string name="settings_confirm_grants_summary">ਐਪ ਨੂੰ ਪਹੁੰਚ ਮਿਲਣ ਤੋਂ ਪਹਿਲਾਂ ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਜਾਂ ਸਕਰੀਨ ਲਾਕ ਮੰਗੋ</string>
     <string name="settings_announce_state">ਸਥਿਤੀ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਦਾ ਐਲਾਨ ਕਰੋ</string>
     <string name="settings_announce_state_summary">ਆਟੋਮੇਸ਼ਨ ਐਪਾਂ ਨੂੰ \"state\" ਐਕਸਟਰਾ (running, stopped, crashed) ਨਾਲ %1$s ਬ੍ਰਾਡਕਾਸਟ ਭੇਜੋ</string>
+    <string name="notification_channel_auth_errors">ਪ੍ਰਮਾਣਿਕਤਾ ਗਲਤੀਆਂ</string>
     <string name="settings_access_log">ਪਹੁੰਚ ਲੌਗ</string>
     <string name="settings_access_log_summary">ਰਿਕਾਰਡ ਕਰੋ ਕਿ ਹਰ ਐਪ Tsuyu ਰਾਹੀਂ ਕਿਹੜੀਆਂ ਸਿਸਟਮ ਸੇਵਾਵਾਂ ਵਰਤਦੀ ਹੈ, ਸਮੱਗਰੀ ਕਦੇ ਨਹੀਂ। ਵੇਖਣ ਲਈ ਐਪ \'ਤੇ ਟੈਪ ਕਰੋ।</string>
     <string name="access_log_title">ਹਾਲੀਆ ਪਹੁੰਚ</string>
