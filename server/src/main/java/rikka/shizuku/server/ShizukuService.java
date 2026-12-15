@@ -859,14 +859,23 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         userIds.remove((Integer) 0);
         userIds.add(0);
         for (int userId : userIds) {
+            IContentProvider provider = null;
             try {
-                IContentProvider provider = ActivityManagerApis.getContentProviderExternal(name, userId, null, name);
+                provider = ActivityManagerApis.getContentProviderExternal(name, userId, null, name);
                 if (provider != null) {
                     IContentProviderUtils.callCompat(provider, null, name, ServerConstants.PROVIDER_METHOD_IDLE_STOP, null, extras);
-                    ActivityManagerApis.removeContentProviderExternal(name, null);
                 }
             } catch (Throwable tr) {
                 LOGGER.w(tr, "failed to tell the manager in user %d about the idle stop", userId);
+            } finally {
+                // Also after a failed call, or the reference stays for as long as the server runs.
+                if (provider != null) {
+                    try {
+                        ActivityManagerApis.removeContentProviderExternal(name, null);
+                    } catch (Throwable tr) {
+                        LOGGER.w(tr, "removeContentProviderExternal");
+                    }
+                }
             }
         }
     }
