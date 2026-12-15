@@ -1,0 +1,74 @@
+package moe.shizuku.manager.utils
+
+import android.content.Context
+import android.os.Parcel
+import moe.shizuku.manager.BuildConfig
+import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter
+import rikka.shizuku.Shizuku
+import rikka.shizuku.server.ServerConstants
+
+/** After an app update the running server still executes the old code, so replace it, once per app version. */
+object UpdateRestart {
+
+    private const val KEY = "update_restart_version"
+    private const val KEY_RETRIED = "update_restart_retried"
+
+    /**
+     * [serverVersion] is the app version the server was built with, null for a server too old to tell.
+     * [restartedFor] is the app version of the last restart, which keeps a failed one from looping.
+     */
+    internal fun shouldRestart(appVersion: Int, serverVersion: Int?, restartedFor: Int): Boolean =
+        serverVersion != appVersion && restartedFor != appVersion
+
+    /** Whether the failed restart for [appVersion] may be tried again: once, so a start that always fails does not loop. */
+    internal fun mayRetry(appVersion: Int, restartedFor: Int, retriedFor: Int): Boolean =
+        restartedFor == appVersion && retriedFor != appVersion
+
+    /** A start by root or by adb replaces only a server of its own kind, not one started in another way. */
+    internal fun sameKind(serverUid: Int, root: Boolean): Boolean = serverUid == if (root) 0 else 2000
+
+    /** Null for a server that does not know the transaction. Throws when the answer is not readable. */
+    private fun serverVersion(): Int? {
+        val data = Parcel.obtain()
+        val reply = Parcel.obtain()
+        return try {
+            data.writeInterfaceToken("moe.shizuku.server.IShizukuService")
+            if (!Shizuku.getBinder()!!.transact(ServerConstants.BINDER_TRANSACTION_getManagerVersionCode, data, reply, 0)) return null
+            reply.readException()
+            reply.readInt()
+        } finally {
+            reply.recycle()
+            data.recycle()
+        }
+    }
+
+    /** Blocks, so not for the main thread. Does nothing without a running server or while one is starting. */
+    @Synchronized
+    fun check(context: Context) {
+        if (UserHandleCompat.myUserId() > 0 || !ShizukuSettings.getRestartAfterUpdate() || !ShizukuStateMachine.isRunning()) return
+        // Without a clear answer nothing happens. A server that died meanwhile stays stopped.
+        val serverVersion = try {
+            if (!sameKind(Shizuku.getUid(), ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT)) return
+            serverVersion()
+        } catch (e: Exception) {
+            return
+        }
+        val prefs = ShizukuSettings.getLocalPreferences()
+        if (!shouldRestart(BuildConfig.VERSION_CODE, serverVersion, prefs.getInt(KEY, 0))) return
+        if (!ShizukuReceiverStarter.canStartInBackground(context)) return
+
+        prefs.edit().putInt(KEY, BuildConfig.VERSION_CODE).apply()
+        ActivityLog.add(ActivityLog.Event.UPDATE_RESTART)
+        // The starter kills the old server itself. Both start paths switch to STARTING first,
+        // so its death is not taken for a crash.
+        ShizukuReceiverStarter.start(context, true, reason = StartReason.Reason.UPDATE)
+    }
+
+    /** A start failed for good. If it was the restart for this app version, the next binder may try once more. */
+    fun onStartFailed() {
+        val prefs = ShizukuSettings.getLocalPreferences()
+        if (!mayRetry(BuildConfig.VERSION_CODE, prefs.getInt(KEY, 0), prefs.getInt(KEY_RETRIED, 0))) return
+        prefs.edit().remove(KEY).putInt(KEY_RETRIED, BuildConfig.VERSION_CODE).apply()
+    }
+}

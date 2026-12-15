@@ -73,6 +73,9 @@ public class ServerConstants {
     /** From the manager of the main user, one-way: a long, the milliseconds without use after which the server stops itself, 0 for never. */
     public static final int BINDER_TRANSACTION_setIdleTimeout = 10010;
 
+    /** Manager only. Returns an int, the version code of the app the server was built with. */
+    public static final int BINDER_TRANSACTION_getManagerVersionCode = 10011;
+
     /** Method the server calls on the provider of the manager right before it exits because it was idle. */
     public static final String PROVIDER_METHOD_IDLE_STOP = "idleStop";
     /** Boolean of that call: the server is in use again and does not exit after all. */

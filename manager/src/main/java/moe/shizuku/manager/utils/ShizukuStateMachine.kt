@@ -11,6 +11,7 @@ import android.provider.Settings
 import android.util.Log
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicReference
+import kotlin.concurrent.thread
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -33,7 +34,12 @@ object ShizukuStateMachine {
 
     init {
         Shizuku.addBinderReceivedListenerSticky(
-            Shizuku.OnBinderReceivedListener { set(State.RUNNING) }
+            Shizuku.OnBinderReceivedListener {
+                // During a start the binder may still be the one of the server that the start replaces.
+                val starting = get() == State.STARTING
+                set(State.RUNNING)
+                if (!starting) thread { UpdateRestart.check(appContext) }
+            }
         )
         Shizuku.addBinderDeadListener(
             Shizuku.OnBinderDeadListener { setDead() }

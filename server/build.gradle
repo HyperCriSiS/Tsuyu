@@ -11,6 +11,7 @@ android {
     }
     defaultConfig {
         buildConfigField "String", "MANAGER_APPLICATION_ID", "\"${project(':manager').android.defaultConfig.applicationId}\""
+        buildConfigField "int", "MANAGER_VERSION_CODE", "${rootProject.ext.versionCode}"
     }
 }
 

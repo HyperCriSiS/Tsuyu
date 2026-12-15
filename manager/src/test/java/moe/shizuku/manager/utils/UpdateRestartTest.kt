@@ -1,0 +1,50 @@
+package moe.shizuku.manager.utils
+
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class UpdateRestartTest {
+
+    @Test
+    fun keepsAServerOfTheSameVersion() {
+        assertFalse(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = 120, restartedFor = 0))
+        assertFalse(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = 120, restartedFor = 119))
+    }
+
+    @Test
+    fun replacesAServerOfAnotherVersion() {
+        assertTrue(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = 119, restartedFor = 0))
+        assertTrue(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = 119, restartedFor = 119))
+        // A downgrade of the app.
+        assertTrue(UpdateRestart.shouldRestart(appVersion = 119, serverVersion = 120, restartedFor = 120))
+    }
+
+    @Test
+    fun replacesAServerTooOldToTellItsVersion() {
+        assertTrue(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = null, restartedFor = 0))
+    }
+
+    @Test
+    fun restartsOnlyOncePerAppVersion() {
+        assertFalse(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = 119, restartedFor = 120))
+        assertFalse(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = null, restartedFor = 120))
+    }
+
+    @Test
+    fun aFailedRestartIsRetriedOnce() {
+        assertTrue(UpdateRestart.mayRetry(appVersion = 120, restartedFor = 120, retriedFor = 0))
+        assertTrue(UpdateRestart.mayRetry(appVersion = 120, restartedFor = 120, retriedFor = 119))
+        assertFalse(UpdateRestart.mayRetry(appVersion = 120, restartedFor = 120, retriedFor = 120))
+        // A failed start that was no update restart.
+        assertFalse(UpdateRestart.mayRetry(appVersion = 120, restartedFor = 119, retriedFor = 0))
+    }
+
+    @Test
+    fun replacesOnlyAServerOfTheSameKind() {
+        assertTrue(UpdateRestart.sameKind(serverUid = 0, root = true))
+        assertTrue(UpdateRestart.sameKind(serverUid = 2000, root = false))
+        assertFalse(UpdateRestart.sameKind(serverUid = 2000, root = true))
+        assertFalse(UpdateRestart.sameKind(serverUid = 0, root = false))
+    }
+}

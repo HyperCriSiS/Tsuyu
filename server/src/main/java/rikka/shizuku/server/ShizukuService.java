@@ -126,6 +126,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private volatile int usageOptions;
     private volatile int revokeUnusedDays;
     private final long startTime = SystemClock.elapsedRealtime();
+    /** When the manager APK changed, 0 for never. */
+    private static volatile long managerApkChangedAt;
 
     public ShizukuService() {
         super();
@@ -151,6 +153,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         clientManager = getClientManager();
 
         ApkChangedObservers.start(ai.sourceDir, () -> {
+            managerApkChangedAt = SystemClock.elapsedRealtime();
             if (getManagerApplicationInfo() == null) {
                 LOGGER.w("manager app is uninstalled in user 0, exiting...");
                 System.exit(ServerConstants.MANAGER_APP_NOT_FOUND);
@@ -598,6 +601,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             usageLog.clear(data.readInt());
             reply.writeNoException();
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_getManagerVersionCode) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("getManagerVersionCode");
+            reply.writeNoException();
+            reply.writeInt(moe.shizuku.server.BuildConfig.MANAGER_VERSION_CODE);
+            return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_setIdleTimeout) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setIdleTimeout");
@@ -906,7 +915,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     }
 
     static void sendBinderToManager(Binder binder, int userId) {
-        sendBinderToManager(binder, userId, 1);
+        // The call starts the manager. During an update that is too early: the system stops the app
+        // again when the install ends, and its restart of this server after the update is lost.
+        long delay = BinderSendRetry.firstDelay(SystemClock.elapsedRealtime(), managerApkChangedAt);
+        if (delay > 0) {
+            HandlerUtil.getMainHandler().postDelayed(() -> sendBinderToManager(binder, userId, 1), delay);
+        } else {
+            sendBinderToManager(binder, userId, 1);
+        }
     }
 
     private static void sendBinderToManager(Binder binder, int userId, int attempt) {
