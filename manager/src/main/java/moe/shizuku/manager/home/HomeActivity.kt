@@ -83,11 +83,7 @@ abstract class HomeActivity : AppBarActivity() {
 
         homeModel.serviceStatus.observe(this) {
             if (it.status == Status.SUCCESS) {
-                val status = homeModel.serviceStatus.value?.data ?: return@observe
                 adapter.updateData()
-                if (status.isRunning) {
-                    ShizukuSettings.setLastLaunchMode(if (status.uid == 0) ShizukuSettings.LaunchMethod.ROOT else ShizukuSettings.LaunchMethod.ADB)
-                }
             }
         }
 
