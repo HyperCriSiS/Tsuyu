@@ -32,6 +32,9 @@ public class ShizukuConfigTest {
         assertFalse(config.loaded);
         assertTrue(config.packages.isEmpty());
         assertFalse(new Gson().toJson(config).contains("loaded"));
+        // A change in memory does not make the unread file writable.
+        config.packages.add(new ShizukuConfig.PackageEntry(10123, ConfigManager.FLAG_ALLOWED));
+        assertFalse(config.loaded);
         assertTrue(parse("{\"version\":3,\"packages\":[]}").loaded);
     }
 

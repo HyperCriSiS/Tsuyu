@@ -121,11 +121,10 @@ public class ShizukuConfigManager extends ConfigManager {
 
         @Override
         public void run() {
-            // Binder threads change config while it is serialized here.
             // Binder threads change config, so serialize under the lock but keep the slow write outside it.
             String json;
             synchronized (ShizukuConfigManager.this) {
-                // Keep the unread file until the user changes something.
+                // An unread file is never replaced: changes stay in memory, the next start reads it again.
                 if (!config.loaded) return;
                 config.lastSeen = System.currentTimeMillis();
                 json = GSON_OUT.toJson(config);
@@ -443,8 +442,6 @@ public class ShizukuConfigManager extends ConfigManager {
 
     public void update(int uid, List<String> packages, int mask, int values) {
         synchronized (this) {
-            // An explicit change replaces an unreadable file with a fresh one.
-            config.loaded = true;
             updateLocked(uid, packages, mask, values);
         }
     }

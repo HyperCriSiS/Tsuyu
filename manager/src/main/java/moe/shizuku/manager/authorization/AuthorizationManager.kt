@@ -81,8 +81,9 @@ object AuthorizationManager {
         val denied = flags and FLAG_DENIED != 0
 
         /** When a timed grant ends as wall clock time, 0 without one. */
-        val timedUntil = if (granted || flags and ServerConstants.FLAG_TIMED == 0) 0
-        else now + (flags ushr ServerConstants.TIMED_SECONDS_SHIFT) * 1000L
+        val timedUntil = (flags ushr ServerConstants.TIMED_SECONDS_SHIFT).let { seconds ->
+            if (granted || flags and ServerConstants.FLAG_TIMED == 0 || seconds <= 0) 0 else now + seconds * 1000L
+        }
 
         /** Allowed for good or for a limited time. */
         val on get() = granted || timedUntil > 0

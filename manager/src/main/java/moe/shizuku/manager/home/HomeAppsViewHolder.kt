@@ -207,7 +207,7 @@ class HomeAppsViewHolder(
                 })
                 // The row must not stay on once the time is over.
                 if (until > 0) row.root.postDelayed({ if (row.root.isAttachedToWindow) show(state(pi)) },
-                    until - System.currentTimeMillis())
+                    maxOf(until - System.currentTimeMillis(), 1000L))
             }
             show(states[entry(pi)])
             val toggle = View.OnClickListener {

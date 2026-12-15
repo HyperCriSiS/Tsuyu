@@ -51,4 +51,11 @@ class GrantStateTest {
         assertFalse(state.on)
         assertTrue(state.denied)
     }
+
+    @Test
+    fun timedGrantWithoutSecondsLeftIsOff() {
+        val state = GrantState(timed(0), now = 1000)
+        assertFalse(state.on)
+        assertEquals(0, state.timedUntil)
+    }
 }

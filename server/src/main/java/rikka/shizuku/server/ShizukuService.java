@@ -346,6 +346,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         if (!onetime && allowed && !configOnly) {
             int userId = UserHandleCompat.getUserId(requestUid);
+            List<String> granted = new ArrayList<>();
             try {
                 for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(requestUid)) {
                     PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
@@ -353,12 +354,21 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                         continue;
                     }
                     Android17Compat.grantRuntimePermission(packageName, PERMISSION, userId);
+                    granted.add(packageName);
                 }
             } catch (Throwable tr) {
                 // The next start drops a stored grant that has no runtime permission. So nothing is stored
-                // and only the requesting process is allowed, as for "Only this time".
+                // and only the requesting process is allowed, as for "Only this time". What was granted
+                // in this attempt goes back, so no runtime permission is left without a stored grant.
                 LOGGER.w(tr, "can't grant the runtime permission to uid %d, allowing this time only", requestUid);
                 onetime = true;
+                for (String packageName : granted) {
+                    try {
+                        Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    } catch (Throwable e) {
+                        LOGGER.w(e, "can't revoke the partial grant of %s", packageName);
+                    }
+                }
             }
         }
 
@@ -502,7 +512,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 if (allowed) {
                     Android17Compat.grantRuntimePermission(packageName, PERMISSION, userId);
                 } else {
-                    Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    // A failed revoke must not stop the others nor leave the config saying allowed.
+                    try {
+                        Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    } catch (Throwable tr) {
+                        LOGGER.w(tr, "can't revoke the runtime permission of %s", packageName);
+                    }
                 }
             }
 
