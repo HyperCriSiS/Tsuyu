@@ -15,7 +15,6 @@ import com.reandroid.arsc.chunk.TableBlock
 import com.reandroid.arsc.chunk.xml.AndroidManifestBlock
 import com.reandroid.arsc.chunk.xml.ResXmlDocument
 import com.reandroid.arsc.chunk.xml.ResXmlElement
-import com.reandroid.archive.FileInputSource
 import com.reandroid.common.Namespace
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuApplication
@@ -61,14 +60,9 @@ fun File.changePackageName(newPkgName: String, maybeCreateSigningKey: Boolean = 
         }
     }
 
-    Log.i(TAG, "Inserting signing key")
-    val key = ApkSigner.getSigningKey(maybeCreateSigningKey)
-    val keystore = ApkSigner.keystoreFile
-    val keyInputSource = FileInputSource(keystore, "assets/${keystore.name}")
-    module.add(keyInputSource)
-
+    // The signing key is not packaged: every app on the device can read an installed APK.
     val outFile = File(workDir, "signed.apk")
-    return module.buildAndSign(outFile)
+    return module.buildAndSign(outFile, maybeCreateSigningKey)
 }
 
 fun createStubApk(pkgName: String): File {
@@ -147,6 +141,9 @@ fun buildApkFilename(): String {
 
     return "$safeLabel-${getVersionName()}"
 }
+
+/** The file the signing key of a hidden copy is saved as, next to its APK. */
+fun signingKeyFilename(): String = "${buildApkFilename()}.key"
 
 /** With [onUserAction], the install asks Android to skip the confirmation. If Android insists, the install is dropped and [onUserAction] runs. */
 fun Context.installPackage(

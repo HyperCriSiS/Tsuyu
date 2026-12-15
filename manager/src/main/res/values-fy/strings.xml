@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">Freegje om biometry of de skermbeskoatteling foardat in app tagong krijt</string>
     <string name="settings_announce_state">Steatwizigingen oankundigje</string>
     <string name="settings_announce_state_summary">Stjoer de broadcast %1$s mei de ekstra \"state\" (running, stopped, crashed) nei automatisearringsapps</string>
+    <string name="stealth_key_saved">De ûndertekeningskaai is neist de APK bewarre as %1$s. De ferburgen ferzje freget foar syn earste update om dit bestân. Diel it net.</string>
+    <string name="stealth_key_needed">De ferburgen ferzje hat syn ûndertekeningskaai nedich om himsels by te wurkjen. Kies it bestân %1$s dat tegearre mei de APK bewarre is.</string>
+    <string name="stealth_key_mismatch">Dit bestân is net de ûndertekeningskaai fan dizze app.</string>
     <string name="notification_channel_auth_errors">Autentikaasjeflaters</string>
     <string name="settings_access_log">Tagongslog</string>
     <string name="settings_access_log_summary">Opnimme hokker systeemtsjinsten elke app fia Tsuyu brûkt, nea de ynhâld. Tik op in app om se te besjen.</string>

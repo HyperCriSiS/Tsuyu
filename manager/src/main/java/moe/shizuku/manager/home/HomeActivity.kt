@@ -14,6 +14,7 @@ import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
@@ -32,6 +33,8 @@ import moe.shizuku.manager.ktx.toHtml
 import androidx.core.view.isVisible
 import moe.shizuku.manager.management.AppsViewModel
 import moe.shizuku.manager.settings.SettingsFragment
+import moe.shizuku.manager.utils.ApkSigner
+import moe.shizuku.manager.utils.ApkUtils.signingKeyFilename
 import moe.shizuku.manager.utils.AppIconCache
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
@@ -61,6 +64,25 @@ abstract class HomeActivity : AppBarActivity() {
     fun requestLocalNetwork() {
         if (StartActions.isLocalNetworkMissing(this)) localNetworkRequest.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
     }
+
+    // A hidden copy signs its own updates and gets the key for that from the file saved while hiding.
+    private val signingKeyImport = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        if (runCatching { contentResolver.openInputStream(uri)!!.use(ApkSigner::importKey) }.isSuccess) {
+            lifecycleScope.launch { UpdateHelper.update() }
+        } else {
+            Toast.makeText(this, R.string.stealth_key_mismatch, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun askForSigningKey() {
+        AppAlertDialogBuilder(this)
+            .setMessage(getString(R.string.stealth_key_needed, signingKeyFilename()))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok) { _, _ -> signingKeyImport.launch(arrayOf("*/*")) }
+            .show()
+    }
+
     private val appsModel: AppsViewModel by viewModels()
     private val adapter by unsafeLazy {
         HomeAdapter(homeModel, appsModel, lifecycleScope)
@@ -124,6 +146,8 @@ abstract class HomeActivity : AppBarActivity() {
         appsModel.packages.observe(this) {
             if (it.status == Status.SUCCESS) adapter.updateData()
         }
+
+        UpdateHelper.signingKeyRequest = ::askForSigningKey
 
         // Only on a fresh launch from the notification, not when the activity is recreated or reopened from Recents.
         val fresh = savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
@@ -247,6 +271,7 @@ abstract class HomeActivity : AppBarActivity() {
 
     override fun onDestroy() {
         ShizukuStateMachine.removeListener(stateListener)
+        UpdateHelper.signingKeyRequest = null
         super.onDestroy()
     }
 

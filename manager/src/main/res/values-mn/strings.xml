@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">Апп хандалт авахаас өмнө биометр эсвэл дэлгэцийн түгжээг асууна</string>
     <string name="settings_announce_state">Төлөвийн өөрчлөлтийг зарлах</string>
     <string name="settings_announce_state_summary">Автоматжуулалтын аппуудад \"state\" extra-тай (running, stopped, crashed) %1$s broadcast илгээнэ</string>
+    <string name="stealth_key_saved">Гарын үсгийн түлхүүрийг APK-ийн хажууд %1$s нэрээр хадгаллаа. Нуугдсан хувилбар анхны шинэчлэлтийнхээ өмнө энэ файлыг асууна. Үүнийг бусадтай бүү хуваалц.</string>
+    <string name="stealth_key_needed">Нуугдсан хувилбар өөрийгөө шинэчлэхийн тулд гарын үсгийн түлхүүрээ шаардана. APK-тай хамт хадгалсан %1$s файлыг сонгоно уу.</string>
+    <string name="stealth_key_mismatch">Энэ файл нь энэ аппын гарын үсгийн түлхүүр биш байна.</string>
     <string name="notification_channel_auth_errors">Баталгаажуулалтын алдаа</string>
     <string name="settings_access_log">Хандалтын лог</string>
     <string name="settings_access_log_summary">Апп бүр Tsuyu-ээр дамжуулан аль системийн үйлчилгээг ашиглаж байгааг бүртгэнэ, агуулгыг хэзээ ч бүртгэхгүй. Харахын тулд апп дээр товшино уу.</string>

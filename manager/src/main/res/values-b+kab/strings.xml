@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">Suter tabyumitrit neɣ asekkeṛ n ugdil send ad yesɛu usnas anekcum</string>
     <string name="settings_announce_state">Selɣu ɣef ubeddel n waddad</string>
     <string name="settings_announce_state_summary">Azen broadcast %1$s s extra \"state\" (running, stopped, crashed) i yisnasen n uwurman</string>
+    <string name="stealth_key_saved">Tasarut n uzmul tettwasekles ɣer tama n APK s yisem %1$s. Lqem yettwafren ad yessuter afaylu-a send aleqqem-is amezwaru. Ur t-bṭṭu ara.</string>
+    <string name="stealth_key_needed">Lqem yettwafren yesra tasarut-is n uzmul akken ad yesnifel iman-is. Fren afaylu %1$s i yettwaskelsen akked APK.</string>
+    <string name="stealth_key_mismatch">Afaylu-a mačči d tasarut n uzmul n usnas-a.</string>
     <string name="notification_channel_auth_errors">Tuccḍiwin n usesteb</string>
     <string name="settings_access_log">Aɣmis n unekcum</string>
     <string name="settings_access_log_summary">Sekles anwi imeẓla n unagraw i yesseqdac yal asnas s Tsuyu, werǧin agbur. Sit ɣef usnas i wakken ad ten-twaliḍ.</string>

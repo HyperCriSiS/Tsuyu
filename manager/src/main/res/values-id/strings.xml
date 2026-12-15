@@ -405,6 +405,9 @@
     <string name="settings_confirm_grants_summary">Minta biometrik atau kunci layar sebelum aplikasi mendapat akses</string>
     <string name="settings_announce_state">Umumkan perubahan status</string>
     <string name="settings_announce_state_summary">Kirim siaran %1$s dengan ekstra \"state\" (running, stopped, crashed) ke aplikasi otomatisasi</string>
+    <string name="stealth_key_saved">Kunci penanda tangan disimpan di samping APK sebagai %1$s. Versi tersembunyi meminta file ini sebelum pembaruan pertamanya. Jangan bagikan file ini.</string>
+    <string name="stealth_key_needed">Versi tersembunyi memerlukan kunci penanda tangannya untuk memperbarui diri. Pilih file %1$s yang disimpan bersama APK.</string>
+    <string name="stealth_key_mismatch">File ini bukan kunci penanda tangan aplikasi ini.</string>
     <string name="notification_channel_auth_errors">Kesalahan autentikasi</string>
     <string name="settings_access_log">Log akses</string>
     <string name="settings_access_log_summary">Catat layanan sistem mana yang digunakan setiap aplikasi melalui Tsuyu, tidak pernah isinya. Ketuk aplikasi untuk melihatnya.</string>

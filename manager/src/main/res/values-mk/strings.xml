@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">Побарај биометрија или заклучување на екранот пред апликација да добие пристап</string>
     <string name="settings_announce_state">Објавувај промени на состојбата</string>
     <string name="settings_announce_state_summary">Испраќај broadcast %1$s со extra \"state\" (running, stopped, crashed) до апликациите за автоматизација</string>
+    <string name="stealth_key_saved">Клучот за потпишување е зачуван покрај APK како %1$s. Скриената верзија ќе ја побара оваа датотека пред првото ажурирање. Не ја споделувајте.</string>
+    <string name="stealth_key_needed">На скриената верзија ѝ треба нејзиниот клуч за потпишување за да се ажурира. Изберете ја датотеката %1$s што е зачувана заедно со APK.</string>
+    <string name="stealth_key_mismatch">Оваа датотека не е клучот за потпишување на оваа апликација.</string>
     <string name="notification_channel_auth_errors">Грешки при автентикација</string>
     <string name="settings_access_log">Дневник на пристап</string>
     <string name="settings_access_log_summary">Евидентирај кои системски услуги ги користи секоја апликација преку Tsuyu, никогаш содржината. Допрете апликација за да ги видите.</string>

@@ -479,6 +479,9 @@
     <string name="settings_confirm_grants_summary">Ask for biometrics or the screen lock before an app gets access</string>
     <string name="settings_announce_state">Announce state changes</string>
     <string name="settings_announce_state_summary">Send the broadcast %1$s with the extra \"state\" (running, stopped, crashed) to automation apps</string>
+    <string name="stealth_key_saved">The signing key was saved next to the APK as %1$s. The hidden version asks for this file before its first update. Do not share it.</string>
+    <string name="stealth_key_needed">The hidden version needs its signing key to update itself. Choose the file %1$s that was saved together with the APK.</string>
+    <string name="stealth_key_mismatch">This file is not the signing key of this app.</string>
     <string name="notification_channel_auth_errors">Authentication errors</string>
     <string name="settings_access_log">Access log</string>
     <string name="settings_access_log_summary">Record which system services each app uses through Tsuyu, never the content. Tap an app to see them.</string>

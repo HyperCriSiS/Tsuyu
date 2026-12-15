@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">Be om biometri eller skjermlåsen før en app får tilgang</string>
     <string name="settings_announce_state">Kunngjør tilstandsendringer</string>
     <string name="settings_announce_state_summary">Send kringkastingen %1$s med ekstraen \"state\" (running, stopped, crashed) til automatiseringsapper</string>
+    <string name="stealth_key_saved">Signeringsnøkkelen ble lagret ved siden av APK-en som %1$s. Den skjulte versjonen ber om denne filen før sin første oppdatering. Ikke del den.</string>
+    <string name="stealth_key_needed">Den skjulte versjonen trenger signeringsnøkkelen sin for å oppdatere seg selv. Velg filen %1$s som ble lagret sammen med APK-en.</string>
+    <string name="stealth_key_mismatch">Denne filen er ikke signeringsnøkkelen til denne appen.</string>
     <string name="notification_channel_auth_errors">Autentiseringsfeil</string>
     <string name="settings_access_log">Tilgangslogg</string>
     <string name="settings_access_log_summary">Registrer hvilke systemtjenester hver app bruker via Tsuyu, aldri innholdet. Trykk på en app for å se dem.</string>

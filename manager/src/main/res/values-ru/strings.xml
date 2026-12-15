@@ -408,6 +408,9 @@
     <string name="settings_confirm_grants_summary">Запрашивать биометрию или блокировку экрана, прежде чем приложение получит доступ</string>
     <string name="settings_announce_state">Сообщать об изменениях состояния</string>
     <string name="settings_announce_state_summary">Отправлять приложениям автоматизации широковещательное сообщение %1$s с дополнительным параметром \"state\" (running, stopped, crashed)</string>
+    <string name="stealth_key_saved">Ключ подписи сохранён рядом с APK как %1$s. Скрытая версия запросит этот файл перед первым обновлением. Никому его не передавайте.</string>
+    <string name="stealth_key_needed">Скрытой версии нужен её ключ подписи, чтобы обновиться. Выберите файл %1$s, сохранённый вместе с APK.</string>
+    <string name="stealth_key_mismatch">Этот файл не является ключом подписи этого приложения.</string>
     <string name="notification_channel_auth_errors">Ошибки аутентификации</string>
     <string name="settings_access_log">Журнал доступа</string>
     <string name="settings_access_log_summary">Записывать, какие системные службы каждое приложение использует через Tsuyu, но никогда содержимое. Нажмите на приложение, чтобы посмотреть.</string>

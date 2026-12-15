@@ -170,7 +170,10 @@ class StealthTutorialActivity : AppBarActivity() {
     private fun showUninstallDialog() {
         AppAlertDialogBuilder(this)
             .setTitle(R.string.stealth_uninstall_required)
-            .setMessage(R.string.stealth_uninstall_message)
+            .setMessage(
+                getString(R.string.stealth_uninstall_message) + "\n\n" +
+                    getString(R.string.stealth_key_saved, signingKeyFilename())
+            )
             .setPositiveButton(R.string.stealth_uninstall) { _, _ ->
                 uninstallPackage(packageName)
             }.setNegativeButton(android.R.string.cancel, null)

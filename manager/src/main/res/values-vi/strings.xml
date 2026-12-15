@@ -405,6 +405,9 @@
     <string name="settings_confirm_grants_summary">Yêu cầu sinh trắc học hoặc khóa màn hình trước khi ứng dụng được cấp quyền truy cập</string>
     <string name="settings_announce_state">Thông báo thay đổi trạng thái</string>
     <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed) đến các ứng dụng tự động hóa</string>
+    <string name="stealth_key_saved">Khóa ký đã được lưu bên cạnh APK với tên %1$s. Phiên bản ẩn sẽ yêu cầu tệp này trước lần cập nhật đầu tiên. Đừng chia sẻ tệp này.</string>
+    <string name="stealth_key_needed">Phiên bản ẩn cần khóa ký của nó để tự cập nhật. Hãy chọn tệp %1$s đã được lưu cùng với APK.</string>
+    <string name="stealth_key_mismatch">Tệp này không phải là khóa ký của ứng dụng này.</string>
     <string name="notification_channel_auth_errors">Lỗi xác thực</string>
     <string name="settings_access_log">Nhật ký truy cập</string>
     <string name="settings_access_log_summary">Ghi lại dịch vụ hệ thống mà mỗi ứng dụng dùng qua Tsuyu, không bao giờ ghi nội dung. Nhấn vào ứng dụng để xem.</string>

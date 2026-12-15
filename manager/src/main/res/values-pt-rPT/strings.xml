@@ -407,6 +407,9 @@
     <string name="settings_confirm_grants_summary">Pedir biometria ou o bloqueio de ecrã antes de uma app obter acesso</string>
     <string name="settings_announce_state">Anunciar alterações de estado</string>
     <string name="settings_announce_state_summary">Enviar a difusão %1$s com o extra \"state\" (running, stopped, crashed) para apps de automatização</string>
+    <string name="stealth_key_saved">A chave de assinatura foi guardada ao lado do APK como %1$s. A versão oculta pede este ficheiro antes da primeira atualização. Não o partilhe.</string>
+    <string name="stealth_key_needed">A versão oculta precisa da chave de assinatura para se atualizar. Escolha o ficheiro %1$s que foi guardado juntamente com o APK.</string>
+    <string name="stealth_key_mismatch">Este ficheiro não é a chave de assinatura desta app.</string>
     <string name="notification_channel_auth_errors">Erros de autenticação</string>
     <string name="settings_access_log">Registo de acesso</string>
     <string name="settings_access_log_summary">Registar que serviços do sistema cada app utiliza através do Tsuyu, nunca o conteúdo. Toque numa app para os ver.</string>

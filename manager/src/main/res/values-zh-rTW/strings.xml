@@ -405,6 +405,9 @@
     <string name="settings_confirm_grants_summary">在應用程式取得存取權前,要求生物辨識或螢幕鎖定驗證</string>
     <string name="settings_announce_state">公告狀態變更</string>
     <string name="settings_announce_state_summary">向自動化應用程式傳送廣播 %1$s,附帶 extra \"state\"(running、stopped、crashed)</string>
+    <string name="stealth_key_saved">簽章金鑰已儲存在 APK 旁邊，檔名為 %1$s。隱藏版本在首次更新前會要求提供此檔案。請勿分享。</string>
+    <string name="stealth_key_needed">隱藏版本需要其簽章金鑰才能自行更新。請選擇與 APK 一起儲存的檔案 %1$s。</string>
+    <string name="stealth_key_mismatch">此檔案不是本應用程式的簽章金鑰。</string>
     <string name="notification_channel_auth_errors">驗證錯誤</string>
     <string name="settings_access_log">存取記錄</string>
     <string name="settings_access_log_summary">記錄每個應用程式透過 Tsuyu 使用了哪些系統服務，絕不記錄內容。輕觸應用程式即可查看。</string>

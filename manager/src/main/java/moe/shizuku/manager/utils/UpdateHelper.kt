@@ -154,7 +154,7 @@ object UpdateHelper {
         if (version <= handled) return
         prefs.edit().putString(KEY_LAST_BACKGROUND_VERSION, version.toString()).apply()
         ActivityLog.add(ActivityLog.Event.UPDATE_FOUND, version.toString())
-        if (prefs.getBoolean(KEY_AUTO_INSTALL, false) && canInstall() && installQuietly()) return
+        if (prefs.getBoolean(KEY_AUTO_INSTALL, false) && canInstall() && !needsSigningKey() && installQuietly()) return
         notifyUpdate(version.toString())
     }
 
@@ -211,6 +211,12 @@ object UpdateHelper {
             if (app.packageName == apkPackageName) apk else apk.changePackageName(app.packageName)
         }
 
+    /** Set by the screen that can ask the user for the key file. */
+    var signingKeyRequest: (() -> Unit)? = null
+
+    // A hidden copy signs its own updates. Its key is not part of the APK, the user hands it over once.
+    private fun needsSigningKey(): Boolean = app.packageName != ORIGINAL_PACKAGE_NAME && !ApkSigner.canSignUpdates()
+
     fun updateLastPromptedVersion() = ShizukuSettings.setLastPromptedVersion(latestRelease.version.toString())
 
     private var pendingUpdate = false
@@ -235,6 +241,11 @@ object UpdateHelper {
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}"))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
+            return
+        }
+
+        if (needsSigningKey()) {
+            signingKeyRequest?.invoke()
             return
         }
 

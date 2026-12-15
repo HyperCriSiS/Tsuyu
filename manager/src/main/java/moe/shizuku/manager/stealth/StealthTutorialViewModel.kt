@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
+import moe.shizuku.manager.utils.ApkSigner
 import moe.shizuku.manager.utils.ApkUtils.*
 import moe.shizuku.manager.utils.copyVerified
 import java.io.File
@@ -89,6 +90,8 @@ class StealthTutorialViewModel(
                                 .changePackageName(_packageName!!, maybeCreateSigningKey = true)
                                 .also {
                                     export(it, outDir!!, "application/vnd.android.package-archive", buildApkFilename())
+                                    // The copy signs its own updates with this key and asks for the file then.
+                                    export(ApkSigner.keystoreFile, outDir, "application/octet-stream", signingKeyFilename())
                                 }
                         }
                         ApkType.STUB -> createStubApk(ORIGINAL_PACKAGE_NAME)

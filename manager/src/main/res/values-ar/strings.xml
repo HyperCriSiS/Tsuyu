@@ -410,6 +410,9 @@
     <string name="settings_confirm_grants_summary">طلب المقاييس الحيوية أو قفل الشاشة قبل حصول تطبيق على حق الوصول</string>
     <string name="settings_announce_state">الإعلان عن تغيّرات الحالة</string>
     <string name="settings_announce_state_summary">إرسال البث %1$s مع القيمة الإضافية \"state\" (running, stopped, crashed) إلى تطبيقات الأتمتة</string>
+    <string name="stealth_key_saved">تم حفظ مفتاح التوقيع بجانب ملف APK باسم %1$s. تطلب النسخة المخفية هذا الملف قبل أول تحديث لها. لا تشاركه مع أحد.</string>
+    <string name="stealth_key_needed">تحتاج النسخة المخفية إلى مفتاح توقيعها لتحديث نفسها. اختر الملف %1$s الذي حُفظ مع ملف APK.</string>
+    <string name="stealth_key_mismatch">هذا الملف ليس مفتاح توقيع هذا التطبيق.</string>
     <string name="notification_channel_auth_errors">أخطاء المصادقة</string>
     <string name="settings_access_log">سجل الوصول</string>
     <string name="settings_access_log_summary">تسجيل خدمات النظام التي يستخدمها كل تطبيق عبر Tsuyu، دون المحتوى أبدًا. المس تطبيقًا لعرضها.</string>

@@ -407,6 +407,9 @@
     <string name="settings_confirm_grants_summary">Solicită date biometrice sau blocarea ecranului înainte ca o aplicație să primească acces</string>
     <string name="settings_announce_state">Anunță schimbările de stare</string>
     <string name="settings_announce_state_summary">Trimite difuzarea %1$s cu extra \"state\" (running, stopped, crashed) către aplicațiile de automatizare</string>
+    <string name="stealth_key_saved">Cheia de semnare a fost salvată lângă APK ca %1$s. Versiunea ascunsă cere acest fișier înainte de prima actualizare. Nu îl distribui.</string>
+    <string name="stealth_key_needed">Versiunea ascunsă are nevoie de cheia ei de semnare ca să se actualizeze. Alege fișierul %1$s salvat împreună cu APK-ul.</string>
+    <string name="stealth_key_mismatch">Acest fișier nu este cheia de semnare a acestei aplicații.</string>
     <string name="notification_channel_auth_errors">Erori de autentificare</string>
     <string name="settings_access_log">Jurnal de acces</string>
     <string name="settings_access_log_summary">Înregistrează ce servicii de sistem folosește fiecare aplicație prin Tsuyu, niciodată conținutul. Atinge o aplicație pentru a le vedea.</string>

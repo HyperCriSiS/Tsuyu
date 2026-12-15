@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">Vra vir biometrie of die skermslot voordat \'n program toegang kry</string>
     <string name="settings_announce_state">Kondig toestandveranderings aan</string>
     <string name="settings_announce_state_summary">Stuur die uitsending %1$s met die ekstra \"state\" (running, stopped, crashed) na outomatiseringsprogramme</string>
+    <string name="stealth_key_saved">Die ondertekeningsleutel is langs die APK gestoor as %1$s. Die versteekte weergawe vra vir hierdie lêer voor sy eerste opdatering. Moenie dit deel nie.</string>
+    <string name="stealth_key_needed">Die versteekte weergawe het sy ondertekeningsleutel nodig om homself op te dateer. Kies die lêer %1$s wat saam met die APK gestoor is.</string>
+    <string name="stealth_key_mismatch">Hierdie lêer is nie die ondertekeningsleutel van hierdie program nie.</string>
     <string name="notification_channel_auth_errors">Verifikasiefoute</string>
     <string name="settings_access_log">Toegangslog</string>
     <string name="settings_access_log_summary">Teken op watter stelseldienste elke program deur Tsuyu gebruik, nooit die inhoud nie. Tik op \'n program om dit te sien.</string>

@@ -407,6 +407,9 @@
     <string name="settings_confirm_grants_summary">Demander la biométrie ou le verrouillage de l\'écran avant qu\'une application obtienne l\'accès</string>
     <string name="settings_announce_state">Annoncer les changements d\'état</string>
     <string name="settings_announce_state_summary">Envoyer la diffusion %1$s avec l\'extra \"state\" (running, stopped, crashed) aux applications d\'automatisation</string>
+    <string name="stealth_key_saved">La clé de signature a été enregistrée à côté de l\'APK sous le nom %1$s. La version masquée demande ce fichier avant sa première mise à jour. Ne le partagez pas.</string>
+    <string name="stealth_key_needed">La version masquée a besoin de sa clé de signature pour se mettre à jour. Choisissez le fichier %1$s enregistré avec l\'APK.</string>
+    <string name="stealth_key_mismatch">Ce fichier n\'est pas la clé de signature de cette application.</string>
     <string name="notification_channel_auth_errors">Erreurs d\'authentification</string>
     <string name="settings_access_log">Journal d\'accès</string>
     <string name="settings_access_log_summary">Enregistrer les services système que chaque application utilise via Tsuyu, jamais le contenu. Touchez une application pour les voir.</string>

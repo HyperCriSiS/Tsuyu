@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">Bir uygulama erişim almadan önce biyometri veya ekran kilidi iste</string>
     <string name="settings_announce_state">Durum değişikliklerini duyur</string>
     <string name="settings_announce_state_summary">Otomasyon uygulamalarına \"state\" ekstrasıyla (running, stopped, crashed) %1$s yayınını gönder</string>
+    <string name="stealth_key_saved">İmza anahtarı APK\'nın yanına %1$s olarak kaydedildi. Gizli sürüm ilk güncellemesinden önce bu dosyayı ister. Kimseyle paylaşmayın.</string>
+    <string name="stealth_key_needed">Gizli sürümün kendini güncellemesi için imza anahtarı gerekir. APK ile birlikte kaydedilen %1$s dosyasını seçin.</string>
+    <string name="stealth_key_mismatch">Bu dosya bu uygulamanın imza anahtarı değil.</string>
     <string name="notification_channel_auth_errors">Kimlik doğrulama hataları</string>
     <string name="settings_access_log">Erişim günlüğü</string>
     <string name="settings_access_log_summary">Her uygulamanın Tsuyu üzerinden hangi sistem hizmetlerini kullandığını kaydet, içeriği asla. Görmek için bir uygulamaya dokunun.</string>

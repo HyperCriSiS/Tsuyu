@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">యాప్‌కు యాక్సెస్ లభించే ముందు బయోమెట్రిక్స్ లేదా స్క్రీన్ లాక్‌ను అడగండి</string>
     <string name="settings_announce_state">స్థితి మార్పులను ప్రకటించండి</string>
     <string name="settings_announce_state_summary">ఆటోమేషన్ యాప్‌లకు \"state\" ఎక్స్‌ట్రాతో (running, stopped, crashed) %1$s బ్రాడ్‌కాస్ట్‌ను పంపండి</string>
+    <string name="stealth_key_saved">సైనింగ్ కీ APK పక్కన %1$s పేరుతో సేవ్ చేయబడింది. దాచిన వెర్షన్ తన మొదటి అప్‌డేట్‌కు ముందు ఈ ఫైల్‌ను అడుగుతుంది. దీన్ని ఎవరితోనూ షేర్ చేయవద్దు.</string>
+    <string name="stealth_key_needed">దాచిన వెర్షన్ తనను తాను అప్‌డేట్ చేసుకోవడానికి దాని సైనింగ్ కీ అవసరం. APKతో పాటు సేవ్ చేసిన %1$s ఫైల్‌ను ఎంచుకోండి.</string>
+    <string name="stealth_key_mismatch">ఈ ఫైల్ ఈ యాప్ యొక్క సైనింగ్ కీ కాదు.</string>
     <string name="notification_channel_auth_errors">ప్రామాణీకరణ లోపాలు</string>
     <string name="settings_access_log">యాక్సెస్ లాగ్</string>
     <string name="settings_access_log_summary">ప్రతి యాప్ Tsuyu ద్వారా ఏ సిస్టమ్ సేవలను ఉపయోగిస్తుందో రికార్డ్ చేయి, కంటెంట్‌ను ఎప్పుడూ కాదు. చూడటానికి యాప్‌పై నొక్కండి.</string>

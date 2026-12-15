@@ -406,6 +406,9 @@
     <string name="settings_confirm_grants_summary">Eskatu biometria edo pantailaren blokeoa aplikazio batek sarbidea lortu aurretik</string>
     <string name="settings_announce_state">Iragarri egoera-aldaketak</string>
     <string name="settings_announce_state_summary">Bidali %1$s igorpena \"state\" gehigarriarekin (running, stopped, crashed) automatizazio-aplikazioei</string>
+    <string name="stealth_key_saved">Sinadura-gakoa APKaren ondoan gorde da %1$s izenarekin. Ezkutuko bertsioak fitxategi hau eskatuko du lehen eguneratzearen aurretik. Ez partekatu.</string>
+    <string name="stealth_key_needed">Ezkutuko bertsioak bere sinadura-gakoa behar du eguneratzeko. Hautatu APKarekin batera gorde zen %1$s fitxategia.</string>
+    <string name="stealth_key_mismatch">Fitxategi hau ez da aplikazio honen sinadura-gakoa.</string>
     <string name="notification_channel_auth_errors">Autentifikazio-erroreak</string>
     <string name="settings_access_log">Sarbide-erregistroa</string>
     <string name="settings_access_log_summary">Erregistratu aplikazio bakoitzak Tsuyu bidez zein sistema-zerbitzu erabiltzen dituen, inoiz ez edukia. Sakatu aplikazio bat ikusteko.</string>

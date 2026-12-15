@@ -408,6 +408,9 @@
     <string name="settings_confirm_grants_summary">Prjedy hač nałožk přistup dóstanje, so za biometriju abo zawěru wobrazowki prašeć</string>
     <string name="settings_announce_state">Změny stawa wozjewić</string>
     <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) nałožkam za awtomatizaciju pósłać</string>
+    <string name="stealth_key_saved">Podpisowy kluč je so pódla APK jako %1$s składował. Schowana wersija so před prěnjej aktualizaciju za tutej dataju praša. Njedźělće ju z nikim.</string>
+    <string name="stealth_key_needed">Schowana wersija trjeba swój podpisowy kluč, zo by so aktualizowała. Wubjerće dataju %1$s, kotraž je so hromadźe z APK składowała.</string>
+    <string name="stealth_key_mismatch">Tuta dataja njeje podpisowy kluč tutoho nałožka.</string>
     <string name="notification_channel_auth_errors">Zmylki awtentifikacije</string>
     <string name="settings_access_log">Přistupny protokol</string>
     <string name="settings_access_log_summary">Zaznamjenić, kotre systemowe słužby kóždy nałožk přez Tsuyu wužiwa, ženje wobsah. Podótkńće so nałožka, zo byšće je widźał.</string>
