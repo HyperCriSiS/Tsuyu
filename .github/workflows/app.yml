@@ -28,6 +28,7 @@ jobs:
       KEYSTORE: ${{ secrets.KEYSTORE }}
 
     outputs:
+      sha: ${{ steps.buildWithGradle.outputs.sha }}
       versionName: ${{ steps.buildWithGradle.outputs.versionName }}
       artifactName: ${{ steps.buildWithGradle.outputs.artifactName }}
 
@@ -109,6 +110,7 @@ jobs:
             mv "$FILE" "$RENAMED"
           fi
 
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
           echo "versionName=$VERSION" >> $GITHUB_OUTPUT
           echo "artifactName=$ARTIFACT_NAME" >> $GITHUB_OUTPUT
           echo "filePath=$RENAMED" >> $GITHUB_OUTPUT
@@ -136,7 +138,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          fetch-depth: 0
+          # Tag the commit the build job built, not the dispatch ref.
+          ref: ${{ needs.build.outputs.sha }}
 
       - name: Create Release Tag
         run: |
