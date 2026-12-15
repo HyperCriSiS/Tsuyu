@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">Jeda semua</string>
     <string name="home_apps_paused">Dijeda</string>
     <string name="home_apps_resume">Sambung semula</string>
+    <string name="home_apps_still_allowed">Masih dibenarkan: %1$s</string>
     <string name="apps_search_hint">Cari apl</string>
     <string name="apps_sort_name">Mengikut nama</string>
     <string name="apps_sort_allowed_first">Dibenarkan dahulu</string>

@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">બધું થોભાવો</string>
     <string name="home_apps_paused">થોભાવેલ</string>
     <string name="home_apps_resume">ફરી શરૂ કરો</string>
+    <string name="home_apps_still_allowed">હજુ પણ મંજૂર: %1$s</string>
     <string name="apps_search_hint">ઍપ શોધો</string>
     <string name="apps_sort_name">નામ પ્રમાણે</string>
     <string name="apps_sort_allowed_first">મંજૂર પહેલા</string>

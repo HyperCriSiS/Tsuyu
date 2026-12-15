@@ -241,15 +241,16 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         isManager = MANAGER_APPLICATION_ID.equals(requestPackageName);
 
-        clientRecord = clientManager.findClient(callingUid, callingPid);
-        if (clientRecord == null) {
-            synchronized (this) {
+        // Looked up under the lock too: two calls of one process must not both add a record.
+        synchronized (this) {
+            clientRecord = clientManager.findClient(callingUid, callingPid);
+            if (clientRecord == null) {
                 clientRecord = clientManager.addClient(callingUid, callingPid, application, requestPackageName, apiVersion);
             }
-            if (clientRecord == null) {
-                LOGGER.w("Add client failed");
-                return;
-            }
+        }
+        if (clientRecord == null) {
+            LOGGER.w("Add client failed");
+            return;
         }
 
         LOGGER.d("attachApplication: %s %d %d", requestPackageName, callingUid, callingPid);
@@ -275,7 +276,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             try {
                 Android17Compat.grantRuntimePermission(MANAGER_APPLICATION_ID,
                         WRITE_SECURE_SETTINGS, UserHandleCompat.getUserId(callingUid));
-            } catch (RemoteException e) {
+            } catch (Throwable e) {
                 LOGGER.w(e, "grant WRITE_SECURE_SETTINGS");
             }
         }
@@ -343,6 +344,34 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             mainHandler.post(timedGrantsCheck);
         }
 
+        if (!onetime && allowed && !configOnly) {
+            int userId = UserHandleCompat.getUserId(requestUid);
+            List<String> granted = new ArrayList<>();
+            try {
+                for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(requestUid)) {
+                    PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
+                    if (pi == null || pi.requestedPermissions == null || !ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
+                        continue;
+                    }
+                    Android17Compat.grantRuntimePermission(packageName, PERMISSION, userId);
+                    granted.add(packageName);
+                }
+            } catch (Throwable tr) {
+                // The next start drops a stored grant that has no runtime permission. So nothing is stored
+                // and only the requesting process is allowed, as for "Only this time". What was granted
+                // in this attempt goes back, so no runtime permission is left without a stored grant.
+                LOGGER.w(tr, "can't grant the runtime permission to uid %d, allowing this time only", requestUid);
+                onetime = true;
+                for (String packageName : granted) {
+                    try {
+                        Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    } catch (Throwable e) {
+                        LOGGER.w(e, "can't revoke the partial grant of %s", packageName);
+                    }
+                }
+            }
+        }
+
         List<ClientRecord> records = clientManager.findClients(requestUid);
         List<String> packages = new ArrayList<>();
         if (records.isEmpty()) {
@@ -369,23 +398,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             configManager.update(requestUid, packages, GrantSync.MASK, configOnly ? values | ServerConstants.FLAG_CONFIG_ONLY : values);
         }
 
-        if (!onetime && allowed && !configOnly) {
-            int userId = UserHandleCompat.getUserId(requestUid);
-
-            for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(requestUid)) {
-                PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
-                if (pi == null || pi.requestedPermissions == null || !ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
-                    continue;
-                }
-
-                int deviceId = 0;//Context.DEVICE_ID_DEFAULT
-                if (allowed) {
-                    Android17Compat.grantRuntimePermission(packageName, PERMISSION, userId);
-                } else {
-                    Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
-                }
-            }
-        }
     }
 
     /** Ends the timed grants that are over and runs again while there are any. */
@@ -473,7 +485,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 value &= ~ServerConstants.FLAG_CONFIG_ONLY;
             }
 
-            clientManager.timedGrants.remove(uid);
+            if (!allowed) {
+                clientManager.timedGrants.remove(uid);
+            }
 
             List<ClientRecord> records = clientManager.findClients(uid);
             for (ClientRecord record : records) {
@@ -498,12 +512,19 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 if (allowed) {
                     Android17Compat.grantRuntimePermission(packageName, PERMISSION, userId);
                 } else {
-                    Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    // A failed revoke must not stop the others nor leave the config saying allowed.
+                    try {
+                        Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    } catch (Throwable tr) {
+                        LOGGER.w(tr, "can't revoke the runtime permission of %s", packageName);
+                    }
                 }
             }
 
             if (allowed) {
-                // Only now: where adb may not grant the runtime permission, the grant above threw.
+                // Only now: where adb may not grant the runtime permission, the grant above threw, and a
+                // timed grant must keep its deadline then.
+                clientManager.timedGrants.remove(uid);
                 for (ClientRecord record : records) {
                     record.allowed = true;
                 }
@@ -853,14 +874,23 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         userIds.remove((Integer) 0);
         userIds.add(0);
         for (int userId : userIds) {
+            IContentProvider provider = null;
             try {
-                IContentProvider provider = ActivityManagerApis.getContentProviderExternal(name, userId, null, name);
+                provider = ActivityManagerApis.getContentProviderExternal(name, userId, null, name);
                 if (provider != null) {
                     IContentProviderUtils.callCompat(provider, null, name, ServerConstants.PROVIDER_METHOD_IDLE_STOP, null, extras);
-                    ActivityManagerApis.removeContentProviderExternal(name, null);
                 }
             } catch (Throwable tr) {
                 LOGGER.w(tr, "failed to tell the manager in user %d about the idle stop", userId);
+            } finally {
+                // Also after a failed call, or the reference stays for as long as the server runs.
+                if (provider != null) {
+                    try {
+                        ActivityManagerApis.removeContentProviderExternal(name, null);
+                    } catch (Throwable tr) {
+                        LOGGER.w(tr, "removeContentProviderExternal");
+                    }
+                }
             }
         }
     }

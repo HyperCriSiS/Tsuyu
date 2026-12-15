@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">সব বিরত রাখুন</string>
     <string name="home_apps_paused">বিরত আছে</string>
     <string name="home_apps_resume">আবার চালু করুন</string>
+    <string name="home_apps_still_allowed">এখনও অনুমোদিত: %1$s</string>
     <string name="apps_search_hint">অ্যাপ খুঁজুন</string>
     <string name="apps_sort_name">নাম অনুসারে</string>
     <string name="apps_sort_allowed_first">অনুমোদিত আগে</string>

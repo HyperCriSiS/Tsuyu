@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">모두 일시중지</string>
     <string name="home_apps_paused">일시중지됨</string>
     <string name="home_apps_resume">재개</string>
+    <string name="home_apps_still_allowed">아직 허용됨: %1$s</string>
     <string name="apps_search_hint">앱 검색</string>
     <string name="apps_sort_name">이름순</string>
     <string name="apps_sort_allowed_first">허용된 앱 먼저</string>

@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">השהיית הכול</string>
     <string name="home_apps_paused">מושהה</string>
     <string name="home_apps_resume">המשך</string>
+    <string name="home_apps_still_allowed">עדיין מורשות: %1$s</string>
     <string name="apps_search_hint">חיפוש אפליקציות</string>
     <string name="apps_sort_name">לפי שם</string>
     <string name="apps_sort_allowed_first">מורשות תחילה</string>

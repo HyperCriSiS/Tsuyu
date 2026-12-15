@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">Tümünü duraklat</string>
     <string name="home_apps_paused">Duraklatıldı</string>
     <string name="home_apps_resume">Devam ettir</string>
+    <string name="home_apps_still_allowed">Hâlâ izin verilenler: %1$s</string>
     <string name="apps_search_hint">Uygulamalarda ara</string>
     <string name="apps_sort_name">Ada göre</string>
     <string name="apps_sort_allowed_first">Önce izin verilenler</string>

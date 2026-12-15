@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">سب موقوف کریں</string>
     <string name="home_apps_paused">موقوف ہے</string>
     <string name="home_apps_resume">دوبارہ شروع کریں</string>
+    <string name="home_apps_still_allowed">اب بھی اجازت یافتہ: %1$s</string>
     <string name="apps_search_hint">ایپس تلاش کریں</string>
     <string name="apps_sort_name">نام کے لحاظ سے</string>
     <string name="apps_sort_allowed_first">اجازت یافتہ پہلے</string>

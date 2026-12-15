@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">Приостановить все</string>
     <string name="home_apps_paused">Приостановлено</string>
     <string name="home_apps_resume">Возобновить</string>
+    <string name="home_apps_still_allowed">Всё ещё разрешено: %1$s</string>
     <string name="apps_search_hint">Поиск приложений</string>
     <string name="apps_sort_name">По названию</string>
     <string name="apps_sort_allowed_first">Сначала разрешённые</string>

@@ -26,7 +26,8 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
     }
 
     override fun onClick(v: View) {
-        setAllEnabled(!areAllEnabled())
+        // What the switch shows decides, not a new read: turning off must never grant.
+        setAllEnabled(!switchWidget.isChecked)
         switchWidget.isChecked = areAllEnabled()
     }
 
@@ -47,14 +48,18 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
                 val pi = item
                 try {
                     if (enabled) {
-                        AuthorizationManager.grant(pi.packageName, pi.applicationInfo!!.uid)
+                        // A timed grant stays one.
+                        if (!AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid).on) {
+                            AuthorizationManager.grant(pi.packageName, pi.applicationInfo!!.uid)
+                        }
                     } else {
                         AuthorizationManager.revoke(pi.packageName, pi.applicationInfo!!.uid)
                     }
                 } catch (e: Exception) {}
             }
         }
-        adapter.notifyDataSetChanged()
+        // As a range with a payload: the activity then reads the grants it sorts by again.
+        adapter.notifyItemRangeChanged(0, items.size, Any())
     }
 
     private fun areAllEnabled(): Boolean {
@@ -66,7 +71,7 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
             if (item is PackageInfo) {
                 val pi = item
                 try {
-                    if (!AuthorizationManager.granted(pi.packageName, pi.applicationInfo!!.uid)) return false
+                    if (!AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid).on) return false
                 } catch (e: Exception) {
                     return false
                 }

@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">Wstrzymaj wszystkie</string>
     <string name="home_apps_paused">Wstrzymano</string>
     <string name="home_apps_resume">Wznów</string>
+    <string name="home_apps_still_allowed">Nadal dozwolone: %1$s</string>
     <string name="apps_search_hint">Szukaj aplikacji</string>
     <string name="apps_sort_name">Według nazwy</string>
     <string name="apps_sort_allowed_first">Najpierw dozwolone</string>

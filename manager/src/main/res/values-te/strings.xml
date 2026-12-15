@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">అన్నింటినీ పాజ్ చేయి</string>
     <string name="home_apps_paused">పాజ్ చేయబడింది</string>
     <string name="home_apps_resume">కొనసాగించు</string>
+    <string name="home_apps_still_allowed">ఇంకా అనుమతించినవి: %1$s</string>
     <string name="apps_search_hint">యాప్‌లను వెతకండి</string>
     <string name="apps_sort_name">పేరు ప్రకారం</string>
     <string name="apps_sort_allowed_first">అనుమతించినవి ముందు</string>

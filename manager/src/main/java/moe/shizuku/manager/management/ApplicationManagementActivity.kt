@@ -28,6 +28,9 @@ class ApplicationManagementActivity : AppBarActivity() {
     /** Built once per load: labels and grants cost a call each, typing only filters. */
     private var entries: List<Pair<PackageInfo, AppEntry>> = emptyList()
 
+    private fun isOn(pi: PackageInfo) =
+        runCatching { AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid).on }.getOrDefault(false)
+
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (ShizukuStateMachine.isDead() && !isFinishing)
             finish()
@@ -60,7 +63,7 @@ class ApplicationManagementActivity : AppBarActivity() {
                     entries = it.data!!.map { pi ->
                         val ai = pi.applicationInfo!!
                         pi to AppEntry(pi.packageName, ai.loadLabel(packageManager).toString(),
-                            runCatching { AuthorizationManager.granted(pi.packageName, ai.uid) }.getOrDefault(false))
+                            isOn(pi))
                     }
                     showApps()
                 }
@@ -85,6 +88,13 @@ class ApplicationManagementActivity : AppBarActivity() {
         adapter.registerAdapterDataObserver(object : AdapterDataObserver() {
             override fun onItemRangeChanged(positionStart: Int, itemCount: Int, payload: Any?) {
                 viewModel.load(true)
+                // The rows read their grant themselves. Sorting and filtering use the entries, so these
+                // follow, or "Allowed first" keeps the old order until the next load.
+                if (payload == null) return
+                val changed = adapter.getItems<Any>().subList(positionStart, positionStart + itemCount)
+                entries = entries.map { (pi, app) ->
+                    pi to if (changed.any { it === pi }) app.copy(granted = isOn(pi)) else app
+                }
             }
         })
 

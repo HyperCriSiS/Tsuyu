@@ -340,6 +340,7 @@
     <string name="home_apps_pause_all">ყველას შეჩერება</string>
     <string name="home_apps_paused">შეჩერებულია</string>
     <string name="home_apps_resume">გაგრძელება</string>
+    <string name="home_apps_still_allowed">ჯერ კიდევ დაშვებულია: %1$s</string>
     <string name="apps_search_hint">აპების ძიება</string>
     <string name="apps_sort_name">სახელით</string>
     <string name="apps_sort_allowed_first">ჯერ დაშვებული</string>

@@ -185,7 +185,7 @@ internal class DiscoveryState(private val discover: () -> Unit, private val stop
             try {
                 discover()
             } catch (e: Exception) {
-                Log.w(AdbMdns.TAG, "Failed to start discovery", e)
+                Log.w("AdbMdns", "Failed to start discovery", e)
                 state = State.IDLE
                 wanted = false
             }
@@ -194,7 +194,7 @@ internal class DiscoveryState(private val discover: () -> Unit, private val stop
             try {
                 stopDiscovery()
             } catch (e: Exception) {
-                Log.w(AdbMdns.TAG, "Failed to stop discovery", e)
+                Log.w("AdbMdns", "Failed to stop discovery", e)
                 state = State.IDLE
             }
         }
