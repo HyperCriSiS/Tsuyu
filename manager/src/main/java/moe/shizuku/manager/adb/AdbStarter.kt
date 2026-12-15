@@ -22,13 +22,14 @@ import moe.shizuku.manager.utils.TrustedWifi
 
 object AdbStarter {
     // prepareOnly: switch adbd to the TCP port and stop there, without starting the server.
-    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null, prepareOnly: Boolean = false) {
+    // Returns the number of the start for ShizukuStateMachine.startEnded, null with prepareOnly.
+    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null, prepareOnly: Boolean = false): Int? {
         suspend fun AdbClient.runCommand(cmd: String) {
             command(cmd) { log?.invoke(String(it)) }
         }
 
+        val start = if (prepareOnly) null else ShizukuStateMachine.startBegins()
         try {
-            if (!prepareOnly) ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
             log?.invoke("Starting with wireless adb...\n")
         
             withContext(Dispatchers.IO) {
@@ -66,10 +67,14 @@ object AdbStarter {
                     client.runCommand("shell:${Starter.internalCommand}")
                 }
             }
+        } catch (e: CancellationException) {
+            start?.let { ShizukuStateMachine.startEnded(it) }
+            throw e
         } finally {
             if (!ShizukuSettings.getKeepWirelessDebugging() || !TrustedWifi.mayEnable(context))
                 SettingsHelper.putGlobal(context, "adb_wifi_enabled", 0)
         }
+        return start
     }
 
     suspend fun stopTcp(context: Context, port: Int) {

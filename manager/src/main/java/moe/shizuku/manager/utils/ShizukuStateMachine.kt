@@ -10,6 +10,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlinx.coroutines.channels.awaitClose
@@ -90,6 +91,20 @@ object ShizukuStateMachine {
     fun set(newState: State) {
         if (newState == State.STARTING) stopStartUntil = 0
         transition { newState }
+    }
+
+    private val starts = AtomicInteger()
+
+    /** A start begins. Returns its number for [startEnded]. */
+    fun startBegins(): Int {
+        val start = starts.incrementAndGet()
+        set(State.STARTING)
+        return start
+    }
+
+    /** A start ended without its binder: gives STARTING back, unless a newer start owns the state by now. */
+    fun startEnded(start: Int) {
+        if (starts.get() == start && get() == State.STARTING) update()
     }
 
     fun currentBoot(): Int = Settings.Global.getInt(appContext.contentResolver, Settings.Global.BOOT_COUNT, -1)

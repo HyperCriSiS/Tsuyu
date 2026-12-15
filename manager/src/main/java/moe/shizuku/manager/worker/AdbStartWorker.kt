@@ -64,6 +64,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
     override suspend fun doWork(): Result {
         val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
+        var start: Int? = null
         try {
             BootLog.add(BootLog.Event.ATTEMPT, (runAttemptCount + 1).toString())
             updateNotification(
@@ -204,7 +205,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }.first()
             
             BootLog.add(BootLog.Event.PORT_FOUND, port.toString())
-            AdbStarter.startAdb(applicationContext, port, prepareOnly = prepareOnly)
+            start = AdbStarter.startAdb(applicationContext, port, prepareOnly = prepareOnly)
             if (prepareOnly) {
                 // The server stays down. Later starts find the open port and need no Wi-Fi.
                 if (!isPortListening(ShizukuSettings.getTcpPort(), waitMs = 5_000)) {
@@ -231,6 +232,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }
             if (state == WorkerState.AWAITING_WIFI) BootLog.add(BootLog.Event.WAITING_WIFI)
             updateNotification(applicationContext, state, prepareOnly)
+            // Canceled while waiting for the binder: nothing else would end STARTING.
+            start?.let { ShizukuStateMachine.startEnded(it) }
 
             throw e
         } catch (e: Exception) {
