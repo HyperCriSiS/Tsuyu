@@ -34,7 +34,8 @@ android.applicationVariants.all { variant ->
     variant.outputs.all {
         def outDir = new File(rootDir, "out")
         def mappingPath = new File(outDir, "mapping").absolutePath
-        def dexPath = "${rootProject.rootDir.path}/manager/src/main/assets"
+        // One directory per variant, so a combined debug and release build cannot mix them up.
+        def dexPath = "${rootProject.rootDir.path}/manager/build/generated/rish/${variant.name}"
         variant.assembleProvider.get().doLast {
             if (variant.getBuildType().isMinifyEnabled()) {
                 copy {

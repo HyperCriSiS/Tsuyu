@@ -43,6 +43,11 @@ android {
             proguardFiles = ["proguard-rules.pro"]
         }
     }
+    sourceSets {
+        // rish_shizuku.dex, written by the matching :shell variant.
+        debug.assets.srcDirs += "build/generated/rish/debug"
+        release.assets.srcDirs += "build/generated/rish/release"
+    }
     externalNativeBuild {
         cmake {
             path = file("src/main/jni/CMakeLists.txt")
