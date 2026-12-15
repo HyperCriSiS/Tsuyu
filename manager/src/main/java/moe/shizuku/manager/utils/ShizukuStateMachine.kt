@@ -25,7 +25,17 @@ private val appContext = ShizukuApplication.appContext
 
 object ShizukuStateMachine {
 
-    enum class State { STARTING, RUNNING, STOPPING, STOPPED, CRASHED }
+    enum class State {
+        STARTING, RUNNING, STOPPING, STOPPED, CRASHED;
+
+        /** The state after the server died. [idle]: it said before that it exits because nothing used it. */
+        internal fun afterDeath(idle: Boolean): State = when (this) {
+            // Not through STOPPING: USB debugging stays on, so that a later start needs no computer.
+            RUNNING -> if (idle) STOPPED else CRASHED
+            STOPPING -> STOPPED
+            else -> this
+        }
+    }
 
     const val ACTION_STATE_CHANGED = "moe.shizuku.privileged.api.STATE_CHANGED"
 
@@ -48,7 +58,8 @@ object ShizukuStateMachine {
 
     fun get(): State = state.get()
 
-    private fun transition(transform: (State) -> State) {
+    // transform may run more than once, so it must not do anything else. Returns the state from before.
+    private fun transition(transform: (State) -> State): State {
         val oldState = state.getAndUpdate(transform)
         val newState = transform(oldState)
         // For automation apps: "running", "stopped" or "crashed", and nothing else.
@@ -67,9 +78,12 @@ object ShizukuStateMachine {
             listeners.forEach { it(newState) }
             Log.d("ShizukuStateMachine", newState.toString())
         }
+        return oldState
     }
 
-    fun set(newState: State) = transition { newState }
+    fun set(newState: State) {
+        transition { newState }
+    }
 
     fun currentBoot(): Int = Settings.Global.getInt(appContext.contentResolver, Settings.Global.BOOT_COUNT, -1)
 
@@ -119,23 +133,16 @@ object ShizukuStateMachine {
         val idle = isIdleStop()
         // As after a stop by the user: the watchdog must not bring the server back.
         if (idle) ShizukuSettings.setServerExpectedBoot(-1)
-        transition {
-            when (it) {
-                // Not through STOPPING: USB debugging stays on, so that a later start needs no computer.
-                State.RUNNING -> if (idle) State.STOPPED else State.CRASHED
-                State.STOPPING -> {
-                    try {
-                        val permissionGranted = appContext.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
-                        val shouldDisableUsbDebugging = permissionGranted && ShizukuSettings.getAutoDisableUsbDebugging()
-                        if (shouldDisableUsbDebugging) {
-                            Settings.Global.putInt(appContext.contentResolver, Settings.Global.ADB_ENABLED, 0)
-                        }
-                    } catch (e: Exception) {
-                        Log.w("ShizukuStateMachine", "Failed to disable USB debugging", e)
-                    }
-                    State.STOPPED
+        // Once, and only for the stop that ended here.
+        if (transition { it.afterDeath(idle) } == State.STOPPING) {
+            try {
+                val permissionGranted = appContext.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
+                val shouldDisableUsbDebugging = permissionGranted && ShizukuSettings.getAutoDisableUsbDebugging()
+                if (shouldDisableUsbDebugging) {
+                    Settings.Global.putInt(appContext.contentResolver, Settings.Global.ADB_ENABLED, 0)
                 }
-                else -> it
+            } catch (e: Exception) {
+                Log.w("ShizukuStateMachine", "Failed to disable USB debugging", e)
             }
         }
         idleStopAt = 0
