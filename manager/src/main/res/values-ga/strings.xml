@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Cuir gach ceann ar sos</string>
     <string name="home_apps_paused">Ar sos</string>
     <string name="home_apps_resume">Lean ar aghaidh</string>
+    <string name="home_apps_still_allowed">Ceadaithe fós: %1$s</string>
     <string name="apps_search_hint">Cuardaigh aipeanna</string>
     <string name="apps_sort_name">De réir ainm</string>
     <string name="apps_sort_allowed_first">Ceadaithe ar dtús</string>

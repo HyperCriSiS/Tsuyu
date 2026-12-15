@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">ਸਭ ਰੋਕੋ</string>
     <string name="home_apps_paused">ਰੋਕਿਆ ਹੋਇਆ</string>
     <string name="home_apps_resume">ਮੁੜ ਚਾਲੂ ਕਰੋ</string>
+    <string name="home_apps_still_allowed">ਹਾਲੇ ਵੀ ਇਜਾਜ਼ਤ ਹੈ: %1$s</string>
     <string name="apps_search_hint">ਐਪਾਂ ਖੋਜੋ</string>
     <string name="apps_sort_name">ਨਾਮ ਅਨੁਸਾਰ</string>
     <string name="apps_sort_allowed_first">ਇਜਾਜ਼ਤ ਵਾਲੀਆਂ ਪਹਿਲਾਂ</string>

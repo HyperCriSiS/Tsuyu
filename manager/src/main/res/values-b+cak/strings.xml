@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Taq\'ata\' ronojel</string>
     <string name="home_apps_paused">Q\'aton</string>
     <string name="home_apps_resume">Titikïr chik</string>
+    <string name="home_apps_still_allowed">K\'a k\'o na b\'ey chike: %1$s</string>
     <string name="apps_search_hint">Tikanöx app</string>
     <string name="apps_sort_name">Chi rub\'i\'</string>
     <string name="apps_sort_allowed_first">Nab\'ey ri k\'o b\'ey chike</string>

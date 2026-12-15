@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Alle pausieren</string>
     <string name="home_apps_paused">Pausiert</string>
     <string name="home_apps_resume">Fortsetzen</string>
+    <string name="home_apps_still_allowed">Weiterhin freigegeben: %1$s</string>
     <string name="apps_search_hint">Apps durchsuchen</string>
     <string name="apps_sort_name">Nach Name</string>
     <string name="apps_sort_allowed_first">Freigegebene zuerst</string>

@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Întrerupe toate</string>
     <string name="home_apps_paused">Întrerupt</string>
     <string name="home_apps_resume">Reia</string>
+    <string name="home_apps_still_allowed">Încă permise: %1$s</string>
     <string name="apps_search_hint">Caută aplicații</string>
     <string name="apps_sort_name">După nume</string>
     <string name="apps_sort_allowed_first">Întâi cele permise</string>

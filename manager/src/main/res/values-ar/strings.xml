@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">إيقاف الكل مؤقتًا</string>
     <string name="home_apps_paused">متوقف مؤقتًا</string>
     <string name="home_apps_resume">استئناف</string>
+    <string name="home_apps_still_allowed">ما زال مسموحًا: %1$s</string>
     <string name="apps_search_hint">البحث في التطبيقات</string>
     <string name="apps_sort_name">حسب الاسم</string>
     <string name="apps_sort_allowed_first">المسموح أولاً</string>

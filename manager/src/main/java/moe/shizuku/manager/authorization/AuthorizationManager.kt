@@ -71,16 +71,29 @@ object AuthorizationManager {
         }
     }
 
-    /** The user chose "Don't ask again": requests of the UID are denied without a dialog. */
-    fun denied(uid: Int): Boolean {
-        return !Shizuku.isPreV11() && (Shizuku.getFlagsForUid(uid, MASK_PERMISSION) and FLAG_DENIED) == FLAG_DENIED
+    /**
+     * The decision for a UID from one read of its flags, as a list shows it. A tap acts on what is shown
+     * and not on a new read: a timed grant may have run out since, and "off" must never grant.
+     */
+    class GrantState(flags: Int, now: Long = System.currentTimeMillis()) {
+        val granted = flags and FLAG_ALLOWED != 0
+        /** The user chose "Don't ask again": requests of the UID are denied without a dialog. */
+        val denied = flags and FLAG_DENIED != 0
+
+        /** When a timed grant ends as wall clock time, 0 without one. */
+        val timedUntil = if (granted || flags and ServerConstants.FLAG_TIMED == 0) 0
+        else now + (flags ushr ServerConstants.TIMED_SECONDS_SHIFT) * 1000L
+
+        /** Allowed for good or for a limited time. */
+        val on get() = granted || timedUntil > 0
     }
 
-    /** Milliseconds a timed grant of the UID still lasts, 0 if it has none. */
-    fun timedRemaining(uid: Int): Long {
-        if (Shizuku.isPreV11()) return 0
-        val flags = Shizuku.getFlagsForUid(uid, ServerConstants.FLAG_TIMED)
-        return if (flags and ServerConstants.FLAG_TIMED == 0) 0 else (flags ushr ServerConstants.TIMED_SECONDS_SHIFT) * 1000L
+    fun state(packageName: String, uid: Int): GrantState {
+        return if (Shizuku.isPreV11()) {
+            GrantState(if (granted(packageName, uid)) FLAG_ALLOWED else 0)
+        } else {
+            GrantState(Shizuku.getFlagsForUid(uid, MASK_PERMISSION or ServerConstants.FLAG_TIMED))
+        }
     }
 
     /** [configOnly]: "Allow anyway" where adb may not grant the runtime permission; the server stores the grant only. */

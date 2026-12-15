@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Vendos të gjitha në pauzë</string>
     <string name="home_apps_paused">Në pauzë</string>
     <string name="home_apps_resume">Vazhdo</string>
+    <string name="home_apps_still_allowed">Ende të lejuara: %1$s</string>
     <string name="apps_search_hint">Kërko aplikacione</string>
     <string name="apps_sort_name">Sipas emrit</string>
     <string name="apps_sort_allowed_first">Të lejuarat së pari</string>

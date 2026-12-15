@@ -411,6 +411,7 @@
     <string name="home_apps_pause_all">Pause all</string>
     <string name="home_apps_paused">Paused</string>
     <string name="home_apps_resume">Resume</string>
+    <string name="home_apps_still_allowed">Still allowed: %1$s</string>
     <string name="apps_search_hint">Search apps</string>
     <string name="apps_sort_name">By name</string>
     <string name="apps_sort_allowed_first">Allowed first</string>

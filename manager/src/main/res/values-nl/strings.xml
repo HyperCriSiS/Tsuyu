@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Alles pauzeren</string>
     <string name="home_apps_paused">Gepauzeerd</string>
     <string name="home_apps_resume">Hervatten</string>
+    <string name="home_apps_still_allowed">Nog steeds toegestaan: %1$s</string>
     <string name="apps_search_hint">Apps zoeken</string>
     <string name="apps_sort_name">Op naam</string>
     <string name="apps_sort_allowed_first">Toegestane eerst</string>

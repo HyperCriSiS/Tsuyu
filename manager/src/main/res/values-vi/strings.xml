@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Tạm dừng tất cả</string>
     <string name="home_apps_paused">Đã tạm dừng</string>
     <string name="home_apps_resume">Tiếp tục</string>
+    <string name="home_apps_still_allowed">Vẫn được cho phép: %1$s</string>
     <string name="apps_search_hint">Tìm ứng dụng</string>
     <string name="apps_sort_name">Theo tên</string>
     <string name="apps_sort_allowed_first">Đã cho phép trước</string>

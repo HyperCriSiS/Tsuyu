@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Pausa alla</string>
     <string name="home_apps_paused">Pausad</string>
     <string name="home_apps_resume">Återuppta</string>
+    <string name="home_apps_still_allowed">Fortfarande tillåtna: %1$s</string>
     <string name="apps_search_hint">Sök appar</string>
     <string name="apps_sort_name">Efter namn</string>
     <string name="apps_sort_allowed_first">Tillåtna först</string>
