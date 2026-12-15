@@ -51,10 +51,11 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@android:id/button1"
-        style="@style/CardButton"
+        style="@style/SecondaryButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/home_automation_button_view_intents"
+        app:iconPadding="12dp"
         app:icon="@drawable/ic_code_24dp" />
 
 </LinearLayout>
