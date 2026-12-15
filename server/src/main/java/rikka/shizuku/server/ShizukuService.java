@@ -241,15 +241,16 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         isManager = MANAGER_APPLICATION_ID.equals(requestPackageName);
 
-        clientRecord = clientManager.findClient(callingUid, callingPid);
-        if (clientRecord == null) {
-            synchronized (this) {
+        // Looked up under the lock too: two calls of one process must not both add a record.
+        synchronized (this) {
+            clientRecord = clientManager.findClient(callingUid, callingPid);
+            if (clientRecord == null) {
                 clientRecord = clientManager.addClient(callingUid, callingPid, application, requestPackageName, apiVersion);
             }
-            if (clientRecord == null) {
-                LOGGER.w("Add client failed");
-                return;
-            }
+        }
+        if (clientRecord == null) {
+            LOGGER.w("Add client failed");
+            return;
         }
 
         LOGGER.d("attachApplication: %s %d %d", requestPackageName, callingUid, callingPid);
