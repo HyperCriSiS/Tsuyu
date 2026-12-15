@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
+    <!-- The settings live in device-protected storage. The automation token is kept in another file and stays on the device. -->
     <cloud-backup>
         <include
-            domain="sharedpref"
+            domain="device_sharedpref"
             path="settings.xml" />
     </cloud-backup>
     <device-transfer>
         <include
-            domain="sharedpref"
+            domain="device_sharedpref"
             path="settings.xml" />
     </device-transfer>
 </data-extraction-rules>
