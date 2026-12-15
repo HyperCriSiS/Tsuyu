@@ -39,8 +39,6 @@ import rikka.shizuku.server.ktx.HandlerKt;
 
 public class ShizukuConfigManager extends ConfigManager {
 
-    private static final Gson GSON_IN = new GsonBuilder()
-            .create();
     private static final Gson GSON_OUT = new GsonBuilder()
             .setVersion(ShizukuConfig.LATEST_VERSION)
             .create();
@@ -59,11 +57,9 @@ public class ShizukuConfigManager extends ConfigManager {
             return new ShizukuConfig();
         }
 
-        ShizukuConfig config = null;
+        ShizukuConfig config;
         try {
-            config = GSON_IN.fromJson(new InputStreamReader(stream), ShizukuConfig.class);
-        } catch (Throwable tr) {
-            LOGGER.w(tr, "load config");
+            config = ShizukuConfig.parse(new InputStreamReader(stream));
         } finally {
             try {
                 stream.close();
@@ -72,7 +68,15 @@ public class ShizukuConfigManager extends ConfigManager {
             }
         }
         if (config != null) return config;
-        return new ShizukuConfig();
+
+        // No first start: an empty config of version 0 would adopt every runtime permission as a grant and
+        // forget the stored denials. So the apps ask again. The file is kept for a look, and the empty
+        // config is written at once, since without a file the next start would adopt after all.
+        File broken = new File(FILE.getPath() + ".broken");
+        LOGGER.w("damaged config, starting empty; kept as %s: %s", broken, FILE.renameTo(broken));
+        config = new ShizukuConfig(new ArrayList<>());
+        write(GSON_OUT.toJson(config));
+        return config;
     }
 
     public static void write(String json) {
@@ -404,6 +408,10 @@ public class ShizukuConfigManager extends ConfigManager {
         } else {
             int newValue = (entry.flags & ~mask) | (mask & values);
             if (newValue == entry.flags) {
+                // A second package of a shared UID comes with the flags the first one stored.
+                if (entry.addPackages(packages)) {
+                    scheduleWriteLocked();
+                }
                 return;
             }
             entry.flags = newValue;
@@ -418,14 +426,7 @@ public class ShizukuConfigManager extends ConfigManager {
                 entry.lastUsed = System.currentTimeMillis();
             }
         }
-        if (packages != null) {
-            for (String packageName : packages) {
-                if (entry.packages.contains(packageName)) {
-                    continue;
-                }
-                entry.packages.add(packageName);
-            }
-        }
+        entry.addPackages(packages);
         if (GrantSync.permissionChanged(oldFlags, entry.flags)) {
             // The runtime permission changes right away. If the server ended before a delayed write, the
             // next start would find a runtime permission without a stored grant and revoke it.
