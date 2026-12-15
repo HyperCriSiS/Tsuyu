@@ -7,6 +7,7 @@ import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.util.Log;
 
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 import rikka.hidden.compat.PackageManagerApis;
@@ -116,6 +117,7 @@ public class Android17Compat {
         }
     }
 
+    /** Throws when the answer is unknown: a failed read is no denial and must not cost a stored grant. */
     public static int checkPermission(String permissionName, int uid) {
         try {
             return PermissionManagerApis.checkPermission(permissionName, uid);
@@ -138,11 +140,11 @@ public class Android17Compat {
                     return (int) sCheckPermissionUidMethod.invoke(pm, permissionName, uid);
                 }
             } catch (Throwable ex) {
-                Log.e(TAG, "Android 17 fallback for checkPermission(String, int) failed", ex);
+                throw unchecked(ex);
             }
-            return android.content.pm.PackageManager.PERMISSION_DENIED;
+            throw new IllegalStateException("no checkPermission(String, int)");
         } catch (RemoteException e) {
-            return android.content.pm.PackageManager.PERMISSION_DENIED;
+            throw unchecked(e);
         }
     }
 
@@ -159,11 +161,12 @@ public class Android17Compat {
                         }
                     }
                 }
-                if (sGrantRuntimePermissionMethod != null) {
-                    invokeMethod(pm, sGrantRuntimePermissionMethod, packageName, permissionName, userId);
+                if (sGrantRuntimePermissionMethod == null) {
+                    throw new IllegalStateException("no grantRuntimePermission");
                 }
+                invokeMethod(pm, sGrantRuntimePermissionMethod, packageName, permissionName, userId);
             } catch (Throwable ex) {
-                Log.e(TAG, "Android 17 fallback for grantRuntimePermission failed", ex);
+                throw unchecked(ex);
             }
         }
     }
@@ -181,18 +184,30 @@ public class Android17Compat {
                         }
                     }
                 }
-                if (sRevokeRuntimePermissionMethod != null) {
-                    Class<?>[] paramTypes = sRevokeRuntimePermissionMethod.getParameterTypes();
-                    if (paramTypes.length == 5 && paramTypes[4] == String.class) {
-                        sRevokeRuntimePermissionMethod.invoke(pm, packageName, permissionName, DEVICE_ID_DEFAULT, userId, "shizuku");
-                    } else {
-                        invokeMethod(pm, sRevokeRuntimePermissionMethod, packageName, permissionName, userId);
-                    }
+                if (sRevokeRuntimePermissionMethod == null) {
+                    throw new IllegalStateException("no revokeRuntimePermission");
+                }
+                Class<?>[] paramTypes = sRevokeRuntimePermissionMethod.getParameterTypes();
+                if (paramTypes.length == 5 && paramTypes[4] == String.class) {
+                    sRevokeRuntimePermissionMethod.invoke(pm, packageName, permissionName, DEVICE_ID_DEFAULT, userId, "shizuku");
+                } else {
+                    invokeMethod(pm, sRevokeRuntimePermissionMethod, packageName, permissionName, userId);
                 }
             } catch (Throwable ex) {
-                Log.e(TAG, "Android 17 fallback for revokeRuntimePermission failed", ex);
+                throw unchecked(ex);
             }
         }
+    }
+
+    /**
+     * A failed fallback call as the exception the direct call would throw, so the caller never takes it for
+     * success. A SecurityException stays one: the manager offers "Allow anyway" for it.
+     */
+    static RuntimeException unchecked(Throwable tr) {
+        if (tr instanceof InvocationTargetException && tr.getCause() != null) {
+            tr = tr.getCause();
+        }
+        return tr instanceof RuntimeException ? (RuntimeException) tr : new IllegalStateException(tr);
     }
 
     private static Method findMethod(Object obj, String name, Class<?>... prefixTypes) {

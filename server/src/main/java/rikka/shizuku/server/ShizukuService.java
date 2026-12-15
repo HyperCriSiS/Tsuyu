@@ -275,7 +275,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             try {
                 Android17Compat.grantRuntimePermission(MANAGER_APPLICATION_ID,
                         WRITE_SECURE_SETTINGS, UserHandleCompat.getUserId(callingUid));
-            } catch (RemoteException e) {
+            } catch (Throwable e) {
                 LOGGER.w(e, "grant WRITE_SECURE_SETTINGS");
             }
         }
@@ -343,6 +343,24 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             mainHandler.post(timedGrantsCheck);
         }
 
+        if (!onetime && allowed && !configOnly) {
+            int userId = UserHandleCompat.getUserId(requestUid);
+            try {
+                for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(requestUid)) {
+                    PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
+                    if (pi == null || pi.requestedPermissions == null || !ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
+                        continue;
+                    }
+                    Android17Compat.grantRuntimePermission(packageName, PERMISSION, userId);
+                }
+            } catch (Throwable tr) {
+                // The next start drops a stored grant that has no runtime permission. So nothing is stored
+                // and only the requesting process is allowed, as for "Only this time".
+                LOGGER.w(tr, "can't grant the runtime permission to uid %d, allowing this time only", requestUid);
+                onetime = true;
+            }
+        }
+
         List<ClientRecord> records = clientManager.findClients(requestUid);
         List<String> packages = new ArrayList<>();
         if (records.isEmpty()) {
@@ -369,23 +387,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             configManager.update(requestUid, packages, GrantSync.MASK, configOnly ? values | ServerConstants.FLAG_CONFIG_ONLY : values);
         }
 
-        if (!onetime && allowed && !configOnly) {
-            int userId = UserHandleCompat.getUserId(requestUid);
-
-            for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(requestUid)) {
-                PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
-                if (pi == null || pi.requestedPermissions == null || !ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
-                    continue;
-                }
-
-                int deviceId = 0;//Context.DEVICE_ID_DEFAULT
-                if (allowed) {
-                    Android17Compat.grantRuntimePermission(packageName, PERMISSION, userId);
-                } else {
-                    Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
-                }
-            }
-        }
     }
 
     /** Ends the timed grants that are over and runs again while there are any. */
