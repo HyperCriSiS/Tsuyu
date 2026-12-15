@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
@@ -26,7 +27,6 @@ import moe.shizuku.manager.utils.ApkUtils.*
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
-import java.security.MessageDigest
 
 object UpdateHelper {
     private val app = ShizukuApplication.application
@@ -59,6 +59,10 @@ object UpdateHelper {
                 if (beta) "-beta" else ""
 
         companion object {
+            /** Null when either side is unknown, so "no answer" is never taken for "up to date". */
+            fun isNewer(latest: Version?, current: Version?): Boolean? =
+                if (latest == null || current == null) null else latest > current
+
             fun parse(tag: String): Version? {
                 val regex = Regex("""(\d+)\.(\d+)\.(\d+)(?:\.r(\d+))?(-beta)?""")
                 val match = regex.find(tag) ?: return null
@@ -98,17 +102,14 @@ object UpdateHelper {
     private lateinit var latestRelease: Release
 
     suspend fun checkAndInstallUpdates() {
-        if (isUpdateAvailable()) {
-            update()
-        } else {
-            Toast
-                .makeText(
-                    appContext,
-                    appContext.getString(R.string.update_latest_installed),
-                    Toast.LENGTH_SHORT,
-                ).show()
+        when (checkForUpdate()) {
+            true -> update()
+            false -> toast(R.string.update_latest_installed)
+            null -> toast(R.string.update_check_failed)
         }
     }
+
+    private fun toast(text: Int) = Toast.makeText(appContext, text, Toast.LENGTH_SHORT).show()
 
     fun isCheckForUpdatesEnabled(): Boolean = ShizukuSettings.getUpdateMode() != ShizukuSettings.UpdateMode.OFF
 
@@ -120,20 +121,19 @@ object UpdateHelper {
         return if (isUpdateAvailable()) latestRelease.version > lastPromptedVersion else false
     }
 
-    suspend fun isUpdateAvailable(quiet: Boolean = false): Boolean {
+    /** Null when the check gave no answer: GitHub was not reachable or lists no release to compare with. */
+    private suspend fun checkForUpdate(): Boolean? =
         try {
-            val latest = fetchLatestRelease()?.version ?: return false
-            val current = Version.parse(getVersionName()) ?: return false
-            return latest > current
+            Version.isNewer(fetchLatestRelease()?.version, Version.parse(getVersionName()))
         } catch (e: Exception) {
-            if (!quiet) Toast
-                .makeText(
-                    appContext,
-                    appContext.getString(R.string.update_check_failed),
-                    Toast.LENGTH_SHORT,
-                ).show()
-            return false
+            if (e is CancellationException) throw e
+            null
         }
+
+    suspend fun isUpdateAvailable(quiet: Boolean = false): Boolean {
+        val available = checkForUpdate()
+        if (available == null && !quiet) toast(R.string.update_check_failed)
+        return available == true
     }
 
     const val EXTRA_UPDATE = "update"
@@ -165,18 +165,22 @@ object UpdateHelper {
     // Returns false when the install failed or needs the user. On success Android replaces
     // this process, so the call usually never returns.
     private suspend fun installQuietly(): Boolean {
-        val apk = try { downloadApk() } catch (e: Exception) {
-            ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
-            return false
-        }
-        return withTimeoutOrNull(120_000) {
-            suspendCancellableCoroutine { cont ->
-                appContext.installPackage(apk, onUserAction = { if (cont.isActive) cont.resume(false) }) { ok, msg ->
-                    if (!ok) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, msg.orEmpty())
-                    if (cont.isActive) cont.resume(ok)
+        // Any failure returns false, so the caller still posts the notification for this version.
+        return try {
+            val apk = downloadApk()
+            withTimeoutOrNull(120_000) {
+                suspendCancellableCoroutine { cont ->
+                    appContext.installPackage(apk, onUserAction = { if (cont.isActive) cont.resume(false) }) { ok, msg ->
+                        if (!ok) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, msg.orEmpty())
+                        if (cont.isActive) cont.resume(ok)
+                    }
                 }
-            }
-        } ?: false
+            } ?: false
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
+            false
+        }
     }
 
     private fun notifyUpdate(version: String) {
@@ -188,7 +192,8 @@ object UpdateHelper {
         val intent = Intent(appContext, MainActivity::class.java)
             .putExtra(EXTRA_UPDATE, true)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        val pi = PendingIntent.getActivity(appContext, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        // A request code of its own: with the shared 0, another notification's intent would replace the extra.
+        val pi = PendingIntent.getActivity(appContext, NOTIFICATION_ID, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val notification = NotificationCompat.Builder(appContext, CHANNEL)
             .setSmallIcon(R.drawable.ic_system_icon)
             .setContentTitle(appContext.getString(R.string.notification_update_title, version))
@@ -199,11 +204,12 @@ object UpdateHelper {
         runCatching { nm.notify(NOTIFICATION_ID, notification) }
     }
 
-    private suspend fun downloadApk(): File {
-        val apk = latestRelease.download()
-        val apkPackageName = appContext.packageManager.getPackageArchiveInfo(apk.path, 0)?.packageName
-        return if (app.packageName == apkPackageName) apk else apk.changePackageName(app.packageName)
-    }
+    private suspend fun downloadApk(): File =
+        withContext(Dispatchers.IO) {
+            val apk = latestRelease.download()
+            val apkPackageName = appContext.packageManager.getPackageArchiveInfo(apk.path, 0)?.packageName
+            if (app.packageName == apkPackageName) apk else apk.changePackageName(app.packageName)
+        }
 
     fun updateLastPromptedVersion() = ShizukuSettings.setLastPromptedVersion(latestRelease.version.toString())
 
@@ -232,30 +238,26 @@ object UpdateHelper {
             return
         }
 
-        Toast
-            .makeText(
-                appContext,
-                appContext.getString(R.string.update_downloading),
-                Toast.LENGTH_SHORT,
-            ).show()
+        toast(R.string.update_downloading)
 
         val apk = try {
             downloadApk()
         } catch (e: Exception) {
-            Toast
-                .makeText(
-                    appContext,
-                    appContext.getString(R.string.update_download_failed),
-                    Toast.LENGTH_SHORT,
-                ).show()
+            if (e is CancellationException) throw e
+            toast(R.string.update_download_failed)
             return
         }
 
-        appContext.installPackage(apk) { isSuccess, _ ->
-            val toastMsg =
-                if (isSuccess) appContext.getString(R.string.update_success)
-                else appContext.getString(R.string.update_failed)
-            Toast.makeText(appContext, toastMsg, Toast.LENGTH_SHORT).show()
+        // Staging copies the whole APK into the installer session, so it stays off the main thread.
+        try {
+            withContext(Dispatchers.IO) {
+                appContext.installPackage(apk) { isSuccess, _ ->
+                    toast(if (isSuccess) R.string.update_success else R.string.update_failed)
+                }
+            }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            toast(R.string.update_failed)
         }
     }
 
@@ -296,24 +298,21 @@ object UpdateHelper {
     private suspend fun Release.download(): File =
         withContext(Dispatchers.IO) {
             val request = Request.Builder().url(url).build()
-            val response = client.newCall(request).execute()
 
             val apkFile = File(appContext.cacheDir, filename)
-            apkFile.outputStream().use { out ->
-                response.body?.byteStream()?.copyTo(out)
+            client.newCall(request).execute().use { response ->
+                apkFile.outputStream().use { out ->
+                    response.body?.byteStream()?.copyTo(out)
+                }
             }
 
-            val downloadedDigest = "sha256:" + apkFile.sha256()
-            if (downloadedDigest != digest)
+            val downloadedDigest = "sha256:" + apkFile.inputStream().use { it.sha256() }
+            if (downloadedDigest != digest) {
+                apkFile.delete()
                 throw SecurityException("Digest of downloaded file does not match the one reported by GitHub")
+            }
 
             apkFile
         }
-
-    fun File.sha256(): String {
-        val bytes = readBytes()
-        val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
-        return digest.joinToString("") { "%02x".format(it) }
-    }
 
 }
