@@ -199,6 +199,11 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     } else awaitingAuth = true
                     timeoutJob?.cancel()
                     adbMdns.stop()
+                    // Android asks whether to allow the network. Without an answer nothing else ends the wait.
+                    if (awaitingAuth) timeoutJob = launch {
+                        delay(AUTH_TIMEOUT_MS)
+                        close(TimeoutException("Timed out waiting for wireless debugging to be allowed"))
+                    }
                 }
 
                 val observer = object : ContentObserver(null) {
@@ -361,6 +366,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         private const val KEY_FORCE = "force"
         private const val BINDER_WAIT_MS = 2_000L
         private const val MAX_WADB_TOGGLES = 2
+        private const val AUTH_TIMEOUT_MS = 120_000L
         private const val TRUSTED_WIFI_RECHECK_MINUTES = 15L
         const val CHANNEL_ID = "AdbStartWorker"
         const val NOTIFICATION_ID = 1448
