@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">已關閉</string>
     <string name="home_status_stopped_summary">使用 Tsuyu 的應用程式只有在它執行時才能運作。</string>
     <string name="home_status_boot_started">開機時已自動啟動，%1$s</string>
+    <string name="home_status_started_update">更新後已重新啟動，%1$s</string>
+    <string name="home_status_started_watchdog">已由 Watchdog 重新啟動，%1$s</string>
+    <string name="home_status_started_app">開啟 %1$s 時已啟動，%2$s</string>
+    <string name="home_status_started_unresponsive">因 Tsuyu 停止回應已重新啟動，%1$s</string>
     <string name="home_method_wireless">透過無線偵錯</string>
     <string name="home_method_root">透過 root</string>
     <string name="home_method_computer">透過電腦</string>

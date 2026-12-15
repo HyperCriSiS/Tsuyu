@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">ਬੰਦ</string>
     <string name="home_status_stopped_summary">Tsuyu ਵਰਤਣ ਵਾਲੀਆਂ ਐਪਾਂ ਸਿਰਫ਼ ਉਦੋਂ ਹੀ ਕੰਮ ਕਰਦੀਆਂ ਹਨ ਜਦੋਂ ਇਹ ਚੱਲ ਰਿਹਾ ਹੋਵੇ।</string>
     <string name="home_status_boot_started">ਬੂਟ ਹੋਣ ਉੱਤੇ ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਹੋਇਆ, %1$s</string>
+    <string name="home_status_started_update">ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਸ਼ੁਰੂ ਹੋਇਆ, %1$s</string>
+    <string name="home_status_started_watchdog">Watchdog ਵੱਲੋਂ ਮੁੜ-ਸ਼ੁਰੂ ਕੀਤਾ ਗਿਆ, %1$s</string>
+    <string name="home_status_started_app">%1$s ਖੁੱਲ੍ਹਣ ਉੱਤੇ ਸ਼ੁਰੂ ਹੋਇਆ, %2$s</string>
+    <string name="home_status_started_unresponsive">Tsuyu ਦੇ ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰਨ ਕਰਕੇ ਮੁੜ-ਸ਼ੁਰੂ ਹੋਇਆ, %1$s</string>
     <string name="home_method_wireless">ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਰਾਹੀਂ</string>
     <string name="home_method_root">root ਰਾਹੀਂ</string>
     <string name="home_method_computer">ਕੰਪਿਊਟਰ ਰਾਹੀਂ</string>

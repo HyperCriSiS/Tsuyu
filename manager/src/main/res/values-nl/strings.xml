@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Uit</string>
     <string name="home_status_stopped_summary">Apps die Tsuyu gebruiken, werken alleen zolang het actief is.</string>
     <string name="home_status_boot_started">Automatisch gestart bij opstarten, %1$s</string>
+    <string name="home_status_started_update">Opnieuw gestart na een update, %1$s</string>
+    <string name="home_status_started_watchdog">Opnieuw gestart door Watchdog, %1$s</string>
+    <string name="home_status_started_app">Gestart toen %1$s werd geopend, %2$s</string>
+    <string name="home_status_started_unresponsive">Opnieuw gestart omdat Tsuyu niet meer reageerde, %1$s</string>
     <string name="home_method_wireless">via draadloze foutopsporing</string>
     <string name="home_method_root">via root</string>
     <string name="home_method_computer">via een computer</string>

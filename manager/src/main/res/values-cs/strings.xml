@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Vypnuto</string>
     <string name="home_status_stopped_summary">Aplikace využívající Tsuyu fungují, jen dokud běží.</string>
     <string name="home_status_boot_started">Automaticky spuštěn při startu systému, %1$s</string>
+    <string name="home_status_started_update">Restartován po aktualizaci, %1$s</string>
+    <string name="home_status_started_watchdog">Restartován službou Watchdog, %1$s</string>
+    <string name="home_status_started_app">Spuštěn při otevření aplikace %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Restartován, protože Tsuyu přestal odpovídat, %1$s</string>
     <string name="home_method_wireless">pomocí bezdrátového ladění</string>
     <string name="home_method_root">pomocí rootu</string>
     <string name="home_method_computer">z počítače</string>

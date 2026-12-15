@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">ปิด</string>
     <string name="home_status_stopped_summary">แอปที่ใช้ Tsuyu จะทำงานได้เฉพาะเมื่อ Tsuyu ทำงานอยู่</string>
     <string name="home_status_boot_started">เริ่มอัตโนมัติเมื่อเปิดเครื่อง, %1$s</string>
+    <string name="home_status_started_update">เริ่มใหม่หลังการอัปเดต, %1$s</string>
+    <string name="home_status_started_watchdog">เริ่มใหม่โดย Watchdog, %1$s</string>
+    <string name="home_status_started_app">เริ่มเมื่อเปิด %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">เริ่มใหม่เพราะ Tsuyu หยุดตอบสนอง, %1$s</string>
     <string name="home_method_wireless">ผ่านการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย</string>
     <string name="home_method_root">ผ่าน root</string>
     <string name="home_method_computer">ผ่านคอมพิวเตอร์</string>

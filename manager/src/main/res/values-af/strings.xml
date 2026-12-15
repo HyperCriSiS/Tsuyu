@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Af</string>
     <string name="home_status_stopped_summary">Programme wat Tsuyu gebruik, werk net terwyl dit loop.</string>
     <string name="home_status_boot_started">Outomaties by selflaai begin, %1$s</string>
+    <string name="home_status_started_update">Ná \'n opdatering herbegin, %1$s</string>
+    <string name="home_status_started_watchdog">Deur Watchdog herbegin, %1$s</string>
+    <string name="home_status_started_app">Begin toe %1$s oopgemaak is, %2$s</string>
+    <string name="home_status_started_unresponsive">Herbegin omdat Tsuyu opgehou reageer het, %1$s</string>
     <string name="home_method_wireless">via draadlose ontfouting</string>
     <string name="home_method_root">via root</string>
     <string name="home_method_computer">via \'n rekenaar</string>

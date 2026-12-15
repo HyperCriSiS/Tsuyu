@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Insa</string>
     <string name="home_status_stopped_summary">Isnasen i yesseqdacen Tsuyu ddan kan ma iteddu Tsuyu.</string>
     <string name="home_status_boot_started">Yebda s wudem awurman deg uselkem, %1$s</string>
+    <string name="home_status_started_update">Yules asekker deffir uleqqem, %1$s</string>
+    <string name="home_status_started_watchdog">Yules asekker s Watchdog, %1$s</string>
+    <string name="home_status_started_app">Yebda mi yettwaldi %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Yules asekker acku Tsuyu yeḥbes tiririt, %1$s</string>
     <string name="home_method_wireless">s usefsad war ttawil</string>
     <string name="home_method_root">s root</string>
     <string name="home_method_computer">seg uselkim</string>

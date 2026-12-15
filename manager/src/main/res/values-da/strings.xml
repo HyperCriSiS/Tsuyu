@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Fra</string>
     <string name="home_status_stopped_summary">Apps, der bruger Tsuyu, virker kun, mens den kører.</string>
     <string name="home_status_boot_started">Startet automatisk ved opstart, %1$s</string>
+    <string name="home_status_started_update">Genstartet efter en opdatering, %1$s</string>
+    <string name="home_status_started_watchdog">Genstartet af Watchdog, %1$s</string>
+    <string name="home_status_started_app">Startet, da %1$s blev åbnet, %2$s</string>
+    <string name="home_status_started_unresponsive">Genstartet, fordi Tsuyu holdt op med at svare, %1$s</string>
     <string name="home_method_wireless">via trådløs fejlretning</string>
     <string name="home_method_root">via root</string>
     <string name="home_method_computer">via en computer</string>

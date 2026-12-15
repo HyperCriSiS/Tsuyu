@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">כבוי</string>
     <string name="home_status_stopped_summary">אפליקציות שמשתמשות ב-Tsuyu פועלות רק כל עוד הוא פועל.</string>
     <string name="home_status_boot_started">הופעל אוטומטית באתחול, %1$s</string>
+    <string name="home_status_started_update">הופעל מחדש לאחר עדכון, %1$s</string>
+    <string name="home_status_started_watchdog">הופעל מחדש על ידי Watchdog, %1$s</string>
+    <string name="home_status_started_app">הופעל כש־%1$s נפתחה, %2$s</string>
+    <string name="home_status_started_unresponsive">הופעל מחדש כי Tsuyu הפסיק להגיב, %1$s</string>
     <string name="home_method_wireless">באמצעות ניפוי באגים אלחוטי</string>
     <string name="home_method_root">באמצעות root</string>
     <string name="home_method_computer">באמצעות מחשב</string>

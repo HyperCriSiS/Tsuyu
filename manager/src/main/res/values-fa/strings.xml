@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">خاموش</string>
     <string name="home_status_stopped_summary">برنامه‌هایی که از Tsuyu استفاده می‌کنند فقط تا زمانی که اجرا شود کار می‌کنند.</string>
     <string name="home_status_boot_started">هنگام راه‌اندازی به‌طور خودکار شروع شد، %1$s</string>
+    <string name="home_status_started_update">پس از به‌روزرسانی دوباره راه‌اندازی شد، %1$s</string>
+    <string name="home_status_started_watchdog">توسط Watchdog دوباره راه‌اندازی شد، %1$s</string>
+    <string name="home_status_started_app">هنگام باز شدن %1$s شروع شد، %2$s</string>
+    <string name="home_status_started_unresponsive">چون Tsuyu دیگر پاسخ نمی‌داد دوباره راه‌اندازی شد، %1$s</string>
     <string name="home_method_wireless">با اشکال‌زدایی بی‌سیم</string>
     <string name="home_method_root">با root</string>
     <string name="home_method_computer">از طریق رایانه</string>

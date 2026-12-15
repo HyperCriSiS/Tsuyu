@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Izklopljena</string>
     <string name="home_status_stopped_summary">Aplikacije, ki uporabljajo Tsuyu, delujejo samo, dokler ta deluje.</string>
     <string name="home_status_boot_started">Samodejno zagnana ob zagonu naprave, %1$s</string>
+    <string name="home_status_started_update">Znova zagnana po posodobitvi, %1$s</string>
+    <string name="home_status_started_watchdog">Znova zagnana s storitvijo Watchdog, %1$s</string>
+    <string name="home_status_started_app">Zagnana ob odprtju aplikacije %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Znova zagnana, ker se je Tsuyu nehala odzivati, %1$s</string>
     <string name="home_method_wireless">prek brezžičnega odpravljanja napak</string>
     <string name="home_method_root">prek root</string>
     <string name="home_method_computer">z računalnika</string>

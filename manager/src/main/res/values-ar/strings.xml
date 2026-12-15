@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">متوقف</string>
     <string name="home_status_stopped_summary">لا تعمل التطبيقات التي تستخدم Tsuyu إلا أثناء تشغيله.</string>
     <string name="home_status_boot_started">تم التشغيل تلقائيًا عند بدء النظام، %1$s</string>
+    <string name="home_status_started_update">تمت إعادة التشغيل بعد التحديث، %1$s</string>
+    <string name="home_status_started_watchdog">تمت إعادة التشغيل بواسطة Watchdog، %1$s</string>
+    <string name="home_status_started_app">تم التشغيل عند فتح %1$s، %2$s</string>
+    <string name="home_status_started_unresponsive">تمت إعادة التشغيل لأن Tsuyu توقف عن الاستجابة، %1$s</string>
     <string name="home_method_wireless">عبر التصحيح اللاسلكي</string>
     <string name="home_method_root">عبر root</string>
     <string name="home_method_computer">عبر جهاز كمبيوتر</string>

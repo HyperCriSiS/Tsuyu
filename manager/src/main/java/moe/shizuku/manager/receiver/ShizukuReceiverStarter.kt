@@ -25,6 +25,7 @@ import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.utils.UserHandleCompat
 import moe.shizuku.manager.worker.AdbStartWorker
 
@@ -55,8 +56,13 @@ object ShizukuReceiverStarter {
     }
 
     // prepareOnly: open the TCP port and leave the server down. Root has no port to prepare and starts as usual.
-    fun start(context: Context, forceStart: Boolean = false, prepareOnly: Boolean = false) {
+    // reason: why an automatic start happens, null for a start by the user.
+    fun start(
+        context: Context, forceStart: Boolean = false, prepareOnly: Boolean = false,
+        reason: StartReason.Reason? = null, detail: String = ""
+    ) {
         if ((UserHandleCompat.myUserId() > 0 || ShizukuStateMachine.isRunning()) && !forceStart) return
+        StartReason.onStart(reason, detail)
 
         if (ShizukuSettings.getLastLaunchMode() == LaunchMethod.ROOT) {
             rootStart(context)

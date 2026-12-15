@@ -355,7 +355,11 @@
     <string name="home_status_badge_on">Active</string>
     <string name="home_status_badge_off">Off</string>
     <string name="home_status_stopped_summary">Apps that use Tsuyu work only while it runs.</string>
-    <string name="home_status_boot_started">Started automatically at boot, %1$s</string>
+    <string name="home_status_boot_started">Started on boot, %1$s</string>
+    <string name="home_status_started_update">Restarted after an update, %1$s</string>
+    <string name="home_status_started_watchdog">Restarted by the watchdog, %1$s</string>
+    <string name="home_status_started_app">Started when %1$s opened, %2$s</string>
+    <string name="home_status_started_unresponsive">Restarted because Tsuyu stopped responding, %1$s</string>
     <string name="home_method_wireless">via Wireless debugging</string>
     <string name="home_method_root">via root</string>
     <string name="home_method_computer">via a computer</string>

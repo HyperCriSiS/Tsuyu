@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Выкл.</string>
     <string name="home_status_stopped_summary">Приложения, которые используют Tsuyu, работают только пока он запущен.</string>
     <string name="home_status_boot_started">Запущен автоматически при загрузке, %1$s</string>
+    <string name="home_status_started_update">Перезапущен после обновления, %1$s</string>
+    <string name="home_status_started_watchdog">Перезапущен Watchdog, %1$s</string>
+    <string name="home_status_started_app">Запущен при открытии %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Перезапущен, так как Tsuyu перестал отвечать, %1$s</string>
     <string name="home_method_wireless">через отладку по Wi-Fi</string>
     <string name="home_method_root">через root</string>
     <string name="home_method_computer">с компьютера</string>

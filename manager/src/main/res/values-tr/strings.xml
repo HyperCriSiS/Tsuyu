@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Kapalı</string>
     <string name="home_status_stopped_summary">Tsuyu kullanan uygulamalar yalnızca o çalışırken işe yarar.</string>
     <string name="home_status_boot_started">Açılışta otomatik başlatıldı, %1$s</string>
+    <string name="home_status_started_update">Güncellemeden sonra yeniden başlatıldı, %1$s</string>
+    <string name="home_status_started_watchdog">Watchdog tarafından yeniden başlatıldı, %1$s</string>
+    <string name="home_status_started_app">%1$s açılınca başlatıldı, %2$s</string>
+    <string name="home_status_started_unresponsive">Tsuyu yanıt vermeyi bıraktığı için yeniden başlatıldı, %1$s</string>
     <string name="home_method_wireless">Kablosuz hata ayıklama ile</string>
     <string name="home_method_root">root ile</string>
     <string name="home_method_computer">bir bilgisayarla</string>

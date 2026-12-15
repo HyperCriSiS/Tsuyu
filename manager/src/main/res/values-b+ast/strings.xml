@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Desactiváu</string>
     <string name="home_status_stopped_summary">Les aplicaciones que usen Tsuyu namás funcionen mentanto s\'executa.</string>
     <string name="home_status_boot_started">Aniciáu automáticamente al arrancar, %1$s</string>
+    <string name="home_status_started_update">Reaniciáu tres un anovamientu, %1$s</string>
+    <string name="home_status_started_watchdog">Reaniciáu por Watchdog, %1$s</string>
+    <string name="home_status_started_app">Aniciáu al abrir %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Reaniciáu porque Tsuyu dexó de responder, %1$s</string>
     <string name="home_method_wireless">per depuración inalámbrica</string>
     <string name="home_method_root">per root</string>
     <string name="home_method_computer">per un ordenador</string>

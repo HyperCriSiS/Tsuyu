@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Út</string>
     <string name="home_status_stopped_summary">Apps dy\'t Tsuyu brûke, wurkje allinnich as it rint.</string>
     <string name="home_status_boot_started">Automatysk start by opstarten, %1$s</string>
+    <string name="home_status_started_update">Nei in update opnij start, %1$s</string>
+    <string name="home_status_started_watchdog">Troch Watchdog opnij start, %1$s</string>
+    <string name="home_status_started_app">Start doe\'t %1$s iepene waard, %2$s</string>
+    <string name="home_status_started_unresponsive">Opnij start omdat Tsuyu net mear reagearre, %1$s</string>
     <string name="home_method_wireless">fia draadloze debugging</string>
     <string name="home_method_root">fia root</string>
     <string name="home_method_computer">fia in kompjûter</string>

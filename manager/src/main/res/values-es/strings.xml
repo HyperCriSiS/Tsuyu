@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Inactivo</string>
     <string name="home_status_stopped_summary">Las apps que usan Tsuyu solo funcionan mientras se ejecuta.</string>
     <string name="home_status_boot_started">Iniciado automáticamente al arrancar, %1$s</string>
+    <string name="home_status_started_update">Reiniciado tras una actualización, %1$s</string>
+    <string name="home_status_started_watchdog">Reiniciado por Watchdog, %1$s</string>
+    <string name="home_status_started_app">Iniciado al abrir %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Reiniciado porque Tsuyu dejó de responder, %1$s</string>
     <string name="home_method_wireless">con la depuración inalámbrica</string>
     <string name="home_method_root">con root</string>
     <string name="home_method_computer">desde un ordenador</string>

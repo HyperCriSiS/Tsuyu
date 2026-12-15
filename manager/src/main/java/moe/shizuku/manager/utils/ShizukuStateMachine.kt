@@ -52,6 +52,7 @@ object ShizukuStateMachine {
         if(oldState != newState) {
             if (newState == State.RUNNING) {
                 ShizukuSettings.setServerExpectedBoot(currentBoot())
+                StartReason.onRunning()
                 // The server forgets the timeout when it stops. A fresh one has none, like the setting when off.
                 if (ShizukuSettings.getIdleStop() > 0) sendIdleTimeout()
                 idleStopAt = 0

@@ -8,6 +8,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.BootLog
+import moe.shizuku.manager.utils.StartReason
 
 class BootCompleteReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -15,7 +16,7 @@ class BootCompleteReceiver : BroadcastReceiver() {
 
         ActivityLog.onBoot()
         if (ShizukuSettings.getStartOnBoot(context)) BootLog.startBoot()
-        ShizukuReceiverStarter.start(context, prepareOnly = ShizukuSettings.getBootPrepareOnly())
+        ShizukuReceiverStarter.start(context, prepareOnly = ShizukuSettings.getBootPrepareOnly(), reason = StartReason.Reason.BOOT)
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
     }
 }

@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">გამორთულია</string>
     <string name="home_status_stopped_summary">აპები, რომლებიც Tsuyu-ს იყენებენ, მხოლოდ მისი გაშვებისას მუშაობენ.</string>
     <string name="home_status_boot_started">ავტომატურად გაეშვა ჩატვირთვისას, %1$s</string>
+    <string name="home_status_started_update">გადაიტვირთა განახლების შემდეგ, %1$s</string>
+    <string name="home_status_started_watchdog">გადაიტვირთა Watchdog-ის მიერ, %1$s</string>
+    <string name="home_status_started_app">გაეშვა %1$s-ის გახსნისას, %2$s</string>
+    <string name="home_status_started_unresponsive">გადაიტვირთა, რადგან Tsuyu აღარ პასუხობდა, %1$s</string>
     <string name="home_method_wireless">უსადენო გამართვით</string>
     <string name="home_method_root">root-ით</string>
     <string name="home_method_computer">კომპიუტერიდან</string>

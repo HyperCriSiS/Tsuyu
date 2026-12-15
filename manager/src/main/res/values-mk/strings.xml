@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Исклучено</string>
     <string name="home_status_stopped_summary">Апликациите што го користат Tsuyu работат само додека тој работи.</string>
     <string name="home_status_boot_started">Автоматски стартувано при вклучување, %1$s</string>
+    <string name="home_status_started_update">Рестартирано по ажурирање, %1$s</string>
+    <string name="home_status_started_watchdog">Рестартирано од Watchdog, %1$s</string>
+    <string name="home_status_started_app">Стартувано кога се отвори %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Рестартирано бидејќи Tsuyu престана да одговара, %1$s</string>
     <string name="home_method_wireless">преку безжично отстранување грешки</string>
     <string name="home_method_root">преку root</string>
     <string name="home_method_computer">преку компјутер</string>

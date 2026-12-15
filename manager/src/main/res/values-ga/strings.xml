@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">As</string>
     <string name="home_status_stopped_summary">Ní oibríonn aipeanna a úsáideann Tsuyu ach nuair atá sé ag rith.</string>
     <string name="home_status_boot_started">Tosaithe go huathoibríoch ag an tosú, %1$s</string>
+    <string name="home_status_started_update">Atosaithe tar éis nuashonraithe, %1$s</string>
+    <string name="home_status_started_watchdog">Atosaithe ag Watchdog, %1$s</string>
+    <string name="home_status_started_app">Tosaithe nuair a osclaíodh %1$s, %2$s</string>
+    <string name="home_status_started_unresponsive">Atosaithe toisc gur stop Tsuyu de bheith ag freagairt, %1$s</string>
     <string name="home_method_wireless">trí dhífhabhtú gan sreang</string>
     <string name="home_method_root">trí root</string>
     <string name="home_method_computer">trí ríomhaire</string>

@@ -290,6 +290,10 @@
     <string name="home_status_badge_off">Av</string>
     <string name="home_status_stopped_summary">Appar som brukar Tsuyu fungerer berre medan han køyrer.</string>
     <string name="home_status_boot_started">Starta automatisk ved oppstart, %1$s</string>
+    <string name="home_status_started_update">Starta på nytt etter ei oppdatering, %1$s</string>
+    <string name="home_status_started_watchdog">Starta på nytt av Watchdog, %1$s</string>
+    <string name="home_status_started_app">Starta då %1$s vart opna, %2$s</string>
+    <string name="home_status_started_unresponsive">Starta på nytt fordi Tsuyu slutta å svare, %1$s</string>
     <string name="home_method_wireless">via trådlaus feilsøking</string>
     <string name="home_method_root">via root</string>
     <string name="home_method_computer">via ein datamaskin</string>
