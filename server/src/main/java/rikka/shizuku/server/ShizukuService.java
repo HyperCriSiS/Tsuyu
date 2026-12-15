@@ -473,7 +473,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 value &= ~ServerConstants.FLAG_CONFIG_ONLY;
             }
 
-            clientManager.timedGrants.remove(uid);
+            if (!allowed) {
+                clientManager.timedGrants.remove(uid);
+            }
 
             List<ClientRecord> records = clientManager.findClients(uid);
             for (ClientRecord record : records) {
@@ -503,7 +505,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             }
 
             if (allowed) {
-                // Only now: where adb may not grant the runtime permission, the grant above threw.
+                // Only now: where adb may not grant the runtime permission, the grant above threw, and a
+                // timed grant must keep its deadline then.
+                clientManager.timedGrants.remove(uid);
                 for (ClientRecord record : records) {
                     record.allowed = true;
                 }
