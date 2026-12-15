@@ -1,9 +1,12 @@
 package rikka.shizuku.server;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
+import com.google.gson.Gson;
 import com.google.gson.annotations.SerializedName;
 
+import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,6 +24,18 @@ public class ShizukuConfig {
     /** When the file was last written, as wall clock time: about when the server last ran. 0 in older files. */
     @SerializedName("lastSeen")
     public long lastSeen;
+
+    /**
+     * False while the file exists but could not be read or parsed. Then the start neither adopts nor
+     * revokes, and nothing is written until an explicit change, so a transient error costs no grant.
+     */
+    transient boolean loaded = true;
+
+    static ShizukuConfig notLoaded() {
+        ShizukuConfig config = new ShizukuConfig(new ArrayList<>());
+        config.loaded = false;
+        return config;
+    }
 
     public static class PackageEntry extends ConfigPackageEntry {
 
@@ -47,6 +62,20 @@ public class ShizukuConfig {
             this.packages = new ArrayList<>();
         }
 
+        /** Adds the packages the entry does not list yet. Returns whether there was one. */
+        boolean addPackages(@Nullable List<String> names) {
+            boolean added = false;
+            if (names != null) {
+                for (String name : names) {
+                    if (!packages.contains(name)) {
+                        packages.add(name);
+                        added = true;
+                    }
+                }
+            }
+            return added;
+        }
+
         @Override
         public boolean isAllowed() {
             return (flags & ConfigManager.FLAG_ALLOWED) != 0;
@@ -59,6 +88,16 @@ public class ShizukuConfig {
     }
 
     public ShizukuConfig() {
+    }
+
+    /** Reads a stored config. Null if it is damaged or empty, which is not the same as no file. */
+    @Nullable
+    static ShizukuConfig parse(Reader reader) {
+        try {
+            return new Gson().fromJson(reader, ShizukuConfig.class);
+        } catch (Throwable tr) {
+            return null;
+        }
     }
 
     public ShizukuConfig(@NonNull List<PackageEntry> packages) {

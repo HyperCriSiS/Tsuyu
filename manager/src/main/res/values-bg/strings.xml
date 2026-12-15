@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Пауза на всички</string>
     <string name="home_apps_paused">На пауза</string>
     <string name="home_apps_resume">Възобновяване</string>
+    <string name="home_apps_still_allowed">Все още разрешени: %1$s</string>
     <string name="apps_search_hint">Търсене на приложения</string>
     <string name="apps_sort_name">По име</string>
     <string name="apps_sort_allowed_first">Първо разрешените</string>

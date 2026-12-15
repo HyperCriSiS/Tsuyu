@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Pozastavit vše</string>
     <string name="home_apps_paused">Pozastaveno</string>
     <string name="home_apps_resume">Obnovit</string>
+    <string name="home_apps_still_allowed">Stále povoleno: %1$s</string>
     <string name="apps_search_hint">Hledat aplikace</string>
     <string name="apps_sort_name">Podle názvu</string>
     <string name="apps_sort_allowed_first">Nejdřív povolené</string>

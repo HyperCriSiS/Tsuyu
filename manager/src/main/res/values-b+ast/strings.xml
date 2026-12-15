@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Posar too</string>
     <string name="home_apps_paused">En posa</string>
     <string name="home_apps_resume">Siguir</string>
+    <string name="home_apps_still_allowed">Tovía permitíes: %1$s</string>
     <string name="apps_search_hint">Buscar aplicaciones</string>
     <string name="apps_sort_name">Por nome</string>
     <string name="apps_sort_allowed_first">Permitíes primero</string>

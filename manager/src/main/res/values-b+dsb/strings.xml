@@ -338,6 +338,7 @@
     <string name="home_apps_pause_all">Wšykne pawzěrowaś</string>
     <string name="home_apps_paused">Pawzěrowane</string>
     <string name="home_apps_resume">Pókšacowaś</string>
+    <string name="home_apps_still_allowed">Hyšći dowólone: %1$s</string>
     <string name="apps_search_hint">Aplikacije pytaś</string>
     <string name="apps_sort_name">Pó mjenju</string>
     <string name="apps_sort_allowed_first">Dowólone nejpjerwjej</string>

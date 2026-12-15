@@ -15,10 +15,11 @@ import android.text.method.LinkMovementMethod
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import moe.shizuku.manager.app.AppAlertDialogBuilder
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeout
-import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -50,6 +51,13 @@ internal fun sanitizeLabel(label: CharSequence): String {
     return clean.take(cut).trimEnd() + "\u2026"
 }
 
+/**
+ * Whether the answer of canAuthenticate means that there is no screen lock to confirm with. Anything else,
+ * also an error that passes, still goes to the prompt, which then fails without granting.
+ */
+internal fun noScreenLock(status: Int) =
+    status == BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED || status == BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE
+
 class RequestPermissionActivity : AppActivity() {
 
     private lateinit var dialog: Dialog
@@ -57,17 +65,20 @@ class RequestPermissionActivity : AppActivity() {
     // Set while the "adb permissions are limited" dialog waits: the request must not stay unanswered.
     private var pendingDeny: (() -> Unit)? = null
 
-    private fun setResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false) {
+    /** @return false if the answer did not reach the server */
+    private fun setResult(requestUid: Int, requestPid: Int, requestCode: Int, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false): Boolean {
         pendingDeny = null
         val data = Bundle()
         data.putBoolean(REQUEST_PERMISSION_REPLY_ALLOWED, allowed)
         data.putBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME, onetime)
         if (expiresIn > 0) data.putLong(REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS, expiresIn)
         if (configOnly) data.putBoolean(REQUEST_PERMISSION_REPLY_CONFIG_ONLY, true)
-        try {
+        return try {
             Shizuku.dispatchPermissionConfirmationResult(requestUid, requestPid, requestCode, data)
+            true
         } catch (e: Throwable) {
             LOGGER.e("dispatchPermissionConfirmationResult")
+            false
         }
     }
 
@@ -110,25 +121,11 @@ class RequestPermissionActivity : AppActivity() {
         return false
     }
 
-    private fun waitForBinder(): Boolean {
-        return runBlocking {
-            try { 
-                withTimeout(5000) {
-                    ShizukuStateMachine.asFlow().first { it == ShizukuStateMachine.State.RUNNING }
-                }
-                true
-            } catch (e: TimeoutCancellationException) {
-                LOGGER.e(e, "Binder not received in 5s")
-                false
-            }
-        }
-    }
-
-    /** Runs [onConfirmed] once the user has passed the screen lock, or at once if that is off or not set up. */
+    /** Runs [onConfirmed] once the user has passed the screen lock, or at once if that is off or there is none. */
     private fun confirmWithScreenLock(label: String, onConfirmed: () -> Unit) {
         val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !ShizukuSettings.getConfirmGrants() ||
-            getSystemService(BiometricManager::class.java).canAuthenticate(authenticators) != BiometricManager.BIOMETRIC_SUCCESS
+            noScreenLock(getSystemService(BiometricManager::class.java).canAuthenticate(authenticators))
         ) {
             onConfirmed()
             return
@@ -140,17 +137,31 @@ class RequestPermissionActivity : AppActivity() {
             .build()
             .authenticate(CancellationSignal(), mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onConfirmed()
+
+                // The dialog stays, so say why nothing happened. Android brings the text.
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    if (errorCode != BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) {
+                        Toast.makeText(this@RequestPermissionActivity, errString, Toast.LENGTH_LONG).show()
+                    }
+                }
             })
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (!waitForBinder()) {
-            finish()
-            return
+        // Not blocking: the binder this waits for is delivered on the main thread.
+        lifecycleScope.launch {
+            if (withTimeoutOrNull(5000) { ShizukuStateMachine.asFlow().first { it == ShizukuStateMachine.State.RUNNING } } == null) {
+                LOGGER.e("Binder not received in 5s")
+                finish()
+            } else {
+                onBinderReceived()
+            }
         }
+    }
 
+    private fun onBinderReceived() {
         val uid = intent.getIntExtra("uid", -1)
         val pid = intent.getIntExtra("pid", -1)
         val requestCode = intent.getIntExtra("requestCode", -1)
@@ -183,39 +194,38 @@ class RequestPermissionActivity : AppActivity() {
 
     /** [configOnly]: "Allow all the time" is stored without the runtime permission. The limited grants never use it. */
     private fun showRequest(uid: Int, pid: Int, requestCode: Int, label: String, configOnly: Boolean) {
+        // The log gets the answer only if it reached the server: a dead service has granted nothing.
+        fun answer(event: ActivityLog.Event, detail: String, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false) {
+            if (setResult(uid, pid, requestCode, allowed, onetime, expiresIn, configOnly)) {
+                ActivityLog.add(event, detail)
+            } else {
+                Toast.makeText(this, getString(R.string.home_status_service_not_running, getString(R.string.service_name)), Toast.LENGTH_LONG).show()
+            }
+            dialog.dismiss()
+        }
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
             button1.setOnClickListener {
                 confirmWithScreenLock(label) {
-                    setResult(uid, pid, requestCode, allowed = true, onetime = false, configOnly = configOnly)
-                    ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, label)
-                    dialog.dismiss()
+                    answer(ActivityLog.Event.REQUEST_ALLOWED, label, allowed = true, onetime = false, configOnly = configOnly)
                 }
             }
             // The log names the kind of a limited grant with the text of its button.
             buttonOneHour.setOnClickListener {
                 confirmWithScreenLock(label) {
-                    setResult(uid, pid, requestCode, allowed = true, onetime = true, expiresIn = ONE_HOUR_MS)
-                    ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneHour.text})")
-                    dialog.dismiss()
+                    answer(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneHour.text})", allowed = true, onetime = true, expiresIn = ONE_HOUR_MS)
                 }
             }
             buttonOneTime.setOnClickListener {
                 confirmWithScreenLock(label) {
-                    setResult(uid, pid, requestCode, allowed = true, onetime = true)
-                    ActivityLog.add(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneTime.text})")
-                    dialog.dismiss()
+                    answer(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneTime.text})", allowed = true, onetime = true)
                 }
             }
             button3.setOnClickListener {
-                setResult(uid, pid, requestCode, allowed = false, onetime = true)
-                ActivityLog.add(ActivityLog.Event.REQUEST_DENIED, label)
-                dialog.dismiss()
+                answer(ActivityLog.Event.REQUEST_DENIED, label, allowed = false, onetime = true)
             }
             // Not one-time: the server stores the denial and answers later requests without a dialog.
             buttonDenyAlways.setOnClickListener {
-                setResult(uid, pid, requestCode, allowed = false, onetime = false)
-                ActivityLog.add(ActivityLog.Event.REQUEST_DENIED, "$label (${buttonDenyAlways.text})")
-                dialog.dismiss()
+                answer(ActivityLog.Event.REQUEST_DENIED, "$label (${buttonDenyAlways.text})", allowed = false, onetime = false)
             }
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
                     TextUtils.htmlEncode(BidiFormatter.getInstance().unicodeWrap(label)), getString(R.string.permission_group_description)))

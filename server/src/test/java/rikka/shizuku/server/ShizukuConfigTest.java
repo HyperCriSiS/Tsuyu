@@ -1,0 +1,58 @@
+package rikka.shizuku.server;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import com.google.gson.Gson;
+
+import org.junit.Test;
+
+import java.io.StringReader;
+import java.util.Arrays;
+import java.util.Collections;
+
+public class ShizukuConfigTest {
+
+    private static ShizukuConfig parse(String json) {
+        return ShizukuConfig.parse(new StringReader(json));
+    }
+
+    @Test
+    public void damagedOrEmptyFileIsNoConfig() {
+        assertNull(parse(""));
+        assertNull(parse("{\"version\":3,\"packages\":[{\"uid\":10123,\"fl"));
+        assertNull(parse("not json"));
+    }
+
+    @Test
+    public void unreadConfigIsMarkedAndNeverWritten() {
+        ShizukuConfig config = ShizukuConfig.notLoaded();
+        assertFalse(config.loaded);
+        assertTrue(config.packages.isEmpty());
+        assertFalse(new Gson().toJson(config).contains("loaded"));
+        // A change in memory does not make the unread file writable.
+        config.packages.add(new ShizukuConfig.PackageEntry(10123, ConfigManager.FLAG_ALLOWED));
+        assertFalse(config.loaded);
+        assertTrue(parse("{\"version\":3,\"packages\":[]}").loaded);
+    }
+
+    @Test
+    public void fileFromBeforeVersionsStillReads() {
+        ShizukuConfig config = parse("{\"packages\":[{\"uid\":10123,\"flags\":2,\"packages\":[\"com.example.app\"]}]}");
+        assertEquals(0, config.version);
+        assertEquals(10123, config.packages.get(0).uid);
+        assertTrue(config.packages.get(0).isAllowed());
+    }
+
+    @Test
+    public void secondPackageOfASharedUidIsAddedOnce() {
+        ShizukuConfig.PackageEntry entry = new ShizukuConfig.PackageEntry(10123, ConfigManager.FLAG_ALLOWED);
+        assertTrue(entry.addPackages(Collections.singletonList("com.example.one")));
+        assertTrue(entry.addPackages(Arrays.asList("com.example.one", "com.example.two")));
+        assertFalse(entry.addPackages(Collections.singletonList("com.example.two")));
+        assertFalse(entry.addPackages(null));
+        assertEquals(Arrays.asList("com.example.one", "com.example.two"), entry.packages);
+    }
+}
