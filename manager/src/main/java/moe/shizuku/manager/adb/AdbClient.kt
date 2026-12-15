@@ -30,11 +30,13 @@ private const val TAG = "AdbClient"
 // adb's own upper limit for one payload.
 private const val MAX_PAYLOAD = 1024 * 1024
 
+private const val AUTHORIZATION_TIMEOUT = 5 * 60_000
+
 class AdbClient @VisibleForTesting internal constructor(
     private val host: String,
     private val port: Int,
     private val key: AdbKey,
-    // Limit for the user's answer to the authorization dialog and for each read of a command.
+    // Limit for each read of a command.
     private val readTimeout: Int
 ) : Closeable {
 
@@ -99,8 +101,8 @@ class AdbClient @VisibleForTesting internal constructor(
             message = read()
             if (message.command != A_CNXN) {
                 write(A_AUTH, ADB_AUTH_RSAPUBLICKEY, 0, key.adbPublicKey)
-                // adbd answers only after the user allows the key.
-                socket.soTimeout = readTimeout
+                // adbd answers only after the user allows the key, so leave time for that.
+                socket.soTimeout = AUTHORIZATION_TIMEOUT
                 message = read()
             }
         }
