@@ -637,6 +637,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     }
                     AdbStarter.stopTcp(context, EnvironmentUtils.getAdbTcpPort())
                     if (EnvironmentUtils.getAdbTcpPort() <= 0) applyChange()
+                    else tcpModePreference.apply {
+                        // The port is still open: the setting stays as it was and can be tried again.
+                        isEnabled = true
+                        summary = context.getString(R.string.settings_tcp_mode_summary)
+                    }
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)
