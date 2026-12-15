@@ -52,7 +52,9 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
     override fun onClick(v: View) {
         val context = v.context
         try {
-            if (AuthorizationManager.granted(packageName, uid)) {
+            // What the switch shows decides, not a new read: turning off must never grant. A timed
+            // grant shows as on, so a tap ends it instead of making it permanent.
+            if (switchWidget.isChecked) {
                 AuthorizationManager.revoke(packageName, uid)
             } else {
                 AuthorizationManager.grant(packageName, uid)
@@ -100,14 +102,14 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
             ai.loadLabel(pm)
         }
         pkg.text = ai.packageName
-        switchWidget.isChecked = AuthorizationManager.granted(packageName, uid)
+        switchWidget.isChecked = AuthorizationManager.state(packageName, uid).on
         root.visibility = if (ai.metaData != null && ai.metaData.getBoolean("moe.shizuku.client.V3_REQUIRES_ROOT")) View.VISIBLE else View.GONE
 
         loadIconJob = AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, icon)
     }
 
     override fun onBind(payloads: List<Any>) {
-        switchWidget.isChecked = AuthorizationManager.granted(packageName, uid)
+        switchWidget.isChecked = AuthorizationManager.state(packageName, uid).on
     }
 
     override fun onRecycle() {
