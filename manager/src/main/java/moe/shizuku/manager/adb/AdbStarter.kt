@@ -110,7 +110,7 @@ object AdbStarter {
             }
         }
         // adbd restarts on "usb:", so the command often ends in an error even though the port closed.
-        if (EnvironmentUtils.getAdbTcpPort() <= 0) ShizukuSettings.setCloseTcpPort(false)
+        if (EnvironmentUtils.getAdbTcpPort() <= 0) ShizukuSettings.clearCloseTcpPort()
     }
 
     private suspend fun connectWithRetry(client: AdbClient) {

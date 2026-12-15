@@ -22,6 +22,7 @@ import moe.shizuku.manager.receiver.ManualStopReceiver;
 import moe.shizuku.manager.utils.Token;
 import moe.shizuku.manager.utils.EmptySharedPreferencesImpl;
 import moe.shizuku.manager.utils.EnvironmentUtils;
+import moe.shizuku.manager.utils.ShizukuStateMachine;
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
 public class ShizukuSettings {
@@ -36,7 +37,8 @@ public class ShizukuSettings {
         public static final String KEY_IDLE_STOP = "idle_stop";
         public static final String KEY_LIVENESS_PROBE = "liveness_probe";
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
-        public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port";
+        // Not "close_tcp_port": that was a plain flag, which says nothing about which port to close.
+        public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port_at";
         public static final String KEY_TCP_MODE = "tcp_mode";
         public static final String KEY_TCP_PORT = "tcp_port";
         public static final String KEY_AUTO_DISABLE_USB_DEBUGGING = "auto_disable_usb_debugging";
@@ -293,18 +295,27 @@ public class ShizukuSettings {
 
     public static void setTcpMode(boolean enable) {
         // Turning TCP mode off closes the port open at that moment once; later ports opened by others are left alone.
-        getPreferences().edit()
-                .putBoolean(Keys.KEY_TCP_MODE, enable)
-                .putBoolean(Keys.KEY_CLOSE_TCP_PORT, !enable && EnvironmentUtils.INSTANCE.getAdbTcpPort() > 0)
-                .apply();
+        int port = EnvironmentUtils.INSTANCE.getAdbTcpPort();
+        SharedPreferences.Editor editor = getPreferences().edit().putBoolean(Keys.KEY_TCP_MODE, enable);
+        if (!enable && port > 0) editor.putString(Keys.KEY_CLOSE_TCP_PORT, tcpPortId(port, ShizukuStateMachine.INSTANCE.currentBoot()));
+        else editor.remove(Keys.KEY_CLOSE_TCP_PORT);
+        editor.apply();
     }
 
+    // A port number alone does not tell whose port it is: after a reboot the same number is a new port.
+    static String tcpPortId(int port, int boot) {
+        return port + ":" + boot;
+    }
+
+    /** Whether the TCP port that is open now is the one that turning TCP mode off was to close. */
     public static boolean getCloseTcpPort() {
-        return getPreferences().getBoolean(Keys.KEY_CLOSE_TCP_PORT, false);
+        int port = EnvironmentUtils.INSTANCE.getAdbTcpPort();
+        return port > 0 && tcpPortId(port, ShizukuStateMachine.INSTANCE.currentBoot())
+                .equals(getPreferences().getString(Keys.KEY_CLOSE_TCP_PORT, null));
     }
 
-    public static void setCloseTcpPort(boolean close) {
-        getPreferences().edit().putBoolean(Keys.KEY_CLOSE_TCP_PORT, close).apply();
+    public static void clearCloseTcpPort() {
+        getPreferences().edit().remove(Keys.KEY_CLOSE_TCP_PORT).apply();
     }
 
     public static int getTcpPort() {
