@@ -30,4 +30,21 @@ class UpdateRestartTest {
         assertFalse(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = 119, restartedFor = 120))
         assertFalse(UpdateRestart.shouldRestart(appVersion = 120, serverVersion = null, restartedFor = 120))
     }
+
+    @Test
+    fun aFailedRestartIsRetriedOnce() {
+        assertTrue(UpdateRestart.mayRetry(appVersion = 120, restartedFor = 120, retriedFor = 0))
+        assertTrue(UpdateRestart.mayRetry(appVersion = 120, restartedFor = 120, retriedFor = 119))
+        assertFalse(UpdateRestart.mayRetry(appVersion = 120, restartedFor = 120, retriedFor = 120))
+        // A failed start that was no update restart.
+        assertFalse(UpdateRestart.mayRetry(appVersion = 120, restartedFor = 119, retriedFor = 0))
+    }
+
+    @Test
+    fun replacesOnlyAServerOfTheSameKind() {
+        assertTrue(UpdateRestart.sameKind(serverUid = 0, root = true))
+        assertTrue(UpdateRestart.sameKind(serverUid = 2000, root = false))
+        assertFalse(UpdateRestart.sameKind(serverUid = 2000, root = true))
+        assertFalse(UpdateRestart.sameKind(serverUid = 0, root = false))
+    }
 }

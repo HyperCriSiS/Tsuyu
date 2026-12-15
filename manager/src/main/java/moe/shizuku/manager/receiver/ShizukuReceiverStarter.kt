@@ -26,6 +26,7 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartReason
+import moe.shizuku.manager.utils.UpdateRestart
 import moe.shizuku.manager.utils.UserHandleCompat
 import moe.shizuku.manager.worker.AdbStartWorker
 
@@ -72,6 +73,7 @@ object ShizukuReceiverStarter {
                     AdbStartWorker.enqueue(context, prepareOnly = prepareOnly)
                     updateNotification(context, WorkerState.AWAITING_WIFI, prepareOnly)
                 } else {
+                    UpdateRestart.onStartFailed()
                     BootLog.add(BootLog.Event.FAILED, WRITE_SECURE_SETTINGS)
                     showPermissionErrorNotification(context)
                 }
@@ -171,6 +173,7 @@ object ShizukuReceiverStarter {
      * without root only the app itself can start the server, so it opens the app.
      */
     private fun bootFailed(context: Context, detail: String, root: Boolean) {
+        UpdateRestart.onStartFailed()
         if (!BootLog.add(BootLog.Event.FAILED, detail)) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.createNotificationChannel(
