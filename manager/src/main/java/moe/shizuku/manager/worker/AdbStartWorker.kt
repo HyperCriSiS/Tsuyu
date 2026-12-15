@@ -31,6 +31,7 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -110,8 +111,13 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             if (openPort == null && !TrustedWifi.mayEnable(applicationContext)) return waitForTrustedWifi(prepareOnly, force)
 
             val port = openPort ?: callbackFlow {
+                val wifiWasOn = Settings.Global.getInt(cr, "adb_wifi_enabled", 0) == 1
+                val found = AtomicBoolean(false)
                 fun newMdns() = AdbMdns(applicationContext, AdbMdns.TLS_CONNECT) { p ->
-                    if (p.second > 0) trySend(p.second)
+                    if (p.second > 0) {
+                        found.set(true)
+                        trySend(p.second)
+                    }
                 }
                 var adbMdns = newMdns()
 
@@ -150,7 +156,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                             // Any later 0 comes from the system (network not trusted) and must be handled.
                             ignoreOff.set(false)
                             restartPending.set(true)
-                            SettingsHelper.putGlobal(applicationContext, "adb_wifi_enabled", 1)
+                            // A canceled search only gives back what was on before, and nothing goes on outside a trusted network.
+                            if (turnsBackOn(isActive, wifiWasOn, TrustedWifi.mayEnable(applicationContext))) {
+                                SettingsHelper.putGlobal(applicationContext, "adb_wifi_enabled", 1)
+                            } else if (isActive) close(TimeoutException("Left the trusted network during the port search"))
                         }
                         // The observer restarts discovery on 1; restart here if it did not fire.
                         delay(5_000)
@@ -180,7 +189,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                                 if (intent.action == Intent.ACTION_USER_PRESENT) {
                                     context.unregisterReceiver(this)
                                     unlockReceiver = null
-                                    SettingsHelper.putGlobal(context, "adb_wifi_enabled", 1)
+                                    // The device may have left the trusted network while it was locked.
+                                    if (TrustedWifi.mayEnable(context)) SettingsHelper.putGlobal(context, "adb_wifi_enabled", 1)
+                                    else close(TimeoutException("Left the trusted network while locked"))
                                 }
                             }
                         }
@@ -216,6 +227,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     timeoutJob?.cancel()
                     cr.unregisterContentObserver(observer)
                     unlockReceiver?.let { applicationContext.unregisterReceiver(it) }
+                    // Without a port the start never comes to switch wireless debugging off again.
+                    if (turnsOffAfterSearch(found.get(), wifiWasOn)) SettingsHelper.putGlobal(applicationContext, "adb_wifi_enabled", 0)
                 }
             }.first()
             
@@ -336,6 +349,11 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         fun isPending(context: Context): Boolean =
             WorkManager.getInstance(context).getWorkInfosForUniqueWork("adb_start_worker").get()
                 .any { !it.state.isFinished }
+
+        /** After the search switched wireless debugging off for a moment. [active]: the search still runs. */
+        internal fun turnsBackOn(active: Boolean, wasOn: Boolean, trusted: Boolean): Boolean = (active || wasOn) && trusted
+
+        internal fun turnsOffAfterSearch(found: Boolean, wasOn: Boolean): Boolean = !found && !wasOn
 
         internal fun isNewServer(before: Any?, now: Any?): Boolean = now != null && now !== before
 
