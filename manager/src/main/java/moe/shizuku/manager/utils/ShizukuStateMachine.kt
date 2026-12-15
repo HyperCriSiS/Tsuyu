@@ -47,6 +47,12 @@ object ShizukuStateMachine {
             Shizuku.OnBinderReceivedListener {
                 // During a start the binder may still be the one of the server that the start replaces.
                 val starting = get() == State.STARTING
+                if (SystemClock.elapsedRealtime() < stopStartUntil) {
+                    stopStartUntil = 0
+                    set(State.STOPPING)
+                    runCatching { Shizuku.exit() }
+                    return@OnBinderReceivedListener
+                }
                 set(State.RUNNING)
                 if (!starting) thread { UpdateRestart.check(appContext) }
             }
@@ -82,6 +88,7 @@ object ShizukuStateMachine {
     }
 
     fun set(newState: State) {
+        if (newState == State.STARTING) stopStartUntil = 0
         transition { newState }
     }
 
@@ -92,9 +99,21 @@ object ShizukuStateMachine {
         ShizukuSettings.setServerExpectedBoot(-1)
         // A pending start (after a boot or an update) must not bring it back either.
         androidx.work.WorkManager.getInstance(appContext).cancelUniqueWork("adb_start_worker")
+        if (get() == State.STARTING) stopStartUntil = SystemClock.elapsedRealtime() + STOP_START_LIMIT_MS
+        if (!Shizuku.pingBinder()) {
+            // Without a server no death would ever end STOPPING.
+            set(State.STOPPED)
+            return
+        }
         set(State.STOPPING)
         runCatching { Shizuku.exit() }
     }
+
+    // Until when a server that comes up is told to exit again: a stop during a start cannot take back
+    // a start command that is already on its way. A new start ends it.
+    @Volatile
+    private var stopStartUntil = 0L
+    private const val STOP_START_LIMIT_MS = 60_000L
 
     /** Tells the server after how long without use it stops itself, 0 for never. */
     fun sendIdleTimeout() {
