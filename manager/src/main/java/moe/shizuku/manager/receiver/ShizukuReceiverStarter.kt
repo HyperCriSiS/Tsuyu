@@ -9,12 +9,16 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.topjohnwu.superuser.Shell
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 import moe.shizuku.manager.R
 import moe.shizuku.manager.AppConstants
 import moe.shizuku.manager.MainActivity
@@ -38,6 +42,7 @@ object ShizukuReceiverStarter {
     private const val REMINDER_CHANNEL_ID = "start_reminder"
     const val EXTRA_PREPARE_ONLY = "prepare_only"
     private const val CHANNEL_ID = "AdbStartWorker"
+    private const val ROOT_BINDER_WAIT_MS = 30_000L
 
     enum class WorkerState {
         AWAITING_WIFI,
@@ -73,7 +78,8 @@ object ShizukuReceiverStarter {
         StartReason.onStart(reason, detail)
 
         if (ShizukuSettings.getLastLaunchMode() == LaunchMethod.ROOT) {
-            rootStart(context)
+            // A root start blocks until the binder of the server is here, and that arrives on the main thread.
+            if (Looper.myLooper() == Looper.getMainLooper()) thread { rootStart(context) } else rootStart(context)
         } else if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
             && ShizukuSettings.getLastLaunchMode() == LaunchMethod.ADB) {
                 if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
@@ -197,7 +203,19 @@ object ShizukuReceiverStarter {
         )
     }
 
+    private val rootStarting = AtomicBoolean()
+
     private fun rootStart(context: Context) {
+        // One at a time: a second request while this one runs wants the same server.
+        if (!rootStarting.compareAndSet(false, true)) return
+        try {
+            rootStartLocked(context)
+        } finally {
+            rootStarting.set(false)
+        }
+    }
+
+    private fun rootStartLocked(context: Context) {
         if (!Shell.getShell().isRoot) {
             bootFailed(context, "no root", root = true)
             //NotificationHelper.notify(context, AppConstants.NOTIFICATION_ID_STATUS, AppConstants.NOTIFICATION_CHANNEL_STATUS, R.string.notification_service_start_no_root)
@@ -205,16 +223,26 @@ object ShizukuReceiverStarter {
             return
         }
 
+        val start = ShizukuStateMachine.startBegins()
         try {
-            ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
             val result = Shell.cmd(Starter.internalCommand).exec()
             if (!result.isSuccess) throw IllegalStateException(result.err.joinToString(" ").ifEmpty { "su exit ${result.code}" })
-            BootLog.add(BootLog.Event.STARTED, "root")
-            (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
+            // The starter returns before the server runs, so only the binder of the server proves the start.
+            val deadline = SystemClock.elapsedRealtime() + ROOT_BINDER_WAIT_MS
+            while (ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING && SystemClock.elapsedRealtime() < deadline) Thread.sleep(250)
+            when (ShizukuStateMachine.get()) {
+                ShizukuStateMachine.State.RUNNING -> {
+                    BootLog.add(BootLog.Event.STARTED, "root")
+                    (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
+                }
+                ShizukuStateMachine.State.STARTING -> throw IllegalStateException("no binder from the server")
+                // Stopped by the user meanwhile.
+                else -> Unit
+            }
         } catch (e: Exception) {
             bootFailed(context, e.message ?: e.javaClass.simpleName, root = true)
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
-            ShizukuStateMachine.update()
+            ShizukuStateMachine.startEnded(start)
         }
     }
 
