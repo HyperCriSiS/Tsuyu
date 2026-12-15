@@ -35,6 +35,7 @@ import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 
 class WatchdogService : Service() {
@@ -108,9 +109,15 @@ class WatchdogService : Service() {
             val binder = Shizuku.getBinder() ?: return
             if (getSystemService(PowerManager::class.java).isDeviceIdleMode) return
             val run = ++livenessRun
+            // The last call to this server never returned and still holds its thread. Another one would only add a thread.
+            if (probing.getAndSet(binder) === binder) {
+                onLivenessResult(run, false)
+                return
+            }
             // A real call: Shizuku.getVersion() answers from its cache. A hung server never returns.
             thread(isDaemon = true) {
                 val ok = runCatching { IShizukuService.Stub.asInterface(binder).version }.isSuccess
+                probing.compareAndSet(binder, null)
                 handler.post { onLivenessResult(run, ok) }
             }
             handler.postDelayed({ onLivenessResult(run, false) }, LIVENESS_TIMEOUT_MS)
@@ -293,6 +300,9 @@ class WatchdogService : Service() {
         // The checks and starts block (root shell, WorkManager database, usage events), so they stay
         // off the main thread, and run one after another so that two of them never start twice.
         private val worker = Executors.newSingleThreadExecutor()
+
+        // The server whose liveness call has not returned yet. Outlives the service, like the thread of the call.
+        private val probing = AtomicReference<IBinder?>()
 
         @JvmStatic
         fun start(context: Context) {
