@@ -19,6 +19,8 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UpdateRestart
+import rikka.shizuku.Shizuku
 
 object AdbStarter {
     // prepareOnly: switch adbd to the TCP port and stop there, without starting the server.
@@ -82,7 +84,11 @@ object AdbStarter {
             SettingsHelper.enableAdb(context)
             if (!SettingsHelper.isAdbEnabled(context)) throw IllegalStateException("ADB is not enabled")
 
-            ShizukuStateMachine.set(ShizukuStateMachine.State.STOPPING)
+            // adbd restarts on "usb:" and takes a server that it started with it. Without such a server
+            // there is no death that would end STOPPING.
+            if (runCatching { UpdateRestart.sameKind(Shizuku.getUid(), root = false) }.getOrDefault(false)) {
+                ShizukuStateMachine.set(ShizukuStateMachine.State.STOPPING)
+            }
             val key = AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
             withContext(Dispatchers.IO) {
                 AdbClient("127.0.0.1", port, key).use { client ->
