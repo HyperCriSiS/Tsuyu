@@ -126,11 +126,8 @@ abstract class HomeActivity : AppBarActivity() {
         }
 
         // Only on a fresh launch from the notification, not when the activity is recreated or reopened from Recents.
-        val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        if (savedInstanceState == null && !fromHistory && intent.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) {
-            lifecycleScope.launch { UpdateHelper.update() }
-        }
-        else lifecycleScope.launch {
+        val fresh = savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
+        if (!fresh || !intent.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) lifecycleScope.launch {
             if (UpdateHelper.isCheckForUpdatesEnabled() && UpdateHelper.isNewUpdateAvailable()) {
                 SnackbarHelper.show(
                     this@HomeActivity,
@@ -171,6 +168,8 @@ abstract class HomeActivity : AppBarActivity() {
         if (tab == binding.bottomNav.selectedItemId) showTab(tab) else binding.bottomNav.selectedItemId = tab
 
         ShizukuStateMachine.addListener(stateListener)
+
+        if (fresh) handleIntent(intent)
     }
 
     private fun showTab(id: Int) {
@@ -194,7 +193,12 @@ abstract class HomeActivity : AppBarActivity() {
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
-        intent?.let {
+        intent?.let { handleIntent(it) }
+    }
+
+    // What a notification or the pairing flow asks for, whether it starts this screen or finds it open.
+    private fun handleIntent(intent: Intent) {
+        intent.let {
             val showDialog = it.getBooleanExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, false)
             if (showDialog) showAccessibilityDialog()
 
