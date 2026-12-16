@@ -55,9 +55,14 @@ object UpdateRestart {
         if (UserHandleCompat.myUserId() > 0 || !ShizukuSettings.getRestartAfterUpdate()) return
         val prefs = ShizukuSettings.getLocalPreferences()
         val restartedFor = prefs.getInt(KEY, 0)
-        if (restartedFor == BuildConfig.VERSION_CODE || !ShizukuReceiverStarter.canStartInBackground(context)) return
+        if (restartedFor == BuildConfig.VERSION_CODE) return
 
         val launchMode = ShizukuSettings.getLastLaunchMode()
+        val tcpMode = launchMode == ShizukuSettings.LaunchMethod.ADB && ShizukuSettings.getTcpMode()
+        val hasLiveTcpPort by lazy { tcpMode && runBlocking { findListeningAdbTcpPort() } != null }
+        if (!ShizukuReceiverStarter.canStartInBackground(context) &&
+            (!ShizukuReceiverStarter.canStartInBackground(context, allowConfiguredTcp = tcpMode) || !hasLiveTcpPort)) return
+
         val state = ShizukuStateMachine.get()
         val serverVersion = when (state) {
             ShizukuStateMachine.State.RUNNING -> try {
@@ -68,10 +73,8 @@ object UpdateRestart {
             }
             ShizukuStateMachine.State.STOPPED, ShizukuStateMachine.State.CRASHED -> {
                 val boot = ShizukuStateMachine.currentBoot()
-                if (launchMode != ShizukuSettings.LaunchMethod.ADB ||
-                    !mayRecoverMissingServer(afterPackageReplaced, boot, ShizukuSettings.getServerExpectedBoot(),
-                        ShizukuSettings.getTcpMode())) return
-                if (runBlocking { findListeningAdbTcpPort() } == null) return
+                if (!mayRecoverMissingServer(afterPackageReplaced, boot, ShizukuSettings.getServerExpectedBoot(), tcpMode) ||
+                    !hasLiveTcpPort) return
                 // A manual stop or start may have happened while probing.
                 if (ShizukuStateMachine.get() != state || ShizukuSettings.getServerExpectedBoot() != boot) return
                 null
