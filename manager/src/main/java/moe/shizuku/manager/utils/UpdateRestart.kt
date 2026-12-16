@@ -2,6 +2,7 @@ package moe.shizuku.manager.utils
 
 import android.content.Context
 import android.os.Parcel
+import kotlinx.coroutines.runBlocking
 import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
@@ -43,20 +44,44 @@ object UpdateRestart {
         }
     }
 
-    /** Blocks, so not for the main thread. Does nothing without a running server or while one is starting. */
+    /** A replace event may recover a server lost during the update if it was expected to run. */
+    internal fun mayRecoverMissingServer(
+        afterPackageReplaced: Boolean, currentBoot: Int, expectedBoot: Int, tcpMode: Boolean,
+    ): Boolean = afterPackageReplaced && currentBoot >= 0 && currentBoot == expectedBoot && tcpMode
+
+    /** Checks the old server or its TCP transport on a background thread. */
     @Synchronized
-    fun check(context: Context) {
-        if (UserHandleCompat.myUserId() > 0 || !ShizukuSettings.getRestartAfterUpdate() || !ShizukuStateMachine.isRunning()) return
-        // Without a clear answer nothing happens. A server that died meanwhile stays stopped.
-        val serverVersion = try {
-            if (!sameKind(Shizuku.getUid(), ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT)) return
-            serverVersion()
-        } catch (e: Exception) {
-            return
-        }
+    fun check(context: Context, afterPackageReplaced: Boolean = false) {
+        if (UserHandleCompat.myUserId() > 0 || !ShizukuSettings.getRestartAfterUpdate()) return
         val prefs = ShizukuSettings.getLocalPreferences()
-        if (!shouldRestart(BuildConfig.VERSION_CODE, serverVersion, prefs.getInt(KEY, 0))) return
-        if (!ShizukuReceiverStarter.canStartInBackground(context)) return
+        val restartedFor = prefs.getInt(KEY, 0)
+        if (restartedFor == BuildConfig.VERSION_CODE) return
+
+        val launchMode = ShizukuSettings.getLastLaunchMode()
+        val tcpMode = launchMode == ShizukuSettings.LaunchMethod.ADB && ShizukuSettings.getTcpMode()
+        val hasLiveTcpPort by lazy { tcpMode && runBlocking { findListeningAdbTcpPort() } != null }
+        if (!ShizukuReceiverStarter.canStartInBackground(context) &&
+            (!ShizukuReceiverStarter.canStartInBackground(context, allowConfiguredTcp = tcpMode) || !hasLiveTcpPort)) return
+
+        val state = ShizukuStateMachine.get()
+        val serverVersion = when (state) {
+            ShizukuStateMachine.State.RUNNING -> try {
+                if (!sameKind(Shizuku.getUid(), launchMode == ShizukuSettings.LaunchMethod.ROOT)) return
+                serverVersion()
+            } catch (e: Exception) {
+                return
+            }
+            ShizukuStateMachine.State.STOPPED, ShizukuStateMachine.State.CRASHED -> {
+                val boot = ShizukuStateMachine.currentBoot()
+                if (!mayRecoverMissingServer(afterPackageReplaced, boot, ShizukuSettings.getServerExpectedBoot(), tcpMode) ||
+                    !hasLiveTcpPort) return
+                // A manual stop or start may have happened while probing.
+                if (ShizukuStateMachine.get() != state || ShizukuSettings.getServerExpectedBoot() != boot) return
+                null
+            }
+            else -> return
+        }
+        if (!shouldRestart(BuildConfig.VERSION_CODE, serverVersion, restartedFor)) return
 
         prefs.edit().putInt(KEY, BuildConfig.VERSION_CODE).apply()
         ActivityLog.add(ActivityLog.Event.UPDATE_RESTART)

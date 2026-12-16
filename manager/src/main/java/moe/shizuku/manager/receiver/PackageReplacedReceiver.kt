@@ -24,11 +24,11 @@ class PackageReplacedReceiver : BroadcastReceiver() {
         thread {
             try {
                 // A running server hands its binder to the new app process shortly after it starts.
-                // No binder means no server, and a stopped server stays stopped.
+                // If the old server is gone, the update check may still reuse its open TCP transport.
                 val deadline = SystemClock.elapsedRealtime() + BINDER_WAIT_MS
                 while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(250)
                 // Shared with the check on every received binder, so the two never restart twice.
-                UpdateRestart.check(appContext)
+                UpdateRestart.check(appContext, afterPackageReplaced = true)
             } finally {
                 pendingResult.finish()
             }
