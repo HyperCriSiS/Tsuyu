@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Mulai ulang Tsuyu otomatis jika mengalami crash</string>
     <string name="settings_restart_after_update">Mulai ulang layanan setelah pembaruan</string>
     <string name="settings_restart_after_update_summary">Mulai ulang Tsuyu setelah pembaruan aplikasi jika sedang berjalan</string>
+    <string name="settings_keep_adb_authorization">Pertahankan otorisasi ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android melupakan komputer dan aplikasi terotorisasi yang tidak terhubung selama 7 hari. Aktifkan untuk mempertahankannya. Berlaku untuk seluruh perangkat</string>
     <string name="settings_liveness_probe">Periksa apakah Tsuyu merespons</string>
     <string name="settings_liveness_probe_summary">Mulai ulang Tsuyu saat berhenti merespons</string>
     <string name="log_unresponsive">Tsuyu berhenti merespons</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Jeda semua</string>
     <string name="home_apps_paused">Dijeda</string>
     <string name="home_apps_resume">Lanjutkan</string>
+    <string name="home_apps_still_allowed">Masih diizinkan: %1$s</string>
     <string name="apps_search_hint">Cari aplikasi</string>
     <string name="apps_sort_name">Menurut nama</string>
     <string name="apps_sort_allowed_first">Diizinkan lebih dulu</string>
@@ -402,6 +405,10 @@
     <string name="settings_confirm_grants_summary">Minta biometrik atau kunci layar sebelum aplikasi mendapat akses</string>
     <string name="settings_announce_state">Umumkan perubahan status</string>
     <string name="settings_announce_state_summary">Kirim siaran %1$s dengan ekstra \"state\" (running, stopped, crashed) ke aplikasi otomatisasi</string>
+    <string name="stealth_key_saved">Kunci penanda tangan disimpan di samping APK sebagai %1$s. Versi tersembunyi meminta file ini sebelum pembaruan pertamanya. Jangan bagikan file ini.</string>
+    <string name="stealth_key_needed">Versi tersembunyi memerlukan kunci penanda tangannya untuk memperbarui diri. Pilih file %1$s yang disimpan bersama APK.</string>
+    <string name="stealth_key_mismatch">File ini bukan kunci penanda tangan aplikasi ini.</string>
+    <string name="notification_channel_auth_errors">Kesalahan autentikasi</string>
     <string name="settings_access_log">Log akses</string>
     <string name="settings_access_log_summary">Catat layanan sistem mana yang digunakan setiap aplikasi melalui Tsuyu, tidak pernah isinya. Ketuk aplikasi untuk melihatnya.</string>
     <string name="access_log_title">Akses terbaru</string>

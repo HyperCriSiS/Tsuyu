@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Rinise automatikisht Tsuyu nëse ndërpritet</string>
     <string name="settings_restart_after_update">Rinise shërbimin pas përditësimeve</string>
     <string name="settings_restart_after_update_summary">Rinise Tsuyu pas një përditësimi të aplikacionit nëse ishte në punë</string>
+    <string name="settings_keep_adb_authorization">Ruaj autorizimet e ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android i harron kompjuterët dhe aplikacionet e autorizuara që nuk janë lidhur për 7 ditë. Aktivizojeni për t\'i ruajtur. Vlen për të gjithë pajisjen</string>
     <string name="settings_liveness_probe">Kontrollo që Tsuyu përgjigjet</string>
     <string name="settings_liveness_probe_summary">Rinise Tsuyu kur nuk përgjigjet më</string>
     <string name="log_unresponsive">Tsuyu nuk përgjigjet më</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Vendos të gjitha në pauzë</string>
     <string name="home_apps_paused">Në pauzë</string>
     <string name="home_apps_resume">Vazhdo</string>
+    <string name="home_apps_still_allowed">Ende të lejuara: %1$s</string>
     <string name="apps_search_hint">Kërko aplikacione</string>
     <string name="apps_sort_name">Sipas emrit</string>
     <string name="apps_sort_allowed_first">Të lejuarat së pari</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Kërko biometrinë ose kyçjen e ekranit përpara se një aplikacion të marrë qasje</string>
     <string name="settings_announce_state">Njofto ndryshimet e gjendjes</string>
     <string name="settings_announce_state_summary">Dërgo transmetimin %1$s me ekstranë \"state\" (running, stopped, crashed) te aplikacionet e automatizimit</string>
+    <string name="stealth_key_saved">Çelësi i nënshkrimit u ruajt pranë APK-së si %1$s. Versioni i fshehur e kërkon këtë skedar para përditësimit të tij të parë. Mos e ndani me askënd.</string>
+    <string name="stealth_key_needed">Versioni i fshehur ka nevojë për çelësin e tij të nënshkrimit që të përditësohet. Zgjidhni skedarin %1$s që u ruajt bashkë me APK-në.</string>
+    <string name="stealth_key_mismatch">Ky skedar nuk është çelësi i nënshkrimit të këtij aplikacioni.</string>
+    <string name="notification_channel_auth_errors">Gabime mirëfilltësimi</string>
     <string name="settings_access_log">Regjistri i qasjes</string>
     <string name="settings_access_log_summary">Regjistro cilat shërbime të sistemit përdor çdo aplikacion përmes Tsuyu, asnjëherë përmbajtjen. Prek një aplikacion për t\'i parë.</string>
     <string name="access_log_title">Qasja e fundit</string>

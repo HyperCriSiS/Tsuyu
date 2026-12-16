@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Riavvia Tsuyu automaticamente in caso di arresto anomalo</string>
     <string name="settings_restart_after_update">Riavvia il servizio dopo gli aggiornamenti</string>
     <string name="settings_restart_after_update_summary">Riavvia Tsuyu dopo un aggiornamento dell\'app se era in esecuzione</string>
+    <string name="settings_keep_adb_authorization">Mantieni le autorizzazioni ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android dimentica i computer e le app autorizzati che non si connettono da 7 giorni. Attiva per mantenerli. Vale per tutto il dispositivo</string>
     <string name="settings_liveness_probe">Controlla che Tsuyu risponda</string>
     <string name="settings_liveness_probe_summary">Riavvia Tsuyu quando smette di rispondere</string>
     <string name="log_unresponsive">Tsuyu ha smesso di rispondere</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Sospendi tutto</string>
     <string name="home_apps_paused">In pausa</string>
     <string name="home_apps_resume">Riprendi</string>
+    <string name="home_apps_still_allowed">Ancora consentite: %1$s</string>
     <string name="apps_search_hint">Cerca app</string>
     <string name="apps_sort_name">Per nome</string>
     <string name="apps_sort_allowed_first">Prima le consentite</string>
@@ -404,6 +407,10 @@
     <string name="settings_confirm_grants_summary">Richiedi la biometria o il blocco schermo prima che un\'app ottenga l\'accesso</string>
     <string name="settings_announce_state">Annuncia i cambi di stato</string>
     <string name="settings_announce_state_summary">Invia il broadcast %1$s con l\'extra \"state\" (running, stopped, crashed) alle app di automazione</string>
+    <string name="stealth_key_saved">La chiave di firma è stata salvata accanto all\'APK come %1$s. La versione nascosta chiede questo file prima del suo primo aggiornamento. Non condividerlo.</string>
+    <string name="stealth_key_needed">La versione nascosta ha bisogno della sua chiave di firma per aggiornarsi. Scegli il file %1$s salvato insieme all\'APK.</string>
+    <string name="stealth_key_mismatch">Questo file non è la chiave di firma di questa app.</string>
+    <string name="notification_channel_auth_errors">Errori di autenticazione</string>
     <string name="settings_access_log">Registro degli accessi</string>
     <string name="settings_access_log_summary">Registra quali servizi di sistema usa ogni app tramite Tsuyu, mai il contenuto. Tocca un\'app per vederli.</string>
     <string name="access_log_title">Accessi recenti</string>

@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu ਕਰੈਸ਼ ਹੋਣ ਉੱਤੇ ਇਸਨੂੰ ਆਪਣੇ-ਆਪ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_restart_after_update">ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਸੇਵਾ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_restart_after_update_summary">ਜੇ Tsuyu ਚੱਲ ਰਿਹਾ ਸੀ ਤਾਂ ਐਪ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਇਸਨੂੰ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="settings_keep_adb_authorization">ADB ਅਧਿਕਾਰ ਰੱਖੋ</string>
+    <string name="settings_keep_adb_authorization_summary">Android ਉਹ ਅਧਿਕਾਰਤ ਕੰਪਿਊਟਰ ਅਤੇ ਐਪਾਂ ਭੁੱਲ ਜਾਂਦਾ ਹੈ ਜੋ 7 ਦਿਨ ਕਨੈਕਟ ਨਹੀਂ ਹੋਏ। ਉਹਨਾਂ ਨੂੰ ਰੱਖਣ ਲਈ ਚਾਲੂ ਕਰੋ। ਪੂਰੇ ਡਿਵਾਈਸ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ</string>
     <string name="settings_liveness_probe">ਜਾਂਚ ਕਰੋ ਕਿ Tsuyu ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ</string>
     <string name="settings_liveness_probe_summary">ਜਦੋਂ Tsuyu ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰੇ ਤਾਂ ਇਸਨੂੰ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="log_unresponsive">Tsuyu ਨੇ ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰ ਦਿੱਤਾ</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">ਸਭ ਰੋਕੋ</string>
     <string name="home_apps_paused">ਰੋਕਿਆ ਹੋਇਆ</string>
     <string name="home_apps_resume">ਮੁੜ ਚਾਲੂ ਕਰੋ</string>
+    <string name="home_apps_still_allowed">ਹਾਲੇ ਵੀ ਇਜਾਜ਼ਤ ਹੈ: %1$s</string>
     <string name="apps_search_hint">ਐਪਾਂ ਖੋਜੋ</string>
     <string name="apps_sort_name">ਨਾਮ ਅਨੁਸਾਰ</string>
     <string name="apps_sort_allowed_first">ਇਜਾਜ਼ਤ ਵਾਲੀਆਂ ਪਹਿਲਾਂ</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">ਐਪ ਨੂੰ ਪਹੁੰਚ ਮਿਲਣ ਤੋਂ ਪਹਿਲਾਂ ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਜਾਂ ਸਕਰੀਨ ਲਾਕ ਮੰਗੋ</string>
     <string name="settings_announce_state">ਸਥਿਤੀ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਦਾ ਐਲਾਨ ਕਰੋ</string>
     <string name="settings_announce_state_summary">ਆਟੋਮੇਸ਼ਨ ਐਪਾਂ ਨੂੰ \"state\" ਐਕਸਟਰਾ (running, stopped, crashed) ਨਾਲ %1$s ਬ੍ਰਾਡਕਾਸਟ ਭੇਜੋ</string>
+    <string name="stealth_key_saved">ਸਾਈਨਿੰਗ ਕੁੰਜੀ APK ਦੇ ਨਾਲ %1$s ਨਾਂ ਨਾਲ ਸੰਭਾਲੀ ਗਈ ਹੈ। ਲੁਕਿਆ ਵਰਜਨ ਆਪਣੇ ਪਹਿਲੇ ਅੱਪਡੇਟ ਤੋਂ ਪਹਿਲਾਂ ਇਹ ਫ਼ਾਈਲ ਮੰਗੇਗਾ। ਇਸਨੂੰ ਕਿਸੇ ਨਾਲ ਸਾਂਝਾ ਨਾ ਕਰੋ।</string>
+    <string name="stealth_key_needed">ਲੁਕੇ ਵਰਜਨ ਨੂੰ ਖੁਦ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਆਪਣੀ ਸਾਈਨਿੰਗ ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ। APK ਦੇ ਨਾਲ ਸੰਭਾਲੀ ਗਈ %1$s ਫ਼ਾਈਲ ਚੁਣੋ।</string>
+    <string name="stealth_key_mismatch">ਇਹ ਫ਼ਾਈਲ ਇਸ ਐਪ ਦੀ ਸਾਈਨਿੰਗ ਕੁੰਜੀ ਨਹੀਂ ਹੈ।</string>
+    <string name="notification_channel_auth_errors">ਪ੍ਰਮਾਣਿਕਤਾ ਗਲਤੀਆਂ</string>
     <string name="settings_access_log">ਪਹੁੰਚ ਲੌਗ</string>
     <string name="settings_access_log_summary">ਰਿਕਾਰਡ ਕਰੋ ਕਿ ਹਰ ਐਪ Tsuyu ਰਾਹੀਂ ਕਿਹੜੀਆਂ ਸਿਸਟਮ ਸੇਵਾਵਾਂ ਵਰਤਦੀ ਹੈ, ਸਮੱਗਰੀ ਕਦੇ ਨਹੀਂ। ਵੇਖਣ ਲਈ ਐਪ \'ਤੇ ਟੈਪ ਕਰੋ।</string>
     <string name="access_log_title">ਹਾਲੀਆ ਪਹੁੰਚ</string>

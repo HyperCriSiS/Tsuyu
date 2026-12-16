@@ -15,11 +15,11 @@ import com.reandroid.arsc.chunk.TableBlock
 import com.reandroid.arsc.chunk.xml.AndroidManifestBlock
 import com.reandroid.arsc.chunk.xml.ResXmlDocument
 import com.reandroid.arsc.chunk.xml.ResXmlElement
-import com.reandroid.archive.FileInputSource
 import com.reandroid.common.Namespace
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.utils.ApkSigner
+import moe.shizuku.manager.utils.InstallCallbacks
 import java.io.File
 
 private const val TAG = "ApkUtils"
@@ -60,14 +60,9 @@ fun File.changePackageName(newPkgName: String, maybeCreateSigningKey: Boolean = 
         }
     }
 
-    Log.i(TAG, "Inserting signing key")
-    val key = ApkSigner.getSigningKey(maybeCreateSigningKey)
-    val keystore = ApkSigner.keystoreFile
-    val keyInputSource = FileInputSource(keystore, "assets/${keystore.name}")
-    module.add(keyInputSource)
-
+    // The signing key is not packaged: every app on the device can read an installed APK.
     val outFile = File(workDir, "signed.apk")
-    return module.buildAndSign(outFile)
+    return module.buildAndSign(outFile, maybeCreateSigningKey)
 }
 
 fun createStubApk(pkgName: String): File {
@@ -147,6 +142,9 @@ fun buildApkFilename(): String {
     return "$safeLabel-${getVersionName()}"
 }
 
+/** The file the signing key of a hidden copy is saved as, next to its APK. */
+fun signingKeyFilename(): String = "${buildApkFilename()}.key"
+
 /** With [onUserAction], the install asks Android to skip the confirmation. If Android insists, the install is dropped and [onUserAction] runs. */
 fun Context.installPackage(
     apk: File,
@@ -158,21 +156,24 @@ fun Context.installPackage(
     val sessionParams = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
     if (onUserAction != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
         sessionParams.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
-    userActionHandler = onUserAction
     val sessionId = installer.createSession(sessionParams)
-    val session = installer.openSession(sessionId)
-
-    apk.inputStream().use { input ->
-        session.openWrite("base.apk", 0, apk.length()).use { output ->
-            input.copyTo(output)
-            session.fsync(output)
+    val key = callbacks.add(InstallCallbacks.Entry(cb, onUserAction, sessionId))
+    try {
+        installer.openSession(sessionId).use { session ->
+            apk.inputStream().use { input ->
+                session.openWrite("base.apk", 0, apk.length()).use { output ->
+                    input.copyTo(output)
+                    session.fsync(output)
+                }
+            }
+            session.commit(createInstallerPendingIntent(key).intentSender)
         }
+    } catch (e: Exception) {
+        // A session that was never committed would otherwise stay behind with the staged APK.
+        callbacks.remove(key)
+        runCatching { installer.abandonSession(sessionId) }
+        throw e
     }
-
-    val pendingIntent = createInstallerPendingIntent(sessionId, cb)
-
-    session.commit(pendingIntent.intentSender)
-    session.close()
 }
 
 fun Context.uninstallPackage(
@@ -180,14 +181,24 @@ fun Context.uninstallPackage(
     cb: ((Boolean, String?) -> Unit)? = null,
 ) {
     val installer = appContext.packageManager.packageInstaller
-    val pendingIntent = createInstallerPendingIntent(0, cb)
+    val pendingIntent = createInstallerPendingIntent(callbacks.add(InstallCallbacks.Entry(cb, null)))
     installer.uninstall(pkgName, pendingIntent.intentSender)
 }
 
-private var callback: ((Boolean, String?) -> Unit)? = null
-private var userActionHandler: (() -> Unit)? = null
+private const val EXTRA_CALLBACK = "callback"
+private val callbacks = InstallCallbacks()
 
-val installerReceiver =
+private val installerAction by lazy {
+    val action = "${app.packageName}.INSTALLER_RESULT"
+    val filter = IntentFilter(action)
+    // Registered once for the whole process: results arrive for any operation, whichever screen started it.
+    // The three-argument call exists only from Android 8; the result action is app-private there anyway.
+    if (Build.VERSION.SDK_INT >= 26) appContext.registerReceiver(installerReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+    else appContext.registerReceiver(installerReceiver, filter)
+    action
+}
+
+private val installerReceiver =
     object : BroadcastReceiver() {
         override fun onReceive(
             context: Context,
@@ -195,16 +206,15 @@ val installerReceiver =
         ) {
             val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
             val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+            val key = intent.getIntExtra(EXTRA_CALLBACK, 0)
+            val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
 
             when (status) {
                 PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                     val confirmationIntent = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
-                    val handler = userActionHandler
+                    val handler = callbacks.get(key, sessionId)?.onUserAction
                     if (handler != null) {
-                        userActionHandler = null
-                        callback = null
-                        context.unregisterReceiver(this)
-                        val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+                        callbacks.remove(key)
                         runCatching { context.packageManager.packageInstaller.abandonSession(sessionId) }
                         handler()
                     } else if (confirmationIntent != null) {
@@ -212,31 +222,16 @@ val installerReceiver =
                     }
                 }
 
-                else -> {
-                    val isSuccess = (status == PackageInstaller.STATUS_SUCCESS)
-                    callback?.invoke(isSuccess, msg)
-                    context.unregisterReceiver(this)
-                }
+                else -> callbacks.remove(key, sessionId)?.onResult?.invoke(status == PackageInstaller.STATUS_SUCCESS, msg)
             }
         }
     }
 
-private fun Context.createInstallerPendingIntent(
-    sessionId: Int,
-    cb: ((Boolean, String?) -> Unit)? = null
-): PendingIntent {
-    callback = cb
-
-    val installerAction = "${app.packageName}.INSTALLER_RESULT"
-    val filter =
-        IntentFilter().apply {
-            addAction(installerAction)
-        }
-    registerReceiver(installerReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
-
+private fun Context.createInstallerPendingIntent(key: Int): PendingIntent {
     val callbackIntent =
         Intent(installerAction).apply {
             setPackage(app.packageName)
+            putExtra(EXTRA_CALLBACK, key)
         }
 
     val flags =
@@ -246,9 +241,10 @@ private fun Context.createInstallerPendingIntent(
             PendingIntent.FLAG_UPDATE_CURRENT
         }
 
+    // The key as request code makes this a PendingIntent of its own, with its own extras.
     return PendingIntent.getBroadcast(
         this,
-        sessionId,
+        key,
         callbackIntent,
         flags,
     )

@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu automatysk opnij starte nei in crash</string>
     <string name="settings_restart_after_update">Tsjinst opnij starte nei updates</string>
     <string name="settings_restart_after_update_summary">Tsuyu nei in app-update opnij starte as it draaide</string>
+    <string name="settings_keep_adb_authorization">ADB-autorisaasjes behâlde</string>
+    <string name="settings_keep_adb_authorization_summary">Android ferjit autorisearre kompjûters en apps dy\'t 7 dagen net ferbûn hawwe. Skeakelje yn om se te behâlden. Jildt foar it hiele apparaat</string>
     <string name="settings_liveness_probe">Kontrolearje oft Tsuyu reagearret</string>
     <string name="settings_liveness_probe_summary">Tsuyu opnij starte as it net mear reagearret</string>
     <string name="log_unresponsive">Tsuyu reagearret net mear</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Alles pauzearje</string>
     <string name="home_apps_paused">Pauzearre</string>
     <string name="home_apps_resume">Ferfetsje</string>
+    <string name="home_apps_still_allowed">Noch hieltyd tastien: %1$s</string>
     <string name="apps_search_hint">Apps sykje</string>
     <string name="apps_sort_name">Op namme</string>
     <string name="apps_sort_allowed_first">Tastiene earst</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Freegje om biometry of de skermbeskoatteling foardat in app tagong krijt</string>
     <string name="settings_announce_state">Steatwizigingen oankundigje</string>
     <string name="settings_announce_state_summary">Stjoer de broadcast %1$s mei de ekstra \"state\" (running, stopped, crashed) nei automatisearringsapps</string>
+    <string name="stealth_key_saved">De ûndertekeningskaai is neist de APK bewarre as %1$s. De ferburgen ferzje freget foar syn earste update om dit bestân. Diel it net.</string>
+    <string name="stealth_key_needed">De ferburgen ferzje hat syn ûndertekeningskaai nedich om himsels by te wurkjen. Kies it bestân %1$s dat tegearre mei de APK bewarre is.</string>
+    <string name="stealth_key_mismatch">Dit bestân is net de ûndertekeningskaai fan dizze app.</string>
+    <string name="notification_channel_auth_errors">Autentikaasjeflaters</string>
     <string name="settings_access_log">Tagongslog</string>
     <string name="settings_access_log_summary">Opnimme hokker systeemtsjinsten elke app fia Tsuyu brûkt, nea de ynhâld. Tik op in app om se te besjen.</string>
     <string name="access_log_title">Resinte tagong</string>

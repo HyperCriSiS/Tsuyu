@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Αυτόματη επανεκκίνηση του Tsuyu σε περίπτωση κατάρρευσης</string>
     <string name="settings_restart_after_update">Επανεκκίνηση υπηρεσίας μετά από ενημερώσεις</string>
     <string name="settings_restart_after_update_summary">Επανεκκίνηση του Tsuyu μετά από ενημέρωση της εφαρμογής, αν εκτελούνταν</string>
+    <string name="settings_keep_adb_authorization">Διατήρηση εξουσιοδοτήσεων ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Το Android ξεχνά τους εξουσιοδοτημένους υπολογιστές και εφαρμογές που δεν έχουν συνδεθεί για 7 ημέρες. Ενεργοποιήστε για να διατηρηθούν. Ισχύει για ολόκληρη τη συσκευή</string>
     <string name="settings_liveness_probe">Έλεγχος ότι το Tsuyu αποκρίνεται</string>
     <string name="settings_liveness_probe_summary">Επανεκκίνηση του Tsuyu όταν σταματήσει να αποκρίνεται</string>
     <string name="log_unresponsive">Το Tsuyu σταμάτησε να αποκρίνεται</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Παύση όλων</string>
     <string name="home_apps_paused">Σε παύση</string>
     <string name="home_apps_resume">Συνέχιση</string>
+    <string name="home_apps_still_allowed">Επιτρέπονται ακόμα: %1$s</string>
     <string name="apps_search_hint">Αναζήτηση εφαρμογών</string>
     <string name="apps_sort_name">Κατά όνομα</string>
     <string name="apps_sort_allowed_first">Πρώτα οι επιτρεπόμενες</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Αίτημα για βιομετρικά ή κλείδωμα οθόνης πριν αποκτήσει πρόσβαση μια εφαρμογή</string>
     <string name="settings_announce_state">Ανακοίνωση αλλαγών κατάστασης</string>
     <string name="settings_announce_state_summary">Αποστολή του broadcast %1$s με το extra \"state\" (running, stopped, crashed) σε εφαρμογές αυτοματισμού</string>
+    <string name="stealth_key_saved">Το κλειδί υπογραφής αποθηκεύτηκε δίπλα στο APK ως %1$s. Η κρυφή έκδοση θα ζητήσει αυτό το αρχείο πριν από την πρώτη της ενημέρωση. Μην το μοιραστείτε.</string>
+    <string name="stealth_key_needed">Η κρυφή έκδοση χρειάζεται το κλειδί υπογραφής της για να ενημερωθεί. Επιλέξτε το αρχείο %1$s που αποθηκεύτηκε μαζί με το APK.</string>
+    <string name="stealth_key_mismatch">Αυτό το αρχείο δεν είναι το κλειδί υπογραφής αυτής της εφαρμογής.</string>
+    <string name="notification_channel_auth_errors">Σφάλματα ελέγχου ταυτότητας</string>
     <string name="settings_access_log">Αρχείο καταγραφής πρόσβασης</string>
     <string name="settings_access_log_summary">Καταγραφή των υπηρεσιών συστήματος που χρησιμοποιεί κάθε εφαρμογή μέσω του Tsuyu, ποτέ του περιεχομένου. Πατήστε μια εφαρμογή για να τις δείτε.</string>
     <string name="access_log_title">Πρόσφατη πρόσβαση</string>

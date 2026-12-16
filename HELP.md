@@ -4,9 +4,9 @@ The app explains setup and starting on its own screens. This page covers the cas
 
 ## Start on boot
 
-Tsuyu can start itself after a reboot. This needs:
+Tsuyu can start itself after a reboot. With root, turning on **Start on boot** is enough. Without root, this needs:
 
-- Android 11 or newer, or root.
+- Android 11 or newer. On Android TV, Android 13 or newer.
 - A Wi-Fi connection. Without Wi-Fi, Tsuyu waits and starts once a network is connected.
 - Pairing with Wireless debugging, done once in the app.
 - Battery optimization turned off for Tsuyu. The app asks for this when you turn on **Start on boot**.

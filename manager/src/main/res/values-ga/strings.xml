@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Atosaigh Tsuyu go huathoibríoch má thuairteann sé</string>
     <string name="settings_restart_after_update">Atosaigh an tseirbhís tar éis nuashonruithe</string>
     <string name="settings_restart_after_update_summary">Atosaigh Tsuyu tar éis nuashonrú aipe má bhí sé ar siúl</string>
+    <string name="settings_keep_adb_authorization">Coinnigh údaruithe ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Déanann Android dearmad ar ríomhairí agus aipeanna údaraithe nár cheangail le 7 lá. Cas air chun iad a choinneáil. Baineann sé leis an ngléas ar fad</string>
     <string name="settings_liveness_probe">Seiceáil go bhfuil Tsuyu ag freagairt</string>
     <string name="settings_liveness_probe_summary">Atosaigh Tsuyu nuair a stopann sé de bheith ag freagairt</string>
     <string name="log_unresponsive">Stop Tsuyu de bheith ag freagairt</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Cuir gach ceann ar sos</string>
     <string name="home_apps_paused">Ar sos</string>
     <string name="home_apps_resume">Lean ar aghaidh</string>
+    <string name="home_apps_still_allowed">Ceadaithe fós: %1$s</string>
     <string name="apps_search_hint">Cuardaigh aipeanna</string>
     <string name="apps_sort_name">De réir ainm</string>
     <string name="apps_sort_allowed_first">Ceadaithe ar dtús</string>
@@ -406,6 +409,10 @@
     <string name="settings_confirm_grants_summary">Iarr bithmhéadracht nó an glas scáileáin sula bhfaigheann aip rochtain</string>
     <string name="settings_announce_state">Fógair athruithe stádais</string>
     <string name="settings_announce_state_summary">Seol an craoladh %1$s leis an mbreis \"state\" (running, stopped, crashed) chuig aipeanna uathoibrithe</string>
+    <string name="stealth_key_saved">Sábháladh an eochair shínithe in aice leis an APK mar %1$s. Iarrfaidh an leagan i bhfolach an comhad seo roimh a chéad nuashonrú. Ná roinn é.</string>
+    <string name="stealth_key_needed">Teastaíonn a eochair shínithe ón leagan i bhfolach chun é féin a nuashonrú. Roghnaigh an comhad %1$s a sábháladh in éineacht leis an APK.</string>
+    <string name="stealth_key_mismatch">Ní hé an comhad seo eochair shínithe na haipe seo.</string>
+    <string name="notification_channel_auth_errors">Earráidí fíordheimhnithe</string>
     <string name="settings_access_log">Log rochtana</string>
     <string name="settings_access_log_summary">Taifead na seirbhísí córais a úsáideann gach aip trí Tsuyu, ach ní an t-ábhar riamh. Tapáil aip chun iad a fheiceáil.</string>
     <string name="access_log_title">Rochtain le déanaí</string>

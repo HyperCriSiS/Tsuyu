@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Ales aseddu n Tsuyu s wudem awurman ma yexdem tuccḍa</string>
     <string name="settings_restart_after_update">Ales aseddu n zzerb deffir ileqqmen</string>
     <string name="settings_restart_after_update_summary">Ales aseddu n Tsuyu deffir uleqqem n usnas ma yella iteddu</string>
+    <string name="settings_keep_adb_authorization">Eǧǧ tisirag n ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android itettu iselkimen d yisnasen yettwasirgen ur neqqin ara deg 7 n wussan. Rmed akken ad ten-teǧǧeḍ. Yerza ibenk meṛṛa</string>
     <string name="settings_liveness_probe">Senqed ma yella Tsuyu yettarra-d</string>
     <string name="settings_liveness_probe_summary">Ales aseddu n Tsuyu ma yeḥbes tiririt</string>
     <string name="log_unresponsive">Tsuyu yeḥbes tiririt</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Seḥbes akk</string>
     <string name="home_apps_paused">Yeḥbes</string>
     <string name="home_apps_resume">Kemmel</string>
+    <string name="home_apps_still_allowed">Mazal yettwasireg: %1$s</string>
     <string name="apps_search_hint">Nadi isnasen</string>
     <string name="apps_sort_name">S yisem</string>
     <string name="apps_sort_allowed_first">Wid yettwasirgen d imezwura</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Suter tabyumitrit neɣ asekkeṛ n ugdil send ad yesɛu usnas anekcum</string>
     <string name="settings_announce_state">Selɣu ɣef ubeddel n waddad</string>
     <string name="settings_announce_state_summary">Azen broadcast %1$s s extra \"state\" (running, stopped, crashed) i yisnasen n uwurman</string>
+    <string name="stealth_key_saved">Tasarut n uzmul tettwasekles ɣer tama n APK s yisem %1$s. Lqem yettwafren ad yessuter afaylu-a send aleqqem-is amezwaru. Ur t-bṭṭu ara.</string>
+    <string name="stealth_key_needed">Lqem yettwafren yesra tasarut-is n uzmul akken ad yesnifel iman-is. Fren afaylu %1$s i yettwaskelsen akked APK.</string>
+    <string name="stealth_key_mismatch">Afaylu-a mačči d tasarut n uzmul n usnas-a.</string>
+    <string name="notification_channel_auth_errors">Tuccḍiwin n usesteb</string>
     <string name="settings_access_log">Aɣmis n unekcum</string>
     <string name="settings_access_log_summary">Sekles anwi imeẓla n unagraw i yesseqdac yal asnas s Tsuyu, werǧin agbur. Sit ɣef usnas i wakken ad ten-twaliḍ.</string>
     <string name="access_log_title">Anekcum aneggaru</string>

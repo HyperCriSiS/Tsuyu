@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">A Tsuyu automatikus újraindítása összeomlás után</string>
     <string name="settings_restart_after_update">Szolgáltatás újraindítása frissítések után</string>
     <string name="settings_restart_after_update_summary">A Tsuyu újraindítása alkalmazásfrissítés után, ha futott</string>
+    <string name="settings_keep_adb_authorization">ADB-engedélyek megtartása</string>
+    <string name="settings_keep_adb_authorization_summary">Az Android elfelejti azokat az engedélyezett számítógépeket és alkalmazásokat, amelyek 7 napig nem csatlakoztak. Kapcsolja be a megtartásukhoz. Az egész eszközre érvényes</string>
     <string name="settings_liveness_probe">Annak ellenőrzése, hogy a Tsuyu válaszol-e</string>
     <string name="settings_liveness_probe_summary">A Tsuyu újraindítása, ha nem válaszol</string>
     <string name="log_unresponsive">A Tsuyu nem válaszol</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Összes szüneteltetése</string>
     <string name="home_apps_paused">Szüneteltetve</string>
     <string name="home_apps_resume">Folytatás</string>
+    <string name="home_apps_still_allowed">Továbbra is engedélyezve: %1$s</string>
     <string name="apps_search_hint">Alkalmazások keresése</string>
     <string name="apps_sort_name">Név szerint</string>
     <string name="apps_sort_allowed_first">Engedélyezettek elöl</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Biometria vagy képernyőzár kérése, mielőtt egy alkalmazás hozzáférést kap</string>
     <string name="settings_announce_state">Állapotváltozások közzététele</string>
     <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed) az automatizáló alkalmazásoknak</string>
+    <string name="stealth_key_saved">Az aláírókulcs az APK mellé lett mentve %1$s néven. Az elrejtett verzió az első frissítése előtt kéri ezt a fájlt. Ne ossza meg senkivel.</string>
+    <string name="stealth_key_needed">Az elrejtett verziónak szüksége van az aláírókulcsára, hogy frissíthesse magát. Válassza ki az APK-val együtt mentett %1$s fájlt.</string>
+    <string name="stealth_key_mismatch">Ez a fájl nem ennek az alkalmazásnak az aláírókulcsa.</string>
+    <string name="notification_channel_auth_errors">Hitelesítési hibák</string>
     <string name="settings_access_log">Hozzáférési napló</string>
     <string name="settings_access_log_summary">Rögzíti, hogy az egyes alkalmazások mely rendszerszolgáltatásokat használják a Tsuyu-n keresztül, a tartalmat soha. Koppintson egy alkalmazásra a megtekintéshez.</string>
     <string name="access_log_title">Legutóbbi hozzáférések</string>

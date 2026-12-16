@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">کریش ہونے پر Tsuyu کو خود بخود دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update">اپ ڈیٹس کے بعد سروس دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update_summary">اگر Tsuyu چل رہا تھا تو ایپ اپ ڈیٹ کے بعد اسے دوبارہ شروع کریں</string>
+    <string name="settings_keep_adb_authorization">ADB کی اجازتیں برقرار رکھیں</string>
+    <string name="settings_keep_adb_authorization_summary">Android ان مجاز کمپیوٹرز اور ایپس کو بھول جاتا ہے جو 7 دن تک منسلک نہیں ہوئے۔ انہیں برقرار رکھنے کے لیے آن کریں۔ پورے آلے پر لاگو ہوتا ہے</string>
     <string name="settings_liveness_probe">جانچیں کہ Tsuyu جواب دے رہا ہے</string>
     <string name="settings_liveness_probe_summary">جب Tsuyu جواب دینا بند کر دے تو اسے دوبارہ شروع کریں</string>
     <string name="log_unresponsive">Tsuyu نے جواب دینا بند کر دیا</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">سب موقوف کریں</string>
     <string name="home_apps_paused">موقوف ہے</string>
     <string name="home_apps_resume">دوبارہ شروع کریں</string>
+    <string name="home_apps_still_allowed">اب بھی اجازت یافتہ: %1$s</string>
     <string name="apps_search_hint">ایپس تلاش کریں</string>
     <string name="apps_sort_name">نام کے لحاظ سے</string>
     <string name="apps_sort_allowed_first">اجازت یافتہ پہلے</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">ایپ کو رسائی ملنے سے پہلے بایومیٹرکس یا اسکرین لاک طلب کریں</string>
     <string name="settings_announce_state">حالت کی تبدیلیوں کا اعلان کریں</string>
     <string name="settings_announce_state_summary">آٹومیشن ایپس کو اضافی قدر \"state\" (running, stopped, crashed) کے ساتھ براڈکاسٹ %1$s بھیجیں</string>
+    <string name="stealth_key_saved">دستخطی کلید APK کے ساتھ %1$s کے نام سے محفوظ کر دی گئی ہے۔ چھپا ہوا ورژن اپنی پہلی اپ ڈیٹ سے پہلے یہ فائل مانگے گا۔ اسے کسی کے ساتھ شیئر نہ کریں۔</string>
+    <string name="stealth_key_needed">چھپے ہوئے ورژن کو خود کو اپ ڈیٹ کرنے کے لیے اپنی دستخطی کلید درکار ہے۔ APK کے ساتھ محفوظ کی گئی فائل %1$s منتخب کریں۔</string>
+    <string name="stealth_key_mismatch">یہ فائل اس ایپ کی دستخطی کلید نہیں ہے۔</string>
+    <string name="notification_channel_auth_errors">تصدیق کی خرابیاں</string>
     <string name="settings_access_log">رسائی لاگ</string>
     <string name="settings_access_log_summary">ریکارڈ کریں کہ ہر ایپ Tsuyu کے ذریعے کون سی سسٹم سروسز استعمال کرتی ہے، مواد کبھی نہیں۔ دیکھنے کے لیے ایپ پر ٹیپ کریں۔</string>
     <string name="access_log_title">حالیہ رسائی</string>

@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se kaatuu</string>
     <string name="settings_restart_after_update">Käynnistä palvelu uudelleen päivitysten jälkeen</string>
     <string name="settings_restart_after_update_summary">Käynnistä Tsuyu uudelleen sovelluspäivityksen jälkeen, jos se oli käynnissä</string>
+    <string name="settings_keep_adb_authorization">Säilytä ADB-valtuutukset</string>
+    <string name="settings_keep_adb_authorization_summary">Android unohtaa valtuutetut tietokoneet ja sovellukset, jotka eivät ole muodostaneet yhteyttä 7 päivään. Ota käyttöön säilyttääksesi ne. Koskee koko laitetta</string>
     <string name="settings_liveness_probe">Tarkista, että Tsuyu vastaa</string>
     <string name="settings_liveness_probe_summary">Käynnistä Tsuyu uudelleen, kun se lakkaa vastaamasta</string>
     <string name="log_unresponsive">Tsuyu lakkasi vastaamasta</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Keskeytä kaikki</string>
     <string name="home_apps_paused">Keskeytetty</string>
     <string name="home_apps_resume">Jatka</string>
+    <string name="home_apps_still_allowed">Edelleen sallitut: %1$s</string>
     <string name="apps_search_hint">Hae sovelluksia</string>
     <string name="apps_sort_name">Nimen mukaan</string>
     <string name="apps_sort_allowed_first">Sallitut ensin</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Pyydä biometristä tunnistusta tai näytön lukitusta ennen kuin sovellus saa käyttöoikeuden</string>
     <string name="settings_announce_state">Ilmoita tilan muutoksista</string>
     <string name="settings_announce_state_summary">Lähetä automaatiosovelluksille lähetys %1$s, jossa on lisätieto \"state\" (running, stopped, crashed)</string>
+    <string name="stealth_key_saved">Allekirjoitusavain tallennettiin APK:n viereen nimellä %1$s. Piilotettu versio pyytää tätä tiedostoa ennen ensimmäistä päivitystään. Älä jaa sitä.</string>
+    <string name="stealth_key_needed">Piilotettu versio tarvitsee allekirjoitusavaimensa päivittääkseen itsensä. Valitse tiedosto %1$s, joka tallennettiin APK:n kanssa.</string>
+    <string name="stealth_key_mismatch">Tämä tiedosto ei ole tämän sovelluksen allekirjoitusavain.</string>
+    <string name="notification_channel_auth_errors">Todennusvirheet</string>
     <string name="settings_access_log">Käyttöloki</string>
     <string name="settings_access_log_summary">Tallenna, mitä järjestelmäpalveluja kukin sovellus käyttää Tsuyun kautta, ei koskaan sisältöä. Napauta sovellusta nähdäksesi ne.</string>
     <string name="access_log_title">Viimeaikainen käyttö</string>

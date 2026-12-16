@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Reinicia Tsuyu automàticament si falla</string>
     <string name="settings_restart_after_update">Reinicia el servei després de les actualitzacions</string>
     <string name="settings_restart_after_update_summary">Reinicia Tsuyu després d\'actualitzar l\'aplicació si s\'estava executant</string>
+    <string name="settings_keep_adb_authorization">Conserva les autoritzacions d\'ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android oblida els ordinadors i les aplicacions autoritzats que no s\'han connectat durant 7 dies. Activa-ho per conservar-los. S\'aplica a tot el dispositiu</string>
     <string name="settings_liveness_probe">Comprova que Tsuyu respon</string>
     <string name="settings_liveness_probe_summary">Reinicia Tsuyu quan deixi de respondre</string>
     <string name="log_unresponsive">Tsuyu ha deixat de respondre</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Posa-ho tot en pausa</string>
     <string name="home_apps_paused">En pausa</string>
     <string name="home_apps_resume">Reprèn</string>
+    <string name="home_apps_still_allowed">Encara permeses: %1$s</string>
     <string name="apps_search_hint">Cerca aplicacions</string>
     <string name="apps_sort_name">Per nom</string>
     <string name="apps_sort_allowed_first">Primer les permeses</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Demana la biometria o el bloqueig de pantalla abans que una aplicació obtingui accés</string>
     <string name="settings_announce_state">Anuncia els canvis d\'estat</string>
     <string name="settings_announce_state_summary">Envia l\'emissió %1$s amb l\'extra \"state\" (running, stopped, crashed) a les aplicacions d\'automatització</string>
+    <string name="stealth_key_saved">La clau de signatura s\'ha desat al costat de l\'APK com a %1$s. La versió amagada demana aquest fitxer abans de la primera actualització. No el comparteixis.</string>
+    <string name="stealth_key_needed">La versió amagada necessita la seva clau de signatura per actualitzar-se. Tria el fitxer %1$s que es va desar juntament amb l\'APK.</string>
+    <string name="stealth_key_mismatch">Aquest fitxer no és la clau de signatura d\'aquesta aplicació.</string>
+    <string name="notification_channel_auth_errors">Errors d\'autenticació</string>
     <string name="settings_access_log">Registre d\'accés</string>
     <string name="settings_access_log_summary">Registra quins serveis del sistema utilitza cada aplicació a través de Tsuyu, mai el contingut. Toca una aplicació per veure\'ls.</string>
     <string name="access_log_title">Accés recent</string>

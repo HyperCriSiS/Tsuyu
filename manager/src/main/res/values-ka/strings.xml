@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu-ს ავტომატურად გადატვირთვა გაუმართაობისას</string>
     <string name="settings_restart_after_update">სერვისის გადატვირთვა განახლებების შემდეგ</string>
     <string name="settings_restart_after_update_summary">Tsuyu-ს გადატვირთვა აპის განახლების შემდეგ, თუ გაშვებული იყო</string>
+    <string name="settings_keep_adb_authorization">ADB ავტორიზაციების შენარჩუნება</string>
+    <string name="settings_keep_adb_authorization_summary">Android ივიწყებს ავტორიზებულ კომპიუტერებსა და აპებს, რომლებიც 7 დღის განმავლობაში არ დაკავშირებულა. ჩართეთ მათ შესანარჩუნებლად. მოქმედებს მთელ მოწყობილობაზე</string>
     <string name="settings_liveness_probe">შემოწმება, პასუხობს თუ არა Tsuyu</string>
     <string name="settings_liveness_probe_summary">Tsuyu-ს გადატვირთვა, როცა აღარ პასუხობს</string>
     <string name="log_unresponsive">Tsuyu აღარ პასუხობს</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">ყველას შეჩერება</string>
     <string name="home_apps_paused">შეჩერებულია</string>
     <string name="home_apps_resume">გაგრძელება</string>
+    <string name="home_apps_still_allowed">ჯერ კიდევ დაშვებულია: %1$s</string>
     <string name="apps_search_hint">აპების ძიება</string>
     <string name="apps_sort_name">სახელით</string>
     <string name="apps_sort_allowed_first">ჯერ დაშვებული</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">ბიომეტრიის ან ეკრანის დაბლოკვის მოთხოვნა, სანამ აპი წვდომას მიიღებს</string>
     <string name="settings_announce_state">მდგომარეობის ცვლილებების გამოცხადება</string>
     <string name="settings_announce_state_summary">ავტომატიზაციის აპებისთვის %1$s მაუწყებლობის გაგზავნა დამატებითი მნიშვნელობით \"state\" (running, stopped, crashed)</string>
+    <string name="stealth_key_saved">ხელმოწერის გასაღები შეინახა APK-ის გვერდით სახელით %1$s. დამალული ვერსია ამ ფაილს პირველი განახლების წინ მოითხოვს. არავის გაუზიაროთ.</string>
+    <string name="stealth_key_needed">დამალულ ვერსიას საკუთარი თავის გასაახლებლად ხელმოწერის გასაღები სჭირდება. აირჩიეთ ფაილი %1$s, რომელიც APK-თან ერთად შეინახა.</string>
+    <string name="stealth_key_mismatch">ეს ფაილი არ არის ამ აპის ხელმოწერის გასაღები.</string>
+    <string name="notification_channel_auth_errors">ავთენტიკაციის შეცდომები</string>
     <string name="settings_access_log">წვდომის ჟურნალი</string>
     <string name="settings_access_log_summary">ჩაიწეროს, რომელ სისტემურ სერვისებს იყენებს თითოეული აპი Tsuyu-ს მეშვეობით, შიგთავსი არასდროს. სანახავად შეეხეთ აპს.</string>
     <string name="access_log_title">ბოლო წვდომები</string>

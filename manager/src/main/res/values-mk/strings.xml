@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Автоматски рестартирај го Tsuyu ако падне</string>
     <string name="settings_restart_after_update">Рестартирај ја услугата по ажурирања</string>
     <string name="settings_restart_after_update_summary">Рестартирај го Tsuyu по ажурирање на апликацијата ако работел</string>
+    <string name="settings_keep_adb_authorization">Задржи ги ADB овластувањата</string>
+    <string name="settings_keep_adb_authorization_summary">Android ги заборава овластените компјутери и апликации што не се поврзале 7 дена. Вклучете за да ги задржите. Важи за целиот уред</string>
     <string name="settings_liveness_probe">Проверувај дали Tsuyu одговара</string>
     <string name="settings_liveness_probe_summary">Рестартирај го Tsuyu кога ќе престане да одговара</string>
     <string name="log_unresponsive">Tsuyu престана да одговара</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Паузирај ги сите</string>
     <string name="home_apps_paused">Паузирано</string>
     <string name="home_apps_resume">Продолжи</string>
+    <string name="home_apps_still_allowed">Сè уште дозволени: %1$s</string>
     <string name="apps_search_hint">Пребарај апликации</string>
     <string name="apps_sort_name">По име</string>
     <string name="apps_sort_allowed_first">Прво дозволените</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Побарај биометрија или заклучување на екранот пред апликација да добие пристап</string>
     <string name="settings_announce_state">Објавувај промени на состојбата</string>
     <string name="settings_announce_state_summary">Испраќај broadcast %1$s со extra \"state\" (running, stopped, crashed) до апликациите за автоматизација</string>
+    <string name="stealth_key_saved">Клучот за потпишување е зачуван покрај APK како %1$s. Скриената верзија ќе ја побара оваа датотека пред првото ажурирање. Не ја споделувајте.</string>
+    <string name="stealth_key_needed">На скриената верзија ѝ треба нејзиниот клуч за потпишување за да се ажурира. Изберете ја датотеката %1$s што е зачувана заедно со APK.</string>
+    <string name="stealth_key_mismatch">Оваа датотека не е клучот за потпишување на оваа апликација.</string>
+    <string name="notification_channel_auth_errors">Грешки при автентикација</string>
     <string name="settings_access_log">Дневник на пристап</string>
     <string name="settings_access_log_summary">Евидентирај кои системски услуги ги користи секоја апликација преку Tsuyu, никогаш содржината. Допрете апликација за да ги видите.</string>
     <string name="access_log_title">Неодамнешен пристап</string>

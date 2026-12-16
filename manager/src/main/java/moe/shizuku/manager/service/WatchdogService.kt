@@ -2,7 +2,6 @@ package moe.shizuku.manager.service
 
 import moe.shizuku.manager.utils.ActivityLog
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
@@ -21,6 +20,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import moe.shizuku.manager.R
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.ShizukuSettings
@@ -33,7 +33,9 @@ import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.worker.AdbStartWorker
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
+import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 
 class WatchdogService : Service() {
@@ -43,16 +45,18 @@ class WatchdogService : Service() {
     // A manager restarted after the server died never sees RUNNING -> CRASHED, so check once on start.
     // Only recover a server that ran during this boot and was not stopped on purpose.
     private val startupCheck = Runnable {
-        val state = ShizukuStateMachine.get()
-        val boot = ShizukuStateMachine.currentBoot()
-        if (boot < 0 || ShizukuSettings.getServerExpectedBoot() != boot ||
-            state == ShizukuStateMachine.State.STARTING ||
-            state == ShizukuStateMachine.State.STOPPING ||
-            AdbStartWorker.isPending(applicationContext)
-        ) return@Runnable
-        if (ShizukuStateMachine.update() != ShizukuStateMachine.State.RUNNING) {
-            ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
-            ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
+        worker.execute {
+            val state = ShizukuStateMachine.get()
+            val boot = ShizukuStateMachine.currentBoot()
+            if (boot < 0 || ShizukuSettings.getServerExpectedBoot() != boot ||
+                state == ShizukuStateMachine.State.STARTING ||
+                state == ShizukuStateMachine.State.STOPPING ||
+                AdbStartWorker.isPending(applicationContext)
+            ) return@execute
+            if (ShizukuStateMachine.update() != ShizukuStateMachine.State.RUNNING) {
+                ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
+                ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
+            }
         }
     }
 
@@ -63,19 +67,22 @@ class WatchdogService : Service() {
         override fun run() {
             handler.postDelayed(this, APP_OPEN_CHECK_MS)
             val since = appOpenSince
-            appOpenSince = System.currentTimeMillis()
-            val opened = StartOnApp.openedApps(applicationContext, since, appOpenSince)
-            val chosen = ShizukuSettings.getStartOnAppPackages()
-            val start = StartOnApp.shouldStart(
-                ShizukuSettings.getStartOnApp(),
-                ShizukuStateMachine.isDead(),
-                ShizukuReceiverStarter.canStartInBackground(applicationContext),
-                opened,
-                chosen
-            )
-            if (start && !AdbStartWorker.isPending(applicationContext)) ShizukuReceiverStarter.start(
-                applicationContext, reason = StartReason.Reason.APP, detail = opened.first { it in chosen }
-            )
+            val until = System.currentTimeMillis()
+            appOpenSince = until
+            worker.execute {
+                val opened = StartOnApp.openedApps(applicationContext, since, until)
+                val chosen = ShizukuSettings.getStartOnAppPackages()
+                val start = StartOnApp.shouldStart(
+                    ShizukuSettings.getStartOnApp(),
+                    ShizukuStateMachine.isDead(),
+                    ShizukuReceiverStarter.canStartInBackground(applicationContext),
+                    opened,
+                    chosen
+                )
+                if (start && !AdbStartWorker.isPending(applicationContext)) ShizukuReceiverStarter.start(
+                    applicationContext, reason = StartReason.Reason.APP, detail = opened.first { it in chosen }
+                )
+            }
         }
     }
 
@@ -102,9 +109,15 @@ class WatchdogService : Service() {
             val binder = Shizuku.getBinder() ?: return
             if (getSystemService(PowerManager::class.java).isDeviceIdleMode) return
             val run = ++livenessRun
+            // The last call to this server never returned and still holds its thread. Another one would only add a thread.
+            if (probing.getAndSet(binder) === binder) {
+                onLivenessResult(run, false)
+                return
+            }
             // A real call: Shizuku.getVersion() answers from its cache. A hung server never returns.
             thread(isDaemon = true) {
                 val ok = runCatching { IShizukuService.Stub.asInterface(binder).version }.isSuccess
+                probing.compareAndSet(binder, null)
                 handler.post { onLivenessResult(run, ok) }
             }
             handler.postDelayed({ onLivenessResult(run, false) }, LIVENESS_TIMEOUT_MS)
@@ -116,11 +129,13 @@ class WatchdogService : Service() {
         if (run != livenessRun) return
         livenessRun++
         if (!liveness.onResult(ok)) return
-        // Never while a start is in progress.
-        if (!ShizukuStateMachine.isRunning() || AdbStartWorker.isPending(applicationContext)) return
-        ActivityLog.add(ActivityLog.Event.UNRESPONSIVE)
-        // The starter kills the old server itself, as after an app update. A root start blocks.
-        thread { ShizukuReceiverStarter.start(applicationContext, true, reason = StartReason.Reason.UNRESPONSIVE) }
+        worker.execute {
+            // Never while a start is in progress.
+            if (!ShizukuStateMachine.isRunning() || AdbStartWorker.isPending(applicationContext)) return@execute
+            ActivityLog.add(ActivityLog.Event.UNRESPONSIVE)
+            // The starter kills the old server itself, as after an app update.
+            ShizukuReceiverStarter.start(applicationContext, true, reason = StartReason.Reason.UNRESPONSIVE)
+        }
     }
 
     private fun armLivenessCheck() {
@@ -143,13 +158,21 @@ class WatchdogService : Service() {
         }
     }
 
+    // A crash whose restart has not come up yet. The notification says "restarted", so it waits for the new server.
+    @Volatile
+    private var recovering = false
+
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         armAppOpenCheck()
         armLivenessCheck()
         if (it == ShizukuStateMachine.State.CRASHED) {
-            showCrashNotification()
+            recovering = true
             ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
-            ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
+            worker.execute { ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG) }
+        } else if (it == ShizukuStateMachine.State.RUNNING && recovering) {
+            recovering = false
+            // Not when the user started it in the end.
+            if (StartReason.current()?.reason == StartReason.Reason.WATCHDOG) showCrashNotification()
         }
     }
 
@@ -203,15 +226,7 @@ class WatchdogService : Service() {
 
     private fun buildNotification(): Notification {
         val channelId = "shizuku_watchdog"
-        val channelName = "Watchdog"
-
-        val channel = NotificationChannel(
-            channelId,
-            channelName,
-            NotificationManager.IMPORTANCE_LOW
-        )
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.createNotificationChannel(channel)
+        ShizukuReceiverStarter.createChannel(this, channelId, "Watchdog", NotificationManager.IMPORTANCE_LOW)
 
         val launchIntent = Intent(this, MainActivity::class.java).apply {
             addFlags(
@@ -246,15 +261,8 @@ class WatchdogService : Service() {
 
     private fun showCrashNotification() {
         val channelId = CRASH_CHANNEL_ID
-        val channelName = "Crash Reports"
-
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val channel = NotificationChannel(
-            channelId,
-            channelName,
-            NotificationManager.IMPORTANCE_DEFAULT
-        )
-        nm.createNotificationChannel(channel)
+        ShizukuReceiverStarter.createChannel(this, channelId, "Crash Reports", NotificationManager.IMPORTANCE_DEFAULT)
 
         val learnMoreIntent = Intent(Intent.ACTION_VIEW).apply {
             setData(Uri.parse("https://github.com/HyperCriSiS/Tsuyu/blob/master/HELP.md#tsuyu-keeps-stopping"))
@@ -289,10 +297,17 @@ class WatchdogService : Service() {
 
         private val isRunning = AtomicBoolean(false)
 
+        // The checks and starts block (root shell, WorkManager database, usage events), so they stay
+        // off the main thread, and run one after another so that two of them never start twice.
+        private val worker = Executors.newSingleThreadExecutor()
+
+        // The server whose liveness call has not returned yet. Outlives the service, like the thread of the call.
+        private val probing = AtomicReference<IBinder?>()
+
         @JvmStatic
         fun start(context: Context) {
             try {
-                context.startForegroundService(Intent(context, WatchdogService::class.java))
+                ContextCompat.startForegroundService(context, Intent(context, WatchdogService::class.java))
             } catch (e: Exception) {
                 Log.e("ShizukuApplication", "Failed to start WatchdogService: ${e.message}" )
             }

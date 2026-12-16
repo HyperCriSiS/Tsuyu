@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu po spadnjenju awtomatisce znowa startować</string>
     <string name="settings_restart_after_update">Słužbu po aktualizacijach znowa startować</string>
     <string name="settings_restart_after_update_summary">Tsuyu po aktualizaciji nałoženja znowa startować, jeli je běžał</string>
+    <string name="settings_keep_adb_authorization">ADB-awtorizacije wobchować</string>
+    <string name="settings_keep_adb_authorization_summary">Android zabudźe awtorizowane kompjutery a aplikacije, kotrež so 7 dnjow njejsu zwjazali. Zapinće to, zo byšće je wobchował. Płaći za cyły grat</string>
     <string name="settings_liveness_probe">Kontrolować, hač Tsuyu wotmołwja</string>
     <string name="settings_liveness_probe_summary">Tsuyu znowa startować, hdyž hižo njewotmołwja</string>
     <string name="log_unresponsive">Tsuyu hižo njewotmołwja</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Wšě pawzować</string>
     <string name="home_apps_paused">Pawzowane</string>
     <string name="home_apps_resume">Pokročować</string>
+    <string name="home_apps_still_allowed">Hišće dowolene: %1$s</string>
     <string name="apps_search_hint">Nałožki pytać</string>
     <string name="apps_sort_name">Po mjenje</string>
     <string name="apps_sort_allowed_first">Dowolene najprjedy</string>
@@ -405,6 +408,10 @@
     <string name="settings_confirm_grants_summary">Prjedy hač nałožk přistup dóstanje, so za biometriju abo zawěru wobrazowki prašeć</string>
     <string name="settings_announce_state">Změny stawa wozjewić</string>
     <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) nałožkam za awtomatizaciju pósłać</string>
+    <string name="stealth_key_saved">Podpisowy kluč je so pódla APK jako %1$s składował. Schowana wersija so před prěnjej aktualizaciju za tutej dataju praša. Njedźělće ju z nikim.</string>
+    <string name="stealth_key_needed">Schowana wersija trjeba swój podpisowy kluč, zo by so aktualizowała. Wubjerće dataju %1$s, kotraž je so hromadźe z APK składowała.</string>
+    <string name="stealth_key_mismatch">Tuta dataja njeje podpisowy kluč tutoho nałožka.</string>
+    <string name="notification_channel_auth_errors">Zmylki awtentifikacije</string>
     <string name="settings_access_log">Přistupny protokol</string>
     <string name="settings_access_log_summary">Zaznamjenić, kotre systemowe słužby kóždy nałožk přez Tsuyu wužiwa, ženje wobsah. Podótkńće so nałožka, zo byšće je widźał.</string>
     <string name="access_log_title">Najnowši přistup</string>

@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Takirisaj chik Tsuyu rakän we nik\'ayew</string>
     <string name="settings_restart_after_update">Takirisaj chik ri samaj chi rij ri k\'ak\'arisanïk</string>
     <string name="settings_restart_after_update_summary">Takirisaj chik Tsuyu chi rij ri ruk\'ak\'arisaxik ri chokoy we nisamäj</string>
+    <string name="settings_keep_adb_authorization">Tayaka\' kan ri autorización richin ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android numestaj ri kematz\'ib\' chuqa\' ri chokoy autorizado toq man yeok ta pa 7 q\'ij. Tatzija\' richin yek\'oje\' kan. Nisamäj pa ronojel ri okisab\'äl</string>
     <string name="settings_liveness_probe">Tinik\'öx we nisamäj Tsuyu</string>
     <string name="settings_liveness_probe_summary">Takirisaj chik Tsuyu we man nisamäj ta chik</string>
     <string name="log_unresponsive">Tsuyu man nisamäj ta chik</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Taq\'ata\' ronojel</string>
     <string name="home_apps_paused">Q\'aton</string>
     <string name="home_apps_resume">Titikïr chik</string>
+    <string name="home_apps_still_allowed">K\'a k\'o na b\'ey chike: %1$s</string>
     <string name="apps_search_hint">Tikanöx app</string>
     <string name="apps_sort_name">Chi rub\'i\'</string>
     <string name="apps_sort_allowed_first">Nab\'ey ri k\'o b\'ey chike</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Tak\'utuj ri biometría o ri bloqueo de pantalla chuwäch jun app nok</string>
     <string name="settings_announce_state">Taya\' rutzijol toq nijalatäj ri rub\'anikil</string>
     <string name="settings_announce_state_summary">Tataqa\' ri broadcast %1$s rik\'in ri extra \"state\" (running, stopped, crashed) chi ke ri app richin automatización</string>
+    <string name="stealth_key_saved">Ri llave richin firma xyak chi naqaj ri APK rik\'in ri b\'i\'aj %1$s. Ri versión muqul nuk\'utuj re wuj re\' chuwäch ri nab\'ey k\'ak\'a\' b\'anoj. Man taya\' chi ke ch\'aqa\' chik.</string>
+    <string name="stealth_key_needed">Ri versión muqul nrajo\' ri llave richin firma richin nuk\'ak\'arisaj ri\'. Tacha\' ri wuj %1$s ri xyak rik\'in ri APK.</string>
+    <string name="stealth_key_mismatch">Re wuj re\' man ja ta ri llave richin firma richin re app re\'.</string>
+    <string name="notification_channel_auth_errors">Sachoj richin autenticación</string>
     <string name="settings_access_log">Tz\'ib\'anïk richin nok</string>
     <string name="settings_access_log_summary">Titz\'ib\'äx achike taq samaj richin ri q\'inoj nukusaj jujun app rik\'in Tsuyu, man ri rupam ta. Tachapa\' jun app richin natz\'ët.</string>
     <string name="access_log_title">K\'ak\'a\' taq nok</string>

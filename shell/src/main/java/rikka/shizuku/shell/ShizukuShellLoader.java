@@ -16,6 +16,7 @@ import android.system.Os;
 import android.text.TextUtils;
 
 import java.io.File;
+import java.io.FileDescriptor;
 import java.util.Objects;
 
 import dalvik.system.BaseDexClassLoader;
@@ -27,6 +28,7 @@ public class ShizukuShellLoader {
     private static String[] args;
     private static String callingPackage;
     private static Handler handler;
+    private static Runnable requestTimeout;
 
     private static final Binder receiverBinder = new Binder() {
 
@@ -102,6 +104,8 @@ public class ShizukuShellLoader {
     }
 
     private static void onBinderReceived(IBinder binder, String sourceDir) {
+        // The binder arrived, so the transport works. A permission prompt may stay open longer than the timeout.
+        handler.removeCallbacks(requestTimeout);
         var base = sourceDir.substring(0, sourceDir.lastIndexOf('/'));
         String librarySearchPath = base + "/lib/" + VMRuntimeHidden.getRuntime().vmInstructionSet();
         String systemLibrarySearchPath = System.getProperty("java.library.path");
@@ -110,7 +114,8 @@ public class ShizukuShellLoader {
         }
 
         try {
-            System.out.println("Entering shell...");
+            // Only for a person at a terminal: redirected output must hold nothing but the command's own output.
+            if (Os.isatty(FileDescriptor.out)) System.out.println("Entering shell...");
             var classLoader = new BaseDexClassLoader(sourceDir, null, librarySearchPath, ClassLoader.getSystemClassLoader());
             Class<?> cls = classLoader.loadClass("moe.shizuku.manager.shell.Shell");
             cls.getDeclaredMethod("main", String[].class, String.class, IBinder.class, Handler.class)
@@ -158,14 +163,15 @@ public class ShizukuShellLoader {
             System.exit(1);
         }
 
-        handler.postDelayed(() -> abort(
+        requestTimeout = () -> abort(
                 String.format(
                         "Request timeout. " +
                         "If you are using stealth mode, MANAGER_APPLICATION_ID may not be correct. Please set this environment variable in rish to the package name of Shizuku.\n" +
                         "Otherwise, the connection between the current app (%1$s) and Shizuku app may be blocked by your system. " +
                         "Please disable all battery optimization features for both current app (%1$s) and Shizuku app.",
                         packageName)
-        ), 5000);
+        );
+        handler.postDelayed(requestTimeout, 5000);
 
         Looper.loop();
         System.exit(0);

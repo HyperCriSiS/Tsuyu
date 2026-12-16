@@ -142,7 +142,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
         val last = BootLog.entries().lastOrNull()
         when (last?.event) {
             BootLog.Event.STARTED -> addRow(Mark.DONE, context.getString(R.string.home_check_last_start_ok, time(last.time)))
-            BootLog.Event.FAILED -> addRow(Mark.WARN, context.getString(R.string.home_check_last_start_failed, time(last.time)), last.detail)
+            BootLog.Event.FAILED, BootLog.Event.RETRY -> addRow(Mark.WARN, context.getString(R.string.home_check_last_start_failed, time(last.time)), last.detail)
             BootLog.Event.WAITING_WIFI -> addRow(Mark.WARN, context.getString(R.string.home_check_last_start_waiting))
             else -> Unit
         }

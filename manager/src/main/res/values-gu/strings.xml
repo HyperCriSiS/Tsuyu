@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu ક્રૅશ થાય તો આપમેળે ફરી શરૂ કરો</string>
     <string name="settings_restart_after_update">અપડેટ પછી સેવા ફરી શરૂ કરો</string>
     <string name="settings_restart_after_update_summary">Tsuyu ચાલુ હોય તો ઍપ અપડેટ પછી તેને ફરી શરૂ કરો</string>
+    <string name="settings_keep_adb_authorization">ADB અધિકૃતતા જાળવી રાખો</string>
+    <string name="settings_keep_adb_authorization_summary">7 દિવસ સુધી કનેક્ટ ન થયેલા અધિકૃત કમ્પ્યુટર અને ઍપને Android ભૂલી જાય છે. તેમને જાળવવા માટે ચાલુ કરો. આખા ડિવાઇસ પર લાગુ પડે છે</string>
     <string name="settings_liveness_probe">Tsuyu પ્રતિસાદ આપે છે કે નહીં તે તપાસો</string>
     <string name="settings_liveness_probe_summary">Tsuyu પ્રતિસાદ આપવાનું બંધ કરે ત્યારે તેને ફરી શરૂ કરો</string>
     <string name="log_unresponsive">Tsuyu એ પ્રતિસાદ આપવાનું બંધ કર્યું</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">બધું થોભાવો</string>
     <string name="home_apps_paused">થોભાવેલ</string>
     <string name="home_apps_resume">ફરી શરૂ કરો</string>
+    <string name="home_apps_still_allowed">હજુ પણ મંજૂર: %1$s</string>
     <string name="apps_search_hint">ઍપ શોધો</string>
     <string name="apps_sort_name">નામ પ્રમાણે</string>
     <string name="apps_sort_allowed_first">મંજૂર પહેલા</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">ઍપને ઍક્સેસ મળે તે પહેલાં બાયોમેટ્રિક્સ અથવા સ્ક્રીન લૉક માગો</string>
     <string name="settings_announce_state">સ્થિતિના ફેરફારો જાહેર કરો</string>
     <string name="settings_announce_state_summary">ઑટોમેશન ઍપને \"state\" એક્સ્ટ્રા (running, stopped, crashed) સાથે %1$s બ્રૉડકાસ્ટ મોકલો</string>
+    <string name="stealth_key_saved">સાઇનિંગ કી APKની બાજુમાં %1$s નામે સાચવવામાં આવી છે. છુપાવેલું વર્ઝન તેના પહેલા અપડેટ પહેલાં આ ફાઇલ માગશે. તેને કોઈની સાથે શેર કરશો નહીં.</string>
+    <string name="stealth_key_needed">છુપાવેલા વર્ઝનને પોતાને અપડેટ કરવા માટે તેની સાઇનિંગ કી જોઈએ છે. APK સાથે સાચવેલી %1$s ફાઇલ પસંદ કરો.</string>
+    <string name="stealth_key_mismatch">આ ફાઇલ આ ઍપની સાઇનિંગ કી નથી.</string>
+    <string name="notification_channel_auth_errors">પ્રમાણીકરણની ભૂલો</string>
     <string name="settings_access_log">ઍક્સેસ લૉગ</string>
     <string name="settings_access_log_summary">દરેક ઍપ Tsuyu દ્વારા કઈ સિસ્ટમ સેવાઓ વાપરે છે તે નોંધો, સામગ્રી ક્યારેય નહીં. જોવા માટે ઍપ પર ટૅપ કરો.</string>
     <string name="access_log_title">તાજેતરની ઍક્સેસ</string>

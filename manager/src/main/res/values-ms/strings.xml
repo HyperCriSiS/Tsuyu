@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Mulakan semula Tsuyu secara automatik jika ia ranap</string>
     <string name="settings_restart_after_update">Mulakan semula perkhidmatan selepas kemas kini</string>
     <string name="settings_restart_after_update_summary">Mulakan semula Tsuyu selepas kemas kini apl jika ia sedang berjalan</string>
+    <string name="settings_keep_adb_authorization">Kekalkan kebenaran ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android melupakan komputer dan apl dibenarkan yang tidak bersambung selama 7 hari. Hidupkan untuk mengekalkannya. Terpakai pada seluruh peranti</string>
     <string name="settings_liveness_probe">Semak bahawa Tsuyu bertindak balas</string>
     <string name="settings_liveness_probe_summary">Mulakan semula Tsuyu apabila ia berhenti bertindak balas</string>
     <string name="log_unresponsive">Tsuyu berhenti bertindak balas</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Jeda semua</string>
     <string name="home_apps_paused">Dijeda</string>
     <string name="home_apps_resume">Sambung semula</string>
+    <string name="home_apps_still_allowed">Masih dibenarkan: %1$s</string>
     <string name="apps_search_hint">Cari apl</string>
     <string name="apps_sort_name">Mengikut nama</string>
     <string name="apps_sort_allowed_first">Dibenarkan dahulu</string>
@@ -402,6 +405,10 @@
     <string name="settings_confirm_grants_summary">Minta biometrik atau kunci skrin sebelum apl mendapat akses</string>
     <string name="settings_announce_state">Umumkan perubahan keadaan</string>
     <string name="settings_announce_state_summary">Hantar siaran %1$s dengan tambahan \"state\" (running, stopped, crashed) kepada apl automasi</string>
+    <string name="stealth_key_saved">Kunci tandatangan disimpan di sebelah APK sebagai %1$s. Versi tersembunyi meminta fail ini sebelum kemas kini pertamanya. Jangan kongsikannya.</string>
+    <string name="stealth_key_needed">Versi tersembunyi memerlukan kunci tandatangannya untuk mengemas kini dirinya. Pilih fail %1$s yang disimpan bersama APK.</string>
+    <string name="stealth_key_mismatch">Fail ini bukan kunci tandatangan apl ini.</string>
+    <string name="notification_channel_auth_errors">Ralat pengesahan</string>
     <string name="settings_access_log">Log akses</string>
     <string name="settings_access_log_summary">Rekod perkhidmatan sistem yang digunakan oleh setiap apl melalui Tsuyu, tidak sekali-kali kandungannya. Ketik apl untuk melihatnya.</string>
     <string name="access_log_title">Akses terbaharu</string>

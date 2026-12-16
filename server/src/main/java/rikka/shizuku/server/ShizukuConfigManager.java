@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -39,8 +40,6 @@ import rikka.shizuku.server.ktx.HandlerKt;
 
 public class ShizukuConfigManager extends ConfigManager {
 
-    private static final Gson GSON_IN = new GsonBuilder()
-            .create();
     private static final Gson GSON_OUT = new GsonBuilder()
             .setVersion(ShizukuConfig.LATEST_VERSION)
             .create();
@@ -55,15 +54,18 @@ public class ShizukuConfigManager extends ConfigManager {
         try {
             stream = ATOMIC_FILE.openRead();
         } catch (FileNotFoundException e) {
+            // An existing file that can't be opened is not a first start.
+            if (ATOMIC_FILE.getBaseFile().exists()) {
+                LOGGER.w("can't read config %s, running without it: %s", FILE, e);
+                return ShizukuConfig.notLoaded();
+            }
             LOGGER.i("no existing config file " + ATOMIC_FILE.getBaseFile() + "; starting empty");
             return new ShizukuConfig();
         }
 
-        ShizukuConfig config = null;
+        ShizukuConfig config;
         try {
-            config = GSON_IN.fromJson(new InputStreamReader(stream), ShizukuConfig.class);
-        } catch (Throwable tr) {
-            LOGGER.w(tr, "load config");
+            config = ShizukuConfig.parse(new InputStreamReader(stream));
         } finally {
             try {
                 stream.close();
@@ -72,7 +74,11 @@ public class ShizukuConfigManager extends ConfigManager {
             }
         }
         if (config != null) return config;
-        return new ShizukuConfig();
+
+        // No first start: an empty config of version 0 would adopt every runtime permission as a grant, and
+        // one of the latest version would revoke them all. The file stays as it is for the next start.
+        LOGGER.w("damaged config %s, running without it", FILE);
+        return ShizukuConfig.notLoaded();
     }
 
     public static void write(String json) {
@@ -115,10 +121,11 @@ public class ShizukuConfigManager extends ConfigManager {
 
         @Override
         public void run() {
-            // Binder threads change config while it is serialized here.
             // Binder threads change config, so serialize under the lock but keep the slow write outside it.
             String json;
             synchronized (ShizukuConfigManager.this) {
+                // An unread file is never replaced: changes stay in memory, the next start reads it again.
+                if (!config.loaded) return;
                 config.lastSeen = System.currentTimeMillis();
                 json = GSON_OUT.toJson(config);
             }
@@ -190,7 +197,7 @@ public class ShizukuConfigManager extends ConfigManager {
         boolean adopt = config.version < ShizukuConfig.LATEST_VERSION && checkReliable;
         // An app missed by a failed query would lose its grant, so only a complete run ends the adoption.
         boolean complete = true;
-        for (int userId : UserManagerApis.getUserIdsNoThrow()) {
+        for (int userId : config.loaded ? UserManagerApis.getUserIdsNoThrow() : Collections.<Integer>emptyList()) {
             List<PackageInfo> installed = InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId);
             // Every user has packages, so an empty list is a failed query.
             complete &= !installed.isEmpty();
@@ -404,6 +411,10 @@ public class ShizukuConfigManager extends ConfigManager {
         } else {
             int newValue = (entry.flags & ~mask) | (mask & values);
             if (newValue == entry.flags) {
+                // A second package of a shared UID comes with the flags the first one stored.
+                if (entry.addPackages(packages)) {
+                    scheduleWriteLocked();
+                }
                 return;
             }
             entry.flags = newValue;
@@ -418,14 +429,7 @@ public class ShizukuConfigManager extends ConfigManager {
                 entry.lastUsed = System.currentTimeMillis();
             }
         }
-        if (packages != null) {
-            for (String packageName : packages) {
-                if (entry.packages.contains(packageName)) {
-                    continue;
-                }
-                entry.packages.add(packageName);
-            }
-        }
+        entry.addPackages(packages);
         if (GrantSync.permissionChanged(oldFlags, entry.flags)) {
             // The runtime permission changes right away. If the server ended before a delayed write, the
             // next start would find a runtime permission without a stored grant and revoke it.

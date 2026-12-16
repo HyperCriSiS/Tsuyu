@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">راه‌اندازی مجدد خودکار Tsuyu در صورت از کار افتادن</string>
     <string name="settings_restart_after_update">راه‌اندازی مجدد سرویس پس از به‌روزرسانی‌ها</string>
     <string name="settings_restart_after_update_summary">راه‌اندازی مجدد Tsuyu پس از به‌روزرسانی برنامه، اگر در حال اجرا بود</string>
+    <string name="settings_keep_adb_authorization">حفظ مجوزهای ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android رایانه‌ها و برنامه‌های مجازی را که ۷ روز وصل نشده‌اند فراموش می‌کند. برای نگه داشتن آن‌ها روشن کنید. برای کل دستگاه اعمال می‌شود</string>
     <string name="settings_liveness_probe">بررسی پاسخ‌گویی Tsuyu</string>
     <string name="settings_liveness_probe_summary">راه‌اندازی مجدد Tsuyu هنگامی که دیگر پاسخ نمی‌دهد</string>
     <string name="log_unresponsive">Tsuyu دیگر پاسخ نمی‌دهد</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">توقف موقت همه</string>
     <string name="home_apps_paused">موقتاً متوقف شده</string>
     <string name="home_apps_resume">ازسرگیری</string>
+    <string name="home_apps_still_allowed">هنوز مجاز: %1$s</string>
     <string name="apps_search_hint">جستجوی برنامه‌ها</string>
     <string name="apps_sort_name">بر اساس نام</string>
     <string name="apps_sort_allowed_first">ابتدا مجازها</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">پیش از دسترسی یافتن برنامه، زیست‌سنجشی یا قفل صفحه درخواست شود</string>
     <string name="settings_announce_state">اعلام تغییرات وضعیت</string>
     <string name="settings_announce_state_summary">ارسال همه‌پخشی %1$s با مقدار اضافی \"state\" (running, stopped, crashed) به برنامه‌های خودکارسازی</string>
+    <string name="stealth_key_saved">کلید امضا در کنار APK با نام %1$s ذخیره شد. نسخه پنهان پیش از اولین به‌روزرسانی این فایل را می‌خواهد. آن را با کسی به اشتراک نگذارید.</string>
+    <string name="stealth_key_needed">نسخه پنهان برای به‌روزرسانی خود به کلید امضایش نیاز دارد. فایل %1$s را که همراه APK ذخیره شده است انتخاب کنید.</string>
+    <string name="stealth_key_mismatch">این فایل کلید امضای این برنامه نیست.</string>
+    <string name="notification_channel_auth_errors">خطاهای احراز هویت</string>
     <string name="settings_access_log">گزارش دسترسی</string>
     <string name="settings_access_log_summary">ثبت اینکه هر برنامه از طریق Tsuyu از کدام سرویس‌های سیستم استفاده می‌کند، هرگز محتوا. برای دیدن، روی یک برنامه ضربه بزنید.</string>
     <string name="access_log_title">دسترسی اخیر</string>

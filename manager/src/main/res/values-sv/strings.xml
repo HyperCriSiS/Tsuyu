@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Starta om Tsuyu automatiskt om den kraschar</string>
     <string name="settings_restart_after_update">Starta om tjänsten efter uppdateringar</string>
     <string name="settings_restart_after_update_summary">Starta om Tsuyu efter en appuppdatering om den kördes</string>
+    <string name="settings_keep_adb_authorization">Behåll ADB-auktoriseringar</string>
+    <string name="settings_keep_adb_authorization_summary">Android glömmer auktoriserade datorer och appar som inte har anslutit på 7 dagar. Slå på för att behålla dem. Gäller hela enheten</string>
     <string name="settings_liveness_probe">Kontrollera att Tsuyu svarar</string>
     <string name="settings_liveness_probe_summary">Starta om Tsuyu när den slutar svara</string>
     <string name="log_unresponsive">Tsuyu slutade svara</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Pausa alla</string>
     <string name="home_apps_paused">Pausad</string>
     <string name="home_apps_resume">Återuppta</string>
+    <string name="home_apps_still_allowed">Fortfarande tillåtna: %1$s</string>
     <string name="apps_search_hint">Sök appar</string>
     <string name="apps_sort_name">Efter namn</string>
     <string name="apps_sort_allowed_first">Tillåtna först</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Be om biometri eller skärmlåset innan en app får åtkomst</string>
     <string name="settings_announce_state">Meddela tillståndsändringar</string>
     <string name="settings_announce_state_summary">Skicka sändningen %1$s med extravärdet \"state\" (running, stopped, crashed) till automatiseringsappar</string>
+    <string name="stealth_key_saved">Signeringsnyckeln sparades bredvid APK:n som %1$s. Den dolda versionen frågar efter den här filen före sin första uppdatering. Dela den inte.</string>
+    <string name="stealth_key_needed">Den dolda versionen behöver sin signeringsnyckel för att uppdatera sig själv. Välj filen %1$s som sparades tillsammans med APK:n.</string>
+    <string name="stealth_key_mismatch">Den här filen är inte signeringsnyckeln för den här appen.</string>
+    <string name="notification_channel_auth_errors">Autentiseringsfel</string>
     <string name="settings_access_log">Åtkomstlogg</string>
     <string name="settings_access_log_summary">Registrera vilka systemtjänster varje app använder via Tsuyu, aldrig innehållet. Tryck på en app för att se dem.</string>
     <string name="access_log_title">Senaste åtkomst</string>

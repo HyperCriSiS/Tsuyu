@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.11.1" type="baseline" client="gradle" dependencies="false" name="AGP (8.11.1)" variant="all" version="8.11.1">
+
+    <issue
+        id="BlockedPrivateApi"
+        message="Reflective access to asInterface is forbidden when targeting API 37 and above"
+        errorLine1="            sPermissionManager = stubClass.getDeclaredMethod(&quot;asInterface&quot;, IBinder.class).invoke(null, binder);"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/rikka/shizuku/server/util/Android17Compat.java"
+            line="43"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="DiscouragedPrivateApi"
+        message="Reflective access to asInterface, which is not part of the public SDK and therefore likely to change in future Android releases"
+        errorLine1="            sPackageManager = stubClass.getDeclaredMethod(&quot;asInterface&quot;, IBinder.class).invoke(null, binder);"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/rikka/shizuku/server/util/Android17Compat.java"
+            line="34"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 30 (current min is 24): `userType`"
+        errorLine1="                &quot;android.os.usertype.profile.MANAGED&quot;.equals(userInfo.userType) :"
+        errorLine2="                                                                      ~~~~~~~~">
+        <location
+            file="src/main/java/rikka/shizuku/server/ShizukuService.java"
+            line="299"
+            column="71"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            Class&lt;?> stubClass = Class.forName(&quot;android.content.pm.IPackageManager$Stub&quot;);"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/rikka/shizuku/server/util/Android17Compat.java"
+            line="33"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            Class&lt;?> stubClass = Class.forName(&quot;android.permission.IPermissionManager$Stub&quot;);"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/rikka/shizuku/server/util/Android17Compat.java"
+            line="42"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of Gradle than 8.14 is available: 8.14.9"
+        errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-8.14-bin.zip"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="../gradle/wrapper/gradle-wrapper.properties"
+            line="3"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.annotation:annotation than 1.3.0 is available: 1.11.0"
+        errorLine1="    implementation &quot;androidx.annotation:annotation:1.3.0&quot;"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle"
+            line="22"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.google.code.gson:gson than 2.13.1 is available: 2.15.0"
+        errorLine1="    implementation &quot;com.google.code.gson:gson:2.13.1&quot;"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle"
+            line="23"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="    @RequiresApi(api = Build.VERSION_CODES.N)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/rikka/shizuku/server/BinderSender.java"
+            line="82"
+            column="5"/>
+    </issue>
+
+</issues>

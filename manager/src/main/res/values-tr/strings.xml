@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu çökerse otomatik olarak yeniden başlat</string>
     <string name="settings_restart_after_update">Güncellemelerden sonra hizmeti yeniden başlat</string>
     <string name="settings_restart_after_update_summary">Tsuyu çalışıyorsa uygulama güncellemesinden sonra yeniden başlat</string>
+    <string name="settings_keep_adb_authorization">ADB yetkilerini koru</string>
+    <string name="settings_keep_adb_authorization_summary">Android, 7 gün boyunca bağlanmayan yetkili bilgisayarları ve uygulamaları unutur. Korumak için açın. Tüm cihaz için geçerlidir</string>
     <string name="settings_liveness_probe">Tsuyu yanıt veriyor mu, denetle</string>
     <string name="settings_liveness_probe_summary">Tsuyu yanıt vermeyi bıraktığında yeniden başlat</string>
     <string name="log_unresponsive">Tsuyu yanıt vermeyi bıraktı</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Tümünü duraklat</string>
     <string name="home_apps_paused">Duraklatıldı</string>
     <string name="home_apps_resume">Devam ettir</string>
+    <string name="home_apps_still_allowed">Hâlâ izin verilenler: %1$s</string>
     <string name="apps_search_hint">Uygulamalarda ara</string>
     <string name="apps_sort_name">Ada göre</string>
     <string name="apps_sort_allowed_first">Önce izin verilenler</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Bir uygulama erişim almadan önce biyometri veya ekran kilidi iste</string>
     <string name="settings_announce_state">Durum değişikliklerini duyur</string>
     <string name="settings_announce_state_summary">Otomasyon uygulamalarına \"state\" ekstrasıyla (running, stopped, crashed) %1$s yayınını gönder</string>
+    <string name="stealth_key_saved">İmza anahtarı APK\'nın yanına %1$s olarak kaydedildi. Gizli sürüm ilk güncellemesinden önce bu dosyayı ister. Kimseyle paylaşmayın.</string>
+    <string name="stealth_key_needed">Gizli sürümün kendini güncellemesi için imza anahtarı gerekir. APK ile birlikte kaydedilen %1$s dosyasını seçin.</string>
+    <string name="stealth_key_mismatch">Bu dosya bu uygulamanın imza anahtarı değil.</string>
+    <string name="notification_channel_auth_errors">Kimlik doğrulama hataları</string>
     <string name="settings_access_log">Erişim günlüğü</string>
     <string name="settings_access_log_summary">Her uygulamanın Tsuyu üzerinden hangi sistem hizmetlerini kullandığını kaydet, içeriği asla. Görmek için bir uygulamaya dokunun.</string>
     <string name="access_log_title">Son erişimler</string>

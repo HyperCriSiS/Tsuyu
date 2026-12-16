@@ -8,7 +8,8 @@ import moe.shizuku.manager.ShizukuSettings
  */
 object BootLog {
 
-    enum class Event { BOOT, ATTEMPT, WAITING_WIFI, PORT_FOUND, STARTED, FAILED }
+    // RETRY is a failed attempt that will be repeated, FAILED the end of the start.
+    enum class Event { BOOT, ATTEMPT, WAITING_WIFI, PORT_FOUND, STARTED, FAILED, RETRY }
 
     data class Entry(val time: Long, val event: Event, val detail: String)
 
@@ -25,14 +26,14 @@ object BootLog {
     fun add(event: Event, detail: String = ""): Boolean {
         val current = if (event == Event.BOOT) emptyList() else ofBoot(entries(), ShizukuStateMachine.currentBoot())
         if (!accepts(current.map { it.event }, event)) return false
-        val lines = raw().lines().filter { it.isNotEmpty() }.takeLast(MAX_ENTRIES - 1)
         val line = "${System.currentTimeMillis()}\t${event.name}\t${detail.replace('\n', ' ').replace('\t', ' ')}"
-        ShizukuSettings.getPreferences().edit().putString(KEY, (lines + line).joinToString("\n")).apply()
+        val lines = trim(raw().lines().filter { it.isNotEmpty() } + line)
+        ShizukuSettings.getPreferences().edit().putString(KEY, lines.joinToString("\n")).apply()
         when (event) {
             Event.ATTEMPT -> ActivityLog.Event.BOOT_ATTEMPT
             Event.WAITING_WIFI -> ActivityLog.Event.BOOT_WAITING_WIFI
             Event.PORT_FOUND -> ActivityLog.Event.BOOT_PORT
-            Event.FAILED -> ActivityLog.Event.BOOT_FAILED
+            Event.FAILED, Event.RETRY -> ActivityLog.Event.BOOT_FAILED
             // The boot and the start are recorded where they happen.
             Event.BOOT, Event.STARTED -> null
         }?.let { ActivityLog.add(it, detail) }
@@ -45,6 +46,10 @@ object BootLog {
      */
     internal fun accepts(current: List<Event>, event: Event) = event == Event.BOOT ||
         (current.firstOrNull() == Event.BOOT && Event.STARTED !in current && Event.FAILED !in current)
+
+    /** Drops the oldest steps, but never the first line: without [Event.BOOT] and its boot count the log would end. */
+    internal fun <T> trim(lines: List<T>): List<T> =
+        if (lines.size <= MAX_ENTRIES) lines else lines.take(1) + lines.takeLast(MAX_ENTRIES - 1)
 
     /** A log left over from an earlier boot says nothing about this one: [Event.BOOT] carries the boot count. */
     internal fun ofBoot(entries: List<Entry>, boot: Int) =

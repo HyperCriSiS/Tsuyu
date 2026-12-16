@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu 崩溃后自动重新启动</string>
     <string name="settings_restart_after_update">更新后重新启动服务</string>
     <string name="settings_restart_after_update_summary">如果 Tsuyu 之前正在运行，则在应用更新后重新启动</string>
+    <string name="settings_keep_adb_authorization">保留 ADB 授权</string>
+    <string name="settings_keep_adb_authorization_summary">Android 会忘记 7 天未连接的已授权电脑和应用。开启后将保留它们。对整台设备生效</string>
     <string name="settings_liveness_probe">检查 Tsuyu 是否响应</string>
     <string name="settings_liveness_probe_summary">Tsuyu 停止响应时重新启动</string>
     <string name="log_unresponsive">Tsuyu 已停止响应</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">全部暂停</string>
     <string name="home_apps_paused">已暂停</string>
     <string name="home_apps_resume">恢复</string>
+    <string name="home_apps_still_allowed">仍然允许：%1$s</string>
     <string name="apps_search_hint">搜索应用</string>
     <string name="apps_sort_name">按名称</string>
     <string name="apps_sort_allowed_first">已允许优先</string>
@@ -402,6 +405,10 @@
     <string name="settings_confirm_grants_summary">在应用获得访问权限前,要求进行生物识别或屏幕锁定验证</string>
     <string name="settings_announce_state">通告状态变化</string>
     <string name="settings_announce_state_summary">向自动化应用发送广播 %1$s,附带 extra \"state\"(running、stopped、crashed)</string>
+    <string name="stealth_key_saved">签名密钥已保存在 APK 旁边，文件名为 %1$s。隐藏版本在首次更新前会要求提供此文件。请勿分享。</string>
+    <string name="stealth_key_needed">隐藏版本需要其签名密钥才能自行更新。请选择与 APK 一起保存的文件 %1$s。</string>
+    <string name="stealth_key_mismatch">此文件不是本应用的签名密钥。</string>
+    <string name="notification_channel_auth_errors">身份验证错误</string>
     <string name="settings_access_log">访问日志</string>
     <string name="settings_access_log_summary">记录每个应用通过 Tsuyu 使用了哪些系统服务，绝不记录内容。点按应用即可查看。</string>
     <string name="access_log_title">最近的访问</string>

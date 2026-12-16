@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tự động khởi động lại Tsuyu nếu bị lỗi</string>
     <string name="settings_restart_after_update">Khởi động lại dịch vụ sau khi cập nhật</string>
     <string name="settings_restart_after_update_summary">Khởi động lại Tsuyu sau khi cập nhật ứng dụng nếu đang chạy</string>
+    <string name="settings_keep_adb_authorization">Giữ các ủy quyền ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android sẽ quên các máy tính và ứng dụng đã ủy quyền nếu không kết nối trong 7 ngày. Bật để giữ lại. Áp dụng cho toàn bộ thiết bị</string>
     <string name="settings_liveness_probe">Kiểm tra xem Tsuyu có phản hồi không</string>
     <string name="settings_liveness_probe_summary">Khởi động lại Tsuyu khi ngừng phản hồi</string>
     <string name="log_unresponsive">Tsuyu ngừng phản hồi</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Tạm dừng tất cả</string>
     <string name="home_apps_paused">Đã tạm dừng</string>
     <string name="home_apps_resume">Tiếp tục</string>
+    <string name="home_apps_still_allowed">Vẫn được cho phép: %1$s</string>
     <string name="apps_search_hint">Tìm ứng dụng</string>
     <string name="apps_sort_name">Theo tên</string>
     <string name="apps_sort_allowed_first">Đã cho phép trước</string>
@@ -402,6 +405,10 @@
     <string name="settings_confirm_grants_summary">Yêu cầu sinh trắc học hoặc khóa màn hình trước khi ứng dụng được cấp quyền truy cập</string>
     <string name="settings_announce_state">Thông báo thay đổi trạng thái</string>
     <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed) đến các ứng dụng tự động hóa</string>
+    <string name="stealth_key_saved">Khóa ký đã được lưu bên cạnh APK với tên %1$s. Phiên bản ẩn sẽ yêu cầu tệp này trước lần cập nhật đầu tiên. Đừng chia sẻ tệp này.</string>
+    <string name="stealth_key_needed">Phiên bản ẩn cần khóa ký của nó để tự cập nhật. Hãy chọn tệp %1$s đã được lưu cùng với APK.</string>
+    <string name="stealth_key_mismatch">Tệp này không phải là khóa ký của ứng dụng này.</string>
+    <string name="notification_channel_auth_errors">Lỗi xác thực</string>
     <string name="settings_access_log">Nhật ký truy cập</string>
     <string name="settings_access_log_summary">Ghi lại dịch vụ hệ thống mà mỗi ứng dụng dùng qua Tsuyu, không bao giờ ghi nội dung. Nhấn vào ứng dụng để xem.</string>
     <string name="access_log_title">Truy cập gần đây</string>

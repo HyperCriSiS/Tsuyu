@@ -6,13 +6,16 @@ import android.provider.DocumentsContract
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
+import java.io.IOException
 import kotlin.math.roundToInt
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.app.AppBarActivity
 import moe.shizuku.manager.databinding.TerminalTutorialActivityBinding
 import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.utils.CustomTabsHelper
+import moe.shizuku.manager.utils.copyVerified
 import rikka.compatibility.DeviceCompatibility
 import rikka.html.text.HtmlCompat
 import rikka.insets.*
@@ -34,6 +37,9 @@ class ShellTutorialActivity : AppBarActivity() {
             val child =
                 DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
 
+            // Files from an earlier export are written over in place. Deleting them first would
+            // leave the folder without a working pair if a write fails afterwards.
+            val existing = HashMap<String, Uri>()
             cr.query(
                 child,
                 arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME),
@@ -42,34 +48,41 @@ class ShellTutorialActivity : AppBarActivity() {
                 null
             )?.use {
                 while (it.moveToNext()) {
-                    val id = it.getString(0)
-                    val name = it.getString(1)
-                    if (name == SH_NAME || name == DEX_NAME) {
-                        DocumentsContract.deleteDocument(cr, DocumentsContract.buildDocumentUriUsingTree(tree, id))
-                    }
+                    existing[it.getString(1)] = DocumentsContract.buildDocumentUriUsingTree(tree, it.getString(0))
                 }
             }
 
             fun writeToDocument(name: String) {
-                DocumentsContract.createDocument(contentResolver, doc, "application/octet-stream", name)?.runCatching {
-                    cr.openOutputStream(this)?.let { output ->
-                        assets.open(name).use { input ->
-                            if (name == SH_NAME) {
-                                input.bufferedReader().use {
-                                    val text = it.readText()
-                                        .replace("MANAGER_PKG", applicationContext.packageName)
-                                    output.write(text.toByteArray())
-                                }
-                            } else {
-                                input.copyTo(output)
-                            }
-                        }
+                val content = assets.open(name).use { it.readBytes() }.let {
+                    if (name == SH_NAME) String(it).replace("MANAGER_PKG", applicationContext.packageName).toByteArray() else it
+                }
+                fun create() = DocumentsContract.createDocument(cr, doc, "application/octet-stream", name)
+                    ?: throw IOException("Could not create $name in the selected folder")
+                var target = existing[name] ?: create()
+                val openOutput = {
+                    try {
+                        cr.openOutputStream(target, "wt")
+                    } catch (e: Exception) {
+                        // Some providers do not support truncating, so replace the existing file instead.
+                        if (existing[name] == null) throw e
+                        DocumentsContract.deleteDocument(cr, target)
+                        target = create()
+                        cr.openOutputStream(target)
                     }
                 }
+                copyVerified(content::inputStream, openOutput, { cr.openInputStream(target) })
             }
 
-            writeToDocument(SH_NAME)
-            writeToDocument(DEX_NAME)
+            try {
+                writeToDocument(SH_NAME)
+                writeToDocument(DEX_NAME)
+            } catch (e: Exception) {
+                AppAlertDialogBuilder(this)
+                    .setTitle(R.string.error)
+                    .setMessage(e.message)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show()
+            }
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {

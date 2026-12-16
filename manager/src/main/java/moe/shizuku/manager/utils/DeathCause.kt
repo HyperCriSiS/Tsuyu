@@ -4,9 +4,9 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
-import androidx.core.content.ContextCompat
 import moe.shizuku.manager.R
 import moe.shizuku.manager.service.WatchdogService
 
@@ -64,10 +64,11 @@ enum class DeathCause(val title: Int) {
                     else if (!isInitialStickyBroadcast) usbChangedAt = now
                 }
             }
-            ContextCompat.registerReceiver(
-                context, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(USB_STATE) },
-                ContextCompat.RECEIVER_NOT_EXPORTED,
-            )
+            val filter = IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(USB_STATE) }
+            // Both are protected system broadcasts. Below Android 13 the AndroidX helper would demand a
+            // permission the manifest removes, so use the plain call there.
+            if (Build.VERSION.SDK_INT >= 33) context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            else context.registerReceiver(receiver, filter)
         }
 
         fun now(context: Context, adb: Boolean): DeathCause? {

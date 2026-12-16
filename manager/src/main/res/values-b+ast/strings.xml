@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Reaniciar Tsuyu automáticamente si falla</string>
     <string name="settings_restart_after_update">Reaniciar el serviciu tres los anovamientos</string>
     <string name="settings_restart_after_update_summary">Reaniciar Tsuyu tres un anovamientu de l\'aplicación si taba n\'execución</string>
+    <string name="settings_keep_adb_authorization">Caltener les autorizaciones d\'ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android escaez los ordenadores y aplicaciones autorizaos que nun se coneuten en 7 díes. Activa esto pa caltenelos. Aplícase a tol preséu</string>
     <string name="settings_liveness_probe">Comprobar que Tsuyu respuende</string>
     <string name="settings_liveness_probe_summary">Reaniciar Tsuyu cuando dexe de responder</string>
     <string name="log_unresponsive">Tsuyu dexó de responder</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Posar too</string>
     <string name="home_apps_paused">En posa</string>
     <string name="home_apps_resume">Siguir</string>
+    <string name="home_apps_still_allowed">Tovía permitíes: %1$s</string>
     <string name="apps_search_hint">Buscar aplicaciones</string>
     <string name="apps_sort_name">Por nome</string>
     <string name="apps_sort_allowed_first">Permitíes primero</string>
@@ -404,6 +407,10 @@
     <string name="settings_confirm_grants_summary">Pidir la biometría o\'l bloquéu de pantalla enantes de qu\'una aplicación tenga accesu</string>
     <string name="settings_announce_state">Anunciar los cambeos d\'estáu</string>
     <string name="settings_announce_state_summary">Unviar la emisión %1$s col extra \"state\" (running, stopped, crashed) a les aplicaciones d\'automatización</string>
+    <string name="stealth_key_saved">La clave de robla guardóse xunto al APK como %1$s. La versión anubrida pide esti ficheru enantes del primer anovamientu. Nun lu compartas.</string>
+    <string name="stealth_key_needed">La versión anubrida precisa la so clave de robla p\'anovase. Escueyi\'l ficheru %1$s que se guardó xunto al APK.</string>
+    <string name="stealth_key_mismatch">Esti ficheru nun ye la clave de robla d\'esta aplicación.</string>
+    <string name="notification_channel_auth_errors">Errores d\'autenticación</string>
     <string name="settings_access_log">Rexistru d\'accesu</string>
     <string name="settings_access_log_summary">Rexistrar qué servicios del sistema usa cada aplicación per Tsuyu, nunca\'l conteníu. Toca una aplicación pa velos.</string>
     <string name="access_log_title">Accesu recién</string>

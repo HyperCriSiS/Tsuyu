@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Berrabiarazi Tsuyu automatikoki huts egiten badu</string>
     <string name="settings_restart_after_update">Berrabiarazi zerbitzua eguneratzeen ondoren</string>
     <string name="settings_restart_after_update_summary">Berrabiarazi Tsuyu aplikazioa eguneratu ondoren, martxan bazegoen</string>
+    <string name="settings_keep_adb_authorization">Mantendu ADB baimenak</string>
+    <string name="settings_keep_adb_authorization_summary">Androidek ahaztu egiten ditu 7 egunez konektatu ez diren ordenagailu eta aplikazio baimenduak. Aktibatu horiek mantentzeko. Gailu osoari aplikatzen zaio</string>
     <string name="settings_liveness_probe">Egiaztatu Tsuyuk erantzuten duela</string>
     <string name="settings_liveness_probe_summary">Berrabiarazi Tsuyu erantzuteari uzten dionean</string>
     <string name="log_unresponsive">Tsuyuk erantzuteari utzi dio</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Pausatu guztiak</string>
     <string name="home_apps_paused">Pausatuta</string>
     <string name="home_apps_resume">Berrekin</string>
+    <string name="home_apps_still_allowed">Oraindik baimenduta: %1$s</string>
     <string name="apps_search_hint">Bilatu aplikazioak</string>
     <string name="apps_sort_name">Izenaren arabera</string>
     <string name="apps_sort_allowed_first">Baimenduak lehenik</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Eskatu biometria edo pantailaren blokeoa aplikazio batek sarbidea lortu aurretik</string>
     <string name="settings_announce_state">Iragarri egoera-aldaketak</string>
     <string name="settings_announce_state_summary">Bidali %1$s igorpena \"state\" gehigarriarekin (running, stopped, crashed) automatizazio-aplikazioei</string>
+    <string name="stealth_key_saved">Sinadura-gakoa APKaren ondoan gorde da %1$s izenarekin. Ezkutuko bertsioak fitxategi hau eskatuko du lehen eguneratzearen aurretik. Ez partekatu.</string>
+    <string name="stealth_key_needed">Ezkutuko bertsioak bere sinadura-gakoa behar du eguneratzeko. Hautatu APKarekin batera gorde zen %1$s fitxategia.</string>
+    <string name="stealth_key_mismatch">Fitxategi hau ez da aplikazio honen sinadura-gakoa.</string>
+    <string name="notification_channel_auth_errors">Autentifikazio-erroreak</string>
     <string name="settings_access_log">Sarbide-erregistroa</string>
     <string name="settings_access_log_summary">Erregistratu aplikazio bakoitzak Tsuyu bidez zein sistema-zerbitzu erabiltzen dituen, inoiz ez edukia. Sakatu aplikazio bat ikusteko.</string>
     <string name="access_log_title">Azken sarbideak</string>

@@ -34,6 +34,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Without it Android 12+ always asks before an update, and "Install updates automatically" can never work. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- Lets the permission request dialog hide overlays of other apps (Android 12+). -->
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
     <!-- For the optional screen lock confirmation in the permission request dialog. -->
@@ -226,6 +228,17 @@
                     The watchdog service would ensure the API is always available for the apps to use.
                     The watchdog service uses minimal resources and battery. There is no constant polling; it only reacts when the API service stops unexpectedly.
                     The watchdog service is opt-in and toggleable via settings, so users can choose to disable it at any time if not desired." />
+        </service>
+
+        <!-- Runs the start worker while it waits for the unlock. Android 14 needs a type for that. -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="specialUse"
+            tools:node="merge">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Starting the API service needs wireless debugging, which Android only allows on an unlocked device.
+                    After a reboot the start waits in the foreground until the user unlocks the device, then finishes and stops." />
         </service>
 
         <service

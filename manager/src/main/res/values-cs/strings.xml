@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Automaticky restartovat Tsuyu po pádu</string>
     <string name="settings_restart_after_update">Restartovat službu po aktualizacích</string>
     <string name="settings_restart_after_update_summary">Restartovat Tsuyu po aktualizaci aplikace, pokud běžel</string>
+    <string name="settings_keep_adb_authorization">Zachovat autorizace ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android zapomíná autorizované počítače a aplikace, které se 7 dní nepřipojily. Zapnutím je zachováte. Platí pro celé zařízení</string>
     <string name="settings_liveness_probe">Kontrolovat, zda Tsuyu odpovídá</string>
     <string name="settings_liveness_probe_summary">Restartovat Tsuyu, když přestane odpovídat</string>
     <string name="log_unresponsive">Tsuyu přestal odpovídat</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Pozastavit vše</string>
     <string name="home_apps_paused">Pozastaveno</string>
     <string name="home_apps_resume">Obnovit</string>
+    <string name="home_apps_still_allowed">Stále povoleno: %1$s</string>
     <string name="apps_search_hint">Hledat aplikace</string>
     <string name="apps_sort_name">Podle názvu</string>
     <string name="apps_sort_allowed_first">Nejdřív povolené</string>
@@ -405,6 +408,10 @@
     <string name="settings_confirm_grants_summary">Před udělením přístupu aplikaci vyžadovat biometrii nebo zámek obrazovky</string>
     <string name="settings_announce_state">Oznamovat změny stavu</string>
     <string name="settings_announce_state_summary">Odesílat aplikacím pro automatizaci broadcast %1$s s extra \"state\" (running, stopped, crashed)</string>
+    <string name="stealth_key_saved">Podpisový klíč byl uložen vedle APK jako %1$s. Skrytá verze si tento soubor vyžádá před první aktualizací. Nikomu ho nedávejte.</string>
+    <string name="stealth_key_needed">Skrytá verze potřebuje k aktualizaci svůj podpisový klíč. Vyberte soubor %1$s, který byl uložen spolu s APK.</string>
+    <string name="stealth_key_mismatch">Tento soubor není podpisový klíč této aplikace.</string>
+    <string name="notification_channel_auth_errors">Chyby ověření</string>
     <string name="settings_access_log">Protokol přístupů</string>
     <string name="settings_access_log_summary">Zaznamenávat, které systémové služby každá aplikace přes Tsuyu používá, nikdy obsah. Klepnutím na aplikaci je zobrazíte.</string>
     <string name="access_log_title">Nedávný přístup</string>

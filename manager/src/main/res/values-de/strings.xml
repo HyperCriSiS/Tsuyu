@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu nach einem Absturz automatisch neu starten</string>
     <string name="settings_restart_after_update">Dienst nach Updates neu starten</string>
     <string name="settings_restart_after_update_summary">Tsuyu nach einem App-Update neu starten, wenn es lief</string>
+    <string name="settings_keep_adb_authorization">ADB-Autorisierungen behalten</string>
+    <string name="settings_keep_adb_authorization_summary">Android vergisst autorisierte Computer und Apps, die sich 7 Tage nicht verbunden haben. Einschalten, um sie zu behalten. Gilt für das ganze Gerät</string>
     <string name="settings_liveness_probe">Prüfen, ob Tsuyu reagiert</string>
     <string name="settings_liveness_probe_summary">Tsuyu neu starten, wenn es nicht mehr reagiert</string>
     <string name="log_unresponsive">Tsuyu reagiert nicht mehr</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Alle pausieren</string>
     <string name="home_apps_paused">Pausiert</string>
     <string name="home_apps_resume">Fortsetzen</string>
+    <string name="home_apps_still_allowed">Weiterhin freigegeben: %1$s</string>
     <string name="apps_search_hint">Apps durchsuchen</string>
     <string name="apps_sort_name">Nach Name</string>
     <string name="apps_sort_allowed_first">Freigegebene zuerst</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">Biometrie oder Displaysperre abfragen, bevor eine App Zugriff erhält</string>
     <string name="settings_announce_state">Statusänderungen melden</string>
     <string name="settings_announce_state_summary">Broadcast %1$s mit dem Extra \"state\" (running, stopped, crashed) an Automatisierungs-Apps senden</string>
+    <string name="stealth_key_saved">Der Signaturschlüssel wurde neben der APK als %1$s gespeichert. Die verborgene Version fragt vor ihrem ersten Update nach dieser Datei. Gib sie nicht weiter.</string>
+    <string name="stealth_key_needed">Die verborgene Version braucht ihren Signaturschlüssel, um sich zu aktualisieren. Wähle die Datei %1$s, die zusammen mit der APK gespeichert wurde.</string>
+    <string name="stealth_key_mismatch">Diese Datei ist nicht der Signaturschlüssel dieser App.</string>
+    <string name="notification_channel_auth_errors">Authentifizierungsfehler</string>
     <string name="settings_access_log">Zugriffsprotokoll</string>
     <string name="settings_access_log_summary">Aufzeichnen, welche Systemdienste jede App über Tsuyu nutzt, niemals Inhalte. Zum Ansehen auf eine App tippen.</string>
     <string name="access_log_title">Letzte Zugriffe</string>

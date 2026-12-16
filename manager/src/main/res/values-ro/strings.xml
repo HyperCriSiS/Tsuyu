@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Repornește Tsuyu automat dacă se blochează</string>
     <string name="settings_restart_after_update">Repornește serviciul după actualizări</string>
     <string name="settings_restart_after_update_summary">Repornește Tsuyu după o actualizare a aplicației dacă rula</string>
+    <string name="settings_keep_adb_authorization">Păstrează autorizările ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android uită computerele și aplicațiile autorizate care nu s-au conectat timp de 7 zile. Activează pentru a le păstra. Se aplică întregului dispozitiv</string>
     <string name="settings_liveness_probe">Verifică dacă Tsuyu răspunde</string>
     <string name="settings_liveness_probe_summary">Repornește Tsuyu când nu mai răspunde</string>
     <string name="log_unresponsive">Tsuyu nu mai răspunde</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Întrerupe toate</string>
     <string name="home_apps_paused">Întrerupt</string>
     <string name="home_apps_resume">Reia</string>
+    <string name="home_apps_still_allowed">Încă permise: %1$s</string>
     <string name="apps_search_hint">Caută aplicații</string>
     <string name="apps_sort_name">După nume</string>
     <string name="apps_sort_allowed_first">Întâi cele permise</string>
@@ -404,6 +407,10 @@
     <string name="settings_confirm_grants_summary">Solicită date biometrice sau blocarea ecranului înainte ca o aplicație să primească acces</string>
     <string name="settings_announce_state">Anunță schimbările de stare</string>
     <string name="settings_announce_state_summary">Trimite difuzarea %1$s cu extra \"state\" (running, stopped, crashed) către aplicațiile de automatizare</string>
+    <string name="stealth_key_saved">Cheia de semnare a fost salvată lângă APK ca %1$s. Versiunea ascunsă cere acest fișier înainte de prima actualizare. Nu îl distribui.</string>
+    <string name="stealth_key_needed">Versiunea ascunsă are nevoie de cheia ei de semnare ca să se actualizeze. Alege fișierul %1$s salvat împreună cu APK-ul.</string>
+    <string name="stealth_key_mismatch">Acest fișier nu este cheia de semnare a acestei aplicații.</string>
+    <string name="notification_channel_auth_errors">Erori de autentificare</string>
     <string name="settings_access_log">Jurnal de acces</string>
     <string name="settings_access_log_summary">Înregistrează ce servicii de sistem folosește fiecare aplicație prin Tsuyu, niciodată conținutul. Atinge o aplicație pentru a le vedea.</string>
     <string name="access_log_title">Acces recent</string>

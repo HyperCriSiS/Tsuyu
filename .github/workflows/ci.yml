@@ -34,7 +34,10 @@ jobs:
       - name: Unit tests and debug build
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
-          ./gradlew :manager:testDebugUnitTest :manager:assembleDebug
+          ./gradlew :manager:testDebugUnitTest :server:testDebugUnitTest :starter:testDebugUnitTest :manager:assembleDebug
+
+      - name: Lint
+        run: ./gradlew :manager:lintDebug :server:lintDebug :starter:lintDebug :shell:lintDebug :common:lintDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0

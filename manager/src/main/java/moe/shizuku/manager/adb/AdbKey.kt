@@ -28,6 +28,7 @@ import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.RSAKeyGenParameterSpec
 import java.security.spec.RSAPublicKeySpec
 import java.util.*
+import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.spec.GCMParameterSpec
@@ -78,9 +79,11 @@ class AdbKey(private val adbKeyStore: AdbKeyStore, name: String) {
     private val certificate: X509Certificate
 
     init {
-        this.encryptionKey = getOrCreateEncryptionKey() ?: error("Failed to generate encryption key with AndroidKeyManager.")
+        // One at a time, so two first uses cannot each store a key of their own.
+        this.encryptionKey = synchronized(Companion) { getOrCreateEncryptionKey() }
+            ?: error("Failed to generate encryption key with AndroidKeyManager.")
 
-        this.privateKey = getOrCreatePrivateKey()
+        this.privateKey = synchronized(Companion) { getOrCreatePrivateKey() }
         this.publicKey = KeyFactory.getInstance("RSA").generatePublic(RSAPublicKeySpec(privateKey.modulus, RSAKeyGenParameterSpec.F4)) as RSAPublicKey
 
         val signer = JcaContentSignerBuilder("SHA256withRSA").build(privateKey)
@@ -94,8 +97,6 @@ class AdbKey(private val adbKeyStore: AdbKeyStore, name: String) {
         ).build(signer)
         this.certificate = CertificateFactory.getInstance("X.509")
                 .generateCertificate(ByteArrayInputStream(x509Certificate.encoded)) as X509Certificate
-
-        Log.d(TAG, privateKey.toString())
     }
 
     val adbPublicKey: ByteArray by unsafeLazy {
@@ -143,33 +144,21 @@ class AdbKey(private val adbKeyStore: AdbKeyStore, name: String) {
     }
 
     private fun getOrCreatePrivateKey(): RSAPrivateKey {
-        var privateKey: RSAPrivateKey? = null
-
         val aad = ByteArray(16)
         "adbkey".toByteArray().copyInto(aad)
 
-        var ciphertext = adbKeyStore.get()
-        if (ciphertext != null) {
-            try {
-                val plaintext = decrypt(ciphertext, aad)
-
-                val keyFactory = KeyFactory.getInstance("RSA")
-                privateKey = keyFactory.generatePrivate(PKCS8EncodedKeySpec(plaintext)) as RSAPrivateKey
-            } catch (e: Exception) {
-            }
-        }
-        if (privateKey == null) {
+        val stored = adbKeyStore.get()
+        return loadOrCreate(stored, {
+            KeyFactory.getInstance("RSA").generatePrivate(PKCS8EncodedKeySpec(decrypt(it, aad) ?: throw AEADBadTagException("Stored key is too short"))) as RSAPrivateKey
+        }) {
+            if (stored != null) Log.w(TAG, "The stored key cannot be decrypted anymore, creating a new one")
             val keyPairGenerator = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_RSA)
             keyPairGenerator.initialize(RSAKeyGenParameterSpec(2048, RSAKeyGenParameterSpec.F4))
-            val keyPair = keyPairGenerator.generateKeyPair()
-            privateKey = keyPair.private as RSAPrivateKey
+            val privateKey = keyPairGenerator.generateKeyPair().private as RSAPrivateKey
 
-            ciphertext = encrypt(privateKey.encoded, aad)
-            if (ciphertext != null) {
-                adbKeyStore.put(ciphertext)
-            }
+            encrypt(privateKey.encoded, aad)?.let { adbKeyStore.put(it) }
+            privateKey
         }
-        return privateKey
     }
 
     fun sign(data: ByteArray?): ByteArray {
@@ -255,6 +244,25 @@ class AdbKey(private val adbKeyStore: AdbKeyStore, name: String) {
         sslContext.init(arrayOf(keyManager), arrayOf(trustManager), SecureRandom())
         sslContext
     }
+}
+
+/**
+ * Returns the key decoded from [stored], or a new one when nothing is stored. A new key also replaces
+ * one that was encrypted with a Keystore key that no longer exists, as after a restore from a backup:
+ * that one is lost for good. Any other failure may pass, so it throws and the stored key stays.
+ */
+internal fun <T> loadOrCreate(stored: ByteArray?, decode: (ByteArray) -> T, create: () -> T): T {
+    if (stored != null) {
+        try {
+            return decode(stored)
+        } catch (e: AEADBadTagException) {
+        } catch (e: InvalidKeyException) {
+            // Includes KeyPermanentlyInvalidatedException.
+        } catch (e: Exception) {
+            throw AdbKeyException(e)
+        }
+    }
+    return create()
 }
 
 interface AdbKeyStore {

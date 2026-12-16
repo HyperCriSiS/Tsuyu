@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">เริ่ม Tsuyu ใหม่โดยอัตโนมัติหากหยุดทำงาน</string>
     <string name="settings_restart_after_update">เริ่มบริการใหม่หลังการอัปเดต</string>
     <string name="settings_restart_after_update_summary">เริ่ม Tsuyu ใหม่หลังอัปเดตแอป หากกำลังทำงานอยู่</string>
+    <string name="settings_keep_adb_authorization">เก็บการอนุญาต ADB ไว้</string>
+    <string name="settings_keep_adb_authorization_summary">Android จะลืมคอมพิวเตอร์และแอปที่ได้รับอนุญาตซึ่งไม่ได้เชื่อมต่อเป็นเวลา 7 วัน เปิดเพื่อเก็บไว้ มีผลกับทั้งอุปกรณ์</string>
     <string name="settings_liveness_probe">ตรวจสอบว่า Tsuyu ตอบสนอง</string>
     <string name="settings_liveness_probe_summary">เริ่ม Tsuyu ใหม่เมื่อหยุดตอบสนอง</string>
     <string name="log_unresponsive">Tsuyu หยุดตอบสนอง</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">หยุดชั่วคราวทั้งหมด</string>
     <string name="home_apps_paused">หยุดชั่วคราวอยู่</string>
     <string name="home_apps_resume">ใช้งานต่อ</string>
+    <string name="home_apps_still_allowed">ยังอนุญาตอยู่: %1$s</string>
     <string name="apps_search_hint">ค้นหาแอป</string>
     <string name="apps_sort_name">ตามชื่อ</string>
     <string name="apps_sort_allowed_first">ที่อนุญาตก่อน</string>
@@ -402,6 +405,10 @@
     <string name="settings_confirm_grants_summary">ขอข้อมูลไบโอเมตริกหรือการล็อกหน้าจอก่อนที่แอปจะได้รับสิทธิ์เข้าถึง</string>
     <string name="settings_announce_state">ประกาศการเปลี่ยนสถานะ</string>
     <string name="settings_announce_state_summary">ส่งบรอดแคสต์ %1$s พร้อมข้อมูลเพิ่มเติม \"state\" (running, stopped, crashed) ไปยังแอปอัตโนมัติ</string>
+    <string name="stealth_key_saved">บันทึกคีย์ลายเซ็นไว้ข้าง APK ในชื่อ %1$s แล้ว เวอร์ชันที่ซ่อนจะขอไฟล์นี้ก่อนการอัปเดตครั้งแรก อย่าแชร์ไฟล์นี้กับผู้อื่น</string>
+    <string name="stealth_key_needed">เวอร์ชันที่ซ่อนต้องใช้คีย์ลายเซ็นเพื่ออัปเดตตัวเอง เลือกไฟล์ %1$s ที่บันทึกไว้พร้อมกับ APK</string>
+    <string name="stealth_key_mismatch">ไฟล์นี้ไม่ใช่คีย์ลายเซ็นของแอปนี้</string>
+    <string name="notification_channel_auth_errors">ข้อผิดพลาดในการตรวจสอบสิทธิ์</string>
     <string name="settings_access_log">บันทึกการเข้าถึง</string>
     <string name="settings_access_log_summary">บันทึกว่าแต่ละแอปใช้บริการระบบใดผ่าน Tsuyu โดยไม่บันทึกเนื้อหา แตะแอปเพื่อดู</string>
     <string name="access_log_title">การเข้าถึงล่าสุด</string>

@@ -10,6 +10,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlinx.coroutines.channels.awaitClose
@@ -25,7 +26,17 @@ private val appContext = ShizukuApplication.appContext
 
 object ShizukuStateMachine {
 
-    enum class State { STARTING, RUNNING, STOPPING, STOPPED, CRASHED }
+    enum class State {
+        STARTING, RUNNING, STOPPING, STOPPED, CRASHED;
+
+        /** The state after the server died. [idle]: it said before that it exits because nothing used it. */
+        internal fun afterDeath(idle: Boolean): State = when (this) {
+            // Not through STOPPING: USB debugging stays on, so that a later start needs no computer.
+            RUNNING -> if (idle) STOPPED else CRASHED
+            STOPPING -> STOPPED
+            else -> this
+        }
+    }
 
     const val ACTION_STATE_CHANGED = "moe.shizuku.privileged.api.STATE_CHANGED"
 
@@ -37,6 +48,13 @@ object ShizukuStateMachine {
             Shizuku.OnBinderReceivedListener {
                 // During a start the binder may still be the one of the server that the start replaces.
                 val starting = get() == State.STARTING
+                if (SystemClock.elapsedRealtime() < stopStartUntil) {
+                    stopStartUntil = 0
+                    ActivityLog.add(ActivityLog.Event.SERVICE_STOPPED, "stopped during start")
+                    set(State.STOPPING)
+                    runCatching { Shizuku.exit() }
+                    return@OnBinderReceivedListener
+                }
                 set(State.RUNNING)
                 if (!starting) thread { UpdateRestart.check(appContext) }
             }
@@ -48,7 +66,8 @@ object ShizukuStateMachine {
 
     fun get(): State = state.get()
 
-    private fun transition(transform: (State) -> State) {
+    // transform may run more than once, so it must not do anything else. Returns the state from before.
+    private fun transition(transform: (State) -> State): State {
         val oldState = state.getAndUpdate(transform)
         val newState = transform(oldState)
         // For automation apps: "running", "stopped" or "crashed", and nothing else.
@@ -67,9 +86,30 @@ object ShizukuStateMachine {
             listeners.forEach { it(newState) }
             Log.d("ShizukuStateMachine", newState.toString())
         }
+        return oldState
     }
 
-    fun set(newState: State) = transition { newState }
+    fun set(newState: State) {
+        if (newState == State.STARTING) stopStartUntil = 0
+        transition { newState }
+    }
+
+    private val starts = AtomicInteger()
+
+    /** A start begins. Returns its number for [startEnded]. */
+    fun startBegins(): Int {
+        val start = starts.incrementAndGet()
+        set(State.STARTING)
+        return start
+    }
+
+    /** A start ended: gives STARTING back, unless a newer start owns the state by now. */
+    fun startEnded(start: Int) {
+        if (starts.get() != start) return
+        // Its start command is done, so no server of it is left to stop.
+        stopStartUntil = 0
+        if (get() == State.STARTING) update()
+    }
 
     fun currentBoot(): Int = Settings.Global.getInt(appContext.contentResolver, Settings.Global.BOOT_COUNT, -1)
 
@@ -78,9 +118,21 @@ object ShizukuStateMachine {
         ShizukuSettings.setServerExpectedBoot(-1)
         // A pending start (after a boot or an update) must not bring it back either.
         androidx.work.WorkManager.getInstance(appContext).cancelUniqueWork("adb_start_worker")
+        if (get() == State.STARTING) stopStartUntil = SystemClock.elapsedRealtime() + STOP_START_LIMIT_MS
+        if (!Shizuku.pingBinder()) {
+            // Without a server no death would ever end STOPPING.
+            set(State.STOPPED)
+            return
+        }
         set(State.STOPPING)
         runCatching { Shizuku.exit() }
     }
+
+    // Until when a server that comes up is told to exit again: a stop during a start cannot take back
+    // a start command that is already on its way. A new start ends it.
+    @Volatile
+    private var stopStartUntil = 0L
+    private const val STOP_START_LIMIT_MS = 60_000L
 
     /** Tells the server after how long without use it stops itself, 0 for never. */
     fun sendIdleTimeout() {
@@ -119,23 +171,16 @@ object ShizukuStateMachine {
         val idle = isIdleStop()
         // As after a stop by the user: the watchdog must not bring the server back.
         if (idle) ShizukuSettings.setServerExpectedBoot(-1)
-        transition {
-            when (it) {
-                // Not through STOPPING: USB debugging stays on, so that a later start needs no computer.
-                State.RUNNING -> if (idle) State.STOPPED else State.CRASHED
-                State.STOPPING -> {
-                    try {
-                        val permissionGranted = appContext.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
-                        val shouldDisableUsbDebugging = permissionGranted && ShizukuSettings.getAutoDisableUsbDebugging()
-                        if (shouldDisableUsbDebugging) {
-                            Settings.Global.putInt(appContext.contentResolver, Settings.Global.ADB_ENABLED, 0)
-                        }
-                    } catch (e: Exception) {
-                        Log.w("ShizukuStateMachine", "Failed to disable USB debugging", e)
-                    }
-                    State.STOPPED
+        // Once, and only for the stop that ended here.
+        if (transition { it.afterDeath(idle) } == State.STOPPING) {
+            try {
+                val permissionGranted = appContext.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
+                val shouldDisableUsbDebugging = permissionGranted && ShizukuSettings.getAutoDisableUsbDebugging()
+                if (shouldDisableUsbDebugging) {
+                    Settings.Global.putInt(appContext.contentResolver, Settings.Global.ADB_ENABLED, 0)
                 }
-                else -> it
+            } catch (e: Exception) {
+                Log.w("ShizukuStateMachine", "Failed to disable USB debugging", e)
             }
         }
         idleStopAt = 0

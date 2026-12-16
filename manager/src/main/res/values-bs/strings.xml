@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Automatski ponovo pokreni Tsuyu ako se sruši</string>
     <string name="settings_restart_after_update">Ponovo pokreni uslugu nakon ažuriranja</string>
     <string name="settings_restart_after_update_summary">Ponovo pokreni Tsuyu nakon ažuriranja aplikacije ako je bio pokrenut</string>
+    <string name="settings_keep_adb_authorization">Zadrži ADB autorizacije</string>
+    <string name="settings_keep_adb_authorization_summary">Android zaboravlja autorizovane računare i aplikacije koji se nisu povezali 7 dana. Uključite da ih zadržite. Vrijedi za cijeli uređaj</string>
     <string name="settings_liveness_probe">Provjeravaj da li Tsuyu odgovara</string>
     <string name="settings_liveness_probe_summary">Ponovo pokreni Tsuyu kada prestane odgovarati</string>
     <string name="log_unresponsive">Tsuyu je prestao odgovarati</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Pauziraj sve</string>
     <string name="home_apps_paused">Pauzirano</string>
     <string name="home_apps_resume">Nastavi</string>
+    <string name="home_apps_still_allowed">Još uvijek dozvoljeno: %1$s</string>
     <string name="apps_search_hint">Pretraži aplikacije</string>
     <string name="apps_sort_name">Po nazivu</string>
     <string name="apps_sort_allowed_first">Prvo dozvoljene</string>
@@ -404,6 +407,10 @@
     <string name="settings_confirm_grants_summary">Traži biometriju ili zaključavanje ekrana prije nego što aplikacija dobije pristup</string>
     <string name="settings_announce_state">Objavi promjene stanja</string>
     <string name="settings_announce_state_summary">Šalji broadcast %1$s s dodatkom \"state\" (running, stopped, crashed) aplikacijama za automatizaciju</string>
+    <string name="stealth_key_saved">Ključ za potpisivanje je spremljen pored APK-a kao %1$s. Sakrivena verzija će tražiti ovu datoteku prije prvog ažuriranja. Nemojte je dijeliti.</string>
+    <string name="stealth_key_needed">Sakrivenoj verziji treba njen ključ za potpisivanje da bi se ažurirala. Odaberite datoteku %1$s koja je spremljena zajedno s APK-om.</string>
+    <string name="stealth_key_mismatch">Ova datoteka nije ključ za potpisivanje ove aplikacije.</string>
+    <string name="notification_channel_auth_errors">Greške autentifikacije</string>
     <string name="settings_access_log">Zapisnik pristupa</string>
     <string name="settings_access_log_summary">Bilježi koje sistemske usluge svaka aplikacija koristi putem Tsuyu, nikad sadržaj. Dodirnite aplikaciju da ih vidite.</string>
     <string name="access_log_title">Nedavni pristup</string>

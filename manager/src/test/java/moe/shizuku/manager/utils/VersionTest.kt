@@ -30,4 +30,13 @@ class VersionTest {
             assertEquals(v(tag), v(v(tag).toString()))
         }
     }
+
+    @Test
+    fun anUnknownVersionGivesNoAnswer() {
+        val v = Version.parse("14.0.2")
+        assertEquals(null, Version.isNewer(null, v))
+        assertEquals(null, Version.isNewer(v, null))
+        assertEquals(false, Version.isNewer(v, v))
+        assertEquals(true, Version.isNewer(Version.parse("14.0.3"), v))
+    }
 }

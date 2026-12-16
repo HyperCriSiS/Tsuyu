@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Tsuyu క్రాష్ అయితే ఆటోమేటిక్‌గా మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update">అప్‌డేట్‌ల తర్వాత సేవను మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update_summary">Tsuyu నడుస్తూ ఉంటే యాప్ అప్‌డేట్ తర్వాత మళ్లీ ప్రారంభించు</string>
+    <string name="settings_keep_adb_authorization">ADB అధికారాలను ఉంచండి</string>
+    <string name="settings_keep_adb_authorization_summary">7 రోజులు కనెక్ట్ కాని అధీకృత కంప్యూటర్‌లు, యాప్‌లను Android మర్చిపోతుంది. వాటిని ఉంచడానికి ఆన్ చేయండి. మొత్తం పరికరానికి వర్తిస్తుంది</string>
     <string name="settings_liveness_probe">Tsuyu స్పందిస్తోందో లేదో తనిఖీ చేయి</string>
     <string name="settings_liveness_probe_summary">Tsuyu స్పందించడం ఆపినప్పుడు మళ్లీ ప్రారంభించు</string>
     <string name="log_unresponsive">Tsuyu స్పందించడం ఆపింది</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">అన్నింటినీ పాజ్ చేయి</string>
     <string name="home_apps_paused">పాజ్ చేయబడింది</string>
     <string name="home_apps_resume">కొనసాగించు</string>
+    <string name="home_apps_still_allowed">ఇంకా అనుమతించినవి: %1$s</string>
     <string name="apps_search_hint">యాప్‌లను వెతకండి</string>
     <string name="apps_sort_name">పేరు ప్రకారం</string>
     <string name="apps_sort_allowed_first">అనుమతించినవి ముందు</string>
@@ -403,6 +406,10 @@
     <string name="settings_confirm_grants_summary">యాప్‌కు యాక్సెస్ లభించే ముందు బయోమెట్రిక్స్ లేదా స్క్రీన్ లాక్‌ను అడగండి</string>
     <string name="settings_announce_state">స్థితి మార్పులను ప్రకటించండి</string>
     <string name="settings_announce_state_summary">ఆటోమేషన్ యాప్‌లకు \"state\" ఎక్స్‌ట్రాతో (running, stopped, crashed) %1$s బ్రాడ్‌కాస్ట్‌ను పంపండి</string>
+    <string name="stealth_key_saved">సైనింగ్ కీ APK పక్కన %1$s పేరుతో సేవ్ చేయబడింది. దాచిన వెర్షన్ తన మొదటి అప్‌డేట్‌కు ముందు ఈ ఫైల్‌ను అడుగుతుంది. దీన్ని ఎవరితోనూ షేర్ చేయవద్దు.</string>
+    <string name="stealth_key_needed">దాచిన వెర్షన్ తనను తాను అప్‌డేట్ చేసుకోవడానికి దాని సైనింగ్ కీ అవసరం. APKతో పాటు సేవ్ చేసిన %1$s ఫైల్‌ను ఎంచుకోండి.</string>
+    <string name="stealth_key_mismatch">ఈ ఫైల్ ఈ యాప్ యొక్క సైనింగ్ కీ కాదు.</string>
+    <string name="notification_channel_auth_errors">ప్రామాణీకరణ లోపాలు</string>
     <string name="settings_access_log">యాక్సెస్ లాగ్</string>
     <string name="settings_access_log_summary">ప్రతి యాప్ Tsuyu ద్వారా ఏ సిస్టమ్ సేవలను ఉపయోగిస్తుందో రికార్డ్ చేయి, కంటెంట్‌ను ఎప్పుడూ కాదు. చూడటానికి యాప్‌పై నొక్కండి.</string>
     <string name="access_log_title">ఇటీవలి యాక్సెస్</string>

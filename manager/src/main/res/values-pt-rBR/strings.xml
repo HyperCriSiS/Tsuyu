@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Reiniciar o Tsuyu automaticamente se ele falhar</string>
     <string name="settings_restart_after_update">Reiniciar o serviço após atualizações</string>
     <string name="settings_restart_after_update_summary">Reiniciar o Tsuyu após uma atualização do app se ele estava em execução</string>
+    <string name="settings_keep_adb_authorization">Manter as autorizações do ADB</string>
+    <string name="settings_keep_adb_authorization_summary">O Android esquece computadores e apps autorizados que não se conectam há 7 dias. Ative para mantê-los. Vale para todo o dispositivo</string>
     <string name="settings_liveness_probe">Verificar se o Tsuyu responde</string>
     <string name="settings_liveness_probe_summary">Reiniciar o Tsuyu quando ele parar de responder</string>
     <string name="log_unresponsive">O Tsuyu parou de responder</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Pausar todos</string>
     <string name="home_apps_paused">Pausado</string>
     <string name="home_apps_resume">Retomar</string>
+    <string name="home_apps_still_allowed">Ainda permitidos: %1$s</string>
     <string name="apps_search_hint">Pesquisar apps</string>
     <string name="apps_sort_name">Por nome</string>
     <string name="apps_sort_allowed_first">Permitidos primeiro</string>
@@ -404,6 +407,10 @@
     <string name="settings_confirm_grants_summary">Pedir biometria ou o bloqueio de tela antes que um app receba acesso</string>
     <string name="settings_announce_state">Anunciar mudanças de estado</string>
     <string name="settings_announce_state_summary">Enviar a transmissão %1$s com o extra \"state\" (running, stopped, crashed) para apps de automação</string>
+    <string name="stealth_key_saved">A chave de assinatura foi salva ao lado do APK como %1$s. A versão oculta pede esse arquivo antes da primeira atualização. Não o compartilhe.</string>
+    <string name="stealth_key_needed">A versão oculta precisa da chave de assinatura para se atualizar. Escolha o arquivo %1$s que foi salvo junto com o APK.</string>
+    <string name="stealth_key_mismatch">Este arquivo não é a chave de assinatura deste app.</string>
+    <string name="notification_channel_auth_errors">Erros de autenticação</string>
     <string name="settings_access_log">Registro de acesso</string>
     <string name="settings_access_log_summary">Registrar quais serviços do sistema cada app usa pelo Tsuyu, nunca o conteúdo. Toque em um app para ver.</string>
     <string name="access_log_title">Acesso recente</string>

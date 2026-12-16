@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Automatycznie uruchamiaj Tsuyu ponownie po awarii</string>
     <string name="settings_restart_after_update">Uruchamiaj usługę ponownie po aktualizacjach</string>
     <string name="settings_restart_after_update_summary">Uruchamiaj Tsuyu ponownie po aktualizacji aplikacji, jeśli działał</string>
+    <string name="settings_keep_adb_authorization">Zachowaj autoryzacje ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android zapomina autoryzowane komputery i aplikacje, które nie łączyły się przez 7 dni. Włącz, aby je zachować. Dotyczy całego urządzenia</string>
     <string name="settings_liveness_probe">Sprawdzaj, czy Tsuyu odpowiada</string>
     <string name="settings_liveness_probe_summary">Uruchamiaj Tsuyu ponownie, gdy przestanie odpowiadać</string>
     <string name="log_unresponsive">Tsuyu przestało odpowiadać</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Wstrzymaj wszystkie</string>
     <string name="home_apps_paused">Wstrzymano</string>
     <string name="home_apps_resume">Wznów</string>
+    <string name="home_apps_still_allowed">Nadal dozwolone: %1$s</string>
     <string name="apps_search_hint">Szukaj aplikacji</string>
     <string name="apps_sort_name">Według nazwy</string>
     <string name="apps_sort_allowed_first">Najpierw dozwolone</string>
@@ -405,6 +408,10 @@
     <string name="settings_confirm_grants_summary">Wymagaj biometrii lub blokady ekranu, zanim aplikacja uzyska dostęp</string>
     <string name="settings_announce_state">Ogłaszaj zmiany stanu</string>
     <string name="settings_announce_state_summary">Wysyłaj broadcast %1$s z dodatkiem \"state\" (running, stopped, crashed) do aplikacji automatyzujących</string>
+    <string name="stealth_key_saved">Klucz podpisu został zapisany obok pliku APK jako %1$s. Ukryta wersja poprosi o ten plik przed pierwszą aktualizacją. Nie udostępniaj go nikomu.</string>
+    <string name="stealth_key_needed">Ukryta wersja potrzebuje swojego klucza podpisu, aby się zaktualizować. Wybierz plik %1$s zapisany razem z plikiem APK.</string>
+    <string name="stealth_key_mismatch">Ten plik nie jest kluczem podpisu tej aplikacji.</string>
+    <string name="notification_channel_auth_errors">Błędy uwierzytelniania</string>
     <string name="settings_access_log">Dziennik dostępu</string>
     <string name="settings_access_log_summary">Zapisuj, z których usług systemowych każda aplikacja korzysta przez Tsuyu, nigdy treść. Dotknij aplikacji, aby je zobaczyć.</string>
     <string name="access_log_title">Ostatni dostęp</string>

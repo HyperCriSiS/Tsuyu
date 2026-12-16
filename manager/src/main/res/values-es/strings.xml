@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Reiniciar Tsuyu automáticamente si falla</string>
     <string name="settings_restart_after_update">Reiniciar el servicio tras las actualizaciones</string>
     <string name="settings_restart_after_update_summary">Reiniciar Tsuyu tras actualizar la aplicación si estaba en ejecución</string>
+    <string name="settings_keep_adb_authorization">Conservar las autorizaciones de ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android olvida los ordenadores y las aplicaciones autorizados que no se conectan durante 7 días. Actívalo para conservarlos. Se aplica a todo el dispositivo</string>
     <string name="settings_liveness_probe">Comprobar que Tsuyu responde</string>
     <string name="settings_liveness_probe_summary">Reiniciar Tsuyu cuando deje de responder</string>
     <string name="log_unresponsive">Tsuyu dejó de responder</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Pausar todas</string>
     <string name="home_apps_paused">En pausa</string>
     <string name="home_apps_resume">Reanudar</string>
+    <string name="home_apps_still_allowed">Siguen permitidas: %1$s</string>
     <string name="apps_search_hint">Buscar apps</string>
     <string name="apps_sort_name">Por nombre</string>
     <string name="apps_sort_allowed_first">Permitidas primero</string>
@@ -404,6 +407,10 @@
     <string name="settings_confirm_grants_summary">Pedir datos biométricos o el bloqueo de pantalla antes de que una aplicación obtenga acceso</string>
     <string name="settings_announce_state">Anunciar cambios de estado</string>
     <string name="settings_announce_state_summary">Enviar la emisión %1$s con el extra \"state\" (running, stopped, crashed) a las aplicaciones de automatización</string>
+    <string name="stealth_key_saved">La clave de firma se guardó junto al APK como %1$s. La versión oculta pide este archivo antes de su primera actualización. No lo compartas.</string>
+    <string name="stealth_key_needed">La versión oculta necesita su clave de firma para actualizarse. Elige el archivo %1$s que se guardó junto con el APK.</string>
+    <string name="stealth_key_mismatch">Este archivo no es la clave de firma de esta app.</string>
+    <string name="notification_channel_auth_errors">Errores de autenticación</string>
     <string name="settings_access_log">Registro de acceso</string>
     <string name="settings_access_log_summary">Registrar qué servicios del sistema usa cada app a través de Tsuyu, nunca el contenido. Toca una app para verlos.</string>
     <string name="access_log_title">Acceso reciente</string>

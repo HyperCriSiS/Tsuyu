@@ -132,6 +132,8 @@
     <string name="settings_watchdog_summary">Redémarrer automatiquement Tsuyu en cas de plantage</string>
     <string name="settings_restart_after_update">Redémarrer le service après les mises à jour</string>
     <string name="settings_restart_after_update_summary">Redémarrer Tsuyu après une mise à jour de l\'application s\'il était en cours d\'exécution</string>
+    <string name="settings_keep_adb_authorization">Conserver les autorisations ADB</string>
+    <string name="settings_keep_adb_authorization_summary">Android oublie les ordinateurs et applications autorisés qui ne se sont pas connectés depuis 7 jours. Activez pour les conserver. S\'applique à tout l\'appareil</string>
     <string name="settings_liveness_probe">Vérifier que Tsuyu répond</string>
     <string name="settings_liveness_probe_summary">Redémarrer Tsuyu quand il ne répond plus</string>
     <string name="log_unresponsive">Tsuyu ne répond plus</string>
@@ -338,6 +340,7 @@
     <string name="home_apps_pause_all">Tout mettre en pause</string>
     <string name="home_apps_paused">En pause</string>
     <string name="home_apps_resume">Reprendre</string>
+    <string name="home_apps_still_allowed">Toujours autorisées : %1$s</string>
     <string name="apps_search_hint">Rechercher des applications</string>
     <string name="apps_sort_name">Par nom</string>
     <string name="apps_sort_allowed_first">Autorisées d\'abord</string>
@@ -404,6 +407,10 @@
     <string name="settings_confirm_grants_summary">Demander la biométrie ou le verrouillage de l\'écran avant qu\'une application obtienne l\'accès</string>
     <string name="settings_announce_state">Annoncer les changements d\'état</string>
     <string name="settings_announce_state_summary">Envoyer la diffusion %1$s avec l\'extra \"state\" (running, stopped, crashed) aux applications d\'automatisation</string>
+    <string name="stealth_key_saved">La clé de signature a été enregistrée à côté de l\'APK sous le nom %1$s. La version masquée demande ce fichier avant sa première mise à jour. Ne le partagez pas.</string>
+    <string name="stealth_key_needed">La version masquée a besoin de sa clé de signature pour se mettre à jour. Choisissez le fichier %1$s enregistré avec l\'APK.</string>
+    <string name="stealth_key_mismatch">Ce fichier n\'est pas la clé de signature de cette application.</string>
+    <string name="notification_channel_auth_errors">Erreurs d\'authentification</string>
     <string name="settings_access_log">Journal d\'accès</string>
     <string name="settings_access_log_summary">Enregistrer les services système que chaque application utilise via Tsuyu, jamais le contenu. Touchez une application pour les voir.</string>
     <string name="access_log_title">Accès récents</string>
