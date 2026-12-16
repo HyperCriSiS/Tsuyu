@@ -46,6 +46,7 @@ import moe.shizuku.manager.settings.BugReportDialogActivity
 import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.findListeningAdbTcpPort
 import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -55,7 +56,7 @@ import rikka.shizuku.Shizuku
 class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     // Wireless debugging stays off outside trusted networks. Look again later: once the delay is over,
     // a new Wi-Fi connection runs the check right away.
-    private fun waitForTrustedWifi(prepareOnly: Boolean, force: Boolean): Result {
+    private fun waitForTrustedWifi(prepareOnly: Boolean, force: Boolean, preferTcp: Boolean): Result {
         val unreadable = TrustedWifi.currentSsid(applicationContext) == null
         if (BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
             BootLog.add(BootLog.Event.WAITING_WIFI, if (unreadable) "network name unreadable, allow location all the time" else "trusted network")
@@ -63,13 +64,14 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val state = if (unreadable) WorkerState.AWAITING_WIFI_NAME else WorkerState.AWAITING_TRUSTED_WIFI
         updateNotification(applicationContext, state, prepareOnly)
         // Once the old server is gone, a server of any start will do.
-        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force && Shizuku.pingBinder())
+        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force && Shizuku.pingBinder(), preferTcp)
         return Result.success()
     }
 
     override suspend fun doWork(): Result {
         val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
         val force = inputData.getBoolean(KEY_FORCE, false)
+        val preferTcp = inputData.getBoolean(KEY_PREFER_TCP, false)
         var start: Int? = null
         // A cold process gets the binder of a running server a moment after it starts.
         while (!force && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() < BINDER_WAIT_MS) delay(100)
@@ -93,12 +95,13 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val cr = applicationContext.contentResolver
 
             // Probe before enabling ADB: a redundant adb_enabled write restarts adbd on some ROMs.
-            val propertyPort = EnvironmentUtils.getAdbTcpPort()
+            val liveUpdatePort = if (preferTcp && ShizukuSettings.getTcpMode()) findListeningAdbTcpPort() else null
+            val propertyPort = liveUpdatePort ?: EnvironmentUtils.getAdbTcpPort()
             // Without a TCP port to use, only wireless debugging is left: change no setting while it must stay off.
             if ((propertyPort <= 0 || !ShizukuSettings.getTcpMode()) && !TrustedWifi.mayEnable(applicationContext)) {
-                return waitForTrustedWifi(prepareOnly, force)
+                return waitForTrustedWifi(prepareOnly, force, preferTcp)
             }
-            val listening = propertyPort > 0 && isPortListening(propertyPort)
+            val listening = liveUpdatePort != null || (propertyPort > 0 && isPortListening(propertyPort))
             if (!listening) SettingsHelper.putGlobal(applicationContext, Settings.Global.ADB_ENABLED, 1)
 
             // adbd needs a moment after being enabled. A port that stays closed is a stale property
@@ -109,7 +112,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }
 
             val openPort = tcpPort.takeIf { it > 0 && ShizukuSettings.getTcpMode() }
-            if (openPort == null && !TrustedWifi.mayEnable(applicationContext)) return waitForTrustedWifi(prepareOnly, force)
+            if (openPort == null && !TrustedWifi.mayEnable(applicationContext)) return waitForTrustedWifi(prepareOnly, force, preferTcp)
 
             val port = openPort ?: callbackFlow {
                 val wifiWasOn = Settings.Global.getInt(cr, "adb_wifi_enabled", 0) == 1
@@ -327,9 +330,12 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     companion object {
         // A delayed request waits behind the running one instead of canceling it.
         // force: restart a running server. Without it the worker leaves a server alone that came up meanwhile.
-        fun enqueue(context: Context, delayMinutes: Long = 0, prepareOnly: Boolean = false, force: Boolean = false) {
+        fun enqueue(
+            context: Context, delayMinutes: Long = 0, prepareOnly: Boolean = false, force: Boolean = false,
+            preferTcp: Boolean = false,
+        ) {
             val cb = Constraints.Builder()
-            if (EnvironmentUtils.isWifiRequired()) {
+            if (EnvironmentUtils.isWifiRequired() && !(preferTcp && ShizukuSettings.getTcpMode())) {
                 // Any Wi-Fi works for wireless debugging, including metered hotspots and networks without internet.
                 val wifi = NetworkRequest.Builder()
                     .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
@@ -343,7 +349,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val request = OneTimeWorkRequestBuilder<AdbStartWorker>()
                 .setConstraints(constraints)
                 .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
-                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force))
+                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_PREFER_TCP to preferTcp))
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(
@@ -366,6 +372,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
         private const val KEY_PREPARE_ONLY = "prepare_only"
         private const val KEY_FORCE = "force"
+        private const val KEY_PREFER_TCP = "prefer_tcp"
         private const val BINDER_WAIT_MS = 2_000L
         private const val MAX_WADB_TOGGLES = 2
         private const val AUTH_TIMEOUT_MS = 120_000L

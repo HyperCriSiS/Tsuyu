@@ -105,14 +105,19 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
 
     override fun onBind() {
         val context = itemView.context
-        val devOptions = Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
-        val openAbout: (View) -> Unit = { context.startActivity(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)) }
-
+        // Android masks the developer-options setting for third-party apps.
+        val openDeveloperSettings: (View) -> Unit = {
+            try {
+                context.startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+            } catch (_: android.content.ActivityNotFoundException) {
+                context.startActivity(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS))
+            }
+        }
         if (isSetupNeeded()) {
             setHeader(R.string.home_setup_title, context.getString(R.string.home_setup_summary))
-            if (devOptions) addRow(Mark.DONE, context.getString(R.string.home_setup_dev_options_done))
-            else addRow(Mark.TODO, context.getString(R.string.home_setup_dev_options), context.getString(R.string.home_setup_dev_options_summary),
-                R.drawable.ic_numeric_1_circle_outline_24, R.string.button_open, openAbout)
+            addRow(Mark.NONE, context.getString(R.string.development_settings),
+                icon = R.drawable.ic_numeric_1_circle_outline_24, button = R.string.button_open,
+                onClick = openDeveloperSettings)
             addRow(Mark.TODO, context.getString(R.string.home_setup_pair), context.getString(R.string.home_setup_pair_summary),
                 R.drawable.ic_numeric_2_circle_outline_24, R.string.button_pair) { StartActions.pair(it.context) }
             addRow(Mark.TODO, context.getString(R.string.home_setup_start), context.getString(R.string.home_setup_start_summary),
@@ -128,8 +133,8 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
         if (StartActions.isRootPreferred()) {
             addRow(Mark.DONE, context.getString(R.string.home_check_root))
         } else {
-            if (devOptions) addRow(Mark.DONE, context.getString(R.string.home_setup_dev_options_done))
-            else addRow(Mark.WARN, context.getString(R.string.home_check_dev_options_off), button = R.string.button_open, onClick = openAbout)
+            addRow(Mark.NONE, context.getString(R.string.development_settings),
+                button = R.string.button_open, onClick = openDeveloperSettings)
             if (StartActions.isWirelessSupported() && EnvironmentUtils.isWifiRequired()) {
                 if (isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
                 else addRow(Mark.WARN, context.getString(R.string.home_check_no_wifi), context.getString(R.string.home_check_no_wifi_summary))
