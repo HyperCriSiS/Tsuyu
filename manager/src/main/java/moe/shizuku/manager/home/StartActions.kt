@@ -18,6 +18,8 @@ import moe.shizuku.manager.receiver.NotifCancelReceiver
 import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.starter.StarterActivity
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.findListeningAdbTcpPort
+import moe.shizuku.manager.utils.manualAdbPort
 import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -70,20 +72,29 @@ object StartActions {
         context.sendBroadcast(Intent(context, NotifCancelReceiver::class.java))
 
         val fm = context.asActivity<FragmentActivity>().supportFragmentManager
-        val adbWasEnabled = SettingsHelper.isAdbEnabled(context)
-        SettingsHelper.enableAdb(context)
-        if (!SettingsHelper.isAdbEnabled(context)) {
-            WadbEnableUsbDebuggingDialogFragment().show(fm)
-            return
-        }
-
         scope.launch {
-            // The port property outlives a reboot. A port that nothing listens on would only fail the start,
-            // so where wireless debugging exists it is searched instead. adbd needs a moment after being enabled.
-            val tcpPort = EnvironmentUtils.getAdbTcpPort().takeIf {
-                it <= 0 || !EnvironmentUtils.isTlsSupported() || isPortListening(it, waitMs = if (adbWasEnabled) 0 else 2_000)
-            } ?: -1
             val tcpMode = ShizukuSettings.getTcpMode()
+            val adbWasEnabled = SettingsHelper.isAdbEnabled(context)
+            val tcpPort = manualAdbPort(
+                tcpMode = tcpMode,
+                findListener = { findListeningAdbTcpPort() },
+                ensureEnabled = {
+                    SettingsHelper.enableAdb(context)
+                    SettingsHelper.isAdbEnabled(context)
+                },
+                afterEnable = {
+                    // A stale property can survive reboot. Give a newly enabled adbd time to start.
+                    EnvironmentUtils.getAdbTcpPort().takeIf {
+                        it <= 0 || !EnvironmentUtils.isTlsSupported() ||
+                            isPortListening(it, waitMs = if (adbWasEnabled) 0 else 2_000)
+                    } ?: -1
+                }
+            )
+            if (fm.isStateSaved || fm.isDestroyed) return@launch
+            if (tcpPort == null) {
+                WadbEnableUsbDebuggingDialogFragment().show(fm)
+                return@launch
+            }
 
             // If ADB is NOT listening to a TCP port and the device doesn't support TLS, inform the user
             if (tcpPort <= 0 && !EnvironmentUtils.isTlsSupported()) {

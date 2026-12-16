@@ -106,7 +106,6 @@ class RequestPermissionActivity : AppActivity() {
                         onAllowAnyway()
                     } else {
                         onDeny()
-                        finish()
                     }
                 }
                 .create()
@@ -178,7 +177,10 @@ class RequestPermissionActivity : AppActivity() {
 
         pendingDeny = { setResult(uid, pid, requestCode, allowed = false, onetime = true) }
         val canGrant = checkSelfPermission(
-            onDeny = { pendingDeny?.invoke() },
+            onDeny = {
+                pendingDeny?.invoke()
+                finish()
+            },
             onAllowAnyway = { showRequest(uid, pid, requestCode, label, configOnly = true) }
         )
         if (canGrant) {
