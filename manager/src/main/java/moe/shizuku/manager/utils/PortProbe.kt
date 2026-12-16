@@ -29,3 +29,15 @@ suspend fun findListeningAdbTcpPort(configuredPort: Int = ShizukuSettings.getTcp
     return listOf(reportedPort, configuredPort).distinct()
         .firstOrNull { it in 1..65535 && isPortListening(it) }
 }
+
+// A null result requires USB setup. A negative port selects wireless discovery.
+internal suspend fun manualAdbPort(
+    tcpMode: Boolean,
+    findListener: suspend () -> Int?,
+    ensureEnabled: () -> Boolean,
+    afterEnable: suspend () -> Int,
+): Int? {
+    if (tcpMode) findListener()?.let { return it }
+    if (!ensureEnabled()) return null
+    return afterEnable()
+}

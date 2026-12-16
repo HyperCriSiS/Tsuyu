@@ -48,4 +48,17 @@ class PortProbeTest {
         assertFalse(isPortListening(freePort(), waitMs = 600))
         assertTrue(System.nanoTime() - started >= 600_000_000)
     }
+
+    @Test
+    fun liveTcpSkipsGlobalWrites() = runBlocking {
+        val port = manualAdbPort(true, { 5555 }, { error("Unexpected write") }, { error("Unexpected fallback") })
+        assertTrue(port == 5555)
+    }
+
+    @Test
+    fun missingListenerKeepsSetupAndWirelessFallbacks() = runBlocking {
+        assertTrue(manualAdbPort(true, { null }, { false }, { error("Setup required") }) == null)
+        assertTrue(manualAdbPort(true, { null }, { true }, { -1 }) == -1)
+        assertTrue(manualAdbPort(false, { error("TCP disabled") }, { true }, { 5556 }) == 5556)
+    }
 }

@@ -46,4 +46,14 @@ class InstallCallbacksTest {
         assertNull(callbacks.remove(key, sessionId = 8))
         assertEquals(true, callbacks.remove(key, sessionId = 7) != null)
     }
+
+    @Test
+    fun failedQuietInstallCannotInterceptNextUninstall() {
+        val callbacks = InstallCallbacks()
+        val quiet = callbacks.add(InstallCallbacks.Entry(null, { error("Stale handler") }, 7))
+        callbacks.remove(quiet, 7)
+        val uninstall = callbacks.add(InstallCallbacks.Entry(null, null))
+        assertNull(callbacks.get(quiet))
+        assertNull(callbacks.get(uninstall)!!.onUserAction)
+    }
 }
