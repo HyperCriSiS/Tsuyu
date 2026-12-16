@@ -60,11 +60,11 @@ object ShizukuReceiverStarter {
         )
 
     // Whether start() can bring the server up without the app in the foreground.
-    fun canStartInBackground(context: Context): Boolean = when (ShizukuSettings.getLastLaunchMode()) {
+    fun canStartInBackground(context: Context, allowConfiguredTcp: Boolean = false): Boolean = when (ShizukuSettings.getLastLaunchMode()) {
         LaunchMethod.ROOT -> true
         LaunchMethod.ADB ->
             context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED &&
-                (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
+                (allowConfiguredTcp || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
         else -> false
     }
 
@@ -77,13 +77,15 @@ object ShizukuReceiverStarter {
         if ((UserHandleCompat.myUserId() > 0 || ShizukuStateMachine.isRunning()) && !forceStart) return
         StartReason.onStart(reason, detail)
 
+        val preferTcp = reason == StartReason.Reason.UPDATE && ShizukuSettings.getTcpMode()
         if (ShizukuSettings.getLastLaunchMode() == LaunchMethod.ROOT) {
             // A root start blocks until the binder of the server is here, and that arrives on the main thread.
             if (Looper.myLooper() == Looper.getMainLooper()) thread { rootStart(context) } else rootStart(context)
-        } else if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
+        } else if ((preferTcp || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
             && ShizukuSettings.getLastLaunchMode() == LaunchMethod.ADB) {
                 if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
-                    AdbStartWorker.enqueue(context, prepareOnly = prepareOnly, force = forceStart)
+                    AdbStartWorker.enqueue(context, prepareOnly = prepareOnly, force = forceStart,
+                        preferTcp = preferTcp)
                     updateNotification(context, WorkerState.AWAITING_WIFI, prepareOnly)
                 } else {
                     UpdateRestart.onStartFailed()
