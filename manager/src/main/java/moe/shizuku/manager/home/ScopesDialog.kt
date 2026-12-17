@@ -8,6 +8,7 @@ import android.os.ParcelFileDescriptor
 import android.text.InputType
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.WindowManager
 import android.widget.CheckBox
 import android.widget.EditText
@@ -22,7 +23,11 @@ import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.button.MaterialButton
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppAlertDialogBuilder
+import moe.shizuku.manager.authorization.AppDetails
 import moe.shizuku.manager.authorization.confirmGrant
+import moe.shizuku.manager.authorization.readAppDetails
+import moe.shizuku.manager.authorization.show
+import moe.shizuku.manager.databinding.AppDetailsBinding
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.server.IShizukuService
 import rikka.core.content.asActivity
@@ -98,20 +103,25 @@ private fun readServices(): List<String> {
 private val main by lazy { Handler(Looper.getMainLooper()) }
 
 /**
- * Lets the user take parts of its access from an app. Shows nothing if the service does not answer. The server is
- * asked off the main thread, so a hanging server can't freeze the app.
+ * Lets the user take parts of its access from an app, below where the app came from as in its request. Shows
+ * nothing if the service does not answer. The server is asked off the main thread, so a hanging server can't
+ * freeze the app.
  */
-fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> Unit = {}) {
+fun showScopes(context: Context, label: CharSequence, uid: Int, packageName: String, onSaved: () -> Unit = {}) {
     Thread {
         val (scopes, services) = runCatching { UsageInsight.scopes(uid) }.getOrNull() ?: return@Thread
+        val appDetails = runCatching { readAppDetails(context, packageName, uid / 100000) }.getOrNull()
         main.post {
             val activity = runCatching { context.asActivity<Activity>() }.getOrNull()
-            if (activity != null && !activity.isFinishing && !activity.isDestroyed) showScopes(context, label, uid, scopes, services, onSaved)
+            if (activity != null && !activity.isFinishing && !activity.isDestroyed)
+                showScopes(context, label, uid, scopes, services, appDetails, onSaved)
         }
     }.start()
 }
 
-private fun showScopes(context: Context, label: CharSequence, uid: Int, scopes: Int, services: List<String>, onSaved: () -> Unit) {
+private fun showScopes(
+    context: Context, label: CharSequence, uid: Int, scopes: Int, services: List<String>, appDetails: AppDetails?, onSaved: () -> Unit,
+) {
     val metrics = context.resources.displayMetrics
     val pad = (8 * metrics.density).toInt()
     fun row(box: CheckBox) = box.apply {
@@ -226,6 +236,7 @@ private fun showScopes(context: Context, label: CharSequence, uid: Int, scopes: 
     val content = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(pad * 2, pad, pad * 2, 0)
+        if (appDetails != null) addView(AppDetailsBinding.inflate(LayoutInflater.from(context), this, false).also { it.show(appDetails) }.root)
         boxes.forEachIndexed { index, box ->
             addView(box)
             if (index == 0) addView(section)

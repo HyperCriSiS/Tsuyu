@@ -268,13 +268,13 @@ class HomeAppsViewHolder(
             row.switchWidget.setOnCheckedChangeListener { _, checked -> if (!showing && checked != on) toggle() }
             row.root.setOnClickListener {
                 when {
-                    UsageInsight.isAccessLogEnabled() -> showAccessLog(context, app.label, ai.uid)
-                    on -> showScopes(context, app.label, ai.uid, onChanged)
+                    UsageInsight.isAccessLogEnabled() -> showAccessLog(context, app.label, ai.uid, pi.packageName)
+                    on -> showScopes(context, app.label, ai.uid, pi.packageName, onChanged)
                     else -> toggle()
                 }
             }
             row.root.setOnLongClickListener {
-                showScopes(context, app.label, ai.uid, onChanged)
+                showScopes(context, app.label, ai.uid, pi.packageName, onChanged)
                 true
             }
             row.root.tag = entry(pi)

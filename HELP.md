@@ -55,7 +55,7 @@ adb tcpip 5555
 
 ## App access
 
-Tap an allowed app in the list on the home screen, or long-press any app, to see and limit what it may use. With the access log on, a tap opens the log instead and long-press opens the permissions.
+Tap an allowed app in the list on the home screen, or long-press any app, to see and limit what it may use. With the access log on, a tap opens the log instead and long-press opens the permissions. The top of the dialog shows where the app was installed from, when, and the start of its signing certificate, as in an access request.
 
 - **System services**: call Android's system services directly.
 - **Shell commands**: run commands with adb or root rights.
