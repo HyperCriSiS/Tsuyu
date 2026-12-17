@@ -385,8 +385,9 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
      * @param packages the packages of the UID, for an app that has no entry yet
      * @param scopes   null for all
      * @param services null for all
+     * @return false if the limit holds only until the server stops: a file that could not be read is never replaced
      */
-    public synchronized void setScopes(int uid, List<String> packages, @Nullable Integer scopes, @Nullable List<String> services) {
+    public synchronized boolean setScopes(int uid, List<String> packages, @Nullable Integer scopes, @Nullable List<String> services) {
         ShizukuConfig.PackageEntry entry = findLocked(uid);
         if (entry == null) {
             entry = new ShizukuConfig.PackageEntry(uid, 0);
@@ -396,6 +397,7 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         entry.scopes = scopes;
         entry.services = services;
         writeNow();
+        return config.loaded;
     }
 
     /**

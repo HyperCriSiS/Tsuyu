@@ -773,7 +773,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         ShizukuConfig.PackageEntry entry = configManager.peek(uid);
         boolean reduces = Scopes.reduces(entry == null ? null : entry.scopes, scopes);
         List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
-        configManager.setScopes(uid, packages, (scopes & Scopes.ALL) == Scopes.ALL ? null : scopes,
+        boolean stored = configManager.setScopes(uid, packages, (scopes & Scopes.ALL) == Scopes.ALL ? null : scopes,
                 services == null || services.isEmpty() ? null : services);
         if (reduces) {
             // What the app started with the scopes it had ends, as with a revoke.
@@ -782,6 +782,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 ActivityManagerApis.forceStopPackageNoThrow(packageName, UserHandleCompat.getUserId(uid));
             }
             getUserServiceManager().removeUserServicesForUid(uid);
+        }
+        if (!stored) {
+            // The manager must not show as saved what the next start of the server forgets.
+            throw new IllegalStateException("The limit could not be stored and lasts only until the server stops");
         }
     }
 
