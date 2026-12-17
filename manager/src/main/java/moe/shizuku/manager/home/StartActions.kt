@@ -96,19 +96,24 @@ object StartActions {
                 return@launch
             }
 
+            // Wireless debugging exists since Android 11, and only there a search is asked for.
+            fun searchWireless() {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) AdbDialogFragment().show(fm)
+            }
+
             // If ADB is NOT listening to a TCP port and the device doesn't support TLS, inform the user
             if (tcpPort <= 0 && !EnvironmentUtils.isTlsSupported()) {
                 WadbNotEnabledDialogFragment().show(fm)
             // If ADB IS NOT listening to a TCP port but the device supports TLS, start mDns discovery
             } else if (tcpPort <= 0) {
-                AdbDialogFragment().show(fm)
+                searchWireless()
             // If ADB IS listening to a TCP port but the user wants TLS instead, start mDns discovery.
             // Close the port only right after the user turned TCP mode off, not one opened by others.
             } else if (!tcpMode) {
                 if (ShizukuSettings.getCloseTcpPort()) launch {
                     AdbStarter.stopTcp(context, tcpPort)
                 }
-                AdbDialogFragment().show(fm)
+                searchWireless()
             // Otherwise ADB IS listening to a TCP port and the user wants to keep it open. Start Shizuku via TCP
             } else {
                 context.startActivity(Intent(context, StarterActivity::class.java).apply {
