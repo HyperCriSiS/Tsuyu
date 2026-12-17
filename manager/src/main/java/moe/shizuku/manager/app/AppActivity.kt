@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.os.Build
 import androidx.annotation.RequiresApi
 import moe.shizuku.manager.R
+import moe.shizuku.manager.authorization.GrantGrace
 import rikka.core.res.isNight
 import rikka.core.res.resolveColor
 import rikka.material.app.MaterialActivity
@@ -25,6 +26,12 @@ abstract class AppActivity : MaterialActivity() {
         }
 
         theme.applyStyle(ThemeHelper.getThemeStyleRes(this), true)
+    }
+
+    // Screen off, another app or another screen: the next grant asks for the screen lock again.
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) GrantGrace.reset()
     }
 
     override fun onSupportNavigateUp(): Boolean {

@@ -19,6 +19,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.IBinder
+import android.os.SystemClock
 import android.text.InputType
 import android.text.TextUtils
 import android.text.format.DateUtils
@@ -106,11 +107,34 @@ internal fun sanitizeLabel(label: CharSequence): String {
 internal fun noScreenLock(status: Int) =
     status == BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED || status == BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE
 
-/** Runs [onConfirmed] once the user has passed the screen lock, or at once if that is off or there is none. */
-internal fun Activity.confirmWithScreenLock(label: String, onConfirmed: () -> Unit) {
+/**
+ * A passed screen lock covers further grants in the app lists for a short time, so that several apps do
+ * not ask one by one. Kept in memory only, and dropped when the activity leaves the screen.
+ */
+internal object GrantGrace {
+    private const val GRACE_MS = 30 * 1000L
+    private var confirmedAt: Long? = null
+
+    fun confirmed(now: Long) {
+        confirmedAt = now
+    }
+
+    fun active(now: Long) = confirmedAt?.let { now - it in 0 until GRACE_MS } == true
+
+    fun reset() {
+        confirmedAt = null
+    }
+}
+
+/**
+ * Runs [onConfirmed] once the user has passed the screen lock, or at once if that is off or there is none.
+ * [grace] is for grants in the app lists only: a request that an app raises always asks.
+ */
+internal fun Activity.confirmWithScreenLock(label: String, grace: Boolean = false, onConfirmed: () -> Unit) {
     val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !ShizukuSettings.getConfirmGrants() ||
-        noScreenLock(getSystemService(BiometricManager::class.java).canAuthenticate(authenticators))
+        noScreenLock(getSystemService(BiometricManager::class.java).canAuthenticate(authenticators)) ||
+        (grace && GrantGrace.active(SystemClock.elapsedRealtime()))
     ) {
         onConfirmed()
         return
@@ -121,7 +145,10 @@ internal fun Activity.confirmWithScreenLock(label: String, onConfirmed: () -> Un
         .setAllowedAuthenticators(authenticators)
         .build()
         .authenticate(CancellationSignal(), mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onConfirmed()
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                if (grace) GrantGrace.confirmed(SystemClock.elapsedRealtime())
+                onConfirmed()
+            }
 
             // The dialog stays, so say why nothing happened. Android brings the text.
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
@@ -138,7 +165,7 @@ internal fun Activity.confirmWithScreenLock(label: String, onConfirmed: () -> Un
  */
 internal fun Context.confirmGrant(label: String, onConfirmed: () -> Unit) {
     when (this) {
-        is Activity -> confirmWithScreenLock(label, onConfirmed)
+        is Activity -> confirmWithScreenLock(label, grace = true, onConfirmed)
         is ContextWrapper -> baseContext.confirmGrant(label, onConfirmed)
     }
 }
