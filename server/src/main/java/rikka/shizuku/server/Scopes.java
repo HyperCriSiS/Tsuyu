@@ -57,6 +57,16 @@ public final class Scopes {
         }
     }
 
+    /**
+     * Whether a change of the named system services takes one away. No named service means all of them.
+     *
+     * @param before null or empty for all
+     * @param after  null or empty for all
+     */
+    static boolean reducesServices(@Nullable List<String> before, @Nullable List<String> after) {
+        return after != null && !after.isEmpty() && (before == null || before.isEmpty() || !after.containsAll(before));
+    }
+
     /** The scope of what a transaction of the Shizuku API uses, as {@link #usedName} names it. */
     static int ofUse(String used) {
         return ServerConstants.ACCESS_SHELL.equals(used) ? TsuyuConstants.SCOPE_SHELL

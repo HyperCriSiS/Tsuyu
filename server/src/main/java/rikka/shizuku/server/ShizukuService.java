@@ -771,7 +771,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             return;
         }
         ShizukuConfig.PackageEntry entry = configManager.peek(uid);
-        boolean reduces = Scopes.reduces(entry == null ? null : entry.scopes, scopes);
+        boolean reduces = Scopes.reduces(entry == null ? null : entry.scopes, scopes)
+                || Scopes.reducesServices(entry == null ? null : entry.services, services);
         List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
         boolean stored = configManager.setScopes(uid, packages, (scopes & Scopes.ALL) == Scopes.ALL ? null : scopes,
                 services == null || services.isEmpty() ? null : services);

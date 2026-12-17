@@ -67,6 +67,20 @@ public class ScopesTest {
     }
 
     @Test
+    public void namingFewerServicesTakesSomethingAway() {
+        String pm = "android.content.pm.IPackageManager";
+        String power = "android.os.IPowerManager";
+        assertFalse(Scopes.reducesServices(null, null));
+        assertFalse(Scopes.reducesServices(Arrays.asList(pm), null));
+        assertFalse(Scopes.reducesServices(Arrays.asList(pm), Collections.emptyList()));
+        assertFalse(Scopes.reducesServices(Arrays.asList(pm), Arrays.asList(power, pm)));
+        assertTrue(Scopes.reducesServices(null, Arrays.asList(pm)));
+        assertTrue(Scopes.reducesServices(Collections.emptyList(), Arrays.asList(pm)));
+        assertTrue(Scopes.reducesServices(Arrays.asList(pm, power), Arrays.asList(pm)));
+        assertTrue(Scopes.reducesServices(Arrays.asList(pm), Arrays.asList(power)));
+    }
+
+    @Test
     public void usesOfTheShizukuApiHaveTheirScope() {
         assertEquals(SCOPE_BINDER, Scopes.ofUse(""));
         assertEquals(SCOPE_SHELL, Scopes.ofUse(ServerConstants.ACCESS_SHELL));
