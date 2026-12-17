@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu চালু করুন</string>
     <string name="home_setup_start_summary">উপরে \"চালু করুন\"-এ ট্যাপ করুন।</string>
     <string name="home_check_title">চালু করার জন্য প্রস্তুত</string>
+    <string name="home_check_title_warning">শুরু করার আগে</string>
     <string name="home_check_root">root অ্যাক্সেস পাওয়া যাচ্ছে</string>
     <string name="home_check_dev_options_off">ডেভেলপার বিকল্প বন্ধ আছে</string>
     <string name="home_check_wifi">Wi-Fi-তে কানেক্ট করা আছে</string>

@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu startować</string>
     <string name="home_setup_start_summary">Horjeka na „Startować“ tłóčić.</string>
     <string name="home_check_title">Hotowy k startowanju</string>
+    <string name="home_check_title_warning">Prjedy hač startujeće</string>
     <string name="home_check_root">Přistup roota je k dispoziciji</string>
     <string name="home_check_dev_options_off">Wuwiwarske opcije su wupinjene</string>
     <string name="home_check_wifi">Z WLAN zwjazany</string>

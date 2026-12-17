@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu starte</string>
     <string name="home_setup_start_summary">Tik boppe op “Starte”.</string>
     <string name="home_check_title">Klear om te starten</string>
+    <string name="home_check_title_warning">Foar it starten</string>
     <string name="home_check_root">Root-tagong is beskikber</string>
     <string name="home_check_dev_options_off">Ûntwikkelaarsopsjes binne út</string>
     <string name="home_check_wifi">Ferbûn mei wifi</string>

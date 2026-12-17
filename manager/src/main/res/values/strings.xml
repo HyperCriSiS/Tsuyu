@@ -422,6 +422,7 @@
     <string name="home_setup_start">Start Tsuyu</string>
     <string name="home_setup_start_summary">Tap Start above.</string>
     <string name="home_check_title">Ready to start</string>
+    <string name="home_check_title_warning">Before you start</string>
     <string name="home_check_root">Root access is available</string>
     <string name="home_check_dev_options_off">Developer options are off</string>
     <string name="home_check_wifi">Connected to Wi-Fi</string>

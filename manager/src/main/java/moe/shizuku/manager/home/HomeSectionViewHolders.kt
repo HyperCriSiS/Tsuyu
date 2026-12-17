@@ -53,11 +53,15 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
     // INFO: the given icon in gold, NONE: in gray.
     enum class Mark { DONE, TODO, WARN, INFO, NONE }
 
+    // Whether a row since the last header carries a warning.
+    protected var warned = false
+
     protected fun setHeader(title: Int, summary: String? = null) {
         binding.title.setText(title)
         binding.summary.isVisible = summary != null
         binding.summary.text = summary
         binding.rows.removeAllViews()
+        warned = false
     }
 
     protected fun addRow(
@@ -68,6 +72,7 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
         button: Int = 0,
         onClick: ((View) -> Unit)? = null,
     ) {
+        if (mark == Mark.WARN) warned = true
         val row = HomeRowBinding.inflate(LayoutInflater.from(itemView.context), binding.rows, false)
         val iconRes = when (mark) {
             Mark.DONE -> R.drawable.ic_check_circle_24
@@ -169,6 +174,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View, private val s
             BootLog.Event.WAITING_WIFI -> addRow(Mark.WARN, context.getString(R.string.home_check_last_start_waiting))
             else -> Unit
         }
+        if (warned) binding.title.setText(R.string.home_check_title_warning)
     }
 }
 

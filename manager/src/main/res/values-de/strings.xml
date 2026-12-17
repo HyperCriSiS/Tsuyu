@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu starten</string>
     <string name="home_setup_start_summary">Oben auf „Starten“ tippen.</string>
     <string name="home_check_title">Bereit zum Start</string>
+    <string name="home_check_title_warning">Vor dem Start</string>
     <string name="home_check_root">Root-Zugriff ist verfügbar</string>
     <string name="home_check_dev_options_off">Entwickleroptionen sind aus</string>
     <string name="home_check_wifi">Mit WLAN verbunden</string>

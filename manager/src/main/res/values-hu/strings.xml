@@ -356,6 +356,7 @@
     <string name="home_setup_start">A Tsuyu indítása</string>
     <string name="home_setup_start_summary">Koppintson fent az „Indítás” gombra.</string>
     <string name="home_check_title">Készen áll az indításra</string>
+    <string name="home_check_title_warning">Indítás előtt</string>
     <string name="home_check_root">A root hozzáférés elérhető</string>
     <string name="home_check_dev_options_off">A fejlesztői beállítások ki vannak kapcsolva</string>
     <string name="home_check_wifi">Wi-Fi-hez csatlakozva</string>

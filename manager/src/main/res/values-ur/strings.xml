@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu شروع کریں</string>
     <string name="home_setup_start_summary">اوپر شروع کریں پر ٹیپ کریں۔</string>
     <string name="home_check_title">شروع کرنے کے لیے تیار</string>
+    <string name="home_check_title_warning">شروع کرنے سے پہلے</string>
     <string name="home_check_root">Root تک رسائی دستیاب ہے</string>
     <string name="home_check_dev_options_off">ڈویلپر کے اختیارات بند ہیں</string>
     <string name="home_check_wifi">Wi-Fi سے منسلک ہے</string>

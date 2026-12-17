@@ -356,6 +356,7 @@
     <string name="home_setup_start">Nise Tsuyu</string>
     <string name="home_setup_start_summary">Trokitni te Nise më sipër.</string>
     <string name="home_check_title">Gati për nisje</string>
+    <string name="home_check_title_warning">Para se të nisni</string>
     <string name="home_check_root">Qasja root është e disponueshme</string>
     <string name="home_check_dev_options_off">Opsionet e zhvilluesit janë joaktive</string>
     <string name="home_check_wifi">Lidhur me Wi-Fi</string>

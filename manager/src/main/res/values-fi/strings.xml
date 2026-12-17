@@ -356,6 +356,7 @@
     <string name="home_setup_start">Käynnistä Tsuyu</string>
     <string name="home_setup_start_summary">Napauta yllä kohtaa Käynnistä.</string>
     <string name="home_check_title">Valmis käynnistettäväksi</string>
+    <string name="home_check_title_warning">Ennen aloitusta</string>
     <string name="home_check_root">Root-käyttöoikeus on käytettävissä</string>
     <string name="home_check_dev_options_off">Kehittäjäasetukset eivät ole käytössä</string>
     <string name="home_check_wifi">Yhdistetty Wi-Fiin</string>

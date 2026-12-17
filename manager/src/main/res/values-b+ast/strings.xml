@@ -356,6 +356,7 @@
     <string name="home_setup_start">Aniciar Tsuyu</string>
     <string name="home_setup_start_summary">Toca Aniciar d\'arriba.</string>
     <string name="home_check_title">Preparáu pa aniciar</string>
+    <string name="home_check_title_warning">Enantes d\'aniciar</string>
     <string name="home_check_root">L\'accesu root ta disponible</string>
     <string name="home_check_dev_options_off">Les opciones de desendolcador tán desactivaes</string>
     <string name="home_check_wifi">Conectáu al Wi-Fi</string>

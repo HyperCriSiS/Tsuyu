@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu\'yu başlat</string>
     <string name="home_setup_start_summary">Yukarıdaki Başlat düğmesine dokunun.</string>
     <string name="home_check_title">Başlatmaya hazır</string>
+    <string name="home_check_title_warning">Başlamadan önce</string>
     <string name="home_check_root">Root erişimi var</string>
     <string name="home_check_dev_options_off">Geliştirici seçenekleri kapalı</string>
     <string name="home_check_wifi">Wi-Fi\'ye bağlı</string>

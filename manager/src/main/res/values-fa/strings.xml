@@ -356,6 +356,7 @@
     <string name="home_setup_start">شروع Tsuyu</string>
     <string name="home_setup_start_summary">در بالا روی «شروع» ضربه بزنید.</string>
     <string name="home_check_title">آماده شروع</string>
+    <string name="home_check_title_warning">پیش از شروع</string>
     <string name="home_check_root">دسترسی root در دسترس است</string>
     <string name="home_check_dev_options_off">گزینه‌های برنامه‌نویس خاموش است</string>
     <string name="home_check_wifi">به Wi-Fi وصل است</string>

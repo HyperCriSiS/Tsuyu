@@ -356,6 +356,7 @@
     <string name="home_setup_start">Zaženite Tsuyu</string>
     <string name="home_setup_start_summary">Zgoraj tapnite Zaženi.</string>
     <string name="home_check_title">Pripravljeno za zagon</string>
+    <string name="home_check_title_warning">Preden začnete</string>
     <string name="home_check_root">Dostop root je na voljo</string>
     <string name="home_check_dev_options_off">Možnosti za razvijalce so izklopljene</string>
     <string name="home_check_wifi">Povezano z Wi-Fi</string>

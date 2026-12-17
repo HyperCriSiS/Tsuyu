@@ -356,6 +356,7 @@
     <string name="home_setup_start">Hasi Tsuyu</string>
     <string name="home_setup_start_summary">Sakatu goiko Hasi.</string>
     <string name="home_check_title">Hasteko prest</string>
+    <string name="home_check_title_warning">Hasi aurretik</string>
     <string name="home_check_root">Root sarbidea eskuragarri dago</string>
     <string name="home_check_dev_options_off">Garatzaileentzako aukerak desaktibatuta daude</string>
     <string name="home_check_wifi">Wi-Fira konektatuta</string>

@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu zachopiś</string>
     <string name="home_setup_start_summary">Górjejce na Zachopiś tyknuś.</string>
     <string name="home_check_title">Gótowy za startowanje</string>
+    <string name="home_check_title_warning">Pjerwjej až startujośo</string>
     <string name="home_check_root">Root-pśistup jo k dispoziciji</string>
     <string name="home_check_dev_options_off">Wuwijaŕske opcije su wótšaltowane</string>
     <string name="home_check_wifi">Z Wi-Fi zwězany</string>

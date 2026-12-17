@@ -356,6 +356,7 @@
     <string name="home_setup_start">Запустите Tsuyu</string>
     <string name="home_setup_start_summary">Нажмите «Запустить» выше.</string>
     <string name="home_check_title">Готов к запуску</string>
+    <string name="home_check_title_warning">Перед запуском</string>
     <string name="home_check_root">Доступ root есть</string>
     <string name="home_check_dev_options_off">Режим разработчика выключен</string>
     <string name="home_check_wifi">Подключено к Wi-Fi</string>

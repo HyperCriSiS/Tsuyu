@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyuను ప్రారంభించండి</string>
     <string name="home_setup_start_summary">పైన ఉన్న ప్రారంభించు నొక్కండి.</string>
     <string name="home_check_title">ప్రారంభానికి సిద్ధం</string>
+    <string name="home_check_title_warning">ప్రారంభించే ముందు</string>
     <string name="home_check_root">Root యాక్సెస్ అందుబాటులో ఉంది</string>
     <string name="home_check_dev_options_off">డెవలపర్ ఎంపికలు ఆఫ్‌లో ఉన్నాయి</string>
     <string name="home_check_wifi">Wi-Fiకి కనెక్ట్ అయింది</string>

@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu を起動</string>
     <string name="home_setup_start_summary">上の「起動」をタップします。</string>
     <string name="home_check_title">起動の準備ができました</string>
+    <string name="home_check_title_warning">開始する前に</string>
     <string name="home_check_root">root アクセスを利用できます</string>
     <string name="home_check_dev_options_off">開発者向けオプションはオフです</string>
     <string name="home_check_wifi">Wi-Fi に接続しています</string>

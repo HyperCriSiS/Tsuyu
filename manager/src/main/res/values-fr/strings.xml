@@ -356,6 +356,7 @@
     <string name="home_setup_start">Démarrer Tsuyu</string>
     <string name="home_setup_start_summary">Appuyez sur Démarrer ci-dessus.</string>
     <string name="home_check_title">Prêt à démarrer</string>
+    <string name="home_check_title_warning">Avant de démarrer</string>
     <string name="home_check_root">L\'accès root est disponible</string>
     <string name="home_check_dev_options_off">Les options pour les développeurs sont désactivées</string>
     <string name="home_check_wifi">Connecté au Wi-Fi</string>

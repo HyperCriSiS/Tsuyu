@@ -356,6 +356,7 @@
     <string name="home_setup_start">Mulakan Tsuyu</string>
     <string name="home_setup_start_summary">Ketik Mula di atas.</string>
     <string name="home_check_title">Sedia untuk dimulakan</string>
+    <string name="home_check_title_warning">Sebelum anda bermula</string>
     <string name="home_check_root">Akses root tersedia</string>
     <string name="home_check_dev_options_off">Pilihan pembangun dimatikan</string>
     <string name="home_check_wifi">Disambungkan ke Wi-Fi</string>

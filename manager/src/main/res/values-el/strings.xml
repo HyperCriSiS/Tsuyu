@@ -356,6 +356,7 @@
     <string name="home_setup_start">Έναρξη του Tsuyu</string>
     <string name="home_setup_start_summary">Πατήστε «Έναρξη» παραπάνω.</string>
     <string name="home_check_title">Έτοιμο για έναρξη</string>
+    <string name="home_check_title_warning">Πριν ξεκινήσετε</string>
     <string name="home_check_root">Υπάρχει πρόσβαση root</string>
     <string name="home_check_dev_options_off">Οι επιλογές προγραμματιστή είναι ανενεργές</string>
     <string name="home_check_wifi">Συνδεδεμένο σε Wi-Fi</string>

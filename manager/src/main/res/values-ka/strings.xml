@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu-ს გაშვება</string>
     <string name="home_setup_start_summary">შეეხეთ ზემოთ „გაშვებას“.</string>
     <string name="home_check_title">გასაშვებად მზადაა</string>
+    <string name="home_check_title_warning">დაწყებამდე</string>
     <string name="home_check_root">root წვდომა ხელმისაწვდომია</string>
     <string name="home_check_dev_options_off">დეველოპერის პარამეტრები გამორთულია</string>
     <string name="home_check_wifi">დაკავშირებულია Wi-Fi-თან</string>

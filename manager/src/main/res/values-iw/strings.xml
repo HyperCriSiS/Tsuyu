@@ -356,6 +356,7 @@
     <string name="home_setup_start">הפעלת Tsuyu</string>
     <string name="home_setup_start_summary">מקישים על \"הפעלה\" למעלה.</string>
     <string name="home_check_title">מוכן להפעלה</string>
+    <string name="home_check_title_warning">לפני שמתחילים</string>
     <string name="home_check_root">יש גישה ל-root</string>
     <string name="home_check_dev_options_off">אפשרויות מפתחים כבויות</string>
     <string name="home_check_wifi">מחובר ל-Wi-Fi</string>

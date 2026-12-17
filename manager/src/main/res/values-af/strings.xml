@@ -356,6 +356,7 @@
     <string name="home_setup_start">Begin Tsuyu</string>
     <string name="home_setup_start_summary">Tik hierbo op Begin.</string>
     <string name="home_check_title">Gereed om te begin</string>
+    <string name="home_check_title_warning">Voordat jy begin</string>
     <string name="home_check_root">Root-toegang is beskikbaar</string>
     <string name="home_check_dev_options_off">Ontwikkelaaropsies is af</string>
     <string name="home_check_wifi">Aan Wi-Fi gekoppel</string>

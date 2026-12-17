@@ -356,6 +356,7 @@
     <string name="home_setup_start">Pornește Tsuyu</string>
     <string name="home_setup_start_summary">Atinge Pornește mai sus.</string>
     <string name="home_check_title">Gata de pornire</string>
+    <string name="home_check_title_warning">Înainte de pornire</string>
     <string name="home_check_root">Accesul root este disponibil</string>
     <string name="home_check_dev_options_off">Opțiunile pentru dezvoltatori sunt dezactivate</string>
     <string name="home_check_wifi">Conectat la Wi-Fi</string>

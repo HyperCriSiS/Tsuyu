@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu-г эхлүүлэх</string>
     <string name="home_setup_start_summary">Дээрх Эхлүүлэх товчийг товшино уу.</string>
     <string name="home_check_title">Эхлүүлэхэд бэлэн</string>
+    <string name="home_check_title_warning">Эхлүүлэхээс өмнө</string>
     <string name="home_check_root">Root эрх боломжтой</string>
     <string name="home_check_dev_options_off">Хөгжүүлэгчийн сонголтууд унтраалттай</string>
     <string name="home_check_wifi">Wi-Fi-д холбогдсон</string>

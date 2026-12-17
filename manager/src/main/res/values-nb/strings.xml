@@ -356,6 +356,7 @@
     <string name="home_setup_start">Start Tsuyu</string>
     <string name="home_setup_start_summary">Trykk på Start ovenfor.</string>
     <string name="home_check_title">Klar til start</string>
+    <string name="home_check_title_warning">Før du starter</string>
     <string name="home_check_root">Root-tilgang er tilgjengelig</string>
     <string name="home_check_dev_options_off">Utvikleralternativer er av</string>
     <string name="home_check_wifi">Koblet til Wi-Fi</string>

@@ -356,6 +356,7 @@
     <string name="home_setup_start">Spustit Tsuyu</string>
     <string name="home_setup_start_summary">Klepněte nahoře na Spustit.</string>
     <string name="home_check_title">Připraveno ke spuštění</string>
+    <string name="home_check_title_warning">Než začnete</string>
     <string name="home_check_root">Přístup root je k dispozici</string>
     <string name="home_check_dev_options_off">Možnosti pro vývojáře jsou vypnuty</string>
     <string name="home_check_wifi">Připojeno k Wi-Fi</string>

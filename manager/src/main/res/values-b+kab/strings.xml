@@ -356,6 +356,7 @@
     <string name="home_setup_start">Bdu Tsuyu</string>
     <string name="home_setup_start_summary">Sit ɣef Bdu ufella.</string>
     <string name="home_check_title">Yewjed i tebdart</string>
+    <string name="home_check_title_warning">Uqbel ad tebduḍ</string>
     <string name="home_check_root">Anekcum n root yella</string>
     <string name="home_check_dev_options_off">Iɣewwaren n uneflay ttwasensen</string>
     <string name="home_check_wifi">Yeqqen ɣer Wi-Fi</string>

@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu શરૂ કરો</string>
     <string name="home_setup_start_summary">ઉપર “શરૂ કરો” પર ટૅપ કરો.</string>
     <string name="home_check_title">શરૂ કરવા માટે તૈયાર</string>
+    <string name="home_check_title_warning">શરૂ કરતાં પહેલાં</string>
     <string name="home_check_root">root ઍક્સેસ ઉપલબ્ધ છે</string>
     <string name="home_check_dev_options_off">ડેવલપર વિકલ્પો બંધ છે</string>
     <string name="home_check_wifi">Wi-Fi સાથે કનેક્ટ કરેલું છે</string>

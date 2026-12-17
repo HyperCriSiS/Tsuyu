@@ -356,6 +356,7 @@
     <string name="home_setup_start">启动 Tsuyu</string>
     <string name="home_setup_start_summary">点按上方的“启动”。</string>
     <string name="home_check_title">已可以启动</string>
+    <string name="home_check_title_warning">开始之前</string>
     <string name="home_check_root">已获得 root 权限</string>
     <string name="home_check_dev_options_off">开发者选项已关闭</string>
     <string name="home_check_wifi">已连接 WLAN</string>

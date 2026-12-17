@@ -356,6 +356,7 @@
     <string name="home_setup_start">Pokreni Tsuyu</string>
     <string name="home_setup_start_summary">Dodirnite Pokreni iznad.</string>
     <string name="home_check_title">Spremno za pokretanje</string>
+    <string name="home_check_title_warning">Prije pokretanja</string>
     <string name="home_check_root">Root pristup je dostupan</string>
     <string name="home_check_dev_options_off">Opcije za programere su isključene</string>
     <string name="home_check_wifi">Povezano s Wi-Fi mrežom</string>

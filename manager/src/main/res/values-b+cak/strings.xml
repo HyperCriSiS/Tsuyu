@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tikirisaj Tsuyu</string>
     <string name="home_setup_start_summary">Tapitzij Tikirisaj chi ruwa\'.</string>
     <string name="home_check_title">K\'o chik richin nikirisäx</string>
+    <string name="home_check_title_warning">Majani nichapäx</string>
     <string name="home_check_root">K\'o ri b\'ey richin root</string>
     <string name="home_check_dev_options_off">Ri opciones para desarrolladores chupül</string>
     <string name="home_check_wifi">Junamatäl rik\'in Wi-Fi</string>

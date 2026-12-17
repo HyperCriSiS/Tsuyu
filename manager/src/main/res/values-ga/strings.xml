@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tosaigh Tsuyu</string>
     <string name="home_setup_start_summary">Tapáil Tosaigh thuas.</string>
     <string name="home_check_title">Réidh le tosú</string>
+    <string name="home_check_title_warning">Sula dtosaíonn tú</string>
     <string name="home_check_root">Tá rochtain root ar fáil</string>
     <string name="home_check_dev_options_off">Tá roghanna forbróra casta as</string>
     <string name="home_check_wifi">Ceangailte le Wi-Fi</string>

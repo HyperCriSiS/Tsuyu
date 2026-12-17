@@ -356,6 +356,7 @@
     <string name="home_setup_start">Khởi động Tsuyu</string>
     <string name="home_setup_start_summary">Nhấn Khởi động ở phía trên.</string>
     <string name="home_check_title">Sẵn sàng khởi động</string>
+    <string name="home_check_title_warning">Trước khi bắt đầu</string>
     <string name="home_check_root">Có quyền truy cập root</string>
     <string name="home_check_dev_options_off">Tùy chọn nhà phát triển đang tắt</string>
     <string name="home_check_wifi">Đã kết nối Wi-Fi</string>

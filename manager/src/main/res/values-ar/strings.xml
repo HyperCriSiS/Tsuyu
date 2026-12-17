@@ -356,6 +356,7 @@
     <string name="home_setup_start">تشغيل Tsuyu</string>
     <string name="home_setup_start_summary">المس \"تشغيل\" في الأعلى.</string>
     <string name="home_check_title">جاهز للتشغيل</string>
+    <string name="home_check_title_warning">قبل البدء</string>
     <string name="home_check_root">الوصول إلى root متاح</string>
     <string name="home_check_dev_options_off">خيارات المطور متوقفة</string>
     <string name="home_check_wifi">متصل بشبكة Wi-Fi</string>

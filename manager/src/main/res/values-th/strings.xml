@@ -356,6 +356,7 @@
     <string name="home_setup_start">เริ่ม Tsuyu</string>
     <string name="home_setup_start_summary">แตะ เริ่ม ด้านบน</string>
     <string name="home_check_title">พร้อมเริ่ม</string>
+    <string name="home_check_title_warning">ก่อนเริ่ม</string>
     <string name="home_check_root">สามารถเข้าถึง root ได้</string>
     <string name="home_check_dev_options_off">ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ปิดอยู่</string>
     <string name="home_check_wifi">เชื่อมต่อ Wi-Fi แล้ว</string>

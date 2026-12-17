@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu 시작</string>
     <string name="home_setup_start_summary">위의 시작을 누르세요.</string>
     <string name="home_check_title">시작할 준비 완료</string>
+    <string name="home_check_title_warning">시작하기 전에</string>
     <string name="home_check_root">root 권한을 사용할 수 있어요</string>
     <string name="home_check_dev_options_off">개발자 옵션이 꺼져 있어요</string>
     <string name="home_check_wifi">Wi-Fi에 연결됨</string>

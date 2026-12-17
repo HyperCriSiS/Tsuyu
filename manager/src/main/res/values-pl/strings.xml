@@ -356,6 +356,7 @@
     <string name="home_setup_start">Uruchom Tsuyu</string>
     <string name="home_setup_start_summary">Dotknij „Uruchom” powyżej.</string>
     <string name="home_check_title">Gotowe do uruchomienia</string>
+    <string name="home_check_title_warning">Zanim zaczniesz</string>
     <string name="home_check_root">Root jest dostępny</string>
     <string name="home_check_dev_options_off">Opcje programisty są wyłączone</string>
     <string name="home_check_wifi">Połączono z Wi-Fi</string>

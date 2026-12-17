@@ -356,6 +356,7 @@
     <string name="home_setup_start">Tsuyu tətbiqini başladın</string>
     <string name="home_setup_start_summary">Yuxarıdakı \"Başlat\" düyməsinə toxunun.</string>
     <string name="home_check_title">Başlatmağa hazırdır</string>
+    <string name="home_check_title_warning">Başlamazdan əvvəl</string>
     <string name="home_check_root">Root girişi mövcuddur</string>
     <string name="home_check_dev_options_off">Developer seçimləri deaktivdir</string>
     <string name="home_check_wifi">Wi-Fi şəbəkəsinə qoşulub</string>
