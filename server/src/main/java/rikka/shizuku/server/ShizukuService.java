@@ -668,6 +668,19 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             reply.writeNoException();
             reply.writeLong(CALL_TOKEN);
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_proveServer) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("proveServer");
+            IBinder proof = data.readStrongBinder();
+            Parcel call = Parcel.obtain();
+            try {
+                call.writeInterfaceToken(PROOF_DESCRIPTOR);
+                proof.transact(code, call, null, 0);
+            } finally {
+                call.recycle();
+            }
+            reply.writeNoException();
+            return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_setIdleTimeout) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setIdleTimeout");

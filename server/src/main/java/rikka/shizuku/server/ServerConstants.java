@@ -96,6 +96,13 @@ public class ServerConstants {
     public static final String EXTRA_CALL_TOKEN = "moe.shizuku.privileged.api.CALL_TOKEN";
     /** Manager only. Returns a long: the {@link #EXTRA_CALL_TOKEN} of this run of the server. */
     public static final int BINDER_TRANSACTION_getCallToken = 10030;
+    /**
+     * Manager only. Takes a binder with the descriptor {@link #PROOF_DESCRIPTOR} and calls it with this
+     * code and that descriptor. The manager accepts a binder as the server only after this call
+     * reached it from the shell or root UID: an app can send any binder, but can't make that call.
+     */
+    public static final int BINDER_TRANSACTION_proveServer = 10031;
+    public static final String PROOF_DESCRIPTOR = Service.PROOF_DESCRIPTOR;
 
     /** Method the server calls on the provider of the manager right before it exits because it was idle. */
     public static final String PROVIDER_METHOD_IDLE_STOP = "idleStop";

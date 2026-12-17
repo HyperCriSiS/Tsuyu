@@ -64,6 +64,25 @@ public class CallerChecksTest {
         assertTrue(source.indexOf("clearCallingIdentity()") == source.lastIndexOf("clearCallingIdentity()"));
     }
 
+    /** The manager takes a call on its proof binder as the word of the server, so no app may cause one. */
+    @Test
+    public void onlyTheServerItselfCallsTheProofOfTheManager() throws Exception {
+        String shared = new String(Files.readAllBytes(Paths.get(
+                "../api/server-shared/src/main/java/rikka/shizuku/server/Service.java")), StandardCharsets.UTF_8);
+        String transactRemote = shared.substring(shared.indexOf("void transactRemote("), shared.indexOf("public final int getVersion()"));
+        int refuse = transactRemote.indexOf("if (PROOF_DESCRIPTOR.equals(targetBinder.getInterfaceDescriptor())) {");
+        assertTrue(refuse >= 0);
+        assertTrue(transactRemote.substring(refuse).split("}")[0].contains("throw new SecurityException("));
+        assertTrue(refuse < transactRemote.indexOf("targetBinder.transact("));
+
+        // Nothing else of the server writes the descriptor, and the one call is for the manager alone.
+        String source = source("ShizukuService.java");
+        int write = source.indexOf("writeInterfaceToken(PROOF_DESCRIPTOR)");
+        assertTrue(write >= 0 && source.indexOf("PROOF_DESCRIPTOR") == source.lastIndexOf("PROOF_DESCRIPTOR"));
+        int check = source.lastIndexOf("enforceManagerPermission(\"proveServer\")", write);
+        assertTrue(check >= 0 && write - check < 300);
+    }
+
     /** Profiles stay apart: every operation on a user hands that user to the check of the caller. */
     @Test
     public void everyOperationOnAUserChecksThatItIsTheUserOfTheCaller() throws Exception {

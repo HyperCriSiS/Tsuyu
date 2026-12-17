@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import moe.shizuku.api.BinderContainer
 import moe.shizuku.manager.utils.Logger.LOGGER
+import moe.shizuku.manager.utils.ServerProof
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.utils.UsageInsight
@@ -56,8 +57,14 @@ class ShizukuManagerProvider : ShizukuProvider() {
         }
 
         if (method == ShizukuProvider.METHOD_SEND_BINDER) {
-            val uid = Binder.getCallingUid()
-            if (uid == Process.SHELL_UID || uid == Process.ROOT_UID) StartReason.serverPid = Binder.getCallingPid()
+            extras.classLoader = BinderContainer::class.java.classLoader
+            val binder = extras.getParcelable<BinderContainer>(EXTRA_BINDER)?.binder ?: return null
+            // No answer for a binder that is not the server. The server tries again without one.
+            if (!ServerProof.accepts(context!!, binder, Binder.getCallingUid())) {
+                LOGGER.w("sendBinder with a binder that is not the server")
+                return null
+            }
+            StartReason.serverPid = Binder.getCallingPid()
         }
 
         return if (method == METHOD_SEND_USER_SERVICE) {
