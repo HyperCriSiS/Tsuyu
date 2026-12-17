@@ -224,6 +224,7 @@ object ShizukuReceiverStarter {
     }
 
     private fun rootStartLocked(context: Context) {
+        val startId = ActivityLog.startId
         if (!Shell.getShell().isRoot) {
             bootFailed(context, "no root", root = true)
             //NotificationHelper.notify(context, AppConstants.NOTIFICATION_ID_STATUS, AppConstants.NOTIFICATION_CHANNEL_STATUS, R.string.notification_service_start_no_root)
@@ -252,7 +253,8 @@ object ShizukuReceiverStarter {
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
         } finally {
             ShizukuStateMachine.startEnded(start)
-            ActivityLog.startId = ""
+            // Another start may have begun meanwhile, and its ID is not this one's to clear.
+            if (ActivityLog.startId == startId) ActivityLog.startId = ""
         }
     }
 
