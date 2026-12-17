@@ -468,6 +468,9 @@
     <string name="scope_services_all">Тодорхой үйлчилгээгээр хязгаарлах (бүгд)</string>
     <string name="scope_services_count">Тодорхой үйлчилгээгээр хязгаарлах (сонгосон: %1$d)</string>
     <string name="scope_services_search">Үйлчилгээ хайх</string>
+    <string name="scope_services_select_all">Бүгдийг сонгох</string>
+    <string name="scope_services_select_none">Сонголтыг цуцлах</string>
+    <string name="scope_services_too_many">Хамгийн ихдээ %1$d үйлчилгээ сонгож болно. Цөөнийг сонгох эсвэл бүх үйлчилгээг зөвшөөрөхийн тулд бүгдийг сонгоно уу.</string>
     <string name="scopes_services_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээг зөвшөөрсөн үед системийн үйлчилгээний жагсаалт нөлөөгүй. Системийн шинж чанарыг өөрчлөх нь shell тушаалд тооцогдоно. Тэдгээрийг унших нь үргэлж зөвшөөрөгдөнө.</string>
     <string name="scopes_not_saved">Өөрчлөлтийг хадгалж чадсангүй.</string>
     <string name="settings_usage_indicator">Ашиглалтын заагч</string>

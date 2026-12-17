@@ -469,6 +469,9 @@
     <string name="scope_services_all">Limitar a servicios concretos (todos)</string>
     <string name="scope_services_count">Limitar a servicios concretos (seleccionados: %1$d)</string>
     <string name="scope_services_search">Buscar servicios</string>
+    <string name="scope_services_select_all">Seleccionar todo</string>
+    <string name="scope_services_select_none">No seleccionar ninguno</string>
+    <string name="scope_services_too_many">Se pueden seleccionar como máximo %1$d servicios. Selecciona menos o selecciona todos para permitir cualquier servicio.</string>
     <string name="scopes_services_note">La lista de servicios del sistema no tiene efecto mientras se permitan comandos de shell o servicios de usuario. Cambiar propiedades del sistema cuenta como un comando de shell. Leerlas siempre está permitido.</string>
     <string name="scopes_not_saved">No se pudo guardar el cambio.</string>
     <string name="settings_usage_indicator">Indicador de uso</string>

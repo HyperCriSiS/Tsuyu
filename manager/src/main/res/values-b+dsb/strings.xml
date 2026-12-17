@@ -470,6 +470,9 @@
     <string name="scope_services_all">Na wěste słužby wobgranicowaś (wšykne)</string>
     <string name="scope_services_count">Na wěste słužby wobgranicowaś (wubrane: %1$d)</string>
     <string name="scope_services_search">Słužby pytaś</string>
+    <string name="scope_services_select_all">Wšykne wubraś</string>
+    <string name="scope_services_select_none">Žedne wubraś</string>
+    <string name="scope_services_too_many">Móžośo maksimalnje %1$d słužbow wubraś. Wubjeŕśo mjenjej abo wšykne, aby wšykne słužby dowólił.</string>
     <string name="scopes_services_note">Lisćina systemowych słužbow njama statk, daniž su shell-pśikaze abo wužywarske słužby dowólone. Změnjanje systemowych kakosćow płaśi ako shell-pśikaz. Jich cytanje jo pśecej dowólone.</string>
     <string name="scopes_not_saved">Změna njejo se dała składowaś.</string>
     <string name="settings_usage_indicator">Wužywański pokazowak</string>

@@ -468,6 +468,9 @@
     <string name="scope_services_all">Belirli hizmetlerle sınırla (tümü)</string>
     <string name="scope_services_count">Belirli hizmetlerle sınırla (%1$d seçili)</string>
     <string name="scope_services_search">Hizmetlerde ara</string>
+    <string name="scope_services_select_all">Tümünü seç</string>
+    <string name="scope_services_select_none">Hiçbirini seçme</string>
+    <string name="scope_services_too_many">En fazla %1$d hizmet seçilebilir. Daha az seçin veya her hizmete izin vermek için tümünü seçin.</string>
     <string name="scopes_services_note">Kabuk komutlarına veya kullanıcı hizmetlerine izin verildiği sürece sistem hizmetleri listesinin etkisi yoktur. Sistem özelliklerini değiştirmek kabuk komutu sayılır. Bunları okumaya her zaman izin verilir.</string>
     <string name="scopes_not_saved">Değişiklik kaydedilemedi.</string>
     <string name="settings_usage_indicator">Kullanım göstergesi</string>

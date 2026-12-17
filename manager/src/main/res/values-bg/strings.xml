@@ -468,6 +468,9 @@
     <string name="scope_services_all">Ограничаване до определени услуги (всички)</string>
     <string name="scope_services_count">Ограничаване до определени услуги (избрани: %1$d)</string>
     <string name="scope_services_search">Търсене на услуги</string>
+    <string name="scope_services_select_all">Избиране на всички</string>
+    <string name="scope_services_select_none">Без избор</string>
+    <string name="scope_services_too_many">Може да изберете най-много %1$d услуги. Изберете по-малко или изберете всички, за да разрешите всяка услуга.</string>
     <string name="scopes_services_note">Списъкът със системни услуги няма ефект, докато са разрешени команди на обвивката или потребителски услуги. Промяната на системни свойства се брои за команда на обвивката. Четенето им винаги е разрешено.</string>
     <string name="scopes_not_saved">Промяната не можа да бъде запазена.</string>
     <string name="settings_usage_indicator">Индикатор за използване</string>

@@ -471,6 +471,9 @@
     <string name="scope_services_all">Teorannaigh do sheirbhísí áirithe (gach ceann)</string>
     <string name="scope_services_count">Teorannaigh do sheirbhísí áirithe (roghnaithe: %1$d)</string>
     <string name="scope_services_search">Cuardaigh seirbhísí</string>
+    <string name="scope_services_select_all">Roghnaigh gach ceann</string>
+    <string name="scope_services_select_none">Ná roghnaigh aon cheann</string>
+    <string name="scope_services_too_many">Is féidir %1$d seirbhís ar a mhéad a roghnú. Roghnaigh níos lú, nó roghnaigh gach ceann chun gach seirbhís a cheadú.</string>
     <string name="scopes_services_note">Níl aon éifeacht ag liosta na seirbhísí córais fad a cheadaítear orduithe blaoisce nó seirbhísí úsáideora. Áirítear athrú airíonna córais mar ordú blaoisce. Ceadaítear iad a léamh i gcónaí.</string>
     <string name="scopes_not_saved">Níorbh fhéidir an t-athrú a shábháil.</string>
     <string name="settings_usage_indicator">Táscaire úsáide</string>

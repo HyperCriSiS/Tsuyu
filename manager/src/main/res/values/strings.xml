@@ -541,6 +541,9 @@
     <string name="scope_services_all">Limit to specific services (all)</string>
     <string name="scope_services_count">Limit to specific services (%1$d selected)</string>
     <string name="scope_services_search">Search services</string>
+    <string name="scope_services_select_all">Select all</string>
+    <string name="scope_services_select_none">Select none</string>
+    <string name="scope_services_too_many">At most %1$d services can be selected. Select fewer, or select all to allow every service.</string>
     <string name="scopes_services_note">The list of system services has no effect while shell commands or user services are allowed. Changing system properties counts as a shell command. Reading them is always allowed.</string>
     <string name="scopes_not_saved">The change could not be saved.</string>
     <string name="settings_usage_indicator">Usage indicator</string>

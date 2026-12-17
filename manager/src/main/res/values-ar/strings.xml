@@ -472,6 +472,9 @@
     <string name="scope_services_all">التقييد بخدمات محددة (الكل)</string>
     <string name="scope_services_count">التقييد بخدمات محددة (المحددة: %1$d)</string>
     <string name="scope_services_search">البحث في الخدمات</string>
+    <string name="scope_services_select_all">تحديد الكل</string>
+    <string name="scope_services_select_none">إلغاء تحديد الكل</string>
+    <string name="scope_services_too_many">يمكن تحديد %1$d خدمة كحد أقصى. حدد عددًا أقل، أو حدد الكل للسماح بكل الخدمات.</string>
     <string name="scopes_services_note">قائمة خدمات النظام لا تأثير لها ما دامت أوامر الصدفة أو خدمات المستخدم مسموحًا بها. تغيير خصائص النظام يُعدّ أمر صدفة. قراءتها مسموحة دائمًا.</string>
     <string name="scopes_not_saved">تعذّر حفظ التغيير.</string>
     <string name="settings_usage_indicator">مؤشر الاستخدام</string>

@@ -470,6 +470,9 @@
     <string name="scope_services_all">Omeji na določene storitve (vse)</string>
     <string name="scope_services_count">Omeji na določene storitve (izbrano: %1$d)</string>
     <string name="scope_services_search">Iskanje storitev</string>
+    <string name="scope_services_select_all">Izberi vse</string>
+    <string name="scope_services_select_none">Prekliči izbiro</string>
+    <string name="scope_services_too_many">Izberete lahko največ %1$d storitev. Izberite manj ali izberite vse, da dovolite vse storitve.</string>
     <string name="scopes_services_note">Seznam sistemskih storitev nima učinka, dokler so dovoljeni ukazi lupine ali uporabniške storitve. Spreminjanje sistemskih lastnosti šteje kot ukaz lupine. Njihovo branje je vedno dovoljeno.</string>
     <string name="scopes_not_saved">Spremembe ni bilo mogoče shraniti.</string>
     <string name="settings_usage_indicator">Kazalnik uporabe</string>

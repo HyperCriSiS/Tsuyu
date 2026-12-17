@@ -470,6 +470,9 @@
     <string name="scope_services_all">Обмежити певними службами (усі)</string>
     <string name="scope_services_count">Обмежити певними службами (вибрано: %1$d)</string>
     <string name="scope_services_search">Пошук служб</string>
+    <string name="scope_services_select_all">Вибрати всі</string>
+    <string name="scope_services_select_none">Скасувати вибір</string>
+    <string name="scope_services_too_many">Можна вибрати не більше %1$d служб. Виберіть менше або виберіть усі, щоб дозволити будь-які служби.</string>
     <string name="scopes_services_note">Список системних служб не діє, доки дозволено команди оболонки або служби користувача. Зміна системних властивостей вважається командою оболонки. Їх читання дозволено завжди.</string>
     <string name="scopes_not_saved">Не вдалося зберегти зміну.</string>
     <string name="settings_usage_indicator">Індикатор використання</string>

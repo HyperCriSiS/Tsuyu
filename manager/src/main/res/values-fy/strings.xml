@@ -468,6 +468,9 @@
     <string name="scope_services_all">Beheine ta bepaalde tsjinsten (alle)</string>
     <string name="scope_services_count">Beheine ta bepaalde tsjinsten (%1$d selektearre)</string>
     <string name="scope_services_search">Tsjinsten sykje</string>
+    <string name="scope_services_select_all">Alles selektearje</string>
+    <string name="scope_services_select_none">Neat selektearje</string>
+    <string name="scope_services_too_many">Jo kinne maksimaal %1$d tsjinsten selektearje. Selektearje minder, of selektearje alles om elke tsjinst ta te stean.</string>
     <string name="scopes_services_note">De list mei systeemtsjinsten hat gjin effekt salang\'t shell-opdrachten of brûkerstsjinsten tastien binne. It wizigjen fan systeemeigenskippen telt as shell-opdracht. It lêzen dêrfan is altyd tastien.</string>
     <string name="scopes_not_saved">De wiziging koe net bewarre wurde.</string>
     <string name="settings_usage_indicator">Gebrûksyndikator</string>

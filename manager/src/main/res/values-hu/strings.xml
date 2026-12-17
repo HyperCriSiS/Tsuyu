@@ -468,6 +468,9 @@
     <string name="scope_services_all">Korlátozás adott szolgáltatásokra (mind)</string>
     <string name="scope_services_count">Korlátozás adott szolgáltatásokra (%1$d kiválasztva)</string>
     <string name="scope_services_search">Szolgáltatások keresése</string>
+    <string name="scope_services_select_all">Összes kijelölése</string>
+    <string name="scope_services_select_none">Kijelölés törlése</string>
+    <string name="scope_services_too_many">Legfeljebb %1$d szolgáltatás jelölhető ki. Jelölj ki kevesebbet, vagy jelöld ki az összeset, hogy minden szolgáltatás engedélyezve legyen.</string>
     <string name="scopes_services_note">A rendszerszolgáltatások listájának nincs hatása, amíg a shell-parancsok vagy a felhasználói szolgáltatások engedélyezve vannak. A rendszertulajdonságok módosítása shell-parancsnak számít. Az olvasásuk mindig engedélyezett.</string>
     <string name="scopes_not_saved">A módosítást nem sikerült menteni.</string>
     <string name="settings_usage_indicator">Használatjelző</string>

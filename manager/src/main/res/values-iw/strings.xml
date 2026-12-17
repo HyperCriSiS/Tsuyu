@@ -469,6 +469,9 @@
     <string name="scope_services_all">הגבלה לשירותים מסוימים (הכול)</string>
     <string name="scope_services_count">הגבלה לשירותים מסוימים (נבחרו: %1$d)</string>
     <string name="scope_services_search">חיפוש שירותים</string>
+    <string name="scope_services_select_all">בחירת הכול</string>
+    <string name="scope_services_select_none">ביטול הבחירה</string>
+    <string name="scope_services_too_many">אפשר לבחור עד %1$d שירותים. יש לבחור פחות, או לבחור הכול כדי לאפשר כל שירות.</string>
     <string name="scopes_services_note">לרשימת שירותי המערכת אין השפעה כל עוד פקודות מעטפת או שירותי משתמש מותרים. שינוי מאפייני מערכת נחשב לפקודת מעטפת. קריאתם מותרת תמיד.</string>
     <string name="scopes_not_saved">לא ניתן היה לשמור את השינוי.</string>
     <string name="settings_usage_indicator">מחוון שימוש</string>

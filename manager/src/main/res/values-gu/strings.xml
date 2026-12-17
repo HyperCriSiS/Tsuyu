@@ -468,6 +468,9 @@
     <string name="scope_services_all">ચોક્કસ સેવાઓ સુધી મર્યાદિત કરો (બધી)</string>
     <string name="scope_services_count">ચોક્કસ સેવાઓ સુધી મર્યાદિત કરો (પસંદ કરેલી: %1$d)</string>
     <string name="scope_services_search">સેવાઓ શોધો</string>
+    <string name="scope_services_select_all">બધું પસંદ કરો</string>
+    <string name="scope_services_select_none">કંઈ પસંદ ન કરો</string>
+    <string name="scope_services_too_many">વધુમાં વધુ %1$d સેવાઓ પસંદ કરી શકાય છે. ઓછી પસંદ કરો, અથવા દરેક સેવાને મંજૂરી આપવા માટે બધી પસંદ કરો.</string>
     <string name="scopes_services_note">શેલ કમાન્ડ અથવા વપરાશકર્તા સેવાઓની મંજૂરી હોય ત્યાં સુધી સિસ્ટમ સેવાઓની સૂચિની કોઈ અસર થતી નથી. સિસ્ટમ પ્રોપર્ટી બદલવી એ શેલ કમાન્ડ ગણાય છે. તેને વાંચવાની હંમેશા મંજૂરી છે.</string>
     <string name="scopes_not_saved">ફેરફાર સાચવી શકાયો નથી.</string>
     <string name="settings_usage_indicator">વપરાશ સૂચક</string>

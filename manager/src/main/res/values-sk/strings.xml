@@ -470,6 +470,9 @@
     <string name="scope_services_all">Obmedziť na určité služby (všetky)</string>
     <string name="scope_services_count">Obmedziť na určité služby (vybrané: %1$d)</string>
     <string name="scope_services_search">Hľadať služby</string>
+    <string name="scope_services_select_all">Vybrať všetko</string>
+    <string name="scope_services_select_none">Zrušiť výber</string>
+    <string name="scope_services_too_many">Vybrať možno najviac %1$d služieb. Vyberte menej alebo vyberte všetky a povoľte tak každú službu.</string>
     <string name="scopes_services_note">Zoznam systémových služieb nemá žiadny účinok, kým sú povolené príkazy shellu alebo používateľské služby. Zmena systémových vlastností sa počíta ako príkaz shellu. Ich čítanie je povolené vždy.</string>
     <string name="scopes_not_saved">Zmenu sa nepodarilo uložiť.</string>
     <string name="settings_usage_indicator">Indikátor používania</string>

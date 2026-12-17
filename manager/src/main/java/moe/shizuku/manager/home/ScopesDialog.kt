@@ -5,15 +5,18 @@ import android.os.ParcelFileDescriptor
 import android.text.InputType
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.WindowManager
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.core.widget.NestedScrollView
 import androidx.core.widget.TextViewCompat
 import androidx.core.widget.doAfterTextChanged
+import com.google.android.material.button.MaterialButton
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.utils.UsageInsight
@@ -49,9 +52,18 @@ fun scopesSummary(context: Context, scopes: Int, services: List<String>): String
     else context.getString(R.string.home_apps_allowed_scopes, allowed, total)
 }
 
-/** The interfaces of system services typed into the dialog, one per line. */
-internal fun parseServices(text: String): List<String> =
-    text.lines().map { it.trim() }.filter { it.isNotEmpty() && it.length <= MAX_SERVICE_LENGTH }.distinct().take(MAX_SERVICES)
+/**
+ * What to store for the services [checked] out of those [listed]: nothing (all services) when every listed one is
+ * checked, null when more are checked than the server keeps.
+ */
+internal fun servicesToSave(checked: Collection<String>, listed: Collection<String>): List<String>? {
+    val names = checked.map { it.trim() }.filter { it.isNotEmpty() && it.length <= MAX_SERVICE_LENGTH }.distinct()
+    return when {
+        listed.isNotEmpty() && names.containsAll(listed) -> emptyList()
+        names.size > MAX_SERVICES -> null
+        else -> names
+    }
+}
 
 /** The interfaces named in the output of `service list`, sorted. */
 internal fun parseServiceList(output: String): List<String> =
@@ -66,8 +78,13 @@ private fun readServices(): List<String> {
 /** Lets the user take parts of its access from an app. Shows nothing if the service does not answer. */
 fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> Unit = {}) {
     val (scopes, services) = runCatching { UsageInsight.scopes(uid) }.getOrNull() ?: return
-    val pad = (24 * context.resources.displayMetrics.density).toInt()
-    val boxes = SCOPES.map { (scope, name) -> CheckBox(context).apply { setText(name); isChecked = scopes and scope != 0 } }
+    val metrics = context.resources.displayMetrics
+    val pad = (24 * metrics.density).toInt()
+    fun row(box: CheckBox) = box.apply {
+        minimumHeight = pad * 2
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+    }
+    val boxes = SCOPES.map { (scope, name) -> row(CheckBox(context)).apply { setText(name); isChecked = scopes and scope != 0 } }
     // Used only if the list of services can't be read.
     val input = EditText(context).apply {
         setHint(R.string.scope_services_hint)
@@ -81,19 +98,30 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
         isVisible = false
     }
     val list = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+    // Applies to the services the search shows.
+    val toggle = MaterialButton(context, null, androidx.appcompat.R.attr.borderlessButtonStyle).apply { isVisible = false }
+    // The list scrolls on its own inside the scrolling dialog, so a long list keeps the scopes in reach.
+    val listScroll = NestedScrollView(context).apply {
+        isVisible = false
+        addView(list)
+    }
     val details = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         isVisible = false
         addView(TextView(context).apply { setText(R.string.scopes_services_note) })
         addView(input)
         addView(search)
-        addView(list)
+        addView(toggle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            .apply { gravity = Gravity.END })
+        addView(listScroll, LinearLayout.LayoutParams.MATCH_PARENT, metrics.heightPixels / 2)
     }
     val selected = services.toMutableSet()
-    var loaded = false
-    fun chosen() = if (loaded) parseServices(selected.joinToString("\n")) else parseServices(input.text.toString())
+    val listed = mutableListOf<String>()
+    fun chosen(): Collection<String> = if (listed.isNotEmpty()) selected else input.text.lines()
+    fun shown() = (0 until list.childCount).map { list.getChildAt(it) as CheckBox }.filter { it.isVisible }
     val summary = TextView(context).apply {
         minHeight = pad * 2
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
         gravity = Gravity.CENTER_VERTICAL
         val background = TypedValue()
         context.theme.resolveAttribute(android.R.attr.selectableItemBackground, background, true)
@@ -101,10 +129,19 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
         TextViewCompat.setCompoundDrawableTintList(this, textColors)
     }
     fun update() {
-        val count = chosen().size
+        val save = servicesToSave(chosen(), listed)
+        val count = save?.size ?: chosen().size
         summary.text = if (count == 0) context.getString(R.string.scope_services_all) else context.getString(R.string.scope_services_count, count)
         summary.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0,
             if (details.isVisible) R.drawable.ic_arrow_drop_up_24 else R.drawable.ic_arrow_drop_down_24, 0)
+        val boxesShown = shown()
+        toggle.setText(if (boxesShown.isNotEmpty() && boxesShown.all { it.isChecked }) R.string.scope_services_select_none
+            else R.string.scope_services_select_all)
+    }
+    toggle.setOnClickListener {
+        val boxesShown = shown()
+        val check = !boxesShown.all { it.isChecked }
+        boxesShown.forEach { it.isChecked = check }
     }
     summary.setOnClickListener { details.isVisible = !details.isVisible; update() }
     input.doAfterTextChanged { update() }
@@ -113,6 +150,7 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
             val box = list.getChildAt(i) as CheckBox
             box.isVisible = box.text.contains(query.toString().trim(), ignoreCase = true)
         }
+        update()
     }
     update()
     val section = LinearLayout(context).apply {
@@ -129,11 +167,13 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
                 input.isVisible = true
                 return@post
             }
-            loaded = true
             search.isVisible = true
+            toggle.isVisible = true
+            listScroll.isVisible = true
             // Saved services that are not running now stay on top, checked.
-            (services + names).distinct().forEach { name ->
-                list.addView(CheckBox(context).apply {
+            listed += (services + names).distinct()
+            listed.forEach { name ->
+                list.addView(row(CheckBox(context)).apply {
                     text = name
                     isChecked = name in selected
                     setOnCheckedChangeListener { _, isChecked ->
@@ -142,6 +182,7 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
                     }
                 })
             }
+            update()
         }
     }.start()
     val content = LinearLayout(context).apply {
@@ -153,16 +194,25 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
         }
         addView(TextView(context).apply { setText(R.string.scopes_note) })
     }
-    AppAlertDialogBuilder(context)
+    val dialog = AppAlertDialogBuilder(context)
         .setTitle(label)
         .setView(NestedScrollView(context).apply { addView(content) })
-        .setPositiveButton(android.R.string.ok) { _, _ ->
-            val granted = SCOPES.filterIndexed { index, _ -> boxes[index].isChecked }.fold(0) { all, scope -> all or scope.first }
-            // The server refuses what it can't store, and it may have stopped meanwhile.
-            runCatching { UsageInsight.setScopes(uid, granted, chosen()) }
-                .onSuccess { onSaved() }
-                .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
-        }
+        .setPositiveButton(android.R.string.ok, null)
         .setNegativeButton(android.R.string.cancel, null)
         .show()
+    dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT)
+    // Set here, so the dialog stays open when there are too many services.
+    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+        val chosen = servicesToSave(chosen(), listed)
+        if (chosen == null) {
+            Toast.makeText(context, context.getString(R.string.scope_services_too_many, MAX_SERVICES), Toast.LENGTH_LONG).show()
+            return@setOnClickListener
+        }
+        val granted = SCOPES.filterIndexed { index, _ -> boxes[index].isChecked }.fold(0) { all, scope -> all or scope.first }
+        // The server refuses what it can't store, and it may have stopped meanwhile.
+        runCatching { UsageInsight.setScopes(uid, granted, chosen) }
+            .onSuccess { onSaved() }
+            .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
+        dialog.dismiss()
+    }
 }

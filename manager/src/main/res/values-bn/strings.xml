@@ -468,6 +468,9 @@
     <string name="scope_services_all">নির্দিষ্ট পরিষেবায় সীমিত করুন (সব)</string>
     <string name="scope_services_count">নির্দিষ্ট পরিষেবায় সীমিত করুন (%1$dটি নির্বাচিত)</string>
     <string name="scope_services_search">পরিষেবা খুঁজুন</string>
+    <string name="scope_services_select_all">সব নির্বাচন করুন</string>
+    <string name="scope_services_select_none">কোনোটিই নির্বাচন করবেন না</string>
+    <string name="scope_services_too_many">সর্বোচ্চ %1$dটি পরিষেবা নির্বাচন করা যায়। কম নির্বাচন করুন, অথবা সব পরিষেবার অনুমতি দিতে সব নির্বাচন করুন।</string>
     <string name="scopes_services_note">শেল কমান্ড বা ইউজার সার্ভিস অনুমোদিত থাকলে সিস্টেম পরিষেবার তালিকার কোনো প্রভাব থাকে না। সিস্টেম প্রপার্টি পরিবর্তন করা শেল কমান্ড হিসেবে গণ্য হয়। সেগুলি পড়া সবসময় অনুমোদিত।</string>
     <string name="scopes_not_saved">পরিবর্তনটি সংরক্ষণ করা যায়নি।</string>
     <string name="settings_usage_indicator">ব্যবহারের নির্দেশক</string>

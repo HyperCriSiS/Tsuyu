@@ -468,6 +468,9 @@
     <string name="scope_services_all">ਖਾਸ ਸੇਵਾਵਾਂ ਤੱਕ ਸੀਮਤ ਕਰੋ (ਸਾਰੀਆਂ)</string>
     <string name="scope_services_count">ਖਾਸ ਸੇਵਾਵਾਂ ਤੱਕ ਸੀਮਤ ਕਰੋ (ਚੁਣੀਆਂ: %1$d)</string>
     <string name="scope_services_search">ਸੇਵਾਵਾਂ ਖੋਜੋ</string>
+    <string name="scope_services_select_all">ਸਭ ਚੁਣੋ</string>
+    <string name="scope_services_select_none">ਕੋਈ ਨਾ ਚੁਣੋ</string>
+    <string name="scope_services_too_many">ਵੱਧ ਤੋਂ ਵੱਧ %1$d ਸੇਵਾਵਾਂ ਚੁਣੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਘੱਟ ਚੁਣੋ, ਜਾਂ ਹਰ ਸੇਵਾ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਸਭ ਚੁਣੋ।</string>
     <string name="scopes_services_note">ਜਦੋਂ ਤੱਕ ਸ਼ੈੱਲ ਕਮਾਂਡਾਂ ਜਾਂ ਵਰਤੋਂਕਾਰ ਸੇਵਾਵਾਂ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਸਿਸਟਮ ਸੇਵਾਵਾਂ ਦੀ ਸੂਚੀ ਦਾ ਕੋਈ ਅਸਰ ਨਹੀਂ ਹੁੰਦਾ। ਸਿਸਟਮ ਪ੍ਰਾਪਰਟੀਆਂ ਬਦਲਣਾ ਸ਼ੈੱਲ ਕਮਾਂਡ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ। ਉਹਨਾਂ ਨੂੰ ਪੜ੍ਹਨ ਦੀ ਹਮੇਸ਼ਾ ਇਜਾਜ਼ਤ ਹੈ।</string>
     <string name="scopes_not_saved">ਤਬਦੀਲੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
     <string name="settings_usage_indicator">ਵਰਤੋਂ ਸੂਚਕ</string>

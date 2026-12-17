@@ -468,6 +468,9 @@
     <string name="scope_services_all">Begränsa till vissa tjänster (alla)</string>
     <string name="scope_services_count">Begränsa till vissa tjänster (%1$d valda)</string>
     <string name="scope_services_search">Sök tjänster</string>
+    <string name="scope_services_select_all">Markera alla</string>
+    <string name="scope_services_select_none">Avmarkera alla</string>
+    <string name="scope_services_too_many">Högst %1$d tjänster kan väljas. Välj färre, eller välj alla för att tillåta alla tjänster.</string>
     <string name="scopes_services_note">Listan över systemtjänster har ingen verkan så länge skalkommandon eller användartjänster är tillåtna. Att ändra systemegenskaper räknas som ett skalkommando. Att läsa dem är alltid tillåtet.</string>
     <string name="scopes_not_saved">Ändringen kunde inte sparas.</string>
     <string name="settings_usage_indicator">Användningsindikator</string>

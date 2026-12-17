@@ -468,6 +468,9 @@
     <string name="scope_services_all">Mugatu zerbitzu jakin batzuetara (denak)</string>
     <string name="scope_services_count">Mugatu zerbitzu jakin batzuetara (hautatuta: %1$d)</string>
     <string name="scope_services_search">Bilatu zerbitzuak</string>
+    <string name="scope_services_select_all">Hautatu guztiak</string>
+    <string name="scope_services_select_none">Ez hautatu bat ere</string>
+    <string name="scope_services_too_many">Gehienez %1$d zerbitzu hauta daitezke. Hautatu gutxiago, edo hautatu guztiak zerbitzu guztiak baimentzeko.</string>
     <string name="scopes_services_note">Sistema-zerbitzuen zerrendak ez du eraginik shell komandoak edo erabiltzaile-zerbitzuak baimenduta dauden bitartean. Sistemaren propietateak aldatzea shell komandotzat hartzen da. Haiek irakurtzea beti dago baimenduta.</string>
     <string name="scopes_not_saved">Ezin izan da aldaketa gorde.</string>
     <string name="settings_usage_indicator">Erabilera-adierazlea</string>

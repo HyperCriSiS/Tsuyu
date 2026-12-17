@@ -470,6 +470,9 @@
     <string name="scope_services_all">Ограничить определёнными службами (все)</string>
     <string name="scope_services_count">Ограничить определёнными службами (выбрано: %1$d)</string>
     <string name="scope_services_search">Поиск служб</string>
+    <string name="scope_services_select_all">Выбрать все</string>
+    <string name="scope_services_select_none">Снять выбор</string>
+    <string name="scope_services_too_many">Можно выбрать не более %1$d служб. Выберите меньше или выберите все, чтобы разрешить любые службы.</string>
     <string name="scopes_services_note">Список системных служб не действует, пока разрешены команды оболочки или пользовательские службы. Изменение системных свойств считается командой оболочки. Их чтение разрешено всегда.</string>
     <string name="scopes_not_saved">Не удалось сохранить изменение.</string>
     <string name="settings_usage_indicator">Индикатор использования</string>

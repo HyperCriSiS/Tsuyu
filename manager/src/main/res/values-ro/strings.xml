@@ -469,6 +469,9 @@
     <string name="scope_services_all">Limitează la anumite servicii (toate)</string>
     <string name="scope_services_count">Limitează la anumite servicii (selectate: %1$d)</string>
     <string name="scope_services_search">Caută servicii</string>
+    <string name="scope_services_select_all">Selectează tot</string>
+    <string name="scope_services_select_none">Deselectează tot</string>
+    <string name="scope_services_too_many">Poți selecta cel mult %1$d servicii. Selectează mai puține sau selectează toate pentru a permite orice serviciu.</string>
     <string name="scopes_services_note">Lista serviciilor de sistem nu are niciun efect cât timp sunt permise comenzile shell sau serviciile de utilizator. Modificarea proprietăților de sistem contează drept comandă shell. Citirea lor este permisă întotdeauna.</string>
     <string name="scopes_not_saved">Modificarea nu a putut fi salvată.</string>
     <string name="settings_usage_indicator">Indicator de utilizare</string>

@@ -468,6 +468,9 @@
     <string name="scope_services_all">Beperk tot spesifieke dienste (almal)</string>
     <string name="scope_services_count">Beperk tot spesifieke dienste (%1$d gekies)</string>
     <string name="scope_services_search">Soek dienste</string>
+    <string name="scope_services_select_all">Kies almal</string>
+    <string name="scope_services_select_none">Kies geen</string>
+    <string name="scope_services_too_many">Hoogstens %1$d dienste kan gekies word. Kies minder, of kies almal om elke diens toe te laat.</string>
     <string name="scopes_services_note">Die lys stelseldienste het geen uitwerking solank dopopdragte of gebruikerdienste toegelaat is nie. Die verander van stelseleienskappe tel as \'n dopopdrag. Om hulle te lees is altyd toegelaat.</string>
     <string name="scopes_not_saved">Die verandering kon nie gestoor word nie.</string>
     <string name="settings_usage_indicator">Gebruiksaanwyser</string>

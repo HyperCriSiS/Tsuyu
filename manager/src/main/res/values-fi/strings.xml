@@ -468,6 +468,9 @@
     <string name="scope_services_all">Rajoita tiettyihin palveluihin (kaikki)</string>
     <string name="scope_services_count">Rajoita tiettyihin palveluihin (valittu: %1$d)</string>
     <string name="scope_services_search">Hae palveluita</string>
+    <string name="scope_services_select_all">Valitse kaikki</string>
+    <string name="scope_services_select_none">Poista valinnat</string>
+    <string name="scope_services_too_many">Voit valita enintään %1$d palvelua. Valitse vähemmän tai valitse kaikki salliaksesi jokaisen palvelun.</string>
     <string name="scopes_services_note">Järjestelmäpalvelujen luettelolla ei ole vaikutusta, kun komentotulkin komennot tai käyttäjäpalvelut ovat sallittuja. Järjestelmän ominaisuuksien muuttaminen lasketaan komentotulkin komennoksi. Niiden lukeminen on aina sallittua.</string>
     <string name="scopes_not_saved">Muutosta ei voitu tallentaa.</string>
     <string name="settings_usage_indicator">Käytön ilmaisin</string>

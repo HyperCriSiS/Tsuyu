@@ -468,6 +468,9 @@
     <string name="scope_services_all">Limita a serveis concrets (tots)</string>
     <string name="scope_services_count">Limita a serveis concrets (seleccionats: %1$d)</string>
     <string name="scope_services_search">Cerca serveis</string>
+    <string name="scope_services_select_all">Selecciona-ho tot</string>
+    <string name="scope_services_select_none">No en seleccionis cap</string>
+    <string name="scope_services_too_many">Es poden seleccionar com a màxim %1$d serveis. Selecciona\'n menys, o selecciona-ho tot per permetre tots els serveis.</string>
     <string name="scopes_services_note">La llista de serveis del sistema no té cap efecte mentre es permetin ordres de shell o serveis d\'usuari. Canviar propietats del sistema compta com una ordre de shell. Llegir-les sempre està permès.</string>
     <string name="scopes_not_saved">No s\'ha pogut desar el canvi.</string>
     <string name="settings_usage_indicator">Indicador d\'ús</string>

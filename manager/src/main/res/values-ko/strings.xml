@@ -467,6 +467,9 @@
     <string name="scope_services_all">특정 서비스로 제한 (전체)</string>
     <string name="scope_services_count">특정 서비스로 제한 (%1$d개 선택됨)</string>
     <string name="scope_services_search">서비스 검색</string>
+    <string name="scope_services_select_all">모두 선택</string>
+    <string name="scope_services_select_none">모두 선택 해제</string>
+    <string name="scope_services_too_many">서비스는 최대 %1$d개까지 선택할 수 있습니다. 더 적게 선택하거나, 모든 서비스를 허용하려면 모두 선택하세요.</string>
     <string name="scopes_services_note">셸 명령이나 사용자 서비스가 허용되어 있는 동안에는 시스템 서비스 목록이 효과가 없어요. 시스템 속성 변경은 셸 명령으로 취급돼요. 읽기는 항상 허용돼요.</string>
     <string name="scopes_not_saved">변경 사항을 저장하지 못했어요.</string>
     <string name="settings_usage_indicator">사용 표시</string>

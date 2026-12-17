@@ -468,6 +468,9 @@
     <string name="scope_services_all">Begræns til bestemte tjenester (alle)</string>
     <string name="scope_services_count">Begræns til bestemte tjenester (%1$d valgt)</string>
     <string name="scope_services_search">Søg i tjenester</string>
+    <string name="scope_services_select_all">Vælg alle</string>
+    <string name="scope_services_select_none">Fravælg alle</string>
+    <string name="scope_services_too_many">Der kan højst vælges %1$d tjenester. Vælg færre, eller vælg alle for at tillade alle tjenester.</string>
     <string name="scopes_services_note">Listen over systemtjenester har ingen virkning, så længe shell-kommandoer eller brugertjenester er tilladt. At ændre systemegenskaber tæller som en shell-kommando. At læse dem er altid tilladt.</string>
     <string name="scopes_not_saved">Ændringen kunne ikke gemmes.</string>
     <string name="settings_usage_indicator">Brugsindikator</string>

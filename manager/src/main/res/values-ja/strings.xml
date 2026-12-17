@@ -467,6 +467,9 @@
     <string name="scope_services_all">特定のサービスに制限 (すべて)</string>
     <string name="scope_services_count">特定のサービスに制限 (%1$d 件選択)</string>
     <string name="scope_services_search">サービスを検索</string>
+    <string name="scope_services_select_all">すべて選択</string>
+    <string name="scope_services_select_none">選択を解除</string>
+    <string name="scope_services_too_many">選択できるサービスは最大 %1$d 個です。選択を減らすか、すべてのサービスを許可するにはすべて選択してください。</string>
     <string name="scopes_services_note">シェルコマンドまたはユーザーサービスが許可されている間、システムサービスのリストは効果がありません。システムプロパティの変更はシェルコマンドとして扱われます。読み取りは常に許可されます。</string>
     <string name="scopes_not_saved">変更を保存できませんでした。</string>
     <string name="settings_usage_indicator">使用中インジケーター</string>

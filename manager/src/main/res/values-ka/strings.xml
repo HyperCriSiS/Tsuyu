@@ -468,6 +468,9 @@
     <string name="scope_services_all">შეზღუდვა კონკრეტულ სერვისებზე (ყველა)</string>
     <string name="scope_services_count">შეზღუდვა კონკრეტულ სერვისებზე (არჩეულია: %1$d)</string>
     <string name="scope_services_search">სერვისების ძიება</string>
+    <string name="scope_services_select_all">ყველას არჩევა</string>
+    <string name="scope_services_select_none">არჩევის გაუქმება</string>
+    <string name="scope_services_too_many">შეგიძლიათ აირჩიოთ მაქსიმუმ %1$d სერვისი. აირჩიეთ ნაკლები, ან აირჩიეთ ყველა, რომ ყველა სერვისი დაუშვათ.</string>
     <string name="scopes_services_note">სისტემური სერვისების სიას არ აქვს ეფექტი, სანამ shell-ის ბრძანებები ან მომხმარებლის სერვისები ნებადართულია. სისტემის თვისებების შეცვლა shell-ის ბრძანებად ითვლება. მათი წაკითხვა ყოველთვის ნებადართულია.</string>
     <string name="scopes_not_saved">ცვლილების შენახვა ვერ მოხერხდა.</string>
     <string name="settings_usage_indicator">გამოყენების ინდიკატორი</string>

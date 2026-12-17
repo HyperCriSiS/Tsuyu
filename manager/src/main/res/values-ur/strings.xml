@@ -468,6 +468,9 @@
     <string name="scope_services_all">مخصوص سروسز تک محدود کریں (سب)</string>
     <string name="scope_services_count">مخصوص سروسز تک محدود کریں (منتخب: %1$d)</string>
     <string name="scope_services_search">سروسز تلاش کریں</string>
+    <string name="scope_services_select_all">سب منتخب کریں</string>
+    <string name="scope_services_select_none">کوئی منتخب نہ کریں</string>
+    <string name="scope_services_too_many">زیادہ سے زیادہ %1$d سروسز منتخب کی جا سکتی ہیں۔ کم منتخب کریں، یا ہر سروس کی اجازت دینے کے لیے سب منتخب کریں۔</string>
     <string name="scopes_services_note">جب تک شیل کمانڈز یا یوزر سروسز کی اجازت ہے، سسٹم سروسز کی فہرست کا کوئی اثر نہیں ہوتا۔ سسٹم پراپرٹیز بدلنا شیل کمانڈ شمار ہوتا ہے۔ انہیں پڑھنے کی ہمیشہ اجازت ہے۔</string>
     <string name="scopes_not_saved">تبدیلی محفوظ نہیں ہو سکی۔</string>
     <string name="settings_usage_indicator">استعمال کا اشارہ</string>

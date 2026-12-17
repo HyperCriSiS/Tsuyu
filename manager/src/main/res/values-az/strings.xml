@@ -468,6 +468,9 @@
     <string name="scope_services_all">Müəyyən xidmətlərlə məhdudlaşdır (hamısı)</string>
     <string name="scope_services_count">Müəyyən xidmətlərlə məhdudlaşdır (seçilib: %1$d)</string>
     <string name="scope_services_search">Xidmətlərdə axtar</string>
+    <string name="scope_services_select_all">Hamısını seç</string>
+    <string name="scope_services_select_none">Heç birini seçmə</string>
+    <string name="scope_services_too_many">Ən çox %1$d xidmət seçilə bilər. Daha az seçin və ya hər xidmətə icazə vermək üçün hamısını seçin.</string>
     <string name="scopes_services_note">Shell əmrlərinə və ya istifadəçi xidmətlərinə icazə verildiyi müddətdə sistem xidmətləri siyahısının təsiri yoxdur. Sistem xüsusiyyətlərini dəyişmək shell əmri sayılır. Onları oxumağa həmişə icazə verilir.</string>
     <string name="scopes_not_saved">Dəyişiklik saxlanıla bilmədi.</string>
     <string name="settings_usage_indicator">İstifadə göstəricisi</string>

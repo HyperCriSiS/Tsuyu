@@ -467,6 +467,9 @@
     <string name="scope_services_all">僅限特定服務（全部）</string>
     <string name="scope_services_count">僅限特定服務（已選 %1$d 個）</string>
     <string name="scope_services_search">搜尋服務</string>
+    <string name="scope_services_select_all">全選</string>
+    <string name="scope_services_select_none">全不選</string>
+    <string name="scope_services_too_many">最多可選擇 %1$d 個服務。請減少選擇，或全選以允許所有服務。</string>
     <string name="scopes_services_note">只要允許 Shell 指令或使用者服務，系統服務清單就沒有作用。變更系統屬性算作 Shell 指令。讀取系統屬性一律允許。</string>
     <string name="scopes_not_saved">無法儲存變更。</string>
     <string name="settings_usage_indicator">使用指示</string>

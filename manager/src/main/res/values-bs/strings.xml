@@ -469,6 +469,9 @@
     <string name="scope_services_all">Ograniči na određene usluge (sve)</string>
     <string name="scope_services_count">Ograniči na određene usluge (odabrano: %1$d)</string>
     <string name="scope_services_search">Pretraži usluge</string>
+    <string name="scope_services_select_all">Odaberi sve</string>
+    <string name="scope_services_select_none">Poništi odabir</string>
+    <string name="scope_services_too_many">Možete odabrati najviše %1$d usluga. Odaberite manje ili odaberite sve da dozvolite svaku uslugu.</string>
     <string name="scopes_services_note">Lista sistemskih usluga nema učinka dok su dozvoljene shell naredbe ili korisničke usluge. Mijenjanje sistemskih svojstava računa se kao shell naredba. Njihovo čitanje je uvijek dozvoljeno.</string>
     <string name="scopes_not_saved">Promjenu nije bilo moguće sačuvati.</string>
     <string name="settings_usage_indicator">Indikator korištenja</string>

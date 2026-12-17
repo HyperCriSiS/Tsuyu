@@ -1,24 +1,35 @@
 package moe.shizuku.manager.home
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import rikka.shizuku.TsuyuConstants
 
 class ScopesDialogTest {
 
     @Test
-    fun servicesAreReadOnePerLine() {
+    fun servicesAreTrimmedAndDeduplicated() {
         assertEquals(
             listOf("android.content.pm.IPackageManager", "com.android.internal.app.IAppOpsService"),
-            parseServices(" android.content.pm.IPackageManager \n\n\tcom.android.internal.app.IAppOpsService\nandroid.content.pm.IPackageManager\n")
+            servicesToSave(" android.content.pm.IPackageManager \n\n\tcom.android.internal.app.IAppOpsService\nandroid.content.pm.IPackageManager\n".lines(), emptyList())
         )
-        assertEquals(emptyList<String>(), parseServices(" \n "))
+        assertEquals(emptyList<String>(), servicesToSave(listOf(" ", ""), emptyList()))
+        assertEquals(listOf("a"), servicesToSave(listOf("a", "x".repeat(201)), emptyList()))
     }
 
     @Test
-    fun tooLongAndTooManyLinesAreLeftOut() {
-        assertEquals(listOf("a"), parseServices("a\n" + "x".repeat(201)))
-        assertEquals(32, parseServices((1..40).joinToString("\n") { "service$it" }).size)
+    fun everyListedServiceMeansAll() {
+        val listed = (1..40).map { "service$it" }
+        assertEquals(emptyList<String>(), servicesToSave(listed.reversed(), listed))
+        assertEquals(emptyList<String>(), servicesToSave(listOf("a", "b"), listOf("a", "b")))
+    }
+
+    @Test
+    fun tooManyServicesAreNotTruncated() {
+        val listed = (1..40).map { "service$it" }
+        assertNull(servicesToSave(listed.take(33), listed))
+        assertEquals(listed.take(32), servicesToSave(listed.take(32), listed))
+        assertNull(servicesToSave(listed.take(33), emptyList()))
     }
 
     @Test

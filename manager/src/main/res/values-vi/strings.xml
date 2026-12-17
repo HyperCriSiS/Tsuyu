@@ -467,6 +467,9 @@
     <string name="scope_services_all">Giới hạn ở một số dịch vụ (tất cả)</string>
     <string name="scope_services_count">Giới hạn ở một số dịch vụ (đã chọn %1$d)</string>
     <string name="scope_services_search">Tìm dịch vụ</string>
+    <string name="scope_services_select_all">Chọn tất cả</string>
+    <string name="scope_services_select_none">Bỏ chọn tất cả</string>
+    <string name="scope_services_too_many">Chỉ có thể chọn tối đa %1$d dịch vụ. Hãy chọn ít hơn, hoặc chọn tất cả để cho phép mọi dịch vụ.</string>
     <string name="scopes_services_note">Danh sách dịch vụ hệ thống không có tác dụng khi lệnh shell hoặc dịch vụ người dùng còn được cho phép. Thay đổi thuộc tính hệ thống được tính là lệnh shell. Việc đọc chúng luôn được cho phép.</string>
     <string name="scopes_not_saved">Không thể lưu thay đổi.</string>
     <string name="settings_usage_indicator">Chỉ báo sử dụng</string>
