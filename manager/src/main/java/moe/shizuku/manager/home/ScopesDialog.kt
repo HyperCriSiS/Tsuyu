@@ -79,9 +79,9 @@ private fun readServices(): List<String> {
 fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> Unit = {}) {
     val (scopes, services) = runCatching { UsageInsight.scopes(uid) }.getOrNull() ?: return
     val metrics = context.resources.displayMetrics
-    val pad = (24 * metrics.density).toInt()
+    val pad = (8 * metrics.density).toInt()
     fun row(box: CheckBox) = box.apply {
-        minimumHeight = pad * 2
+        minimumHeight = pad * 6
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
     }
     val boxes = SCOPES.map { (scope, name) -> row(CheckBox(context)).apply { setText(name); isChecked = scopes and scope != 0 } }
@@ -120,7 +120,7 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
     fun chosen(): Collection<String> = if (listed.isNotEmpty()) selected else input.text.lines()
     fun shown() = (0 until list.childCount).map { list.getChildAt(it) as CheckBox }.filter { it.isVisible }
     val summary = TextView(context).apply {
-        minHeight = pad * 2
+        minHeight = pad * 6
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
         gravity = Gravity.CENTER_VERTICAL
         val background = TypedValue()
@@ -187,20 +187,36 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
     }.start()
     val content = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(pad, pad / 2, pad, 0)
+        setPadding(pad * 2, pad, pad * 2, 0)
         boxes.forEachIndexed { index, box ->
             addView(box)
             if (index == 0) addView(section)
         }
         addView(TextView(context).apply { setText(R.string.scopes_note) })
     }
+    val scroll = NestedScrollView(context).apply { addView(content) }
+    // Scrolled to the services, their search and list fill what the dialog shows.
+    scroll.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
+        val height = bottom - top - search.height - toggle.height
+        if (height > 0 && listScroll.layoutParams.height != height) scroll.post {
+            listScroll.layoutParams.height = height
+            listScroll.requestLayout()
+        }
+    }
     val dialog = AppAlertDialogBuilder(context)
         .setTitle(label)
-        .setView(NestedScrollView(context).apply { addView(content) })
+        .setView(scroll)
+        .setBackgroundInsetStart(pad)
+        .setBackgroundInsetEnd(pad)
+        .setBackgroundInsetTop(pad)
+        .setBackgroundInsetBottom(pad)
         .setPositiveButton(android.R.string.ok, null)
         .setNegativeButton(android.R.string.cancel, null)
         .show()
-    dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT)
+    // Almost the whole screen, with the buttons at its bottom.
+    dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+    dialog.findViewById<android.view.View>(androidx.appcompat.R.id.parentPanel)?.layoutParams?.height =
+        WindowManager.LayoutParams.MATCH_PARENT
     // Set here, so the dialog stays open when there are too many services.
     dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
         // The list is hidden without the system services scope: what is stored stays as it is.
