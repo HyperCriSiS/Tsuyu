@@ -56,6 +56,7 @@ import rikka.hidden.compat.UserManagerApis;
 import rikka.parcelablelist.ParcelableListSlice;
 import rikka.rish.RishConfig;
 import rikka.shizuku.ShizukuApiConstants;
+import rikka.shizuku.TsuyuConstants;
 import rikka.shizuku.server.api.IContentProviderUtils;
 import rikka.shizuku.server.ktx.HandlerKt;
 import rikka.shizuku.server.util.HandlerUtil;
@@ -742,6 +743,15 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
+    /** For getStartInfo of the Tsuyu service. */
+    Bundle startInfo() {
+        Bundle res = new Bundle();
+        res.putInt(TsuyuConstants.START_MODE, OsUtils.getUid() == 0 ? TsuyuConstants.START_MODE_ROOT : TsuyuConstants.START_MODE_ADB);
+        res.putLong(TsuyuConstants.START_UPTIME, SystemClock.elapsedRealtime() - startTime);
+        res.putLong(TsuyuConstants.START_IDLE_TIMEOUT, idleTimeout);
+        return res;
+    }
+
     /** The SCOPE values the user left to the app that is calling. */
     int callingScopes() {
         ShizukuConfig.PackageEntry entry = configManager.peek(Binder.getCallingUid());
@@ -926,7 +936,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
-    private long idleTimeout;
+    private volatile long idleTimeout;
     /** When a user service or a remote process was last seen. */
     private long lastBusy;
 

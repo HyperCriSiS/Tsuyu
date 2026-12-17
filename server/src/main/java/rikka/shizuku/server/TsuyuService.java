@@ -91,6 +91,12 @@ final class TsuyuService extends ITsuyuService.Stub {
         return res;
     }
 
+    @Override
+    public Bundle getStartInfo() {
+        service.enforceTsuyu("getStartInfo", 0);
+        return service.startInfo();
+    }
+
     private interface Op {
 
         /** @return a RESULT value */

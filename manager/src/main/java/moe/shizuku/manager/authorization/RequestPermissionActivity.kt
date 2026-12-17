@@ -160,10 +160,7 @@ class RequestPermissionActivity : AppActivity() {
     /** Asks for the minutes of a custom grant. Nothing happens if the dialog is canceled or the input is no valid time. */
     private fun askMinutes(onChosen: (Int) -> Unit) {
         val pad = (24 * resources.displayMetrics.density).toInt()
-        val input = EditText(this).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER
-            setText("30")
-        }
+        val input = EditText(this).apply { inputType = InputType.TYPE_CLASS_NUMBER }
         val minutes = AppAlertDialogBuilder(this)
             .setTitle(R.string.grant_dialog_custom_title)
             .setView(FrameLayout(this).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
