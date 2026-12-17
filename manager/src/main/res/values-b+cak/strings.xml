@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Ketz\'et kijaloj taq app</string>
     <string name="scope_event_app_ops">Ketz\'et kijaloj kisamaj taq app</string>
     <string name="scope_services_hint">Xa xe re taq samaj richin ri q\'inoj re\', jun pa jujun cholaj (majun: ronojel)</string>
+    <string name="scope_services_all">Xa xe re taq samaj (ronojel)</string>
+    <string name="scope_services_count">Xa xe re taq samaj (echa\'on: %1$d)</string>
+    <string name="scope_services_search">Tikanöx samaj</string>
     <string name="scopes_services_note">Ri kicholajem taq samaj richin ri q\'inoj majun rejqalem toq ya\'on q\'ij chi ke ri taq taqoj shell o ri samaj richin okisanel. Ri kijalik taq rub\'anikil ri q\'inoj achi\'el jun taqoj shell. Ri kisik\'ixik jantape\' ya\'on q\'ij.</string>
     <string name="scopes_not_saved">Man xtikïr ta xyak ri jaloj.</string>
     <string name="settings_usage_indicator">Retal okisanïk</string>

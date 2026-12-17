@@ -464,6 +464,9 @@
     <string name="scope_event_packages">Śledzenie zmian aplikacji</string>
     <string name="scope_event_app_ops">Śledzenie zmian operacji aplikacji</string>
     <string name="scope_services_hint">Tylko te usługi systemowe, jedna w wierszu (puste: wszystkie)</string>
+    <string name="scope_services_all">Ogranicz do wybranych usług (wszystkie)</string>
+    <string name="scope_services_count">Ogranicz do wybranych usług (wybrano: %1$d)</string>
+    <string name="scope_services_search">Szukaj usług</string>
     <string name="scopes_services_note">Lista usług systemowych nie ma żadnego skutku, dopóki dozwolone są polecenia powłoki lub usługi użytkownika. Zmiana właściwości systemowych liczy się jako polecenie powłoki. Ich odczyt jest zawsze dozwolony.</string>
     <string name="scopes_not_saved">Nie udało się zapisać zmiany.</string>
     <string name="settings_usage_indicator">Wskaźnik użycia</string>

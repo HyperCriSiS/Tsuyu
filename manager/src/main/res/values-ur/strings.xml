@@ -462,6 +462,9 @@
     <string name="scope_event_packages">ایپ کی تبدیلیوں سے باخبر رہیں</string>
     <string name="scope_event_app_ops">ایپ آپریشنز کی تبدیلیوں سے باخبر رہیں</string>
     <string name="scope_services_hint">صرف یہ سسٹم سروسز، ہر سطر میں ایک (خالی: سب)</string>
+    <string name="scope_services_all">مخصوص سروسز تک محدود کریں (سب)</string>
+    <string name="scope_services_count">مخصوص سروسز تک محدود کریں (منتخب: %1$d)</string>
+    <string name="scope_services_search">سروسز تلاش کریں</string>
     <string name="scopes_services_note">جب تک شیل کمانڈز یا یوزر سروسز کی اجازت ہے، سسٹم سروسز کی فہرست کا کوئی اثر نہیں ہوتا۔ سسٹم پراپرٹیز بدلنا شیل کمانڈ شمار ہوتا ہے۔ انہیں پڑھنے کی ہمیشہ اجازت ہے۔</string>
     <string name="scopes_not_saved">تبدیلی محفوظ نہیں ہو سکی۔</string>
     <string name="settings_usage_indicator">استعمال کا اشارہ</string>

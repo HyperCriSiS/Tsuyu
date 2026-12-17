@@ -464,6 +464,9 @@
     <string name="scope_event_packages">Отслеживание изменений приложений</string>
     <string name="scope_event_app_ops">Отслеживание изменений операций приложений</string>
     <string name="scope_services_hint">Только эти системные службы, по одной в строке (пусто: все)</string>
+    <string name="scope_services_all">Ограничить определёнными службами (все)</string>
+    <string name="scope_services_count">Ограничить определёнными службами (выбрано: %1$d)</string>
+    <string name="scope_services_search">Поиск служб</string>
     <string name="scopes_services_note">Список системных служб не действует, пока разрешены команды оболочки или пользовательские службы. Изменение системных свойств считается командой оболочки. Их чтение разрешено всегда.</string>
     <string name="scopes_not_saved">Не удалось сохранить изменение.</string>
     <string name="settings_usage_indicator">Индикатор использования</string>

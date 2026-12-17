@@ -462,6 +462,9 @@
     <string name="scope_event_packages">App-Änderungen mitbekommen</string>
     <string name="scope_event_app_ops">Änderungen an App-Vorgängen mitbekommen</string>
     <string name="scope_services_hint">Nur diese Systemdienste, einer pro Zeile (leer: alle)</string>
+    <string name="scope_services_all">Auf bestimmte Dienste beschränken (alle)</string>
+    <string name="scope_services_count">Auf bestimmte Dienste beschränken (%1$d ausgewählt)</string>
+    <string name="scope_services_search">Dienste durchsuchen</string>
     <string name="scopes_services_note">Die Liste der Systemdienste wirkt nicht, solange Shell-Befehle oder Benutzerdienste erlaubt sind. Das Ändern von Systemeigenschaften zählt als Shell-Befehl. Das Lesen ist immer erlaubt.</string>
     <string name="scopes_not_saved">Die Änderung konnte nicht gespeichert werden.</string>
     <string name="settings_usage_indicator">Nutzungsanzeige</string>

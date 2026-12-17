@@ -462,6 +462,9 @@
     <string name="scope_event_packages">App-wijzigingen opmerken</string>
     <string name="scope_event_app_ops">Wijzigingen in app-bewerkingen opmerken</string>
     <string name="scope_services_hint">Alleen deze systeemservices, één per regel (leeg: alle)</string>
+    <string name="scope_services_all">Beperken tot bepaalde services (alle)</string>
+    <string name="scope_services_count">Beperken tot bepaalde services (%1$d geselecteerd)</string>
+    <string name="scope_services_search">Services zoeken</string>
     <string name="scopes_services_note">De lijst met systeemservices heeft geen effect zolang shell-opdrachten of gebruikersservices zijn toegestaan. Het wijzigen van systeemeigenschappen telt als shell-opdracht. Het lezen ervan is altijd toegestaan.</string>
     <string name="scopes_not_saved">De wijziging kon niet worden opgeslagen.</string>
     <string name="settings_usage_indicator">Gebruiksindicator</string>

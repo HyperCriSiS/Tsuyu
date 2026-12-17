@@ -461,6 +461,9 @@
     <string name="scope_event_packages">Pantau perubahan apl</string>
     <string name="scope_event_app_ops">Pantau perubahan operasi apl</string>
     <string name="scope_services_hint">Hanya perkhidmatan sistem ini, satu setiap baris (kosong: semua)</string>
+    <string name="scope_services_all">Hadkan kepada perkhidmatan tertentu (semua)</string>
+    <string name="scope_services_count">Hadkan kepada perkhidmatan tertentu (%1$d dipilih)</string>
+    <string name="scope_services_search">Cari perkhidmatan</string>
     <string name="scopes_services_note">Senarai perkhidmatan sistem tidak berkesan selagi perintah shell atau perkhidmatan pengguna dibenarkan. Mengubah sifat sistem dikira sebagai perintah shell. Membacanya sentiasa dibenarkan.</string>
     <string name="scopes_not_saved">Perubahan tidak dapat disimpan.</string>
     <string name="settings_usage_indicator">Penunjuk penggunaan</string>

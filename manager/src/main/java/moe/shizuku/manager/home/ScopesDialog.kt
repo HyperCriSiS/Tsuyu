@@ -1,14 +1,24 @@
 package moe.shizuku.manager.home
 
 import android.content.Context
+import android.os.ParcelFileDescriptor
 import android.text.InputType
+import android.util.TypedValue
+import android.view.Gravity
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.isVisible
+import androidx.core.widget.NestedScrollView
+import androidx.core.widget.TextViewCompat
+import androidx.core.widget.doAfterTextChanged
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.utils.UsageInsight
+import moe.shizuku.server.IShizukuService
+import rikka.shizuku.Shizuku
 import rikka.shizuku.TsuyuConstants
 
 private val SCOPES = listOf(
@@ -26,36 +36,121 @@ private val SCOPES = listOf(
 private const val MAX_SERVICES = 32
 private const val MAX_SERVICE_LENGTH = 200
 
+// A line of `service list`: "12\tpackage: [android.content.pm.IPackageManager]".
+private val SERVICE_LINE = Regex("""^\d+\s+\S+: \[(.+)]$""")
+
 /** The interfaces of system services typed into the dialog, one per line. */
 internal fun parseServices(text: String): List<String> =
     text.lines().map { it.trim() }.filter { it.isNotEmpty() && it.length <= MAX_SERVICE_LENGTH }.distinct().take(MAX_SERVICES)
 
+/** The interfaces named in the output of `service list`, sorted. */
+internal fun parseServiceList(output: String): List<String> =
+    output.lines().mapNotNull { SERVICE_LINE.find(it.trim())?.groupValues?.get(1) }.distinct().sorted()
+
+// Runs `service list` in the server, which may list and find every system service.
+private fun readServices(): List<String> {
+    val process = IShizukuService.Stub.asInterface(Shizuku.getBinder()).newProcess(arrayOf("service", "list"), null, null)
+    return ParcelFileDescriptor.AutoCloseInputStream(process.inputStream).bufferedReader().use { parseServiceList(it.readText()) }
+}
+
 /** Lets the user take parts of its access from an app. Shows nothing if the service does not answer. */
 fun showScopes(context: Context, label: CharSequence, uid: Int) {
     val (scopes, services) = runCatching { UsageInsight.scopes(uid) }.getOrNull() ?: return
-    val checked = BooleanArray(SCOPES.size) { scopes and SCOPES[it].first != 0 }
     val pad = (24 * context.resources.displayMetrics.density).toInt()
+    val boxes = SCOPES.map { (scope, name) -> CheckBox(context).apply { setText(name); isChecked = scopes and scope != 0 } }
+    // Used only if the list of services can't be read.
     val input = EditText(context).apply {
         setHint(R.string.scope_services_hint)
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
         setText(services.joinToString("\n"))
+        isVisible = false
+    }
+    val search = EditText(context).apply {
+        setHint(R.string.scope_services_search)
+        isSingleLine = true
+        isVisible = false
+    }
+    val list = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+    val details = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        isVisible = false
+        addView(TextView(context).apply { setText(R.string.scopes_services_note) })
+        addView(input)
+        addView(search)
+        addView(list)
+    }
+    val selected = services.toMutableSet()
+    var loaded = false
+    fun chosen() = if (loaded) parseServices(selected.joinToString("\n")) else parseServices(input.text.toString())
+    val summary = TextView(context).apply {
+        minHeight = pad * 2
+        gravity = Gravity.CENTER_VERTICAL
+        val background = TypedValue()
+        context.theme.resolveAttribute(android.R.attr.selectableItemBackground, background, true)
+        setBackgroundResource(background.resourceId)
+        TextViewCompat.setCompoundDrawableTintList(this, textColors)
+    }
+    fun update() {
+        val count = chosen().size
+        summary.text = if (count == 0) context.getString(R.string.scope_services_all) else context.getString(R.string.scope_services_count, count)
+        summary.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0,
+            if (details.isVisible) com.google.android.material.R.drawable.mtrl_ic_arrow_drop_up
+            else com.google.android.material.R.drawable.mtrl_ic_arrow_drop_down, 0)
+    }
+    summary.setOnClickListener { details.isVisible = !details.isVisible; update() }
+    input.doAfterTextChanged { update() }
+    search.doAfterTextChanged { query ->
+        for (i in 0 until list.childCount) {
+            val box = list.getChildAt(i) as CheckBox
+            box.isVisible = box.text.contains(query.toString().trim(), ignoreCase = true)
+        }
+    }
+    update()
+    val section = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        isVisible = boxes[0].isChecked
+        addView(summary)
+        addView(details)
+    }
+    boxes[0].setOnCheckedChangeListener { _, isChecked -> section.isVisible = isChecked }
+    Thread {
+        val names = runCatching { readServices() }.getOrNull()?.takeIf { it.isNotEmpty() }
+        list.post {
+            if (names == null) {
+                input.isVisible = true
+                return@post
+            }
+            loaded = true
+            search.isVisible = true
+            // Saved services that are not running now stay on top, checked.
+            (services + names).distinct().forEach { name ->
+                list.addView(CheckBox(context).apply {
+                    text = name
+                    isChecked = name in selected
+                    setOnCheckedChangeListener { _, isChecked ->
+                        if (isChecked) selected += name else selected -= name
+                        update()
+                    }
+                })
+            }
+        }
+    }.start()
+    val content = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(pad, pad / 2, pad, 0)
+        boxes.forEachIndexed { index, box ->
+            addView(box)
+            if (index == 0) addView(section)
+        }
+        addView(TextView(context).apply { setText(R.string.scopes_note) })
     }
     AppAlertDialogBuilder(context)
         .setTitle(label)
-        .setMultiChoiceItems(SCOPES.map { context.getString(it.second) }.toTypedArray(), checked) { _, which, isChecked ->
-            checked[which] = isChecked
-        }
-        .setView(LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(pad, pad / 2, pad, 0)
-            addView(TextView(context).apply { setText(R.string.scopes_note) })
-            addView(input)
-            addView(TextView(context).apply { setText(R.string.scopes_services_note) })
-        })
+        .setView(NestedScrollView(context).apply { addView(content) })
         .setPositiveButton(android.R.string.ok) { _, _ ->
-            val chosen = SCOPES.filterIndexed { index, _ -> checked[index] }.fold(0) { all, scope -> all or scope.first }
+            val granted = SCOPES.filterIndexed { index, _ -> boxes[index].isChecked }.fold(0) { all, scope -> all or scope.first }
             // The server refuses what it can't store, and it may have stopped meanwhile.
-            runCatching { UsageInsight.setScopes(uid, chosen, parseServices(input.text.toString())) }
+            runCatching { UsageInsight.setScopes(uid, granted, chosen()) }
                 .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
         }
         .setNegativeButton(android.R.string.cancel, null)

@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Следење промени на апликации</string>
     <string name="scope_event_app_ops">Следење промени на операции на апликации</string>
     <string name="scope_services_hint">Само овие системски услуги, по една во ред (празно: сите)</string>
+    <string name="scope_services_all">Ограничи на одредени услуги (сите)</string>
+    <string name="scope_services_count">Ограничи на одредени услуги (избрани: %1$d)</string>
+    <string name="scope_services_search">Пребарај услуги</string>
     <string name="scopes_services_note">Списокот со системски услуги нема ефект додека се дозволени наредби на школката или кориснички услуги. Менувањето системски својства се смета за наредба на школката. Нивното читање е секогаш дозволено.</string>
     <string name="scopes_not_saved">Промената не можеше да се зачува.</string>
     <string name="settings_usage_indicator">Индикатор за користење</string>

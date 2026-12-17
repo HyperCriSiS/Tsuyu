@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Vëre ndryshimet e aplikacioneve</string>
     <string name="scope_event_app_ops">Vëre ndryshimet e veprimeve të aplikacioneve</string>
     <string name="scope_services_hint">Vetëm këto shërbime të sistemit, një për rresht (bosh: të gjitha)</string>
+    <string name="scope_services_all">Kufizo te shërbime të caktuara (të gjitha)</string>
+    <string name="scope_services_count">Kufizo te shërbime të caktuara (të zgjedhura: %1$d)</string>
+    <string name="scope_services_search">Kërko shërbime</string>
     <string name="scopes_services_note">Lista e shërbimeve të sistemit nuk ka efekt për sa kohë lejohen komandat shell ose shërbimet e përdoruesit. Ndryshimi i vetive të sistemit llogaritet si komandë shell. Leximi i tyre lejohet gjithmonë.</string>
     <string name="scopes_not_saved">Ndryshimi nuk u ruajt dot.</string>
     <string name="settings_usage_indicator">Treguesi i përdorimit</string>

@@ -463,6 +463,9 @@
     <string name="scope_event_packages">Suivre les changements d\'applications</string>
     <string name="scope_event_app_ops">Suivre les changements d\'opérations des applications</string>
     <string name="scope_services_hint">Uniquement ces services système, un par ligne (vide : tous)</string>
+    <string name="scope_services_all">Limiter à certains services (tous)</string>
+    <string name="scope_services_count">Limiter à certains services (sélectionnés : %1$d)</string>
+    <string name="scope_services_search">Rechercher des services</string>
     <string name="scopes_services_note">La liste des services système n\'a aucun effet tant que les commandes shell ou les services utilisateur sont autorisés. Modifier des propriétés système compte comme une commande shell. Les lire est toujours autorisé.</string>
     <string name="scopes_not_saved">La modification n\'a pas pu être enregistrée.</string>
     <string name="settings_usage_indicator">Indicateur d\'utilisation</string>

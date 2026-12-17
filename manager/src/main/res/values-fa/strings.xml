@@ -462,6 +462,9 @@
     <string name="scope_event_packages">باخبر شدن از تغییرات برنامه‌ها</string>
     <string name="scope_event_app_ops">باخبر شدن از تغییرات عملیات برنامه‌ها</string>
     <string name="scope_services_hint">فقط این سرویس‌های سیستم، هر خط یکی (خالی: همه)</string>
+    <string name="scope_services_all">محدود به سرویس‌های مشخص (همه)</string>
+    <string name="scope_services_count">محدود به سرویس‌های مشخص (%1$d انتخاب‌شده)</string>
+    <string name="scope_services_search">جستجوی سرویس‌ها</string>
     <string name="scopes_services_note">تا وقتی فرمان‌های پوسته یا سرویس‌های کاربر مجاز باشند، فهرست سرویس‌های سیستم اثری ندارد. تغییر ویژگی‌های سیستم یک فرمان پوسته به شمار می‌آید. خواندن آن‌ها همیشه مجاز است.</string>
     <string name="scopes_not_saved">تغییر ذخیره نشد.</string>
     <string name="settings_usage_indicator">نشانگر استفاده</string>

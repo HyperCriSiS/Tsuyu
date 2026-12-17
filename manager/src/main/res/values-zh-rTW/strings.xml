@@ -461,6 +461,9 @@
     <string name="scope_event_packages">得知應用程式變更</string>
     <string name="scope_event_app_ops">得知應用程式操作變更</string>
     <string name="scope_services_hint">僅限這些系統服務，每行一個（留空：全部）</string>
+    <string name="scope_services_all">僅限特定服務（全部）</string>
+    <string name="scope_services_count">僅限特定服務（已選 %1$d 個）</string>
+    <string name="scope_services_search">搜尋服務</string>
     <string name="scopes_services_note">只要允許 Shell 指令或使用者服務，系統服務清單就沒有作用。變更系統屬性算作 Shell 指令。讀取系統屬性一律允許。</string>
     <string name="scopes_not_saved">無法儲存變更。</string>
     <string name="settings_usage_indicator">使用指示</string>

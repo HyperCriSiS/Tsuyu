@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Lägg märke till appändringar</string>
     <string name="scope_event_app_ops">Lägg märke till ändringar i appåtgärder</string>
     <string name="scope_services_hint">Endast dessa systemtjänster, en per rad (tom: alla)</string>
+    <string name="scope_services_all">Begränsa till vissa tjänster (alla)</string>
+    <string name="scope_services_count">Begränsa till vissa tjänster (%1$d valda)</string>
+    <string name="scope_services_search">Sök tjänster</string>
     <string name="scopes_services_note">Listan över systemtjänster har ingen verkan så länge skalkommandon eller användartjänster är tillåtna. Att ändra systemegenskaper räknas som ett skalkommando. Att läsa dem är alltid tillåtet.</string>
     <string name="scopes_not_saved">Ändringen kunde inte sparas.</string>
     <string name="settings_usage_indicator">Användningsindikator</string>

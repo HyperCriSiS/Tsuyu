@@ -463,6 +463,9 @@
     <string name="scope_event_packages">Acompanhar alterações de apps</string>
     <string name="scope_event_app_ops">Acompanhar alterações em operações de apps</string>
     <string name="scope_services_hint">Apenas estes serviços do sistema, um por linha (vazio: todos)</string>
+    <string name="scope_services_all">Limitar a serviços específicos (todos)</string>
+    <string name="scope_services_count">Limitar a serviços específicos (selecionados: %1$d)</string>
+    <string name="scope_services_search">Pesquisar serviços</string>
     <string name="scopes_services_note">A lista de serviços do sistema não tem efeito enquanto os comandos de shell ou os serviços de utilizador estiverem permitidos. Alterar propriedades do sistema conta como um comando de shell. A leitura das mesmas é sempre permitida.</string>
     <string name="scopes_not_saved">Não foi possível guardar a alteração.</string>
     <string name="settings_usage_indicator">Indicador de utilização</string>

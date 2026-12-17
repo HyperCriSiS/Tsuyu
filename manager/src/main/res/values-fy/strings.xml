@@ -462,6 +462,9 @@
     <string name="scope_event_packages">App-wizigingen opmerke</string>
     <string name="scope_event_app_ops">Wizigingen yn app-bewurkingen opmerke</string>
     <string name="scope_services_hint">Allinnich dizze systeemtsjinsten, ien per rigel (leech: alle)</string>
+    <string name="scope_services_all">Beheine ta bepaalde tsjinsten (alle)</string>
+    <string name="scope_services_count">Beheine ta bepaalde tsjinsten (%1$d selektearre)</string>
+    <string name="scope_services_search">Tsjinsten sykje</string>
     <string name="scopes_services_note">De list mei systeemtsjinsten hat gjin effekt salang\'t shell-opdrachten of brûkerstsjinsten tastien binne. It wizigjen fan systeemeigenskippen telt as shell-opdracht. It lêzen dêrfan is altyd tastien.</string>
     <string name="scopes_not_saved">De wiziging koe net bewarre wurde.</string>
     <string name="settings_usage_indicator">Gebrûksyndikator</string>

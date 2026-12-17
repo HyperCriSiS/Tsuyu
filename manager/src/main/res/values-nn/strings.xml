@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Følg med på appendringar</string>
     <string name="scope_event_app_ops">Følg med på endringar i apphandlingar</string>
     <string name="scope_services_hint">Berre desse systemtenestene, éi per linje (tom: alle)</string>
+    <string name="scope_services_all">Avgrens til bestemde tenester (alle)</string>
+    <string name="scope_services_count">Avgrens til bestemde tenester (%1$d valt)</string>
+    <string name="scope_services_search">Søk i tenester</string>
     <string name="scopes_services_note">Lista over systemtenester har ingen verknad så lenge skalkommandoar eller brukartenester er tillatne. Å endre systemeigenskapar tel som ein skalkommando. Å lese dei er alltid tillate.</string>
     <string name="scopes_not_saved">Endringa kunne ikkje lagrast.</string>
     <string name="settings_usage_indicator">Bruksindikator</string>

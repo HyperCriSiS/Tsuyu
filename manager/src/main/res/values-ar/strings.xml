@@ -466,6 +466,9 @@
     <string name="scope_event_packages">ملاحظة تغييرات التطبيقات</string>
     <string name="scope_event_app_ops">ملاحظة تغييرات عمليات التطبيقات</string>
     <string name="scope_services_hint">خدمات النظام هذه فقط، واحدة في كل سطر (فارغ: الكل)</string>
+    <string name="scope_services_all">التقييد بخدمات محددة (الكل)</string>
+    <string name="scope_services_count">التقييد بخدمات محددة (المحددة: %1$d)</string>
+    <string name="scope_services_search">البحث في الخدمات</string>
     <string name="scopes_services_note">قائمة خدمات النظام لا تأثير لها ما دامت أوامر الصدفة أو خدمات المستخدم مسموحًا بها. تغيير خصائص النظام يُعدّ أمر صدفة. قراءتها مسموحة دائمًا.</string>
     <string name="scopes_not_saved">تعذّر حفظ التغيير.</string>
     <string name="settings_usage_indicator">مؤشر الاستخدام</string>

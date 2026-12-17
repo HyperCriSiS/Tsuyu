@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Аппын өөрчлөлтийг мэдэх</string>
     <string name="scope_event_app_ops">Аппын үйлдлийн өөрчлөлтийг мэдэх</string>
     <string name="scope_services_hint">Зөвхөн эдгээр системийн үйлчилгээ, мөр бүрт нэг (хоосон: бүгд)</string>
+    <string name="scope_services_all">Тодорхой үйлчилгээгээр хязгаарлах (бүгд)</string>
+    <string name="scope_services_count">Тодорхой үйлчилгээгээр хязгаарлах (сонгосон: %1$d)</string>
+    <string name="scope_services_search">Үйлчилгээ хайх</string>
     <string name="scopes_services_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээг зөвшөөрсөн үед системийн үйлчилгээний жагсаалт нөлөөгүй. Системийн шинж чанарыг өөрчлөх нь shell тушаалд тооцогдоно. Тэдгээрийг унших нь үргэлж зөвшөөрөгдөнө.</string>
     <string name="scopes_not_saved">Өөрчлөлтийг хадгалж чадсангүй.</string>
     <string name="settings_usage_indicator">Ашиглалтын заагч</string>

@@ -462,6 +462,9 @@
     <string name="scope_event_packages">యాప్ మార్పులను గమనించు</string>
     <string name="scope_event_app_ops">యాప్ ఆపరేషన్‌ల మార్పులను గమనించు</string>
     <string name="scope_services_hint">ఈ సిస్టమ్ సేవలు మాత్రమే, ప్రతి లైన్‌కు ఒకటి (ఖాళీ: అన్నీ)</string>
+    <string name="scope_services_all">నిర్దిష్ట సేవలకు పరిమితం చేయి (అన్నీ)</string>
+    <string name="scope_services_count">నిర్దిష్ట సేవలకు పరిమితం చేయి (ఎంచుకున్నవి: %1$d)</string>
+    <string name="scope_services_search">సేవలను వెతకండి</string>
     <string name="scopes_services_note">షెల్ ఆదేశాలు లేదా యూజర్ సేవలు అనుమతించబడి ఉన్నంత వరకు సిస్టమ్ సేవల జాబితా ప్రభావం చూపదు. సిస్టమ్ ప్రాపర్టీలను మార్చడం షెల్ ఆదేశంగా లెక్కించబడుతుంది. వాటిని చదవడం ఎల్లప్పుడూ అనుమతించబడుతుంది.</string>
     <string name="scopes_not_saved">మార్పును సేవ్ చేయడం సాధ్యపడలేదు.</string>
     <string name="settings_usage_indicator">వినియోగ సూచిక</string>

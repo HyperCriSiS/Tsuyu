@@ -463,6 +463,9 @@
     <string name="scope_event_packages">Decatase de los cambeos d\'aplicaciones</string>
     <string name="scope_event_app_ops">Decatase de los cambeos d\'operaciones d\'aplicaciones</string>
     <string name="scope_services_hint">Namás estos servicios del sistema, ún per llinia (baleru: toos)</string>
+    <string name="scope_services_all">Llendar a servicios concretos (toos)</string>
+    <string name="scope_services_count">Llendar a servicios concretos (esbillaos: %1$d)</string>
+    <string name="scope_services_search">Buscar servicios</string>
     <string name="scopes_services_note">La llista de servicios del sistema nun tien efeutu mentes tean permitíos los comandos de shell o los servicios d\'usuariu. Camudar propiedaes del sistema cunta como comandu de shell. Lleeles ta siempres permitío.</string>
     <string name="scopes_not_saved">Nun se pudo guardar el cambéu.</string>
     <string name="settings_usage_indicator">Indicador d\'usu</string>

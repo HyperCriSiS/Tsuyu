@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Detectar canvis d\'aplicacions</string>
     <string name="scope_event_app_ops">Detectar canvis d\'operacions d\'aplicacions</string>
     <string name="scope_services_hint">Només aquests serveis del sistema, un per línia (buit: tots)</string>
+    <string name="scope_services_all">Limita a serveis concrets (tots)</string>
+    <string name="scope_services_count">Limita a serveis concrets (seleccionats: %1$d)</string>
+    <string name="scope_services_search">Cerca serveis</string>
     <string name="scopes_services_note">La llista de serveis del sistema no té cap efecte mentre es permetin ordres de shell o serveis d\'usuari. Canviar propietats del sistema compta com una ordre de shell. Llegir-les sempre està permès.</string>
     <string name="scopes_not_saved">No s\'ha pogut desar el canvi.</string>
     <string name="settings_usage_indicator">Indicador d\'ús</string>

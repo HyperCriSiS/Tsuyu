@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Следене на промени в приложенията</string>
     <string name="scope_event_app_ops">Следене на промени в операциите на приложенията</string>
     <string name="scope_services_hint">Само тези системни услуги, по една на ред (празно: всички)</string>
+    <string name="scope_services_all">Ограничаване до определени услуги (всички)</string>
+    <string name="scope_services_count">Ограничаване до определени услуги (избрани: %1$d)</string>
+    <string name="scope_services_search">Търсене на услуги</string>
     <string name="scopes_services_note">Списъкът със системни услуги няма ефект, докато са разрешени команди на обвивката или потребителски услуги. Промяната на системни свойства се брои за команда на обвивката. Четенето им винаги е разрешено.</string>
     <string name="scopes_not_saved">Промяната не можа да бъде запазена.</string>
     <string name="settings_usage_indicator">Индикатор за използване</string>

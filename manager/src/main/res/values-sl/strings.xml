@@ -464,6 +464,9 @@
     <string name="scope_event_packages">Spremljanje sprememb aplikacij</string>
     <string name="scope_event_app_ops">Spremljanje sprememb operacij aplikacij</string>
     <string name="scope_services_hint">Samo te sistemske storitve, ena na vrstico (prazno: vse)</string>
+    <string name="scope_services_all">Omeji na določene storitve (vse)</string>
+    <string name="scope_services_count">Omeji na določene storitve (izbrano: %1$d)</string>
+    <string name="scope_services_search">Iskanje storitev</string>
     <string name="scopes_services_note">Seznam sistemskih storitev nima učinka, dokler so dovoljeni ukazi lupine ali uporabniške storitve. Spreminjanje sistemskih lastnosti šteje kot ukaz lupine. Njihovo branje je vedno dovoljeno.</string>
     <string name="scopes_not_saved">Spremembe ni bilo mogoče shraniti.</string>
     <string name="settings_usage_indicator">Kazalnik uporabe</string>

@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Παρακολούθηση αλλαγών εφαρμογών</string>
     <string name="scope_event_app_ops">Παρακολούθηση αλλαγών στις λειτουργίες εφαρμογών</string>
     <string name="scope_services_hint">Μόνο αυτές οι υπηρεσίες συστήματος, μία ανά γραμμή (κενό: όλες)</string>
+    <string name="scope_services_all">Περιορισμός σε συγκεκριμένες υπηρεσίες (όλες)</string>
+    <string name="scope_services_count">Περιορισμός σε συγκεκριμένες υπηρεσίες (επιλεγμένες: %1$d)</string>
+    <string name="scope_services_search">Αναζήτηση υπηρεσιών</string>
     <string name="scopes_services_note">Η λίστα υπηρεσιών συστήματος δεν έχει καμία επίδραση όσο επιτρέπονται εντολές κελύφους ή υπηρεσίες χρήστη. Η αλλαγή ιδιοτήτων συστήματος μετρά ως εντολή κελύφους. Η ανάγνωσή τους επιτρέπεται πάντα.</string>
     <string name="scopes_not_saved">Δεν ήταν δυνατή η αποθήκευση της αλλαγής.</string>
     <string name="settings_usage_indicator">Ένδειξη χρήσης</string>

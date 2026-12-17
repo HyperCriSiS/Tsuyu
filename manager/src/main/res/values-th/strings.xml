@@ -461,6 +461,9 @@
     <string name="scope_event_packages">รับรู้การเปลี่ยนแปลงของแอป</string>
     <string name="scope_event_app_ops">รับรู้การเปลี่ยนแปลงการทำงานของแอป</string>
     <string name="scope_services_hint">เฉพาะบริการระบบเหล่านี้ บรรทัดละหนึ่งรายการ (ว่าง: ทั้งหมด)</string>
+    <string name="scope_services_all">จำกัดเฉพาะบริการที่ระบุ (ทั้งหมด)</string>
+    <string name="scope_services_count">จำกัดเฉพาะบริการที่ระบุ (เลือกแล้ว %1$d รายการ)</string>
+    <string name="scope_services_search">ค้นหาบริการ</string>
     <string name="scopes_services_note">รายการบริการระบบจะไม่มีผลตราบใดที่อนุญาตคำสั่งเชลล์หรือบริการผู้ใช้ การเปลี่ยนคุณสมบัติของระบบนับเป็นคำสั่งเชลล์ การอ่านคุณสมบัติเหล่านั้นอนุญาตเสมอ</string>
     <string name="scopes_not_saved">บันทึกการเปลี่ยนแปลงไม่ได้</string>
     <string name="settings_usage_indicator">ตัวบ่งชี้การใช้งาน</string>

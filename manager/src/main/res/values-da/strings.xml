@@ -462,6 +462,9 @@
     <string name="scope_event_packages">Bemærk appændringer</string>
     <string name="scope_event_app_ops">Bemærk ændringer i apphandlinger</string>
     <string name="scope_services_hint">Kun disse systemtjenester, én pr. linje (tom: alle)</string>
+    <string name="scope_services_all">Begræns til bestemte tjenester (alle)</string>
+    <string name="scope_services_count">Begræns til bestemte tjenester (%1$d valgt)</string>
+    <string name="scope_services_search">Søg i tjenester</string>
     <string name="scopes_services_note">Listen over systemtjenester har ingen virkning, så længe shell-kommandoer eller brugertjenester er tilladt. At ændre systemegenskaber tæller som en shell-kommando. At læse dem er altid tilladt.</string>
     <string name="scopes_not_saved">Ændringen kunne ikke gemmes.</string>
     <string name="settings_usage_indicator">Brugsindikator</string>
