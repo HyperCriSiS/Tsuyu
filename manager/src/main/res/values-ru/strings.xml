@@ -120,7 +120,7 @@
     <string name="settings_behavior">Поведение</string>
     <string name="settings_category_start">Запуск</string>
     <string name="settings_category_on_demand">Работа только при необходимости</string>
-    <string name="settings_category_on_demand_summary">Вместе: Tsuyu работает, только пока он нужен выбранному приложению.</string>
+    <string name="settings_category_on_demand_summary">Вместе они оставляют Tsuyu работать, только пока он нужен выбранному приложению.</string>
     <string name="settings_category_reliability">Надёжность</string>
     <string name="settings_category_connection">Подключение</string>
     <string name="settings_category_access">Доступ и конфиденциальность</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Сохранять авторизации ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android забывает авторизованные компьютеры и приложения, которые не подключались 7 дней. Включите, чтобы сохранить их. Действует для всего устройства</string>
     <string name="settings_liveness_probe">Проверять, отвечает ли Tsuyu</string>
-    <string name="settings_liveness_probe_summary">Перезапускать Tsuyu, когда он перестаёт отвечать</string>
+    <string name="settings_liveness_probe_summary">Перезапускать Tsuyu, когда он перестаёт отвечать. Проверяет каждые несколько минут, пока экран включён</string>
+    <string name="settings_liveness_screen_off">Проверять и при выключенном экране</string>
+    <string name="settings_liveness_screen_off_summary">Ненадолго пробуждает устройство для каждой проверки</string>
+    <string name="settings_liveness_interval">Интервал при выключенном экране</string>
+    <string name="liveness_interval_minutes">Каждые %d мин</string>
+    <string name="liveness_interval_custom_title">Интервал в минутах</string>
     <string name="log_unresponsive">Tsuyu перестал отвечать</string>
     <string name="settings_idle_stop">Останавливать, когда ни одно приложение не использует Tsuyu</string>
     <string name="idle_stop_15m">Через 15 минут</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Откройте Tsuyu, чтобы запустить его</string>
     <string name="home_automation_allow_intents">Разрешить intent для запуска и остановки</string>
     <string name="settings_tcp_mode">Режим TCP</string>
-    <string name="settings_tcp_mode_summary">"Позволяет перезапускать Tsuyu без Wi-Fi. (Tsuyu должен был запускаться хотя бы раз после включения устройства.)"</string>
+    <string name="settings_tcp_mode_summary">"Позволяет перезапускать Tsuyu без Wi-Fi. (Tsuyu должен был запускаться хотя бы раз после включения устройства.) Пока включён режим TCP, порт ADB остаётся открытым в сети."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Порт TCP будет закрыт сразу. Чтобы снова включить режим TCP, нужен Wi-Fi. Продолжить?"</string>
     <string name="settings_tcp_mode_closing_port">Закрытие порта TCP…</string>
     <string name="settings_restart_dialog_title">Нужен перезапуск</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Выход из доверенной сети замечается, только пока Tsuyu работает в фоне, например при включённом Watchdog</string>
     <string name="settings_wireless_off_stops_service">Отладка по Wi-Fi будет отключена в этой сети. Отладка по USB отключена, поэтому Tsuyu остановится. Продолжить?</string>
     <string name="settings_trusted_wifi">Беспроводная отладка только в доверенной сети Wi-Fi</string>
-    <string name="settings_trusted_wifi_short">Только в доверенных сетях. Требуется доступ к местоположению</string>
-    <string name="settings_trusted_wifi_summary">Автоматический запуск включает беспроводную отладку, только пока устройство подключено к доверенной сети. Когда устройство покидает эту сеть, отладка отключается. Для чтения названия сети Tsuyu требуется постоянный доступ к местоположению</string>
+    <string name="settings_trusted_wifi_short">Только в доверенных сетях. При выходе из сети отключается, только если включено «Не отключать отладку по Wi-Fi». Нужен доступ к местоположению</string>
+    <string name="settings_trusted_wifi_summary">Автоматические запуски включают отладку по Wi-Fi, только пока устройство подключено к доверенной сети. Если включено «Не отключать отладку по Wi-Fi», она также отключается, когда устройство покидает эту сеть. Tsuyu нужен постоянный доступ к местоположению, чтобы читать название сети</string>
     <string name="settings_trusted_networks">Доверенные сети</string>
     <string name="settings_trusted_networks_add">Добавить текущую сеть</string>
     <string name="settings_trusted_networks_unknown">Не удаётся прочитать название сети. Подключитесь к Wi-Fi, включите геолокацию и разрешите постоянный доступ к местоположению.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Запуск при открытии выбранного приложения</string>
     <string name="settings_start_on_app_summary">Запускает Tsuyu в фоне, когда открывается одно из выбранных приложений. Требуются Watchdog и доступ к данным об использовании</string>
     <string name="settings_start_on_app_apps">Приложения, запускающие Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">Выбрано: %d</string>
     <string name="settings_start_on_app_usage_access">Tsuyu не удалось самостоятельно получить доступ к данным об использовании. Разрешите его в настройках системы.</string>
     <string name="adb_limited_allow_anyway">Всё равно разрешить</string>
     <string name="adb_limited_allow_anyway_note">Вы можете всё равно разрешить доступ приложению. Тогда оно будет работать без разрешения времени выполнения, и некоторые его функции могут не работать.</string>
     <string name="settings_keep_wireless_debugging_summary">Отладка по Wi-Fi остаётся включённой после запуска Tsuyu. Ранее подключённые компьютеры в той же сети смогут подключаться к ADB, поэтому используйте это только в доверенных сетях</string>
     <string name="settings_auto_disable_usb_debugging">Автоматически отключать отладку по USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Отключать отладку по USB, когда Tsuyu останавливается</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Отключать отладку по USB, когда вы останавливаете Tsuyu вручную</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Отключение отладки по USB закрывает и TCP-порт. После ручной остановки Tsuyu больше не сможет перезапуститься без Wi-Fi.</string>
     <string name="settings_language">Язык</string>
     <string name="settings_translation_contributors">Авторы перевода</string>
     <string name="settings_user_interface">Оформление</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu уже запускается в фоне</string>
     <string name="toast_accessibility_tv_only">Эта служба предназначена только для телевизоров</string>
     <string name="toast_pairing_timeout">Время подключения истекло</string>
-    <string name="dark_theme">Тема</string>
+    <string name="dark_theme">Светлая или тёмная</string>
     <string name="dark_theme_off">Всегда светлая</string>
     <string name="dark_theme_on">Всегда тёмная</string>
     <string name="follow_system">Как в системе</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Все приложения приостановлены</string>
     <string name="log_apps_resumed">Приложения возобновлены</string>
     <string name="settings_log">Журнал</string>
-    <string name="settings_activity_log">Записывать события</string>
-    <string name="settings_activity_log_summary">Запуски, остановки и доступ для вкладки «Журнал»</string>
+    <string name="settings_activity_log">Вести журнал</string>
+    <string name="settings_activity_log_summary">Запуски, остановки и обращения на вкладке «Журнал»</string>
     <string name="activity_log_filter_all">Все</string>
     <string name="activity_log_filter_service">Служба</string>
     <string name="activity_log_filter_boot">Загрузка</string>
@@ -447,7 +454,7 @@
     <string name="stealth_key_needed">Скрытой версии нужен её ключ подписи, чтобы обновиться. Выберите файл %1$s, сохранённый вместе с APK.</string>
     <string name="stealth_key_mismatch">Этот файл не является ключом подписи этого приложения.</string>
     <string name="notification_channel_auth_errors">Ошибки аутентификации</string>
-    <string name="settings_access_log">Журнал доступа</string>
+    <string name="settings_access_log">Записывать системные службы для каждого приложения</string>
     <string name="settings_access_log_summary">Записывать, какие системные службы каждое приложение использует через Tsuyu, но никогда содержимое. Нажмите на приложение, чтобы посмотреть.</string>
     <string name="access_log_title">Недавний доступ</string>
     <string name="access_log_empty">С момента запуска службы ничего не записано.</string>

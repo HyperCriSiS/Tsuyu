@@ -120,7 +120,7 @@
     <string name="settings_behavior">Gedrach</string>
     <string name="settings_category_start">Starte</string>
     <string name="settings_category_on_demand">Allinnich útfiere wannear nedich</string>
-    <string name="settings_category_on_demand_summary">Tegearre draait Tsuyu allinnich salang\'t in keazen app it nedich hat.</string>
+    <string name="settings_category_on_demand_summary">Tegearre rint Tsuyu allinnich wylst in keazen app it nedich hat.</string>
     <string name="settings_category_reliability">Betrouberens</string>
     <string name="settings_category_connection">Ferbining</string>
     <string name="settings_category_access">Tagong en privacy</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB-autorisaasjes behâlde</string>
     <string name="settings_keep_adb_authorization_summary">Android ferjit autorisearre kompjûters en apps dy\'t 7 dagen net ferbûn hawwe. Skeakelje yn om se te behâlden. Jildt foar it hiele apparaat</string>
     <string name="settings_liveness_probe">Kontrolearje oft Tsuyu reagearret</string>
-    <string name="settings_liveness_probe_summary">Tsuyu opnij starte as it net mear reagearret</string>
+    <string name="settings_liveness_probe_summary">Tsuyu opnij starte as it net mear reagearret. Kontrolearret alle pear minuten wylst it skerm oan is</string>
+    <string name="settings_liveness_screen_off">Ek kontrolearje as it skerm út is</string>
+    <string name="settings_liveness_screen_off_summary">Makket it apparaat koart wekker foar elke kontrôle</string>
+    <string name="settings_liveness_interval">Ynterval as it skerm út is</string>
+    <string name="liveness_interval_minutes">Alle %d min.</string>
+    <string name="liveness_interval_custom_title">Ynterval yn minuten</string>
     <string name="log_unresponsive">Tsuyu reagearret net mear</string>
     <string name="settings_idle_stop">Stopje as gjin app Tsuyu brûkt</string>
     <string name="idle_stop_15m">Nei 15 minuten</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Iepenje Tsuyu om it te starten</string>
     <string name="home_automation_allow_intents">Intents foar starten en stopjen tastean</string>
     <string name="settings_tcp_mode">TCP-modus</string>
-    <string name="settings_tcp_mode_summary">"Lit Tsuyu sûnder wifi opnij starte. (Tsuyu moat sûnt it opstarten fan it apparaat ien kear rûn hawwe.)"</string>
+    <string name="settings_tcp_mode_summary">"Lit Tsuyu sûnder wifi opnij starte. (Tsuyu moat sûnt it opstarten fan it apparaat ien kear rûn hawwe.) De ADB-poarte bliuwt iepen op it netwurk sa lang as TCP-modus oan stiet."</string>
     <string name="settings_tcp_mode_dialog_close_port">"De TCP-port slút daliks. Foar it wer ynskeakeljen fan TCP-modus is wifi nedich. Trochgean?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-port slute…</string>
     <string name="settings_restart_dialog_title">Opnij starte nedich</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Ferlitte fan in fertroud netwurk wurdt allinnich opmurken salang\'t Tsuyu yn de efterground rint, bygelyks mei de Watchdog oan</string>
     <string name="settings_wireless_off_stops_service">Draadloze debugging wurdt op dit netwurk útskeakele. USB-debugging is út, dus Tsuyu stopt. Trochgean?</string>
     <string name="settings_trusted_wifi">Draadloze debugging allinnich op fertroude wifi</string>
-    <string name="settings_trusted_wifi_short">Allinnich op fertroude netwurken. Hat tagong ta de lokaasje nedich</string>
-    <string name="settings_trusted_wifi_summary">Automatyske starts sette draadloze debugging allinnich oan as it apparaat ferbûn is mei in fertroud netwurk. It wurdt útset as it apparaat dat netwurk ferlit. Tsuyu hat de hiele tiid tagong ta de lokaasje nedich om de netwurknamme te lêzen</string>
+    <string name="settings_trusted_wifi_short">Allinnich op fertroude netwurken. By it ferlitten allinnich út mei \"Draadloze debugging oan litte\" oan. Hat lokaasjetagong nedich</string>
+    <string name="settings_trusted_wifi_summary">Automatyske starts sette draadloze debugging allinnich oan wylst it apparaat mei in fertroud netwurk ferbûn is. As \"Draadloze debugging oan litte\" oan stiet, wurdt it ek útset as it apparaat dat netwurk ferlit. Tsuyu hat altyd lokaasjetagong nedich om de netwurknamme te lêzen</string>
     <string name="settings_trusted_networks">Fertroude netwurken</string>
     <string name="settings_trusted_networks_add">Hjoeddeistich netwurk tafoegje</string>
     <string name="settings_trusted_networks_unknown">De netwurknamme kin net lêzen wurde. Ferbyn mei wifi, set de lokaasje oan en lit tagong ta de lokaasje altyd ta.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Starte as in keazen app iepene wurdt</string>
     <string name="settings_start_on_app_summary">Starte Tsuyu op de eftergrûn as ien fan de keazen apps iepene wurdt. Hat de watchdog en gebrûkstagong nedich</string>
     <string name="settings_start_on_app_apps">Apps dy\'t Tsuyu starte</string>
+    <string name="settings_start_on_app_apps_count">%d keazen</string>
     <string name="settings_start_on_app_usage_access">Tsuyu koe himsels gjin gebrûkstagong jaan. Lit it ta yn de systeemynstellingen.</string>
     <string name="adb_limited_allow_anyway">Dochs tastean</string>
     <string name="adb_limited_allow_anyway_note">Jo kinne de app dochs tastean. Dan wurket it sûnder de runtime-tastimming, en guon fan de funksjes kinne mislukke.</string>
     <string name="settings_keep_wireless_debugging_summary">Lit draadloze debugging oan nei it starten fan Tsuyu. Earder keppele kompjûters op itselde netwurk kinne dan ferbine mei ADB, brûk dit dus allinnich op betroubere netwurken</string>
     <string name="settings_auto_disable_usb_debugging">USB-debugging automatysk útskeakelje</string>
-    <string name="settings_auto_disable_usb_debugging_summary">USB-debugging útskeakelje as Tsuyu stopt</string>
+    <string name="settings_auto_disable_usb_debugging_summary">USB-debugging útsette as jo Tsuyu mei de hân stopje</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB-debugging útsette slút ek de TCP-poarte. Nei in stop mei de hân kin Tsuyu net mear sûnder wifi opnij starte.</string>
     <string name="settings_language">Taal</string>
     <string name="settings_translation_contributors">Meiwurkers oan de oersetting</string>
     <string name="settings_user_interface">Uterlik</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu wurdt al op de eftergrûn start</string>
     <string name="toast_accessibility_tv_only">Dizze tsjinst is allinnich foar tillefyzjes bedoeld</string>
     <string name="toast_pairing_timeout">Keppelje duorre te lang</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Ljocht of donker</string>
     <string name="dark_theme_off">Altyd ljocht</string>
     <string name="dark_theme_on">Altyd tsjuster</string>
     <string name="follow_system">Systeem folgje</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Alle apps pauzearre</string>
     <string name="log_apps_resumed">Apps ferfette</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Barrens opnimme</string>
-    <string name="settings_activity_log_summary">Starts, stops en tagong foar it ljepblêd Log</string>
+    <string name="settings_activity_log">Log byhâlde</string>
+    <string name="settings_activity_log_summary">Starts, stops en tagong yn it ljepblêd Log</string>
     <string name="activity_log_filter_all">Alles</string>
     <string name="activity_log_filter_service">Tsjinst</string>
     <string name="activity_log_filter_boot">Opstarten</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">De ferburgen ferzje hat syn ûndertekeningskaai nedich om himsels by te wurkjen. Kies it bestân %1$s dat tegearre mei de APK bewarre is.</string>
     <string name="stealth_key_mismatch">Dit bestân is net de ûndertekeningskaai fan dizze app.</string>
     <string name="notification_channel_auth_errors">Autentikaasjeflaters</string>
-    <string name="settings_access_log">Tagongslog</string>
+    <string name="settings_access_log">Systeemtsjinsten per app opnimme</string>
     <string name="settings_access_log_summary">Opnimme hokker systeemtsjinsten elke app fia Tsuyu brûkt, nea de ynhâld. Tik op in app om se te besjen.</string>
     <string name="access_log_title">Resinte tagong</string>
     <string name="access_log_empty">Neat opnommen sûnt de tsjinst start is.</string>

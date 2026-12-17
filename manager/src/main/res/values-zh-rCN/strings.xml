@@ -120,7 +120,7 @@
     <string name="settings_behavior">行为</string>
     <string name="settings_category_start">启动</string>
     <string name="settings_category_on_demand">仅在需要时运行</string>
-    <string name="settings_category_on_demand_summary">搭配使用时，Tsuyu 仅在所选应用需要时运行。</string>
+    <string name="settings_category_on_demand_summary">两者同时开启时，Tsuyu 只在所选应用需要时运行。</string>
     <string name="settings_category_reliability">可靠性</string>
     <string name="settings_category_connection">连接</string>
     <string name="settings_category_access">访问与隐私</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">保留 ADB 授权</string>
     <string name="settings_keep_adb_authorization_summary">Android 会忘记 7 天未连接的已授权电脑和应用。开启后将保留它们。对整台设备生效</string>
     <string name="settings_liveness_probe">检查 Tsuyu 是否响应</string>
-    <string name="settings_liveness_probe_summary">Tsuyu 停止响应时重新启动</string>
+    <string name="settings_liveness_probe_summary">Tsuyu 停止响应时重新启动。屏幕开启时每隔几分钟检查一次</string>
+    <string name="settings_liveness_screen_off">屏幕关闭时也检查</string>
+    <string name="settings_liveness_screen_off_summary">每次检查时短暂唤醒设备</string>
+    <string name="settings_liveness_interval">屏幕关闭时的间隔</string>
+    <string name="liveness_interval_minutes">每 %d 分钟</string>
+    <string name="liveness_interval_custom_title">间隔（分钟）</string>
     <string name="log_unresponsive">Tsuyu 已停止响应</string>
     <string name="settings_idle_stop">没有应用使用 Tsuyu 时停止</string>
     <string name="idle_stop_15m">15 分钟后</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">打开 Tsuyu 以启动</string>
     <string name="home_automation_allow_intents">允许启动和停止 Intent</string>
     <string name="settings_tcp_mode">TCP 模式</string>
-    <string name="settings_tcp_mode_summary">"让 Tsuyu 无需 WLAN 即可重新启动。（设备启动后，Tsuyu 必须至少运行过一次。）"</string>
+    <string name="settings_tcp_mode_summary">"让 Tsuyu 无需 WLAN 即可重新启动。（设备启动后，Tsuyu 必须至少运行过一次。）TCP 模式开启期间，ADB 端口在网络上保持开放。"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 端口会立即关闭。再次开启 TCP 模式需要 WLAN。要继续吗？"</string>
     <string name="settings_tcp_mode_closing_port">正在关闭 TCP 端口…</string>
     <string name="settings_restart_dialog_title">需要重新启动</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">仅当 Tsuyu 在后台运行时才能检测到离开受信任的网络，例如开启 Watchdog 时</string>
     <string name="settings_wireless_off_stops_service">此网络上的无线调试将被关闭。USB 调试已关闭，因此 Tsuyu 将停止。要继续吗？</string>
     <string name="settings_trusted_wifi">仅在受信任的 WLAN 下使用无线调试</string>
-    <string name="settings_trusted_wifi_short">仅限受信任的网络。需要位置信息访问权限</string>
-    <string name="settings_trusted_wifi_summary">自动启动仅在设备连接到受信任的网络时开启无线调试。设备离开该网络后将关闭。Tsuyu 需要始终允许访问位置信息才能读取网络名称</string>
+    <string name="settings_trusted_wifi_short">仅限受信任的网络。离开网络时，只有开启“保持无线调试开启”才会关闭。需要位置信息权限</string>
+    <string name="settings_trusted_wifi_summary">自动启动仅在设备连接到受信任的网络时开启无线调试。如果开启了“保持无线调试开启”，设备离开该网络时也会将其关闭。Tsuyu 需要始终允许访问位置信息才能读取网络名称</string>
     <string name="settings_trusted_networks">受信任的网络</string>
     <string name="settings_trusted_networks_add">添加当前网络</string>
     <string name="settings_trusted_networks_unknown">无法读取网络名称。请连接 WLAN，开启位置信息，并始终允许访问位置信息。</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">打开所选应用时启动</string>
     <string name="settings_start_on_app_summary">打开所选应用之一时，在后台启动 Tsuyu。需要 Watchdog 和使用情况访问权限</string>
     <string name="settings_start_on_app_apps">启动 Tsuyu 的应用</string>
+    <string name="settings_start_on_app_apps_count">已选 %d 个</string>
     <string name="settings_start_on_app_usage_access">Tsuyu 无法自行获得使用情况访问权限。请在系统设置中允许。</string>
     <string name="adb_limited_allow_anyway">仍然允许</string>
     <string name="adb_limited_allow_anyway_note">您仍可以允许该应用。此后它将在没有运行时权限的情况下工作，部分功能可能会失败。</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu 启动后保持无线调试开启。之后同一网络中已配对过的电脑都可以连接 ADB，因此请仅在可信网络中使用</string>
     <string name="settings_auto_disable_usb_debugging">自动关闭 USB 调试</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu 停止时关闭 USB 调试</string>
+    <string name="settings_auto_disable_usb_debugging_summary">手动停止 Tsuyu 时关闭 USB 调试</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">关闭 USB 调试也会关闭 TCP 端口。手动停止后，Tsuyu 将无法在没有 WLAN 的情况下重新启动。</string>
     <string name="settings_language">语言</string>
     <string name="settings_translation_contributors">翻译贡献者</string>
     <string name="settings_user_interface">外观</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu 正在后台启动</string>
     <string name="toast_accessibility_tv_only">此服务仅适用于电视</string>
     <string name="toast_pairing_timeout">配对超时</string>
-    <string name="dark_theme">主题</string>
+    <string name="dark_theme">浅色或深色</string>
     <string name="dark_theme_off">始终为浅色</string>
     <string name="dark_theme_on">始终为深色</string>
     <string name="follow_system">跟随系统</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">已暂停所有应用</string>
     <string name="log_apps_resumed">已恢复应用</string>
     <string name="settings_log">日志</string>
-    <string name="settings_activity_log">记录事件</string>
-    <string name="settings_activity_log_summary">在“日志”标签页中记录启动、停止和访问</string>
+    <string name="settings_activity_log">记录日志</string>
+    <string name="settings_activity_log_summary">在日志标签页中显示启动、停止和访问事件</string>
     <string name="activity_log_filter_all">全部</string>
     <string name="activity_log_filter_service">服务</string>
     <string name="activity_log_filter_boot">开机</string>
@@ -444,7 +451,7 @@
     <string name="stealth_key_needed">隐藏版本需要其签名密钥才能自行更新。请选择与 APK 一起保存的文件 %1$s。</string>
     <string name="stealth_key_mismatch">此文件不是本应用的签名密钥。</string>
     <string name="notification_channel_auth_errors">身份验证错误</string>
-    <string name="settings_access_log">访问日志</string>
+    <string name="settings_access_log">记录每个应用使用的系统服务</string>
     <string name="settings_access_log_summary">记录每个应用通过 Tsuyu 使用了哪些系统服务，绝不记录内容。点按应用即可查看。</string>
     <string name="access_log_title">最近的访问</string>
     <string name="access_log_empty">服务启动以来暂无记录。</string>

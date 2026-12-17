@@ -120,7 +120,7 @@
     <string name="settings_behavior">Comportament</string>
     <string name="settings_category_start">Inici</string>
     <string name="settings_category_on_demand">Executa només quan calgui</string>
-    <string name="settings_category_on_demand_summary">Junts, Tsuyu només s\'executa mentre una aplicació triada el necessita.</string>
+    <string name="settings_category_on_demand_summary">Junts, Tsuyu només funciona mentre una aplicació triada el necessita.</string>
     <string name="settings_category_reliability">Fiabilitat</string>
     <string name="settings_category_connection">Connexió</string>
     <string name="settings_category_access">Accés i privadesa</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Conserva les autoritzacions d\'ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android oblida els ordinadors i les aplicacions autoritzats que no s\'han connectat durant 7 dies. Activa-ho per conservar-los. S\'aplica a tot el dispositiu</string>
     <string name="settings_liveness_probe">Comprova que Tsuyu respon</string>
-    <string name="settings_liveness_probe_summary">Reinicia Tsuyu quan deixi de respondre</string>
+    <string name="settings_liveness_probe_summary">Reinicia Tsuyu quan deixi de respondre. Comprova cada pocs minuts mentre la pantalla està encesa</string>
+    <string name="settings_liveness_screen_off">Comprova també amb la pantalla apagada</string>
+    <string name="settings_liveness_screen_off_summary">Desperta el dispositiu breument per a cada comprovació</string>
+    <string name="settings_liveness_interval">Interval amb la pantalla apagada</string>
+    <string name="liveness_interval_minutes">Cada %d min</string>
+    <string name="liveness_interval_custom_title">Interval en minuts</string>
     <string name="log_unresponsive">Tsuyu ha deixat de respondre</string>
     <string name="settings_idle_stop">Atura quan cap aplicació faci servir Tsuyu</string>
     <string name="idle_stop_15m">Després de 15 minuts</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Obre Tsuyu per iniciar-lo</string>
     <string name="home_automation_allow_intents">Permet els intents d\'inici i aturada</string>
     <string name="settings_tcp_mode">Mode TCP</string>
-    <string name="settings_tcp_mode_summary">"Permet que Tsuyu es reiniciï sense Wi-Fi. (Tsuyu s\'ha d\'haver executat una vegada des que ha arrencat el dispositiu.)"</string>
+    <string name="settings_tcp_mode_summary">"Permet que Tsuyu es reiniciï sense Wi-Fi. (Tsuyu s\'ha d\'haver executat una vegada des que ha arrencat el dispositiu.) El port ADB continua obert a la xarxa mentre el mode TCP està activat."</string>
     <string name="settings_tcp_mode_dialog_close_port">"El port TCP es tanca immediatament. Per tornar a activar el mode TCP cal Wi-Fi. Vols continuar?"</string>
     <string name="settings_tcp_mode_closing_port">S\'està tancant el port TCP…</string>
     <string name="settings_restart_dialog_title">Cal reiniciar</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Sortir d\'una xarxa de confiança només es detecta mentre Tsuyu s\'executa en segon pla, per exemple amb el Watchdog activat</string>
     <string name="settings_wireless_off_stops_service">La depuració sense fil es desactivarà en aquesta xarxa. La depuració per USB està desactivada, de manera que Tsuyu s\'aturarà. Vols continuar?</string>
     <string name="settings_trusted_wifi">Depuració sense fil només a Wi-Fi de confiança</string>
-    <string name="settings_trusted_wifi_short">Només en xarxes de confiança. Cal accés a la ubicació</string>
-    <string name="settings_trusted_wifi_summary">Els inicis automàtics només activen la depuració sense fil mentre el dispositiu està connectat a una xarxa de confiança. Es desactiva quan el dispositiu surt d\'aquesta xarxa. Tsuyu necessita accés a la ubicació en tot moment per llegir el nom de la xarxa</string>
+    <string name="settings_trusted_wifi_short">Només en xarxes de confiança. En sortir-ne, només es desactiva amb \"Mantén activada la depuració sense fil\". Cal accés a la ubicació</string>
+    <string name="settings_trusted_wifi_summary">Els inicis automàtics activen la depuració sense fil només mentre el dispositiu està connectat a una xarxa de confiança. Si \"Mantén activada la depuració sense fil\" està activat, també es desactiva quan el dispositiu surt d\'aquesta xarxa. Tsuyu necessita accés a la ubicació sempre per llegir el nom de la xarxa</string>
     <string name="settings_trusted_networks">Xarxes de confiança</string>
     <string name="settings_trusted_networks_add">Afegeix la xarxa actual</string>
     <string name="settings_trusted_networks_unknown">No es pot llegir el nom de la xarxa. Connecteu-vos a una Wi-Fi, activeu la ubicació i permeteu l\'accés a la ubicació en tot moment.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Inicia en obrir una aplicació triada</string>
     <string name="settings_start_on_app_summary">Inicia Tsuyu en segon pla quan s\'obre una de les aplicacions triades. Necessita el watchdog i l\'accés a l\'ús</string>
     <string name="settings_start_on_app_apps">Aplicacions que inicien Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">%d triades</string>
     <string name="settings_start_on_app_usage_access">Tsuyu no ha pogut concedir-se l\'accés a l\'ús. Permeteu-lo a la configuració del sistema.</string>
     <string name="adb_limited_allow_anyway">Permet igualment</string>
     <string name="adb_limited_allow_anyway_note">Podeu permetre l\'aplicació igualment. Llavors funciona sense el permís d\'execució i algunes funcions poden fallar.</string>
     <string name="settings_keep_wireless_debugging_summary">Deixa activada la depuració sense fil després d\'iniciar Tsuyu. Els ordinadors vinculats prèviament a la mateixa xarxa poden connectar-se a ADB, per això només s\'ha de fer servir en xarxes de confiança</string>
     <string name="settings_auto_disable_usb_debugging">Desactiva automàticament la depuració per USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuració per USB quan Tsuyu s\'aturi</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuració USB quan aturis Tsuyu manualment</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Desactivar la depuració USB també tanca el port TCP. Després d\'aturar Tsuyu manualment, ja no es pot reiniciar sense Wi-Fi.</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_translation_contributors">Col·laboradors de la traducció</string>
     <string name="settings_user_interface">Aspecte</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu ja s\'està iniciant en segon pla</string>
     <string name="toast_accessibility_tv_only">Aquest servei només està pensat per a televisors</string>
     <string name="toast_pairing_timeout">S\'ha esgotat el temps de vinculació</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Clar o fosc</string>
     <string name="dark_theme_off">Sempre clar</string>
     <string name="dark_theme_on">Sempre fosc</string>
     <string name="follow_system">Segueix el sistema</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Totes les aplicacions en pausa</string>
     <string name="log_apps_resumed">Aplicacions represes</string>
     <string name="settings_log">Registre</string>
-    <string name="settings_activity_log">Registra els esdeveniments</string>
-    <string name="settings_activity_log_summary">Inicis, aturades i accessos per a la pestanya Registre</string>
+    <string name="settings_activity_log">Mantén un registre</string>
+    <string name="settings_activity_log_summary">Inicis, aturades i accessos a la pestanya Registre</string>
     <string name="activity_log_filter_all">Tot</string>
     <string name="activity_log_filter_service">Servei</string>
     <string name="activity_log_filter_boot">Arrencada</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">La versió amagada necessita la seva clau de signatura per actualitzar-se. Tria el fitxer %1$s que es va desar juntament amb l\'APK.</string>
     <string name="stealth_key_mismatch">Aquest fitxer no és la clau de signatura d\'aquesta aplicació.</string>
     <string name="notification_channel_auth_errors">Errors d\'autenticació</string>
-    <string name="settings_access_log">Registre d\'accés</string>
+    <string name="settings_access_log">Registra els serveis del sistema per aplicació</string>
     <string name="settings_access_log_summary">Registra quins serveis del sistema utilitza cada aplicació a través de Tsuyu, mai el contingut. Toca una aplicació per veure\'ls.</string>
     <string name="access_log_title">Accés recent</string>
     <string name="access_log_empty">No s\'ha registrat res des que s\'ha iniciat el servei.</string>

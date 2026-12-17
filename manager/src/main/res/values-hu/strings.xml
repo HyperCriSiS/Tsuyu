@@ -120,7 +120,7 @@
     <string name="settings_behavior">Működés</string>
     <string name="settings_category_start">Indítás</string>
     <string name="settings_category_on_demand">Futtatás csak szükség esetén</string>
-    <string name="settings_category_on_demand_summary">Együtt a Tsuyu csak addig fut, amíg egy kiválasztott alkalmazásnak szüksége van rá.</string>
+    <string name="settings_category_on_demand_summary">A kettő együtt csak addig futtatja a Tsuyut, amíg egy kiválasztott alkalmazásnak szüksége van rá.</string>
     <string name="settings_category_reliability">Megbízhatóság</string>
     <string name="settings_category_connection">Kapcsolat</string>
     <string name="settings_category_access">Hozzáférés és adatvédelem</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB-engedélyek megtartása</string>
     <string name="settings_keep_adb_authorization_summary">Az Android elfelejti azokat az engedélyezett számítógépeket és alkalmazásokat, amelyek 7 napig nem csatlakoztak. Kapcsolja be a megtartásukhoz. Az egész eszközre érvényes</string>
     <string name="settings_liveness_probe">Annak ellenőrzése, hogy a Tsuyu válaszol-e</string>
-    <string name="settings_liveness_probe_summary">A Tsuyu újraindítása, ha nem válaszol</string>
+    <string name="settings_liveness_probe_summary">A Tsuyu újraindítása, ha nem válaszol. Néhány percenként ellenőriz, amíg a képernyő be van kapcsolva</string>
+    <string name="settings_liveness_screen_off">Ellenőrzés kikapcsolt képernyőnél is</string>
+    <string name="settings_liveness_screen_off_summary">Minden ellenőrzéshez röviden felébreszti az eszközt</string>
+    <string name="settings_liveness_interval">Időköz kikapcsolt képernyőnél</string>
+    <string name="liveness_interval_minutes">%d percenként</string>
+    <string name="liveness_interval_custom_title">Időköz percben</string>
     <string name="log_unresponsive">A Tsuyu nem válaszol</string>
     <string name="settings_idle_stop">Leállítás, ha egy alkalmazás sem használja a Tsuyut</string>
     <string name="idle_stop_15m">15 perc után</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Az indításhoz nyissa meg a Tsuyu alkalmazást</string>
     <string name="home_automation_allow_intents">Indító és leállító intentek engedélyezése</string>
     <string name="settings_tcp_mode">TCP-mód</string>
-    <string name="settings_tcp_mode_summary">"Lehetővé teszi a Tsuyu újraindítását Wi-Fi nélkül. (A Tsuyu-nak az eszköz indítása óta egyszer futnia kellett.)"</string>
+    <string name="settings_tcp_mode_summary">"Lehetővé teszi a Tsuyu újraindítását Wi-Fi nélkül. (A Tsuyu-nak az eszköz indítása óta egyszer futnia kellett.) Amíg a TCP mód be van kapcsolva, az ADB-port nyitva marad a hálózaton."</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP-port azonnal lezárul. A TCP-mód újbóli bekapcsolásához Wi-Fi kell. Folytatja?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-port lezárása…</string>
     <string name="settings_restart_dialog_title">Újraindítás szükséges</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">A megbízható hálózat elhagyását csak akkor észleli, amikor a Tsuyu a háttérben fut, például bekapcsolt Watchdog mellett</string>
     <string name="settings_wireless_off_stops_service">A vezeték nélküli hibakeresés ki lesz kapcsolva ezen a hálózaton. Az USB-hibakeresés ki van kapcsolva, ezért a Tsuyu leáll. Folytatja?</string>
     <string name="settings_trusted_wifi">Vezeték nélküli hibakeresés csak megbízható Wi-Fi-n</string>
-    <string name="settings_trusted_wifi_short">Csak megbízható hálózatokon. Helyhozzáférés szükséges</string>
-    <string name="settings_trusted_wifi_summary">Az automatikus indítások csak akkor kapcsolják be a vezeték nélküli hibakeresést, amíg az eszköz megbízható hálózathoz csatlakozik. Kikapcsol, amikor az eszköz elhagyja a hálózatot. A Tsuyunak folyamatosan szüksége van a helyhozzáférésre a hálózat nevének olvasásához</string>
+    <string name="settings_trusted_wifi_short">Csak megbízható hálózatokon. Elhagyáskor csak bekapcsolt „Vezeték nélküli hibakeresés bekapcsolva tartása” esetén kapcsol ki. Helyhozzáférés szükséges</string>
+    <string name="settings_trusted_wifi_summary">Az automatikus indítások csak addig kapcsolják be a vezeték nélküli hibakeresést, amíg az eszköz megbízható hálózathoz kapcsolódik. Ha a „Vezeték nélküli hibakeresés bekapcsolva tartása” be van kapcsolva, akkor a hálózat elhagyásakor is kikapcsol. A Tsuyunak állandó helyhozzáférés kell a hálózat nevének olvasásához</string>
     <string name="settings_trusted_networks">Megbízható hálózatok</string>
     <string name="settings_trusted_networks_add">Jelenlegi hálózat hozzáadása</string>
     <string name="settings_trusted_networks_unknown">A hálózat neve nem olvasható. Csatlakozzon Wi-Fi-hez, kapcsolja be a helymeghatározást, és engedélyezze a helyhozzáférést mindig.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Indítás kiválasztott alkalmazás megnyitásakor</string>
     <string name="settings_start_on_app_summary">Háttérben elindítja a Tsuyut, ha megnyílik valamelyik kiválasztott alkalmazás. Szükség van a watchdogra és a használati adatokhoz való hozzáférésre</string>
     <string name="settings_start_on_app_apps">A Tsuyut indító alkalmazások</string>
+    <string name="settings_start_on_app_apps_count">%d kiválasztva</string>
     <string name="settings_start_on_app_usage_access">A Tsuyu nem tudott magának használati adatokhoz való hozzáférést adni. Engedélyezze a rendszerbeállításokban.</string>
     <string name="adb_limited_allow_anyway">Engedélyezés mégis</string>
     <string name="adb_limited_allow_anyway_note">Az alkalmazást mégis engedélyezheti. Ekkor a futásidejű engedély nélkül működik, és egyes funkciói meghibásodhatnak.</string>
     <string name="settings_keep_wireless_debugging_summary">A vezeték nélküli hibakeresés a Tsuyu indítása után is bekapcsolva marad. Az ugyanazon a hálózaton lévő, korábban párosított számítógépek ekkor csatlakozhatnak az ADB-hez, ezért csak megbízható hálózaton használja</string>
     <string name="settings_auto_disable_usb_debugging">USB-hibakeresés automatikus kikapcsolása</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Az USB-hibakeresés kikapcsolása, amikor a Tsuyu leáll</string>
+    <string name="settings_auto_disable_usb_debugging_summary">USB-hibakeresés kikapcsolása, ha kézzel állítod le a Tsuyut</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Az USB-hibakeresés kikapcsolása a TCP-portot is bezárja. Kézi leállítás után a Tsuyu már nem tud Wi-Fi nélkül újraindulni.</string>
     <string name="settings_language">Nyelv</string>
     <string name="settings_translation_contributors">A fordítás közreműködői</string>
     <string name="settings_user_interface">Megjelenés</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">A Tsuyu már indul a háttérben</string>
     <string name="toast_accessibility_tv_only">Ez a szolgáltatás csak tévékhez készült</string>
     <string name="toast_pairing_timeout">A párosítás időtúllépés miatt megszakadt</string>
-    <string name="dark_theme">Téma</string>
+    <string name="dark_theme">Világos vagy sötét</string>
     <string name="dark_theme_off">Mindig világos</string>
     <string name="dark_theme_on">Mindig sötét</string>
     <string name="follow_system">Rendszerbeállítás követése</string>
@@ -398,7 +405,7 @@
     <string name="log_apps_paused">Minden alkalmazás szüneteltetve</string>
     <string name="log_apps_resumed">Alkalmazások folytatva</string>
     <string name="settings_log">Napló</string>
-    <string name="settings_activity_log">Események rögzítése</string>
+    <string name="settings_activity_log">Napló vezetése</string>
     <string name="settings_activity_log_summary">Indítások, leállítások és hozzáférések a Napló lapon</string>
     <string name="activity_log_filter_all">Mind</string>
     <string name="activity_log_filter_service">Szolgáltatás</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Az elrejtett verziónak szüksége van az aláírókulcsára, hogy frissíthesse magát. Válassza ki az APK-val együtt mentett %1$s fájlt.</string>
     <string name="stealth_key_mismatch">Ez a fájl nem ennek az alkalmazásnak az aláírókulcsa.</string>
     <string name="notification_channel_auth_errors">Hitelesítési hibák</string>
-    <string name="settings_access_log">Hozzáférési napló</string>
+    <string name="settings_access_log">Rendszerszolgáltatások rögzítése alkalmazásonként</string>
     <string name="settings_access_log_summary">Rögzíti, hogy az egyes alkalmazások mely rendszerszolgáltatásokat használják a Tsuyu-n keresztül, a tartalmat soha. Koppintson egy alkalmazásra a megtekintéshez.</string>
     <string name="access_log_title">Legutóbbi hozzáférések</string>
     <string name="access_log_empty">A szolgáltatás indulása óta nincs rögzített hozzáférés.</string>

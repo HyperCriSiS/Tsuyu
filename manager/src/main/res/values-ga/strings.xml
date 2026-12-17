@@ -120,7 +120,7 @@
     <string name="settings_behavior">Iompar</string>
     <string name="settings_category_start">Tosú</string>
     <string name="settings_category_on_demand">Rith nuair is gá amháin</string>
-    <string name="settings_category_on_demand_summary">Le chéile, ní ritheann Tsuyu ach fad is a theastaíonn sé ó aip roghnaithe.</string>
+    <string name="settings_category_on_demand_summary">Le chéile, ní ritheann Tsuyu ach fad a theastaíonn sé ó aip roghnaithe.</string>
     <string name="settings_category_reliability">Iontaofacht</string>
     <string name="settings_category_connection">Ceangal</string>
     <string name="settings_category_access">Rochtain agus príobháideachas</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Coinnigh údaruithe ADB</string>
     <string name="settings_keep_adb_authorization_summary">Déanann Android dearmad ar ríomhairí agus aipeanna údaraithe nár cheangail le 7 lá. Cas air chun iad a choinneáil. Baineann sé leis an ngléas ar fad</string>
     <string name="settings_liveness_probe">Seiceáil go bhfuil Tsuyu ag freagairt</string>
-    <string name="settings_liveness_probe_summary">Atosaigh Tsuyu nuair a stopann sé de bheith ag freagairt</string>
+    <string name="settings_liveness_probe_summary">Atosaigh Tsuyu nuair a stopann sé de bheith ag freagairt. Seiceálann sé gach cúpla nóiméad fad atá an scáileán air</string>
+    <string name="settings_liveness_screen_off">Seiceáil freisin nuair atá an scáileán múchta</string>
+    <string name="settings_liveness_screen_off_summary">Dúisíonn sé an gléas go gairid do gach seiceáil</string>
+    <string name="settings_liveness_interval">Eatramh nuair atá an scáileán múchta</string>
+    <string name="liveness_interval_minutes">Gach %d nóim.</string>
+    <string name="liveness_interval_custom_title">Eatramh i nóiméid</string>
     <string name="log_unresponsive">Stop Tsuyu de bheith ag freagairt</string>
     <string name="settings_idle_stop">Stop nuair nach bhfuil aon aip ag úsáid Tsuyu</string>
     <string name="idle_stop_15m">Tar éis 15 nóiméad</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Oscail Tsuyu chun é a thosú</string>
     <string name="home_automation_allow_intents">Ceadaigh intinní tosaithe agus stoptha</string>
     <string name="settings_tcp_mode">Mód TCP</string>
-    <string name="settings_tcp_mode_summary">"Ligeann sé do Tsuyu atosú gan Wi-Fi. (Caithfidh Tsuyu a bheith ag rith uair amháin ó thosaigh an gléas.)"</string>
+    <string name="settings_tcp_mode_summary">"Ligeann sé do Tsuyu atosú gan Wi-Fi. (Caithfidh Tsuyu a bheith ag rith uair amháin ó thosaigh an gléas.) Fanann an port ADB oscailte ar an líonra fad atá mód TCP air."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Dúntar an port TCP láithreach. Teastaíonn Wi-Fi chun mód TCP a chasadh air arís. Lean ar aghaidh?"</string>
     <string name="settings_tcp_mode_closing_port">Ag dúnadh phort TCP…</string>
     <string name="settings_restart_dialog_title">Atosú de dhíth</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Ní thugtar faoi deara go bhfuil líonra iontaofa fágtha ach amháin nuair a bhíonn Tsuyu ag rith sa chúlra, mar shampla le Watchdog ar siúl</string>
     <string name="settings_wireless_off_stops_service">Casfar dífhabhtú gan sreang as ar an líonra seo. Tá dífhabhtú USB as, mar sin stopfaidh Tsuyu. Lean ar aghaidh?</string>
     <string name="settings_trusted_wifi">Dífhabhtú gan sreang ar Wi-Fi iontaofa amháin</string>
-    <string name="settings_trusted_wifi_short">Ar líonraí iontaofa amháin. Teastaíonn rochtain ar shuíomh</string>
-    <string name="settings_trusted_wifi_summary">Ní chuireann tosaithe uathoibríocha dífhabhtú gan sreang air ach amháin cé go bhfuil an gléas ceangailte le líonra iontaofa. Cuirtear as é nuair a fhágann an gléas an líonra sin. Teastaíonn rochtain ar shuíomh ó Tsuyu i gcónaí chun ainm an líonra a léamh</string>
+    <string name="settings_trusted_wifi_short">Ar líonraí iontaofa amháin. Ní mhúchtar é ag fágáil ceann acu ach le \"Coinnigh dífhabhtú gan sreang air\" air. Teastaíonn rochtain ar shuíomh</string>
+    <string name="settings_trusted_wifi_summary">Ní chuireann tosuithe uathoibríocha dífhabhtú gan sreang air ach fad atá an gléas ceangailte le líonra iontaofa. Má tá \"Coinnigh dífhabhtú gan sreang air\" air, múchtar é freisin nuair a fhágann an gléas an líonra sin. Teastaíonn rochtain ar shuíomh i gcónaí ó Tsuyu chun ainm an líonra a léamh</string>
     <string name="settings_trusted_networks">Líonraí iontaofa</string>
     <string name="settings_trusted_networks_add">Cuir an líonra reatha leis</string>
     <string name="settings_trusted_networks_unknown">Ní féidir ainm an líonra a léamh. Ceangail le Wi-Fi, cuir suíomh air agus lig rochtain ar shuíomh i gcónaí.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Tosaigh nuair a osclaítear aip roghnaithe</string>
     <string name="settings_start_on_app_summary">Tosaíonn Tsuyu sa chúlra nuair a osclaítear ceann de na haipeanna roghnaithe. Teastaíonn an watchdog agus rochtain úsáide</string>
     <string name="settings_start_on_app_apps">Aipeanna a thosaíonn Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">%d roghnaithe</string>
     <string name="settings_start_on_app_usage_access">Níorbh fhéidir le Tsuyu rochtain úsáide a thabhairt dó féin. Lig é i socruithe an chórais.</string>
     <string name="adb_limited_allow_anyway">Lig ar aon nós</string>
     <string name="adb_limited_allow_anyway_note">Is féidir leat an aip a ligean ar aon nós. Oibríonn sí ansin gan cead an ama rite, agus d\'fhéadfadh roinnt dá feidhmeanna teipeadh.</string>
     <string name="settings_keep_wireless_debugging_summary">Fág dífhabhtú gan sreang air tar éis do Tsuyu tosú. Is féidir le ríomhairí a péireáladh roimhe seo ar an líonra céanna ceangal le ADB ansin, mar sin ná húsáid é seo ach ar líonraí iontaofa</string>
     <string name="settings_auto_disable_usb_debugging">Cas as dífhabhtú USB go huathoibríoch</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Cas as dífhabhtú USB nuair a stopann Tsuyu</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Múch dífhabhtú USB nuair a stopann tú Tsuyu de láimh</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Dúnann múchadh dífhabhtaithe USB an port TCP freisin. Tar éis duit Tsuyu a stopadh de láimh, ní féidir leis atosú gan Wi-Fi a thuilleadh.</string>
     <string name="settings_language">Teanga</string>
     <string name="settings_translation_contributors">Rannpháirtithe an aistriúcháin</string>
     <string name="settings_user_interface">Cuma</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tá Tsuyu ag tosú cheana sa chúlra</string>
     <string name="toast_accessibility_tv_only">Tá an tseirbhís seo ceaptha do theilifíseáin amháin</string>
     <string name="toast_pairing_timeout">Chuaigh an phéireáil in éag</string>
-    <string name="dark_theme">Téama</string>
+    <string name="dark_theme">Geal nó dorcha</string>
     <string name="dark_theme_off">Éadrom i gcónaí</string>
     <string name="dark_theme_on">Dorcha i gcónaí</string>
     <string name="follow_system">Lean an córas</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Gach aip ar sos</string>
     <string name="log_apps_resumed">Aipeanna atosaithe</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Taifead imeachtaí</string>
-    <string name="settings_activity_log_summary">Tosuithe, stopanna agus rochtain don chluaisín Log</string>
+    <string name="settings_activity_log">Coinnigh logáil</string>
+    <string name="settings_activity_log_summary">Tosuithe, stopanna agus rochtain sa chluaisín Log</string>
     <string name="activity_log_filter_all">Gach</string>
     <string name="activity_log_filter_service">Seirbhís</string>
     <string name="activity_log_filter_boot">Tosú</string>
@@ -448,7 +455,7 @@
     <string name="stealth_key_needed">Teastaíonn a eochair shínithe ón leagan i bhfolach chun é féin a nuashonrú. Roghnaigh an comhad %1$s a sábháladh in éineacht leis an APK.</string>
     <string name="stealth_key_mismatch">Ní hé an comhad seo eochair shínithe na haipe seo.</string>
     <string name="notification_channel_auth_errors">Earráidí fíordheimhnithe</string>
-    <string name="settings_access_log">Log rochtana</string>
+    <string name="settings_access_log">Taifead seirbhísí córais in aghaidh na haipe</string>
     <string name="settings_access_log_summary">Taifead na seirbhísí córais a úsáideann gach aip trí Tsuyu, ach ní an t-ábhar riamh. Tapáil aip chun iad a fheiceáil.</string>
     <string name="access_log_title">Rochtain le déanaí</string>
     <string name="access_log_empty">Níor taifeadadh aon rud ó thosaigh an tseirbhís.</string>

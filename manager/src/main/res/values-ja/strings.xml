@@ -120,7 +120,7 @@
     <string name="settings_behavior">動作</string>
     <string name="settings_category_start">開始</string>
     <string name="settings_category_on_demand">必要なときだけ実行</string>
-    <string name="settings_category_on_demand_summary">組み合わせると、選択したアプリが必要とする間だけ Tsuyu が動作します。</string>
+    <string name="settings_category_on_demand_summary">両方をオンにすると、選んだアプリが必要とする間だけ Tsuyu が動作します。</string>
     <string name="settings_category_reliability">信頼性</string>
     <string name="settings_category_connection">接続</string>
     <string name="settings_category_access">アクセスとプライバシー</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB の認証を保持する</string>
     <string name="settings_keep_adb_authorization_summary">Android は 7 日間接続のない認証済みのパソコンやアプリを忘れます。オンにすると保持されます。デバイス全体に適用されます</string>
     <string name="settings_liveness_probe">Tsuyu の応答を確認</string>
-    <string name="settings_liveness_probe_summary">Tsuyu が応答しなくなったとき、再起動します</string>
+    <string name="settings_liveness_probe_summary">Tsuyu が応答しなくなったとき、再起動します。画面がオンの間、数分ごとに確認します</string>
+    <string name="settings_liveness_screen_off">画面がオフのときも確認</string>
+    <string name="settings_liveness_screen_off_summary">確認のたびにデバイスを短時間起こします</string>
+    <string name="settings_liveness_interval">画面オフ時の間隔</string>
+    <string name="liveness_interval_minutes">%d 分ごと</string>
+    <string name="liveness_interval_custom_title">間隔（分）</string>
     <string name="log_unresponsive">Tsuyu が応答しなくなりました</string>
     <string name="settings_idle_stop">Tsuyu を使用するアプリがないときに停止</string>
     <string name="idle_stop_15m">15 分後</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Tsuyu を開いて起動してください</string>
     <string name="home_automation_allow_intents">起動・停止のインテントを許可</string>
     <string name="settings_tcp_mode">TCP モード</string>
-    <string name="settings_tcp_mode_summary">"Wi-Fi なしで Tsuyu を再起動できるようにします。(デバイスの起動後に、Tsuyu を一度実行しておく必要があります。)"</string>
+    <string name="settings_tcp_mode_summary">"Wi-Fi なしで Tsuyu を再起動できるようにします。(デバイスの起動後に、Tsuyu を一度実行しておく必要があります。)TCP モードがオンの間、ADB ポートはネットワーク上で開いたままです。"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP ポートはすぐに閉じられます。TCP モードをもう一度オンにするには Wi-Fi が必要です。続行しますか？"</string>
     <string name="settings_tcp_mode_closing_port">TCP ポートを閉じています…</string>
     <string name="settings_restart_dialog_title">再起動が必要です</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">信頼できるネットワークからの離脱は、Tsuyu がバックグラウンドで動作している間のみ検出されます。たとえば Watchdog をオンにしている場合です</string>
     <string name="settings_wireless_off_stops_service">このネットワークではワイヤレス デバッグがオフになります。USB デバッグがオフのため、Tsuyu は停止します。続行しますか？</string>
     <string name="settings_trusted_wifi">信頼できる Wi-Fi でのみワイヤレス デバッグ</string>
-    <string name="settings_trusted_wifi_short">信頼できるネットワークのみ。位置情報へのアクセスが必要です</string>
-    <string name="settings_trusted_wifi_summary">自動起動では、デバイスが信頼できるネットワークに接続されている間だけワイヤレス デバッグをオンにします。デバイスがそのネットワークから離れるとオフになります。ネットワーク名を読み取るため、Tsuyu には常に位置情報へのアクセスが必要です</string>
+    <string name="settings_trusted_wifi_short">信頼できるネットワークのみ。離れたときにオフになるのは「ワイヤレス デバッグをオンのままにする」がオンの場合のみ。位置情報へのアクセスが必要</string>
+    <string name="settings_trusted_wifi_summary">自動起動では、デバイスが信頼できるネットワークに接続している間だけワイヤレス デバッグをオンにします。「ワイヤレス デバッグをオンのままにする」がオンの場合は、そのネットワークを離れたときにもオフにします。ネットワーク名を読み取るため、Tsuyu には常に位置情報へのアクセスが必要です</string>
     <string name="settings_trusted_networks">信頼できるネットワーク</string>
     <string name="settings_trusted_networks_add">現在のネットワークを追加</string>
     <string name="settings_trusted_networks_unknown">ネットワーク名を読み取れません。Wi-Fi に接続し、位置情報をオンにして、位置情報へのアクセスを常に許可してください。</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">選択したアプリの起動時に開始</string>
     <string name="settings_start_on_app_summary">選択したアプリのいずれかが開かれたときに、Tsuyu をバックグラウンドで開始します。Watchdog と使用状況へのアクセスが必要です</string>
     <string name="settings_start_on_app_apps">Tsuyu を開始するアプリ</string>
+    <string name="settings_start_on_app_apps_count">%d 個を選択中</string>
     <string name="settings_start_on_app_usage_access">Tsuyu は自身に使用状況へのアクセスを付与できませんでした。システム設定で許可してください。</string>
     <string name="adb_limited_allow_anyway">それでも許可</string>
     <string name="adb_limited_allow_anyway_note">このアプリをそれでも許可できます。その場合、ランタイム権限なしで動作し、一部の機能が失敗する可能性があります。</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu の起動後も、ワイヤレス デバッグをオンのままにします。同じネットワーク上の以前ペア設定したパソコンが ADB に接続できるようになるため、信頼できるネットワークでのみ使用してください</string>
     <string name="settings_auto_disable_usb_debugging">USB デバッグを自動的にオフにする</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu の停止時に USB デバッグをオフにします</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu を手動で停止したときに USB デバッグをオフにします</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB デバッグをオフにすると TCP ポートも閉じます。手動で停止した後は、Wi-Fi なしで Tsuyu を再起動できなくなります。</string>
     <string name="settings_language">言語</string>
     <string name="settings_translation_contributors">翻訳協力者</string>
     <string name="settings_user_interface">表示</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu はすでにバックグラウンドで起動中です</string>
     <string name="toast_accessibility_tv_only">このサービスはテレビ専用です</string>
     <string name="toast_pairing_timeout">ペア設定がタイムアウトしました</string>
-    <string name="dark_theme">テーマ</string>
+    <string name="dark_theme">ライトまたはダーク</string>
     <string name="dark_theme_off">常にライト</string>
     <string name="dark_theme_on">常にダーク</string>
     <string name="follow_system">システムに合わせる</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">すべてのアプリを一時停止しました</string>
     <string name="log_apps_resumed">アプリを再開しました</string>
     <string name="settings_log">ログ</string>
-    <string name="settings_activity_log">イベントを記録</string>
-    <string name="settings_activity_log_summary">開始、停止、アクセスを「ログ」タブに記録します</string>
+    <string name="settings_activity_log">ログを記録</string>
+    <string name="settings_activity_log_summary">ログ タブに起動、停止、アクセスを表示します</string>
     <string name="activity_log_filter_all">すべて</string>
     <string name="activity_log_filter_service">サービス</string>
     <string name="activity_log_filter_boot">起動</string>
@@ -444,7 +451,7 @@
     <string name="stealth_key_needed">隠したバージョンが自身を更新するには署名鍵が必要です。APK と一緒に保存されたファイル %1$s を選択してください。</string>
     <string name="stealth_key_mismatch">このファイルはこのアプリの署名鍵ではありません。</string>
     <string name="notification_channel_auth_errors">認証エラー</string>
-    <string name="settings_access_log">アクセスログ</string>
+    <string name="settings_access_log">アプリごとのシステム サービスを記録</string>
     <string name="settings_access_log_summary">各アプリが Tsuyu 経由で使用したシステムサービスを記録します。内容は記録しません。アプリをタップすると表示されます。</string>
     <string name="access_log_title">最近のアクセス</string>
     <string name="access_log_empty">サービスの開始以降、記録はありません。</string>

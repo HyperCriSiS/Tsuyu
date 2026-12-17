@@ -120,7 +120,7 @@
     <string name="settings_behavior">ప్రవర్తన</string>
     <string name="settings_category_start">ప్రారంభం</string>
     <string name="settings_category_on_demand">అవసరమైనప్పుడు మాత్రమే అమలు చేయి</string>
-    <string name="settings_category_on_demand_summary">కలిపి, ఎంచుకున్న యాప్‌కు అవసరమైనంత వరకే Tsuyu నడుస్తుంది.</string>
+    <string name="settings_category_on_demand_summary">రెండూ కలిసి, ఎంచుకున్న యాప్‌కు అవసరమైనంత వరకే Tsuyu రన్ అవుతుంది.</string>
     <string name="settings_category_reliability">విశ్వసనీయత</string>
     <string name="settings_category_connection">కనెక్షన్</string>
     <string name="settings_category_access">యాక్సెస్ మరియు గోప్యత</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB అధికారాలను ఉంచండి</string>
     <string name="settings_keep_adb_authorization_summary">7 రోజులు కనెక్ట్ కాని అధీకృత కంప్యూటర్‌లు, యాప్‌లను Android మర్చిపోతుంది. వాటిని ఉంచడానికి ఆన్ చేయండి. మొత్తం పరికరానికి వర్తిస్తుంది</string>
     <string name="settings_liveness_probe">Tsuyu స్పందిస్తోందో లేదో తనిఖీ చేయి</string>
-    <string name="settings_liveness_probe_summary">Tsuyu స్పందించడం ఆపినప్పుడు మళ్లీ ప్రారంభించు</string>
+    <string name="settings_liveness_probe_summary">Tsuyu స్పందించడం ఆపినప్పుడు మళ్లీ ప్రారంభించు. స్క్రీన్ ఆన్‌లో ఉన్నప్పుడు కొన్ని నిమిషాలకు ఒకసారి తనిఖీ చేస్తుంది</string>
+    <string name="settings_liveness_screen_off">స్క్రీన్ ఆఫ్‌లో ఉన్నప్పుడు కూడా తనిఖీ చేయి</string>
+    <string name="settings_liveness_screen_off_summary">ప్రతి తనిఖీకి పరికరాన్ని కొద్దిసేపు మేల్కొలుపుతుంది</string>
+    <string name="settings_liveness_interval">స్క్రీన్ ఆఫ్‌లో ఉన్నప్పుడు విరామం</string>
+    <string name="liveness_interval_minutes">ప్రతి %d నిమి.</string>
+    <string name="liveness_interval_custom_title">నిమిషాల్లో విరామం</string>
     <string name="log_unresponsive">Tsuyu స్పందించడం ఆపింది</string>
     <string name="settings_idle_stop">ఏ యాప్ Tsuyu ను ఉపయోగించనప్పుడు ఆపు</string>
     <string name="idle_stop_15m">15 నిమిషాల తర్వాత</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">ప్రారంభించడానికి Tsuyuను తెరవండి</string>
     <string name="home_automation_allow_intents">ప్రారంభించే, ఆపే intentలను అనుమతించు</string>
     <string name="settings_tcp_mode">TCP మోడ్</string>
-    <string name="settings_tcp_mode_summary">"Wi-Fi లేకుండా Tsuyu మళ్లీ ప్రారంభం కావడానికి వీలు కల్పిస్తుంది. (పరికరం ప్రారంభమైనప్పటి నుండి Tsuyu ఒకసారి రన్ అయి ఉండాలి.)"</string>
+    <string name="settings_tcp_mode_summary">"Wi-Fi లేకుండా Tsuyu మళ్లీ ప్రారంభం కావడానికి వీలు కల్పిస్తుంది. (పరికరం ప్రారంభమైనప్పటి నుండి Tsuyu ఒకసారి రన్ అయి ఉండాలి.) TCP మోడ్ ఆన్‌లో ఉన్నంత వరకు ADB పోర్ట్ నెట్‌వర్క్‌లో తెరిచి ఉంటుంది."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP పోర్ట్ వెంటనే మూసివేయబడుతుంది. TCP మోడ్‌ను మళ్లీ ఆన్ చేయడానికి Wi-Fi అవసరం. కొనసాగించాలా?"</string>
     <string name="settings_tcp_mode_closing_port">TCP పోర్ట్‌ను మూసివేస్తోంది…</string>
     <string name="settings_restart_dialog_title">మళ్లీ ప్రారంభించడం అవసరం</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">విశ్వసనీయ నెట్‌వర్క్‌ను వదిలి వెళ్లడం Tsuyu నేపథ్యంలో నడుస్తున్నప్పుడు మాత్రమే గుర్తించబడుతుంది, ఉదాహరణకు Watchdog ఆన్‌లో ఉన్నప్పుడు</string>
     <string name="settings_wireless_off_stops_service">ఈ నెట్‌వర్క్‌లో వైర్‌లెస్ డీబగ్గింగ్ ఆఫ్ చేయబడుతుంది. USB డీబగ్గింగ్ ఆఫ్‌లో ఉంది, కాబట్టి Tsuyu ఆగిపోతుంది. కొనసాగించాలా?</string>
     <string name="settings_trusted_wifi">విశ్వసనీయ Wi-Fiలో మాత్రమే వైర్‌లెస్ డీబగ్గింగ్</string>
-    <string name="settings_trusted_wifi_short">విశ్వసనీయ నెట్‌వర్క్‌లలో మాత్రమే. లొకేషన్ యాక్సెస్ అవసరం</string>
-    <string name="settings_trusted_wifi_summary">ఆటోమేటిక్ ప్రారంభాలు పరికరం విశ్వసనీయ నెట్‌వర్క్‌కు కనెక్ట్ అయి ఉన్నప్పుడు మాత్రమే వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్ చేస్తాయి. పరికరం ఆ నెట్‌వర్క్‌ను వదిలినప్పుడు అది ఆఫ్ అవుతుంది. నెట్‌వర్క్ పేరును చదవడానికి Tsuyuకు ఎల్లప్పుడూ లొకేషన్ యాక్సెస్ అవసరం</string>
+    <string name="settings_trusted_wifi_short">విశ్వసనీయ నెట్‌వర్క్‌లలో మాత్రమే. నెట్‌వర్క్‌ను వదిలినప్పుడు \"వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్‌లో ఉంచు\" ఆన్‌లో ఉంటేనే ఆఫ్ అవుతుంది. లొకేషన్ యాక్సెస్ అవసరం</string>
+    <string name="settings_trusted_wifi_summary">ఆటోమేటిక్ ప్రారంభాలు పరికరం విశ్వసనీయ నెట్‌వర్క్‌కు కనెక్ట్ అయి ఉన్నప్పుడు మాత్రమే వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్ చేస్తాయి. \"వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్‌లో ఉంచు\" ఆన్‌లో ఉంటే, పరికరం ఆ నెట్‌వర్క్‌ను వదిలినప్పుడు అది కూడా ఆఫ్ అవుతుంది. నెట్‌వర్క్ పేరు చదవడానికి Tsuyuకు ఎల్లప్పుడూ లొకేషన్ యాక్సెస్ అవసరం</string>
     <string name="settings_trusted_networks">విశ్వసనీయ నెట్‌వర్క్‌లు</string>
     <string name="settings_trusted_networks_add">ప్రస్తుత నెట్‌వర్క్‌ను జోడించు</string>
     <string name="settings_trusted_networks_unknown">నెట్‌వర్క్ పేరును చదవలేకపోయింది. Wi-Fiకి కనెక్ట్ అవ్వండి, లొకేషన్‌ను ఆన్ చేసి, లొకేషన్ యాక్సెస్‌ను ఎల్లప్పుడూ అనుమతించండి.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">ఎంచుకున్న యాప్ తెరిచినప్పుడు ప్రారంభించు</string>
     <string name="settings_start_on_app_summary">ఎంచుకున్న యాప్‌లలో ఒకటి తెరిచినప్పుడు Tsuyuను బ్యాక్‌గ్రౌండ్‌లో ప్రారంభిస్తుంది. Watchdog మరియు వినియోగ యాక్సెస్ అవసరం</string>
     <string name="settings_start_on_app_apps">Tsuyuను ప్రారంభించే యాప్‌లు</string>
+    <string name="settings_start_on_app_apps_count">%d ఎంచుకున్నవి</string>
     <string name="settings_start_on_app_usage_access">Tsuyu తనకు తానుగా వినియోగ యాక్సెస్ ఇచ్చుకోలేకపోయింది. సిస్టమ్ సెట్టింగ్‌లలో దాన్ని అనుమతించండి.</string>
     <string name="adb_limited_allow_anyway">ఏమైనా అనుమతించు</string>
     <string name="adb_limited_allow_anyway_note">మీరు యాప్‌ను ఏమైనా అనుమతించవచ్చు. అప్పుడు అది రన్‌టైమ్ అనుమతి లేకుండా పనిచేస్తుంది, మరియు దాని కొన్ని ఫంక్షన్‌లు విఫలం కావచ్చు.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu ప్రారంభమైన తర్వాత వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్‌లోనే ఉంచుతుంది. అదే నెట్‌వర్క్‌లో ఇంతకు ముందు జత చేసిన కంప్యూటర్‌లు అప్పుడు ADBకి కనెక్ట్ కాగలవు, కాబట్టి విశ్వసనీయ నెట్‌వర్క్‌లలో మాత్రమే దీన్ని ఉపయోగించండి</string>
     <string name="settings_auto_disable_usb_debugging">USB డీబగ్గింగ్‌ను ఆటోమేటిక్‌గా ఆఫ్ చేయి</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu ఆగినప్పుడు USB డీబగ్గింగ్‌ను ఆఫ్ చేయి</string>
+    <string name="settings_auto_disable_usb_debugging_summary">మీరు Tsuyuను చేతితో ఆపినప్పుడు USB డీబగ్గింగ్‌ను ఆఫ్ చేయి</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB డీబగ్గింగ్‌ను ఆఫ్ చేస్తే TCP పోర్ట్ కూడా మూసుకుపోతుంది. చేతితో ఆపిన తర్వాత Tsuyu ఇక Wi-Fi లేకుండా మళ్లీ ప్రారంభం కాలేదు.</string>
     <string name="settings_language">భాష</string>
     <string name="settings_translation_contributors">అనువాద సహకారులు</string>
     <string name="settings_user_interface">రూపం</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu ఇప్పటికే బ్యాక్‌గ్రౌండ్‌లో ప్రారంభమవుతోంది</string>
     <string name="toast_accessibility_tv_only">ఈ సేవ టీవీల కోసం మాత్రమే</string>
     <string name="toast_pairing_timeout">జత చేయడం సమయం ముగిసింది</string>
-    <string name="dark_theme">థీమ్</string>
+    <string name="dark_theme">లైట్ లేదా డార్క్</string>
     <string name="dark_theme_off">ఎల్లప్పుడూ లైట్</string>
     <string name="dark_theme_on">ఎల్లప్పుడూ డార్క్</string>
     <string name="follow_system">సిస్టమ్‌ను అనుసరించు</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">అన్ని యాప్‌లు పాజ్ చేయబడ్డాయి</string>
     <string name="log_apps_resumed">యాప్‌లు కొనసాగించబడ్డాయి</string>
     <string name="settings_log">లాగ్</string>
-    <string name="settings_activity_log">ఈవెంట్‌లను రికార్డ్ చేయి</string>
-    <string name="settings_activity_log_summary">లాగ్ ట్యాబ్ కోసం ప్రారంభాలు, ఆపడాలు, యాక్సెస్</string>
+    <string name="settings_activity_log">లాగ్ ఉంచు</string>
+    <string name="settings_activity_log_summary">లాగ్ ట్యాబ్‌లో ప్రారంభాలు, ఆపివేతలు, యాక్సెస్ ఈవెంట్‌లు</string>
     <string name="activity_log_filter_all">అన్నీ</string>
     <string name="activity_log_filter_service">సేవ</string>
     <string name="activity_log_filter_boot">బూట్</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">దాచిన వెర్షన్ తనను తాను అప్‌డేట్ చేసుకోవడానికి దాని సైనింగ్ కీ అవసరం. APKతో పాటు సేవ్ చేసిన %1$s ఫైల్‌ను ఎంచుకోండి.</string>
     <string name="stealth_key_mismatch">ఈ ఫైల్ ఈ యాప్ యొక్క సైనింగ్ కీ కాదు.</string>
     <string name="notification_channel_auth_errors">ప్రామాణీకరణ లోపాలు</string>
-    <string name="settings_access_log">యాక్సెస్ లాగ్</string>
+    <string name="settings_access_log">ప్రతి యాప్‌కు సిస్టమ్ సేవలను రికార్డ్ చేయి</string>
     <string name="settings_access_log_summary">ప్రతి యాప్ Tsuyu ద్వారా ఏ సిస్టమ్ సేవలను ఉపయోగిస్తుందో రికార్డ్ చేయి, కంటెంట్‌ను ఎప్పుడూ కాదు. చూడటానికి యాప్‌పై నొక్కండి.</string>
     <string name="access_log_title">ఇటీవలి యాక్సెస్</string>
     <string name="access_log_empty">సేవ ప్రారంభమైనప్పటి నుండి ఏమీ రికార్డ్ కాలేదు.</string>

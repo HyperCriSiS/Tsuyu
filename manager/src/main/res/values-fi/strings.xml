@@ -120,7 +120,7 @@
     <string name="settings_behavior">Toiminta</string>
     <string name="settings_category_start">Käynnistys</string>
     <string name="settings_category_on_demand">Suorita vain tarvittaessa</string>
-    <string name="settings_category_on_demand_summary">Yhdessä nämä pitävät Tsuyun käynnissä vain silloin, kun valittu sovellus tarvitsee sitä.</string>
+    <string name="settings_category_on_demand_summary">Yhdessä Tsuyu on käynnissä vain, kun valittu sovellus tarvitsee sitä.</string>
     <string name="settings_category_reliability">Luotettavuus</string>
     <string name="settings_category_connection">Yhteys</string>
     <string name="settings_category_access">Käyttöoikeudet ja yksityisyys</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Säilytä ADB-valtuutukset</string>
     <string name="settings_keep_adb_authorization_summary">Android unohtaa valtuutetut tietokoneet ja sovellukset, jotka eivät ole muodostaneet yhteyttä 7 päivään. Ota käyttöön säilyttääksesi ne. Koskee koko laitetta</string>
     <string name="settings_liveness_probe">Tarkista, että Tsuyu vastaa</string>
-    <string name="settings_liveness_probe_summary">Käynnistä Tsuyu uudelleen, kun se lakkaa vastaamasta</string>
+    <string name="settings_liveness_probe_summary">Käynnistä Tsuyu uudelleen, kun se lakkaa vastaamasta. Tarkistaa muutaman minuutin välein, kun näyttö on päällä</string>
+    <string name="settings_liveness_screen_off">Tarkista myös näytön ollessa pois päältä</string>
+    <string name="settings_liveness_screen_off_summary">Herättää laitteen hetkeksi jokaista tarkistusta varten</string>
+    <string name="settings_liveness_interval">Väli näytön ollessa pois päältä</string>
+    <string name="liveness_interval_minutes">%d min välein</string>
+    <string name="liveness_interval_custom_title">Väli minuutteina</string>
     <string name="log_unresponsive">Tsuyu lakkasi vastaamasta</string>
     <string name="settings_idle_stop">Pysäytä, kun mikään sovellus ei käytä Tsuyua</string>
     <string name="idle_stop_15m">15 minuutin kuluttua</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Käynnistä Tsuyu avaamalla sovellus</string>
     <string name="home_automation_allow_intents">Salli käynnistys- ja pysäytysintentit</string>
     <string name="settings_tcp_mode">TCP-tila</string>
-    <string name="settings_tcp_mode_summary">"Sallii Tsuyun uudelleenkäynnistyksen ilman Wi-Fiä. (Tsuyun on pitänyt olla käynnissä kerran laitteen käynnistymisen jälkeen.)"</string>
+    <string name="settings_tcp_mode_summary">"Sallii Tsuyun uudelleenkäynnistyksen ilman Wi-Fiä. (Tsuyun on pitänyt olla käynnissä kerran laitteen käynnistymisen jälkeen.) ADB-portti pysyy avoimena verkossa niin kauan kuin TCP-tila on päällä."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan heti. TCP-tilan ottaminen uudelleen käyttöön vaatii Wi-Fin. Jatketaanko?"</string>
     <string name="settings_tcp_mode_closing_port">Suljetaan TCP-porttia…</string>
     <string name="settings_restart_dialog_title">Uudelleenkäynnistys vaaditaan</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Luotetusta verkosta poistuminen huomataan vain, kun Tsuyu on käynnissä taustalla, esimerkiksi Watchdog päällä</string>
     <string name="settings_wireless_off_stops_service">Langaton vianetsintä poistetaan käytöstä tässä verkossa. USB-vianetsintä ei ole käytössä, joten Tsuyu pysähtyy. Jatketaanko?</string>
     <string name="settings_trusted_wifi">Langaton vianetsintä vain luotetussa Wi-Fi-verkossa</string>
-    <string name="settings_trusted_wifi_short">Vain luotetuissa verkoissa. Vaatii pääsyn sijaintiin</string>
-    <string name="settings_trusted_wifi_summary">Automaattiset käynnistykset ottavat langattoman vianetsinnän käyttöön vain, kun laite on yhteydessä luotettuun verkkoon. Se poistetaan käytöstä, kun laite poistuu verkosta. Tsuyu tarvitsee sijaintiluvan koko ajan verkon nimen lukemiseen</string>
+    <string name="settings_trusted_wifi_short">Vain luotetuissa verkoissa. Verkosta poistuttaessa poistuu käytöstä vain, jos \"Pidä langaton vianetsintä käytössä\" on päällä. Vaatii sijainnin käyttöoikeuden</string>
+    <string name="settings_trusted_wifi_summary">Automaattiset käynnistykset ottavat langattoman vianetsinnän käyttöön vain, kun laite on yhdistetty luotettuun verkkoon. Jos \"Pidä langaton vianetsintä käytössä\" on päällä, se poistetaan käytöstä myös, kun laite poistuu verkosta. Tsuyu tarvitsee jatkuvan sijainnin käyttöoikeuden verkon nimen lukemiseen</string>
     <string name="settings_trusted_networks">Luotetut verkot</string>
     <string name="settings_trusted_networks_add">Lisää nykyinen verkko</string>
     <string name="settings_trusted_networks_unknown">Verkon nimeä ei voi lukea. Yhdistä Wi-Fi-verkkoon, ota sijainti käyttöön ja salli sijaintiin pääsy koko ajan.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Käynnistä, kun valittu sovellus avataan</string>
     <string name="settings_start_on_app_summary">Käynnistää Tsuyun taustalla, kun jokin valituista sovelluksista avataan. Vaatii watchdogin ja käyttötietojen käyttöoikeuden</string>
     <string name="settings_start_on_app_apps">Tsuyun käynnistävät sovellukset</string>
+    <string name="settings_start_on_app_apps_count">%d valittu</string>
     <string name="settings_start_on_app_usage_access">Tsuyu ei voinut antaa itselleen käyttötietojen käyttöoikeutta. Salli se järjestelmäasetuksissa.</string>
     <string name="adb_limited_allow_anyway">Salli silti</string>
     <string name="adb_limited_allow_anyway_note">Voit sallia sovelluksen silti. Silloin se toimii ilman suoritusaikaista lupaa, ja jotkin sen toiminnot voivat epäonnistua.</string>
     <string name="settings_keep_wireless_debugging_summary">Langaton vianetsintä pysyy käytössä Tsuyun käynnistymisen jälkeen. Aiemmin laiteparin muodostaneet tietokoneet samassa verkossa voivat silloin yhdistää ADB:hen, joten käytä tätä vain luotettavissa verkoissa</string>
     <string name="settings_auto_disable_usb_debugging">Poista USB-vianetsintä käytöstä automaattisesti</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Poista USB-vianetsintä käytöstä, kun Tsuyu pysähtyy</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Poista USB-vianetsintä käytöstä, kun pysäytät Tsuyun itse</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB-vianetsinnän poistaminen käytöstä sulkee myös TCP-portin. Kun olet pysäyttänyt Tsuyun itse, se ei voi enää käynnistyä uudelleen ilman Wi-Fiä.</string>
     <string name="settings_language">Kieli</string>
     <string name="settings_translation_contributors">Kääntäjät</string>
     <string name="settings_user_interface">Ulkoasu</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu on jo käynnistymässä taustalla</string>
     <string name="toast_accessibility_tv_only">Tämä palvelu on tarkoitettu vain televisioille</string>
     <string name="toast_pairing_timeout">Laiteparin muodostus aikakatkaistiin</string>
-    <string name="dark_theme">Teema</string>
+    <string name="dark_theme">Vaalea tai tumma</string>
     <string name="dark_theme_off">Aina vaalea</string>
     <string name="dark_theme_on">Aina tumma</string>
     <string name="follow_system">Seuraa järjestelmää</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Kaikki sovellukset keskeytetty</string>
     <string name="log_apps_resumed">Sovelluksia jatkettu</string>
     <string name="settings_log">Loki</string>
-    <string name="settings_activity_log">Tallenna tapahtumat</string>
-    <string name="settings_activity_log_summary">Käynnistykset, pysäytykset ja käyttöoikeudet Loki-välilehdelle</string>
+    <string name="settings_activity_log">Pidä lokia</string>
+    <string name="settings_activity_log_summary">Käynnistykset, pysäytykset ja käytöt Loki-välilehdellä</string>
     <string name="activity_log_filter_all">Kaikki</string>
     <string name="activity_log_filter_service">Palvelu</string>
     <string name="activity_log_filter_boot">Käynnistys</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Piilotettu versio tarvitsee allekirjoitusavaimensa päivittääkseen itsensä. Valitse tiedosto %1$s, joka tallennettiin APK:n kanssa.</string>
     <string name="stealth_key_mismatch">Tämä tiedosto ei ole tämän sovelluksen allekirjoitusavain.</string>
     <string name="notification_channel_auth_errors">Todennusvirheet</string>
-    <string name="settings_access_log">Käyttöloki</string>
+    <string name="settings_access_log">Tallenna järjestelmäpalvelut sovelluksittain</string>
     <string name="settings_access_log_summary">Tallenna, mitä järjestelmäpalveluja kukin sovellus käyttää Tsuyun kautta, ei koskaan sisältöä. Napauta sovellusta nähdäksesi ne.</string>
     <string name="access_log_title">Viimeaikainen käyttö</string>
     <string name="access_log_empty">Mitään ei ole tallennettu palvelun käynnistymisen jälkeen.</string>

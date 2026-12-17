@@ -120,7 +120,7 @@
     <string name="settings_behavior">Zadźerženje</string>
     <string name="settings_category_start">Start</string>
     <string name="settings_category_on_demand">Jenož při potrjebje wuwjesć</string>
-    <string name="settings_category_on_demand_summary">Hromadźe Tsuyu jenož běži, doniž wubrana aplikacija jón trjeba.</string>
+    <string name="settings_category_on_demand_summary">Wobaj hromadźe dawatej Tsuyu jenož běžeć, doniž wubrana aplikacija jón trjeba.</string>
     <string name="settings_category_reliability">Spušćomnosć</string>
     <string name="settings_category_connection">Zwisk</string>
     <string name="settings_category_access">Přistup a priwatnosć</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB-awtorizacije wobchować</string>
     <string name="settings_keep_adb_authorization_summary">Android zabudźe awtorizowane kompjutery a aplikacije, kotrež so 7 dnjow njejsu zwjazali. Zapinće to, zo byšće je wobchował. Płaći za cyły grat</string>
     <string name="settings_liveness_probe">Kontrolować, hač Tsuyu wotmołwja</string>
-    <string name="settings_liveness_probe_summary">Tsuyu znowa startować, hdyž hižo njewotmołwja</string>
+    <string name="settings_liveness_probe_summary">Tsuyu znowa startować, hdyž hižo njewotmołwja. Přepruwuje kóždych porjad mjeńšin, mjeztym zo je wobrazowka zapinjena</string>
+    <string name="settings_liveness_screen_off">Tež při wupinjenej wobrazowce přepruwować</string>
+    <string name="settings_liveness_screen_off_summary">Zbudźi grat krótko za kóžde přepruwowanje</string>
+    <string name="settings_liveness_interval">Interwal při wupinjenej wobrazowce</string>
+    <string name="liveness_interval_minutes">Kóždych %d min.</string>
+    <string name="liveness_interval_custom_title">Interwal w mjeńšinach</string>
     <string name="log_unresponsive">Tsuyu hižo njewotmołwja</string>
     <string name="settings_idle_stop">Zastajić, hdyž žane nałoženje Tsuyu njewužiwa</string>
     <string name="idle_stop_15m">Po 15 mjeńšinach</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Wočińće Tsuyu, zo byšće jón startował</string>
     <string name="home_automation_allow_intents">Intenty za startowanje a zastajenje dowolić</string>
     <string name="settings_tcp_mode">Modus TCP</string>
-    <string name="settings_tcp_mode_summary">"Dowola Tsuyu bjez WLAN znowa startować. (Tsuyu dyrbi so wot startowanja grata jónu běžało měć.)"</string>
+    <string name="settings_tcp_mode_summary">"Dowola Tsuyu bjez WLAN znowa startować. (Tsuyu dyrbi so wot startowanja grata jónu běžało měć.) ADB-port wostanje w syći wočinjeny, doniž je TCP-modus zapinjeny."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP so hnydom začinja. Zo byšće modus TCP znowa zapinył, trjebaće WLAN. Pokročować?"</string>
     <string name="settings_tcp_mode_closing_port">Port TCP so začinja…</string>
     <string name="settings_restart_dialog_title">Znowastartowanje trěbne</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Wopušćenje dowěriweje syće so jenož zawaža, mjeztym zo Tsuyu w pozadku běži, na přikład ze zapnjenym Watchdog</string>
     <string name="settings_wireless_off_stops_service">Bjezdrótne debugowanje so w tutej syći wupina. USB-debugowanje je wupinjene, tohodla so Tsuyu zastaji. Pokročować?</string>
     <string name="settings_trusted_wifi">Bjezdrótne debugowanje jenož na dowěrliwym WLAN</string>
-    <string name="settings_trusted_wifi_short">Jenož w dowěrliwych syćach. Trjeba přistup k městnu</string>
-    <string name="settings_trusted_wifi_summary">Awtomatiske startowanja bjezdrótne debugowanje jenož zapinaja, mjeztym zo grat z dowěrliwej syću zwjazany je. Wupina so, hdyž grat tutu syć wopušći. Tsuyu přeco přistup k městnu trjeba, zo by mjeno syće čitał</string>
+    <string name="settings_trusted_wifi_short">Jenož we dowěry hódnych syćach. Při wopušćenju jenož z \"Bjezdrótne debugowanje zapinjene wostajić\" wupinjene. Trjeba přistup k městnu</string>
+    <string name="settings_trusted_wifi_summary">Awtomatiske starty zapinaja bjezdrótne debugowanje jenož, mjeztym zo je grat z dowěry hódnej syću zwjazany. Jeli je \"Bjezdrótne debugowanje zapinjene wostajić\" zapinjene, so tež wupina, hdyž grat tu syć wopušći. Tsuyu přeco trjeba přistup k městnu, zo by mjeno syće čitał</string>
     <string name="settings_trusted_networks">Dowěrliwe syće</string>
     <string name="settings_trusted_networks_add">Aktualnu syć přidać</string>
     <string name="settings_trusted_networks_unknown">Mjeno syće njeda so čitać. Zwjazajće so z WLAN, zapińće městno a dowolće přeco přistup k městnu.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Startować, hdyž so wubrana aplikacija wočini</string>
     <string name="settings_start_on_app_summary">Startuje Tsuyu w pozadku, hdyž so jedna z wubranych aplikacijow wočini. Trjeba watchdog a přistup k wužiwanju</string>
     <string name="settings_start_on_app_apps">Aplikacije, kotrež Tsuyu startuja</string>
+    <string name="settings_start_on_app_apps_count">Wubrane: %d</string>
     <string name="settings_start_on_app_usage_access">Tsuyu njemóžeše sebi přistup k wužiwanju dać. Dowolće to w systemowych nastajenjach.</string>
     <string name="adb_limited_allow_anyway">Tola dowolić</string>
     <string name="adb_limited_allow_anyway_note">Móžeće aplikaciju tola dowolić. Potom funguje bjez dowolnosće za čas běha a někotre funkcije móža so njeporadźić.</string>
     <string name="settings_keep_wireless_debugging_summary">Bjezdrótne debugowanje po startowanju Tsuyu zapinjene wostajić. Prjedy zwjazane kompjutery w samsnej syći móža so potom z ADB zwjazać, wužiwajće to tohodla jenož w dowěry hódnych syćach</string>
     <string name="settings_auto_disable_usb_debugging">USB-debugowanje awtomatisce wupinyć</string>
-    <string name="settings_auto_disable_usb_debugging_summary">USB-debugowanje wupinyć, hdyž so Tsuyu zastaji</string>
+    <string name="settings_auto_disable_usb_debugging_summary">USB-debugowanje wupinać, hdyž Tsuyu z ruku zastajiš</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Wupinanje USB-debugowanja tež TCP-port začini. Po zastajenju z ruku Tsuyu hižo bjez WLAN znowa startować njemóže.</string>
     <string name="settings_language">Rěč</string>
     <string name="settings_translation_contributors">Sobudźěłaćerjo přełožka</string>
     <string name="settings_user_interface">Zwonkowny napohlad</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu so hižo w pozadku startuje</string>
     <string name="toast_accessibility_tv_only">Tuta słužba je jenož za telewizory myslena</string>
     <string name="toast_pairing_timeout">Čas za zwjazanje je přešoł</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Swětły abo ćmowy</string>
     <string name="dark_theme_off">Přeco swětła</string>
     <string name="dark_theme_on">Přeco ćmowa</string>
     <string name="follow_system">Po systemje</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Wšě nałožki pawzowane</string>
     <string name="log_apps_resumed">Nałožki pokročowane</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Podawki zaznamjenić</string>
-    <string name="settings_activity_log_summary">Startowanja, zastajenja a přistupy za rajtark Log</string>
+    <string name="settings_activity_log">Protokol wjesć</string>
+    <string name="settings_activity_log_summary">Starty, zastajenja a přistupy w rajtarku Log</string>
     <string name="activity_log_filter_all">Wšě</string>
     <string name="activity_log_filter_service">Słužba</string>
     <string name="activity_log_filter_boot">Start grata</string>
@@ -447,7 +454,7 @@
     <string name="stealth_key_needed">Schowana wersija trjeba swój podpisowy kluč, zo by so aktualizowała. Wubjerće dataju %1$s, kotraž je so hromadźe z APK składowała.</string>
     <string name="stealth_key_mismatch">Tuta dataja njeje podpisowy kluč tutoho nałožka.</string>
     <string name="notification_channel_auth_errors">Zmylki awtentifikacije</string>
-    <string name="settings_access_log">Přistupny protokol</string>
+    <string name="settings_access_log">Systemowe słužby po aplikaciji zapisać</string>
     <string name="settings_access_log_summary">Zaznamjenić, kotre systemowe słužby kóždy nałožk přez Tsuyu wužiwa, ženje wobsah. Podótkńće so nałožka, zo byšće je widźał.</string>
     <string name="access_log_title">Najnowši přistup</string>
     <string name="access_log_empty">Wot startowanja słužby ničo zaznamjenjene.</string>

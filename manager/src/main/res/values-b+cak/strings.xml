@@ -120,7 +120,7 @@
     <string name="settings_behavior">Rub\'anik</string>
     <string name="settings_category_start">Tikirisaj</string>
     <string name="settings_category_on_demand">Tisamäj xa xe toq nk\'atzin</string>
-    <string name="settings_category_on_demand_summary">Junam, Tsuyu nisamäj xa xe toq jun cha\'on chokoy nrajo\'.</string>
+    <string name="settings_category_on_demand_summary">Junam, Tsuyu xa xe nisamäj toq jun cha\'on chokoy nrajo\'.</string>
     <string name="settings_category_reliability">Kuqub\'ab\'äl k\'u\'x</string>
     <string name="settings_category_connection">K\'amab\'ey</string>
     <string name="settings_category_access">Okem chuqa\' ichinanem</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Tayaka\' kan ri autorización richin ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android numestaj ri kematz\'ib\' chuqa\' ri chokoy autorizado toq man yeok ta pa 7 q\'ij. Tatzija\' richin yek\'oje\' kan. Nisamäj pa ronojel ri okisab\'äl</string>
     <string name="settings_liveness_probe">Tinik\'öx we nisamäj Tsuyu</string>
-    <string name="settings_liveness_probe_summary">Takirisaj chik Tsuyu we man nisamäj ta chik</string>
+    <string name="settings_liveness_probe_summary">Takirisaj chik Tsuyu we man nisamäj ta chik. Nunik\'oj ronojel jujun ch\'utiramaj toq tzijon ri ruwäch</string>
+    <string name="settings_liveness_screen_off">Tanik\'oj chuqa\' toq chupun ri ruwäch</string>
+    <string name="settings_liveness_screen_off_summary">Nuk\'asuj jub\'a\' ri samajib\'äl richin ronojel nik\'oj</string>
+    <string name="settings_liveness_interval">Ruxe\'el toq chupun ri ruwäch</string>
+    <string name="liveness_interval_minutes">Ronojel %d ch\'uti.</string>
+    <string name="liveness_interval_custom_title">Ruxe\'el pa ch\'utiramaj</string>
     <string name="log_unresponsive">Tsuyu man nisamäj ta chik</string>
     <string name="settings_idle_stop">Tiq\'at toq majun chokoy nrokisaj Tsuyu</string>
     <string name="idle_stop_15m">Chi rij 15 ch\'utiramaj</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Tajaqa\' Tsuyu richin natikirisaj</string>
     <string name="home_automation_allow_intents">Tiya\' q\'ij chi ke ri intents richin nikirisäx y nik\'is</string>
     <string name="settings_tcp_mode">Modo TCP</string>
-    <string name="settings_tcp_mode_summary">"Nuya\' b\'ey chi Tsuyu nikirisäx chik majun Wi-Fi. (Tsuyu k\'o chi xchakun jun mul chi rij xkirisäx ri samajib\'äl.)"</string>
+    <string name="settings_tcp_mode_summary">"Nuya\' b\'ey chi Tsuyu nikirisäx chik majun Wi-Fi. (Tsuyu k\'o chi xchakun jun mul chi rij xkirisäx ri samajib\'äl.) Ri ADB ruchi\' jaqäl pa ri k\'amab\'ey toq tzijon ri TCP rub\'anikil."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Ri puerto TCP nitz\'apïx chanin. Richin nayaka\' chik ri modo TCP nrajo\' Wi-Fi. ¿Nachäp chik?"</string>
     <string name="settings_tcp_mode_closing_port">Nitz\'apïx ri puerto TCP…</string>
     <string name="settings_restart_dialog_title">Nrajo\' k\'ak\'a\' kirisaj</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Ri el b\'ik chi rij jun chokoy confiable xa xe nutzuk toq ri Tsuyu nokisäx chi rij, achi\'el toq nijaq ri Watchdog</string>
     <string name="settings_wireless_off_stops_service">Ri depuración inalámbrica xtichup pa re chokoy re\'. Ri depuración por USB chupül, ruma ri\' Tsuyu xtik\'is. ¿Nachäp chik?</string>
     <string name="settings_trusted_wifi">Depuración inalámbrica xa xe pa Wi-Fi confiable</string>
-    <string name="settings_trusted_wifi_short">Xa xe pa taq chokoy confiable. Nrajo\' okem pa ri ubicación</string>
-    <string name="settings_trusted_wifi_summary">Toq nikirisäx pa rukowäch, nitzij ri depuración inalámbrica xa xe toq ri samajib\'äl k\'o pa jun chokoy confiable. Nuqasäx toq nel pa ri chokoy. Tsuyu nrajo\' ri ubicación chi kajtz\'ij richin nuk\'ayij ri rub\'i\' ri chokoy</string>
+    <string name="settings_trusted_wifi_short">Xa xe pa taq k\'amab\'ey kuqub\'an kuxlem. Toq nel pa jun, xa xe nichüp rik\'in \"Tayaka\' kan ri depuración inalámbrica\". Nrajo\' okem pa ri k\'ojlib\'äl</string>
+    <string name="settings_trusted_wifi_summary">Ri taq tikirib\'äl pa ruyonil nikitzij ri depuración inalámbrica xa xe toq ri samajib\'äl k\'o pa jun k\'amab\'ey kuqub\'an kuxlem. We tzijon \"Tayaka\' kan ri depuración inalámbrica\", nichüp chuqa\' toq ri samajib\'äl nel pa ri k\'amab\'ey. Tsuyu nrajo\' okem pa ri k\'ojlib\'äl jantape\' richin nusik\'ij rub\'i\' ri k\'amab\'ey</string>
     <string name="settings_trusted_networks">Taq chokoy confiable</string>
     <string name="settings_trusted_networks_add">Titz\'aqatisäx ri chokoy wakami</string>
     <string name="settings_trusted_networks_unknown">Man nuk\'ayij ta ri rub\'i\' ri chokoy. Tichap rib\' pa Wi-Fi, tikirisaj ri ubicación y tiya\' b\'ey chi ri ubicación junelïk.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Tikirisaj toq nijaq jun aplicación</string>
     <string name="settings_start_on_app_summary">Nikirisaj Tsuyu chuxe\' toq nijaq jun chike ri aplicaciones. Nrajo\' Watchdog y acceso richin rokib\'äl</string>
     <string name="settings_start_on_app_apps">Aplicaciones ri nikirisan Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">%d cha\'on</string>
     <string name="settings_start_on_app_usage_access">Tsuyu man xkowin ta xuya\' acceso richin rokib\'äl chi ri rib\'. Taya\' pa ri rutzijoxik ri samajib\'äl.</string>
     <string name="adb_limited_allow_anyway">Taya\' achi\'el k\'o wi</string>
     <string name="adb_limited_allow_anyway_note">Nitikïr natoj ri aplicación achi\'el k\'o wi. Xa jub\'a\' nisamajij chi rij ri rutzijoxik, y jujun taq samaj nitikïr man nikowin ta.</string>
     <string name="settings_keep_wireless_debugging_summary">Taya\' kan yakon ri depuración inalámbrica chi rij nikirisäx Tsuyu. Ri kematz\'ib\' junamatäl chik pa junan ch\'akulaj nikitikïr nikijunamaj rik\'in ADB, rma ri\' xa xe tawokisaj pa ch\'akulaj chi nawojb\'ej</string>
     <string name="settings_auto_disable_usb_debugging">Tachupu\' rakän ri depuración por USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tachupu\' ri depuración por USB toq nik\'is Tsuyu</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Tachupu\' ri USB depuración toq nachüp Tsuyu awik\'in</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Toq nachüp ri USB depuración nitz\'apitäj chuqa\' ri TCP ruchi\'. Toq xachüp Tsuyu awik\'in, man nitikïr ta chik nikirisäx majun Wi-Fi.</string>
     <string name="settings_language">Ch\'ab\'äl</string>
     <string name="settings_translation_contributors">Ri xkikojo\' ri tzijonem</string>
     <string name="settings_user_interface">Ruwäch</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu nikirisäx chik pa ri k\'o chi rij</string>
     <string name="toast_accessibility_tv_only">Re servicio re\' xa xe richin tele</string>
     <string name="toast_pairing_timeout">Xk\'is ri q\'ij richin junamaxik</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Saqil o q\'equ\'m</string>
     <string name="dark_theme_off">Q\'ij junelïk</string>
     <string name="dark_theme_on">Q\'equ\' junelïk</string>
     <string name="follow_system">Tab\'ana\' achi\'el ri sistema</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Xeq\'at ronojel ri app</string>
     <string name="log_apps_resumed">Xetikïr chik ri app</string>
     <string name="settings_log">Tz\'ib\'anïk</string>
-    <string name="settings_activity_log">Tatz\'ib\'aj ri b\'anoj</string>
-    <string name="settings_activity_log_summary">Ri kirisaj, ri k\'isb\'äl y ri nok richin ri tab Tz\'ib\'anïk</string>
+    <string name="settings_activity_log">Tayak jun tz\'ib\'anïk</string>
+    <string name="settings_activity_log_summary">Taq tikirib\'äl, taq q\'atoj chuqa\' okem pa ri Tz\'ib\'anïk</string>
     <string name="activity_log_filter_all">Ronojel</string>
     <string name="activity_log_filter_service">Samaj</string>
     <string name="activity_log_filter_boot">Kirisaj samajib\'äl</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Ri versión muqul nrajo\' ri llave richin firma richin nuk\'ak\'arisaj ri\'. Tacha\' ri wuj %1$s ri xyak rik\'in ri APK.</string>
     <string name="stealth_key_mismatch">Re wuj re\' man ja ta ri llave richin firma richin re app re\'.</string>
     <string name="notification_channel_auth_errors">Sachoj richin autenticación</string>
-    <string name="settings_access_log">Tz\'ib\'anïk richin nok</string>
+    <string name="settings_access_log">Ke\'atz\'ib\'aj ri taq rusamaj ri q\'inoj pa ronojel chokoy</string>
     <string name="settings_access_log_summary">Titz\'ib\'äx achike taq samaj richin ri q\'inoj nukusaj jujun app rik\'in Tsuyu, man ri rupam ta. Tachapa\' jun app richin natz\'ët.</string>
     <string name="access_log_title">K\'ak\'a\' taq nok</string>
     <string name="access_log_empty">Majun xtz\'ib\'äx chik toq xkirisäx ri samaj.</string>

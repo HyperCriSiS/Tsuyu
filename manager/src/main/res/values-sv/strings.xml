@@ -120,7 +120,7 @@
     <string name="settings_behavior">Beteende</string>
     <string name="settings_category_start">Start</string>
     <string name="settings_category_on_demand">Kör bara vid behov</string>
-    <string name="settings_category_on_demand_summary">Tillsammans körs Tsuyu bara medan en vald app behöver det.</string>
+    <string name="settings_category_on_demand_summary">Tillsammans körs Tsuyu bara så länge en vald app behöver den.</string>
     <string name="settings_category_reliability">Tillförlitlighet</string>
     <string name="settings_category_connection">Anslutning</string>
     <string name="settings_category_access">Åtkomst och integritet</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Behåll ADB-auktoriseringar</string>
     <string name="settings_keep_adb_authorization_summary">Android glömmer auktoriserade datorer och appar som inte har anslutit på 7 dagar. Slå på för att behålla dem. Gäller hela enheten</string>
     <string name="settings_liveness_probe">Kontrollera att Tsuyu svarar</string>
-    <string name="settings_liveness_probe_summary">Starta om Tsuyu när den slutar svara</string>
+    <string name="settings_liveness_probe_summary">Starta om Tsuyu när den slutar svara. Kontrollerar med några minuters mellanrum medan skärmen är på</string>
+    <string name="settings_liveness_screen_off">Kontrollera även när skärmen är av</string>
+    <string name="settings_liveness_screen_off_summary">Väcker enheten kort för varje kontroll</string>
+    <string name="settings_liveness_interval">Intervall när skärmen är av</string>
+    <string name="liveness_interval_minutes">Var %d:e min</string>
+    <string name="liveness_interval_custom_title">Intervall i minuter</string>
     <string name="log_unresponsive">Tsuyu slutade svara</string>
     <string name="settings_idle_stop">Stoppa när ingen app använder Tsuyu</string>
     <string name="idle_stop_15m">Efter 15 minuter</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Öppna Tsuyu för att starta den</string>
     <string name="home_automation_allow_intents">Tillåt intents för start och stopp</string>
     <string name="settings_tcp_mode">TCP-läge</string>
-    <string name="settings_tcp_mode_summary">"Låter Tsuyu startas om utan Wi-Fi. (Tsuyu måste ha körts en gång sedan enheten startades.)"</string>
+    <string name="settings_tcp_mode_summary">"Låter Tsuyu startas om utan Wi-Fi. (Tsuyu måste ha körts en gång sedan enheten startades.) ADB-porten förblir öppen i nätverket så länge TCP-läget är på."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten stängs direkt. För att aktivera TCP-läget igen behövs Wi-Fi. Vill du fortsätta?"</string>
     <string name="settings_tcp_mode_closing_port">Stänger TCP-port …</string>
     <string name="settings_restart_dialog_title">Omstart krävs</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Att lämna ett betrott nätverk märks bara medan Tsuyu körs i bakgrunden, till exempel med Watchdog påslagen</string>
     <string name="settings_wireless_off_stops_service">Trådlös felsökning stängs av i det här nätverket. USB-felsökning är avstängd, så Tsuyu stoppas. Vill du fortsätta?</string>
     <string name="settings_trusted_wifi">Trådlös felsökning bara på betrott Wi-Fi</string>
-    <string name="settings_trusted_wifi_short">Endast på betrodda nätverk. Kräver åtkomst till plats</string>
-    <string name="settings_trusted_wifi_summary">Automatiska starter aktiverar trådlös felsökning bara medan enheten är ansluten till ett betrott nätverk. Den inaktiveras när enheten lämnar nätverket. Tsuyu behöver åtkomst till plats hela tiden för att läsa nätverksnamnet</string>
+    <string name="settings_trusted_wifi_short">Bara i betrodda nätverk. Stängs bara av när du lämnar ett nätverk om \"Behåll trådlös felsökning aktiverad\" är på. Kräver platsåtkomst</string>
+    <string name="settings_trusted_wifi_summary">Automatiska starter aktiverar bara trådlös felsökning medan enheten är ansluten till ett betrott nätverk. Om \"Behåll trådlös felsökning aktiverad\" är på stängs den också av när enheten lämnar nätverket. Tsuyu behöver platsåtkomst hela tiden för att läsa nätverksnamnet</string>
     <string name="settings_trusted_networks">Betrodda nätverk</string>
     <string name="settings_trusted_networks_add">Lägg till aktuellt nätverk</string>
     <string name="settings_trusted_networks_unknown">Det går inte att läsa nätverksnamnet. Anslut till Wi-Fi, aktivera plats och tillåt åtkomst till plats hela tiden.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Starta när en vald app öppnas</string>
     <string name="settings_start_on_app_summary">Startar Tsuyu i bakgrunden när en av de valda apparna öppnas. Kräver Watchdog och åtkomst till användningsdata</string>
     <string name="settings_start_on_app_apps">Appar som startar Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">%d valda</string>
     <string name="settings_start_on_app_usage_access">Tsuyu kunde inte ge sig själv åtkomst till användningsdata. Tillåt det i systeminställningarna.</string>
     <string name="adb_limited_allow_anyway">Tillåt ändå</string>
     <string name="adb_limited_allow_anyway_note">Du kan tillåta appen ändå. Den fungerar då utan körningsbehörigheten och vissa funktioner kan misslyckas.</string>
     <string name="settings_keep_wireless_debugging_summary">Låt trådlös felsökning vara aktiverad efter att Tsuyu har startat. Tidigare parkopplade datorer i samma nätverk kan då ansluta till ADB, så använd detta bara i pålitliga nätverk</string>
     <string name="settings_auto_disable_usb_debugging">Stäng av USB-felsökning automatiskt</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Stäng av USB-felsökning när Tsuyu stoppas</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Stäng av USB-felsökning när du stoppar Tsuyu manuellt</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">När USB-felsökning stängs av stängs även TCP-porten. Efter ett manuellt stopp kan Tsuyu inte längre startas om utan Wi-Fi.</string>
     <string name="settings_language">Språk</string>
     <string name="settings_translation_contributors">Bidragsgivare till översättningen</string>
     <string name="settings_user_interface">Utseende</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu startar redan i bakgrunden</string>
     <string name="toast_accessibility_tv_only">Den här tjänsten är bara avsedd för tv-apparater</string>
     <string name="toast_pairing_timeout">Tidsgränsen för parkopplingen gick ut</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Ljust eller mörkt</string>
     <string name="dark_theme_off">Alltid ljust</string>
     <string name="dark_theme_on">Alltid mörkt</string>
     <string name="follow_system">Följ systemet</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Alla appar pausade</string>
     <string name="log_apps_resumed">Appar återupptagna</string>
     <string name="settings_log">Logg</string>
-    <string name="settings_activity_log">Registrera händelser</string>
-    <string name="settings_activity_log_summary">Starter, stopp och åtkomst för fliken Logg</string>
+    <string name="settings_activity_log">För logg</string>
+    <string name="settings_activity_log_summary">Starter, stopp och åtkomst på fliken Logg</string>
     <string name="activity_log_filter_all">Alla</string>
     <string name="activity_log_filter_service">Tjänst</string>
     <string name="activity_log_filter_boot">Uppstart</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Den dolda versionen behöver sin signeringsnyckel för att uppdatera sig själv. Välj filen %1$s som sparades tillsammans med APK:n.</string>
     <string name="stealth_key_mismatch">Den här filen är inte signeringsnyckeln för den här appen.</string>
     <string name="notification_channel_auth_errors">Autentiseringsfel</string>
-    <string name="settings_access_log">Åtkomstlogg</string>
+    <string name="settings_access_log">Registrera systemtjänster per app</string>
     <string name="settings_access_log_summary">Registrera vilka systemtjänster varje app använder via Tsuyu, aldrig innehållet. Tryck på en app för att se dem.</string>
     <string name="access_log_title">Senaste åtkomst</string>
     <string name="access_log_empty">Inget har registrerats sedan tjänsten startade.</string>

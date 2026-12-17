@@ -120,7 +120,7 @@
     <string name="settings_behavior">Davranış</string>
     <string name="settings_category_start">Başlatma</string>
     <string name="settings_category_on_demand">Yalnızca gerektiğinde çalıştır</string>
-    <string name="settings_category_on_demand_summary">Birlikte, Tsuyu yalnızca seçilen bir uygulama ihtiyaç duyduğu sürece çalışır.</string>
+    <string name="settings_category_on_demand_summary">Birlikte, Tsuyu yalnızca seçilen bir uygulamanın ihtiyacı olduğu sürece çalışır.</string>
     <string name="settings_category_reliability">Güvenilirlik</string>
     <string name="settings_category_connection">Bağlantı</string>
     <string name="settings_category_access">Erişim ve gizlilik</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB yetkilerini koru</string>
     <string name="settings_keep_adb_authorization_summary">Android, 7 gün boyunca bağlanmayan yetkili bilgisayarları ve uygulamaları unutur. Korumak için açın. Tüm cihaz için geçerlidir</string>
     <string name="settings_liveness_probe">Tsuyu yanıt veriyor mu, denetle</string>
-    <string name="settings_liveness_probe_summary">Tsuyu yanıt vermeyi bıraktığında yeniden başlat</string>
+    <string name="settings_liveness_probe_summary">Tsuyu yanıt vermeyi bıraktığında yeniden başlat. Ekran açıkken birkaç dakikada bir kontrol eder</string>
+    <string name="settings_liveness_screen_off">Ekran kapalıyken de kontrol et</string>
+    <string name="settings_liveness_screen_off_summary">Her kontrol için cihazı kısa süreliğine uyandırır</string>
+    <string name="settings_liveness_interval">Ekran kapalıyken aralık</string>
+    <string name="liveness_interval_minutes">%d dakikada bir</string>
+    <string name="liveness_interval_custom_title">Dakika cinsinden aralık</string>
     <string name="log_unresponsive">Tsuyu yanıt vermeyi bıraktı</string>
     <string name="settings_idle_stop">Hiçbir uygulama Tsuyu kullanmadığında durdur</string>
     <string name="idle_stop_15m">15 dakika sonra</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Başlatmak için Tsuyu\'yu açın</string>
     <string name="home_automation_allow_intents">Başlatma ve durdurma intent\'lerine izin ver</string>
     <string name="settings_tcp_mode">TCP modu</string>
-    <string name="settings_tcp_mode_summary">"Tsuyu\'nun Wi-Fi olmadan yeniden başlamasını sağlar. (Cihaz açıldıktan sonra Tsuyu en az bir kez çalışmış olmalıdır.)"</string>
+    <string name="settings_tcp_mode_summary">"Tsuyu\'nun Wi-Fi olmadan yeniden başlamasını sağlar. (Cihaz açıldıktan sonra Tsuyu en az bir kez çalışmış olmalıdır.) TCP modu açık olduğu sürece ADB bağlantı noktası ağda açık kalır."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu hemen kapanır. TCP modunu yeniden açmak için Wi-Fi gerekir. Devam edilsin mi?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portu kapatılıyor…</string>
     <string name="settings_restart_dialog_title">Yeniden başlatma gerekli</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Güvenilir ağdan ayrılma yalnızca Tsuyu arka planda çalışırken fark edilir, örneğin Watchdog açıkken</string>
     <string name="settings_wireless_off_stops_service">Kablosuz hata ayıklama bu ağda kapatılacak. USB hata ayıklama kapalı olduğundan Tsuyu duracak. Devam edilsin mi?</string>
     <string name="settings_trusted_wifi">Yalnızca güvenilir Wi-Fi ağında kablosuz hata ayıklama</string>
-    <string name="settings_trusted_wifi_short">Yalnızca güvenilir ağlarda. Konum erişimi gerekir</string>
-    <string name="settings_trusted_wifi_summary">Otomatik başlatmalar kablosuz hata ayıklamayı yalnızca cihaz güvenilir bir ağa bağlıyken açar. Cihaz bu ağdan ayrıldığında kapatılır. Tsuyu, ağ adını okumak için her zaman konum erişimine ihtiyaç duyar</string>
+    <string name="settings_trusted_wifi_short">Yalnızca güvenilir ağlarda. Bir ağdan ayrılınca yalnızca \"Kablosuz hata ayıklamayı açık tut\" açıksa kapanır. Konum erişimi gerekir</string>
+    <string name="settings_trusted_wifi_summary">Otomatik başlatmalar kablosuz hata ayıklamayı yalnızca cihaz güvenilir bir ağa bağlıyken açar. \"Kablosuz hata ayıklamayı açık tut\" açıksa, cihaz o ağdan ayrıldığında da kapatılır. Tsuyu\'nun ağ adını okuyabilmesi için her zaman konum erişimine ihtiyacı vardır</string>
     <string name="settings_trusted_networks">Güvenilir ağlar</string>
     <string name="settings_trusted_networks_add">Mevcut ağı ekle</string>
     <string name="settings_trusted_networks_unknown">Ağ adı okunamıyor. Bir Wi-Fi ağına bağlanın, konumu açın ve konum erişimine her zaman izin verin.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Seçilen uygulama açılınca başlat</string>
     <string name="settings_start_on_app_summary">Seçilen uygulamalardan biri açıldığında Tsuyu uygulamasını arka planda başlatır. Watchdog ve kullanım verilerine erişim gerekir</string>
     <string name="settings_start_on_app_apps">Tsuyu uygulamasını başlatan uygulamalar</string>
+    <string name="settings_start_on_app_apps_count">%d seçili</string>
     <string name="settings_start_on_app_usage_access">Tsuyu kendine kullanım verilerine erişim izni veremedi. Sistem ayarlarından izin verin.</string>
     <string name="adb_limited_allow_anyway">Yine de izin ver</string>
     <string name="adb_limited_allow_anyway_note">Uygulamaya yine de izin verebilirsiniz. Bu durumda çalışma zamanı izni olmadan çalışır ve bazı işlevleri başarısız olabilir.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu başladıktan sonra Kablosuz hata ayıklamayı açık bırakır. Aynı ağdaki daha önce eşlenmiş bilgisayarlar ADB\'ye bağlanabilir, bu yüzden yalnızca güvendiğiniz ağlarda kullanın</string>
     <string name="settings_auto_disable_usb_debugging">USB hata ayıklamayı otomatik kapat</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu durduğunda USB hata ayıklamayı kapat</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu\'yu elle durdurduğunuzda USB hata ayıklamayı kapat</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB hata ayıklamayı kapatmak TCP bağlantı noktasını da kapatır. Elle durdurduktan sonra Tsuyu artık Wi-Fi olmadan yeniden başlayamaz.</string>
     <string name="settings_language">Dil</string>
     <string name="settings_translation_contributors">Çeviriye katkıda bulunanlar</string>
     <string name="settings_user_interface">Görünüm</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu zaten arka planda başlatılıyor</string>
     <string name="toast_accessibility_tv_only">Bu hizmet yalnızca TV\'ler içindir</string>
     <string name="toast_pairing_timeout">Eşleme zaman aşımına uğradı</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Açık veya koyu</string>
     <string name="dark_theme_off">Her zaman açık</string>
     <string name="dark_theme_on">Her zaman koyu</string>
     <string name="follow_system">Sistemi izle</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Tüm uygulamalar duraklatıldı</string>
     <string name="log_apps_resumed">Uygulamalar devam ettirildi</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Olayları kaydet</string>
-    <string name="settings_activity_log_summary">Log sekmesi için başlatmalar, durdurmalar ve erişimler</string>
+    <string name="settings_activity_log">Günlük tut</string>
+    <string name="settings_activity_log_summary">Başlatma, durdurma ve erişim olayları Log sekmesinde</string>
     <string name="activity_log_filter_all">Tümü</string>
     <string name="activity_log_filter_service">Hizmet</string>
     <string name="activity_log_filter_boot">Açılış</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Gizli sürümün kendini güncellemesi için imza anahtarı gerekir. APK ile birlikte kaydedilen %1$s dosyasını seçin.</string>
     <string name="stealth_key_mismatch">Bu dosya bu uygulamanın imza anahtarı değil.</string>
     <string name="notification_channel_auth_errors">Kimlik doğrulama hataları</string>
-    <string name="settings_access_log">Erişim günlüğü</string>
+    <string name="settings_access_log">Uygulama başına sistem hizmetlerini kaydet</string>
     <string name="settings_access_log_summary">Her uygulamanın Tsuyu üzerinden hangi sistem hizmetlerini kullandığını kaydet, içeriği asla. Görmek için bir uygulamaya dokunun.</string>
     <string name="access_log_title">Son erişimler</string>
     <string name="access_log_empty">Hizmet başladığından beri bir şey kaydedilmedi.</string>

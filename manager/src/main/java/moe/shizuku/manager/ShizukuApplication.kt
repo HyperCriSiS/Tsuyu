@@ -12,10 +12,12 @@ import moe.shizuku.manager.ktx.logd
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootReminderReceiver
 import moe.shizuku.manager.service.WatchdogService
+import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UsageInsight
+import moe.shizuku.manager.worker.BackupWorker
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.core.util.BuildUtils.atLeast30
 import rikka.material.app.LocaleDelegate
@@ -73,6 +75,8 @@ class ShizukuApplication : Application() {
         UsageInsight.showIndicator(emptyList())
 
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
+        // A reinstall or a restore of the settings brings the interval back, but not its scheduled work.
+        if (Backup.intervalDays() > 0) runCatching { BackupWorker.schedule(context) }
     }
 
     override fun onCreate() {

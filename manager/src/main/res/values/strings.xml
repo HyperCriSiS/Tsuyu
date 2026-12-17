@@ -154,7 +154,7 @@
     <string name="settings_behavior">Behavior</string>
     <string name="settings_category_start">Start</string>
     <string name="settings_category_on_demand">Run only when needed</string>
-    <string name="settings_category_on_demand_summary">Together, Tsuyu runs only while a chosen app needs it.</string>
+    <string name="settings_category_on_demand_summary">Both together keep Tsuyu running only while a chosen app needs it.</string>
     <string name="settings_category_reliability">Reliability</string>
     <string name="settings_category_connection">Connection</string>
     <string name="settings_category_access">Access and privacy</string>
@@ -169,7 +169,12 @@
     <string name="settings_keep_adb_authorization">Keep ADB authorizations</string>
     <string name="settings_keep_adb_authorization_summary">Android forgets authorized computers and apps that did not connect for 7 days. Turn on to keep them. Applies to the whole device</string>
     <string name="settings_liveness_probe">Check that Tsuyu responds</string>
-    <string name="settings_liveness_probe_summary">Restart Tsuyu when it stops responding</string>
+    <string name="settings_liveness_probe_summary">Restart Tsuyu when it stops responding. Checks every few minutes while the screen is on</string>
+    <string name="settings_liveness_screen_off">Also check while the screen is off</string>
+    <string name="settings_liveness_screen_off_summary">Wakes the device briefly for each check</string>
+    <string name="settings_liveness_interval">Interval while the screen is off</string>
+    <string name="liveness_interval_minutes">Every %d min</string>
+    <string name="liveness_interval_custom_title">Interval in minutes</string>
     <string name="log_unresponsive">Tsuyu stopped responding</string>
     <string name="settings_idle_stop">Stop when no app uses Tsuyu</string>
     <string name="idle_stop_15m">After 15 minutes</string>
@@ -181,7 +186,7 @@
     <string name="notification_service_start_open_app">Open Tsuyu to start it</string>
     <string name="home_automation_allow_intents">Allow start and stop intents</string>
     <string name="settings_tcp_mode">TCP mode</string>
-    <string name="settings_tcp_mode_summary">"Lets Tsuyu restart without Wi-Fi. (Tsuyu must have run once since the device started.)"</string>
+    <string name="settings_tcp_mode_summary">"Lets Tsuyu restart without Wi-Fi. (Tsuyu must have run once since the device started.) The ADB port stays open on the network while TCP mode is on."</string>
     <string name="settings_tcp_mode_dialog_close_port">"The TCP port closes immediately. Turning TCP mode on again needs Wi-Fi. Continue?"</string>
     <string name="settings_tcp_mode_closing_port">Closing TCP port…</string>
     <string name="settings_restart_dialog_title">Restart required</string>
@@ -195,8 +200,8 @@
     <string name="settings_trusted_wifi_background_note">Leaving a trusted network is only noticed while Tsuyu runs in the background, for example with the watchdog on</string>
     <string name="settings_wireless_off_stops_service">Wireless debugging will be turned off on this network. USB debugging is off, so Tsuyu will stop. Continue?</string>
     <string name="settings_trusted_wifi">Wireless debugging only on trusted Wi-Fi</string>
-    <string name="settings_trusted_wifi_short">Only on trusted networks. Needs location access</string>
-    <string name="settings_trusted_wifi_summary">Automatic starts turn wireless debugging on only while the device is connected to a trusted network. It is turned off when the device leaves that network. Tsuyu needs location access all the time to read the network name</string>
+    <string name="settings_trusted_wifi_short">Only on trusted networks. Leaving one turns it off only if \"Keep wireless debugging on\" is on. Needs location access</string>
+    <string name="settings_trusted_wifi_summary">Automatic starts turn wireless debugging on only while the device is connected to a trusted network. If \"Keep wireless debugging on\" is on, it is also turned off when the device leaves that network. Tsuyu needs location access all the time to read the network name</string>
     <string name="settings_trusted_networks">Trusted networks</string>
     <string name="settings_trusted_networks_add">Add current network</string>
     <string name="settings_trusted_networks_unknown">Cannot read the network name. Connect to Wi-Fi, turn on location and allow location access all the time.</string>
@@ -207,12 +212,14 @@
     <string name="settings_start_on_app">Start when a chosen app opens</string>
     <string name="settings_start_on_app_summary">Starts Tsuyu in the background when one of the chosen apps is opened. Needs the watchdog and usage access</string>
     <string name="settings_start_on_app_apps">Apps that start Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">Chosen: %d</string>
     <string name="settings_start_on_app_usage_access">Tsuyu could not give itself usage access. Allow it in the system settings.</string>
     <string name="adb_limited_allow_anyway">Allow anyway</string>
     <string name="adb_limited_allow_anyway_note">You can allow the app anyway. It then works without the runtime permission, and some of its functions may fail.</string>
     <string name="settings_keep_wireless_debugging_summary">Leave wireless debugging on after Tsuyu starts. Previously paired computers on the same network can then connect to ADB, so only use this on trusted networks</string>
     <string name="settings_auto_disable_usb_debugging">Turn off USB debugging automatically</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Turn off USB debugging when Tsuyu stops</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Turn off USB debugging when you stop Tsuyu by hand</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Turning off USB debugging also closes the TCP port. After you stop Tsuyu by hand, it can no longer restart without Wi-Fi.</string>
     <string name="settings_language">Language</string>
     <string name="settings_translation_contributors">Translation contributors</string>
     <string name="settings_user_interface">Appearance</string>
@@ -289,7 +296,7 @@
     <string name="toast_pairing_timeout">Pairing timed out</string>
 
     <!-- Dark Mode Setting Override -->
-    <string name="dark_theme">Theme</string>
+    <string name="dark_theme">Light or dark</string>
     <string name="dark_theme_off">Always light</string>
     <string name="dark_theme_on">Always dark</string>
     <string name="follow_system">Follow system</string>
@@ -471,8 +478,8 @@
     <string name="log_apps_paused">All apps paused</string>
     <string name="log_apps_resumed">Apps resumed</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Record events</string>
-    <string name="settings_activity_log_summary">Starts, stops and access for the Log tab</string>
+    <string name="settings_activity_log">Keep a log</string>
+    <string name="settings_activity_log_summary">Starts, stops and access events in the Log tab</string>
     <string name="activity_log_filter_all">All</string>
     <string name="activity_log_filter_service">Service</string>
     <string name="activity_log_filter_boot">Boot</string>
@@ -518,7 +525,7 @@
     <string name="stealth_key_needed">The hidden version needs its signing key to update itself. Choose the file %1$s that was saved together with the APK.</string>
     <string name="stealth_key_mismatch">This file is not the signing key of this app.</string>
     <string name="notification_channel_auth_errors">Authentication errors</string>
-    <string name="settings_access_log">Access log</string>
+    <string name="settings_access_log">Record system services per app</string>
     <string name="settings_access_log_summary">Record which system services each app uses through Tsuyu, never the content. Tap an app to see them.</string>
     <string name="access_log_title">Recent access</string>
     <string name="access_log_empty">Nothing recorded since the service started.</string>

@@ -120,7 +120,7 @@
     <string name="settings_behavior">Comportamientu</string>
     <string name="settings_category_start">Aniciu</string>
     <string name="settings_category_on_demand">Executar namás cuando faiga falta</string>
-    <string name="settings_category_on_demand_summary">Xuntes, Tsuyu execútase namás mentes una aplicación escoyida lu precisa.</string>
+    <string name="settings_category_on_demand_summary">Xuntos, Tsuyu namás funciona mentanto una aplicación escoyida lu precise.</string>
     <string name="settings_category_reliability">Fiabilidá</string>
     <string name="settings_category_connection">Conexón</string>
     <string name="settings_category_access">Accesu y privacidá</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Caltener les autorizaciones d\'ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android escaez los ordenadores y aplicaciones autorizaos que nun se coneuten en 7 díes. Activa esto pa caltenelos. Aplícase a tol preséu</string>
     <string name="settings_liveness_probe">Comprobar que Tsuyu respuende</string>
-    <string name="settings_liveness_probe_summary">Reaniciar Tsuyu cuando dexe de responder</string>
+    <string name="settings_liveness_probe_summary">Reaniciar Tsuyu cuando dexe de responder. Comprueba cada pocos minutos mentanto la pantalla tea encesa</string>
+    <string name="settings_liveness_screen_off">Comprobar tamién cola pantalla apagada</string>
+    <string name="settings_liveness_screen_off_summary">Esconsoña\'l preséu un momentu pa cada comprobación</string>
+    <string name="settings_liveness_interval">Intervalu cola pantalla apagada</string>
+    <string name="liveness_interval_minutes">Cada %d min</string>
+    <string name="liveness_interval_custom_title">Intervalu en minutos</string>
     <string name="log_unresponsive">Tsuyu dexó de responder</string>
     <string name="settings_idle_stop">Parar cuando nenguna aplicación use Tsuyu</string>
     <string name="idle_stop_15m">Dempués de 15 minutos</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Abri Tsuyu p\'anicialu</string>
     <string name="home_automation_allow_intents">Permitir los intents d\'aniciu y parada</string>
     <string name="settings_tcp_mode">Mou TCP</string>
-    <string name="settings_tcp_mode_summary">"Dexa que Tsuyu se reanicie ensin Wi-Fi. (Tsuyu tien d\'haber funcionáu una vegada dende qu\'arrancó el preséu.)"</string>
+    <string name="settings_tcp_mode_summary">"Dexa que Tsuyu se reanicie ensin Wi-Fi. (Tsuyu tien d\'haber funcionáu una vegada dende qu\'arrancó el preséu.) El puertu ADB sigue abiertu na rede mentanto\'l mou TCP tea activu."</string>
     <string name="settings_tcp_mode_dialog_close_port">"El puertu TCP zárrase ensiguida. Pa volver activar el mou TCP fai falta Wi-Fi. ¿Siguir?"</string>
     <string name="settings_tcp_mode_closing_port">Zarrando\'l puertu TCP…</string>
     <string name="settings_restart_dialog_title">Fai falta reaniciar</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Salir d\'una rede de confianza namás se detecta mentanto Tsuyu s\'executa en segundu planu, por exemplu col Watchdog activáu</string>
     <string name="settings_wireless_off_stops_service">La depuración inalámbrica va desactivase nesta rede. La depuración USB ta desactivada, polo que Tsuyu va parar. ¿Siguir?</string>
     <string name="settings_trusted_wifi">Depuración inalámbrica namás nuna Wi-Fi de confianza</string>
-    <string name="settings_trusted_wifi_short">Namás en redes de confianza. Precisa accesu a la ubicación</string>
-    <string name="settings_trusted_wifi_summary">Los anicios automáticos activen la depuración inalámbrica namás mentres el preséu tea coneutáu a una rede de confianza. Desactívase cuando\'l preséu dexa esa rede. Tsuyu necesita accesu a la ubicación en tou momentu pa lleer el nome de la rede</string>
+    <string name="settings_trusted_wifi_short">Namás en redes d\'enfotu. Al dexar una, desactívase namás con \"Caltener activada la depuración inalámbrica\". Precisa l\'accesu al allugamientu</string>
+    <string name="settings_trusted_wifi_summary">Los anicios automáticos activen la depuración inalámbrica namás mentanto\'l preséu tea coneutáu a una rede d\'enfotu. Si \"Caltener activada la depuración inalámbrica\" ta activao, tamién se desactiva cuando\'l preséu dexa esa rede. Tsuyu precisa l\'accesu al allugamientu en tolo momento pa lleer el nome de la rede</string>
     <string name="settings_trusted_networks">Redes de confianza</string>
     <string name="settings_trusted_networks_add">Amestar la rede actual</string>
     <string name="settings_trusted_networks_unknown">Nun se pue lleer el nome de la rede. Coneuta a una Wi-Fi, activa la ubicación y permite l\'accesu a la ubicación en tou momentu.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Aniciar al abrir una aplicación escoyida</string>
     <string name="settings_start_on_app_summary">Anicia Tsuyu en segundu planu cuando s\'abra una de les aplicaciones escoyíes. Necesita Watchdog y l\'accesu al usu</string>
     <string name="settings_start_on_app_apps">Aplicaciones qu\'anicien Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">%d escoyíes</string>
     <string name="settings_start_on_app_usage_access">Tsuyu nun pudo conceder-se l\'accesu al usu. Permítilo nos axustes del sistema.</string>
     <string name="adb_limited_allow_anyway">Permitir de toes formes</string>
     <string name="adb_limited_allow_anyway_note">Pues permitir l\'aplicación de toes formes. Entós funciona ensin el permisu d\'execución y dalgunes funciones podríen fallar.</string>
     <string name="settings_keep_wireless_debugging_summary">Dexa activada la depuración inalámbrica dempués d\'aniciar Tsuyu. Los ordenadores enllazaos enantes na mesma rede puen conectase entós a ADB, polo que usa esto namás en redes de confianza</string>
     <string name="settings_auto_disable_usb_debugging">Desactivar la depuración USB automáticamente</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Desactiva la depuración USB cuando Tsuyu pare</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Desactivar la depuración USB cuando pares Tsuyu a mano</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Desactivar la depuración USB tamién zarra\'l puertu TCP. Dempués de parar Tsuyu a mano, yá nun pue reaniciase ensin Wi-Fi.</string>
     <string name="settings_language">Llingua</string>
     <string name="settings_translation_contributors">Collaboradores de la traducción</string>
     <string name="settings_user_interface">Aspeutu</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu yá s\'anicia en segundu planu</string>
     <string name="toast_accessibility_tv_only">Esti serviciu ta pensáu namás pa televisores</string>
     <string name="toast_pairing_timeout">Escosó\'l tiempu del enllaz</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Claru o escuru</string>
     <string name="dark_theme_off">Siempre claru</string>
     <string name="dark_theme_on">Siempre escuru</string>
     <string name="follow_system">Siguir el sistema</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Toles aplicaciones en posa</string>
     <string name="log_apps_resumed">Aplicaciones reanudaes</string>
     <string name="settings_log">Rexistru</string>
-    <string name="settings_activity_log">Rexistrar eventos</string>
-    <string name="settings_activity_log_summary">Anicios, paraes y accesos pa la llingüeta Rexistru</string>
+    <string name="settings_activity_log">Caltener un rexistru</string>
+    <string name="settings_activity_log_summary">Anicios, parades y accesos na llingüeta Rexistru</string>
     <string name="activity_log_filter_all">Too</string>
     <string name="activity_log_filter_service">Serviciu</string>
     <string name="activity_log_filter_boot">Arrinque</string>
@@ -446,7 +453,7 @@
     <string name="stealth_key_needed">La versión anubrida precisa la so clave de robla p\'anovase. Escueyi\'l ficheru %1$s que se guardó xunto al APK.</string>
     <string name="stealth_key_mismatch">Esti ficheru nun ye la clave de robla d\'esta aplicación.</string>
     <string name="notification_channel_auth_errors">Errores d\'autenticación</string>
-    <string name="settings_access_log">Rexistru d\'accesu</string>
+    <string name="settings_access_log">Rexistrar los servicios del sistema per aplicación</string>
     <string name="settings_access_log_summary">Rexistrar qué servicios del sistema usa cada aplicación per Tsuyu, nunca\'l conteníu. Toca una aplicación pa velos.</string>
     <string name="access_log_title">Accesu recién</string>
     <string name="access_log_empty">Nun se rexistró nada dende que\'l serviciu aniciare.</string>

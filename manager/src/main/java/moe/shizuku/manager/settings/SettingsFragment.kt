@@ -110,19 +110,20 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         if (it[ACCESS_FINE_LOCATION] == true) backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
     }
 
-    // What to do once the user has chosen a backup folder.
-    private var afterBackupFolder: (() -> Unit)? = null
+    // What to do once the user has chosen a backup folder, or canceled (false).
+    private var afterBackupFolder: ((Boolean) -> Unit)? = null
     private val backupFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         val then = afterBackupFolder
         afterBackupFolder = null
-        if (uri == null) return@registerForActivityResult
-        Backup.setFolder(requireContext(), uri)
-        updateBackup()
-        then?.invoke()
+        if (uri != null) {
+            Backup.setFolder(requireContext(), uri)
+            updateBackup()
+        }
+        then?.invoke(uri != null)
     }
 
-    private fun withBackupFolder(then: () -> Unit) {
-        if (Backup.hasAccess(requireContext())) return then()
+    private fun withBackupFolder(then: (Boolean) -> Unit) {
+        if (Backup.hasAccess(requireContext())) return then(true)
         afterBackupFolder = then
         backupFolder.launch(Backup.folderDocument())
     }
@@ -265,7 +266,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                             summary = context.getString(R.string.settings_tcp_mode_summary)
                             icon = maybeGetRestartIcon(KEY_TCP_MODE)
                             tcpPortPreference.isVisible = newValue
-                            bootModePreference.isVisible = newValue
                         }
                         
                         if (!newValue && !ShizukuStateMachine.isRunning() && needsRestart(KEY_TCP_MODE, newValue)) {
@@ -290,6 +290,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
         }
 
+        // Without usage access it would never see an app open, so it stays off until access is given.
         findPreference<Preference>(KEY_START_ON_APP)!!.setOnPreferenceChangeListener { _, newValue ->
             if (newValue == true && !StartOnApp.hasUsageAccess(context) && !StartOnApp.allowUsageAccess(context)) {
                 AppAlertDialogBuilder(context)
@@ -299,9 +300,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
+                return@setOnPreferenceChangeListener false
             }
             true
         }
+        updateStartOnAppSummary()
         findPreference<Preference>(KEY_START_ON_APP_PACKAGES)!!.setOnPreferenceClickListener {
             showStartOnAppPicker()
             true
@@ -328,7 +331,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
         }
         findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.apply {
-            isVisible = EnvironmentUtils.isTlsSupported()
             summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString()
             setOnPreferenceClickListener {
                 showTrustedNetworks(it)
@@ -349,9 +351,41 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         findPreference<Preference>(KEY_ANNOUNCE_STATE)!!.summary =
             context.getString(R.string.settings_announce_state_summary, ShizukuStateMachine.ACTION_STATE_CHANGED)
 
-        // Opening the TCP port at boot only makes sense where TCP mode can be chosen and is on.
+        // Without USB debugging adbd stops, and the TCP port with it: say so where TCP mode is on.
+        findPreference<TwoStatePreference>(KEY_AUTO_DISABLE_USB_DEBUGGING)!!.apply {
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != true || !tcpModePreference.isVisible || !tcpModePreference.isChecked) return@setOnPreferenceChangeListener true
+                AppAlertDialogBuilder(context)
+                    .setMessage(R.string.settings_auto_disable_usb_debugging_tcp)
+                    .setPositiveButton(android.R.string.ok) { _, _ -> isChecked = true }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+                false
+            }
+        }
+
+        findPreference<IntegerSimpleMenuPreference>(KEY_LIVENESS_INTERVAL)!!.apply {
+            entries = (intArrayOf(15, 30, 60, 120).map { context.getString(R.string.liveness_interval_minutes, it) } +
+                context.getString(R.string.update_interval_custom)).toTypedArray()
+            fun showSummary(minutes: Int) {
+                summary = context.getString(R.string.liveness_interval_minutes, minutes)
+            }
+            showSummary(ShizukuSettings.getLivenessIntervalMinutes())
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != ShizukuSettings.LIVENESS_CUSTOM) {
+                    showSummary(newValue as Int)
+                    return@setOnPreferenceChangeListener true
+                }
+                askNumber(R.string.liveness_interval_custom_title, ShizukuSettings.getLivenessIntervalMinutes(), 15..24 * 60) {
+                    ShizukuSettings.getPreferences().edit().putInt(KEY_LIVENESS_INTERVAL_CUSTOM, it).apply()
+                    value = ShizukuSettings.LIVENESS_CUSTOM
+                    showSummary(it)
+                }
+                false
+            }
+        }
+
         bootModePreference = findPreference(KEY_BOOT_MODE)!!
-        bootModePreference.isVisible = EnvironmentUtils.isTlsSupported() && tcpModePreference.isChecked
         findPreference<IntegerSimpleMenuPreference>(UsageInsight.KEY_REVOKE_UNUSED)!!.entries = arrayOf<CharSequence>(
             context.getString(R.string.off),
             context.getString(R.string.revoke_unused_after_days, 30),
@@ -463,24 +497,12 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     showSummary(newValue as Int)
                     return@setOnPreferenceChangeListener true
                 }
-                val pad = (24 * resources.displayMetrics.density).toInt()
-                val input = EditText(context).apply {
-                    inputType = InputType.TYPE_CLASS_NUMBER
-                    setText(UpdateCheckWorker.intervalHours().toString())
+                askNumber(R.string.update_interval_custom_title, UpdateCheckWorker.intervalHours(), 1..24 * 30) { hours ->
+                    ShizukuSettings.getPreferences().edit()
+                        .putInt(UpdateCheckWorker.KEY_INTERVAL_CUSTOM, hours).apply()
+                    value = UpdateCheckWorker.CUSTOM
+                    showSummary(value)
                 }
-                AppAlertDialogBuilder(context)
-                    .setTitle(R.string.update_interval_custom_title)
-                    .setView(FrameLayout(context).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
-                    .setPositiveButton(android.R.string.ok) { _, _ ->
-                        val hours = input.text.toString().toIntOrNull()?.coerceIn(1, 24 * 30)
-                            ?: return@setPositiveButton
-                        ShizukuSettings.getPreferences().edit()
-                            .putInt(UpdateCheckWorker.KEY_INTERVAL_CUSTOM, hours).apply()
-                        value = UpdateCheckWorker.CUSTOM
-                        showSummary(value)
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
                 false
             }
         }
@@ -491,11 +513,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             true
         }
         findPreference<Preference>("backup_now")!!.setOnPreferenceClickListener {
-            withBackupFolder { backupNow() }
+            withBackupFolder { if (it) backupNow() }
             true
         }
         findPreference<Preference>("backup_restore")!!.setOnPreferenceClickListener {
-            withBackupFolder { showRestore(requireActivity()) }
+            withBackupFolder { if (it) showRestore(requireActivity()) }
             true
         }
         findPreference<IntegerSimpleMenuPreference>(Backup.KEY_KEEP)!!.entries = arrayOf<CharSequence>("1", "3", "5", "10", "30")
@@ -505,28 +527,27 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     getString(R.string.backup_interval_custom_title) + ": " + Backup.customDays() else "%s"
             }
             showSummary(value)
+            // Automatic backups need a folder: ask for one right away, and without one they stay off.
+            val needFolder = {
+                withBackupFolder { chosen ->
+                    if (!chosen) {
+                        value = 0
+                        showSummary(value)
+                    }
+                }
+            }
             setOnPreferenceChangeListener { _, newValue ->
                 if (newValue != Backup.CUSTOM) {
                     showSummary(newValue as Int)
+                    if (newValue != 0) needFolder()
                     return@setOnPreferenceChangeListener true
                 }
-                val pad = (24 * resources.displayMetrics.density).toInt()
-                val input = EditText(context).apply {
-                    inputType = InputType.TYPE_CLASS_NUMBER
-                    setText(Backup.customDays().toString())
+                askNumber(R.string.backup_interval_custom_title, Backup.customDays(), 1..Backup.MAX_DAYS) { days ->
+                    ShizukuSettings.getPreferences().edit().putInt(Backup.KEY_INTERVAL_CUSTOM, days).apply()
+                    value = Backup.CUSTOM
+                    showSummary(value)
+                    needFolder()
                 }
-                AppAlertDialogBuilder(context)
-                    .setTitle(R.string.backup_interval_custom_title)
-                    .setView(FrameLayout(context).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
-                    .setPositiveButton(android.R.string.ok) { _, _ ->
-                        val days = input.text.toString().toIntOrNull()?.coerceIn(1, Backup.MAX_DAYS)
-                            ?: return@setPositiveButton
-                        ShizukuSettings.getPreferences().edit().putInt(Backup.KEY_INTERVAL_CUSTOM, days).apply()
-                        value = Backup.CUSTOM
-                        showSummary(value)
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
                 false
             }
         }
@@ -549,6 +570,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         legacyPairingPreference.apply {
             isVisible = !EnvironmentUtils.isTelevision()
         }
+
+        updateDependents()
     }
 
     // Background search needs "Check for updates" to be on.
@@ -587,7 +610,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             AppsCache.KEY_ENABLED -> if (!sharedPreferences.getBoolean(key, true)) AppsCache.clear()
             KEY_WATCHDOG -> watchdogPreference.isChecked = ShizukuSettings.isWatchdogRunning()
             // The running watchdog picks the change up when it is started again.
-            KEY_START_ON_APP, ShizukuSettings.Keys.KEY_LIVENESS_PROBE -> if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
+            KEY_START_ON_APP, KEY_LIVENESS_PROBE, KEY_LIVENESS_SCREEN_OFF, KEY_LIVENESS_INTERVAL, KEY_LIVENESS_INTERVAL_CUSTOM ->
+                if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
+            KEY_START_ON_APP_PACKAGES -> updateStartOnAppSummary()
             KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING -> TrustedWifi.updateWatch(requireContext())
             UsageInsight.KEY_ACCESS_LOG, UsageInsight.KEY_REVOKE_UNUSED, ShizukuSettings.Keys.KEY_BLOCK_REQUESTS -> UsageInsight.pushOptions()
             ShizukuSettings.Keys.KEY_IDLE_STOP -> ShizukuStateMachine.sendIdleTimeout()
@@ -606,6 +631,48 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 UpdateCheckWorker.schedule(requireContext())
             }
         }
+        updateDependents()
+    }
+
+    /** Options that only matter while another one is on are hidden while it is off. */
+    private fun updateDependents() {
+        val context = requireContext()
+        fun show(key: String, visible: Boolean) {
+            findPreference<Preference>(key)!!.isVisible = visible
+        }
+        // Opening only the TCP port at boot needs TCP mode, a start over adb, and USB debugging left on.
+        bootModePreference.isVisible = startOnBootPreference.isEnabled && ShizukuSettings.getStartOnBoot(context) &&
+            EnvironmentUtils.isTlsSupported() && ShizukuSettings.getTcpMode() && !ShizukuSettings.getAutoDisableUsbDebugging() &&
+            ShizukuSettings.getLastLaunchMode() != ShizukuSettings.LaunchMethod.ROOT
+        val watchdog = ShizukuSettings.getWatchdog()
+        show(KEY_LIVENESS_PROBE, watchdog)
+        show(KEY_LIVENESS_SCREEN_OFF, watchdog && ShizukuSettings.getLivenessProbe())
+        show(KEY_LIVENESS_INTERVAL, watchdog && ShizukuSettings.getLivenessScreenOff())
+        show(KEY_START_ON_APP_PACKAGES, watchdog && ShizukuSettings.getStartOnApp())
+        show(KEY_TRUSTED_NETWORKS, EnvironmentUtils.isTlsSupported() && ShizukuSettings.getTrustedWifiOnly())
+        val updates = findPreference<TwoStatePreference>(UpdateCheckWorker.KEY_ENABLED)!!.let { it.isEnabled && it.isChecked }
+        show(UpdateCheckWorker.KEY_INTERVAL, updates)
+        show("update_auto_install", updates)
+    }
+
+    private fun updateStartOnAppSummary() {
+        findPreference<Preference>(KEY_START_ON_APP_PACKAGES)!!.summary =
+            getString(R.string.settings_start_on_app_apps_count, ShizukuSettings.getStartOnAppPackages().size)
+    }
+
+    private fun askNumber(title: Int, current: Int, range: IntRange, then: (Int) -> Unit) {
+        val context = requireContext()
+        val pad = (24 * resources.displayMetrics.density).toInt()
+        val input = EditText(context).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            setText(current.toString())
+        }
+        AppAlertDialogBuilder(context)
+            .setTitle(title)
+            .setView(FrameLayout(context).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
+            .setPositiveButton(android.R.string.ok) { _, _ -> input.text.toString().toIntOrNull()?.coerceIn(range)?.let(then) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     override fun onCreateRecyclerView(
@@ -634,17 +701,20 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
     }
 
-    // Only apps that asked for access are offered, and only the running server knows them.
+    // Only apps that asked for access are offered. The running server knows them, otherwise the list of its last run is used.
     private fun showStartOnAppPicker() {
         val context = requireContext()
-        val packages = runCatching { AuthorizationManager.getPackages() }.getOrNull()?.distinctBy { it.packageName }
-        if (packages == null) {
+        val apps = (runCatching { AuthorizationManager.getPackages() }.getOrNull()
+            ?.map { it.packageName to (it.applicationInfo?.loadLabel(context.packageManager)?.toString() ?: it.packageName) }
+            ?: AppsCache.load().map { it.packageName to it.label }.takeIf { it.isNotEmpty() })
+            ?.distinctBy { it.first }
+        if (apps == null) {
             val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
             SnackbarHelper.show(context, requireView(), message)
             return
         }
-        val names = packages.map { it.packageName }
-        val labels = packages.map { it.applicationInfo?.loadLabel(context.packageManager) ?: it.packageName }
+        val names = apps.map { it.first }
+        val labels = apps.map { it.second }
         val chosen = ShizukuSettings.getStartOnAppPackages().toMutableSet()
         AppAlertDialogBuilder(context)
             .setTitle(R.string.settings_start_on_app_apps)

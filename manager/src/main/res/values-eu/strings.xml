@@ -120,7 +120,7 @@
     <string name="settings_behavior">Portaera</string>
     <string name="settings_category_start">Abioa</string>
     <string name="settings_category_on_demand">Exekutatu behar denean soilik</string>
-    <string name="settings_category_on_demand_summary">Elkarrekin, Tsuyu aukeratutako aplikazio batek behar duen bitartean soilik exekutatzen da.</string>
+    <string name="settings_category_on_demand_summary">Biak batera, Tsuyuk aukeratutako aplikazio batek behar duen bitartean soilik funtzionatzen du.</string>
     <string name="settings_category_reliability">Fidagarritasuna</string>
     <string name="settings_category_connection">Konexioa</string>
     <string name="settings_category_access">Sarbidea eta pribatutasuna</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Mantendu ADB baimenak</string>
     <string name="settings_keep_adb_authorization_summary">Androidek ahaztu egiten ditu 7 egunez konektatu ez diren ordenagailu eta aplikazio baimenduak. Aktibatu horiek mantentzeko. Gailu osoari aplikatzen zaio</string>
     <string name="settings_liveness_probe">Egiaztatu Tsuyuk erantzuten duela</string>
-    <string name="settings_liveness_probe_summary">Berrabiarazi Tsuyu erantzuteari uzten dionean</string>
+    <string name="settings_liveness_probe_summary">Berrabiarazi Tsuyu erantzuteari uzten dionean. Minutu gutxitan behin egiaztatzen du pantaila piztuta dagoen bitartean</string>
+    <string name="settings_liveness_screen_off">Egiaztatu pantaila itzalita dagoenean ere</string>
+    <string name="settings_liveness_screen_off_summary">Egiaztapen bakoitzean gailua une batez esnatzen du</string>
+    <string name="settings_liveness_interval">Tartea pantaila itzalita dagoenean</string>
+    <string name="liveness_interval_minutes">%d min-ro</string>
+    <string name="liveness_interval_custom_title">Tartea minututan</string>
     <string name="log_unresponsive">Tsuyuk erantzuteari utzi dio</string>
     <string name="settings_idle_stop">Gelditu aplikaziorik Tsuyu erabiltzen ez duenean</string>
     <string name="idle_stop_15m">15 minuturen ondoren</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Ireki Tsuyu abiarazteko</string>
     <string name="home_automation_allow_intents">Baimendu hasteko eta gelditzeko intent-ak</string>
     <string name="settings_tcp_mode">TCP modua</string>
-    <string name="settings_tcp_mode_summary">"Tsuyu Wi-Fi gabe berrabiarazteko aukera ematen du. (Tsuyu behin exekutatu behar da gailua piztu zenetik.)"</string>
+    <string name="settings_tcp_mode_summary">"Tsuyu Wi-Fi gabe berrabiarazteko aukera ematen du. (Tsuyu behin exekutatu behar da gailua piztu zenetik.) TCP modua aktibatuta dagoen bitartean, ADB ataka irekita geratzen da sarean."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portua berehala ixten da. TCP modua berriro aktibatzeko Wi-Fi behar da. Jarraitu?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portua ixten…</string>
     <string name="settings_restart_dialog_title">Berrabiaraztea behar da</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Sare fidagarri bat uztea Tsuyu atzeko planoan exekutatzen ari denean soilik antzematen da, adibidez Watchdog aktibatuta dagoenean</string>
     <string name="settings_wireless_off_stops_service">Hari gabeko arazketa desaktibatu egingo da sare honetan. USB bidezko arazketa desaktibatuta dago, beraz Tsuyu gelditu egingo da. Jarraitu?</string>
     <string name="settings_trusted_wifi">Hari gabeko arazketa Wi-Fi sare fidagarrian soilik</string>
-    <string name="settings_trusted_wifi_short">Sare fidagarrietan soilik. Kokapenerako sarbidea behar du</string>
-    <string name="settings_trusted_wifi_summary">Hasiera automatikoek hari gabeko arazketa aktibatzen dute gailua sare fidagarri batera konektatuta dagoen bitartean soilik. Gailuak sare hori uzten duenean desaktibatu egiten da. Tsuyuk kokapenerako sarbidea behar du denbora guztian, sarearen izena irakurtzeko</string>
+    <string name="settings_trusted_wifi_short">Sare fidagarrietan soilik. Bat uztean, \"Mantendu hari gabeko arazketa aktibatuta\" aktibatuta badago soilik desaktibatzen da. Kokapenerako sarbidea behar du</string>
+    <string name="settings_trusted_wifi_summary">Abio automatikoek hari gabeko arazketa aktibatzen dute gailua sare fidagarri batera konektatuta dagoen bitartean soilik. \"Mantendu hari gabeko arazketa aktibatuta\" aktibatuta badago, gailuak sare hori uztean ere desaktibatzen da. Tsuyuk beti behar du kokapenerako sarbidea sarearen izena irakurtzeko</string>
     <string name="settings_trusted_networks">Sare fidagarriak</string>
     <string name="settings_trusted_networks_add">Gehitu uneko sarea</string>
     <string name="settings_trusted_networks_unknown">Ezin da sarearen izena irakurri. Konektatu Wi-Fira, aktibatu kokapena eta baimendu kokapenerako sarbidea denbora guztian.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Hasi aukeratutako aplikazio bat irekitzean</string>
     <string name="settings_start_on_app_summary">Tsuyu atzeko planoan hasten du aukeratutako aplikazioetako bat irekitzen denean. Watchdog eta erabilera-sarbidea behar ditu</string>
     <string name="settings_start_on_app_apps">Tsuyu hasten duten aplikazioak</string>
+    <string name="settings_start_on_app_apps_count">%d aukeratuta</string>
     <string name="settings_start_on_app_usage_access">Tsuyuk ezin izan dio bere buruari erabilera-sarbidea eman. Baimendu sistemaren ezarpenetan.</string>
     <string name="adb_limited_allow_anyway">Baimendu hala ere</string>
     <string name="adb_limited_allow_anyway_note">Aplikazioa hala ere baimendu dezakezu. Orduan exekuzio-denborako baimenik gabe funtzionatzen du, eta funtzio batzuk huts egin dezakete.</string>
     <string name="settings_keep_wireless_debugging_summary">Hari gabeko arazketak aktibatuta jarraitzen du Tsuyu hasi ondoren. Sare berean lehendik parekatutako ordenagailuak ADBra konekta daitezke orduan, beraz erabili konfiantzazko sareetan soilik</string>
     <string name="settings_auto_disable_usb_debugging">Desaktibatu USB bidezko arazketa automatikoki</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Desaktibatu USB bidezko arazketa Tsuyu gelditzen denean</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Desaktibatu USB arazketa Tsuyu eskuz gelditzen duzunean</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB arazketa desaktibatzeak TCP ataka ere ixten du. Tsuyu eskuz gelditu ondoren, ezin da Wi-Fi gabe berrabiarazi.</string>
     <string name="settings_language">Hizkuntza</string>
     <string name="settings_translation_contributors">Itzulpenaren laguntzaileak</string>
     <string name="settings_user_interface">Itxura</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu hasten ari da jada atzeko planoan</string>
     <string name="toast_accessibility_tv_only">Zerbitzu hau telebistentzat soilik da</string>
     <string name="toast_pairing_timeout">Parekatzeko denbora agortu da</string>
-    <string name="dark_theme">Gaia</string>
+    <string name="dark_theme">Argia edo iluna</string>
     <string name="dark_theme_off">Beti argia</string>
     <string name="dark_theme_on">Beti iluna</string>
     <string name="follow_system">Sistemaren araberakoa</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Aplikazio guztiak pausatuta</string>
     <string name="log_apps_resumed">Aplikazioak berraktibatu dira</string>
     <string name="settings_log">Erregistroa</string>
-    <string name="settings_activity_log">Erregistratu gertaerak</string>
-    <string name="settings_activity_log_summary">Hasierak, geldiarazteak eta sarbideak Erregistroa fitxarako</string>
+    <string name="settings_activity_log">Erregistroa gorde</string>
+    <string name="settings_activity_log_summary">Abioak, gelditzeak eta sarbideak Erregistroa fitxan</string>
     <string name="activity_log_filter_all">Guztiak</string>
     <string name="activity_log_filter_service">Zerbitzua</string>
     <string name="activity_log_filter_boot">Abiaraztea</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Ezkutuko bertsioak bere sinadura-gakoa behar du eguneratzeko. Hautatu APKarekin batera gorde zen %1$s fitxategia.</string>
     <string name="stealth_key_mismatch">Fitxategi hau ez da aplikazio honen sinadura-gakoa.</string>
     <string name="notification_channel_auth_errors">Autentifikazio-erroreak</string>
-    <string name="settings_access_log">Sarbide-erregistroa</string>
+    <string name="settings_access_log">Erregistratu sistema-zerbitzuak aplikazioka</string>
     <string name="settings_access_log_summary">Erregistratu aplikazio bakoitzak Tsuyu bidez zein sistema-zerbitzu erabiltzen dituen, inoiz ez edukia. Sakatu aplikazio bat ikusteko.</string>
     <string name="access_log_title">Azken sarbideak</string>
     <string name="access_log_empty">Ez da ezer erregistratu zerbitzua abiarazi zenetik.</string>

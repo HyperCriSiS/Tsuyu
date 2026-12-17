@@ -120,7 +120,7 @@
     <string name="settings_behavior">Comportamento</string>
     <string name="settings_category_start">Início</string>
     <string name="settings_category_on_demand">Executar só quando necessário</string>
-    <string name="settings_category_on_demand_summary">Juntos, o Tsuyu só fica em execução enquanto um app escolhido precisa dele.</string>
+    <string name="settings_category_on_demand_summary">Juntos, o Tsuyu só funciona enquanto um app escolhido precisa dele.</string>
     <string name="settings_category_reliability">Confiabilidade</string>
     <string name="settings_category_connection">Conexão</string>
     <string name="settings_category_access">Acesso e privacidade</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Manter as autorizações do ADB</string>
     <string name="settings_keep_adb_authorization_summary">O Android esquece computadores e apps autorizados que não se conectam há 7 dias. Ative para mantê-los. Vale para todo o dispositivo</string>
     <string name="settings_liveness_probe">Verificar se o Tsuyu responde</string>
-    <string name="settings_liveness_probe_summary">Reiniciar o Tsuyu quando ele parar de responder</string>
+    <string name="settings_liveness_probe_summary">Reiniciar o Tsuyu quando ele parar de responder. Verifica a cada poucos minutos enquanto a tela está ligada</string>
+    <string name="settings_liveness_screen_off">Verificar também com a tela desligada</string>
+    <string name="settings_liveness_screen_off_summary">Desperta o dispositivo por um instante a cada verificação</string>
+    <string name="settings_liveness_interval">Intervalo com a tela desligada</string>
+    <string name="liveness_interval_minutes">A cada %d min</string>
+    <string name="liveness_interval_custom_title">Intervalo em minutos</string>
     <string name="log_unresponsive">O Tsuyu parou de responder</string>
     <string name="settings_idle_stop">Parar quando nenhum app usar o Tsuyu</string>
     <string name="idle_stop_15m">Após 15 minutos</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Abra o Tsuyu para iniciá-lo</string>
     <string name="home_automation_allow_intents">Permitir intents de iniciar e parar</string>
     <string name="settings_tcp_mode">Modo TCP</string>
-    <string name="settings_tcp_mode_summary">"Permite reiniciar o Tsuyu sem Wi-Fi. (O Tsuyu precisa ter sido executado uma vez desde que o dispositivo ligou.)"</string>
+    <string name="settings_tcp_mode_summary">"Permite reiniciar o Tsuyu sem Wi-Fi. (O Tsuyu precisa ter sido executado uma vez desde que o dispositivo ligou.) A porta ADB fica aberta na rede enquanto o modo TCP está ativado."</string>
     <string name="settings_tcp_mode_dialog_close_port">"A porta TCP será fechada imediatamente. Ativar o modo TCP de novo exige Wi-Fi. Continuar?"</string>
     <string name="settings_tcp_mode_closing_port">Fechando a porta TCP…</string>
     <string name="settings_restart_dialog_title">Reinicialização necessária</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Sair de uma rede confiável só é detectado enquanto o Tsuyu é executado em segundo plano, por exemplo com o Watchdog ativado</string>
     <string name="settings_wireless_off_stops_service">A depuração sem fio será desativada nesta rede. A depuração USB está desativada, então o Tsuyu será parado. Continuar?</string>
     <string name="settings_trusted_wifi">Depuração sem fio somente em Wi-Fi confiável</string>
-    <string name="settings_trusted_wifi_short">Somente em redes confiáveis. Requer acesso ao local</string>
-    <string name="settings_trusted_wifi_summary">As inicializações automáticas ativam a depuração sem fio apenas enquanto o dispositivo estiver conectado a uma rede confiável. Ela é desativada quando o dispositivo sai dessa rede. O Tsuyu precisa de acesso ao local o tempo todo para ler o nome da rede</string>
+    <string name="settings_trusted_wifi_short">Somente em redes confiáveis. Ao sair de uma, só é desativada com \"Manter a depuração sem fio ativada\" ativado. Requer acesso à localização</string>
+    <string name="settings_trusted_wifi_summary">Os inícios automáticos ativam a depuração sem fio somente enquanto o dispositivo está conectado a uma rede confiável. Se \"Manter a depuração sem fio ativada\" estiver ativado, ela também é desativada quando o dispositivo sai dessa rede. O Tsuyu precisa de acesso à localização o tempo todo para ler o nome da rede</string>
     <string name="settings_trusted_networks">Redes confiáveis</string>
     <string name="settings_trusted_networks_add">Adicionar rede atual</string>
     <string name="settings_trusted_networks_unknown">Não é possível ler o nome da rede. Conecte-se ao Wi-Fi, ative a localização e permita o acesso ao local o tempo todo.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Iniciar quando um app escolhido for aberto</string>
     <string name="settings_start_on_app_summary">Inicia o Tsuyu em segundo plano quando um dos apps escolhidos é aberto. Requer o Watchdog e o acesso a dados de uso</string>
     <string name="settings_start_on_app_apps">Apps que iniciam o Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">%d escolhidos</string>
     <string name="settings_start_on_app_usage_access">O Tsuyu não conseguiu conceder a si mesmo acesso a dados de uso. Permita nas configurações do sistema.</string>
     <string name="adb_limited_allow_anyway">Permitir mesmo assim</string>
     <string name="adb_limited_allow_anyway_note">Você pode permitir o app mesmo assim. Ele funcionará sem a permissão de tempo de execução, e algumas funções podem falhar.</string>
     <string name="settings_keep_wireless_debugging_summary">Deixa a depuração sem fio ativada depois que o Tsuyu inicia. Computadores já pareados na mesma rede poderão se conectar ao ADB, então use apenas em redes confiáveis</string>
     <string name="settings_auto_disable_usb_debugging">Desativar a depuração USB automaticamente</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Desativa a depuração USB quando o Tsuyu for parado</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Desativar a depuração USB quando você parar o Tsuyu manualmente</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Desativar a depuração USB também fecha a porta TCP. Depois de parar o Tsuyu manualmente, ele não pode mais reiniciar sem Wi-Fi.</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_translation_contributors">Colaboradores da tradução</string>
     <string name="settings_user_interface">Aparência</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">O Tsuyu já está iniciando em segundo plano</string>
     <string name="toast_accessibility_tv_only">Este serviço é destinado apenas a TVs</string>
     <string name="toast_pairing_timeout">Tempo de pareamento esgotado</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Claro ou escuro</string>
     <string name="dark_theme_off">Sempre claro</string>
     <string name="dark_theme_on">Sempre escuro</string>
     <string name="follow_system">Seguir o sistema</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Todos os apps pausados</string>
     <string name="log_apps_resumed">Apps retomados</string>
     <string name="settings_log">Registro</string>
-    <string name="settings_activity_log">Registrar eventos</string>
-    <string name="settings_activity_log_summary">Inícios, paradas e acessos para a guia Registro</string>
+    <string name="settings_activity_log">Manter um registro</string>
+    <string name="settings_activity_log_summary">Inícios, paradas e acessos na guia Registro</string>
     <string name="activity_log_filter_all">Tudo</string>
     <string name="activity_log_filter_service">Serviço</string>
     <string name="activity_log_filter_boot">Inicialização</string>
@@ -446,7 +453,7 @@
     <string name="stealth_key_needed">A versão oculta precisa da chave de assinatura para se atualizar. Escolha o arquivo %1$s que foi salvo junto com o APK.</string>
     <string name="stealth_key_mismatch">Este arquivo não é a chave de assinatura deste app.</string>
     <string name="notification_channel_auth_errors">Erros de autenticação</string>
-    <string name="settings_access_log">Registro de acesso</string>
+    <string name="settings_access_log">Registrar os serviços do sistema por app</string>
     <string name="settings_access_log_summary">Registrar quais serviços do sistema cada app usa pelo Tsuyu, nunca o conteúdo. Toque em um app para ver.</string>
     <string name="access_log_title">Acesso recente</string>
     <string name="access_log_empty">Nada registrado desde que o serviço foi iniciado.</string>

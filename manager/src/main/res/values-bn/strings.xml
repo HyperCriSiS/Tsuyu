@@ -120,7 +120,7 @@
     <string name="settings_behavior">আচরণ</string>
     <string name="settings_category_start">শুরু</string>
     <string name="settings_category_on_demand">শুধু প্রয়োজনের সময় চালান</string>
-    <string name="settings_category_on_demand_summary">একসাথে, নির্বাচিত অ্যাপের প্রয়োজন থাকা পর্যন্তই Tsuyu চলে।</string>
+    <string name="settings_category_on_demand_summary">দুটো একসাথে থাকলে Tsuyu শুধু বেছে নেওয়া অ্যাপের দরকার থাকা পর্যন্ত চলে।</string>
     <string name="settings_category_reliability">নির্ভরযোগ্যতা</string>
     <string name="settings_category_connection">সংযোগ</string>
     <string name="settings_category_access">অ্যাক্সেস ও গোপনীয়তা</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB অনুমোদন রেখে দিন</string>
     <string name="settings_keep_adb_authorization_summary">৭ দিন সংযোগ না করা অনুমোদিত কম্পিউটার ও অ্যাপ Android ভুলে যায়। সেগুলো রাখতে এটি চালু করুন। পুরো ডিভাইসে প্রযোজ্য</string>
     <string name="settings_liveness_probe">Tsuyu সাড়া দিচ্ছে কি না পরীক্ষা করুন</string>
-    <string name="settings_liveness_probe_summary">Tsuyu সাড়া দেওয়া বন্ধ করলে আবার চালু করুন</string>
+    <string name="settings_liveness_probe_summary">Tsuyu সাড়া দেওয়া বন্ধ করলে আবার চালু করুন। স্ক্রিন চালু থাকা অবস্থায় কয়েক মিনিট পরপর যাচাই করে</string>
+    <string name="settings_liveness_screen_off">স্ক্রিন বন্ধ থাকলেও যাচাই করুন</string>
+    <string name="settings_liveness_screen_off_summary">প্রতিটি যাচাইয়ের জন্য ডিভাইসকে অল্প সময় জাগায়</string>
+    <string name="settings_liveness_interval">স্ক্রিন বন্ধ থাকার সময় বিরতি</string>
+    <string name="liveness_interval_minutes">প্রতি %d মিনিটে</string>
+    <string name="liveness_interval_custom_title">মিনিটে বিরতি</string>
     <string name="log_unresponsive">Tsuyu সাড়া দেওয়া বন্ধ করেছে</string>
     <string name="settings_idle_stop">কোনো অ্যাপ Tsuyu ব্যবহার না করলে বন্ধ করুন</string>
     <string name="idle_stop_15m">১৫ মিনিট পরে</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">চালু করতে Tsuyu খুলুন</string>
     <string name="home_automation_allow_intents">চালু ও বন্ধ করার Intent-এর অনুমতি দিন</string>
     <string name="settings_tcp_mode">TCP মোড</string>
-    <string name="settings_tcp_mode_summary">"Wi-Fi ছাড়াই Tsuyu আবার চালু হতে দেয়। (ডিভাইস চালু হওয়ার পর Tsuyu অন্তত একবার চলে থাকতে হবে।)"</string>
+    <string name="settings_tcp_mode_summary">"Wi-Fi ছাড়াই Tsuyu আবার চালু হতে দেয়। (ডিভাইস চালু হওয়ার পর Tsuyu অন্তত একবার চলে থাকতে হবে।) TCP মোড চালু থাকা অবস্থায় ADB পোর্ট নেটওয়ার্কে খোলা থাকে।"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP পোর্ট সঙ্গে সঙ্গে বন্ধ হয়ে যাবে। TCP মোড আবার চালু করতে Wi-Fi লাগবে। চালিয়ে যাবেন?"</string>
     <string name="settings_tcp_mode_closing_port">TCP পোর্ট বন্ধ করা হচ্ছে…</string>
     <string name="settings_restart_dialog_title">আবার চালু করা প্রয়োজন</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">বিশ্বস্ত নেটওয়ার্ক ছেড়ে যাওয়া শুধু তখনই ধরা পড়ে যখন Tsuyu ব্যাকগ্রাউন্ডে চলে, যেমন Watchdog চালু থাকলে</string>
     <string name="settings_wireless_off_stops_service">এই নেটওয়ার্কে ওয়্যারলেস ডিবাগিং বন্ধ করা হবে। USB ডিবাগিং বন্ধ আছে, তাই Tsuyu বন্ধ হয়ে যাবে। চালিয়ে যাবেন?</string>
     <string name="settings_trusted_wifi">ওয়্যারলেস ডিবাগিং শুধু বিশ্বস্ত Wi-Fi-তে</string>
-    <string name="settings_trusted_wifi_short">শুধু বিশ্বস্ত নেটওয়ার্কে। লোকেশন অ্যাক্সেস প্রয়োজন</string>
-    <string name="settings_trusted_wifi_summary">স্বয়ংক্রিয়ভাবে চালু হলে ওয়্যারলেস ডিবাগিং শুধু তখনই চালু হয় যখন ডিভাইস কোনো বিশ্বস্ত নেটওয়ার্কের সাথে সংযুক্ত থাকে। ডিভাইস সেই নেটওয়ার্ক ছেড়ে গেলে এটি বন্ধ হয়ে যায়। নেটওয়ার্কের নাম পড়তে Tsuyu-র সব সময় লোকেশন অ্যাক্সেস প্রয়োজন</string>
+    <string name="settings_trusted_wifi_short">শুধু বিশ্বস্ত নেটওয়ার্কে। কোনোটি ছেড়ে গেলে শুধু \"ওয়্যারলেস ডিবাগিং চালু রাখুন\" চালু থাকলে বন্ধ হয়। লোকেশন অ্যাক্সেস লাগে</string>
+    <string name="settings_trusted_wifi_summary">স্বয়ংক্রিয় শুরু শুধু ডিভাইস বিশ্বস্ত নেটওয়ার্কে যুক্ত থাকার সময় ওয়্যারলেস ডিবাগিং চালু করে। \"ওয়্যারলেস ডিবাগিং চালু রাখুন\" চালু থাকলে ডিভাইস সেই নেটওয়ার্ক ছেড়ে গেলে এটিও বন্ধ হয়। নেটওয়ার্কের নাম পড়তে Tsuyu-এর সবসময় লোকেশন অ্যাক্সেস লাগে</string>
     <string name="settings_trusted_networks">বিশ্বস্ত নেটওয়ার্ক</string>
     <string name="settings_trusted_networks_add">বর্তমান নেটওয়ার্ক যোগ করুন</string>
     <string name="settings_trusted_networks_unknown">নেটওয়ার্কের নাম পড়া যাচ্ছে না। Wi-Fi-তে সংযুক্ত হন, লোকেশন চালু করুন এবং সব সময় লোকেশন অ্যাক্সেসের অনুমতি দিন।</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">নির্বাচিত অ্যাপ খুললে চালু করুন</string>
     <string name="settings_start_on_app_summary">নির্বাচিত অ্যাপগুলোর কোনোটি খোলা হলে Tsuyu ব্যাকগ্রাউন্ডে চালু করে। Watchdog এবং ব্যবহারের অ্যাক্সেস প্রয়োজন</string>
     <string name="settings_start_on_app_apps">যেসব অ্যাপ Tsuyu চালু করে</string>
+    <string name="settings_start_on_app_apps_count">%dটি বেছে নেওয়া</string>
     <string name="settings_start_on_app_usage_access">Tsuyu নিজেকে ব্যবহারের অ্যাক্সেস দিতে পারেনি। সিস্টেম সেটিংসে এটির অনুমতি দিন।</string>
     <string name="adb_limited_allow_anyway">তবুও অনুমতি দিন</string>
     <string name="adb_limited_allow_anyway_note">আপনি অ্যাপটিকে তবুও অনুমতি দিতে পারেন। তখন এটি রানটাইম অনুমতি ছাড়াই কাজ করে এবং কিছু ফাংশন ব্যর্থ হতে পারে।</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu চালু হওয়ার পরও ওয়্যারলেস ডিবাগিং চালু থাকবে। তখন একই নেটওয়ার্কের আগে পেয়ার করা কম্পিউটার ADB-তে কানেক্ট করতে পারবে, তাই শুধু বিশ্বস্ত নেটওয়ার্কে ব্যবহার করুন</string>
     <string name="settings_auto_disable_usb_debugging">USB ডিবাগিং নিজে থেকে বন্ধ করুন</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu বন্ধ হলে USB ডিবাগিং বন্ধ করুন</string>
+    <string name="settings_auto_disable_usb_debugging_summary">আপনি নিজে Tsuyu বন্ধ করলে USB ডিবাগিং বন্ধ করুন</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB ডিবাগিং বন্ধ করলে TCP পোর্টও বন্ধ হয়ে যায়। নিজে Tsuyu বন্ধ করার পর এটি আর Wi-Fi ছাড়া আবার চালু হতে পারে না।</string>
     <string name="settings_language">ভাষা</string>
     <string name="settings_translation_contributors">অনুবাদে অবদানকারী</string>
     <string name="settings_user_interface">চেহারা</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu ইতিমধ্যে ব্যাকগ্রাউন্ডে চালু হচ্ছে</string>
     <string name="toast_accessibility_tv_only">এই পরিষেবা শুধু টিভির জন্য</string>
     <string name="toast_pairing_timeout">পেয়ারিংয়ের সময় শেষ হয়ে গেছে</string>
-    <string name="dark_theme">থিম</string>
+    <string name="dark_theme">হালকা বা গাঢ়</string>
     <string name="dark_theme_off">সবসময় হালকা</string>
     <string name="dark_theme_on">সবসময় গাঢ়</string>
     <string name="follow_system">সিস্টেম অনুযায়ী</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">সব অ্যাপ বিরত রাখা হয়েছে</string>
     <string name="log_apps_resumed">অ্যাপ আবার চালু করা হয়েছে</string>
     <string name="settings_log">লগ</string>
-    <string name="settings_activity_log">ঘটনা রেকর্ড করুন</string>
-    <string name="settings_activity_log_summary">লগ ট্যাবের জন্য চালু, বন্ধ ও অ্যাক্সেস</string>
+    <string name="settings_activity_log">লগ রাখুন</string>
+    <string name="settings_activity_log_summary">লগ ট্যাবে শুরু, বন্ধ ও অ্যাক্সেসের ঘটনা</string>
     <string name="activity_log_filter_all">সব</string>
     <string name="activity_log_filter_service">পরিষেবা</string>
     <string name="activity_log_filter_boot">বুট</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">নিজেকে আপডেট করতে লুকানো ভার্সনের সাইনিং কী দরকার। APK-এর সাথে সেভ করা %1$s ফাইলটি বেছে নিন।</string>
     <string name="stealth_key_mismatch">এই ফাইলটি এই অ্যাপের সাইনিং কী নয়।</string>
     <string name="notification_channel_auth_errors">অথেন্টিকেশন ত্রুটি</string>
-    <string name="settings_access_log">অ্যাক্সেস লগ</string>
+    <string name="settings_access_log">প্রতিটি অ্যাপের সিস্টেম পরিষেবা রেকর্ড করুন</string>
     <string name="settings_access_log_summary">প্রতিটি অ্যাপ Tsuyu-র মাধ্যমে কোন সিস্টেম পরিষেবা ব্যবহার করে তা রেকর্ড করুন, বিষয়বস্তু কখনোই নয়। দেখতে একটি অ্যাপে আলতো চাপুন।</string>
     <string name="access_log_title">সাম্প্রতিক অ্যাক্সেস</string>
     <string name="access_log_empty">পরিষেবা শুরু হওয়ার পর থেকে কিছু রেকর্ড হয়নি।</string>

@@ -120,7 +120,7 @@
     <string name="settings_behavior">رفتار</string>
     <string name="settings_category_start">شروع</string>
     <string name="settings_category_on_demand">اجرا فقط هنگام نیاز</string>
-    <string name="settings_category_on_demand_summary">در کنار هم، Tsuyu فقط تا زمانی اجرا می‌شود که برنامه انتخاب‌شده به آن نیاز دارد.</string>
+    <string name="settings_category_on_demand_summary">با هم، Tsuyu فقط تا وقتی اجرا می‌شود که یک برنامه انتخاب‌شده به آن نیاز دارد.</string>
     <string name="settings_category_reliability">قابلیت اطمینان</string>
     <string name="settings_category_connection">اتصال</string>
     <string name="settings_category_access">دسترسی و حریم خصوصی</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">حفظ مجوزهای ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android رایانه‌ها و برنامه‌های مجازی را که ۷ روز وصل نشده‌اند فراموش می‌کند. برای نگه داشتن آن‌ها روشن کنید. برای کل دستگاه اعمال می‌شود</string>
     <string name="settings_liveness_probe">بررسی پاسخ‌گویی Tsuyu</string>
-    <string name="settings_liveness_probe_summary">راه‌اندازی مجدد Tsuyu هنگامی که دیگر پاسخ نمی‌دهد</string>
+    <string name="settings_liveness_probe_summary">راه‌اندازی مجدد Tsuyu هنگامی که دیگر پاسخ نمی‌دهد. تا وقتی صفحه روشن است، هر چند دقیقه بررسی می‌کند</string>
+    <string name="settings_liveness_screen_off">بررسی هنگام خاموش بودن صفحه هم</string>
+    <string name="settings_liveness_screen_off_summary">دستگاه را برای هر بررسی کوتاه بیدار می‌کند</string>
+    <string name="settings_liveness_interval">فاصله هنگام خاموش بودن صفحه</string>
+    <string name="liveness_interval_minutes">هر %d دقیقه</string>
+    <string name="liveness_interval_custom_title">فاصله به دقیقه</string>
     <string name="log_unresponsive">Tsuyu دیگر پاسخ نمی‌دهد</string>
     <string name="settings_idle_stop">توقف هنگامی که هیچ برنامه‌ای از Tsuyu استفاده نمی‌کند</string>
     <string name="idle_stop_15m">پس از ۱۵ دقیقه</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">برای شروع، Tsuyu را باز کنید</string>
     <string name="home_automation_allow_intents">اجازه به intentهای شروع و توقف</string>
     <string name="settings_tcp_mode">حالت TCP</string>
-    <string name="settings_tcp_mode_summary">"به Tsuyu اجازه می‌دهد بدون Wi-Fi دوباره شروع شود. (Tsuyu باید از زمان روشن شدن دستگاه یک بار اجرا شده باشد.)"</string>
+    <string name="settings_tcp_mode_summary">"به Tsuyu اجازه می‌دهد بدون Wi-Fi دوباره شروع شود. (Tsuyu باید از زمان روشن شدن دستگاه یک بار اجرا شده باشد.) تا وقتی حالت TCP روشن است، درگاه ADB در شبکه باز می‌ماند."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port بلافاصله بسته می‌شود. برای روشن کردن دوباره حالت TCP به Wi-Fi نیاز است. ادامه می‌دهید؟"</string>
     <string name="settings_tcp_mode_closing_port">در حال بستن TCP port…</string>
     <string name="settings_restart_dialog_title">راه‌اندازی مجدد لازم است</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">خروج از شبکه مطمئن فقط زمانی تشخیص داده می‌شود که Tsuyu در پس‌زمینه اجرا شود، مثلاً با روشن بودن Watchdog</string>
     <string name="settings_wireless_off_stops_service">اشکال‌زدایی بی‌سیم در این شبکه خاموش می‌شود. اشکال‌زدایی USB خاموش است، بنابراین Tsuyu متوقف می‌شود. ادامه می‌دهید؟</string>
     <string name="settings_trusted_wifi">اشکال‌زدایی بی‌سیم فقط در Wi-Fi مطمئن</string>
-    <string name="settings_trusted_wifi_short">فقط در شبکه‌های مطمئن. به دسترسی مکان نیاز دارد</string>
-    <string name="settings_trusted_wifi_summary">شروع‌های خودکار اشکال‌زدایی بی‌سیم را فقط تا زمانی روشن می‌کنند که دستگاه به یک شبکه مطمئن متصل است. با خروج دستگاه از آن شبکه خاموش می‌شود. Tsuyu برای خواندن نام شبکه همیشه به دسترسی به مکان نیاز دارد</string>
+    <string name="settings_trusted_wifi_short">فقط در شبکه‌های مورد اعتماد. هنگام ترک شبکه فقط با روشن بودن \"روشن نگه داشتن اشکال‌زدایی بی‌سیم\" خاموش می‌شود. به دسترسی مکان نیاز دارد</string>
+    <string name="settings_trusted_wifi_summary">شروع‌های خودکار اشکال‌زدایی بی‌سیم را فقط وقتی روشن می‌کنند که دستگاه به یک شبکه مورد اعتماد وصل است. اگر \"روشن نگه داشتن اشکال‌زدایی بی‌سیم\" روشن باشد، هنگام ترک آن شبکه نیز خاموش می‌شود. Tsuyu برای خواندن نام شبکه همیشه به دسترسی مکان نیاز دارد</string>
     <string name="settings_trusted_networks">شبکه‌های مطمئن</string>
     <string name="settings_trusted_networks_add">افزودن شبکه فعلی</string>
     <string name="settings_trusted_networks_unknown">نام شبکه خوانده نمی‌شود. به Wi-Fi وصل شوید، مکان را روشن کنید و دسترسی به مکان را همیشه مجاز کنید.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">شروع هنگام باز شدن برنامه انتخاب‌شده</string>
     <string name="settings_start_on_app_summary">وقتی یکی از برنامه‌های انتخاب‌شده باز شود، Tsuyu را در پس‌زمینه شروع می‌کند. به Watchdog و دسترسی به داده‌های استفاده نیاز دارد</string>
     <string name="settings_start_on_app_apps">برنامه‌هایی که Tsuyu را شروع می‌کنند</string>
+    <string name="settings_start_on_app_apps_count">%d انتخاب‌شده</string>
     <string name="settings_start_on_app_usage_access">Tsuyu نتوانست دسترسی به داده‌های استفاده را به خودش بدهد. آن را در تنظیمات سیستم مجاز کنید.</string>
     <string name="adb_limited_allow_anyway">به هر حال مجاز شود</string>
     <string name="adb_limited_allow_anyway_note">می‌توانید برنامه را به هر حال مجاز کنید. در این صورت بدون مجوز زمان اجرا کار می‌کند و برخی از عملکردهای آن ممکن است با خطا مواجه شوند.</string>
     <string name="settings_keep_wireless_debugging_summary">اشکال‌زدایی بی‌سیم پس از شروع Tsuyu روشن می‌ماند. رایانه‌هایی که قبلاً جفت شده‌اند و در همان شبکه‌اند می‌توانند به ADB وصل شوند، پس فقط در شبکه‌های مطمئن استفاده کنید</string>
     <string name="settings_auto_disable_usb_debugging">خاموش شدن خودکار اشکال‌زدایی USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">هنگام توقف Tsuyu، اشکال‌زدایی USB را خاموش کن</string>
+    <string name="settings_auto_disable_usb_debugging_summary">خاموش کردن اشکال‌زدایی USB وقتی Tsuyu را دستی متوقف می‌کنید</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">خاموش کردن اشکال‌زدایی USB درگاه TCP را هم می‌بندد. پس از توقف دستی، Tsuyu دیگر بدون Wi-Fi دوباره شروع نمی‌شود.</string>
     <string name="settings_language">زبان</string>
     <string name="settings_translation_contributors">مشارکت‌کنندگان در ترجمه</string>
     <string name="settings_user_interface">ظاهر</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu از قبل در پس‌زمینه در حال شروع است</string>
     <string name="toast_accessibility_tv_only">این سرویس فقط برای تلویزیون‌هاست</string>
     <string name="toast_pairing_timeout">زمان جفت‌سازی تمام شد</string>
-    <string name="dark_theme">زمینه</string>
+    <string name="dark_theme">روشن یا تیره</string>
     <string name="dark_theme_off">همیشه روشن</string>
     <string name="dark_theme_on">همیشه تیره</string>
     <string name="follow_system">مطابق سیستم</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">همه برنامه‌ها موقتاً متوقف شدند</string>
     <string name="log_apps_resumed">برنامه‌ها ازسر گرفته شدند</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">ثبت رویدادها</string>
-    <string name="settings_activity_log_summary">شروع‌ها، توقف‌ها و دسترسی‌ها برای برگه Log</string>
+    <string name="settings_activity_log">نگه‌داشتن گزارش</string>
+    <string name="settings_activity_log_summary">شروع، توقف و دسترسی‌ها در زبانه گزارش</string>
     <string name="activity_log_filter_all">همه</string>
     <string name="activity_log_filter_service">سرویس</string>
     <string name="activity_log_filter_boot">راه‌اندازی</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">نسخه پنهان برای به‌روزرسانی خود به کلید امضایش نیاز دارد. فایل %1$s را که همراه APK ذخیره شده است انتخاب کنید.</string>
     <string name="stealth_key_mismatch">این فایل کلید امضای این برنامه نیست.</string>
     <string name="notification_channel_auth_errors">خطاهای احراز هویت</string>
-    <string name="settings_access_log">گزارش دسترسی</string>
+    <string name="settings_access_log">ثبت سرویس‌های سیستم برای هر برنامه</string>
     <string name="settings_access_log_summary">ثبت اینکه هر برنامه از طریق Tsuyu از کدام سرویس‌های سیستم استفاده می‌کند، هرگز محتوا. برای دیدن، روی یک برنامه ضربه بزنید.</string>
     <string name="access_log_title">دسترسی اخیر</string>
     <string name="access_log_empty">از زمان شروع سرویس چیزی ثبت نشده است.</string>

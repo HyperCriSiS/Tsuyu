@@ -120,7 +120,7 @@
     <string name="settings_behavior">Comportamento</string>
     <string name="settings_category_start">Avvio</string>
     <string name="settings_category_on_demand">Esegui solo quando serve</string>
-    <string name="settings_category_on_demand_summary">Insieme, Tsuyu resta in esecuzione solo finché un\'app scelta ne ha bisogno.</string>
+    <string name="settings_category_on_demand_summary">Insieme, Tsuyu resta attivo solo finché un\'app scelta ne ha bisogno.</string>
     <string name="settings_category_reliability">Affidabilità</string>
     <string name="settings_category_connection">Connessione</string>
     <string name="settings_category_access">Accesso e privacy</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Mantieni le autorizzazioni ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android dimentica i computer e le app autorizzati che non si connettono da 7 giorni. Attiva per mantenerli. Vale per tutto il dispositivo</string>
     <string name="settings_liveness_probe">Controlla che Tsuyu risponda</string>
-    <string name="settings_liveness_probe_summary">Riavvia Tsuyu quando smette di rispondere</string>
+    <string name="settings_liveness_probe_summary">Riavvia Tsuyu quando smette di rispondere. Controlla ogni pochi minuti mentre lo schermo è acceso</string>
+    <string name="settings_liveness_screen_off">Controlla anche a schermo spento</string>
+    <string name="settings_liveness_screen_off_summary">Riattiva brevemente il dispositivo per ogni controllo</string>
+    <string name="settings_liveness_interval">Intervallo a schermo spento</string>
+    <string name="liveness_interval_minutes">Ogni %d min</string>
+    <string name="liveness_interval_custom_title">Intervallo in minuti</string>
     <string name="log_unresponsive">Tsuyu ha smesso di rispondere</string>
     <string name="settings_idle_stop">Arresta quando nessuna app usa Tsuyu</string>
     <string name="idle_stop_15m">Dopo 15 minuti</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Apri Tsuyu per avviarlo</string>
     <string name="home_automation_allow_intents">Consenti gli intent di avvio e arresto</string>
     <string name="settings_tcp_mode">Modalità TCP</string>
-    <string name="settings_tcp_mode_summary">"Permette a Tsuyu di riavviarsi senza Wi-Fi. (Tsuyu deve essere stato eseguito almeno una volta dall\'accensione del dispositivo.)"</string>
+    <string name="settings_tcp_mode_summary">"Permette a Tsuyu di riavviarsi senza Wi-Fi. (Tsuyu deve essere stato eseguito almeno una volta dall\'accensione del dispositivo.) La porta ADB resta aperta sulla rete finché la modalità TCP è attiva."</string>
     <string name="settings_tcp_mode_dialog_close_port">"La porta TCP si chiude subito. Per riattivare la modalità TCP serve il Wi-Fi. Continuare?"</string>
     <string name="settings_tcp_mode_closing_port">Chiusura della porta TCP…</string>
     <string name="settings_restart_dialog_title">Riavvio necessario</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">L\'uscita da una rete attendibile viene rilevata solo mentre Tsuyu è in esecuzione in background, ad esempio con il Watchdog attivo</string>
     <string name="settings_wireless_off_stops_service">Il debug wireless verrà disattivato su questa rete. Il debug USB è disattivato, quindi Tsuyu si arresterà. Continuare?</string>
     <string name="settings_trusted_wifi">Debug wireless solo su Wi-Fi attendibile</string>
-    <string name="settings_trusted_wifi_short">Solo sulle reti attendibili. Richiede l\'accesso alla posizione</string>
-    <string name="settings_trusted_wifi_summary">Gli avvii automatici attivano il debug wireless solo mentre il dispositivo è connesso a una rete attendibile. Viene disattivato quando il dispositivo lascia quella rete. Tsuyu richiede l\'accesso alla posizione sempre per leggere il nome della rete</string>
+    <string name="settings_trusted_wifi_short">Solo su reti attendibili. Uscendo da una rete si disattiva solo con \"Mantieni attivo il debug wireless\" attivo. Richiede l\'accesso alla posizione</string>
+    <string name="settings_trusted_wifi_summary">Gli avvii automatici attivano il debug wireless solo mentre il dispositivo è connesso a una rete attendibile. Se \"Mantieni attivo il debug wireless\" è attivo, viene disattivato anche quando il dispositivo lascia quella rete. Tsuyu ha bisogno dell\'accesso alla posizione sempre per leggere il nome della rete</string>
     <string name="settings_trusted_networks">Reti attendibili</string>
     <string name="settings_trusted_networks_add">Aggiungi rete attuale</string>
     <string name="settings_trusted_networks_unknown">Impossibile leggere il nome della rete. Connettiti al Wi-Fi, attiva la posizione e consenti l\'accesso alla posizione sempre.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Avvia all\'apertura di un\'app scelta</string>
     <string name="settings_start_on_app_summary">Avvia Tsuyu in background quando viene aperta una delle app scelte. Richiede il watchdog e l\'accesso ai dati di utilizzo</string>
     <string name="settings_start_on_app_apps">App che avviano Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">%d scelte</string>
     <string name="settings_start_on_app_usage_access">Tsuyu non è riuscito a concedersi l\'accesso ai dati di utilizzo. Consentilo nelle impostazioni di sistema.</string>
     <string name="adb_limited_allow_anyway">Consenti comunque</string>
     <string name="adb_limited_allow_anyway_note">Puoi consentire l\'app comunque. Funziona quindi senza l\'autorizzazione di runtime e alcune sue funzioni potrebbero non riuscire.</string>
     <string name="settings_keep_wireless_debugging_summary">Lascia attivo il debug wireless dopo l\'avvio di Tsuyu. I computer già accoppiati sulla stessa rete potranno quindi connettersi ad ADB, quindi usalo solo su reti attendibili</string>
     <string name="settings_auto_disable_usb_debugging">Disattiva automaticamente il debug USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Disattiva il debug USB quando Tsuyu si arresta</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Disattiva il debug USB quando fermi Tsuyu manualmente</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Disattivare il debug USB chiude anche la porta TCP. Dopo un arresto manuale, Tsuyu non può più riavviarsi senza Wi-Fi.</string>
     <string name="settings_language">Lingua</string>
     <string name="settings_translation_contributors">Autori delle traduzioni</string>
     <string name="settings_user_interface">Aspetto</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu si sta già avviando in background</string>
     <string name="toast_accessibility_tv_only">Questo servizio è pensato solo per i TV</string>
     <string name="toast_pairing_timeout">Accoppiamento scaduto</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Chiaro o scuro</string>
     <string name="dark_theme_off">Sempre chiaro</string>
     <string name="dark_theme_on">Sempre scuro</string>
     <string name="follow_system">Segui il sistema</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Tutte le app in pausa</string>
     <string name="log_apps_resumed">App riattivate</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Registra eventi</string>
-    <string name="settings_activity_log_summary">Avvii, arresti e accessi per la scheda Log</string>
+    <string name="settings_activity_log">Tieni un registro</string>
+    <string name="settings_activity_log_summary">Avvii, arresti e accessi nella scheda Log</string>
     <string name="activity_log_filter_all">Tutti</string>
     <string name="activity_log_filter_service">Servizio</string>
     <string name="activity_log_filter_boot">Avvio sistema</string>
@@ -446,7 +453,7 @@
     <string name="stealth_key_needed">La versione nascosta ha bisogno della sua chiave di firma per aggiornarsi. Scegli il file %1$s salvato insieme all\'APK.</string>
     <string name="stealth_key_mismatch">Questo file non è la chiave di firma di questa app.</string>
     <string name="notification_channel_auth_errors">Errori di autenticazione</string>
-    <string name="settings_access_log">Registro degli accessi</string>
+    <string name="settings_access_log">Registra i servizi di sistema per app</string>
     <string name="settings_access_log_summary">Registra quali servizi di sistema usa ogni app tramite Tsuyu, mai il contenuto. Tocca un\'app per vederli.</string>
     <string name="access_log_title">Accessi recenti</string>
     <string name="access_log_empty">Nulla di registrato dall\'avvio del servizio.</string>

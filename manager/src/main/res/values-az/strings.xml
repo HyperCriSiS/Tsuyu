@@ -120,7 +120,7 @@
     <string name="settings_behavior">İş rejimi</string>
     <string name="settings_category_start">Başlatma</string>
     <string name="settings_category_on_demand">Yalnız lazım olduqda işlət</string>
-    <string name="settings_category_on_demand_summary">Birlikdə Tsuyu yalnız seçilmiş tətbiq ona ehtiyac duyduqda işləyir.</string>
+    <string name="settings_category_on_demand_summary">Birlikdə Tsuyu yalnız seçilmiş tətbiqin ehtiyacı olduqca işləyir.</string>
     <string name="settings_category_reliability">Etibarlılıq</string>
     <string name="settings_category_connection">Bağlantı</string>
     <string name="settings_category_access">Giriş və məxfilik</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB icazələrini saxla</string>
     <string name="settings_keep_adb_authorization_summary">Android 7 gün ərzində qoşulmayan icazəli kompüterləri və tətbiqləri unudur. Onları saxlamaq üçün aktiv edin. Bütün cihaza aiddir</string>
     <string name="settings_liveness_probe">Tsuyu-nun cavab verdiyini yoxla</string>
-    <string name="settings_liveness_probe_summary">Tsuyu cavab vermədikdə yenidən başlat</string>
+    <string name="settings_liveness_probe_summary">Tsuyu cavab vermədikdə yenidən başlat. Ekran açıq olduqca bir neçə dəqiqədən bir yoxlayır</string>
+    <string name="settings_liveness_screen_off">Ekran sönülü olanda da yoxla</string>
+    <string name="settings_liveness_screen_off_summary">Hər yoxlama üçün cihazı qısa müddətə oyadır</string>
+    <string name="settings_liveness_interval">Ekran sönülü olanda interval</string>
+    <string name="liveness_interval_minutes">Hər %d dəq.</string>
+    <string name="liveness_interval_custom_title">Dəqiqə ilə interval</string>
     <string name="log_unresponsive">Tsuyu cavab vermir</string>
     <string name="settings_idle_stop">Heç bir tətbiq Tsuyu-dan istifadə etmədikdə dayandır</string>
     <string name="idle_stop_15m">15 dəqiqədən sonra</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Başlatmaq üçün Tsuyu tətbiqini açın</string>
     <string name="home_automation_allow_intents">Başlatma və dayandırma intentlərinə icazə ver</string>
     <string name="settings_tcp_mode">TCP rejimi</string>
-    <string name="settings_tcp_mode_summary">"Tsuyu tətbiqinin Wi-Fi olmadan yenidən başlamasına imkan verir. (Cihaz açıldıqdan sonra Tsuyu ən azı bir dəfə işləmiş olmalıdır.)"</string>
+    <string name="settings_tcp_mode_summary">"Tsuyu tətbiqinin Wi-Fi olmadan yenidən başlamasına imkan verir. (Cihaz açıldıqdan sonra Tsuyu ən azı bir dəfə işləmiş olmalıdır.) TCP rejimi aktiv olduqca ADB portu şəbəkədə açıq qalır."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu dərhal bağlanır. TCP rejimini yenidən aktiv etmək üçün Wi-Fi lazımdır. Davam edilsin?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portu bağlanır…</string>
     <string name="settings_restart_dialog_title">Yenidən başlatma tələb olunur</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Etibarlı şəbəkədən çıxmaq yalnız Tsuyu arxa planda işlədikdə, məsələn Watchdog aktiv olduqda aşkarlanır</string>
     <string name="settings_wireless_off_stops_service">Simsiz sazlama bu şəbəkədə söndürüləcək. USB sazlaması sönülüdür, ona görə Tsuyu dayanacaq. Davam edilsin?</string>
     <string name="settings_trusted_wifi">Simsiz sazlama yalnız etibarlı Wi-Fi-da</string>
-    <string name="settings_trusted_wifi_short">Yalnız etibarlı şəbəkələrdə. Məkana çıxış tələb olunur</string>
-    <string name="settings_trusted_wifi_summary">Avtomatik başlatma simsiz sazlamanı yalnız cihaz etibarlı şəbəkəyə qoşulu olduqda aktiv edir. Cihaz həmin şəbəkədən ayrıldıqda söndürülür. Tsuyu şəbəkə adını oxumaq üçün həmişə məkana çıxış tələb edir</string>
+    <string name="settings_trusted_wifi_short">Yalnız etibarlı şəbəkələrdə. Şəbəkədən çıxanda yalnız \"Simsiz sazlamanı aktiv saxla\" aktiv olduqda sönür. Məkan icazəsi tələb olunur</string>
+    <string name="settings_trusted_wifi_summary">Avtomatik başlatmalar simsiz sazlamanı yalnız cihaz etibarlı şəbəkəyə qoşulu olduqda aktiv edir. \"Simsiz sazlamanı aktiv saxla\" aktivdirsə, cihaz həmin şəbəkədən çıxanda o da söndürülür. Tsuyu şəbəkə adını oxumaq üçün həmişə məkan icazəsinə ehtiyac duyur</string>
     <string name="settings_trusted_networks">Etibarlı şəbəkələr</string>
     <string name="settings_trusted_networks_add">Cari şəbəkəni əlavə et</string>
     <string name="settings_trusted_networks_unknown">Şəbəkə adı oxuna bilmir. Wi-Fi şəbəkəsinə qoşulun, məkanı aktiv edin və məkana həmişə çıxışa icazə verin.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Seçilmiş tətbiq açıldıqda başlat</string>
     <string name="settings_start_on_app_summary">Seçilmiş tətbiqlərdən biri açıldıqda Tsuyu-nu arxa planda başladır. Watchdog və istifadə girişi tələb olunur</string>
     <string name="settings_start_on_app_apps">Tsuyu-nu başladan tətbiqlər</string>
+    <string name="settings_start_on_app_apps_count">%d seçilib</string>
     <string name="settings_start_on_app_usage_access">Tsuyu özünə istifadə girişi verə bilmədi. Sistem ayarlarında icazə verin.</string>
     <string name="adb_limited_allow_anyway">Hər halda icazə ver</string>
     <string name="adb_limited_allow_anyway_note">Tətbiqə hər halda icazə verə bilərsiniz. Bu halda tətbiq iş vaxtı icazəsi olmadan işləyir və bəzi funksiyalar xəta verə bilər.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu başladıqdan sonra simsiz sazlamanı aktiv saxlayır. Eyni şəbəkədə əvvəl cütləşdirilmiş kompüterlər ADB-yə qoşula bilər, ona görə bunu yalnız etibarlı şəbəkələrdə istifadə edin</string>
     <string name="settings_auto_disable_usb_debugging">USB sazlamasını avtomatik söndür</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu dayananda USB sazlamasını söndürür</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu-nu əl ilə dayandırdıqda USB sazlamanı söndür</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB sazlamanın söndürülməsi TCP portunu da bağlayır. Tsuyu-nu əl ilə dayandırdıqdan sonra o, Wi-Fi olmadan yenidən başlaya bilməz.</string>
     <string name="settings_language">Dil</string>
     <string name="settings_translation_contributors">Tərcümə müəllifləri</string>
     <string name="settings_user_interface">Görünüş</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu artıq arxa planda başlayır</string>
     <string name="toast_accessibility_tv_only">Bu xidmət yalnız televizorlar üçündür</string>
     <string name="toast_pairing_timeout">Cütləşdirmə vaxtı bitdi</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Açıq və ya tünd</string>
     <string name="dark_theme_off">Həmişə açıq</string>
     <string name="dark_theme_on">Həmişə tünd</string>
     <string name="follow_system">Sistemə uyğun</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Bütün tətbiqlər dayandırıldı</string>
     <string name="log_apps_resumed">Tətbiqlər davam etdirildi</string>
     <string name="settings_log">Jurnal</string>
-    <string name="settings_activity_log">Hadisələri qeydə al</string>
-    <string name="settings_activity_log_summary">Jurnal nişanı üçün başlatmalar, dayandırmalar və girişlər</string>
+    <string name="settings_activity_log">Jurnal apar</string>
+    <string name="settings_activity_log_summary">Başlatmalar, dayandırmalar və giriş hadisələri Jurnal bölməsində</string>
     <string name="activity_log_filter_all">Hamısı</string>
     <string name="activity_log_filter_service">Xidmət</string>
     <string name="activity_log_filter_boot">Yükləmə</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Gizli versiyanın özünü yeniləməsi üçün imza açarı lazımdır. APK ilə birlikdə saxlanılmış %1$s faylını seçin.</string>
     <string name="stealth_key_mismatch">Bu fayl bu tətbiqin imza açarı deyil.</string>
     <string name="notification_channel_auth_errors">Kimlik doğrulama xətaları</string>
-    <string name="settings_access_log">Giriş jurnalı</string>
+    <string name="settings_access_log">Hər tətbiq üçün sistem xidmətlərini qeyd et</string>
     <string name="settings_access_log_summary">Hər tətbiqin Tsuyu vasitəsilə hansı sistem xidmətlərindən istifadə etdiyini qeydə al, məzmunu heç vaxt. Baxmaq üçün tətbiqə toxunun.</string>
     <string name="access_log_title">Son girişlər</string>
     <string name="access_log_empty">Xidmət başlayandan bəri heç nə qeydə alınmayıb.</string>

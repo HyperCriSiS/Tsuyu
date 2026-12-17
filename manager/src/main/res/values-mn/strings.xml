@@ -120,7 +120,7 @@
     <string name="settings_behavior">Ажиллагаа</string>
     <string name="settings_category_start">Эхлүүлэх</string>
     <string name="settings_category_on_demand">Зөвхөн шаардлагатай үед ажиллуулах</string>
-    <string name="settings_category_on_demand_summary">Хамтдаа Tsuyu нь сонгосон аппад хэрэгтэй үед л ажиллана.</string>
+    <string name="settings_category_on_demand_summary">Хамтдаа Tsuyu-г зөвхөн сонгосон аппад хэрэгтэй үед ажиллуулна.</string>
     <string name="settings_category_reliability">Найдвартай байдал</string>
     <string name="settings_category_connection">Холболт</string>
     <string name="settings_category_access">Хандалт ба нууцлал</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB зөвшөөрлүүдийг хадгалах</string>
     <string name="settings_keep_adb_authorization_summary">Android 7 хоног холбогдоогүй зөвшөөрөгдсөн компьютер, аппуудыг мартдаг. Тэдгээрийг хадгалахын тулд асаана уу. Төхөөрөмжид бүхэлд нь үйлчилнэ</string>
     <string name="settings_liveness_probe">Tsuyu хариу өгч байгаа эсэхийг шалгах</string>
-    <string name="settings_liveness_probe_summary">Tsuyu хариу өгөхөө болих үед дахин эхлүүлэх</string>
+    <string name="settings_liveness_probe_summary">Tsuyu хариу өгөхөө болих үед дахин эхлүүлэх. Дэлгэц асаалттай үед хэдэн минут тутам шалгана</string>
+    <string name="settings_liveness_screen_off">Дэлгэц унтарсан үед ч шалгах</string>
+    <string name="settings_liveness_screen_off_summary">Шалгалт бүрт төхөөрөмжийг богино хугацаанд сэрээнэ</string>
+    <string name="settings_liveness_interval">Дэлгэц унтарсан үеийн интервал</string>
+    <string name="liveness_interval_minutes">%d мин тутам</string>
+    <string name="liveness_interval_custom_title">Минутаар интервал</string>
     <string name="log_unresponsive">Tsuyu хариу өгөхөө больсон</string>
     <string name="settings_idle_stop">Ямар ч апп Tsuyu-г ашиглахгүй үед зогсоох</string>
     <string name="idle_stop_15m">15 минутын дараа</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Эхлүүлэхийн тулд Tsuyu-г нээнэ үү</string>
     <string name="home_automation_allow_intents">Эхлүүлэх, зогсоох intent-ийг зөвшөөрөх</string>
     <string name="settings_tcp_mode">TCP горим</string>
-    <string name="settings_tcp_mode_summary">"Tsuyu-г Wi-Fi-гүйгээр дахин эхлүүлэх боломж олгоно. (Төхөөрөмж асснаас хойш Tsuyu нэг удаа ажилласан байх ёстой.)"</string>
+    <string name="settings_tcp_mode_summary">"Tsuyu-г Wi-Fi-гүйгээр дахин эхлүүлэх боломж олгоно. (Төхөөрөмж асснаас хойш Tsuyu нэг удаа ажилласан байх ёстой.) TCP горим асаалттай байх хугацаанд ADB порт сүлжээнд нээлттэй үлдэнэ."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP порт нэн даруй хаагдана. TCP горимыг дахин асаахад Wi-Fi хэрэгтэй. Үргэлжлүүлэх үү?"</string>
     <string name="settings_tcp_mode_closing_port">TCP портыг хааж байна…</string>
     <string name="settings_restart_dialog_title">Дахин эхлүүлэх шаардлагатай</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Итгэмжлэгдсэн сүлжээнээс гарсныг зөвхөн Tsuyu дэвсгэрт ажиллаж байх үед, жишээ нь Watchdog асаалттай үед илрүүлнэ</string>
     <string name="settings_wireless_off_stops_service">Энэ сүлжээнд утасгүй дебаг унтарна. USB дебаг унтраалттай тул Tsuyu зогсоно. Үргэлжлүүлэх үү?</string>
     <string name="settings_trusted_wifi">Утасгүй дебагийг зөвхөн итгэмжлэгдсэн Wi-Fi дээр</string>
-    <string name="settings_trusted_wifi_short">Зөвхөн итгэмжлэгдсэн сүлжээнд. Байршлын хандалт шаардлагатай</string>
-    <string name="settings_trusted_wifi_summary">Автомат эхлүүлэлт нь төхөөрөмж итгэмжлэгдсэн сүлжээнд холбогдсон байх үед л утасгүй дебагийг асаана. Төхөөрөмж тэр сүлжээнээс гарахад унтарна. Сүлжээний нэрийг унших гэж Tsuyu-д байршлын хандалт байнга шаардлагатай</string>
+    <string name="settings_trusted_wifi_short">Зөвхөн итгэмжлэгдсэн сүлжээнд. Сүлжээнээс гарахад зөвхөн \"Утасгүй дебагийг асаалттай байлгах\" асаалттай үед унтарна. Байршлын хандалт шаардлагатай</string>
+    <string name="settings_trusted_wifi_summary">Автомат эхлүүлэлт төхөөрөмж итгэмжлэгдсэн сүлжээнд холбогдсон үед л утасгүй дебагийг асаана. \"Утасгүй дебагийг асаалттай байлгах\" асаалттай бол төхөөрөмж тэр сүлжээнээс гарахад мөн унтарна. Сүлжээний нэрийг уншихын тулд Tsuyu-д байршлын хандалт байнга хэрэгтэй</string>
     <string name="settings_trusted_networks">Итгэмжлэгдсэн сүлжээнүүд</string>
     <string name="settings_trusted_networks_add">Одоогийн сүлжээг нэмэх</string>
     <string name="settings_trusted_networks_unknown">Сүлжээний нэрийг уншиж чадсангүй. Wi-Fi-д холбогдож, байршлыг асааж, байршлын хандалтыг үргэлж зөвшөөрнө үү.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Сонгосон апп нээгдэхэд эхлүүлэх</string>
     <string name="settings_start_on_app_summary">Сонгосон аппуудын нэг нээгдэхэд Tsuyu-г далд ажиллуулан эхлүүлнэ. Watchdog болон ашиглалтын хандалт шаардлагатай</string>
     <string name="settings_start_on_app_apps">Tsuyu-г эхлүүлэх аппууд</string>
+    <string name="settings_start_on_app_apps_count">%d сонгосон</string>
     <string name="settings_start_on_app_usage_access">Tsuyu өөртөө ашиглалтын хандалт олгож чадсангүй. Системийн тохиргоонд зөвшөөрнө үү.</string>
     <string name="adb_limited_allow_anyway">Ямар ч байсан зөвшөөрөх</string>
     <string name="adb_limited_allow_anyway_note">Аппыг ямар ч байсан зөвшөөрч болно. Тэгвэл энэ нь ажиллах үеийн зөвшөөрөлгүйгээр ажиллах бөгөөд зарим функц алдаа гарч магадгүй.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu эхэлсний дараа утасгүй дебагийг асаалттай үлдээнэ. Үүний дараа ижил сүлжээн дэх өмнө хослуулсан компьютерууд ADB-д холбогдож чадах тул зөвхөн итгэмжлэгдсэн сүлжээнд ашиглана уу</string>
     <string name="settings_auto_disable_usb_debugging">USB дебагийг автоматаар унтраах</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu зогсох үед USB дебагийг унтраана</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu-г гараар зогсооход USB дебагийг унтраах</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB дебагийг унтраахад TCP порт ч хаагдана. Гараар зогсоосны дараа Tsuyu Wi-Fi-гүйгээр дахин эхлэх боломжгүй.</string>
     <string name="settings_language">Хэл</string>
     <string name="settings_translation_contributors">Орчуулагчид</string>
     <string name="settings_user_interface">Гадаад төрх</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu дэвсгэр дээр аль хэдийн эхэлж байна</string>
     <string name="toast_accessibility_tv_only">Энэ үйлчилгээ зөвхөн телевизэд зориулагдсан</string>
     <string name="toast_pairing_timeout">Хослуулах хугацаа дууслаа</string>
-    <string name="dark_theme">Загвар</string>
+    <string name="dark_theme">Цайвар эсвэл бараан</string>
     <string name="dark_theme_off">Үргэлж гэрэлтэй</string>
     <string name="dark_theme_on">Үргэлж харанхуй</string>
     <string name="follow_system">Системийг дагах</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Бүх аппыг түр зогсоосон</string>
     <string name="log_apps_resumed">Аппуудыг үргэлжлүүлсэн</string>
     <string name="settings_log">Лог</string>
-    <string name="settings_activity_log">Үйл явдал бүртгэх</string>
-    <string name="settings_activity_log_summary">Лог табын эхлэх, зогсох болон хандалтын бүртгэл</string>
+    <string name="settings_activity_log">Лог хөтлөх</string>
+    <string name="settings_activity_log_summary">Лог табд эхлүүлэлт, зогсолт, хандалтыг харуулна</string>
     <string name="activity_log_filter_all">Бүгд</string>
     <string name="activity_log_filter_service">Үйлчилгээ</string>
     <string name="activity_log_filter_boot">Асалт</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Нуугдсан хувилбар өөрийгөө шинэчлэхийн тулд гарын үсгийн түлхүүрээ шаардана. APK-тай хамт хадгалсан %1$s файлыг сонгоно уу.</string>
     <string name="stealth_key_mismatch">Энэ файл нь энэ аппын гарын үсгийн түлхүүр биш байна.</string>
     <string name="notification_channel_auth_errors">Баталгаажуулалтын алдаа</string>
-    <string name="settings_access_log">Хандалтын лог</string>
+    <string name="settings_access_log">Апп бүрийн системийн үйлчилгээг бүртгэх</string>
     <string name="settings_access_log_summary">Апп бүр Tsuyu-ээр дамжуулан аль системийн үйлчилгээг ашиглаж байгааг бүртгэнэ, агуулгыг хэзээ ч бүртгэхгүй. Харахын тулд апп дээр товшино уу.</string>
     <string name="access_log_title">Сүүлийн хандалт</string>
     <string name="access_log_empty">Үйлчилгээ эхэлснээс хойш юу ч бүртгэгдээгүй.</string>

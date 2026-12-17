@@ -120,7 +120,7 @@
     <string name="settings_behavior">Hành vi</string>
     <string name="settings_category_start">Khởi động</string>
     <string name="settings_category_on_demand">Chỉ chạy khi cần</string>
-    <string name="settings_category_on_demand_summary">Kết hợp lại, Tsuyu chỉ chạy khi ứng dụng đã chọn cần đến.</string>
+    <string name="settings_category_on_demand_summary">Khi dùng cùng nhau, Tsuyu chỉ chạy khi một ứng dụng đã chọn cần đến.</string>
     <string name="settings_category_reliability">Độ tin cậy</string>
     <string name="settings_category_connection">Kết nối</string>
     <string name="settings_category_access">Quyền truy cập và quyền riêng tư</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Giữ các ủy quyền ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android sẽ quên các máy tính và ứng dụng đã ủy quyền nếu không kết nối trong 7 ngày. Bật để giữ lại. Áp dụng cho toàn bộ thiết bị</string>
     <string name="settings_liveness_probe">Kiểm tra xem Tsuyu có phản hồi không</string>
-    <string name="settings_liveness_probe_summary">Khởi động lại Tsuyu khi ngừng phản hồi</string>
+    <string name="settings_liveness_probe_summary">Khởi động lại Tsuyu khi ngừng phản hồi. Kiểm tra vài phút một lần khi màn hình đang bật</string>
+    <string name="settings_liveness_screen_off">Kiểm tra cả khi màn hình tắt</string>
+    <string name="settings_liveness_screen_off_summary">Đánh thức thiết bị trong chốc lát cho mỗi lần kiểm tra</string>
+    <string name="settings_liveness_interval">Khoảng thời gian khi màn hình tắt</string>
+    <string name="liveness_interval_minutes">Mỗi %d phút</string>
+    <string name="liveness_interval_custom_title">Khoảng thời gian tính bằng phút</string>
     <string name="log_unresponsive">Tsuyu ngừng phản hồi</string>
     <string name="settings_idle_stop">Dừng khi không có ứng dụng nào dùng Tsuyu</string>
     <string name="idle_stop_15m">Sau 15 phút</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Mở Tsuyu để khởi động</string>
     <string name="home_automation_allow_intents">Cho phép Intent khởi động và dừng</string>
     <string name="settings_tcp_mode">Chế độ TCP</string>
-    <string name="settings_tcp_mode_summary">"Cho phép Tsuyu khởi động lại mà không cần Wi-Fi. (Tsuyu phải đã chạy ít nhất một lần kể từ khi thiết bị khởi động.)"</string>
+    <string name="settings_tcp_mode_summary">"Cho phép Tsuyu khởi động lại mà không cần Wi-Fi. (Tsuyu phải đã chạy ít nhất một lần kể từ khi thiết bị khởi động.) Cổng ADB vẫn mở trên mạng khi chế độ TCP đang bật."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Cổng TCP sẽ đóng ngay. Muốn bật lại chế độ TCP thì cần có Wi-Fi. Tiếp tục?"</string>
     <string name="settings_tcp_mode_closing_port">Đang đóng cổng TCP…</string>
     <string name="settings_restart_dialog_title">Cần khởi động lại</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Việc rời khỏi mạng tin cậy chỉ được phát hiện khi Tsuyu chạy nền, ví dụ khi bật Watchdog</string>
     <string name="settings_wireless_off_stops_service">Gỡ lỗi không dây sẽ bị tắt trên mạng này. Gỡ lỗi USB đang tắt nên Tsuyu sẽ dừng. Tiếp tục?</string>
     <string name="settings_trusted_wifi">Gỡ lỗi không dây chỉ trên Wi-Fi tin cậy</string>
-    <string name="settings_trusted_wifi_short">Chỉ trên mạng tin cậy. Cần quyền truy cập vị trí</string>
-    <string name="settings_trusted_wifi_summary">Khởi động tự động chỉ bật gỡ lỗi không dây khi thiết bị được kết nối với mạng tin cậy. Tính năng này sẽ tắt khi thiết bị rời khỏi mạng đó. Tsuyu cần quyền truy cập vị trí mọi lúc để đọc tên mạng</string>
+    <string name="settings_trusted_wifi_short">Chỉ trên mạng tin cậy. Khi rời một mạng, chỉ tắt nếu \"Giữ bật gỡ lỗi không dây\" đang bật. Cần quyền truy cập vị trí</string>
+    <string name="settings_trusted_wifi_summary">Các lần khởi động tự động chỉ bật gỡ lỗi không dây khi thiết bị đang kết nối với mạng tin cậy. Nếu \"Giữ bật gỡ lỗi không dây\" đang bật, nó cũng bị tắt khi thiết bị rời mạng đó. Tsuyu cần quyền truy cập vị trí mọi lúc để đọc tên mạng</string>
     <string name="settings_trusted_networks">Mạng tin cậy</string>
     <string name="settings_trusted_networks_add">Thêm mạng hiện tại</string>
     <string name="settings_trusted_networks_unknown">Không đọc được tên mạng. Hãy kết nối Wi-Fi, bật vị trí và cho phép truy cập vị trí mọi lúc.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Khởi động khi mở ứng dụng đã chọn</string>
     <string name="settings_start_on_app_summary">Khởi động Tsuyu ở chế độ nền khi một trong các ứng dụng đã chọn được mở. Cần Watchdog và quyền truy cập dữ liệu sử dụng</string>
     <string name="settings_start_on_app_apps">Ứng dụng khởi động Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">Đã chọn %d</string>
     <string name="settings_start_on_app_usage_access">Tsuyu không thể tự cấp quyền truy cập dữ liệu sử dụng. Hãy cho phép trong cài đặt hệ thống.</string>
     <string name="adb_limited_allow_anyway">Vẫn cho phép</string>
     <string name="adb_limited_allow_anyway_note">Bạn vẫn có thể cho phép ứng dụng. Khi đó ứng dụng hoạt động mà không có quyền thời gian chạy và một số chức năng có thể lỗi.</string>
     <string name="settings_keep_wireless_debugging_summary">Giữ bật gỡ lỗi không dây sau khi Tsuyu khởi động. Khi đó các máy tính đã ghép nối trước đó trên cùng mạng có thể kết nối với ADB, vì vậy chỉ dùng trên các mạng đáng tin cậy</string>
     <string name="settings_auto_disable_usb_debugging">Tự động tắt gỡ lỗi USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tắt gỡ lỗi USB khi Tsuyu dừng</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Tắt gỡ lỗi USB khi bạn dừng Tsuyu thủ công</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Tắt gỡ lỗi USB cũng đóng cổng TCP. Sau khi dừng thủ công, Tsuyu không thể khởi động lại mà không có Wi-Fi nữa.</string>
     <string name="settings_language">Ngôn ngữ</string>
     <string name="settings_translation_contributors">Người đóng góp bản dịch</string>
     <string name="settings_user_interface">Giao diện</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu đang khởi động ở chế độ nền</string>
     <string name="toast_accessibility_tv_only">Dịch vụ này chỉ dành cho TV</string>
     <string name="toast_pairing_timeout">Ghép nối đã hết thời gian chờ</string>
-    <string name="dark_theme">Giao diện</string>
+    <string name="dark_theme">Sáng hoặc tối</string>
     <string name="dark_theme_off">Luôn sáng</string>
     <string name="dark_theme_on">Luôn tối</string>
     <string name="follow_system">Theo hệ thống</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Đã tạm dừng tất cả ứng dụng</string>
     <string name="log_apps_resumed">Đã tiếp tục các ứng dụng</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Ghi lại sự kiện</string>
-    <string name="settings_activity_log_summary">Lần khởi động, lần dừng và quyền truy cập cho thẻ Log</string>
+    <string name="settings_activity_log">Ghi nhật ký</string>
+    <string name="settings_activity_log_summary">Các lần khởi động, dừng và truy cập trong thẻ Log</string>
     <string name="activity_log_filter_all">Tất cả</string>
     <string name="activity_log_filter_service">Dịch vụ</string>
     <string name="activity_log_filter_boot">Khởi động máy</string>
@@ -444,7 +451,7 @@
     <string name="stealth_key_needed">Phiên bản ẩn cần khóa ký của nó để tự cập nhật. Hãy chọn tệp %1$s đã được lưu cùng với APK.</string>
     <string name="stealth_key_mismatch">Tệp này không phải là khóa ký của ứng dụng này.</string>
     <string name="notification_channel_auth_errors">Lỗi xác thực</string>
-    <string name="settings_access_log">Nhật ký truy cập</string>
+    <string name="settings_access_log">Ghi lại dịch vụ hệ thống theo từng ứng dụng</string>
     <string name="settings_access_log_summary">Ghi lại dịch vụ hệ thống mà mỗi ứng dụng dùng qua Tsuyu, không bao giờ ghi nội dung. Nhấn vào ứng dụng để xem.</string>
     <string name="access_log_title">Truy cập gần đây</string>
     <string name="access_log_empty">Chưa ghi nhận gì kể từ khi dịch vụ khởi động.</string>

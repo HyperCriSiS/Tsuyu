@@ -120,7 +120,7 @@
     <string name="settings_behavior">ਵਰਤਾਓ</string>
     <string name="settings_category_start">ਸ਼ੁਰੂਆਤ</string>
     <string name="settings_category_on_demand">ਸਿਰਫ਼ ਲੋੜ ਪੈਣ ਉੱਤੇ ਚਲਾਓ</string>
-    <string name="settings_category_on_demand_summary">ਇਕੱਠੇ, Tsuyu ਸਿਰਫ਼ ਉਦੋਂ ਤੱਕ ਚੱਲਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਚੁਣੀ ਐਪ ਨੂੰ ਇਸ ਦੀ ਲੋੜ ਹੈ।</string>
+    <string name="settings_category_on_demand_summary">ਦੋਵੇਂ ਇਕੱਠੇ, Tsuyu ਸਿਰਫ਼ ਉਦੋਂ ਤੱਕ ਚੱਲਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਚੁਣੀ ਐਪ ਨੂੰ ਇਸਦੀ ਲੋੜ ਹੋਵੇ।</string>
     <string name="settings_category_reliability">ਭਰੋਸੇਯੋਗਤਾ</string>
     <string name="settings_category_connection">ਕਨੈਕਸ਼ਨ</string>
     <string name="settings_category_access">ਪਹੁੰਚ ਅਤੇ ਪਰਦੇਦਾਰੀ</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB ਅਧਿਕਾਰ ਰੱਖੋ</string>
     <string name="settings_keep_adb_authorization_summary">Android ਉਹ ਅਧਿਕਾਰਤ ਕੰਪਿਊਟਰ ਅਤੇ ਐਪਾਂ ਭੁੱਲ ਜਾਂਦਾ ਹੈ ਜੋ 7 ਦਿਨ ਕਨੈਕਟ ਨਹੀਂ ਹੋਏ। ਉਹਨਾਂ ਨੂੰ ਰੱਖਣ ਲਈ ਚਾਲੂ ਕਰੋ। ਪੂਰੇ ਡਿਵਾਈਸ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ</string>
     <string name="settings_liveness_probe">ਜਾਂਚ ਕਰੋ ਕਿ Tsuyu ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ</string>
-    <string name="settings_liveness_probe_summary">ਜਦੋਂ Tsuyu ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰੇ ਤਾਂ ਇਸਨੂੰ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="settings_liveness_probe_summary">ਜਦੋਂ Tsuyu ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰੇ ਤਾਂ ਇਸਨੂੰ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ। ਸਕ੍ਰੀਨ ਚਾਲੂ ਹੋਣ ਦੌਰਾਨ ਹਰ ਕੁਝ ਮਿੰਟਾਂ ਬਾਅਦ ਜਾਂਚ ਕਰਦਾ ਹੈ</string>
+    <string name="settings_liveness_screen_off">ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਵੀ ਜਾਂਚ ਕਰੋ</string>
+    <string name="settings_liveness_screen_off_summary">ਹਰ ਜਾਂਚ ਲਈ ਡੀਵਾਈਸ ਨੂੰ ਥੋੜ੍ਹੀ ਦੇਰ ਲਈ ਜਗਾਉਂਦਾ ਹੈ</string>
+    <string name="settings_liveness_interval">ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਅੰਤਰਾਲ</string>
+    <string name="liveness_interval_minutes">ਹਰ %d ਮਿੰਟ</string>
+    <string name="liveness_interval_custom_title">ਮਿੰਟਾਂ ਵਿੱਚ ਅੰਤਰਾਲ</string>
     <string name="log_unresponsive">Tsuyu ਨੇ ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰ ਦਿੱਤਾ</string>
     <string name="settings_idle_stop">ਜਦੋਂ ਕੋਈ ਐਪ Tsuyu ਨਹੀਂ ਵਰਤ ਰਹੀ ਤਾਂ ਬੰਦ ਕਰੋ</string>
     <string name="idle_stop_15m">15 ਮਿੰਟ ਬਾਅਦ</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">ਸ਼ੁਰੂ ਕਰਨ ਲਈ Tsuyu ਖੋਲ੍ਹੋ</string>
     <string name="home_automation_allow_intents">ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਕਰਨ ਵਾਲੇ Intents ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="settings_tcp_mode">TCP ਮੋਡ</string>
-    <string name="settings_tcp_mode_summary">"Tsuyu ਨੂੰ Wi-Fi ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਸ਼ੁਰੂ ਹੋਣ ਦਿੰਦਾ ਹੈ। (ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ Tsuyu ਇੱਕ ਵਾਰ ਚੱਲਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।)"</string>
+    <string name="settings_tcp_mode_summary">"Tsuyu ਨੂੰ Wi-Fi ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਸ਼ੁਰੂ ਹੋਣ ਦਿੰਦਾ ਹੈ। (ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ Tsuyu ਇੱਕ ਵਾਰ ਚੱਲਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।) ਜਦੋਂ ਤੱਕ TCP ਮੋਡ ਚਾਲੂ ਹੈ, ADB ਪੋਰਟ ਨੈੱਟਵਰਕ \'ਤੇ ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ।"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP ਪੋਰਟ ਤੁਰੰਤ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ। TCP ਮੋਡ ਨੂੰ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰਨ ਲਈ Wi-Fi ਦੀ ਲੋੜ ਹੈ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?"</string>
     <string name="settings_tcp_mode_closing_port">TCP ਪੋਰਟ ਬੰਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
     <string name="settings_restart_dialog_title">ਮੁੜ-ਸ਼ੁਰੂ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੈ</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਛੱਡਣ ਦਾ ਪਤਾ ਸਿਰਫ਼ ਉਦੋਂ ਲੱਗਦਾ ਹੈ ਜਦੋਂ Tsuyu ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਜਿਵੇਂ ਕਿ Watchdog ਚਾਲੂ ਹੋਣ ਵੇਲੇ</string>
     <string name="settings_wireless_off_stops_service">ਇਸ ਨੈੱਟਵਰਕ ਉੱਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰ ਦਿੱਤੀ ਜਾਵੇਗੀ। USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਹੈ, ਇਸ ਲਈ Tsuyu ਬੰਦ ਹੋ ਜਾਵੇਗਾ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?</string>
     <string name="settings_trusted_wifi">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ Wi-Fi ਉੱਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ</string>
-    <string name="settings_trusted_wifi_short">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕਾਂ ਉੱਤੇ। ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਲੋੜੀਂਦੀ ਹੈ</string>
-    <string name="settings_trusted_wifi_summary">ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਹੋਣ ਸਮੇਂ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਸਿਰਫ਼ ਉਦੋਂ ਚਾਲੂ ਹੁੰਦੀ ਹੈ ਜਦੋਂ ਡੀਵਾਈਸ ਕਿਸੇ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਨਾਲ ਕਨੈਕਟ ਹੋਵੇ। ਡੀਵਾਈਸ ਦੇ ਉਸ ਨੈੱਟਵਰਕ ਤੋਂ ਬਾਹਰ ਜਾਣ ਉੱਤੇ ਇਹ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ। ਨੈੱਟਵਰਕ ਦਾ ਨਾਮ ਪੜ੍ਹਨ ਲਈ Tsuyu ਨੂੰ ਹਰ ਸਮੇਂ ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</string>
+    <string name="settings_trusted_wifi_short">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕਾਂ \'ਤੇ। ਨੈੱਟਵਰਕ ਛੱਡਣ \'ਤੇ ਸਿਰਫ਼ \"ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਰੱਖੋ\" ਚਾਲੂ ਹੋਣ \'ਤੇ ਬੰਦ ਹੁੰਦਾ ਹੈ। ਟਿਕਾਣਾ ਪਹੁੰਚ ਲੋੜੀਂਦੀ</string>
+    <string name="settings_trusted_wifi_summary">ਸਵੈਚਲਿਤ ਸ਼ੁਰੂਆਤਾਂ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਸਿਰਫ਼ ਉਦੋਂ ਚਾਲੂ ਕਰਦੀਆਂ ਹਨ ਜਦੋਂ ਡੀਵਾਈਸ ਕਿਸੇ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਨਾਲ ਜੁੜਿਆ ਹੋਵੇ। ਜੇ \"ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਰੱਖੋ\" ਚਾਲੂ ਹੈ, ਤਾਂ ਡੀਵਾਈਸ ਦੇ ਉਹ ਨੈੱਟਵਰਕ ਛੱਡਣ \'ਤੇ ਇਹ ਵੀ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ। ਨੈੱਟਵਰਕ ਦਾ ਨਾਮ ਪੜ੍ਹਨ ਲਈ Tsuyu ਨੂੰ ਹਮੇਸ਼ਾਂ ਟਿਕਾਣਾ ਪਹੁੰਚ ਚਾਹੀਦੀ ਹੈ</string>
     <string name="settings_trusted_networks">ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ</string>
     <string name="settings_trusted_networks_add">ਮੌਜੂਦਾ ਨੈੱਟਵਰਕ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="settings_trusted_networks_unknown">ਨੈੱਟਵਰਕ ਦਾ ਨਾਮ ਨਹੀਂ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ। Wi-Fi ਨਾਲ ਕਨੈਕਟ ਕਰੋ, ਟਿਕਾਣਾ ਚਾਲੂ ਕਰੋ ਅਤੇ ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਹਮੇਸ਼ਾ ਲਈ ਮਨਜ਼ੂਰ ਕਰੋ।</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">ਚੁਣੀ ਐਪ ਖੁੱਲ੍ਹਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_start_on_app_summary">ਚੁਣੀਆਂ ਐਪਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਖੁੱਲ੍ਹਣ ਉੱਤੇ Tsuyu ਨੂੰ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ। Watchdog ਅਤੇ ਵਰਤੋਂ ਦੀ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</string>
     <string name="settings_start_on_app_apps">ਉਹ ਐਪਾਂ ਜੋ Tsuyu ਨੂੰ ਸ਼ੁਰੂ ਕਰਦੀਆਂ ਹਨ</string>
+    <string name="settings_start_on_app_apps_count">%d ਚੁਣੀਆਂ</string>
     <string name="settings_start_on_app_usage_access">Tsuyu ਖੁਦ ਨੂੰ ਵਰਤੋਂ ਦੀ ਪਹੁੰਚ ਨਹੀਂ ਦੇ ਸਕੀ। ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸਨੂੰ ਮਨਜ਼ੂਰ ਕਰੋ।</string>
     <string name="adb_limited_allow_anyway">ਫਿਰ ਵੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="adb_limited_allow_anyway_note">ਤੁਸੀਂ ਐਪ ਨੂੰ ਫਿਰ ਵੀ ਇਜਾਜ਼ਤ ਦੇ ਸਕਦੇ ਹੋ। ਫਿਰ ਇਹ ਰਨਟਾਈਮ ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ ਕੰਮ ਕਰਦੀ ਹੈ, ਅਤੇ ਇਸਦੇ ਕੁਝ ਫੰਕਸ਼ਨ ਫੇਲ੍ਹ ਹੋ ਸਕਦੇ ਹਨ।</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਰੱਖੋ। ਇਸ ਤਰ੍ਹਾਂ ਇੱਕੋ ਨੈੱਟਵਰਕ ਉੱਤੇ ਪਹਿਲਾਂ ਜੋੜਾਬੱਧ ਕੰਪਿਊਟਰ ADB ਨਾਲ ਕਨੈਕਟ ਹੋ ਸਕਦੇ ਹਨ, ਇਸ ਲਈ ਇਸਨੂੰ ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕਾਂ ਉੱਤੇ ਵਰਤੋ</string>
     <string name="settings_auto_disable_usb_debugging">USB ਡੀਬੱਗਿੰਗ ਆਪਣੇ-ਆਪ ਬੰਦ ਕਰੋ</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu ਬੰਦ ਹੋਣ ਉੱਤੇ USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰੋ</string>
+    <string name="settings_auto_disable_usb_debugging_summary">ਜਦੋਂ ਤੁਸੀਂ ਖੁਦ Tsuyu ਬੰਦ ਕਰੋ ਤਾਂ USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰੋ</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰਨ ਨਾਲ TCP ਪੋਰਟ ਵੀ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ। ਖੁਦ ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ Tsuyu Wi-Fi ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਦਾ।</string>
     <string name="settings_language">ਭਾਸ਼ਾ</string>
     <string name="settings_translation_contributors">ਅਨੁਵਾਦ ਵਿੱਚ ਯੋਗਦਾਨ ਪਾਉਣ ਵਾਲੇ</string>
     <string name="settings_user_interface">ਦਿੱਖ</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu ਪਹਿਲਾਂ ਹੀ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ</string>
     <string name="toast_accessibility_tv_only">ਇਹ ਸੇਵਾ ਸਿਰਫ਼ ਟੀਵੀ ਲਈ ਹੈ</string>
     <string name="toast_pairing_timeout">ਜੋੜਾਬੱਧ ਕਰਨ ਦਾ ਸਮਾਂ ਖ਼ਤਮ ਹੋ ਗਿਆ</string>
-    <string name="dark_theme">ਥੀਮ</string>
+    <string name="dark_theme">ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ</string>
     <string name="dark_theme_off">ਹਮੇਸ਼ਾ ਹਲਕਾ</string>
     <string name="dark_theme_on">ਹਮੇਸ਼ਾ ਗੂੜ੍ਹਾ</string>
     <string name="follow_system">ਸਿਸਟਮ ਮੁਤਾਬਕ</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">ਸਾਰੀਆਂ ਐਪਾਂ ਰੋਕੀਆਂ ਗਈਆਂ</string>
     <string name="log_apps_resumed">ਐਪਾਂ ਮੁੜ ਚਾਲੂ ਕੀਤੀਆਂ ਗਈਆਂ</string>
     <string name="settings_log">ਲੌਗ</string>
-    <string name="settings_activity_log">ਘਟਨਾਵਾਂ ਰਿਕਾਰਡ ਕਰੋ</string>
-    <string name="settings_activity_log_summary">ਲੌਗ ਟੈਬ ਲਈ ਸ਼ੁਰੂ ਹੋਣਾ, ਬੰਦ ਹੋਣਾ ਅਤੇ ਪਹੁੰਚ</string>
+    <string name="settings_activity_log">ਲੌਗ ਰੱਖੋ</string>
+    <string name="settings_activity_log_summary">ਲੌਗ ਟੈਬ ਵਿੱਚ ਸ਼ੁਰੂਆਤ, ਬੰਦ ਅਤੇ ਪਹੁੰਚ ਦੀਆਂ ਘਟਨਾਵਾਂ</string>
     <string name="activity_log_filter_all">ਸਭ</string>
     <string name="activity_log_filter_service">ਸੇਵਾ</string>
     <string name="activity_log_filter_boot">ਬੂਟ</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">ਲੁਕੇ ਵਰਜਨ ਨੂੰ ਖੁਦ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਆਪਣੀ ਸਾਈਨਿੰਗ ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ। APK ਦੇ ਨਾਲ ਸੰਭਾਲੀ ਗਈ %1$s ਫ਼ਾਈਲ ਚੁਣੋ।</string>
     <string name="stealth_key_mismatch">ਇਹ ਫ਼ਾਈਲ ਇਸ ਐਪ ਦੀ ਸਾਈਨਿੰਗ ਕੁੰਜੀ ਨਹੀਂ ਹੈ।</string>
     <string name="notification_channel_auth_errors">ਪ੍ਰਮਾਣਿਕਤਾ ਗਲਤੀਆਂ</string>
-    <string name="settings_access_log">ਪਹੁੰਚ ਲੌਗ</string>
+    <string name="settings_access_log">ਹਰ ਐਪ ਲਈ ਸਿਸਟਮ ਸੇਵਾਵਾਂ ਰਿਕਾਰਡ ਕਰੋ</string>
     <string name="settings_access_log_summary">ਰਿਕਾਰਡ ਕਰੋ ਕਿ ਹਰ ਐਪ Tsuyu ਰਾਹੀਂ ਕਿਹੜੀਆਂ ਸਿਸਟਮ ਸੇਵਾਵਾਂ ਵਰਤਦੀ ਹੈ, ਸਮੱਗਰੀ ਕਦੇ ਨਹੀਂ। ਵੇਖਣ ਲਈ ਐਪ \'ਤੇ ਟੈਪ ਕਰੋ।</string>
     <string name="access_log_title">ਹਾਲੀਆ ਪਹੁੰਚ</string>
     <string name="access_log_empty">ਸੇਵਾ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਕੁਝ ਰਿਕਾਰਡ ਨਹੀਂ ਹੋਇਆ।</string>

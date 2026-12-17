@@ -120,7 +120,7 @@
     <string name="settings_behavior">Zachopowanje</string>
     <string name="settings_category_start">Start</string>
     <string name="settings_category_on_demand">Jano pśi pótrjebje wuwjasć</string>
-    <string name="settings_category_on_demand_summary">Gromadu Tsuyu jano běžy, daniž wubrane nałoženje jen pótrjebujo.</string>
+    <string name="settings_category_on_demand_summary">Wobej gromaźe daju Tsuyu jano běžaś, mjaztym až wubrana aplikacija jen trjeba.</string>
     <string name="settings_category_reliability">Spušćobnosć</string>
     <string name="settings_category_connection">Zwisk</string>
     <string name="settings_category_access">Pśistup a priwatnosć</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB-awtorizacije wobchowaś</string>
     <string name="settings_keep_adb_authorization_summary">Android zabydnjo awtorizěrowane licadła a nałoženja, kótarež se 7 dnjow njejsu zwězali. Zašaltujśo to, aby je wobchował. Płaśi za ceły rěd</string>
     <string name="settings_liveness_probe">Kontrolěrowaś, lěc Tsuyu wótegronijo</string>
-    <string name="settings_liveness_probe_summary">Tsuyu znowa zachopiś, gaž wěcej njewótegronijo</string>
+    <string name="settings_liveness_probe_summary">Tsuyu znowa zachopiś, gaž wěcej njewótegronijo. Pśespytujo kužde pór minutow, mjaztym až wobrazowka jo zašaltowana</string>
+    <string name="settings_liveness_screen_off">Teke pśi wótšaltowanej wobrazowce pśespytowaś</string>
+    <string name="settings_liveness_screen_off_summary">Zbuźijo rěd krotko za kužde pśespytowanje</string>
+    <string name="settings_liveness_interval">Interwal pśi wótšaltowanej wobrazowce</string>
+    <string name="liveness_interval_minutes">Kužde %d min.</string>
+    <string name="liveness_interval_custom_title">Interwal w minutach</string>
     <string name="log_unresponsive">Tsuyu wěcej njewótegronijo</string>
     <string name="settings_idle_stop">Zastajiś, gaž žedno nałoženje Tsuyu njewužywa</string>
     <string name="idle_stop_15m">Pó 15 minutach</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Wócyńśo Tsuyu, aby jen startował</string>
     <string name="home_automation_allow_intents">Intenty za zachopjenje a zastajenje dowóliś</string>
     <string name="settings_tcp_mode">TCP-modus</string>
-    <string name="settings_tcp_mode_summary">"Zmóžnijo Tsuyu bźez Wi-Fi znowa zachopiś. (Tsuyu musy wót startowanja rěda jaden raz běžaś.)"</string>
+    <string name="settings_tcp_mode_summary">"Zmóžnijo Tsuyu bźez Wi-Fi znowa zachopiś. (Tsuyu musy wót startowanja rěda jaden raz běžaś.) ADB-port wóstanjo w seśi wócynjony, tak dłujko ako TCP-modus jo zašaltowany."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-port se pónamakajucy zacynijo. Aby se TCP-modus zasej zašaltował, jo Wi-Fi trěbne. Pókšacowaś?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-port se zacynijo…</string>
     <string name="settings_restart_dialog_title">Znowazachopjeńk jo trěbny</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Spušćenje dowěrjoneje seśe se jano zawaža, mjaztym až Tsuyu w slězynje běžy, na pśikład ze zapnjonym Watchdog</string>
     <string name="settings_wireless_off_stops_service">Bźezdrotowe debugowanje se w toś tej seśi wótšaltujo. USB-debugowanje jo wótšaltowane, togodla se Tsuyu zastajijo. Pókšacowaś?</string>
     <string name="settings_trusted_wifi">Bźezdrotowe debugowanje jano na dowěrjonem Wi-Fi</string>
-    <string name="settings_trusted_wifi_short">Jano w dowěrjonych seśach. Pótrjebujo pśistup k městnoseju</string>
-    <string name="settings_trusted_wifi_summary">Awtomatiske startowanja zašaltuju bźezdrotowe debugowanje jano, mjaztym až grat jo z dowěrjonym seśu zwězany. Wuša se, gaž grat toś ten seś spušćijo. Tsuyu trjeba pśecej pśistup k městnoseju, aby mě seśi cytał</string>
+    <string name="settings_trusted_wifi_short">Jano we wěrywědnych seśach. Pśi wopušćenju jano z \"Bźezdrotowe debugowanje zašaltowane wóstajiś\" wótšaltowane. Trjeba pśistup k městnu</string>
+    <string name="settings_trusted_wifi_summary">Awtomatiske starty zašaltuju bźezdrotowe debugowanje jano, mjaztym až rěd jo z wěrywědneju seśu zwězany. Jolic \"Bźezdrotowe debugowanje zašaltowane wóstajiś\" jo zašaltowane, wótšaltujo se teke, gaž rěd tu seś wopušćijo. Tsuyu pśecej trjeba pśistup k městnu, aby mě seśi cytał</string>
     <string name="settings_trusted_networks">Dowěrjone seśe</string>
     <string name="settings_trusted_networks_add">Aktualny seś pśidaś</string>
     <string name="settings_trusted_networks_unknown">Mě seśi njedajo se cytaś. Zwězajśo se z Wi-Fi, zašaltujśo městno a dowólśo pśecej pśistup k městnoseju.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Startowaś, gaž se wubrana nałoženje wócynijo</string>
     <string name="settings_start_on_app_summary">Startujo Tsuyu w pozadku, gaž se jadno z wubranych nałoženjow wócynijo. Trjeba watchdog a pśistup k wužywanju</string>
     <string name="settings_start_on_app_apps">Nałoženja, kótarež Tsuyu startuju</string>
+    <string name="settings_start_on_app_apps_count">Wubrane: %d</string>
     <string name="settings_start_on_app_usage_access">Tsuyu njejo mógał sam sebje pśistup k wužywanju dowóliś. Dowólśo to w systemowych nastajenjach.</string>
     <string name="adb_limited_allow_anyway">Pak dowóliś</string>
     <string name="adb_limited_allow_anyway_note">Móžośo nałoženje pak dowóliś. Tak funkcioněrujo bźez dowóleńca za periodu běgu, a někótare funkcije mógu zawóriś.</string>
     <string name="settings_keep_wireless_debugging_summary">Bźezdrotowe debugowanje wóstanjo pó startowanju Tsuyu zašaltowane. Do togo parowane licadła we samsnej seśi se mógu pótom z ADB zwězaś, a togodla wužywajśo to jano w dowěry gódnych seśach</string>
     <string name="settings_auto_disable_usb_debugging">USB-debugowanje awtomatiski wótšaltowaś</string>
-    <string name="settings_auto_disable_usb_debugging_summary">USB-debugowanje wótšaltowaś, gaž se Tsuyu zastajijo</string>
+    <string name="settings_auto_disable_usb_debugging_summary">USB-debugowanje wótšaltowaś, gaž Tsuyu z ruku zastajaš</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Wótšaltowanje USB-debugowanja teke TCP-port zacynijo. Pó zastajenju z ruku Tsuyu wěcej bźez Wi-Fi znowa startowaś njamóžo.</string>
     <string name="settings_language">Rěc</string>
     <string name="settings_translation_contributors">Pśełožowarje</string>
     <string name="settings_user_interface">Wuglěd</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu se južo we pozadku zachopijo</string>
     <string name="toast_accessibility_tv_only">Toś ta słužba jo jano za telewizory myslona</string>
     <string name="toast_pairing_timeout">Casowy limit parowanja jo wótběžał</string>
-    <string name="dark_theme">Drastwa</string>
+    <string name="dark_theme">Swětły abo śamny</string>
     <string name="dark_theme_off">Pśecej swětła</string>
     <string name="dark_theme_on">Pśecej śamna</string>
     <string name="follow_system">Systemowy wuběr</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Wšykne aplikacije pawzěrowane</string>
     <string name="log_apps_resumed">Aplikacije pókšacowane</string>
     <string name="settings_log">Protokol</string>
-    <string name="settings_activity_log">Tšojenja zapisaś</string>
-    <string name="settings_activity_log_summary">Startowanja, zastajenja a pśistupy za rejtarik Protokol</string>
+    <string name="settings_activity_log">Protokol wjasć</string>
+    <string name="settings_activity_log_summary">Starty, zastajenja a pśistupy w rejtariku Protokol</string>
     <string name="activity_log_filter_all">Wšykno</string>
     <string name="activity_log_filter_service">Słužba</string>
     <string name="activity_log_filter_boot">Start systema</string>
@@ -447,7 +454,7 @@
     <string name="stealth_key_needed">Schowana wersija trjeba swój signaturowy kluc, aby se aktualizěrowała. Wubjeŕśo dataju %1$s, kótaraž jo se gromaźe z APK składła.</string>
     <string name="stealth_key_mismatch">Toś ta dataja njejo signaturowy kluc toś teje aplikacije.</string>
     <string name="notification_channel_auth_errors">Zmólki awtentifikacije</string>
-    <string name="settings_access_log">Pśistupny protokol</string>
+    <string name="settings_access_log">Systemowe słužby za kuždu aplikaciju zapisaś</string>
     <string name="settings_access_log_summary">Zapisaś, kótare systemowe słužby kužde nałoženje pśez Tsuyu wužywa, nigdy wopśimjeśe. Pótusniśo nałoženje, aby je wiźeł.</string>
     <string name="access_log_title">Nejnowšy pśistup</string>
     <string name="access_log_empty">Wót startowanja słužby njejo se nic zapisało.</string>

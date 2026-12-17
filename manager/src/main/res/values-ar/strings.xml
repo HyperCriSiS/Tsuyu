@@ -120,7 +120,7 @@
     <string name="settings_behavior">السلوك</string>
     <string name="settings_category_start">البدء</string>
     <string name="settings_category_on_demand">التشغيل عند الحاجة فقط</string>
-    <string name="settings_category_on_demand_summary">معًا، يعمل Tsuyu فقط ما دام تطبيق محدد يحتاج إليه.</string>
+    <string name="settings_category_on_demand_summary">معًا يبقى Tsuyu قيد التشغيل فقط طالما يحتاجه تطبيق مختار.</string>
     <string name="settings_category_reliability">الموثوقية</string>
     <string name="settings_category_connection">الاتصال</string>
     <string name="settings_category_access">الوصول والخصوصية</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">الاحتفاظ بتصاريح ADB</string>
     <string name="settings_keep_adb_authorization_summary">ينسى Android أجهزة الكمبيوتر والتطبيقات المصرّح لها التي لم تتصل لمدة 7 أيام. فعّل هذا الخيار للاحتفاظ بها. يسري على الجهاز كله</string>
     <string name="settings_liveness_probe">التحقق من استجابة Tsuyu</string>
-    <string name="settings_liveness_probe_summary">إعادة تشغيل Tsuyu عند توقفه عن الاستجابة</string>
+    <string name="settings_liveness_probe_summary">إعادة تشغيل Tsuyu عند توقفه عن الاستجابة. يتحقق كل بضع دقائق أثناء تشغيل الشاشة</string>
+    <string name="settings_liveness_screen_off">التحقق أيضًا أثناء إيقاف الشاشة</string>
+    <string name="settings_liveness_screen_off_summary">يوقظ الجهاز لفترة قصيرة عند كل تحقق</string>
+    <string name="settings_liveness_interval">الفاصل الزمني أثناء إيقاف الشاشة</string>
+    <string name="liveness_interval_minutes">كل %d دقيقة</string>
+    <string name="liveness_interval_custom_title">الفاصل الزمني بالدقائق</string>
     <string name="log_unresponsive">توقف Tsuyu عن الاستجابة</string>
     <string name="settings_idle_stop">الإيقاف عند عدم استخدام أي تطبيق لـ Tsuyu</string>
     <string name="idle_stop_15m">بعد 15 دقيقة</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">افتح Tsuyu لتشغيله</string>
     <string name="home_automation_allow_intents">السماح بـ Intents التشغيل والإيقاف</string>
     <string name="settings_tcp_mode">وضع TCP</string>
-    <string name="settings_tcp_mode_summary">"يتيح لتطبيق Tsuyu إعادة التشغيل بدون Wi-Fi. (يجب أن يكون Tsuyu قد عمل مرة واحدة منذ بدء تشغيل الجهاز.)"</string>
+    <string name="settings_tcp_mode_summary">"يتيح لتطبيق Tsuyu إعادة التشغيل بدون Wi-Fi. (يجب أن يكون Tsuyu قد عمل مرة واحدة منذ بدء تشغيل الجهاز.) يبقى منفذ ADB مفتوحًا على الشبكة طالما وضع TCP مفعّل."</string>
     <string name="settings_tcp_mode_dialog_close_port">"يتم إغلاق منفذ TCP فورًا. يتطلب تفعيل وضع TCP مرة أخرى اتصالًا بشبكة Wi-Fi. هل تريد المتابعة؟"</string>
     <string name="settings_tcp_mode_closing_port">جارٍ إغلاق منفذ TCP…</string>
     <string name="settings_restart_dialog_title">إعادة التشغيل مطلوبة</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">لا يُكتشف مغادرة شبكة موثوقة إلا أثناء تشغيل Tsuyu في الخلفية، مثلًا عند تفعيل Watchdog</string>
     <string name="settings_wireless_off_stops_service">سيتم إيقاف التصحيح اللاسلكي على هذه الشبكة. تصحيح أخطاء USB متوقف، لذلك سيتوقف Tsuyu. هل تريد المتابعة؟</string>
     <string name="settings_trusted_wifi">التصحيح اللاسلكي على شبكة Wi-Fi موثوقة فقط</string>
-    <string name="settings_trusted_wifi_short">على الشبكات الموثوقة فقط. يتطلب الوصول إلى الموقع</string>
-    <string name="settings_trusted_wifi_summary">يؤدي التشغيل التلقائي إلى تشغيل التصحيح اللاسلكي فقط أثناء اتصال الجهاز بشبكة موثوقة. ويتم إيقافه عند مغادرة الجهاز لتلك الشبكة. يحتاج Tsuyu إلى الوصول إلى الموقع الجغرافي طوال الوقت لقراءة اسم الشبكة</string>
+    <string name="settings_trusted_wifi_short">على الشبكات الموثوقة فقط. لا يُوقف عند مغادرة إحداها إلا مع تفعيل \"إبقاء التصحيح اللاسلكي قيد التشغيل\". يتطلب الوصول إلى الموقع</string>
+    <string name="settings_trusted_wifi_summary">تشغّل عمليات البدء التلقائية التصحيح اللاسلكي فقط أثناء اتصال الجهاز بشبكة موثوقة. إذا كان \"إبقاء التصحيح اللاسلكي قيد التشغيل\" مفعّلًا، فسيُوقف أيضًا عند مغادرة الجهاز لتلك الشبكة. يحتاج Tsuyu إلى الوصول إلى الموقع طوال الوقت لقراءة اسم الشبكة</string>
     <string name="settings_trusted_networks">الشبكات الموثوقة</string>
     <string name="settings_trusted_networks_add">إضافة الشبكة الحالية</string>
     <string name="settings_trusted_networks_unknown">يتعذر قراءة اسم الشبكة. اتصل بشبكة Wi-Fi وشغّل الموقع واسمح بالوصول إلى الموقع طوال الوقت.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">التشغيل عند فتح تطبيق محدد</string>
     <string name="settings_start_on_app_summary">يشغّل Tsuyu في الخلفية عند فتح أحد التطبيقات المحددة. يتطلب Watchdog والوصول إلى بيانات الاستخدام</string>
     <string name="settings_start_on_app_apps">التطبيقات التي تشغّل Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">المحدد: %d</string>
     <string name="settings_start_on_app_usage_access">لم يتمكن Tsuyu من منح نفسه الوصول إلى بيانات الاستخدام. اسمح بذلك من إعدادات النظام.</string>
     <string name="adb_limited_allow_anyway">السماح على أي حال</string>
     <string name="adb_limited_allow_anyway_note">يمكنك السماح للتطبيق على أي حال. سيعمل حينها بدون إذن وقت التشغيل، وقد تفشل بعض وظائفه.</string>
     <string name="settings_keep_wireless_debugging_summary">يبقى التصحيح اللاسلكي قيد التشغيل بعد بدء Tsuyu. عندها يمكن لأجهزة الكمبيوتر التي تم إقرانها سابقًا على الشبكة نفسها الاتصال بـ ADB، لذا استخدم هذا الخيار على الشبكات الموثوقة فقط</string>
     <string name="settings_auto_disable_usb_debugging">إيقاف تصحيح أخطاء USB تلقائيًا</string>
-    <string name="settings_auto_disable_usb_debugging_summary">إيقاف تصحيح أخطاء USB عند توقف Tsuyu</string>
+    <string name="settings_auto_disable_usb_debugging_summary">إيقاف تصحيح أخطاء USB عند إيقاف Tsuyu يدويًا</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">إيقاف تصحيح أخطاء USB يغلق منفذ TCP أيضًا. بعد إيقاف Tsuyu يدويًا لن يتمكن من إعادة التشغيل بدون Wi-Fi.</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_translation_contributors">المساهمون في الترجمة</string>
     <string name="settings_user_interface">المظهر</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu قيد التشغيل بالفعل في الخلفية</string>
     <string name="toast_accessibility_tv_only">هذه الخدمة مخصّصة لأجهزة التلفاز فقط</string>
     <string name="toast_pairing_timeout">انتهت مهلة الإقران</string>
-    <string name="dark_theme">المظهر</string>
+    <string name="dark_theme">فاتح أو داكن</string>
     <string name="dark_theme_off">فاتح دائمًا</string>
     <string name="dark_theme_on">داكن دائمًا</string>
     <string name="follow_system">اتباع النظام</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">تم إيقاف كل التطبيقات مؤقتًا</string>
     <string name="log_apps_resumed">تم استئناف التطبيقات</string>
     <string name="settings_log">السجل</string>
-    <string name="settings_activity_log">تسجيل الأحداث</string>
-    <string name="settings_activity_log_summary">مرات التشغيل والإيقاف والوصول لعلامة تبويب السجل</string>
+    <string name="settings_activity_log">الاحتفاظ بسجل</string>
+    <string name="settings_activity_log_summary">عمليات البدء والإيقاف والوصول في علامة تبويب السجل</string>
     <string name="activity_log_filter_all">الكل</string>
     <string name="activity_log_filter_service">الخدمة</string>
     <string name="activity_log_filter_boot">بدء النظام</string>
@@ -449,7 +456,7 @@
     <string name="stealth_key_needed">تحتاج النسخة المخفية إلى مفتاح توقيعها لتحديث نفسها. اختر الملف %1$s الذي حُفظ مع ملف APK.</string>
     <string name="stealth_key_mismatch">هذا الملف ليس مفتاح توقيع هذا التطبيق.</string>
     <string name="notification_channel_auth_errors">أخطاء المصادقة</string>
-    <string name="settings_access_log">سجل الوصول</string>
+    <string name="settings_access_log">تسجيل خدمات النظام لكل تطبيق</string>
     <string name="settings_access_log_summary">تسجيل خدمات النظام التي يستخدمها كل تطبيق عبر Tsuyu، دون المحتوى أبدًا. المس تطبيقًا لعرضها.</string>
     <string name="access_log_title">الوصول الأخير</string>
     <string name="access_log_empty">لم يتم تسجيل أي شيء منذ بدء الخدمة.</string>

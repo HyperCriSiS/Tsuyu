@@ -120,7 +120,7 @@
     <string name="settings_behavior">Gedrag</string>
     <string name="settings_category_start">Begin</string>
     <string name="settings_category_on_demand">Loop net wanneer nodig</string>
-    <string name="settings_category_on_demand_summary">Saam loop Tsuyu net terwyl \'n gekose program dit nodig het.</string>
+    <string name="settings_category_on_demand_summary">Saam hou albei Tsuyu net aan die gang terwyl ’n gekose app dit nodig het.</string>
     <string name="settings_category_reliability">Betroubaarheid</string>
     <string name="settings_category_connection">Verbinding</string>
     <string name="settings_category_access">Toegang en privaatheid</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Behou ADB-magtigings</string>
     <string name="settings_keep_adb_authorization_summary">Android vergeet gemagtigde rekenaars en programme wat 7 dae lank nie gekoppel het nie. Skakel aan om hulle te behou. Geld vir die hele toestel</string>
     <string name="settings_liveness_probe">Kontroleer of Tsuyu reageer</string>
-    <string name="settings_liveness_probe_summary">Herbegin Tsuyu wanneer dit ophou reageer</string>
+    <string name="settings_liveness_probe_summary">Herbegin Tsuyu wanneer dit ophou reageer. Kyk elke paar minute terwyl die skerm aan is</string>
+    <string name="settings_liveness_screen_off">Kyk ook wanneer die skerm af is</string>
+    <string name="settings_liveness_screen_off_summary">Maak die toestel kortliks wakker vir elke kontrole</string>
+    <string name="settings_liveness_interval">Interval terwyl die skerm af is</string>
+    <string name="liveness_interval_minutes">Elke %d min.</string>
+    <string name="liveness_interval_custom_title">Interval in minute</string>
     <string name="log_unresponsive">Tsuyu het opgehou reageer</string>
     <string name="settings_idle_stop">Stop wanneer geen program Tsuyu gebruik nie</string>
     <string name="idle_stop_15m">Ná 15 minute</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Maak Tsuyu oop om dit te begin</string>
     <string name="home_automation_allow_intents">Laat begin- en stop-intents toe</string>
     <string name="settings_tcp_mode">TCP-modus</string>
-    <string name="settings_tcp_mode_summary">"Laat Tsuyu sonder Wi-Fi herbegin. (Tsuyu moes sedert die toestel begin het een keer geloop het.)"</string>
+    <string name="settings_tcp_mode_summary">"Laat Tsuyu sonder Wi-Fi herbegin. (Tsuyu moes sedert die toestel begin het een keer geloop het.) Die ADB-poort bly op die netwerk oop terwyl TCP-modus aan is."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Die TCP-poort word dadelik gesluit. Om TCP-modus weer aan te skakel, is Wi-Fi nodig. Gaan voort?"</string>
     <string name="settings_tcp_mode_closing_port">Sluit tans TCP-poort…</string>
     <string name="settings_restart_dialog_title">Herbegin vereis</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Om \'n vertroude netwerk te verlaat word net opgemerk terwyl Tsuyu in die agtergrond loop, byvoorbeeld met die watchdog aan</string>
     <string name="settings_wireless_off_stops_service">Draadlose ontfouting sal op hierdie netwerk afgeskakel word. USB-ontfouting is af, dus sal Tsuyu stop. Gaan voort?</string>
     <string name="settings_trusted_wifi">Draadlose ontfouting net op vertroude Wi-Fi</string>
-    <string name="settings_trusted_wifi_short">Slegs op vertroude netwerke. Benodig liggingtoegang</string>
-    <string name="settings_trusted_wifi_summary">Outomatiese begin skakel draadlose ontfouting net aan terwyl die toestel aan \'n vertroude netwerk gekoppel is. Dit word afgeskakel wanneer die toestel daardie netwerk verlaat. Tsuyu benodig te alle tye toegang tot ligging om die netwerknaam te lees</string>
+    <string name="settings_trusted_wifi_short">Net op vertroude netwerke. Word slegs met \"Hou draadlose ontfouting aan\" afgeskakel as jy een verlaat. Benodig liggingtoegang</string>
+    <string name="settings_trusted_wifi_summary">Outomatiese begin skakel draadlose ontfouting net aan terwyl die toestel aan ’n vertroude netwerk gekoppel is. As \"Hou draadlose ontfouting aan\" aan is, word dit ook afgeskakel wanneer die toestel daardie netwerk verlaat. Tsuyu het altyd liggingtoegang nodig om die netwerknaam te lees</string>
     <string name="settings_trusted_networks">Vertroude netwerke</string>
     <string name="settings_trusted_networks_add">Voeg huidige netwerk by</string>
     <string name="settings_trusted_networks_unknown">Kan nie die netwerknaam lees nie. Koppel aan Wi-Fi, skakel ligging aan en laat ligging toegang te alle tye toe.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Begin wanneer \'n gekose program oopmaak</string>
     <string name="settings_start_on_app_summary">Begin Tsuyu op die agtergrond wanneer een van die gekose programme oopgemaak word. Benodig die watchdog en gebruikstoegang</string>
     <string name="settings_start_on_app_apps">Programme wat Tsuyu begin</string>
+    <string name="settings_start_on_app_apps_count">%d gekies</string>
     <string name="settings_start_on_app_usage_access">Tsuyu kon nie self gebruikstoegang gee nie. Laat dit toe in die stelselinstellings.</string>
     <string name="adb_limited_allow_anyway">Laat tog toe</string>
     <string name="adb_limited_allow_anyway_note">Jy kan die program tog toelaat. Dit werk dan sonder die looptydtoestemming, en sommige funksies kan misluk.</string>
     <string name="settings_keep_wireless_debugging_summary">Laat draadlose ontfouting aan nadat Tsuyu begin het. Voorheen gekoppelde rekenaars op dieselfde netwerk kan dan aan ADB koppel, so gebruik dit net op vertroude netwerke</string>
     <string name="settings_auto_disable_usb_debugging">Skakel USB-ontfouting outomaties af</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Skakel USB-ontfouting af wanneer Tsuyu stop</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Skakel USB-ontfouting af wanneer jy Tsuyu self stop</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Om USB-ontfouting af te skakel, sluit ook die TCP-poort. Nadat jy Tsuyu self gestop het, kan dit nie meer sonder Wi-Fi herbegin nie.</string>
     <string name="settings_language">Taal</string>
     <string name="settings_translation_contributors">Vertaalbydraers</string>
     <string name="settings_user_interface">Voorkoms</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu begin reeds op die agtergrond</string>
     <string name="toast_accessibility_tv_only">Hierdie diens is net vir TV\'s bedoel</string>
     <string name="toast_pairing_timeout">Koppeling het uitgetel</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">Lig of donker</string>
     <string name="dark_theme_off">Altyd lig</string>
     <string name="dark_theme_on">Altyd donker</string>
     <string name="follow_system">Volg stelsel</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Alle programme onderbreek</string>
     <string name="log_apps_resumed">Programme hervat</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Teken gebeure op</string>
-    <string name="settings_activity_log_summary">Begin, stop en toegang vir die Log-oortjie</string>
+    <string name="settings_activity_log">Hou ’n log</string>
+    <string name="settings_activity_log_summary">Begin, stop en toegang in die Log-oortjie</string>
     <string name="activity_log_filter_all">Almal</string>
     <string name="activity_log_filter_service">Diens</string>
     <string name="activity_log_filter_boot">Selflaai</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Die versteekte weergawe het sy ondertekeningsleutel nodig om homself op te dateer. Kies die lêer %1$s wat saam met die APK gestoor is.</string>
     <string name="stealth_key_mismatch">Hierdie lêer is nie die ondertekeningsleutel van hierdie program nie.</string>
     <string name="notification_channel_auth_errors">Verifikasiefoute</string>
-    <string name="settings_access_log">Toegangslog</string>
+    <string name="settings_access_log">Teken stelseldienste per app aan</string>
     <string name="settings_access_log_summary">Teken op watter stelseldienste elke program deur Tsuyu gebruik, nooit die inhoud nie. Tik op \'n program om dit te sien.</string>
     <string name="access_log_title">Onlangse toegang</string>
     <string name="access_log_empty">Niks opgeteken sedert die diens begin het nie.</string>

@@ -120,7 +120,7 @@
     <string name="settings_behavior">Správanie</string>
     <string name="settings_category_start">Spustenie</string>
     <string name="settings_category_on_demand">Spúšťať len v prípade potreby</string>
-    <string name="settings_category_on_demand_summary">Spoločne: Tsuyu beží len vtedy, keď ho vybraná aplikácia potrebuje.</string>
+    <string name="settings_category_on_demand_summary">Obe spolu nechajú Tsuyu bežať len vtedy, keď ju vybraná aplikácia potrebuje.</string>
     <string name="settings_category_reliability">Spoľahlivosť</string>
     <string name="settings_category_connection">Pripojenie</string>
     <string name="settings_category_access">Prístup a súkromie</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Zachovať autorizácie ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android zabúda autorizované počítače a aplikácie, ktoré sa 7 dní nepripojili. Zapnutím ich zachováte. Platí pre celé zariadenie</string>
     <string name="settings_liveness_probe">Kontrolovať, či Tsuyu odpovedá</string>
-    <string name="settings_liveness_probe_summary">Znova spustiť Tsuyu, keď prestane odpovedať</string>
+    <string name="settings_liveness_probe_summary">Znova spustiť Tsuyu, keď prestane odpovedať. Kontroluje každých niekoľko minút, kým je obrazovka zapnutá</string>
+    <string name="settings_liveness_screen_off">Kontrolovať aj pri vypnutej obrazovke</string>
+    <string name="settings_liveness_screen_off_summary">Pri každej kontrole krátko prebudí zariadenie</string>
+    <string name="settings_liveness_interval">Interval pri vypnutej obrazovke</string>
+    <string name="liveness_interval_minutes">Každých %d min</string>
+    <string name="liveness_interval_custom_title">Interval v minútach</string>
     <string name="log_unresponsive">Tsuyu prestala odpovedať</string>
     <string name="settings_idle_stop">Zastaviť, keď Tsuyu nepoužíva žiadna aplikácia</string>
     <string name="idle_stop_15m">Po 15 minútach</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Otvorte Tsuyu a spustite ho</string>
     <string name="home_automation_allow_intents">Povoliť intenty na spustenie a zastavenie</string>
     <string name="settings_tcp_mode">Režim TCP</string>
-    <string name="settings_tcp_mode_summary">"Umožní Tsuyu reštartovať sa bez Wi-Fi. (Tsuyu musela od spustenia zariadenia aspoň raz bežať.)"</string>
+    <string name="settings_tcp_mode_summary">"Umožní Tsuyu reštartovať sa bez Wi-Fi. (Tsuyu musela od spustenia zariadenia aspoň raz bežať.) Kým je režim TCP zapnutý, port ADB zostáva v sieti otvorený."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP sa okamžite zatvorí. Opätovné zapnutie režimu TCP vyžaduje Wi-Fi. Pokračovať?"</string>
     <string name="settings_tcp_mode_closing_port">Zatvára sa port TCP…</string>
     <string name="settings_restart_dialog_title">Je potrebný reštart</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Opustenie dôveryhodnej siete sa zistí, iba keď Tsuyu beží na pozadí, napríklad so zapnutým Watchdog</string>
     <string name="settings_wireless_off_stops_service">Bezdrôtové ladenie sa v tejto sieti vypne. Ladenie cez USB je vypnuté, takže sa Tsuyu zastaví. Pokračovať?</string>
     <string name="settings_trusted_wifi">Bezdrôtové ladenie iba v dôveryhodnej sieti Wi-Fi</string>
-    <string name="settings_trusted_wifi_short">Len v dôveryhodných sieťach. Vyžaduje prístup k polohe</string>
-    <string name="settings_trusted_wifi_summary">Automatické spustenia zapnú bezdrôtové ladenie iba vtedy, keď je zariadenie pripojené k dôveryhodnej sieti. Po opustení tejto siete sa vypne. Tsuyu potrebuje na zistenie názvu siete trvalý prístup k polohe</string>
+    <string name="settings_trusted_wifi_short">Len v dôveryhodných sieťach. Pri opustení sa vypne len so zapnutým „Nechať bezdrôtové ladenie zapnuté“. Vyžaduje prístup k polohe</string>
+    <string name="settings_trusted_wifi_summary">Automatické spustenia zapínajú bezdrôtové ladenie len vtedy, keď je zariadenie pripojené k dôveryhodnej sieti. Ak je zapnuté „Nechať bezdrôtové ladenie zapnuté“, vypne sa aj vtedy, keď zariadenie túto sieť opustí. Tsuyu potrebuje trvalý prístup k polohe, aby mohla čítať názov siete</string>
     <string name="settings_trusted_networks">Dôveryhodné siete</string>
     <string name="settings_trusted_networks_add">Pridať aktuálnu sieť</string>
     <string name="settings_trusted_networks_unknown">Názov siete sa nedá prečítať. Pripojte sa k sieti Wi-Fi, zapnite polohu a povoľte trvalý prístup k polohe.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Spustiť po otvorení vybranej aplikácie</string>
     <string name="settings_start_on_app_summary">Spustí Tsuyu na pozadí po otvorení jednej z vybraných aplikácií. Vyžaduje Watchdog a prístup k údajom o používaní</string>
     <string name="settings_start_on_app_apps">Aplikácie, ktoré spustia Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">Vybrané: %d</string>
     <string name="settings_start_on_app_usage_access">Tsuyu sa nepodarilo udeliť si prístup k údajom o používaní. Povoľte ho v nastaveniach systému.</string>
     <string name="adb_limited_allow_anyway">Napriek tomu povoliť</string>
     <string name="adb_limited_allow_anyway_note">Aplikáciu môžete napriek tomu povoliť. Potom bude fungovať bez povolenia za behu a niektoré jej funkcie môžu zlyhať.</string>
     <string name="settings_keep_wireless_debugging_summary">Bezdrôtové ladenie ostane po spustení Tsuyu zapnuté. Predtým spárované počítače v tej istej sieti sa potom môžu pripojiť k ADB, preto túto možnosť používajte iba v dôveryhodných sieťach</string>
     <string name="settings_auto_disable_usb_debugging">Automaticky vypnúť Ladenie cez USB</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Vypnúť Ladenie cez USB, keď sa Tsuyu zastaví</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Vypnúť ladenie cez USB, keď Tsuyu ručne zastavíte</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Vypnutím ladenia cez USB sa zatvorí aj port TCP. Po ručnom zastavení sa Tsuyu už nemôže reštartovať bez Wi-Fi.</string>
     <string name="settings_language">Jazyk</string>
     <string name="settings_translation_contributors">Prispievatelia prekladu</string>
     <string name="settings_user_interface">Vzhľad</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu sa už spúšťa na pozadí</string>
     <string name="toast_accessibility_tv_only">Táto služba je určená iba pre televízory</string>
     <string name="toast_pairing_timeout">Párovanie vypršalo</string>
-    <string name="dark_theme">Motív</string>
+    <string name="dark_theme">Svetlý alebo tmavý</string>
     <string name="dark_theme_off">Vždy svetlý</string>
     <string name="dark_theme_on">Vždy tmavý</string>
     <string name="follow_system">Podľa systému</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Všetky aplikácie pozastavené</string>
     <string name="log_apps_resumed">Aplikácie obnovené</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">Zaznamenávať udalosti</string>
-    <string name="settings_activity_log_summary">Spustenia, zastavenia a prístupy pre kartu Log</string>
+    <string name="settings_activity_log">Viesť protokol</string>
+    <string name="settings_activity_log_summary">Spustenia, zastavenia a prístupy na karte Log</string>
     <string name="activity_log_filter_all">Všetko</string>
     <string name="activity_log_filter_service">Služba</string>
     <string name="activity_log_filter_boot">Štart zariadenia</string>
@@ -447,7 +454,7 @@
     <string name="stealth_key_needed">Skrytá verzia potrebuje na aktualizáciu svoj podpisový kľúč. Vyberte súbor %1$s, ktorý bol uložený spolu s APK.</string>
     <string name="stealth_key_mismatch">Tento súbor nie je podpisový kľúč tejto aplikácie.</string>
     <string name="notification_channel_auth_errors">Chyby overenia</string>
-    <string name="settings_access_log">Protokol prístupov</string>
+    <string name="settings_access_log">Zaznamenávať systémové služby podľa aplikácie</string>
     <string name="settings_access_log_summary">Zaznamenávať, ktoré systémové služby každá aplikácia cez Tsuyu používa, nikdy obsah. Klepnutím na aplikáciu ich zobrazíte.</string>
     <string name="access_log_title">Nedávny prístup</string>
     <string name="access_log_empty">Od spustenia služby nie je nič zaznamenané.</string>

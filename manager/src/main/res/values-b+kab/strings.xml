@@ -120,7 +120,7 @@
     <string name="settings_behavior">Tikli</string>
     <string name="settings_category_start">Asenker</string>
     <string name="settings_category_on_demand">Selkem kan ma yeḥwaǧ</string>
-    <string name="settings_category_on_demand_summary">Akken, Tsuyu yetteddu kan mi t-yeḥwaǧ usnas yettwafernen.</string>
+    <string name="settings_category_on_demand_summary">Akken, Tsuyu yetteddu kan ma yesra-t usnas yettwafernen.</string>
     <string name="settings_category_reliability">Taflest</string>
     <string name="settings_category_connection">Tuqqna</string>
     <string name="settings_category_access">Anekcum d tbaḍnit</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Eǧǧ tisirag n ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android itettu iselkimen d yisnasen yettwasirgen ur neqqin ara deg 7 n wussan. Rmed akken ad ten-teǧǧeḍ. Yerza ibenk meṛṛa</string>
     <string name="settings_liveness_probe">Senqed ma yella Tsuyu yettarra-d</string>
-    <string name="settings_liveness_probe_summary">Ales aseddu n Tsuyu ma yeḥbes tiririt</string>
+    <string name="settings_liveness_probe_summary">Ales aseddu n Tsuyu ma yeḥbes tiririt. Yesenqad yal kra n tesdatin ma yeldi ugdil</string>
+    <string name="settings_liveness_screen_off">Senqed daɣen ma yensa ugdil</string>
+    <string name="settings_liveness_screen_off_summary">Yessakay ibenk cwiṭ i yal asenqed</string>
+    <string name="settings_liveness_interval">Azilal ma yensa ugdil</string>
+    <string name="liveness_interval_minutes">Yal %d n tesd.</string>
+    <string name="liveness_interval_custom_title">Azilal s tesdatin</string>
     <string name="log_unresponsive">Tsuyu yeḥbes tiririt</string>
     <string name="settings_idle_stop">Seḥbes ma ulac asnas i yesseqdacen Tsuyu</string>
     <string name="idle_stop_15m">Deffir 15 n tesdatin</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Ldi Tsuyu akken ad t-tsenkreḍ</string>
     <string name="home_automation_allow_intents">Sireg intents n usenker d uḥbas</string>
     <string name="settings_tcp_mode">Askar TCP</string>
-    <string name="settings_tcp_mode_summary">"Yettaǧǧa Tsuyu ad yales aseddu war Wi-Fi. (Tsuyu ilaq ad yeddu yiwet n tikkelt seld ma yebda yibenk.)"</string>
+    <string name="settings_tcp_mode_summary">"Yettaǧǧa Tsuyu ad yales aseddu war Wi-Fi. (Tsuyu ilaq ad yeddu yiwet n tikkelt seld ma yebda yibenk.) Tawwurt ADB ad teqqim teldi deg uẓeḍṭa ma yermed uskar TCP."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ad yettwakkes din-neɣ. Akken ad tarmeḍ askar TCP daɣen yesra Wi-Fi. Kemmel?"</string>
     <string name="settings_tcp_mode_closing_port">Asxelles n port TCP…</string>
     <string name="settings_restart_dialog_title">Yettwasra uwennez</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Tuffɣa seg uzeṭṭa yettwattkalen ad tettwafhem kan mi teddu Tsuyu deg ugilal, amedya s Watchdog yermed</string>
     <string name="settings_wireless_off_stops_service">Asefsad war ttawil ad yettwasens deg uẓeṭṭa-a. Asefsad USB yensa, ihi Tsuyu ad yeḥbes. Kemmel?</string>
     <string name="settings_trusted_wifi">Asefsad war ttawil deg Wi-Fi yettwattkal kan</string>
-    <string name="settings_trusted_wifi_short">Deg yizeṭṭa yettwattkalen kan. Yesra anekcum ɣer wadig</string>
-    <string name="settings_trusted_wifi_summary">Tshil tawurmant tessenker asefsad war ttawil kan mi ibedd ibenk yeqqen ɣer uzeṭṭa yettwattkal. Ittwakkes mi yeffeɣ ibenk seg uzeṭṭa-nni. Tsuyu yesra anekcum ɣer wadig yal tikkelt akken ad d-iɣer isem n uzeṭṭa</string>
+    <string name="settings_trusted_wifi_short">Deg iẓeḍwan n wenfus kan. Ma teffɣeḍ yiwen, ad yensa kan s \"Eǧǧ asefsad war ttawil yermed\". Yesra adduf ɣer wadig</string>
+    <string name="settings_trusted_wifi_summary">Asenker awurman yessermed asefsad war ttawil kan mi ara yili yibenk yeqqen ɣer uẓeḍṭa n wenfus. Ma yermed \"Eǧǧ asefsad war ttawil yermed\", ad yensa daɣen mi ara yeffeɣ yibenk seg uẓeḍṭa-nni. Tsuyu yesra adduf ɣer wadig yal tikkelt akken ad yeɣer isem n uẓeḍṭa</string>
     <string name="settings_trusted_networks">Izeṭṭa yettwattkalen</string>
     <string name="settings_trusted_networks_add">Rnu azeṭṭa amiran</string>
     <string name="settings_trusted_networks_unknown">Ulamek ad d-yettwaɣer yisem n uzeṭṭa. Qqen ɣer Wi-Fi, rmed adig sakin sireg anekcum ɣer wadig yal tikkelt.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Bdu mi yettwaldi usnas yettwafernen</string>
     <string name="settings_start_on_app_summary">Ibda Tsuyu deg ugilal mi yettwaldi yiwen seg yisnasen yettwafernen. Yesra Watchdog d unekcum ɣer useqdec</string>
     <string name="settings_start_on_app_apps">Isnasen i ibedden Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">%d yettwafren</string>
     <string name="settings_start_on_app_usage_access">Tsuyu ur izmir ara ad yefk i yiman-is anekcum ɣer useqdec. Sireg-it deg yiɣewwaren n unagraw.</string>
     <string name="adb_limited_allow_anyway">Sireg akken yebɣu yili</string>
     <string name="adb_limited_allow_anyway_note">Tzemreḍ ad tsiregeḍ asnas akken yebɣu yili. Ad yeddu war turagt n ukala, kra n twuriwin zemrent ad ffɣent.</string>
     <string name="settings_keep_wireless_debugging_summary">Eǧǧ asefsad war ttawil yermed seld ma yebda Tsuyu. Iselkimen yettwazemlen send ɣef yiwen uzeṭṭa zemren ad qqnen ɣer ADB, ihi seqdec-it kan ɣef yizeṭṭa iɣef tettekleḍ</string>
     <string name="settings_auto_disable_usb_debugging">Sens asefsad USB s wudem awurman</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Sens asefsad USB mi yeḥbes Tsuyu</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Sens asefsad USB ma tesḥebseḍ Tsuyu s ufus</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Asensi n usefsad USB ad imdel daɣen tawwurt TCP. Seld aḥbas s ufus, Tsuyu ur yezmir ara ad yales aseddu war Wi-Fi.</string>
     <string name="settings_language">Tutlayt</string>
     <string name="settings_translation_contributors">Imttekkiyen n tsuqilt</string>
     <string name="settings_user_interface">Udem</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu yettabdu yakan deg ugilal</string>
     <string name="toast_accessibility_tv_only">Zzerb-a i yiwen n tilifizyunin kan</string>
     <string name="toast_pairing_timeout">Yekfa wakud n tzemlit</string>
-    <string name="dark_theme">Asentel</string>
+    <string name="dark_theme">Aceɛlal neɣ aberkan</string>
     <string name="dark_theme_off">Yeẓẓay yal tikkelt</string>
     <string name="dark_theme_on">Aberkan yal tikkelt</string>
     <string name="follow_system">Ḍfer unagraw</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Akk isnasen ḥebsen</string>
     <string name="log_apps_resumed">Isnasen kemmlen</string>
     <string name="settings_log">Aɣmis</string>
-    <string name="settings_activity_log">Sekles tidyanin</string>
-    <string name="settings_activity_log_summary">Tibdarin, iḥebsen d unekcum i yiccer n Uɣmis</string>
+    <string name="settings_activity_log">Ḥrez aɣmis</string>
+    <string name="settings_activity_log_summary">Asenker, aḥbas d unekcum deg tecreḍt Aɣmis</string>
     <string name="activity_log_filter_all">Akk</string>
     <string name="activity_log_filter_service">Zzerb</string>
     <string name="activity_log_filter_boot">Aselkem</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Lqem yettwafren yesra tasarut-is n uzmul akken ad yesnifel iman-is. Fren afaylu %1$s i yettwaskelsen akked APK.</string>
     <string name="stealth_key_mismatch">Afaylu-a mačči d tasarut n uzmul n usnas-a.</string>
     <string name="notification_channel_auth_errors">Tuccḍiwin n usesteb</string>
-    <string name="settings_access_log">Aɣmis n unekcum</string>
+    <string name="settings_access_log">Sekles imeẓla n unagraw i yal asnas</string>
     <string name="settings_access_log_summary">Sekles anwi imeẓla n unagraw i yesseqdac yal asnas s Tsuyu, werǧin agbur. Sit ɣef usnas i wakken ad ten-twaliḍ.</string>
     <string name="access_log_title">Anekcum aneggaru</string>
     <string name="access_log_empty">Ulac ayen yettwaklen seg mi yebda umeẓlu.</string>

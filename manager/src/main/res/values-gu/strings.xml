@@ -120,7 +120,7 @@
     <string name="settings_behavior">વર્તન</string>
     <string name="settings_category_start">શરૂઆત</string>
     <string name="settings_category_on_demand">જરૂર હોય ત્યારે જ ચલાવો</string>
-    <string name="settings_category_on_demand_summary">સાથે મળીને, પસંદ કરેલ ઍપને જરૂર હોય ત્યાં સુધી જ Tsuyu ચાલે છે.</string>
+    <string name="settings_category_on_demand_summary">બંને સાથે, Tsuyu ફક્ત ત્યારે જ ચાલે છે જ્યારે પસંદ કરેલી ઍપને તેની જરૂર હોય.</string>
     <string name="settings_category_reliability">વિશ્વસનીયતા</string>
     <string name="settings_category_connection">કનેક્શન</string>
     <string name="settings_category_access">ઍક્સેસ અને પ્રાઇવસી</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">ADB અધિકૃતતા જાળવી રાખો</string>
     <string name="settings_keep_adb_authorization_summary">7 દિવસ સુધી કનેક્ટ ન થયેલા અધિકૃત કમ્પ્યુટર અને ઍપને Android ભૂલી જાય છે. તેમને જાળવવા માટે ચાલુ કરો. આખા ડિવાઇસ પર લાગુ પડે છે</string>
     <string name="settings_liveness_probe">Tsuyu પ્રતિસાદ આપે છે કે નહીં તે તપાસો</string>
-    <string name="settings_liveness_probe_summary">Tsuyu પ્રતિસાદ આપવાનું બંધ કરે ત્યારે તેને ફરી શરૂ કરો</string>
+    <string name="settings_liveness_probe_summary">Tsuyu પ્રતિસાદ આપવાનું બંધ કરે ત્યારે તેને ફરી શરૂ કરો. સ્ક્રીન ચાલુ હોય ત્યારે દર થોડી મિનિટે તપાસે છે</string>
+    <string name="settings_liveness_screen_off">સ્ક્રીન બંધ હોય ત્યારે પણ તપાસો</string>
+    <string name="settings_liveness_screen_off_summary">દરેક તપાસ માટે ઉપકરણને થોડા સમય માટે જગાડે છે</string>
+    <string name="settings_liveness_interval">સ્ક્રીન બંધ હોય ત્યારે અંતરાલ</string>
+    <string name="liveness_interval_minutes">દર %d મિનિટે</string>
+    <string name="liveness_interval_custom_title">મિનિટમાં અંતરાલ</string>
     <string name="log_unresponsive">Tsuyu એ પ્રતિસાદ આપવાનું બંધ કર્યું</string>
     <string name="settings_idle_stop">કોઈ ઍપ Tsuyu નો ઉપયોગ ન કરતી હોય ત્યારે બંધ કરો</string>
     <string name="idle_stop_15m">15 મિનિટ પછી</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">શરૂ કરવા માટે Tsuyu ખોલો</string>
     <string name="home_automation_allow_intents">શરૂ અને બંધ કરવાના Intent ને મંજૂરી આપો</string>
     <string name="settings_tcp_mode">TCP મોડ</string>
-    <string name="settings_tcp_mode_summary">"Tsuyu ને Wi-Fi વિના ફરી શરૂ થવા દે છે. (ઉપકરણ શરૂ થયા પછી Tsuyu એક વાર ચાલ્યું હોવું જોઈએ.)"</string>
+    <string name="settings_tcp_mode_summary">"Tsuyu ને Wi-Fi વિના ફરી શરૂ થવા દે છે. (ઉપકરણ શરૂ થયા પછી Tsuyu એક વાર ચાલ્યું હોવું જોઈએ.) TCP મોડ ચાલુ હોય ત્યાં સુધી ADB પોર્ટ નેટવર્ક પર ખુલ્લો રહે છે."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP પોર્ટ તરત બંધ થાય છે. TCP મોડ ફરી ચાલુ કરવા Wi-Fi જરૂરી છે. ચાલુ રાખવું છે?"</string>
     <string name="settings_tcp_mode_closing_port">TCP પોર્ટ બંધ કરી રહ્યાં છીએ…</string>
     <string name="settings_restart_dialog_title">ફરી શરૂ કરવું જરૂરી છે</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">વિશ્વાસપાત્ર નેટવર્ક છોડવાની જાણ ત્યારે જ થાય છે જ્યારે Tsuyu બેકગ્રાઉન્ડમાં ચાલતું હોય, ઉદાહરણ તરીકે Watchdog ચાલુ હોય ત્યારે</string>
     <string name="settings_wireless_off_stops_service">આ નેટવર્ક પર વાયરલેસ ડિબગીંગ બંધ કરવામાં આવશે. USB ડિબગીંગ બંધ છે, તેથી Tsuyu બંધ થઈ જશે. ચાલુ રાખવું છે?</string>
     <string name="settings_trusted_wifi">વાયરલેસ ડિબગીંગ ફક્ત વિશ્વાસપાત્ર Wi-Fi પર</string>
-    <string name="settings_trusted_wifi_short">ફક્ત વિશ્વાસપાત્ર નેટવર્ક પર. સ્થાન ઍક્સેસ જરૂરી છે</string>
-    <string name="settings_trusted_wifi_summary">ઑટોમેટિક શરૂઆત વાયરલેસ ડિબગીંગ ત્યારે જ ચાલુ કરે છે જ્યારે ઉપકરણ વિશ્વાસપાત્ર નેટવર્ક સાથે કનેક્ટ થયેલું હોય. ઉપકરણ તે નેટવર્ક છોડે ત્યારે તે બંધ થઈ જાય છે. નેટવર્કનું નામ વાંચવા માટે Tsuyuને દરેક સમયે સ્થાન ઍક્સેસની જરૂર છે</string>
+    <string name="settings_trusted_wifi_short">ફક્ત વિશ્વસનીય નેટવર્ક પર. નેટવર્ક છોડતાં ફક્ત \"વાયરલેસ ડિબગીંગ ચાલુ રાખો\" ચાલુ હોય તો બંધ થાય છે. સ્થાન ઍક્સેસ જરૂરી</string>
+    <string name="settings_trusted_wifi_summary">સ્વયંચાલિત શરૂઆત ઉપકરણ વિશ્વસનીય નેટવર્ક સાથે જોડાયેલું હોય ત્યારે જ વાયરલેસ ડિબગીંગ ચાલુ કરે છે. જો \"વાયરલેસ ડિબગીંગ ચાલુ રાખો\" ચાલુ હોય, તો ઉપકરણ તે નેટવર્ક છોડે ત્યારે તે પણ બંધ થાય છે. નેટવર્કનું નામ વાંચવા Tsuyu ને હંમેશાં સ્થાન ઍક્સેસ જોઈએ</string>
     <string name="settings_trusted_networks">વિશ્વાસપાત્ર નેટવર્ક</string>
     <string name="settings_trusted_networks_add">હાલનું નેટવર્ક ઉમેરો</string>
     <string name="settings_trusted_networks_unknown">નેટવર્કનું નામ વાંચી શકાતું નથી. Wi-Fi સાથે કનેક્ટ કરો, સ્થાન ચાલુ કરો અને સ્થાન ઍક્સેસની હંમેશાં મંજૂરી આપો.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">પસંદ કરેલ ઍપ ખૂલે ત્યારે શરૂ કરો</string>
     <string name="settings_start_on_app_summary">પસંદ કરેલી ઍપમાંથી કોઈ એક ખૂલે ત્યારે Tsuyuને બૅકગ્રાઉન્ડમાં શરૂ કરે છે. Watchdog અને વપરાશ ઍક્સેસની જરૂર છે</string>
     <string name="settings_start_on_app_apps">Tsuyu શરૂ કરતી ઍપ</string>
+    <string name="settings_start_on_app_apps_count">%d પસંદ કરી</string>
     <string name="settings_start_on_app_usage_access">Tsuyu પોતાને વપરાશ ઍક્સેસ આપી શક્યું નહીં. સિસ્ટમ સેટિંગમાં તેની મંજૂરી આપો.</string>
     <string name="adb_limited_allow_anyway">તો પણ મંજૂરી આપો</string>
     <string name="adb_limited_allow_anyway_note">તમે ઍપને તો પણ મંજૂરી આપી શકો છો. ત્યારે તે રનટાઇમ પરવાનગી વિના કામ કરે છે અને તેના કેટલાક કાર્યો નિષ્ફળ થઈ શકે છે.</string>
     <string name="settings_keep_wireless_debugging_summary">Tsuyu શરૂ થયા પછી વાયરલેસ ડિબગીંગ ચાલુ રાખો. એ જ નેટવર્ક પર અગાઉ જોડેલા કમ્પ્યુટર પછી ADB સાથે કનેક્ટ થઈ શકે છે, તેથી ફક્ત વિશ્વસનીય નેટવર્ક પર જ આનો ઉપયોગ કરો</string>
     <string name="settings_auto_disable_usb_debugging">USB ડિબગીંગ આપમેળે બંધ કરો</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Tsuyu બંધ થાય ત્યારે USB ડિબગીંગ બંધ કરો</string>
+    <string name="settings_auto_disable_usb_debugging_summary">તમે જાતે Tsuyu બંધ કરો ત્યારે USB ડિબગીંગ બંધ કરો</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">USB ડિબગીંગ બંધ કરવાથી TCP પોર્ટ પણ બંધ થાય છે. જાતે બંધ કર્યા પછી Tsuyu હવે Wi-Fi વિના ફરી શરૂ થઈ શકતું નથી.</string>
     <string name="settings_language">ભાષા</string>
     <string name="settings_translation_contributors">અનુવાદમાં ફાળો આપનારા</string>
     <string name="settings_user_interface">દેખાવ</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu પહેલેથી બૅકગ્રાઉન્ડમાં શરૂ થઈ રહ્યું છે</string>
     <string name="toast_accessibility_tv_only">આ સેવા ફક્ત ટીવી માટે છે</string>
     <string name="toast_pairing_timeout">જોડાણનો સમય પૂરો થયો</string>
-    <string name="dark_theme">થીમ</string>
+    <string name="dark_theme">લાઇટ કે ડાર્ક</string>
     <string name="dark_theme_off">હંમેશાં આછી</string>
     <string name="dark_theme_on">હંમેશાં ઘેરી</string>
     <string name="follow_system">સિસ્ટમ મુજબ</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">બધી ઍપ થોભાવી</string>
     <string name="log_apps_resumed">ઍપ ફરી શરૂ કરી</string>
     <string name="settings_log">Log</string>
-    <string name="settings_activity_log">ઘટનાઓ નોંધો</string>
-    <string name="settings_activity_log_summary">Log ટૅબ માટે શરૂ, બંધ અને ઍક્સેસ</string>
+    <string name="settings_activity_log">લૉગ રાખો</string>
+    <string name="settings_activity_log_summary">લૉગ ટૅબમાં શરૂઆત, બંધ અને ઍક્સેસની ઘટનાઓ</string>
     <string name="activity_log_filter_all">બધું</string>
     <string name="activity_log_filter_service">સેવા</string>
     <string name="activity_log_filter_boot">બૂટ</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">છુપાવેલા વર્ઝનને પોતાને અપડેટ કરવા માટે તેની સાઇનિંગ કી જોઈએ છે. APK સાથે સાચવેલી %1$s ફાઇલ પસંદ કરો.</string>
     <string name="stealth_key_mismatch">આ ફાઇલ આ ઍપની સાઇનિંગ કી નથી.</string>
     <string name="notification_channel_auth_errors">પ્રમાણીકરણની ભૂલો</string>
-    <string name="settings_access_log">ઍક્સેસ લૉગ</string>
+    <string name="settings_access_log">દરેક ઍપ માટે સિસ્ટમ સેવાઓ રેકોર્ડ કરો</string>
     <string name="settings_access_log_summary">દરેક ઍપ Tsuyu દ્વારા કઈ સિસ્ટમ સેવાઓ વાપરે છે તે નોંધો, સામગ્રી ક્યારેય નહીં. જોવા માટે ઍપ પર ટૅપ કરો.</string>
     <string name="access_log_title">તાજેતરની ઍક્સેસ</string>
     <string name="access_log_empty">સેવા શરૂ થઈ ત્યારથી કંઈ નોંધાયું નથી.</string>

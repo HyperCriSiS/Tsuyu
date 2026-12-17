@@ -18,7 +18,6 @@
 
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="0"
-            android:dependency="start_on_boot"
             android:entries="@array/boot_mode"
             android:entryValues="@array/boot_mode_value"
             android:key="boot_mode"
@@ -47,10 +46,20 @@
             android:title="@string/settings_watchdog" />
 
         <SwitchPreferenceCompat
-            android:dependency="watchdog"
             android:key="liveness_probe"
             android:summary="@string/settings_liveness_probe_summary"
             android:title="@string/settings_liveness_probe" />
+
+        <SwitchPreferenceCompat
+            android:key="liveness_screen_off"
+            android:summary="@string/settings_liveness_screen_off_summary"
+            android:title="@string/settings_liveness_screen_off" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="30"
+            android:entryValues="@array/liveness_interval_value"
+            android:key="liveness_interval"
+            android:title="@string/settings_liveness_interval" />
 
     </PreferenceCategory>
 
@@ -73,7 +82,6 @@
             android:title="@string/settings_start_on_app" />
 
         <Preference
-            android:dependency="start_on_app"
             android:key="start_on_app_packages"
             android:title="@string/settings_start_on_app_apps" />
 
@@ -108,7 +116,6 @@
             android:summary="@string/settings_trusted_wifi_short" />
 
         <Preference
-            android:dependency="trusted_wifi_only"
             android:key="trusted_networks"
             android:title="@string/settings_trusted_networks" />
 
@@ -150,11 +157,6 @@
             android:key="usage_indicator"
             android:summary="@string/settings_usage_indicator_summary"
             android:title="@string/settings_usage_indicator" />
-
-        <SwitchPreferenceCompat
-            android:key="access_log"
-            android:summary="@string/settings_access_log_summary"
-            android:title="@string/settings_access_log" />
 
     </PreferenceCategory>
 
@@ -227,7 +229,6 @@
 
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="24"
-            android:dependency="update_background"
             android:entries="@array/update_interval"
             android:entryValues="@array/update_interval_value"
             android:key="update_interval"
@@ -235,7 +236,6 @@
 
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:dependency="update_background"
             android:key="update_auto_install"
             android:summary="@string/settings_update_auto_install_summary"
             android:title="@string/settings_update_auto_install" />
@@ -297,6 +297,11 @@
             android:key="activity_log"
             android:summary="@string/settings_activity_log_summary"
             android:title="@string/settings_activity_log" />
+
+        <SwitchPreferenceCompat
+            android:key="access_log"
+            android:summary="@string/settings_access_log_summary"
+            android:title="@string/settings_access_log" />
 
     </PreferenceCategory>
 

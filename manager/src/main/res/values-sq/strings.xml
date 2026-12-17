@@ -120,7 +120,7 @@
     <string name="settings_behavior">Sjellja</string>
     <string name="settings_category_start">Nisja</string>
     <string name="settings_category_on_demand">Ekzekuto vetëm kur nevojitet</string>
-    <string name="settings_category_on_demand_summary">Së bashku, Tsuyu punon vetëm ndërkohë që i nevojitet një aplikacioni të zgjedhur.</string>
+    <string name="settings_category_on_demand_summary">Bashkë, Tsuyu punon vetëm sa kohë i duhet një aplikacioni të zgjedhur.</string>
     <string name="settings_category_reliability">Besueshmëria</string>
     <string name="settings_category_connection">Lidhja</string>
     <string name="settings_category_access">Hyrja dhe privatësia</string>
@@ -135,7 +135,12 @@
     <string name="settings_keep_adb_authorization">Ruaj autorizimet e ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android i harron kompjuterët dhe aplikacionet e autorizuara që nuk janë lidhur për 7 ditë. Aktivizojeni për t\'i ruajtur. Vlen për të gjithë pajisjen</string>
     <string name="settings_liveness_probe">Kontrollo që Tsuyu përgjigjet</string>
-    <string name="settings_liveness_probe_summary">Rinise Tsuyu kur nuk përgjigjet më</string>
+    <string name="settings_liveness_probe_summary">Rinise Tsuyu kur nuk përgjigjet më. Kontrollon çdo disa minuta sa kohë ekrani është ndezur</string>
+    <string name="settings_liveness_screen_off">Kontrollo edhe kur ekrani është fikur</string>
+    <string name="settings_liveness_screen_off_summary">Zgjon shkurtimisht pajisjen për çdo kontroll</string>
+    <string name="settings_liveness_interval">Intervali kur ekrani është fikur</string>
+    <string name="liveness_interval_minutes">Çdo %d min</string>
+    <string name="liveness_interval_custom_title">Intervali në minuta</string>
     <string name="log_unresponsive">Tsuyu nuk përgjigjet më</string>
     <string name="settings_idle_stop">Ndalo kur asnjë aplikacion nuk e përdor Tsuyu</string>
     <string name="idle_stop_15m">Pas 15 minutash</string>
@@ -147,7 +152,7 @@
     <string name="notification_service_start_open_app">Hap Tsuyu për ta nisur</string>
     <string name="home_automation_allow_intents">Lejo intentet e nisjes dhe ndalimit</string>
     <string name="settings_tcp_mode">Modaliteti TCP</string>
-    <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.)"</string>
+    <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.) Porta ADB mbetet e hapur në rrjet sa kohë modaliteti TCP është aktiv."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Porta TCP mbyllet menjëherë. Për ta aktivizuar përsëri modalitetin TCP nevojitet Wi-Fi. Të vazhdohet?"</string>
     <string name="settings_tcp_mode_closing_port">Po mbyllet porta TCP…</string>
     <string name="settings_restart_dialog_title">Nevojitet rinisje</string>
@@ -161,8 +166,8 @@
     <string name="settings_trusted_wifi_background_note">Largimi nga një rrjet i besuar vihet re vetëm kur Tsuyu punon në sfond, për shembull me Watchdog të aktivizuar</string>
     <string name="settings_wireless_off_stops_service">Korrigjimi me valë do të çaktivizohet në këtë rrjet. Korrigjimi i USB-së është i çaktivizuar, ndaj Tsuyu do të ndalojë. Të vazhdohet?</string>
     <string name="settings_trusted_wifi">Korrigjimi me valë vetëm në Wi-Fi të besuar</string>
-    <string name="settings_trusted_wifi_short">Vetëm në rrjete të besuara. Kërkon qasje në vendndodhje</string>
-    <string name="settings_trusted_wifi_summary">Nisjet automatike e aktivizojnë korrigjimin me valë vetëm kur pajisja është e lidhur me një rrjet të besuar. Çaktivizohet kur pajisja largohet nga ai rrjet. Tsuyu ka nevojë për qasje të vazhdueshme në vendndodhje për të lexuar emrin e rrjetit</string>
+    <string name="settings_trusted_wifi_short">Vetëm në rrjete të besuara. Kur largohesh nga një rrjet, çaktivizohet vetëm me \"Mbaj korrigjimin me valë të aktivizuar\" aktiv. Kërkon qasje te vendndodhja</string>
+    <string name="settings_trusted_wifi_summary">Nisjet automatike e aktivizojnë korrigjimin me valë vetëm sa kohë pajisja është e lidhur me një rrjet të besuar. Nëse \"Mbaj korrigjimin me valë të aktivizuar\" është aktiv, ai çaktivizohet edhe kur pajisja largohet nga ai rrjet. Tsuyu ka nevojë për qasje te vendndodhja gjatë gjithë kohës për të lexuar emrin e rrjetit</string>
     <string name="settings_trusted_networks">Rrjete të besuara</string>
     <string name="settings_trusted_networks_add">Shto rrjetin aktual</string>
     <string name="settings_trusted_networks_unknown">Emri i rrjetit nuk mund të lexohet. Lidhu me Wi-Fi, aktivizo vendndodhjen dhe lejo qasjen e vazhdueshme në vendndodhje.</string>
@@ -173,12 +178,14 @@
     <string name="settings_start_on_app">Nise kur hapet një aplikacion i zgjedhur</string>
     <string name="settings_start_on_app_summary">E nis Tsuyu në sfond kur hapet një nga aplikacionet e zgjedhura. Kërkon Watchdog dhe qasje te të dhënat e përdorimit</string>
     <string name="settings_start_on_app_apps">Aplikacionet që nisin Tsuyu</string>
+    <string name="settings_start_on_app_apps_count">Të zgjedhura: %d</string>
     <string name="settings_start_on_app_usage_access">Tsuyu nuk arriti të marrë qasje te të dhënat e përdorimit. Lejoje në cilësimet e sistemit.</string>
     <string name="adb_limited_allow_anyway">Lejo gjithsesi</string>
     <string name="adb_limited_allow_anyway_note">Mund ta lejosh aplikacionin gjithsesi. Atëherë funksionon pa lejen e kohës së ekzekutimit dhe disa nga funksionet e tij mund të dështojnë.</string>
     <string name="settings_keep_wireless_debugging_summary">Korrigjimi me valë mbetet i aktivizuar pasi niset Tsuyu. Kompjuterët e çiftuar më parë në të njëjtin rrjet mund të lidhen atëherë me ADB, ndaj përdoreni vetëm në rrjete të besuara</string>
     <string name="settings_auto_disable_usb_debugging">Çaktivizo automatikisht korrigjimin e USB-së</string>
-    <string name="settings_auto_disable_usb_debugging_summary">Çaktivizo korrigjimin e USB-së kur ndalon Tsuyu</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Çaktivizo korrigjimin me USB kur e ndalon Tsuyu me dorë</string>
+    <string name="settings_auto_disable_usb_debugging_tcp">Çaktivizimi i korrigjimit me USB mbyll edhe portën TCP. Pas ndalimit me dorë, Tsuyu nuk mund të riniset më pa Wi-Fi.</string>
     <string name="settings_language">Gjuha</string>
     <string name="settings_translation_contributors">Kontribuesit e përkthimit</string>
     <string name="settings_user_interface">Pamja</string>
@@ -245,7 +252,7 @@
     <string name="toast_shizuku_already_starting">Tsuyu po niset tashmë në sfond</string>
     <string name="toast_accessibility_tv_only">Ky shërbim është i menduar vetëm për televizorë</string>
     <string name="toast_pairing_timeout">Çiftimi skadoi</string>
-    <string name="dark_theme">Tema</string>
+    <string name="dark_theme">E çelët ose e errët</string>
     <string name="dark_theme_off">Gjithmonë e çelët</string>
     <string name="dark_theme_on">Gjithmonë e errët</string>
     <string name="follow_system">Si sistemi</string>
@@ -398,8 +405,8 @@
     <string name="log_apps_paused">Të gjitha aplikacionet në pauzë</string>
     <string name="log_apps_resumed">Aplikacionet vazhduan</string>
     <string name="settings_log">Regjistri</string>
-    <string name="settings_activity_log">Regjistro ngjarjet</string>
-    <string name="settings_activity_log_summary">Nisjet, ndalimet dhe qasjet për skedën Regjistri</string>
+    <string name="settings_activity_log">Mbaj regjistër</string>
+    <string name="settings_activity_log_summary">Nisjet, ndalimet dhe qasjet në skedën Regjistri</string>
     <string name="activity_log_filter_all">Të gjitha</string>
     <string name="activity_log_filter_service">Shërbimi</string>
     <string name="activity_log_filter_boot">Ndezja</string>
@@ -445,7 +452,7 @@
     <string name="stealth_key_needed">Versioni i fshehur ka nevojë për çelësin e tij të nënshkrimit që të përditësohet. Zgjidhni skedarin %1$s që u ruajt bashkë me APK-në.</string>
     <string name="stealth_key_mismatch">Ky skedar nuk është çelësi i nënshkrimit të këtij aplikacioni.</string>
     <string name="notification_channel_auth_errors">Gabime mirëfilltësimi</string>
-    <string name="settings_access_log">Regjistri i qasjes</string>
+    <string name="settings_access_log">Regjistro shërbimet e sistemit për çdo aplikacion</string>
     <string name="settings_access_log_summary">Regjistro cilat shërbime të sistemit përdor çdo aplikacion përmes Tsuyu, asnjëherë përmbajtjen. Prek një aplikacion për t\'i parë.</string>
     <string name="access_log_title">Qasja e fundit</string>
     <string name="access_log_empty">Nuk është regjistruar asgjë që kur nisi shërbimi.</string>
