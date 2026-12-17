@@ -1,6 +1,9 @@
 package moe.shizuku.manager.home
 
+import android.app.Activity
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.text.InputType
 import android.util.TypedValue
@@ -22,6 +25,7 @@ import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.authorization.confirmGrant
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.server.IShizukuService
+import rikka.core.content.asActivity
 import rikka.shizuku.Shizuku
 import rikka.shizuku.TsuyuConstants
 
@@ -90,9 +94,24 @@ private fun readServices(): List<String> {
     return ParcelFileDescriptor.AutoCloseInputStream(process.inputStream).bufferedReader().use { parseServiceList(it.readText()) }
 }
 
-/** Lets the user take parts of its access from an app. Shows nothing if the service does not answer. */
+// Lazy, so that the unit tests can load this file without Android.
+private val main by lazy { Handler(Looper.getMainLooper()) }
+
+/**
+ * Lets the user take parts of its access from an app. Shows nothing if the service does not answer. The server is
+ * asked off the main thread, so a hanging server can't freeze the app.
+ */
 fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> Unit = {}) {
-    val (scopes, services) = runCatching { UsageInsight.scopes(uid) }.getOrNull() ?: return
+    Thread {
+        val (scopes, services) = runCatching { UsageInsight.scopes(uid) }.getOrNull() ?: return@Thread
+        main.post {
+            val activity = runCatching { context.asActivity<Activity>() }.getOrNull()
+            if (activity != null && !activity.isFinishing && !activity.isDestroyed) showScopes(context, label, uid, scopes, services, onSaved)
+        }
+    }.start()
+}
+
+private fun showScopes(context: Context, label: CharSequence, uid: Int, scopes: Int, services: List<String>, onSaved: () -> Unit) {
     val metrics = context.resources.displayMetrics
     val pad = (8 * metrics.density).toInt()
     fun row(box: CheckBox) = box.apply {
@@ -248,11 +267,14 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
         }
         val granted = SCOPES.filterIndexed { index, _ -> boxes[index].isChecked && !(index == 0 && noService) }.fold(0) { all, scope -> all or scope.first }
         val save = {
-            // The server refuses what it can't store, and it may have stopped meanwhile.
-            runCatching { UsageInsight.setScopes(uid, granted, chosen) }
-                .onSuccess { onSaved() }
-                .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
-            Unit
+            Thread {
+                // The server refuses what it can't store, and it may have stopped meanwhile.
+                val saved = runCatching { UsageInsight.setScopes(uid, granted, chosen) }
+                main.post {
+                    saved.onSuccess { onSaved() }
+                        .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
+                }
+            }.start()
         }
         if (widensAccess(scopes, services, granted, chosen)) context.confirmGrant(label.toString(), save) else save()
         dialog.dismiss()
