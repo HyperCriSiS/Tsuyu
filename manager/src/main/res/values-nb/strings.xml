@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Lar Tsuyu starte på nytt uten Wi-Fi. (Tsuyu må ha kjørt én gang siden enheten startet.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten lukkes umiddelbart. For å slå på TCP-modus igjen trengs Wi-Fi. Fortsette?"</string>
     <string name="settings_tcp_mode_closing_port">Lukker TCP-port …</string>
+    <string name="settings_loopback_start">Start via loopback</string>
+    <string name="settings_loopback_start_summary">Starter via den åpne TCP-porten på denne enheten, uten Wi-Fi og uten å endre USB-feilsøking. TCP-modus må ha vært åpnet én gang siden enheten startet. Ellers starter Tsuyu på vanlig måte</string>
+    <string name="loopback_start_port_closed">TCP-porten er lukket, så start via loopback er ikke mulig. TCP-modus må åpnes én gang etter at enheten har startet. Tsuyu starter på vanlig måte i stedet.</string>
     <string name="settings_restart_dialog_title">Omstart kreves</string>
     <string name="settings_restart_dialog_message">Tsuyu må starte på nytt for å bruke denne innstillingen.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi kreves. Tsuyu fortsetter å kjøre og starter på nytt i bakgrunnen så snart Wi-Fi er tilkoblet.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Behold trådløs feilsøking på</string>
     <string name="settings_boot_mode_summary">%s. Hvis bare TCP-porten åpnes, blir USB-feilsøking stående på og porten åpen mens Tsuyu ikke kjører</string>
     <string name="settings_trusted_wifi_background_note">Det oppdages bare at du forlater et pålitelig nettverk mens Tsuyu kjører i bakgrunnen, for eksempel med Watchdog slått på</string>
+    <string name="settings_wireless_off_stops_service">Trådløs feilsøking blir slått av på dette nettverket. USB-feilsøking er av, så Tsuyu stopper. Fortsette?</string>
     <string name="settings_trusted_wifi">Trådløs feilsøking bare på pålitelig Wi-Fi</string>
     <string name="settings_trusted_wifi_short">Bare på pålitelige nettverk. Krever tilgang til posisjon</string>
     <string name="settings_trusted_wifi_summary">Automatiske starter slår på trådløs feilsøking bare mens enheten er koblet til et pålitelig nettverk. Den slås av når enheten forlater nettverket. Tsuyu trenger tilgang til posisjon hele tiden for å lese nettverksnavnet</string>

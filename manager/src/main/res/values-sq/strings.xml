@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Porta TCP mbyllet menjëherë. Për ta aktivizuar përsëri modalitetin TCP nevojitet Wi-Fi. Të vazhdohet?"</string>
     <string name="settings_tcp_mode_closing_port">Po mbyllet porta TCP…</string>
+    <string name="settings_loopback_start">Nisje përmes loopback</string>
+    <string name="settings_loopback_start_summary">Niset përmes portës TCP të hapur në këtë pajisje, pa Wi-Fi dhe pa ndryshuar korrigjimin e USB-së. Modaliteti TCP duhet të jetë hapur një herë qysh nga nisja e pajisjes. Përndryshe Tsuyu niset në mënyrën e zakonshme</string>
+    <string name="loopback_start_port_closed">Porta TCP është e mbyllur, ndaj nisja përmes loopback nuk është e mundur. Modaliteti TCP duhet të hapet një herë pas nisjes së pajisjes. Në vend të kësaj, Tsuyu niset në mënyrën e zakonshme.</string>
     <string name="settings_restart_dialog_title">Nevojitet rinisje</string>
     <string name="settings_restart_dialog_message">Tsuyu duhet të riniset për të zbatuar këtë cilësim.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Nevojitet Wi-Fi. Tsuyu vazhdon të ekzekutohet dhe riniset në sfond sapo të lidhet Wi-Fi.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Mbaj korrigjimin me valë të aktivizuar</string>
     <string name="settings_boot_mode_summary">%s. Hapja vetëm e portës TCP e lë të aktivizuar korrigjimin e USB-së dhe portën të hapur ndërkohë që Tsuyu nuk është në punë</string>
     <string name="settings_trusted_wifi_background_note">Largimi nga një rrjet i besuar vihet re vetëm kur Tsuyu punon në sfond, për shembull me Watchdog të aktivizuar</string>
+    <string name="settings_wireless_off_stops_service">Korrigjimi me valë do të çaktivizohet në këtë rrjet. Korrigjimi i USB-së është i çaktivizuar, ndaj Tsuyu do të ndalojë. Të vazhdohet?</string>
     <string name="settings_trusted_wifi">Korrigjimi me valë vetëm në Wi-Fi të besuar</string>
     <string name="settings_trusted_wifi_short">Vetëm në rrjete të besuara. Kërkon qasje në vendndodhje</string>
     <string name="settings_trusted_wifi_summary">Nisjet automatike e aktivizojnë korrigjimin me valë vetëm kur pajisja është e lidhur me një rrjet të besuar. Çaktivizohet kur pajisja largohet nga ai rrjet. Tsuyu ka nevojë për qasje të vazhdueshme në vendndodhje për të lexuar emrin e rrjetit</string>

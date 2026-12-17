@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Tsuyu ને Wi-Fi વિના ફરી શરૂ થવા દે છે. (ઉપકરણ શરૂ થયા પછી Tsuyu એક વાર ચાલ્યું હોવું જોઈએ.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP પોર્ટ તરત બંધ થાય છે. TCP મોડ ફરી ચાલુ કરવા Wi-Fi જરૂરી છે. ચાલુ રાખવું છે?"</string>
     <string name="settings_tcp_mode_closing_port">TCP પોર્ટ બંધ કરી રહ્યાં છીએ…</string>
+    <string name="settings_loopback_start">લૂપબેક દ્વારા શરૂ કરો</string>
+    <string name="settings_loopback_start_summary">Wi-Fi વિના અને USB ડિબગીંગ બદલ્યા વિના આ ઉપકરણના ખુલ્લા TCP પોર્ટ દ્વારા શરૂ થાય છે. ઉપકરણ શરૂ થયા પછી TCP મોડ એક વાર ખોલેલો હોવો જોઈએ. નહિંતર Tsuyu સામાન્ય રીતે શરૂ થાય છે</string>
+    <string name="loopback_start_port_closed">TCP પોર્ટ બંધ છે, તેથી લૂપબેક દ્વારા શરૂ કરવું શક્ય નથી. ઉપકરણ શરૂ થયા પછી TCP મોડ એક વાર ખોલવો જરૂરી છે. તેના બદલે Tsuyu સામાન્ય રીતે શરૂ થાય છે.</string>
     <string name="settings_restart_dialog_title">ફરી શરૂ કરવું જરૂરી છે</string>
     <string name="settings_restart_dialog_message">આ સેટિંગ લાગુ કરવા Tsuyu ને ફરી શરૂ કરવું જરૂરી છે.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi જરૂરી છે. Tsuyu ચાલુ રહે છે અને Wi-Fi કનેક્ટ થતાં જ બૅકગ્રાઉન્ડમાં ફરી શરૂ થાય છે.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">વાયરલેસ ડિબગીંગ ચાલુ રાખો</string>
     <string name="settings_boot_mode_summary">%s. ફક્ત TCP પોર્ટ ખોલવાથી Tsuyu ચાલુ ન હોય ત્યારે પણ USB ડિબગીંગ ચાલુ અને પોર્ટ ખુલ્લો રહે છે</string>
     <string name="settings_trusted_wifi_background_note">વિશ્વાસપાત્ર નેટવર્ક છોડવાની જાણ ત્યારે જ થાય છે જ્યારે Tsuyu બેકગ્રાઉન્ડમાં ચાલતું હોય, ઉદાહરણ તરીકે Watchdog ચાલુ હોય ત્યારે</string>
+    <string name="settings_wireless_off_stops_service">આ નેટવર્ક પર વાયરલેસ ડિબગીંગ બંધ કરવામાં આવશે. USB ડિબગીંગ બંધ છે, તેથી Tsuyu બંધ થઈ જશે. ચાલુ રાખવું છે?</string>
     <string name="settings_trusted_wifi">વાયરલેસ ડિબગીંગ ફક્ત વિશ્વાસપાત્ર Wi-Fi પર</string>
     <string name="settings_trusted_wifi_short">ફક્ત વિશ્વાસપાત્ર નેટવર્ક પર. સ્થાન ઍક્સેસ જરૂરી છે</string>
     <string name="settings_trusted_wifi_summary">ઑટોમેટિક શરૂઆત વાયરલેસ ડિબગીંગ ત્યારે જ ચાલુ કરે છે જ્યારે ઉપકરણ વિશ્વાસપાત્ર નેટવર્ક સાથે કનેક્ટ થયેલું હોય. ઉપકરણ તે નેટવર્ક છોડે ત્યારે તે બંધ થઈ જાય છે. નેટવર્કનું નામ વાંચવા માટે Tsuyuને દરેક સમયે સ્થાન ઍક્સેસની જરૂર છે</string>

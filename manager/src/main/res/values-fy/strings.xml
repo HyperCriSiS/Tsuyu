@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Lit Tsuyu sûnder wifi opnij starte. (Tsuyu moat sûnt it opstarten fan it apparaat ien kear rûn hawwe.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"De TCP-port slút daliks. Foar it wer ynskeakeljen fan TCP-modus is wifi nedich. Trochgean?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-port slute…</string>
+    <string name="settings_loopback_start">Starte fia loopback</string>
+    <string name="settings_loopback_start_summary">Start fia de iepen TCP-port op dit apparaat, sûnder wifi en sûnder USB-debugging te wizigjen. TCP-modus moat sûnt it opstarten fan it apparaat ien kear iepene wêze. Oars start Tsuyu op de gewoane manier</string>
+    <string name="loopback_start_port_closed">De TCP-port is ticht, dus starte fia loopback is net mooglik. TCP-modus moat nei it opstarten fan it apparaat ien kear iepene wurde. Tsuyu start yn stee dêrfan op de gewoane manier.</string>
     <string name="settings_restart_dialog_title">Opnij starte nedich</string>
     <string name="settings_restart_dialog_message">Tsuyu moat opnij starte om dizze ynstelling ta te passen.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wifi is nedich. Tsuyu bliuwt rinnen en start op de eftergrûn opnij sadree\'t der wifi ferbining is.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Draadloze debugging oan litte</string>
     <string name="settings_boot_mode_summary">%s. As allinnich de TCP-port iepene wurdt, bliuwt USB-debugging oan en de port iepen salang\'t Tsuyu net rint</string>
     <string name="settings_trusted_wifi_background_note">Ferlitte fan in fertroud netwurk wurdt allinnich opmurken salang\'t Tsuyu yn de efterground rint, bygelyks mei de Watchdog oan</string>
+    <string name="settings_wireless_off_stops_service">Draadloze debugging wurdt op dit netwurk útskeakele. USB-debugging is út, dus Tsuyu stopt. Trochgean?</string>
     <string name="settings_trusted_wifi">Draadloze debugging allinnich op fertroude wifi</string>
     <string name="settings_trusted_wifi_short">Allinnich op fertroude netwurken. Hat tagong ta de lokaasje nedich</string>
     <string name="settings_trusted_wifi_summary">Automatyske starts sette draadloze debugging allinnich oan as it apparaat ferbûn is mei in fertroud netwurk. It wurdt útset as it apparaat dat netwurk ferlit. Tsuyu hat de hiele tiid tagong ta de lokaasje nedich om de netwurknamme te lêzen</string>

@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Permite que Tsuyu se reinicie sin Wi-Fi. (Tsuyu debe haberse ejecutado una vez desde que arrancó el dispositivo.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"El puerto TCP se cierra de inmediato. Para volver a activar el modo TCP hace falta Wi-Fi. ¿Continuar?"</string>
     <string name="settings_tcp_mode_closing_port">Cerrando el puerto TCP…</string>
+    <string name="settings_loopback_start">Inicio por loopback</string>
+    <string name="settings_loopback_start_summary">Se inicia por el puerto TCP abierto de este dispositivo, sin Wi-Fi y sin cambiar la depuración por USB. El modo TCP debe haberse abierto una vez desde que arrancó el dispositivo. Si no, Tsuyu se inicia de la forma habitual</string>
+    <string name="loopback_start_port_closed">El puerto TCP está cerrado, así que no es posible iniciar por loopback. El modo TCP debe abrirse una vez después de arrancar el dispositivo. Tsuyu se inicia de la forma habitual.</string>
     <string name="settings_restart_dialog_title">Reinicio necesario</string>
     <string name="settings_restart_dialog_message">Tsuyu debe reiniciarse para aplicar este ajuste.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Se necesita Wi-Fi. Tsuyu sigue en ejecución y se reinicia en segundo plano cuando se conecte el Wi-Fi.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Mantener activada la depuración inalámbrica</string>
     <string name="settings_boot_mode_summary">%s. Abrir solo el puerto TCP deja la depuración por USB activada y el puerto abierto mientras Tsuyu no se está ejecutando</string>
     <string name="settings_trusted_wifi_background_note">Salir de una red de confianza solo se detecta mientras Tsuyu se ejecuta en segundo plano, por ejemplo con el Watchdog activado</string>
+    <string name="settings_wireless_off_stops_service">La depuración inalámbrica se desactivará en esta red. La depuración por USB está desactivada, así que Tsuyu se detendrá. ¿Continuar?</string>
     <string name="settings_trusted_wifi">Depuración inalámbrica solo en Wi-Fi de confianza</string>
     <string name="settings_trusted_wifi_short">Solo en redes de confianza. Requiere acceso a la ubicación</string>
     <string name="settings_trusted_wifi_summary">Los inicios automáticos activan la depuración inalámbrica solo mientras el dispositivo está conectado a una red de confianza. Se desactiva cuando el dispositivo abandona esa red. Tsuyu necesita acceso a la ubicación todo el tiempo para leer el nombre de la red</string>

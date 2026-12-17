@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Lehetővé teszi a Tsuyu újraindítását Wi-Fi nélkül. (A Tsuyu-nak az eszköz indítása óta egyszer futnia kellett.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP-port azonnal lezárul. A TCP-mód újbóli bekapcsolásához Wi-Fi kell. Folytatja?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-port lezárása…</string>
+    <string name="settings_loopback_start">Indítás loopbacken keresztül</string>
+    <string name="settings_loopback_start_summary">Az eszköz nyitott TCP-portján keresztül indul, Wi-Fi nélkül és az USB-hibakeresés módosítása nélkül. A TCP-módot az eszköz indítása óta egyszer meg kellett nyitni. Ellenkező esetben a Tsuyu a szokásos módon indul</string>
+    <string name="loopback_start_port_closed">A TCP-port zárva van, ezért a loopbacken keresztüli indítás nem lehetséges. A TCP-módot az eszköz indítása után egyszer meg kell nyitni. A Tsuyu ehelyett a szokásos módon indul.</string>
     <string name="settings_restart_dialog_title">Újraindítás szükséges</string>
     <string name="settings_restart_dialog_message">A beállítás érvénybe lépéséhez újra kell indítani a Tsuyu-t.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi szükséges. A Tsuyu tovább fut, és a háttérben újraindul, amint csatlakozik a Wi-Fi.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Vezeték nélküli hibakeresés bekapcsolva tartása</string>
     <string name="settings_boot_mode_summary">%s. Ha csak a TCP-portot nyitja meg, az USB-hibakeresés bekapcsolva, a port pedig nyitva marad, amíg a Tsuyu nem fut</string>
     <string name="settings_trusted_wifi_background_note">A megbízható hálózat elhagyását csak akkor észleli, amikor a Tsuyu a háttérben fut, például bekapcsolt Watchdog mellett</string>
+    <string name="settings_wireless_off_stops_service">A vezeték nélküli hibakeresés ki lesz kapcsolva ezen a hálózaton. Az USB-hibakeresés ki van kapcsolva, ezért a Tsuyu leáll. Folytatja?</string>
     <string name="settings_trusted_wifi">Vezeték nélküli hibakeresés csak megbízható Wi-Fi-n</string>
     <string name="settings_trusted_wifi_short">Csak megbízható hálózatokon. Helyhozzáférés szükséges</string>
     <string name="settings_trusted_wifi_summary">Az automatikus indítások csak akkor kapcsolják be a vezeték nélküli hibakeresést, amíg az eszköz megbízható hálózathoz csatlakozik. Kikapcsol, amikor az eszköz elhagyja a hálózatot. A Tsuyunak folyamatosan szüksége van a helyhozzáférésre a hálózat nevének olvasásához</string>

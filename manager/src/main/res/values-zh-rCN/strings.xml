@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"让 Tsuyu 无需 WLAN 即可重新启动。（设备启动后，Tsuyu 必须至少运行过一次。）"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 端口会立即关闭。再次开启 TCP 模式需要 WLAN。要继续吗？"</string>
     <string name="settings_tcp_mode_closing_port">正在关闭 TCP 端口…</string>
+    <string name="settings_loopback_start">通过环回启动</string>
+    <string name="settings_loopback_start_summary">通过此设备上已打开的 TCP 端口启动，无需 WLAN，也不更改 USB 调试。设备启动后，TCP 模式必须至少开启过一次。否则 Tsuyu 会按常规方式启动</string>
+    <string name="loopback_start_port_closed">TCP 端口已关闭，因此无法通过环回启动。设备启动后需要开启一次 TCP 模式。Tsuyu 将改为按常规方式启动。</string>
     <string name="settings_restart_dialog_title">需要重新启动</string>
     <string name="settings_restart_dialog_message">Tsuyu 需要重新启动才能应用此设置。</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 WLAN。Tsuyu 会继续运行，并在连上 WLAN 后于后台重新启动。</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">保持无线调试开启</string>
     <string name="settings_boot_mode_summary">%s。仅开放 TCP 端口会在 Tsuyu 未运行时让 USB 调试保持开启、端口保持开放</string>
     <string name="settings_trusted_wifi_background_note">仅当 Tsuyu 在后台运行时才能检测到离开受信任的网络，例如开启 Watchdog 时</string>
+    <string name="settings_wireless_off_stops_service">此网络上的无线调试将被关闭。USB 调试已关闭，因此 Tsuyu 将停止。要继续吗？</string>
     <string name="settings_trusted_wifi">仅在受信任的 WLAN 下使用无线调试</string>
     <string name="settings_trusted_wifi_short">仅限受信任的网络。需要位置信息访问权限</string>
     <string name="settings_trusted_wifi_summary">自动启动仅在设备连接到受信任的网络时开启无线调试。设备离开该网络后将关闭。Tsuyu 需要始终允许访问位置信息才能读取网络名称</string>

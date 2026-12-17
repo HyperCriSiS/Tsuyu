@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"מאפשר ל-Tsuyu לפעול מחדש בלי Wi-Fi. (Tsuyu צריך לפעול פעם אחת מאז הפעלת המכשיר.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"יציאת ה-TCP תיסגר מיד. כדי להפעיל שוב את מצב TCP צריך Wi-Fi. להמשיך?"</string>
     <string name="settings_tcp_mode_closing_port">סוגר יציאת TCP…</string>
+    <string name="settings_loopback_start">הפעלה דרך loopback</string>
+    <string name="settings_loopback_start_summary">מופעל דרך יציאת ה-TCP הפתוחה במכשיר הזה, בלי Wi-Fi ובלי לשנות את ניפוי הבאגים ב-USB. מצב TCP צריך להיפתח פעם אחת מאז הפעלת המכשיר. אחרת Tsuyu מופעל בדרך הרגילה</string>
+    <string name="loopback_start_port_closed">יציאת ה-TCP סגורה, ולכן אי אפשר להפעיל דרך loopback. צריך לפתוח את מצב TCP פעם אחת אחרי הפעלת המכשיר. במקום זאת Tsuyu מופעל בדרך הרגילה.</string>
     <string name="settings_restart_dialog_title">נדרשת הפעלה מחדש</string>
     <string name="settings_restart_dialog_message">Tsuyu צריך לפעול מחדש כדי להחיל את ההגדרה הזו.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>נדרש Wi-Fi. Tsuyu ממשיך לפעול ויופעל מחדש ברקע ברגע שיתחבר ל-Wi-Fi.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">להשאיר ניפוי באגים אלחוטי מופעל</string>
     <string name="settings_boot_mode_summary">%s. פתיחת יציאת TCP בלבד משאירה את ניפוי הבאגים ב-USB פעיל ואת היציאה פתוחה כשאין Tsuyu פועל</string>
     <string name="settings_trusted_wifi_background_note">עזיבה של רשת מהימנה מזוהה רק כש-Tsuyu פועל ברקע, למשל כשה-Watchdog מופעל</string>
+    <string name="settings_wireless_off_stops_service">ניפוי הבאגים האלחוטי יכובה ברשת הזו. ניפוי הבאגים ב-USB כבוי, ולכן Tsuyu ייעצר. להמשיך?</string>
     <string name="settings_trusted_wifi">ניפוי באגים אלחוטי רק ב-Wi-Fi מהימן</string>
     <string name="settings_trusted_wifi_short">רק ברשתות מהימנות. נדרשת גישה למיקום</string>
     <string name="settings_trusted_wifi_summary">הפעלות אוטומטיות מפעילות ניפוי באגים אלחוטי רק כשהמכשיר מחובר לרשת מהימנה. הוא מבוטל כשהמכשיר עוזב את הרשת. Tsuyu זקוק לגישה למיקום בכל זמן כדי לקרוא את שם הרשת</string>

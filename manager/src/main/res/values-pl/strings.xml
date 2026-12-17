@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Pozwala uruchomić Tsuyu ponownie bez Wi-Fi. (Tsuyu musi działać co najmniej raz od startu urządzenia.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP zostanie natychmiast zamknięty. Ponowne włączenie trybu TCP wymaga Wi-Fi. Kontynuować?"</string>
     <string name="settings_tcp_mode_closing_port">Zamykanie portu TCP…</string>
+    <string name="settings_loopback_start">Uruchamianie przez loopback</string>
+    <string name="settings_loopback_start_summary">Uruchamia przez otwarty port TCP na tym urządzeniu, bez Wi-Fi i bez zmiany debugowania USB. Tryb TCP musi zostać otwarty co najmniej raz od startu urządzenia. W przeciwnym razie Tsuyu uruchamia się w zwykły sposób</string>
+    <string name="loopback_start_port_closed">Port TCP jest zamknięty, więc uruchomienie przez loopback nie jest możliwe. Tryb TCP trzeba otworzyć raz po starcie urządzenia. Zamiast tego Tsuyu uruchamia się w zwykły sposób.</string>
     <string name="settings_restart_dialog_title">Wymagane ponowne uruchomienie</string>
     <string name="settings_restart_dialog_message">Aby zastosować to ustawienie, Tsuyu musi się uruchomić ponownie.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wymagane jest Wi-Fi. Tsuyu nadal działa i uruchomi się ponownie w tle po połączeniu z Wi-Fi.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Zostaw debugowanie bezprzewodowe włączone</string>
     <string name="settings_boot_mode_summary">%s. Otwarcie tylko portu TCP pozostawia włączone debugowanie USB i otwarty port, gdy Tsuyu nie działa</string>
     <string name="settings_trusted_wifi_background_note">Opuszczenie zaufanej sieci jest wykrywane tylko wtedy, gdy Tsuyu działa w tle, na przykład przy włączonym Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Debugowanie bezprzewodowe zostanie wyłączone w tej sieci. Debugowanie USB jest wyłączone, więc Tsuyu się zatrzyma. Kontynuować?</string>
     <string name="settings_trusted_wifi">Debugowanie bezprzewodowe tylko w zaufanym Wi-Fi</string>
     <string name="settings_trusted_wifi_short">Tylko w zaufanych sieciach. Wymaga dostępu do lokalizacji</string>
     <string name="settings_trusted_wifi_summary">Automatyczne uruchomienia włączają debugowanie bezprzewodowe tylko wtedy, gdy urządzenie jest połączone z zaufaną siecią. Po opuszczeniu tej sieci przez urządzenie jest ono wyłączane. Tsuyu stale potrzebuje dostępu do lokalizacji, aby odczytać nazwę sieci</string>

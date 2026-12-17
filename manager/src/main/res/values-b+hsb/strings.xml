@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Dowola Tsuyu bjez WLAN znowa startować. (Tsuyu dyrbi so wot startowanja grata jónu běžało měć.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP so hnydom začinja. Zo byšće modus TCP znowa zapinył, trjebaće WLAN. Pokročować?"</string>
     <string name="settings_tcp_mode_closing_port">Port TCP so začinja…</string>
+    <string name="settings_loopback_start">Start přez loopback</string>
+    <string name="settings_loopback_start_summary">Startuje přez wotewrjeny port TCP na tutym graće, bjez WLAN a bjez změny USB-debugowanja. Modus TCP dyrbi so wot startowanja grata jónu wočinić. Hewak Tsuyu kaž přeco startuje</string>
+    <string name="loopback_start_port_closed">Port TCP je začinjeny, tohodla start přez loopback móžny njeje. Modus TCP dyrbi so po startowanju grata jónu wočinić. Tsuyu město toho kaž přeco startuje.</string>
     <string name="settings_restart_dialog_title">Znowastartowanje trěbne</string>
     <string name="settings_restart_dialog_message">Tsuyu dyrbi so znowa startować, zo by so nastajenje nałožiło.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>WLAN je trěbny. Tsuyu dale běži a startuje so w pozadku znowa, bórze hdyž je WLAN zwjazany.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Bjezdrótne debugowanje zapinjene wostajić</string>
     <string name="settings_boot_mode_summary">%s. Jenož port TCP wočinić wostaja USB-debugowanje zapnjene a port wotewrjeny, mjeztym zo Tsuyu njeběži</string>
     <string name="settings_trusted_wifi_background_note">Wopušćenje dowěriweje syće so jenož zawaža, mjeztym zo Tsuyu w pozadku běži, na přikład ze zapnjenym Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Bjezdrótne debugowanje so w tutej syći wupina. USB-debugowanje je wupinjene, tohodla so Tsuyu zastaji. Pokročować?</string>
     <string name="settings_trusted_wifi">Bjezdrótne debugowanje jenož na dowěrliwym WLAN</string>
     <string name="settings_trusted_wifi_short">Jenož w dowěrliwych syćach. Trjeba přistup k městnu</string>
     <string name="settings_trusted_wifi_summary">Awtomatiske startowanja bjezdrótne debugowanje jenož zapinaja, mjeztym zo grat z dowěrliwej syću zwjazany je. Wupina so, hdyž grat tutu syć wopušći. Tsuyu přeco přistup k městnu trjeba, zo by mjeno syće čitał</string>

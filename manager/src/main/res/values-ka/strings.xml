@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Tsuyu-ს საშუალებას აძლევს, Wi-Fi-ის გარეშე გადაიტვირთოს. (მოწყობილობის ჩართვის შემდეგ Tsuyu ერთხელ მაინც უნდა ყოფილიყო გაშვებული.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP პორტი დაუყოვნებლივ დაიხურება. TCP რეჟიმის ხელახლა ჩასართავად Wi-Fi გჭირდებათ. გაგრძელდეს?"</string>
     <string name="settings_tcp_mode_closing_port">მიმდინარეობს TCP პორტის დახურვა…</string>
+    <string name="settings_loopback_start">გაშვება loopback-ით</string>
+    <string name="settings_loopback_start_summary">ეშვება ამ მოწყობილობის ღია TCP პორტით, Wi-Fi-ის გარეშე და USB გამართვის შეუცვლელად. მოწყობილობის ჩართვის შემდეგ TCP რეჟიმი ერთხელ მაინც უნდა გახსნილიყო. სხვა შემთხვევაში Tsuyu ჩვეულებრივი გზით ეშვება</string>
+    <string name="loopback_start_port_closed">TCP პორტი დახურულია, ამიტომ loopback-ით გაშვება შეუძლებელია. მოწყობილობის ჩართვის შემდეგ TCP რეჟიმი ერთხელ უნდა გაიხსნას. ამის ნაცვლად Tsuyu ჩვეულებრივი გზით ეშვება.</string>
     <string name="settings_restart_dialog_title">საჭიროა გადატვირთვა</string>
     <string name="settings_restart_dialog_message">ამ პარამეტრის გასააქტიურებლად Tsuyu უნდა გადაიტვირთოს.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>საჭიროა Wi-Fi. Tsuyu გაშვებული რჩება და ფონურად გადაიტვირთება, როგორც კი Wi-Fi დაუკავშირდება.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">უსადენო გამართვის ჩართულად დატოვება</string>
     <string name="settings_boot_mode_summary">%s. მხოლოდ TCP პორტის გახსნისას USB გამართვა რჩება ჩართული და პორტი ღია, სანამ Tsuyu არ მუშაობს</string>
     <string name="settings_trusted_wifi_background_note">სანდო ქსელის დატოვება მხოლოდ მაშინ შეიმჩნევა, როცა Tsuyu ფონურად მუშაობს, მაგალითად ჩართული Watchdog-ით</string>
+    <string name="settings_wireless_off_stops_service">უსადენო გამართვა ამ ქსელში გაითიშება. USB გამართვა გამორთულია, ამიტომ Tsuyu გაჩერდება. გაგრძელდეს?</string>
     <string name="settings_trusted_wifi">უსადენო გამართვა მხოლოდ სანდო Wi-Fi-ზე</string>
     <string name="settings_trusted_wifi_short">მხოლოდ სანდო ქსელებში. საჭიროა მდებარეობაზე წვდომა</string>
     <string name="settings_trusted_wifi_summary">ავტომატური გაშვებისას უსადენო გამართვა ირთვება მხოლოდ მაშინ, როცა მოწყობილობა სანდო ქსელთანაა დაკავშირებული. მოწყობილობის ქსელიდან გასვლისას ის ითიშება. ქსელის სახელის წასაკითხად Tsuyu-ს მუდმივად სჭირდება მდებარეობაზე წვდომა</string>

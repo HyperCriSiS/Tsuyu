@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Dexa que Tsuyu se reanicie ensin Wi-Fi. (Tsuyu tien d\'haber funcionáu una vegada dende qu\'arrancó el preséu.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"El puertu TCP zárrase ensiguida. Pa volver activar el mou TCP fai falta Wi-Fi. ¿Siguir?"</string>
     <string name="settings_tcp_mode_closing_port">Zarrando\'l puertu TCP…</string>
+    <string name="settings_loopback_start">Aniciu per loopback</string>
+    <string name="settings_loopback_start_summary">Anicia pel puertu TCP abiertu d\'esti preséu, ensin Wi-Fi y ensin camudar la depuración USB. El mou TCP tien d\'abrise una vegada dende qu\'arrancó el preséu. Si non, Tsuyu anicia de la manera habitual</string>
+    <string name="loopback_start_port_closed">El puertu TCP ta zarráu, polo que nun se pue aniciar per loopback. El mou TCP tien d\'abrise una vegada dempués d\'arrancar el preséu. Tsuyu anicia de la manera habitual.</string>
     <string name="settings_restart_dialog_title">Fai falta reaniciar</string>
     <string name="settings_restart_dialog_message">Tsuyu tien de reaniciase p\'aplicar esti axuste.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Fai falta Wi-Fi. Tsuyu sigui executándose y reanicia en segundu planu cuando se conecte el Wi-Fi.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Caltener activada la depuración inalámbrica</string>
     <string name="settings_boot_mode_summary">%s. Abrir namás el puertu TCP dexa activada la depuración USB y el puertu abiertu mentanto Tsuyu nun s\'executa</string>
     <string name="settings_trusted_wifi_background_note">Salir d\'una rede de confianza namás se detecta mentanto Tsuyu s\'executa en segundu planu, por exemplu col Watchdog activáu</string>
+    <string name="settings_wireless_off_stops_service">La depuración inalámbrica va desactivase nesta rede. La depuración USB ta desactivada, polo que Tsuyu va parar. ¿Siguir?</string>
     <string name="settings_trusted_wifi">Depuración inalámbrica namás nuna Wi-Fi de confianza</string>
     <string name="settings_trusted_wifi_short">Namás en redes de confianza. Precisa accesu a la ubicación</string>
     <string name="settings_trusted_wifi_summary">Los anicios automáticos activen la depuración inalámbrica namás mentres el preséu tea coneutáu a una rede de confianza. Desactívase cuando\'l preséu dexa esa rede. Tsuyu necesita accesu a la ubicación en tou momentu pa lleer el nome de la rede</string>

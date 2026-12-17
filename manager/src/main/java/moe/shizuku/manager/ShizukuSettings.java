@@ -41,6 +41,7 @@ public class ShizukuSettings {
         public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port_at";
         public static final String KEY_TCP_MODE = "tcp_mode";
         public static final String KEY_TCP_PORT = "tcp_port";
+        public static final String KEY_LOOPBACK_START = "loopback_start";
         public static final String KEY_AUTO_DISABLE_USB_DEBUGGING = "auto_disable_usb_debugging";
         public static final String KEY_KEEP_WIRELESS_DEBUGGING = "keep_wireless_debugging";
         public static final String KEY_TRUSTED_WIFI_ONLY = "trusted_wifi_only";
@@ -322,6 +323,11 @@ public class ShizukuSettings {
 
     public static void clearCloseTcpPort() {
         getPreferences().edit().remove(Keys.KEY_CLOSE_TCP_PORT).apply();
+    }
+
+    // Start over the open TCP port alone and change no setting for it. Needs TCP mode.
+    public static boolean getLoopbackStart() {
+        return getPreferences().getBoolean(Keys.KEY_LOOPBACK_START, false) && getTcpMode();
     }
 
     public static int getTcpPort() {

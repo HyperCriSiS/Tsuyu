@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"به Tsuyu اجازه می‌دهد بدون Wi-Fi دوباره شروع شود. (Tsuyu باید از زمان روشن شدن دستگاه یک بار اجرا شده باشد.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port بلافاصله بسته می‌شود. برای روشن کردن دوباره حالت TCP به Wi-Fi نیاز است. ادامه می‌دهید؟"</string>
     <string name="settings_tcp_mode_closing_port">در حال بستن TCP port…</string>
+    <string name="settings_loopback_start">شروع از طریق loopback</string>
+    <string name="settings_loopback_start_summary">از طریق TCP port باز روی این دستگاه شروع می‌شود، بدون Wi-Fi و بدون تغییر اشکال‌زدایی USB. حالت TCP باید از زمان روشن شدن دستگاه یک بار باز شده باشد. در غیر این صورت Tsuyu به روش معمول شروع می‌شود</string>
+    <string name="loopback_start_port_closed">TCP port بسته است، بنابراین شروع از طریق loopback ممکن نیست. حالت TCP باید پس از روشن شدن دستگاه یک بار باز شود. Tsuyu به‌جای آن به روش معمول شروع می‌شود.</string>
     <string name="settings_restart_dialog_title">راه‌اندازی مجدد لازم است</string>
     <string name="settings_restart_dialog_message">Tsuyu برای اعمال این تنظیم باید دوباره شروع شود.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>به Wi-Fi نیاز است. Tsuyu به اجرا ادامه می‌دهد و پس از اتصال Wi-Fi در پس‌زمینه دوباره شروع می‌شود.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">روشن نگه داشتن اشکال‌زدایی بی‌سیم</string>
     <string name="settings_boot_mode_summary">%s. باز کردن فقط TCP port باعث می‌شود اشکال‌زدایی USB روشن و port باز بماند، در حالی که Tsuyu اجرا نمی‌شود</string>
     <string name="settings_trusted_wifi_background_note">خروج از شبکه مطمئن فقط زمانی تشخیص داده می‌شود که Tsuyu در پس‌زمینه اجرا شود، مثلاً با روشن بودن Watchdog</string>
+    <string name="settings_wireless_off_stops_service">اشکال‌زدایی بی‌سیم در این شبکه خاموش می‌شود. اشکال‌زدایی USB خاموش است، بنابراین Tsuyu متوقف می‌شود. ادامه می‌دهید؟</string>
     <string name="settings_trusted_wifi">اشکال‌زدایی بی‌سیم فقط در Wi-Fi مطمئن</string>
     <string name="settings_trusted_wifi_short">فقط در شبکه‌های مطمئن. به دسترسی مکان نیاز دارد</string>
     <string name="settings_trusted_wifi_summary">شروع‌های خودکار اشکال‌زدایی بی‌سیم را فقط تا زمانی روشن می‌کنند که دستگاه به یک شبکه مطمئن متصل است. با خروج دستگاه از آن شبکه خاموش می‌شود. Tsuyu برای خواندن نام شبکه همیشه به دسترسی به مکان نیاز دارد</string>

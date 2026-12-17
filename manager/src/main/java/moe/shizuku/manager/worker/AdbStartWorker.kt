@@ -44,9 +44,9 @@ import moe.shizuku.manager.receiver.ShizukuReceiverStarter.WorkerState
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.updateNotification
 import moe.shizuku.manager.settings.BugReportDialogActivity
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.ActivityLog
+import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.BootLog
-import moe.shizuku.manager.utils.EnvironmentUtils
-import moe.shizuku.manager.utils.findListeningAdbTcpPort
 import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -69,9 +69,17 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     override suspend fun doWork(): Result {
+        // The attempt may go on in a new process, or as a retry.
+        val startId = inputData.getString(KEY_START_ID).orEmpty()
+        ActivityLog.startId = startId
+        return attempt().also { if (it != Result.retry() && ActivityLog.startId == startId) ActivityLog.startId = "" }
+    }
+
+    private suspend fun attempt(): Result {
         val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
         val force = inputData.getBoolean(KEY_FORCE, false)
         val preferTcp = inputData.getBoolean(KEY_PREFER_TCP, false)
+        val loopback = inputData.getBoolean(KEY_LOOPBACK, true)
         var start: Int? = null
         // A cold process gets the binder of a running server a moment after it starts.
         while (!force && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() < BINDER_WAIT_MS) delay(100)
@@ -95,26 +103,32 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val cr = applicationContext.contentResolver
 
             // Probe before enabling ADB: a redundant adb_enabled write restarts adbd on some ROMs.
-            val liveUpdatePort = if (preferTcp && ShizukuSettings.getTcpMode()) findListeningAdbTcpPort() else null
-            val propertyPort = liveUpdatePort ?: EnvironmentUtils.getAdbTcpPort()
+            var env = AdbEnvironment.probe(applicationContext, anyPort = preferTcp, loopback = loopback)
+            var step = env.startStep()
+            if (step == AdbEnvironment.Step.LOOPBACK_CLOSED) {
+                // Nothing was changed. The normal start takes over, with the conditions it needs.
+                enqueue(applicationContext, prepareOnly = prepareOnly, force = force, preferTcp = preferTcp, loopback = false)
+                BootLog.add(BootLog.Event.RETRY, "loopback: TCP port ${env.tcpSetting} is closed, TCP mode was not opened since the device started. Starting the usual way")
+                updateNotification(applicationContext, WorkerState.LOOPBACK_CLOSED, prepareOnly)
+                return Result.success()
+            }
+            if (step == AdbEnvironment.Step.ENABLE_ADB) {
+                SettingsHelper.putGlobal(applicationContext, Settings.Global.ADB_ENABLED, 1)
+                // adbd needs a moment after being enabled. A port that stays closed is a stale property
+                // left over from before a reboot.
+                env = env.copy(
+                    listeningPort = env.tcpProperty.takeIf { it > 0 && isPortListening(it, waitMs = 5_000) },
+                    trustedWifi = TrustedWifi.mayEnable(applicationContext),
+                )
+                step = env.startStep(adbEnsured = true)
+            }
             // Without a TCP port to use, only wireless debugging is left: change no setting while it must stay off.
-            if ((propertyPort <= 0 || !ShizukuSettings.getTcpMode()) && !TrustedWifi.mayEnable(applicationContext)) {
-                return waitForTrustedWifi(prepareOnly, force, preferTcp)
-            }
-            val listening = liveUpdatePort != null || (propertyPort > 0 && isPortListening(propertyPort))
-            if (!listening) SettingsHelper.putGlobal(applicationContext, Settings.Global.ADB_ENABLED, 1)
-
-            // adbd needs a moment after being enabled. A port that stays closed is a stale property
-            // left over from before a reboot.
-            val tcpPort = propertyPort.takeIf { listening || (it > 0 && isPortListening(it, waitMs = 5_000)) } ?: -1
-            if (tcpPort > 0 && !ShizukuSettings.getTcpMode() && ShizukuSettings.getCloseTcpPort()) {
-                AdbStarter.stopTcp(applicationContext, tcpPort)
+            if (step == AdbEnvironment.Step.WAIT_TRUSTED_WIFI) return waitForTrustedWifi(prepareOnly, force, preferTcp)
+            env.listeningPort?.let {
+                if (!env.tcpMode && ShizukuSettings.getCloseTcpPort()) AdbStarter.stopTcp(applicationContext, it)
             }
 
-            val openPort = tcpPort.takeIf { it > 0 && ShizukuSettings.getTcpMode() }
-            if (openPort == null && !TrustedWifi.mayEnable(applicationContext)) return waitForTrustedWifi(prepareOnly, force, preferTcp)
-
-            val port = openPort ?: callbackFlow {
+            val port = env.tcpPort ?: callbackFlow {
                 val wifiWasOn = Settings.Global.getInt(cr, "adb_wifi_enabled", 0) == 1
                 val found = AtomicBoolean(false)
                 fun newMdns() = AdbMdns(applicationContext, AdbMdns.TLS_CONNECT) { p ->
@@ -329,13 +343,14 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
     companion object {
         // A delayed request waits behind the running one instead of canceling it.
+        // loopback false: the normal start after the loopback port was closed, which waits in the same way.
         // force: restart a running server. Without it the worker leaves a server alone that came up meanwhile.
         fun enqueue(
             context: Context, delayMinutes: Long = 0, prepareOnly: Boolean = false, force: Boolean = false,
-            preferTcp: Boolean = false,
+            preferTcp: Boolean = false, startId: String = ActivityLog.startId, loopback: Boolean = true,
         ) {
             val cb = Constraints.Builder()
-            if (EnvironmentUtils.isWifiRequired() && !(preferTcp && ShizukuSettings.getTcpMode())) {
+            if (AdbEnvironment.read(context, loopback).wifiRequired && !(preferTcp && ShizukuSettings.getTcpMode())) {
                 // Any Wi-Fi works for wireless debugging, including metered hotspots and networks without internet.
                 val wifi = NetworkRequest.Builder()
                     .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
@@ -349,12 +364,12 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val request = OneTimeWorkRequestBuilder<AdbStartWorker>()
                 .setConstraints(constraints)
                 .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
-                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_PREFER_TCP to preferTcp))
+                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_PREFER_TCP to preferTcp, KEY_START_ID to startId, KEY_LOOPBACK to loopback))
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(
                 "adb_start_worker",
-                if (delayMinutes > 0) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,
+                if (delayMinutes > 0 || !loopback) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,
                 request
             )
         }
@@ -373,6 +388,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         private const val KEY_PREPARE_ONLY = "prepare_only"
         private const val KEY_FORCE = "force"
         private const val KEY_PREFER_TCP = "prefer_tcp"
+        private const val KEY_START_ID = "start_id"
+        private const val KEY_LOOPBACK = "loopback"
         private const val BINDER_WAIT_MS = 2_000L
         private const val MAX_WADB_TOGGLES = 2
         private const val AUTH_TIMEOUT_MS = 120_000L

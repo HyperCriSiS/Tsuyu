@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Tsuyu\'nun Wi-Fi olmadan yeniden başlamasını sağlar. (Cihaz açıldıktan sonra Tsuyu en az bir kez çalışmış olmalıdır.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu hemen kapanır. TCP modunu yeniden açmak için Wi-Fi gerekir. Devam edilsin mi?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portu kapatılıyor…</string>
+    <string name="settings_loopback_start">Loopback ile başlatma</string>
+    <string name="settings_loopback_start_summary">Bu cihazdaki açık TCP portu üzerinden, Wi-Fi olmadan ve USB hata ayıklamayı değiştirmeden başlar. Cihaz açıldıktan sonra TCP modu en az bir kez açılmış olmalıdır. Aksi halde Tsuyu her zamanki yolla başlar</string>
+    <string name="loopback_start_port_closed">TCP portu kapalı olduğundan loopback ile başlatma mümkün değil. Cihaz açıldıktan sonra TCP modu bir kez açılmalıdır. Bunun yerine Tsuyu her zamanki yolla başlar.</string>
     <string name="settings_restart_dialog_title">Yeniden başlatma gerekli</string>
     <string name="settings_restart_dialog_message">Bu ayarın uygulanması için Tsuyu\'nun yeniden başlaması gerekiyor.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi gerekli. Tsuyu çalışmaya devam eder ve Wi-Fi bağlanınca arka planda yeniden başlar.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Kablosuz hata ayıklamayı açık tut</string>
     <string name="settings_boot_mode_summary">%s. Yalnızca TCP portunu açmak, Tsuyu çalışmıyorken USB hata ayıklamayı ve portu açık bırakır</string>
     <string name="settings_trusted_wifi_background_note">Güvenilir ağdan ayrılma yalnızca Tsuyu arka planda çalışırken fark edilir, örneğin Watchdog açıkken</string>
+    <string name="settings_wireless_off_stops_service">Kablosuz hata ayıklama bu ağda kapatılacak. USB hata ayıklama kapalı olduğundan Tsuyu duracak. Devam edilsin mi?</string>
     <string name="settings_trusted_wifi">Yalnızca güvenilir Wi-Fi ağında kablosuz hata ayıklama</string>
     <string name="settings_trusted_wifi_short">Yalnızca güvenilir ağlarda. Konum erişimi gerekir</string>
     <string name="settings_trusted_wifi_summary">Otomatik başlatmalar kablosuz hata ayıklamayı yalnızca cihaz güvenilir bir ağa bağlıyken açar. Cihaz bu ağdan ayrıldığında kapatılır. Tsuyu, ağ adını okumak için her zaman konum erişimine ihtiyaç duyar</string>

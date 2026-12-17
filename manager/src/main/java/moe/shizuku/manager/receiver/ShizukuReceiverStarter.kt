@@ -26,6 +26,7 @@ import moe.shizuku.manager.ShortcutActivity
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.LaunchMethod
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsPage
@@ -49,6 +50,7 @@ object ShizukuReceiverStarter {
         AWAITING_TRUSTED_WIFI,
         AWAITING_WIFI_NAME,
         AWAITING_RETRY,
+        LOOPBACK_CLOSED,
         RUNNING,
         STOPPED
     }
@@ -168,6 +170,7 @@ object ShizukuReceiverStarter {
             WorkerState.AWAITING_TRUSTED_WIFI -> R.string.wadb_notification_trusted_wifi_required
             WorkerState.AWAITING_WIFI_NAME -> R.string.settings_trusted_networks_unknown
             WorkerState.AWAITING_RETRY -> R.string.wadb_notification_retry
+            WorkerState.LOOPBACK_CLOSED -> R.string.loopback_start_port_closed
             else -> null
         }
         val msg = if (msgId != null) context.getString(msgId) else null
@@ -249,6 +252,7 @@ object ShizukuReceiverStarter {
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
         } finally {
             ShizukuStateMachine.startEnded(start)
+            ActivityLog.startId = ""
         }
     }
 

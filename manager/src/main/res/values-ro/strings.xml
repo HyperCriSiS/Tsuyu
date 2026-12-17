@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Permite Tsuyu să repornească fără Wi-Fi. (Tsuyu trebuie să fi rulat o dată de la pornirea dispozitivului.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Portul TCP se închide imediat. Reactivarea modului TCP necesită Wi-Fi. Continui?"</string>
     <string name="settings_tcp_mode_closing_port">Se închide portul TCP…</string>
+    <string name="settings_loopback_start">Pornire prin loopback</string>
+    <string name="settings_loopback_start_summary">Pornește prin portul TCP deschis de pe acest dispozitiv, fără Wi-Fi și fără a modifica depanarea USB. Modul TCP trebuie să fi fost deschis o dată de la pornirea dispozitivului. Altfel, Tsuyu pornește în modul obișnuit</string>
+    <string name="loopback_start_port_closed">Portul TCP este închis, așa că pornirea prin loopback nu este posibilă. Modul TCP trebuie deschis o dată după pornirea dispozitivului. Tsuyu pornește în schimb în modul obișnuit.</string>
     <string name="settings_restart_dialog_title">Este necesară repornirea</string>
     <string name="settings_restart_dialog_message">Tsuyu trebuie să repornească pentru a aplica această setare.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Este necesar Wi-Fi. Tsuyu continuă să ruleze și repornește în fundal după conectarea la Wi-Fi.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Păstrează depanarea wireless activată</string>
     <string name="settings_boot_mode_summary">%s. Deschiderea doar a portului TCP lasă depanarea USB activată și portul deschis cât timp Tsuyu nu rulează</string>
     <string name="settings_trusted_wifi_background_note">Părăsirea unei rețele de încredere este detectată doar cât timp Tsuyu rulează în fundal, de exemplu cu Watchdog activat</string>
+    <string name="settings_wireless_off_stops_service">Depanarea wireless va fi dezactivată în această rețea. Depanarea USB este dezactivată, așa că Tsuyu se va opri. Continui?</string>
     <string name="settings_trusted_wifi">Depanare wireless doar pe Wi-Fi de încredere</string>
     <string name="settings_trusted_wifi_short">Doar în rețele de încredere. Necesită acces la locație</string>
     <string name="settings_trusted_wifi_summary">Pornirile automate activează depanarea wireless doar cât timp dispozitivul este conectat la o rețea de încredere. Aceasta este dezactivată când dispozitivul părăsește rețeaua. Tsuyu are nevoie permanent de acces la locație pentru a citi numele rețelei</string>

@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Επιτρέπει στο Tsuyu να επανεκκινεί χωρίς Wi-Fi. (Το Tsuyu πρέπει να έχει εκτελεστεί μία φορά από την εκκίνηση της συσκευής.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Το TCP port κλείνει αμέσως. Για να ενεργοποιήσετε ξανά τη λειτουργία TCP χρειάζεται Wi-Fi. Συνέχεια;"</string>
     <string name="settings_tcp_mode_closing_port">Κλείσιμο του TCP port…</string>
+    <string name="settings_loopback_start">Εκκίνηση μέσω loopback</string>
+    <string name="settings_loopback_start_summary">Εκκίνηση μέσω του ανοιχτού TCP port σε αυτήν τη συσκευή, χωρίς Wi-Fi και χωρίς αλλαγή του εντοπισμού σφαλμάτων USB. Η λειτουργία TCP πρέπει να έχει ανοίξει μία φορά από την εκκίνηση της συσκευής. Διαφορετικά, το Tsuyu ξεκινά με τον συνήθη τρόπο</string>
+    <string name="loopback_start_port_closed">Το TCP port είναι κλειστό, οπότε η εκκίνηση μέσω loopback δεν είναι δυνατή. Η λειτουργία TCP πρέπει να ανοίξει μία φορά μετά την εκκίνηση της συσκευής. Το Tsuyu ξεκινά με τον συνήθη τρόπο.</string>
     <string name="settings_restart_dialog_title">Απαιτείται επανεκκίνηση</string>
     <string name="settings_restart_dialog_message">Το Tsuyu πρέπει να επανεκκινήσει για να εφαρμοστεί αυτή η ρύθμιση.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Απαιτείται Wi-Fi. Το Tsuyu συνεχίζει να εκτελείται και επανεκκινείται στο παρασκήνιο μόλις συνδεθεί το Wi-Fi.</b>]]></string>
@@ -159,6 +162,7 @@
     <string name="settings_keep_wireless_debugging">Διατήρηση ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="settings_boot_mode_summary">%s. Το άνοιγμα μόνο του TCP port αφήνει ενεργό τον εντοπισμό σφαλμάτων USB και το port ανοιχτό όσο το Tsuyu δεν εκτελείται</string>
     <string name="settings_trusted_wifi_background_note">Η αποχώρηση από αξιόπιστο δίκτυο εντοπίζεται μόνο όσο το Tsuyu εκτελείται στο παρασκήνιο, για παράδειγμα με ενεργό Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Ο ασύρματος εντοπισμός σφαλμάτων θα απενεργοποιηθεί σε αυτό το δίκτυο. Ο εντοπισμός σφαλμάτων USB είναι απενεργοποιημένος, οπότε το Tsuyu θα σταματήσει. Συνέχεια;</string>
     <string name="settings_trusted_wifi">Ασύρματος εντοπισμός σφαλμάτων μόνο σε αξιόπιστο Wi-Fi</string>
     <string name="settings_trusted_wifi_short">Μόνο σε αξιόπιστα δίκτυα. Απαιτείται πρόσβαση τοποθεσίας</string>
     <string name="settings_trusted_wifi_summary">Οι αυτόματες εκκινήσεις ενεργοποιούν τον ασύρματο εντοπισμό σφαλμάτων μόνο όσο η συσκευή είναι συνδεδεμένη σε αξιόπιστο δίκτυο. Απενεργοποιείται όταν η συσκευή φεύγει από αυτό το δίκτυο. Το Tsuyu χρειάζεται πρόσβαση τοποθεσίας συνεχώς για να διαβάζει το όνομα του δικτύου</string>
