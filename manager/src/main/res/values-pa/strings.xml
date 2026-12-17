@@ -476,6 +476,7 @@
     <string name="scope_services_hint">ਸਿਰਫ਼ ਇਹ ਸਿਸਟਮ ਸੇਵਾਵਾਂ, ਹਰ ਲਾਈਨ ਵਿੱਚ ਇੱਕ (ਖਾਲੀ: ਸਾਰੀਆਂ)</string>
     <string name="scope_services_all">ਖਾਸ ਸੇਵਾਵਾਂ ਤੱਕ ਸੀਮਤ ਕਰੋ (ਸਾਰੀਆਂ)</string>
     <string name="scope_services_count">ਖਾਸ ਸੇਵਾਵਾਂ ਤੱਕ ਸੀਮਤ ਕਰੋ (ਚੁਣੀਆਂ: %1$d)</string>
+    <string name="scope_services_none">ਕੋਈ ਸੇਵਾ ਨਹੀਂ ਚੁਣੀ: ਸੰਭਾਲਣ ਨਾਲ ਸਿਸਟਮ ਸੇਵਾਵਾਂ ਬੰਦ ਹੋ ਜਾਣਗੀਆਂ</string>
     <string name="scope_services_search">ਸੇਵਾਵਾਂ ਖੋਜੋ</string>
     <string name="scope_services_select_all">ਸਭ ਚੁਣੋ</string>
     <string name="scope_services_select_none">ਕੋਈ ਨਾ ਚੁਣੋ</string>

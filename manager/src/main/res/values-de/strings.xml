@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Nur diese Systemdienste, einer pro Zeile (leer: alle)</string>
     <string name="scope_services_all">Auf bestimmte Dienste beschränken (alle)</string>
     <string name="scope_services_count">Auf bestimmte Dienste beschränken (%1$d ausgewählt)</string>
+    <string name="scope_services_none">Kein Dienst ausgewählt: Speichern schaltet die Systemdienste aus</string>
     <string name="scope_services_search">Dienste durchsuchen</string>
     <string name="scope_services_select_all">Alle auswählen</string>
     <string name="scope_services_select_none">Keine auswählen</string>

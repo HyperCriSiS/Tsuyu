@@ -479,6 +479,7 @@
     <string name="scope_services_hint">Na seirbhísí córais seo amháin, ceann in aghaidh an líne (folamh: gach ceann)</string>
     <string name="scope_services_all">Teorannaigh do sheirbhísí áirithe (gach ceann)</string>
     <string name="scope_services_count">Teorannaigh do sheirbhísí áirithe (roghnaithe: %1$d)</string>
+    <string name="scope_services_none">Níl aon seirbhís roghnaithe: múchtar Seirbhísí córais nuair a shábháiltear</string>
     <string name="scope_services_search">Cuardaigh seirbhísí</string>
     <string name="scope_services_select_all">Roghnaigh gach ceann</string>
     <string name="scope_services_select_none">Ná roghnaigh aon cheann</string>

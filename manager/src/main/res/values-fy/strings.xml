@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Allinnich dizze systeemtsjinsten, ien per rigel (leech: alle)</string>
     <string name="scope_services_all">Beheine ta bepaalde tsjinsten (alle)</string>
     <string name="scope_services_count">Beheine ta bepaalde tsjinsten (%1$d selektearre)</string>
+    <string name="scope_services_none">Gjin tsjinst selektearre: bewarje skeakelet Systeemtsjinsten út</string>
     <string name="scope_services_search">Tsjinsten sykje</string>
     <string name="scope_services_select_all">Alles selektearje</string>
     <string name="scope_services_select_none">Neat selektearje</string>

@@ -478,6 +478,7 @@
     <string name="scope_services_hint">Jenož tute systemowe słužby, jedna na linku (prózdne: wšě)</string>
     <string name="scope_services_all">Na wěste słužby wobmjezować (wšě)</string>
     <string name="scope_services_count">Na wěste słužby wobmjezować (wubrane: %1$d)</string>
+    <string name="scope_services_none">Žana słužba wubrana: składowanje wupina Systemowe słužby</string>
     <string name="scope_services_search">Słužby pytać</string>
     <string name="scope_services_select_all">Wšě wubrać</string>
     <string name="scope_services_select_none">Žane wubrać</string>

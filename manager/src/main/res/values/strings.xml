@@ -549,6 +549,7 @@
     <string name="scope_services_hint">Only these system services, one per line (empty: all)</string>
     <string name="scope_services_all">Limit to specific services (all)</string>
     <string name="scope_services_count">Limit to specific services (%1$d selected)</string>
+    <string name="scope_services_none">No service selected: saving turns off System services</string>
     <string name="scope_services_search">Search services</string>
     <string name="scope_services_select_all">Select all</string>
     <string name="scope_services_select_none">Select none</string>

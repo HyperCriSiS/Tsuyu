@@ -476,6 +476,7 @@
     <string name="scope_services_hint">فقط این سرویس‌های سیستم، هر خط یکی (خالی: همه)</string>
     <string name="scope_services_all">محدود به سرویس‌های مشخص (همه)</string>
     <string name="scope_services_count">محدود به سرویس‌های مشخص (%1$d انتخاب‌شده)</string>
+    <string name="scope_services_none">هیچ سرویسی انتخاب نشده: ذخیره، سرویس‌های سیستم را خاموش می‌کند</string>
     <string name="scope_services_search">جستجوی سرویس‌ها</string>
     <string name="scope_services_select_all">انتخاب همه</string>
     <string name="scope_services_select_none">لغو انتخاب همه</string>

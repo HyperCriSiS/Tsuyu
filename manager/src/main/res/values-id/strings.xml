@@ -475,6 +475,7 @@
     <string name="scope_services_hint">Hanya layanan sistem ini, satu per baris (kosong: semua)</string>
     <string name="scope_services_all">Batasi ke layanan tertentu (semua)</string>
     <string name="scope_services_count">Batasi ke layanan tertentu (%1$d dipilih)</string>
+    <string name="scope_services_none">Tidak ada layanan dipilih: menyimpan akan menonaktifkan Layanan sistem</string>
     <string name="scope_services_search">Cari layanan</string>
     <string name="scope_services_select_all">Pilih semua</string>
     <string name="scope_services_select_none">Batalkan semua</string>

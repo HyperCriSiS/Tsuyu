@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Yalnızca bu sistem hizmetleri, her satıra bir tane (boş: tümü)</string>
     <string name="scope_services_all">Belirli hizmetlerle sınırla (tümü)</string>
     <string name="scope_services_count">Belirli hizmetlerle sınırla (%1$d seçili)</string>
+    <string name="scope_services_none">Hiçbir hizmet seçilmedi: kaydetmek Sistem hizmetlerini kapatır</string>
     <string name="scope_services_search">Hizmetlerde ara</string>
     <string name="scope_services_select_all">Tümünü seç</string>
     <string name="scope_services_select_none">Hiçbirini seçme</string>

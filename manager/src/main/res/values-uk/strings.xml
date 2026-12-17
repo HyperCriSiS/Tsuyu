@@ -478,6 +478,7 @@
     <string name="scope_services_hint">Лише ці системні служби, по одній у рядку (порожньо: усі)</string>
     <string name="scope_services_all">Обмежити певними службами (усі)</string>
     <string name="scope_services_count">Обмежити певними службами (вибрано: %1$d)</string>
+    <string name="scope_services_none">Не вибрано жодної служби: збереження вимкне Системні служби</string>
     <string name="scope_services_search">Пошук служб</string>
     <string name="scope_services_select_all">Вибрати всі</string>
     <string name="scope_services_select_none">Скасувати вибір</string>

@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Csak ezek a rendszerszolgáltatások, soronként egy (üres: mind)</string>
     <string name="scope_services_all">Korlátozás adott szolgáltatásokra (mind)</string>
     <string name="scope_services_count">Korlátozás adott szolgáltatásokra (%1$d kiválasztva)</string>
+    <string name="scope_services_none">Nincs kijelölt szolgáltatás: mentéskor a Rendszerszolgáltatások kikapcsolnak</string>
     <string name="scope_services_search">Szolgáltatások keresése</string>
     <string name="scope_services_select_all">Összes kijelölése</string>
     <string name="scope_services_select_none">Kijelölés törlése</string>

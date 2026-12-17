@@ -480,6 +480,7 @@
     <string name="scope_services_hint">خدمات النظام هذه فقط، واحدة في كل سطر (فارغ: الكل)</string>
     <string name="scope_services_all">التقييد بخدمات محددة (الكل)</string>
     <string name="scope_services_count">التقييد بخدمات محددة (المحددة: %1$d)</string>
+    <string name="scope_services_none">لم يتم تحديد أي خدمة: الحفظ يوقف خدمات النظام</string>
     <string name="scope_services_search">البحث في الخدمات</string>
     <string name="scope_services_select_all">تحديد الكل</string>
     <string name="scope_services_select_none">إلغاء تحديد الكل</string>

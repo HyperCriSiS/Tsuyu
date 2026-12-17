@@ -478,6 +478,7 @@
     <string name="scope_services_hint">Tylko te usługi systemowe, jedna w wierszu (puste: wszystkie)</string>
     <string name="scope_services_all">Ogranicz do wybranych usług (wszystkie)</string>
     <string name="scope_services_count">Ogranicz do wybranych usług (wybrano: %1$d)</string>
+    <string name="scope_services_none">Nie wybrano żadnej usługi: zapisanie wyłączy Usługi systemowe</string>
     <string name="scope_services_search">Szukaj usług</string>
     <string name="scope_services_select_all">Zaznacz wszystkie</string>
     <string name="scope_services_select_none">Odznacz wszystkie</string>

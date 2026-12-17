@@ -478,6 +478,7 @@
     <string name="scope_services_hint">Только эти системные службы, по одной в строке (пусто: все)</string>
     <string name="scope_services_all">Ограничить определёнными службами (все)</string>
     <string name="scope_services_count">Ограничить определёнными службами (выбрано: %1$d)</string>
+    <string name="scope_services_none">Не выбрано ни одной службы: при сохранении Системные службы отключатся</string>
     <string name="scope_services_search">Поиск служб</string>
     <string name="scope_services_select_all">Выбрать все</string>
     <string name="scope_services_select_none">Снять выбор</string>

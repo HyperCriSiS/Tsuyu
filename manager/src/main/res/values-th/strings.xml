@@ -475,6 +475,7 @@
     <string name="scope_services_hint">เฉพาะบริการระบบเหล่านี้ บรรทัดละหนึ่งรายการ (ว่าง: ทั้งหมด)</string>
     <string name="scope_services_all">จำกัดเฉพาะบริการที่ระบุ (ทั้งหมด)</string>
     <string name="scope_services_count">จำกัดเฉพาะบริการที่ระบุ (เลือกแล้ว %1$d รายการ)</string>
+    <string name="scope_services_none">ไม่ได้เลือกบริการ: การบันทึกจะปิดบริการระบบ</string>
     <string name="scope_services_search">ค้นหาบริการ</string>
     <string name="scope_services_select_all">เลือกทั้งหมด</string>
     <string name="scope_services_select_none">ไม่เลือกเลย</string>

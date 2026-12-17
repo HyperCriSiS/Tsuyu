@@ -475,6 +475,7 @@
     <string name="scope_services_hint">이 시스템 서비스만, 한 줄에 하나씩 (비어 있음: 전체)</string>
     <string name="scope_services_all">특정 서비스로 제한 (전체)</string>
     <string name="scope_services_count">특정 서비스로 제한 (%1$d개 선택됨)</string>
+    <string name="scope_services_none">선택한 서비스 없음: 저장하면 시스템 서비스가 꺼집니다</string>
     <string name="scope_services_search">서비스 검색</string>
     <string name="scope_services_select_all">모두 선택</string>
     <string name="scope_services_select_none">모두 선택 해제</string>

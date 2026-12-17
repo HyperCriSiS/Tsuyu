@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Yalnız bu sistem xidmətləri, hər sətirdə biri (boş: hamısı)</string>
     <string name="scope_services_all">Müəyyən xidmətlərlə məhdudlaşdır (hamısı)</string>
     <string name="scope_services_count">Müəyyən xidmətlərlə məhdudlaşdır (seçilib: %1$d)</string>
+    <string name="scope_services_none">Heç bir xidmət seçilməyib: yadda saxlamaq Sistem xidmətlərini söndürür</string>
     <string name="scope_services_search">Xidmətlərdə axtar</string>
     <string name="scope_services_select_all">Hamısını seç</string>
     <string name="scope_services_select_none">Heç birini seçmə</string>

@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Kun disse systemtjenester, én pr. linje (tom: alle)</string>
     <string name="scope_services_all">Begræns til bestemte tjenester (alle)</string>
     <string name="scope_services_count">Begræns til bestemte tjenester (%1$d valgt)</string>
+    <string name="scope_services_none">Ingen tjeneste valgt: gem slår Systemtjenester fra</string>
     <string name="scope_services_search">Søg i tjenester</string>
     <string name="scope_services_select_all">Vælg alle</string>
     <string name="scope_services_select_none">Fravælg alle</string>

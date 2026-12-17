@@ -476,6 +476,7 @@
     <string name="scope_services_hint">শুধু এই সিস্টেম পরিষেবাগুলি, প্রতি লাইনে একটি (খালি: সব)</string>
     <string name="scope_services_all">নির্দিষ্ট পরিষেবায় সীমিত করুন (সব)</string>
     <string name="scope_services_count">নির্দিষ্ট পরিষেবায় সীমিত করুন (%1$dটি নির্বাচিত)</string>
+    <string name="scope_services_none">কোনো পরিষেবা নির্বাচিত নয়: সংরক্ষণ করলে সিস্টেম পরিষেবা বন্ধ হয়ে যাবে</string>
     <string name="scope_services_search">পরিষেবা খুঁজুন</string>
     <string name="scope_services_select_all">সব নির্বাচন করুন</string>
     <string name="scope_services_select_none">কোনোটিই নির্বাচন করবেন না</string>

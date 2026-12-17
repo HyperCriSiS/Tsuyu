@@ -475,6 +475,7 @@
     <string name="scope_services_hint">仅限这些系统服务，每行一个（留空：全部）</string>
     <string name="scope_services_all">仅限特定服务（全部）</string>
     <string name="scope_services_count">仅限特定服务（已选 %1$d 个）</string>
+    <string name="scope_services_none">未选择任何服务：保存后将关闭系统服务</string>
     <string name="scope_services_search">搜索服务</string>
     <string name="scope_services_select_all">全选</string>
     <string name="scope_services_select_none">全不选</string>

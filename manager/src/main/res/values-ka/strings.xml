@@ -476,6 +476,7 @@
     <string name="scope_services_hint">მხოლოდ ეს სისტემური სერვისები, თითო ხაზზე ერთი (ცარიელი: ყველა)</string>
     <string name="scope_services_all">შეზღუდვა კონკრეტულ სერვისებზე (ყველა)</string>
     <string name="scope_services_count">შეზღუდვა კონკრეტულ სერვისებზე (არჩეულია: %1$d)</string>
+    <string name="scope_services_none">სერვისი არ არის არჩეული: შენახვა გამორთავს სისტემურ სერვისებს</string>
     <string name="scope_services_search">სერვისების ძიება</string>
     <string name="scope_services_select_all">ყველას არჩევა</string>
     <string name="scope_services_select_none">არჩევის გაუქმება</string>

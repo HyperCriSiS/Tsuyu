@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Vain nämä järjestelmäpalvelut, yksi riviä kohden (tyhjä: kaikki)</string>
     <string name="scope_services_all">Rajoita tiettyihin palveluihin (kaikki)</string>
     <string name="scope_services_count">Rajoita tiettyihin palveluihin (valittu: %1$d)</string>
+    <string name="scope_services_none">Yhtään palvelua ei ole valittu: tallennus poistaa Järjestelmäpalvelut käytöstä</string>
     <string name="scope_services_search">Hae palveluita</string>
     <string name="scope_services_select_all">Valitse kaikki</string>
     <string name="scope_services_select_none">Poista valinnat</string>

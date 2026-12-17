@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Bare disse systemtjenestene, én per linje (tom: alle)</string>
     <string name="scope_services_all">Begrens til bestemte tjenester (alle)</string>
     <string name="scope_services_count">Begrens til bestemte tjenester (%1$d valgt)</string>
+    <string name="scope_services_none">Ingen tjeneste valgt: lagring slår av Systemtjenester</string>
     <string name="scope_services_search">Søk i tjenester</string>
     <string name="scope_services_select_all">Velg alle</string>
     <string name="scope_services_select_none">Velg ingen</string>

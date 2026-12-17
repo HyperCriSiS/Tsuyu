@@ -477,6 +477,7 @@
     <string name="scope_services_hint">Namás estos servicios del sistema, ún per llinia (baleru: toos)</string>
     <string name="scope_services_all">Llendar a servicios concretos (toos)</string>
     <string name="scope_services_count">Llendar a servicios concretos (esbillaos: %1$d)</string>
+    <string name="scope_services_none">Nun s\'esbilló dengún serviciu: al guardar desactívense los Servicios del sistema</string>
     <string name="scope_services_search">Buscar servicios</string>
     <string name="scope_services_select_all">Esbillar too</string>
     <string name="scope_services_select_none">Nun esbillar nada</string>

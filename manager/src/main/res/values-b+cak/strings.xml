@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Xa xe re taq samaj richin ri q\'inoj re\', jun pa jujun cholaj (majun: ronojel)</string>
     <string name="scope_services_all">Xa xe re taq samaj (ronojel)</string>
     <string name="scope_services_count">Xa xe re taq samaj (echa\'on: %1$d)</string>
+    <string name="scope_services_none">Majun samaj cha\'on: toq nayak, Taq samaj richin ri q\'inoj xtichup</string>
     <string name="scope_services_search">Tikanöx samaj</string>
     <string name="scope_services_select_all">Kecha\' ronojel</string>
     <string name="scope_services_select_none">Majun nacha\'</string>

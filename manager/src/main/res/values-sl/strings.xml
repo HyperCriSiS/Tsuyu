@@ -478,6 +478,7 @@
     <string name="scope_services_hint">Samo te sistemske storitve, ena na vrstico (prazno: vse)</string>
     <string name="scope_services_all">Omeji na določene storitve (vse)</string>
     <string name="scope_services_count">Omeji na določene storitve (izbrano: %1$d)</string>
+    <string name="scope_services_none">Nobena storitev ni izbrana: shranjevanje izklopi Sistemske storitve</string>
     <string name="scope_services_search">Iskanje storitev</string>
     <string name="scope_services_select_all">Izberi vse</string>
     <string name="scope_services_select_none">Prekliči izbiro</string>

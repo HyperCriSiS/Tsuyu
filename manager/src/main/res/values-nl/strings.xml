@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Alleen deze systeemservices, één per regel (leeg: alle)</string>
     <string name="scope_services_all">Beperken tot bepaalde services (alle)</string>
     <string name="scope_services_count">Beperken tot bepaalde services (%1$d geselecteerd)</string>
+    <string name="scope_services_none">Geen service geselecteerd: opslaan zet Systeemservices uit</string>
     <string name="scope_services_search">Services zoeken</string>
     <string name="scope_services_select_all">Alles selecteren</string>
     <string name="scope_services_select_none">Niets selecteren</string>

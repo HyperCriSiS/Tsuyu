@@ -477,6 +477,7 @@
     <string name="scope_services_hint">רק שירותי המערכת האלה, אחד בכל שורה (ריק: הכול)</string>
     <string name="scope_services_all">הגבלה לשירותים מסוימים (הכול)</string>
     <string name="scope_services_count">הגבלה לשירותים מסוימים (נבחרו: %1$d)</string>
+    <string name="scope_services_none">לא נבחר שירות: השמירה תכבה את שירותי מערכת</string>
     <string name="scope_services_search">חיפוש שירותים</string>
     <string name="scope_services_select_all">בחירת הכול</string>
     <string name="scope_services_select_none">ביטול הבחירה</string>

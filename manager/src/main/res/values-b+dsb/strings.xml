@@ -478,6 +478,7 @@
     <string name="scope_services_hint">Jano toś te systemowe słužby, jadna na smužku (prozne: wšykne)</string>
     <string name="scope_services_all">Na wěste słužby wobgranicowaś (wšykne)</string>
     <string name="scope_services_count">Na wěste słužby wobgranicowaś (wubrane: %1$d)</string>
+    <string name="scope_services_none">Žedna słužba wubrana: składowanje wótpinja Systemowe słužby</string>
     <string name="scope_services_search">Słužby pytaś</string>
     <string name="scope_services_select_all">Wšykne wubraś</string>
     <string name="scope_services_select_none">Žedne wubraś</string>

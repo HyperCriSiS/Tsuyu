@@ -73,4 +73,13 @@ class ScopesDialogTest {
         assertFalse(widensAccess(binder, listOf("a", "b"), binder, listOf("b", "a")))
         assertFalse(widensAccess(binder, emptyList(), binder, listOf("a")))
     }
+
+    @Test
+    fun noServiceCheckedOnlyForAnEmptyChoiceFromTheList() {
+        assertTrue(noServiceChecked(emptyList(), listOf("a", "b")))
+        assertFalse(noServiceChecked(listOf("a"), listOf("a", "b")))
+        // Typed by hand, an empty list still means all services.
+        assertFalse(noServiceChecked(listOf(""), emptyList()))
+        assertFalse(noServiceChecked(emptyList(), emptyList()))
+    }
 }

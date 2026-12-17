@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Само тези системни услуги, по една на ред (празно: всички)</string>
     <string name="scope_services_all">Ограничаване до определени услуги (всички)</string>
     <string name="scope_services_count">Ограничаване до определени услуги (избрани: %1$d)</string>
+    <string name="scope_services_none">Няма избрана услуга: при запазване Системни услуги се изключват</string>
     <string name="scope_services_search">Търсене на услуги</string>
     <string name="scope_services_select_all">Избиране на всички</string>
     <string name="scope_services_select_none">Без избор</string>

@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Μόνο αυτές οι υπηρεσίες συστήματος, μία ανά γραμμή (κενό: όλες)</string>
     <string name="scope_services_all">Περιορισμός σε συγκεκριμένες υπηρεσίες (όλες)</string>
     <string name="scope_services_count">Περιορισμός σε συγκεκριμένες υπηρεσίες (επιλεγμένες: %1$d)</string>
+    <string name="scope_services_none">Δεν επιλέχθηκε υπηρεσία: η αποθήκευση απενεργοποιεί τις Υπηρεσίες συστήματος</string>
     <string name="scope_services_search">Αναζήτηση υπηρεσιών</string>
     <string name="scope_services_select_all">Επιλογή όλων</string>
     <string name="scope_services_select_none">Καμία επιλογή</string>

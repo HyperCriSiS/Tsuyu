@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Зөвхөн эдгээр системийн үйлчилгээ, мөр бүрт нэг (хоосон: бүгд)</string>
     <string name="scope_services_all">Тодорхой үйлчилгээгээр хязгаарлах (бүгд)</string>
     <string name="scope_services_count">Тодорхой үйлчилгээгээр хязгаарлах (сонгосон: %1$d)</string>
+    <string name="scope_services_none">Үйлчилгээ сонгоогүй: хадгалахад Системийн үйлчилгээ унтарна</string>
     <string name="scope_services_search">Үйлчилгээ хайх</string>
     <string name="scope_services_select_all">Бүгдийг сонгох</string>
     <string name="scope_services_select_none">Сонголтыг цуцлах</string>

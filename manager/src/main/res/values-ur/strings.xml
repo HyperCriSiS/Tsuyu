@@ -476,6 +476,7 @@
     <string name="scope_services_hint">صرف یہ سسٹم سروسز، ہر سطر میں ایک (خالی: سب)</string>
     <string name="scope_services_all">مخصوص سروسز تک محدود کریں (سب)</string>
     <string name="scope_services_count">مخصوص سروسز تک محدود کریں (منتخب: %1$d)</string>
+    <string name="scope_services_none">کوئی سروس منتخب نہیں: محفوظ کرنے سے سسٹم سروسز بند ہو جائیں گی</string>
     <string name="scope_services_search">سروسز تلاش کریں</string>
     <string name="scope_services_select_all">سب منتخب کریں</string>
     <string name="scope_services_select_none">کوئی منتخب نہ کریں</string>

@@ -476,6 +476,7 @@
     <string name="scope_services_hint">ફક્ત આ સિસ્ટમ સેવાઓ, દરેક લાઇનમાં એક (ખાલી: બધી)</string>
     <string name="scope_services_all">ચોક્કસ સેવાઓ સુધી મર્યાદિત કરો (બધી)</string>
     <string name="scope_services_count">ચોક્કસ સેવાઓ સુધી મર્યાદિત કરો (પસંદ કરેલી: %1$d)</string>
+    <string name="scope_services_none">કોઈ સેવા પસંદ નથી: સાચવવાથી સિસ્ટમ સેવાઓ બંધ થશે</string>
     <string name="scope_services_search">સેવાઓ શોધો</string>
     <string name="scope_services_select_all">બધું પસંદ કરો</string>
     <string name="scope_services_select_none">કંઈ પસંદ ન કરો</string>

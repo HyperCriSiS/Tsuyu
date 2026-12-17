@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Només aquests serveis del sistema, un per línia (buit: tots)</string>
     <string name="scope_services_all">Limita a serveis concrets (tots)</string>
     <string name="scope_services_count">Limita a serveis concrets (seleccionats: %1$d)</string>
+    <string name="scope_services_none">Cap servei seleccionat: en desar es desactiven els Serveis del sistema</string>
     <string name="scope_services_search">Cerca serveis</string>
     <string name="scope_services_select_all">Selecciona-ho tot</string>
     <string name="scope_services_select_none">No en seleccionis cap</string>

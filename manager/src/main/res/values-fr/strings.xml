@@ -477,6 +477,7 @@
     <string name="scope_services_hint">Uniquement ces services système, un par ligne (vide : tous)</string>
     <string name="scope_services_all">Limiter à certains services (tous)</string>
     <string name="scope_services_count">Limiter à certains services (sélectionnés : %1$d)</string>
+    <string name="scope_services_none">Aucun service sélectionné : l\'enregistrement désactive Services système</string>
     <string name="scope_services_search">Rechercher des services</string>
     <string name="scope_services_select_all">Tout sélectionner</string>
     <string name="scope_services_select_none">Ne rien sélectionner</string>

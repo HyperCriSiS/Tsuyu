@@ -475,6 +475,7 @@
     <string name="scope_services_hint">Chỉ các dịch vụ hệ thống này, mỗi dòng một dịch vụ (để trống: tất cả)</string>
     <string name="scope_services_all">Giới hạn ở một số dịch vụ (tất cả)</string>
     <string name="scope_services_count">Giới hạn ở một số dịch vụ (đã chọn %1$d)</string>
+    <string name="scope_services_none">Chưa chọn dịch vụ nào: lưu sẽ tắt Dịch vụ hệ thống</string>
     <string name="scope_services_search">Tìm dịch vụ</string>
     <string name="scope_services_select_all">Chọn tất cả</string>
     <string name="scope_services_select_none">Bỏ chọn tất cả</string>

@@ -67,6 +67,13 @@ internal fun servicesToSave(checked: Collection<String>, listed: Collection<Stri
 }
 
 /**
+ * Whether none of the [listed] services is checked. "Select none" means no service, while an empty list stores all of
+ * them, so saving then turns the system services scope off.
+ */
+internal fun noServiceChecked(checked: Collection<String>, listed: Collection<String>) =
+    listed.isNotEmpty() && checked.none { it.isNotBlank() }
+
+/**
  * Whether a change gives an app more than it has: a scope, or a system service it could not call. No named
  * service means all of them. Giving more is a grant and is confirmed like one.
  */
@@ -139,7 +146,11 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
     fun update() {
         val save = servicesToSave(chosen(), listed)
         val count = save?.size ?: chosen().size
-        summary.text = if (count == 0) context.getString(R.string.scope_services_all) else context.getString(R.string.scope_services_count, count)
+        summary.text = when {
+            noServiceChecked(chosen(), listed) -> context.getString(R.string.scope_services_none)
+            count == 0 -> context.getString(R.string.scope_services_all)
+            else -> context.getString(R.string.scope_services_count, count)
+        }
         summary.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0,
             if (details.isVisible) R.drawable.ic_arrow_drop_up_24 else R.drawable.ic_arrow_drop_down_24, 0)
         val boxesShown = shown()
@@ -228,12 +239,14 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
     // Set here, so the dialog stays open when there are too many services.
     dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
         // The list is hidden without the system services scope: what is stored stays as it is.
-        val chosen = if (boxes[0].isChecked) servicesToSave(chosen(), listed) else services
+        // With no service checked, the scope goes off instead.
+        val noService = boxes[0].isChecked && noServiceChecked(chosen(), listed)
+        val chosen = if (boxes[0].isChecked && !noService) servicesToSave(chosen(), listed) else services
         if (chosen == null) {
             Toast.makeText(context, context.getString(R.string.scope_services_too_many, MAX_SERVICES), Toast.LENGTH_LONG).show()
             return@setOnClickListener
         }
-        val granted = SCOPES.filterIndexed { index, _ -> boxes[index].isChecked }.fold(0) { all, scope -> all or scope.first }
+        val granted = SCOPES.filterIndexed { index, _ -> boxes[index].isChecked && !(index == 0 && noService) }.fold(0) { all, scope -> all or scope.first }
         val save = {
             // The server refuses what it can't store, and it may have stopped meanwhile.
             runCatching { UsageInsight.setScopes(uid, granted, chosen) }

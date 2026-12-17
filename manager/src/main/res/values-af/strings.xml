@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Slegs hierdie stelseldienste, een per reël (leeg: almal)</string>
     <string name="scope_services_all">Beperk tot spesifieke dienste (almal)</string>
     <string name="scope_services_count">Beperk tot spesifieke dienste (%1$d gekies)</string>
+    <string name="scope_services_none">Geen diens gekies nie: stoor skakel Stelseldienste af</string>
     <string name="scope_services_search">Soek dienste</string>
     <string name="scope_services_select_all">Kies almal</string>
     <string name="scope_services_select_none">Kies geen</string>

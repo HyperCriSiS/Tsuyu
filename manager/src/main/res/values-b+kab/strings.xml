@@ -476,6 +476,7 @@
     <string name="scope_services_hint">Ala imeẓla-a n unagraw, yiwen deg yal izirig (ilem: akk)</string>
     <string name="scope_services_all">Ḥeddi ɣer imeẓla ulmisen (akk)</string>
     <string name="scope_services_count">Ḥeddi ɣer imeẓla ulmisen (yettwafren: %1$d)</string>
+    <string name="scope_services_none">Ulac ameẓlu i yettwafernen: asekles ad yessens Imeẓla n unagraw</string>
     <string name="scope_services_search">Nadi imeẓla</string>
     <string name="scope_services_select_all">Fren akk</string>
     <string name="scope_services_select_none">Ur fren acemma</string>

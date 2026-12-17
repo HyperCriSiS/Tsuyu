@@ -477,6 +477,7 @@
     <string name="scope_services_hint">Samo ove sistemske usluge, jedna po retku (prazno: sve)</string>
     <string name="scope_services_all">Ograniči na određene usluge (sve)</string>
     <string name="scope_services_count">Ograniči na određene usluge (odabrano: %1$d)</string>
+    <string name="scope_services_none">Nijedna usluga nije odabrana: spremanje isključuje Sistemske usluge</string>
     <string name="scope_services_search">Pretraži usluge</string>
     <string name="scope_services_select_all">Odaberi sve</string>
     <string name="scope_services_select_none">Poništi odabir</string>

@@ -478,6 +478,7 @@
     <string name="scope_services_hint">Len tieto systémové služby, jedna na riadok (prázdne: všetky)</string>
     <string name="scope_services_all">Obmedziť na určité služby (všetky)</string>
     <string name="scope_services_count">Obmedziť na určité služby (vybrané: %1$d)</string>
+    <string name="scope_services_none">Nie je vybraná žiadna služba: uložením sa vypnú Systémové služby</string>
     <string name="scope_services_search">Hľadať služby</string>
     <string name="scope_services_select_all">Vybrať všetko</string>
     <string name="scope_services_select_none">Zrušiť výber</string>
