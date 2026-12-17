@@ -505,4 +505,6 @@
     <string name="settings_block_requests">Blockera nya begäranden</string>
     <string name="settings_block_requests_summary">Appar utan åtkomst nekas utan att du tillfrågas. Appar som redan har åtkomst behåller den.</string>
     <string name="log_request_blocked">%1$s: begäran blockerad</string>
+    <string name="notification_auth_signer_title">Automatiseringsappen har ändrats</string>
+    <string name="notification_auth_signer_message">Appen som skickade intenten är signerad på annat sätt än tidigare. Om du litar på den skapar du en ny token under ”Visa intents”.</string>
 </resources>

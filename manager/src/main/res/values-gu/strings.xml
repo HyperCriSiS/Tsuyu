@@ -505,4 +505,6 @@
     <string name="settings_block_requests">નવી વિનંતીઓ બ્લૉક કરો</string>
     <string name="settings_block_requests_summary">ઍક્સેસ વગરની ઍપને પૂછ્યા વિના નકારવામાં આવે છે. જે ઍપ પાસે પહેલેથી ઍક્સેસ છે તે જળવાઈ રહે છે.</string>
     <string name="log_request_blocked">%1$s: વિનંતી બ્લૉક કરી</string>
+    <string name="notification_auth_signer_title">ઑટોમેશન ઍપ બદલાઈ ગઈ છે</string>
+    <string name="notification_auth_signer_message">Intent મોકલનાર ઍપ પહેલાં કરતાં જુદી રીતે સહી કરેલી છે. જો તમને તેના પર વિશ્વાસ હોય, તો “Intent જુઓ” હેઠળ Token ફરી બનાવો.</string>
 </resources>

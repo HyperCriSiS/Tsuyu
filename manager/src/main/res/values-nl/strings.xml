@@ -505,4 +505,6 @@
     <string name="settings_block_requests">Nieuwe verzoeken blokkeren</string>
     <string name="settings_block_requests_summary">Apps zonder toegang worden zonder vragen geweigerd. Apps die al toegang hebben, behouden die.</string>
     <string name="log_request_blocked">%1$s: verzoek geblokkeerd</string>
+    <string name="notification_auth_signer_title">Automatiseringsapp is gewijzigd</string>
+    <string name="notification_auth_signer_message">De app die de intent heeft verzonden, is anders ondertekend dan voorheen. Als je de app vertrouwt, genereer het token dan opnieuw onder \"Intents tonen\".</string>
 </resources>

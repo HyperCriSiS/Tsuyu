@@ -19,6 +19,7 @@ import moe.shizuku.manager.service.WatchdogService;
 import moe.shizuku.manager.receiver.BootCompleteReceiver;
 import moe.shizuku.manager.receiver.ManualStartReceiver;
 import moe.shizuku.manager.receiver.ManualStopReceiver;
+import moe.shizuku.manager.utils.AutomationPins;
 import moe.shizuku.manager.utils.Token;
 import moe.shizuku.manager.utils.EmptySharedPreferencesImpl;
 import moe.shizuku.manager.utils.EnvironmentUtils;
@@ -204,6 +205,8 @@ public class ShizukuSettings {
     public static String generateAuthToken() {
         String token = Token.generateToken();
         sLocalPreferences.edit().putString("auth_token", token).apply();
+        // The apps that were bound to their signer have to be set up again with the new token.
+        AutomationPins.clear(sLocalPreferences);
         // A token made here is no restored one, so it must not switch the intents on.
         sLocalPreferences.edit().remove(KEY_AUTOMATION_OFF_WITHOUT_TOKEN).apply();
         return token;

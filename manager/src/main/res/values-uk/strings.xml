@@ -507,4 +507,6 @@
     <string name="settings_block_requests">Блокувати нові запити</string>
     <string name="settings_block_requests_summary">Запити застосунків без доступу відхиляються без запитання. Застосунки, які вже мають доступ, зберігають його.</string>
     <string name="log_request_blocked">%1$s: запит заблоковано</string>
+    <string name="notification_auth_signer_title">Застосунок автоматизації змінився</string>
+    <string name="notification_auth_signer_message">Застосунок, який надіслав інтент, підписано інакше, ніж раніше. Якщо ви йому довіряєте, створіть токен заново під «Показати інтенти».</string>
 </resources>

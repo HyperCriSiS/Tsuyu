@@ -505,4 +505,6 @@
     <string name="settings_block_requests">Blokkeer nuwe versoeke</string>
     <string name="settings_block_requests_summary">Programme sonder toegang word geweier sonder om te vra. Programme wat reeds toegang het, behou dit.</string>
     <string name="log_request_blocked">%1$s: versoek geblokkeer</string>
+    <string name="notification_auth_signer_title">Outomatiseringsprogram het verander</string>
+    <string name="notification_auth_signer_message">Die program wat die intent gestuur het, is anders onderteken as voorheen. As jy dit vertrou, genereer die token weer onder \"Wys intents\".</string>
 </resources>

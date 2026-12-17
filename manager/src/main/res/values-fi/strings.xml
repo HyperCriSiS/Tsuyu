@@ -505,4 +505,6 @@
     <string name="settings_block_requests">Estä uudet pyynnöt</string>
     <string name="settings_block_requests_summary">Sovellukset, joilla ei ole käyttöoikeutta, hylätään kysymättä. Sovellukset, joilla on jo käyttöoikeus, säilyttävät sen.</string>
     <string name="log_request_blocked">%1$s: pyyntö hylätty kysymättä</string>
+    <string name="notification_auth_signer_title">Automaatiosovellus on muuttunut</string>
+    <string name="notification_auth_signer_message">Intentin lähettänyt sovellus on allekirjoitettu eri tavalla kuin aiemmin. Jos luotat siihen, luo token uudelleen kohdassa \"Näytä intentit\".</string>
 </resources>

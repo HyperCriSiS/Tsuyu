@@ -504,4 +504,6 @@
     <string name="settings_block_requests">새 요청 차단</string>
     <string name="settings_block_requests_summary">액세스 권한이 없는 앱의 요청은 묻지 않고 거부됩니다. 이미 액세스 권한이 있는 앱은 그대로 유지됩니다.</string>
     <string name="log_request_blocked">%1$s: 요청 차단됨</string>
+    <string name="notification_auth_signer_title">자동화 앱이 변경됨</string>
+    <string name="notification_auth_signer_message">인텐트를 보낸 앱의 서명이 이전과 다릅니다. 앱을 신뢰한다면 \"인텐트 보기\"에서 토큰을 다시 생성하세요.</string>
 </resources>

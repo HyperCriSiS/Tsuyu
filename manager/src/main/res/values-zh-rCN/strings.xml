@@ -504,4 +504,6 @@
     <string name="settings_block_requests">阻止新请求</string>
     <string name="settings_block_requests_summary">没有访问权限的应用会被直接拒绝，不再询问。已有访问权限的应用不受影响。</string>
     <string name="log_request_blocked">%1$s：已阻止请求</string>
+    <string name="notification_auth_signer_title">自动化应用已变更</string>
+    <string name="notification_auth_signer_message">发送 Intent 的应用签名与之前不同。如果信任该应用，请在“查看 Intent”中重新生成 Token。</string>
 </resources>

@@ -218,7 +218,7 @@ object Backup {
     }
 
     @Suppress("DEPRECATION")
-    private fun signers(pi: PackageInfo): List<String> {
+    internal fun signers(pi: PackageInfo): List<String> {
         val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.signingInfo?.apkContentsSigners else pi.signatures
         return signatures.orEmpty().map { signature ->
             MessageDigest.getInstance("SHA-256").digest(signature.toByteArray()).joinToString("") { "%02x".format(it) }

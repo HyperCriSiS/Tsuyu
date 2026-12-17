@@ -507,4 +507,6 @@
     <string name="settings_block_requests">Nowe žadanja blokować</string>
     <string name="settings_block_requests_summary">Nałožki bjez přistupa so bjez prašenja wotpokazuja. Nałožki, kotrež hižo přistup maja, jón wobchowaja.</string>
     <string name="log_request_blocked">%1$s: žadanje zablokowane</string>
+    <string name="notification_auth_signer_title">Nałožk za awtomatizaciju je so změnił</string>
+    <string name="notification_auth_signer_message">Nałožk, kotryž je Intent pósłał, je hinak podpisany hač prjedy. Jeli jemu dowěrjeće, wutworće Token znowa pod „Intenty pokazać“.</string>
 </resources>

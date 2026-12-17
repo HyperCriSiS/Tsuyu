@@ -506,4 +506,6 @@
     <string name="settings_block_requests">Bloquear novas solicitações</string>
     <string name="settings_block_requests_summary">Apps sem acesso são negados sem perguntar. Apps que já têm acesso continuam com ele.</string>
     <string name="log_request_blocked">%1$s: solicitação bloqueada</string>
+    <string name="notification_auth_signer_title">O app de automação mudou</string>
+    <string name="notification_auth_signer_message">O app que enviou a intent tem outra assinatura. Se você confia nele, gere o token novamente em “Ver intents”.</string>
 </resources>

@@ -505,4 +505,6 @@
     <string name="settings_block_requests">ახალი მოთხოვნების დაბლოკვა</string>
     <string name="settings_block_requests_summary">წვდომის არმქონე აპები უარყოფილია შეკითხვის გარეშე. აპები, რომლებსაც უკვე აქვთ წვდომა, ინარჩუნებენ მას.</string>
     <string name="log_request_blocked">%1$s: მოთხოვნა დაბლოკილია</string>
+    <string name="notification_auth_signer_title">ავტომატიზაციის აპი შეიცვალა</string>
+    <string name="notification_auth_signer_message">აპი, რომელმაც Intent გამოგზავნა, ადრინდელისგან განსხვავებულად არის ხელმოწერილი. თუ ენდობით, ხელახლა შექმენით Token აქ: „Intent-ების ჩვენება“.</string>
 </resources>

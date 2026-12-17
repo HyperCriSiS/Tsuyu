@@ -505,4 +505,6 @@
     <string name="settings_block_requests">Блокирај нови барања</string>
     <string name="settings_block_requests_summary">Апликациите без пристап се одбиваат без прашање. Апликациите што веќе имаат пристап го задржуваат.</string>
     <string name="log_request_blocked">%1$s: барањето е блокирано</string>
+    <string name="notification_auth_signer_title">Апликацијата за автоматизација е променета</string>
+    <string name="notification_auth_signer_message">Апликацијата што го испрати intent-от е потпишана поинаку од претходно. Ако ѝ верувате, создадете нов token под „Прикажи intents“.</string>
 </resources>
