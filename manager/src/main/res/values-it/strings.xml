@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Connessione</string>
     <string name="settings_category_access">Accesso e privacy</string>
     <string name="settings_start_on_boot">Avvia all\'accensione</string>
+    <string name="start_on_boot_offer">Avviare automaticamente al riavvio del dispositivo?</string>
     <string name="settings_start_on_boot_summary">Richiede Android 11 o successivo, oppure root</string>
     <string name="settings_start_on_boot_bug">A causa di un bug in Android 11 e 12, il debug wireless dimentica le reti che hai consentito.\n\nDopo ogni riavvio, tocca \"Consenti\" quando Android chiede se consentire il debug su questa rete.</string>
     <string name="settings_use_system_color">Usa i colori di sistema</string>

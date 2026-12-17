@@ -168,6 +168,13 @@ public class ShizukuSettings {
         return true;
     }
 
+    // Once ever, after a start, while start on boot is off: offer to turn it on.
+    public static boolean takeStartOnBootOffer(Context context) {
+        if (getStartOnBoot(context) || getPreferences().getBoolean("start_on_boot_offered", false)) return false;
+        getPreferences().edit().putBoolean("start_on_boot_offered", true).apply();
+        return true;
+    }
+
     public static boolean getAppsSearch() {
         return getPreferences().getBoolean(Keys.KEY_APPS_SEARCH, false);
     }

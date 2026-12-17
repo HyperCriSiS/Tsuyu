@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Ligação</string>
     <string name="settings_category_access">Acesso e privacidade</string>
     <string name="settings_start_on_boot">Iniciar com o dispositivo</string>
+    <string name="start_on_boot_offer">Iniciar automaticamente quando o dispositivo for reiniciado?</string>
     <string name="settings_start_on_boot_summary">Requer Android 11 ou mais recente, ou root</string>
     <string name="settings_start_on_boot_bug">Por causa de um erro no Android 11 e 12, a depuração sem fios esquece as redes permitidas.\n\nApós cada reinício, toque em “Permitir” quando o Android perguntar se deseja permitir a depuração nesta rede.</string>
     <string name="settings_use_system_color">Usar cores do sistema</string>

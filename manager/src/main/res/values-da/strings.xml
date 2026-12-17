@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Forbindelse</string>
     <string name="settings_category_access">Adgang og privatliv</string>
     <string name="settings_start_on_boot">Start ved opstart</string>
+    <string name="start_on_boot_offer">Start automatisk, når enheden genstarter?</string>
     <string name="settings_start_on_boot_summary">Kræver Android 11 eller nyere, eller root</string>
     <string name="settings_start_on_boot_bug">På grund af en fejl i Android 11 og 12 glemmer trådløs fejlretning, hvilke netværk du har tilladt.\n\nEfter hver genstart skal du trykke på “Tillad”, når Android spørger, om fejlretning skal tillades på dette netværk.</string>
     <string name="settings_use_system_color">Brug systemfarver</string>

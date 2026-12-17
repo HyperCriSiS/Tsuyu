@@ -125,6 +125,7 @@
     <string name="settings_category_connection">K\'amab\'ey</string>
     <string name="settings_category_access">Okem chuqa\' ichinanem</string>
     <string name="settings_start_on_boot">Tikirisaj toq nikirisäx ri samajib\'äl</string>
+    <string name="start_on_boot_offer">¿Titikirisäx pa ruyonil toq nitikirisäx chik ri okisaxel?</string>
     <string name="settings_start_on_boot_summary">Nrajo\' Android 11 o k\'ak\'a\' chik, o root</string>
     <string name="settings_start_on_boot_bug">Rma jun sachoj pa Android 11 y 12, ri depuración inalámbrica nikiyäl ri ch\'akulaj chi xaya\' b\'ey.\n\nChi rij kijujun mul nikirisäx ri samajib\'äl, tapitzij «Permitir» toq Android nitz\'onoj we nixya\' b\'ey ri depuración pa re ch\'akulaj re\'.</string>
     <string name="settings_use_system_color">Tawokisaj ri b\'onil del sistema</string>

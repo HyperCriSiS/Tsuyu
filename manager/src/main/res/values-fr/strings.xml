@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Connexion</string>
     <string name="settings_category_access">Accès et confidentialité</string>
     <string name="settings_start_on_boot">Démarrer au lancement de l\'appareil</string>
+    <string name="start_on_boot_offer">Démarrer automatiquement au redémarrage de l\'appareil ?</string>
     <string name="settings_start_on_boot_summary">Nécessite Android 11 ou version ultérieure, ou root</string>
     <string name="settings_start_on_boot_bug">À cause d\'un bug dans Android 11 et 12, le débogage sans fil oublie les réseaux que vous avez autorisés.\n\nAprès chaque redémarrage, appuyez sur « Autoriser » quand Android demande s\'il faut autoriser le débogage sur ce réseau.</string>
     <string name="settings_use_system_color">Utiliser les couleurs du système</string>

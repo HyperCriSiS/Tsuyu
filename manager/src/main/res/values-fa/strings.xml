@@ -125,6 +125,7 @@
     <string name="settings_category_connection">اتصال</string>
     <string name="settings_category_access">دسترسی و حریم خصوصی</string>
     <string name="settings_start_on_boot">شروع هنگام راه‌اندازی</string>
+    <string name="start_on_boot_offer">هنگام راه‌اندازی مجدد دستگاه به‌طور خودکار شروع شود؟</string>
     <string name="settings_start_on_boot_summary">به Android 11 یا جدیدتر یا root نیاز دارد</string>
     <string name="settings_start_on_boot_bug">به دلیل یک اشکال در Android 11 و 12، اشکال‌زدایی بی‌سیم شبکه‌هایی را که مجاز کرده‌اید فراموش می‌کند.\n\nپس از هر راه‌اندازی مجدد، وقتی Android می‌پرسد اشکال‌زدایی در این شبکه مجاز باشد، روی «اجازه دادن» ضربه بزنید.</string>
     <string name="settings_use_system_color">استفاده از رنگ‌های سیستم</string>

@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Bağlantı</string>
     <string name="settings_category_access">Giriş və məxfilik</string>
     <string name="settings_start_on_boot">Yükləmə zamanı başlat</string>
+    <string name="start_on_boot_offer">Cihaz yenidən başladıqda avtomatik başladılsın?</string>
     <string name="settings_start_on_boot_summary">Android 11 və ya daha yeni versiya, yaxud root tələb edir</string>
     <string name="settings_start_on_boot_bug">Android 11 və 12-dəki xəta səbəbindən simsiz sazlama icazə verdiyiniz şəbəkələri xatırlamır.\n\nHər yenidən yükləmədən sonra Android bu şəbəkədə sazlamaya icazə verib-verməməyi soruşanda \"İcazə ver\" seçiminə toxunun.</string>
     <string name="settings_use_system_color">Sistem rənglərindən istifadə et</string>

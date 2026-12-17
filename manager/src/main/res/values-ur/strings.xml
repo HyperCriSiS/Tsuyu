@@ -125,6 +125,7 @@
     <string name="settings_category_connection">کنکشن</string>
     <string name="settings_category_access">رسائی اور رازداری</string>
     <string name="settings_start_on_boot">بوٹ پر شروع کریں</string>
+    <string name="start_on_boot_offer">آلہ دوبارہ شروع ہونے پر خودکار طور پر شروع کریں؟</string>
     <string name="settings_start_on_boot_summary">Android 11 یا نیا ورژن، یا root درکار ہے</string>
     <string name="settings_start_on_boot_bug">Android 11 اور 12 میں ایک خرابی کی وجہ سے وائرلیس ڈیبگنگ بھول جاتی ہے کہ آپ نے کن نیٹ ورکس کی اجازت دی تھی۔\n\nہر ری بوٹ کے بعد جب Android پوچھے کہ اس نیٹ ورک پر ڈیبگنگ کی اجازت دینی ہے یا نہیں تو “اجازت دیں” پر ٹیپ کریں۔</string>
     <string name="settings_use_system_color">سسٹم کے رنگ استعمال کریں</string>

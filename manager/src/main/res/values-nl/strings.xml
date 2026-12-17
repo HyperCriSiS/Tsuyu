@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Verbinding</string>
     <string name="settings_category_access">Toegang en privacy</string>
     <string name="settings_start_on_boot">Starten bij opstarten</string>
+    <string name="start_on_boot_offer">Automatisch starten wanneer het apparaat opnieuw opstart?</string>
     <string name="settings_start_on_boot_summary">Vereist Android 11 of nieuwer, of root</string>
     <string name="settings_start_on_boot_bug">Door een bug in Android 11 en 12 vergeet draadloze foutopsporing welke netwerken je hebt toegestaan.\n\nTik na elke herstart op \"Toestaan\" als Android vraagt of foutopsporing op dit netwerk is toegestaan.</string>
     <string name="settings_use_system_color">Systeemkleuren gebruiken</string>

@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Anslutning</string>
     <string name="settings_category_access">Åtkomst och integritet</string>
     <string name="settings_start_on_boot">Starta vid uppstart</string>
+    <string name="start_on_boot_offer">Starta automatiskt när enheten startas om?</string>
     <string name="settings_start_on_boot_summary">Kräver Android 11 eller senare, eller root</string>
     <string name="settings_start_on_boot_bug">På grund av ett fel i Android 11 och 12 glömmer trådlös felsökning vilka nätverk du har tillåtit.\n\nEfter varje omstart trycker du på ”Tillåt” när Android frågar om felsökning ska tillåtas i det här nätverket.</string>
     <string name="settings_use_system_color">Använd systemfärger</string>

@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Yhteys</string>
     <string name="settings_category_access">Käyttöoikeudet ja yksityisyys</string>
     <string name="settings_start_on_boot">Käynnistä laitteen käynnistyessä</string>
+    <string name="start_on_boot_offer">Käynnistetäänkö automaattisesti, kun laite käynnistyy uudelleen?</string>
     <string name="settings_start_on_boot_summary">Vaatii Android 11:n tai uudemman tai rootin</string>
     <string name="settings_start_on_boot_bug">Android 11:n ja 12:n virheen vuoksi langaton vianetsintä unohtaa sallimasi verkot.\n\nNapauta jokaisen uudelleenkäynnistyksen jälkeen \"Salli\", kun Android kysyy, sallitaanko vianetsintä tässä verkossa.</string>
     <string name="settings_use_system_color">Käytä järjestelmän värejä</string>

@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Pripojenie</string>
     <string name="settings_category_access">Prístup a súkromie</string>
     <string name="settings_start_on_boot">Spustiť pri štarte zariadenia</string>
+    <string name="start_on_boot_offer">Spúšťať automaticky po reštarte zariadenia?</string>
     <string name="settings_start_on_boot_summary">Vyžaduje Android 11 alebo novší, alebo root</string>
     <string name="settings_start_on_boot_bug">Kvôli chybe v Androide 11 a 12 si bezdrôtové ladenie nepamätá povolené siete.\n\nPo každom reštarte ťuknite na „Povoliť“, keď sa Android opýta, či povoliť ladenie v tejto sieti.</string>
     <string name="settings_use_system_color">Používať farby systému</string>

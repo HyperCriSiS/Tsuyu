@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Tuqqna</string>
     <string name="settings_category_access">Anekcum d tbaḍnit</string>
     <string name="settings_start_on_boot">Bdu deg uselkem</string>
+    <string name="start_on_boot_offer">Ad yekker s wudem awurman mi ara yales ibenk asekker?</string>
     <string name="settings_start_on_boot_summary">Yesra Android 11 neɣ wayen i d-yeṭṭfen, neɣ root</string>
     <string name="settings_start_on_boot_bug">Ɣef ugur deg Android 11 d 12, asefsad war ttawil yettu izeṭṭa i tsirgeḍ.\n\nSeld yal aseddu, sit ɣef \"Sireg\" mi ara d-yeqqar Android ma ilaq ad yettusireg usefsad ɣef uzeṭṭa-a.</string>
     <string name="settings_use_system_color">Seqdec initen n unagraw</string>

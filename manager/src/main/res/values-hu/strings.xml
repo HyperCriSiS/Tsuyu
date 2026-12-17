@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Kapcsolat</string>
     <string name="settings_category_access">Hozzáférés és adatvédelem</string>
     <string name="settings_start_on_boot">Indítás rendszerindításkor</string>
+    <string name="start_on_boot_offer">Automatikus indítás az eszköz újraindulásakor?</string>
     <string name="settings_start_on_boot_summary">Android 11 vagy újabb, illetve root szükséges</string>
     <string name="settings_start_on_boot_bug">Az Android 11 és 12 egyik hibája miatt a vezeték nélküli hibakeresés elfelejti az engedélyezett hálózatokat.\n\nMinden újraindítás után koppintson az „Engedélyezés” gombra, amikor az Android megkérdezi, engedélyezi-e a hibakeresést ezen a hálózaton.</string>
     <string name="settings_use_system_color">Rendszerszínek használata</string>

@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Połączenie</string>
     <string name="settings_category_access">Dostęp i prywatność</string>
     <string name="settings_start_on_boot">Uruchamiaj przy starcie systemu</string>
+    <string name="start_on_boot_offer">Uruchamiać automatycznie po ponownym uruchomieniu urządzenia?</string>
     <string name="settings_start_on_boot_summary">Wymaga Androida 11 lub nowszego albo roota</string>
     <string name="settings_start_on_boot_bug">Z powodu błędu w Androidzie 11 i 12 debugowanie bezprzewodowe zapomina dozwolone sieci.\n\nPo każdym ponownym uruchomieniu dotknij „Zezwalaj”, gdy Android zapyta, czy zezwolić na debugowanie w tej sieci.</string>
     <string name="settings_use_system_color">Używaj kolorów systemu</string>

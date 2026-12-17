@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Ceangal</string>
     <string name="settings_category_access">Rochtain agus príobháideachas</string>
     <string name="settings_start_on_boot">Tosaigh ag an tosú</string>
+    <string name="start_on_boot_offer">Tosú go huathoibríoch nuair a atosaíonn an gléas?</string>
     <string name="settings_start_on_boot_summary">Teastaíonn Android 11 nó níos nuaí, nó root</string>
     <string name="settings_start_on_boot_bug">Mar gheall ar fhabht in Android 11 agus 12, déanann dífhabhtú gan sreang dearmad ar na líonraí a cheadaigh tú.\n\nTar éis gach atosaithe, tapáil “Lig” nuair a fhiafraíonn Android an ligfear dífhabhtú ar an líonra seo.</string>
     <string name="settings_use_system_color">Úsáid dathanna an chórais</string>

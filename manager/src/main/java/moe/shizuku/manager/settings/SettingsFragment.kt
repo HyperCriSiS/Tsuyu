@@ -587,6 +587,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
     // Background search needs "Check for updates" to be on.
     // The reminder is for devices without start on boot. The stored value stays, the receiver follows both.
+    /** The same as turning on the switch, with the battery prompt and the local network request. */
+    fun turnOnStartOnBoot() {
+        if (startOnBootPreference.isEnabled) startOnBootPreference.callChangeListener(true)
+    }
+
     private fun syncBootReminder() {
         val context = requireContext()
         val startOnBoot = ShizukuSettings.getStartOnBoot(context)

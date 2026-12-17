@@ -125,6 +125,7 @@
     <string name="settings_category_connection">חיבור</string>
     <string name="settings_category_access">גישה ופרטיות</string>
     <string name="settings_start_on_boot">הפעלה באתחול</string>
+    <string name="start_on_boot_offer">להפעיל אוטומטית כשהמכשיר מופעל מחדש?</string>
     <string name="settings_start_on_boot_summary">דורש Android 11 ומעלה, או root</string>
     <string name="settings_start_on_boot_bug">בגלל באג ב-Android 11 ו-12, ניפוי באגים אלחוטי שוכח אילו רשתות אישרת.\n\nאחרי כל הפעלה מחדש, יש להקיש \"אפשר\" כש-Android שואלת אם לאפשר ניפוי באגים ברשת הזו.</string>
     <string name="settings_use_system_color">שימוש בצבעי המערכת</string>

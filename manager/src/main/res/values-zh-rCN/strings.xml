@@ -125,6 +125,7 @@
     <string name="settings_category_connection">连接</string>
     <string name="settings_category_access">访问与隐私</string>
     <string name="settings_start_on_boot">开机启动</string>
+    <string name="start_on_boot_offer">设备重启后自动启动吗？</string>
     <string name="settings_start_on_boot_summary">需要 Android 11 或更高版本，或 root</string>
     <string name="settings_start_on_boot_bug">由于 Android 11 和 12 的一个错误，无线调试会忘记你允许过的网络。\n\n每次重启后，当 Android 询问是否允许在此网络上调试时，请点按“允许”。</string>
     <string name="settings_use_system_color">使用系统颜色</string>

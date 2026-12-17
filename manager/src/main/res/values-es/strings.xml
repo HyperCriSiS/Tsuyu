@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Conexión</string>
     <string name="settings_category_access">Acceso y privacidad</string>
     <string name="settings_start_on_boot">Iniciar al arrancar</string>
+    <string name="start_on_boot_offer">¿Iniciar automáticamente cuando se reinicie el dispositivo?</string>
     <string name="settings_start_on_boot_summary">Requiere Android 11 o posterior, o root</string>
     <string name="settings_start_on_boot_bug">Por un error de Android 11 y 12, la depuración inalámbrica olvida las redes que has permitido.\n\nTras cada reinicio, toca \"Permitir\" cuando Android pregunte si se permite la depuración en esta red.</string>
     <string name="settings_use_system_color">Usar los colores del sistema</string>

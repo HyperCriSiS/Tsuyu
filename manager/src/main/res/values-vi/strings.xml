@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Kết nối</string>
     <string name="settings_category_access">Quyền truy cập và quyền riêng tư</string>
     <string name="settings_start_on_boot">Khởi động cùng thiết bị</string>
+    <string name="start_on_boot_offer">Tự động khởi động khi thiết bị khởi động lại?</string>
     <string name="settings_start_on_boot_summary">Yêu cầu Android 11 trở lên hoặc root</string>
     <string name="settings_start_on_boot_bug">Do lỗi trong Android 11 và 12, tính năng gỡ lỗi không dây không nhớ các mạng bạn đã cho phép.\n\nSau mỗi lần khởi động lại, hãy nhấn “Cho phép” khi Android hỏi có cho phép gỡ lỗi trên mạng này hay không.</string>
     <string name="settings_use_system_color">Dùng màu hệ thống</string>

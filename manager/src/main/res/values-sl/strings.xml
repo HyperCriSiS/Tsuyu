@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Povezava</string>
     <string name="settings_category_access">Dostop in zasebnost</string>
     <string name="settings_start_on_boot">Zaženi ob zagonu naprave</string>
+    <string name="start_on_boot_offer">Samodejno zaženi ob vnovičnem zagonu naprave?</string>
     <string name="settings_start_on_boot_summary">Zahteva Android 11 ali novejši ali root</string>
     <string name="settings_start_on_boot_bug">Zaradi napake v Androidu 11 in 12 si brezžično odpravljanje napak ne zapomni dovoljenih omrežij.\n\nPo vsakem vnovičnem zagonu tapnite »Dovoli«, ko Android vpraša, ali dovoliti odpravljanje napak v tem omrežju.</string>
     <string name="settings_use_system_color">Uporabi sistemske barve</string>

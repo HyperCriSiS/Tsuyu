@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Tilkobling</string>
     <string name="settings_category_access">Tilgang og personvern</string>
     <string name="settings_start_on_boot">Start ved oppstart</string>
+    <string name="start_on_boot_offer">Starte automatisk når enheten starter på nytt?</string>
     <string name="settings_start_on_boot_summary">Krever Android 11 eller nyere, eller root</string>
     <string name="settings_start_on_boot_bug">På grunn av en feil i Android 11 og 12 glemmer trådløs feilsøking hvilke nettverk du har tillatt.\n\nEtter hver omstart trykker du «Tillat» når Android spør om feilsøking skal tillates på dette nettverket.</string>
     <string name="settings_use_system_color">Bruk systemfarger</string>

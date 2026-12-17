@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Conexón</string>
     <string name="settings_category_access">Accesu y privacidá</string>
     <string name="settings_start_on_boot">Aniciar al arrancar</string>
+    <string name="start_on_boot_offer">¿Aniciar automáticamente cuando se reanicie\'l preséu?</string>
     <string name="settings_start_on_boot_summary">Requier Android 11 o postreru, o root</string>
     <string name="settings_start_on_boot_bug">Por un fallu d\'Android 11 y 12, la depuración inalámbrica escaez qué redes permitisti.\n\nTres cada reaniciu, toca \"Permitir\" cuando Android pregunte si se permite la depuración nesta rede.</string>
     <string name="settings_use_system_color">Usar los colores del sistema</string>

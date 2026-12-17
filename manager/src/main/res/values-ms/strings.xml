@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Sambungan</string>
     <string name="settings_category_access">Akses dan privasi</string>
     <string name="settings_start_on_boot">Mula semasa but</string>
+    <string name="start_on_boot_offer">Mula secara automatik apabila peranti dimulakan semula?</string>
     <string name="settings_start_on_boot_summary">Memerlukan Android 11 atau lebih baharu, atau root</string>
     <string name="settings_start_on_boot_bug">Disebabkan pepijat dalam Android 11 dan 12, Penyahpepijatan wayarles terlupa rangkaian yang anda benarkan.\n\nSelepas setiap mula semula, ketik \"Benarkan\" apabila Android bertanya sama ada untuk membenarkan penyahpepijatan pada rangkaian ini.</string>
     <string name="settings_use_system_color">Guna warna sistem</string>

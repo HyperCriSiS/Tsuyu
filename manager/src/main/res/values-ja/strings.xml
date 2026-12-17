@@ -125,6 +125,7 @@
     <string name="settings_category_connection">接続</string>
     <string name="settings_category_access">アクセスとプライバシー</string>
     <string name="settings_start_on_boot">起動時に開始</string>
+    <string name="start_on_boot_offer">デバイスの再起動時に自動的に開始しますか?</string>
     <string name="settings_start_on_boot_summary">Android 11 以降、または root が必要です</string>
     <string name="settings_start_on_boot_bug">Android 11 と 12 の不具合により、ワイヤレス デバッグは許可したネットワークを記憶しません。\n\n再起動のたびに、このネットワークでのデバッグを許可するか Android から確認されたら、「許可」をタップしてください。</string>
     <string name="settings_use_system_color">システムの色を使用</string>

@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Veza</string>
     <string name="settings_category_access">Pristup i privatnost</string>
     <string name="settings_start_on_boot">Pokreni pri podizanju sistema</string>
+    <string name="start_on_boot_offer">Automatski pokrenuti kad se uređaj ponovo pokrene?</string>
     <string name="settings_start_on_boot_summary">Zahtijeva Android 11 ili noviji, ili root</string>
     <string name="settings_start_on_boot_bug">Zbog greške u Androidu 11 i 12 bežično otklanjanje grešaka zaboravlja koje ste mreže dozvolili.\n\nNakon svakog ponovnog pokretanja dodirnite „Dozvoli“ kad Android pita želite li dozvoliti otklanjanje grešaka na ovoj mreži.</string>
     <string name="settings_use_system_color">Koristi boje sistema</string>

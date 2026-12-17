@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Σύνδεση</string>
     <string name="settings_category_access">Πρόσβαση και απόρρητο</string>
     <string name="settings_start_on_boot">Έναρξη κατά την εκκίνηση</string>
+    <string name="start_on_boot_offer">Αυτόματη εκκίνηση κατά την επανεκκίνηση της συσκευής;</string>
     <string name="settings_start_on_boot_summary">Απαιτεί Android 11 ή νεότερο, ή root</string>
     <string name="settings_start_on_boot_bug">Λόγω ενός σφάλματος στο Android 11 και 12, ο ασύρματος εντοπισμός σφαλμάτων ξεχνά ποια δίκτυα έχετε επιτρέψει.\n\nΜετά από κάθε επανεκκίνηση, πατήστε «Να επιτρέπεται» όταν το Android ρωτά αν να επιτρέπεται ο εντοπισμός σφαλμάτων σε αυτό το δίκτυο.</string>
     <string name="settings_use_system_color">Χρήση χρωμάτων συστήματος</string>

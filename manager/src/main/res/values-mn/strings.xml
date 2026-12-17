@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Холболт</string>
     <string name="settings_category_access">Хандалт ба нууцлал</string>
     <string name="settings_start_on_boot">Асахад эхлүүлэх</string>
+    <string name="start_on_boot_offer">Төхөөрөмж дахин асахад автоматаар эхлүүлэх үү?</string>
     <string name="settings_start_on_boot_summary">Android 11 болон түүнээс дээш хувилбар, эсвэл root шаардлагатай</string>
     <string name="settings_start_on_boot_bug">Android 11 болон 12-ын алдаанаас болж утасгүй дебаг таны зөвшөөрсөн сүлжээнүүдийг мартдаг.\n\nДахин асаах бүрд Android энэ сүлжээнд дебаг зөвшөөрөх эсэхийг асуухад \"Зөвшөөрөх\"-ийг товшино уу.</string>
     <string name="settings_use_system_color">Системийн өнгө ашиглах</string>

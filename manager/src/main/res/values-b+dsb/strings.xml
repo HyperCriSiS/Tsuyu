@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Zwisk</string>
     <string name="settings_category_access">Pśistup a priwatnosć</string>
     <string name="settings_start_on_boot">Pśi startowanju systema zachopiś</string>
+    <string name="start_on_boot_offer">Awtomatiski startowaś, gaž se rěd znowego startujo?</string>
     <string name="settings_start_on_boot_summary">Wužaduju Android 11 abo nowšy, abo root</string>
     <string name="settings_start_on_boot_bug">Dla zmólki w Android 11 a 12 bźezdrotowe debugowanje zabywa, kótare seśi sćo dowólił.\n\nPó kuždem znowazachopjeńku tyknjśo na „Dowóliś“, gaž se Android pšašujo, lěc ma se debugowanje na toś tej seśi dowóliś.</string>
     <string name="settings_use_system_color">Systemowe barwy wužywaś</string>

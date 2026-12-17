@@ -125,6 +125,7 @@
     <string name="settings_category_connection">Подключение</string>
     <string name="settings_category_access">Доступ и конфиденциальность</string>
     <string name="settings_start_on_boot">Запуск при загрузке</string>
+    <string name="start_on_boot_offer">Запускать автоматически после перезагрузки устройства?</string>
     <string name="settings_start_on_boot_summary">Нужен Android 11 или новее либо root</string>
     <string name="settings_start_on_boot_bug">Из-за ошибки в Android 11 и 12 отладка по Wi-Fi забывает разрешённые сети.\n\nПосле каждой перезагрузки нажимайте «Разрешить», когда Android спросит, разрешить ли отладку в этой сети.</string>
     <string name="settings_use_system_color">Системные цвета</string>

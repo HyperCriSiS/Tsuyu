@@ -6,6 +6,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.Manifest
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
@@ -101,6 +102,20 @@ abstract class HomeActivity : AppBarActivity() {
             .show()
     }
 
+    // Once, after the first start this screen sees, unless the device can't start Tsuyu on boot. A root start
+    // stands in for the root check of the settings, which may block.
+    private fun offerStartOnBoot() {
+        val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() ||
+            ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT
+        if (!ShizukuStateMachine.isRunning() || isFinishing || !supported || !ShizukuSettings.takeStartOnBootOffer(this)) return
+        SnackbarHelper.show(this, binding.root, getString(R.string.start_on_boot_offer), duration = 10_000,
+            actionText = getString(R.string.enable)) {
+            binding.bottomNav.selectedItemId = R.id.tab_settings
+            supportFragmentManager.executePendingTransactions()
+            (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.turnOnStartOnBoot()
+        }
+    }
+
     private val appsModel: AppsViewModel by viewModels()
     private val adapter by unsafeLazy {
         HomeAdapter(homeModel, appsModel, lifecycleScope) {
@@ -115,7 +130,10 @@ abstract class HomeActivity : AppBarActivity() {
         if (ShizukuStateMachine.isRunning()) {
             checkServerStatus()
             appsModel.load()
-            runOnUiThread { offerRestore() }
+            runOnUiThread {
+                offerRestore()
+                offerStartOnBoot()
+            }
         } else if (ShizukuStateMachine.isDead()) {
             checkServerStatus()
         }
