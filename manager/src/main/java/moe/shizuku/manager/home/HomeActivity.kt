@@ -85,8 +85,12 @@ abstract class HomeActivity : AppBarActivity() {
 
     private val appsModel: AppsViewModel by viewModels()
     private val adapter by unsafeLazy {
-        HomeAdapter(homeModel, appsModel, lifecycleScope)
+        HomeAdapter(homeModel, appsModel, lifecycleScope) {
+            if (it?.label != bulkAction?.label) invalidateOptionsMenu()
+            bulkAction = it
+        }
     }
+    private var bulkAction: BulkAction? = null
     private lateinit var binding: HomeActivityBinding
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
@@ -206,6 +210,7 @@ abstract class HomeActivity : AppBarActivity() {
             supportFragmentManager.beginTransaction().add(R.id.settings_container, SettingsFragment()).commit()
         }
 
+        invalidateOptionsMenu()
         if (id == R.id.tab_status) supportActionBar?.setLogo(R.drawable.ic_toolbar_logo) else supportActionBar?.setLogo(null)
         title = if (id == R.id.tab_status) getString(R.string.app_name) else binding.bottomNav.menu.findItem(id).title
     }
@@ -283,8 +288,22 @@ abstract class HomeActivity : AppBarActivity() {
         return true
     }
 
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        // The settings tab keeps the cards of the status tab in the background.
+        val action = bulkAction?.takeIf { binding.bottomNav.selectedItemId == R.id.tab_status }
+        menu.findItem(R.id.action_bulk).apply {
+            isVisible = action != null
+            action?.let { title = it.label }
+        }
+        return super.onPrepareOptionsMenu(menu)
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
+            R.id.action_bulk -> {
+                bulkAction?.run?.invoke()
+                true
+            }
             R.id.action_about -> {
                 val binding = AboutDialogBinding.inflate(LayoutInflater.from(this), null, false)
                 binding.sourceCode.movementMethod = LinkMovementMethod.getInstance()

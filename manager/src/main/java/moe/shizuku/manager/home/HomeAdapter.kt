@@ -14,11 +14,12 @@ class HomeAdapter(
     private val homeModel: HomeViewModel,
     private val appsModel: AppsViewModel,
     scope: CoroutineScope,
+    private val onBulkAction: (BulkAction?) -> Unit,
 ) : IdBasedRecyclerViewAdapter(ArrayList()) {
 
     private val statusCreator = ServerStatusViewHolder.creator(scope)
     private val otherWaysCreator = OtherWaysViewHolder.creator(scope)
-    private val appsCreator = HomeAppsViewHolder.creator { appsModel.load(true) }
+    private val appsCreator = HomeAppsViewHolder.creator({ appsModel.load(true) }, onBulkAction)
 
     var page = R.id.tab_status
         set(value) {
@@ -54,6 +55,8 @@ class HomeAdapter(
         val running = status.isRunning
 
         clear()
+        // The apps card sets it again when it is bound.
+        onBulkAction(null)
         if (page == R.id.tab_log) {
             addItem(ActivityLogViewHolder.CREATOR, null, ID_BOOT_LOG)
         } else if (page == R.id.tab_tools) {
