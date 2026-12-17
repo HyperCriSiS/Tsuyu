@@ -17,6 +17,8 @@ import java.io.StringReader;
 import java.util.Arrays;
 import java.util.Collections;
 
+import rikka.shizuku.ShizukuApiConstants;
+
 public class ScopesTest {
 
     @Test
@@ -69,6 +71,19 @@ public class ScopesTest {
         assertEquals(SCOPE_BINDER, Scopes.ofUse(""));
         assertEquals(SCOPE_SHELL, Scopes.ofUse(ServerConstants.ACCESS_SHELL));
         assertEquals(SCOPE_USER_SERVICE, Scopes.ofUse(ServerConstants.ACCESS_USER_SERVICE));
+    }
+
+    @Test
+    public void settingASystemPropertyNeedsTheShellScope() {
+        String used = Scopes.usedName(ServerConstants.TRANSACTION_setSystemProperty);
+        assertEquals(ServerConstants.ACCESS_SHELL, used);
+        assertFalse(Scopes.allows(SCOPE_PACKAGES, Scopes.ofUse(used)));
+        assertTrue(Scopes.allows(SCOPE_SHELL, Scopes.ofUse(used)));
+        assertEquals(ServerConstants.ACCESS_SHELL, Scopes.usedName(ServerConstants.TRANSACTION_newProcess));
+        assertEquals(ServerConstants.ACCESS_USER_SERVICE, Scopes.usedName(ServerConstants.TRANSACTION_addUserService));
+        assertEquals("", Scopes.usedName(ShizukuApiConstants.BINDER_TRANSACTION_transact));
+        // Reading a property, for one.
+        assertNull(Scopes.usedName(ServerConstants.TRANSACTION_setSystemProperty - 1));
     }
 
     @Test

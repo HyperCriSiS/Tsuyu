@@ -49,6 +49,7 @@ public class ServerConstants {
     // Codes of IShizukuService.aidl, whose generated constants are not visible outside their package,
     // of the attachApplication of clients before API 13 and of the first rish call, see Service.
     static final int TRANSACTION_newProcess = IBinder.FIRST_CALL_TRANSACTION + 7;
+    static final int TRANSACTION_setSystemProperty = IBinder.FIRST_CALL_TRANSACTION + 10;
     static final int TRANSACTION_addUserService = IBinder.FIRST_CALL_TRANSACTION + 11;
     static final int TRANSACTION_attachApplication = IBinder.FIRST_CALL_TRANSACTION + 17;
     static final int TRANSACTION_attachApplicationLegacy = 14;

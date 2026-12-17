@@ -4,6 +4,7 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 
+import rikka.shizuku.ShizukuApiConstants;
 import rikka.shizuku.TsuyuConstants;
 
 /**
@@ -35,7 +36,28 @@ public final class Scopes {
         return after != null && ((before == null ? ALL : before) & ~after) != 0;
     }
 
-    /** The scope of what a transaction of the Shizuku API uses, as {@code ShizukuService.usedName} names it. */
+    /**
+     * What a transaction of an app uses: the shell, a user service or, as an empty name, a system service.
+     * Null if it uses nothing. Setting a system property is something the shell does. Reading one is not
+     * limited.
+     */
+    @Nullable
+    static String usedName(int code) {
+        switch (code) {
+            case ShizukuApiConstants.BINDER_TRANSACTION_transact:
+                return "";
+            case ServerConstants.TRANSACTION_newProcess:
+            case ServerConstants.TRANSACTION_rishCreateHost:
+            case ServerConstants.TRANSACTION_setSystemProperty:
+                return ServerConstants.ACCESS_SHELL;
+            case ServerConstants.TRANSACTION_addUserService:
+                return ServerConstants.ACCESS_USER_SERVICE;
+            default:
+                return null;
+        }
+    }
+
+    /** The scope of what a transaction of the Shizuku API uses, as {@link #usedName} names it. */
     static int ofUse(String used) {
         return ServerConstants.ACCESS_SHELL.equals(used) ? TsuyuConstants.SCOPE_SHELL
                 : ServerConstants.ACCESS_USER_SERVICE.equals(used) ? TsuyuConstants.SCOPE_USER_SERVICE

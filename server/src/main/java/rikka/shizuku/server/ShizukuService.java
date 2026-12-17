@@ -657,7 +657,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             return true;
         }
         boolean app = isApp(callingUid);
-        String used = app ? usedName(code) : null;
+        String used = app ? Scopes.usedName(code) : null;
         IBinder target = null;
         if (used != null) {
             boolean transact = code == ShizukuApiConstants.BINDER_TRANSACTION_transact;
@@ -900,25 +900,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     LOGGER.w(tr, "removeContentProviderExternal");
                 }
             }
-        }
-    }
-
-    /**
-     * What a transaction of an app uses: the shell, a user service or, as an empty name, a system service.
-     * Null if it uses nothing.
-     */
-    @Nullable
-    private static String usedName(int code) {
-        switch (code) {
-            case ShizukuApiConstants.BINDER_TRANSACTION_transact:
-                return "";
-            case ServerConstants.TRANSACTION_newProcess:
-            case ServerConstants.TRANSACTION_rishCreateHost:
-                return ServerConstants.ACCESS_SHELL;
-            case ServerConstants.TRANSACTION_addUserService:
-                return ServerConstants.ACCESS_USER_SERVICE;
-            default:
-                return null;
         }
     }
 
