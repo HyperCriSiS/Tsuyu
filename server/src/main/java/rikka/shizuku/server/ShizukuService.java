@@ -639,13 +639,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             }
             return true;
         }
-        boolean app = callingUid != OsUtils.getUid() && UserHandleCompat.getAppId(callingUid) != managerAppId;
+        boolean app = isApp(callingUid);
         String used = app ? usedName(code) : null;
         IBinder target = used != null && code == ShizukuApiConstants.BINDER_TRANSACTION_transact
                 && (usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0 ? peekTarget(data) : null;
         boolean res = super.onTransact(code, data, reply, flags);
         // Reached only if the call was allowed: a denied one throws.
-        long now = System.currentTimeMillis();
         if (used != null) {
             if (target != null) {
                 // transactRemote has asked the binder, which comes from the app, for its descriptor. As
@@ -658,22 +657,56 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 } catch (Throwable ignored) {
                 }
             }
-            int recorded = usageLog.record(callingUid, used, now);
-            usageLog.used(SystemClock.elapsedRealtime());
-            if ((recorded & UsageLog.STORE_DUE) != 0) {
-                configManager.markUsed(callingUid, now);
-            }
-            if ((recorded & UsageLog.BECAME_ACTIVE) != 0 && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
-                HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
-            }
+            recordUse(callingUid, used);
         } else if (app && (code == ServerConstants.TRANSACTION_attachApplication
-                || code == ServerConstants.TRANSACTION_attachApplicationLegacy)
-                && usageLog.storeDue(callingUid, now)) {
+                || code == ServerConstants.TRANSACTION_attachApplicationLegacy)) {
+            long now = System.currentTimeMillis();
             // An app that only talks to its user service or remote process never comes by here again.
             // Its processes still attach, which keeps its grant from looking unused.
-            configManager.markUsed(callingUid, now);
+            if (usageLog.storeDue(callingUid, now)) {
+                configManager.markUsed(callingUid, now);
+            }
         }
         return res;
+    }
+
+    /** Neither the manager nor the server itself. */
+    private boolean isApp(int uid) {
+        return uid != OsUtils.getUid() && UserHandleCompat.getAppId(uid) != managerAppId;
+    }
+
+    /** Notes in the usage log that an app used its access. */
+    private void recordUse(int uid, String used) {
+        long now = System.currentTimeMillis();
+        int recorded = usageLog.record(uid, used, now);
+        usageLog.used(SystemClock.elapsedRealtime());
+        if ((recorded & UsageLog.STORE_DUE) != 0) {
+            configManager.markUsed(uid, now);
+        }
+        if ((recorded & UsageLog.BECAME_ACTIVE) != 0 && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
+            HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
+        }
+    }
+
+    private final TsuyuService tsuyuService = new TsuyuService(this);
+
+    @Override
+    public IBinder getTsuyuService() {
+        enforceCallingPermission("getTsuyuService");
+        return tsuyuService;
+    }
+
+    /**
+     * The check of every call of the Tsuyu service: the caller must be allowed right now. What it used goes
+     * to the usage log.
+     */
+    void enforceTsuyu(String name) {
+        int callingUid = Binder.getCallingUid();
+        expireTimedGrant(callingUid);
+        enforceCallingPermission(name);
+        if (isApp(callingUid)) {
+            recordUse(callingUid, ServerConstants.ACCESS_TSUYU + name);
+        }
     }
 
     /** The grants that were revoked as unused and are not in the log of the manager yet. Worker thread only. */

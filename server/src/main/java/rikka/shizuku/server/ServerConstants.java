@@ -69,6 +69,8 @@ public class ServerConstants {
     /** Names in the access log that are no system service. */
     public static final String ACCESS_SHELL = "shell";
     public static final String ACCESS_USER_SERVICE = "user_service";
+    /** Before the name of a method of the Tsuyu service. */
+    public static final String ACCESS_TSUYU = "tsuyu:";
 
     /** From the manager of the main user, one-way: a long, the milliseconds without use after which the server stops itself, 0 for never. */
     public static final int BINDER_TRANSACTION_setIdleTimeout = 10010;
