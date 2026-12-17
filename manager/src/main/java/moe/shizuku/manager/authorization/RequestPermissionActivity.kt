@@ -6,12 +6,18 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.text.InputType
 import android.text.TextUtils
 import androidx.core.text.BidiFormatter
 import android.text.method.LinkMovementMethod
+import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import moe.shizuku.manager.app.AppAlertDialogBuilder
@@ -35,7 +41,12 @@ import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
 import rikka.shizuku.server.ServerConstants.REQUEST_PERMISSION_REPLY_CONFIG_ONLY
 import rikka.shizuku.server.ServerConstants.REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS
 
-private const val ONE_HOUR_MS = 60 * 60 * 1000L
+private const val MINUTE_MS = 60 * 1000L
+private const val ONE_HOUR_MS = 60 * MINUTE_MS
+private const val MAX_CUSTOM_MINUTES = 24 * 60
+
+/** The minutes typed for a custom grant, null if they are no number from 1 minute to 24 hours. */
+internal fun customGrantMinutes(text: String): Int? = text.trim().toIntOrNull()?.takeIf { it in 1..MAX_CUSTOM_MINUTES }
 private const val MAX_LABEL_LENGTH = 64
 private const val BIDI_CONTROLS = "\u061C\u200E\u200F\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2068\u2069"
 private val WHITESPACE = Regex("[\\s\\p{Z}]+")
@@ -146,6 +157,25 @@ class RequestPermissionActivity : AppActivity() {
             })
     }
 
+    /** Asks for the minutes of a custom grant. Nothing happens if the dialog is canceled or the input is no valid time. */
+    private fun askMinutes(onChosen: (Int) -> Unit) {
+        val pad = (24 * resources.displayMetrics.density).toInt()
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            setText("30")
+        }
+        val minutes = AppAlertDialogBuilder(this)
+            .setTitle(R.string.grant_dialog_custom_title)
+            .setView(FrameLayout(this).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
+            .setPositiveButton(android.R.string.ok) { _, _ -> customGrantMinutes(input.text.toString())?.let(onChosen) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            minutes.window?.setHideOverlayWindows(true)
+        }
+        minutes.show()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -212,6 +242,20 @@ class RequestPermissionActivity : AppActivity() {
                 }
             }
             // The log names the kind of a limited grant with the text of its button.
+            buttonFiveMinutes.setOnClickListener {
+                confirmWithScreenLock(label) {
+                    answer(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonFiveMinutes.text})", allowed = true, onetime = true, expiresIn = 5 * MINUTE_MS)
+                }
+            }
+            buttonCustom.setOnClickListener {
+                askMinutes { minutes ->
+                    val time = MeasureFormat.getInstance(resources.configuration.locales[0], MeasureFormat.FormatWidth.SHORT)
+                        .format(Measure(minutes, MeasureUnit.MINUTE))
+                    confirmWithScreenLock(label) {
+                        answer(ActivityLog.Event.REQUEST_ALLOWED, "$label ($time)", allowed = true, onetime = true, expiresIn = minutes * MINUTE_MS)
+                    }
+                }
+            }
             buttonOneHour.setOnClickListener {
                 confirmWithScreenLock(label) {
                     answer(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneHour.text})", allowed = true, onetime = true, expiresIn = ONE_HOUR_MS)

@@ -162,6 +162,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         BinderSender.register(this);
 
+        // For the timed grants the last server left.
+        mainHandler.post(timedGrantsCheck);
         mainHandler.post(() -> {
             sendBinderToClient();
             sendBinderToManager();

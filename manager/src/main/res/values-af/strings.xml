@@ -257,6 +257,9 @@
     <string name="permission_description">Laat die program toe om Tsuyu te gebruik.</string>
     <string name="permission_warning_template"><![CDATA[Laat <b>%1$s</b> toe om %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Laat altyd toe</string>
+    <string name="grant_dialog_button_allow_five_minutes">Laat vir 5 minute toe</string>
+    <string name="grant_dialog_button_allow_custom">Laat vir eie tyd toe</string>
+    <string name="grant_dialog_custom_title">Tyd in minute</string>
     <string name="grant_dialog_button_allow_one_hour">Laat vir 1 uur toe</string>
     <string name="grant_dialog_button_allow_one_time">Net hierdie keer</string>
     <string name="grant_dialog_button_deny">"Weier"</string>

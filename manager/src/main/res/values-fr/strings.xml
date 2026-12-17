@@ -257,6 +257,9 @@
     <string name="permission_description">Autorise l\'application à utiliser Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Autoriser <b>%1$s</b> à %2$s ?]]></string>
     <string name="grant_dialog_button_allow_always">Toujours autoriser</string>
+    <string name="grant_dialog_button_allow_five_minutes">Autoriser pendant 5 minutes</string>
+    <string name="grant_dialog_button_allow_custom">Autoriser pendant une durée personnalisée</string>
+    <string name="grant_dialog_custom_title">Durée en minutes</string>
     <string name="grant_dialog_button_allow_one_hour">Autoriser pendant 1 heure</string>
     <string name="grant_dialog_button_allow_one_time">Uniquement cette fois-ci</string>
     <string name="grant_dialog_button_deny">"Refuser"</string>

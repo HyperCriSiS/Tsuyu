@@ -257,6 +257,9 @@
     <string name="permission_description">Дозволяє застосунку використовувати Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Дозволити <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Дозволити завжди</string>
+    <string name="grant_dialog_button_allow_five_minutes">Дозволити на 5 хвилин</string>
+    <string name="grant_dialog_button_allow_custom">Дозволити на власний час</string>
+    <string name="grant_dialog_custom_title">Час у хвилинах</string>
     <string name="grant_dialog_button_allow_one_hour">Дозволити на 1 годину</string>
     <string name="grant_dialog_button_allow_one_time">Лише цього разу</string>
     <string name="grant_dialog_button_deny">"Заборонити"</string>

@@ -257,6 +257,9 @@
     <string name="permission_description">ایپ کو Tsuyu استعمال کرنے کی اجازت دیں۔</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> کو %2$s کی اجازت دیں؟]]></string>
     <string name="grant_dialog_button_allow_always">ہمیشہ اجازت دیں</string>
+    <string name="grant_dialog_button_allow_five_minutes">5 منٹ کے لیے اجازت دیں</string>
+    <string name="grant_dialog_button_allow_custom">حسب ضرورت وقت کے لیے اجازت دیں</string>
+    <string name="grant_dialog_custom_title">منٹوں میں وقت</string>
     <string name="grant_dialog_button_allow_one_hour">1 گھنٹے کے لیے اجازت دیں</string>
     <string name="grant_dialog_button_allow_one_time">صرف اس بار</string>
     <string name="grant_dialog_button_deny">"مسترد کریں"</string>

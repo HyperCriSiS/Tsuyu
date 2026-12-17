@@ -257,6 +257,9 @@
     <string name="permission_description">Engedélyezi az alkalmazásnak a Tsuyu használatát.</string>
     <string name="permission_warning_template"><![CDATA[Engedélyezi, hogy a(z) <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Mindig engedélyez</string>
+    <string name="grant_dialog_button_allow_five_minutes">Engedélyezés 5 percre</string>
+    <string name="grant_dialog_button_allow_custom">Engedélyezés egyéni időre</string>
+    <string name="grant_dialog_custom_title">Idő percekben</string>
     <string name="grant_dialog_button_allow_one_hour">Engedélyezés 1 órára</string>
     <string name="grant_dialog_button_allow_one_time">Csak most</string>
     <string name="grant_dialog_button_deny">"Tiltás"</string>

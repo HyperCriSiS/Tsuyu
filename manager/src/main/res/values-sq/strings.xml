@@ -257,6 +257,9 @@
     <string name="permission_description">Lejon aplikacionin të përdorë Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Të lejohet <b>%1$s</b> të %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Lejo gjithmonë</string>
+    <string name="grant_dialog_button_allow_five_minutes">Lejo për 5 minuta</string>
+    <string name="grant_dialog_button_allow_custom">Lejo për një kohë të personalizuar</string>
+    <string name="grant_dialog_custom_title">Koha në minuta</string>
     <string name="grant_dialog_button_allow_one_hour">Lejo për 1 orë</string>
     <string name="grant_dialog_button_allow_one_time">Vetëm këtë herë</string>
     <string name="grant_dialog_button_deny">"Refuzo"</string>

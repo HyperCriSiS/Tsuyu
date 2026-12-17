@@ -257,6 +257,9 @@
     <string name="permission_description">อนุญาตให้แอปใช้ Tsuyu</string>
     <string name="permission_warning_template"><![CDATA[อนุญาตให้ <b>%1$s</b> %2$s ไหม]]></string>
     <string name="grant_dialog_button_allow_always">อนุญาตตลอดเวลา</string>
+    <string name="grant_dialog_button_allow_five_minutes">อนุญาต 5 นาที</string>
+    <string name="grant_dialog_button_allow_custom">อนุญาตตามเวลาที่กำหนดเอง</string>
+    <string name="grant_dialog_custom_title">เวลาเป็นนาที</string>
     <string name="grant_dialog_button_allow_one_hour">อนุญาต 1 ชั่วโมง</string>
     <string name="grant_dialog_button_allow_one_time">เฉพาะครั้งนี้</string>
     <string name="grant_dialog_button_deny">"ปฏิเสธ"</string>

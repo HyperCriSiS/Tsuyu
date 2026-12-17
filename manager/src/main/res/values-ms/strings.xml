@@ -257,6 +257,9 @@
     <string name="permission_description">Benarkan apl menggunakan Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Benarkan <b>%1$s</b> untuk %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Benarkan sepanjang masa</string>
+    <string name="grant_dialog_button_allow_five_minutes">Benarkan selama 5 minit</string>
+    <string name="grant_dialog_button_allow_custom">Benarkan selama masa tersuai</string>
+    <string name="grant_dialog_custom_title">Masa dalam minit</string>
     <string name="grant_dialog_button_allow_one_hour">Benarkan selama 1 jam</string>
     <string name="grant_dialog_button_allow_one_time">Kali ini sahaja</string>
     <string name="grant_dialog_button_deny">"Tolak"</string>

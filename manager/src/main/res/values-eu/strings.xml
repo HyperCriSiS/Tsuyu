@@ -257,6 +257,9 @@
     <string name="permission_description">Aplikazioari Tsuyu erabiltzea baimentzen dio.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> aplikazioari baimendu: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Baimendu beti</string>
+    <string name="grant_dialog_button_allow_five_minutes">Baimendu 5 minutuz</string>
+    <string name="grant_dialog_button_allow_custom">Baimendu denbora pertsonalizatuz</string>
+    <string name="grant_dialog_custom_title">Denbora minututan</string>
     <string name="grant_dialog_button_allow_one_hour">Baimendu ordubetez</string>
     <string name="grant_dialog_button_allow_one_time">Oraingoan soilik</string>
     <string name="grant_dialog_button_deny">"Ukatu"</string>

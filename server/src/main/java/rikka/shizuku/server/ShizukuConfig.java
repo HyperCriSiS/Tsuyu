@@ -25,6 +25,31 @@ public class ShizukuConfig {
     @SerializedName("lastSeen")
     public long lastSeen;
 
+    /** The boot the timed grants are from: their deadlines are times since boot. Null in older files. */
+    @SerializedName("bootId")
+    public String bootId;
+
+    /** The timed grants that still last, so that they outlive a restart of the server. Null in older files. */
+    @SerializedName("timed")
+    public List<TimedEntry> timed;
+
+    public static class TimedEntry {
+
+        @SerializedName("uid")
+        public int uid;
+
+        /** The deadline as time since boot and as wall clock time. The earlier one counts. */
+        @SerializedName("elapsed")
+        public long elapsed;
+
+        @SerializedName("wall")
+        public long wall;
+
+        /** SHA-256 digests of the signing certificates the grant was given to. */
+        @SerializedName("signers")
+        public List<String> signers;
+    }
+
     /**
      * False while the file exists but could not be read or parsed. Then the start neither adopts nor
      * revokes, and nothing is written until an explicit change, so a transient error costs no grant.

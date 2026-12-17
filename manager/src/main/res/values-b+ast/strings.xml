@@ -257,6 +257,9 @@
     <string name="permission_description">Permite que l\'aplicación use Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[¿Permitir a <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Permitir siempre</string>
+    <string name="grant_dialog_button_allow_five_minutes">Permitir 5 minutos</string>
+    <string name="grant_dialog_button_allow_custom">Permitir un tiempu personalizáu</string>
+    <string name="grant_dialog_custom_title">Tiempu en minutos</string>
     <string name="grant_dialog_button_allow_one_hour">Permitir 1 hora</string>
     <string name="grant_dialog_button_allow_one_time">Namás esta vegada</string>
     <string name="grant_dialog_button_deny">"Refugar"</string>

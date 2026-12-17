@@ -257,6 +257,9 @@
     <string name="permission_description">Разрешает приложению использовать Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Разрешить приложению <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Разрешить всегда</string>
+    <string name="grant_dialog_button_allow_five_minutes">Разрешить на 5 минут</string>
+    <string name="grant_dialog_button_allow_custom">Разрешить на своё время</string>
+    <string name="grant_dialog_custom_title">Время в минутах</string>
     <string name="grant_dialog_button_allow_one_hour">Разрешить на 1 час</string>
     <string name="grant_dialog_button_allow_one_time">Только в этот раз</string>
     <string name="grant_dialog_button_deny">"Запретить"</string>

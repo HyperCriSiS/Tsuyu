@@ -257,6 +257,9 @@
     <string name="permission_description">Aplikaciji dovoli uporabo Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Aplikaciji <b>%1$s</b> dovolite: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Vedno dovoli</string>
+    <string name="grant_dialog_button_allow_five_minutes">Dovoli za 5 minut</string>
+    <string name="grant_dialog_button_allow_custom">Dovoli za čas po meri</string>
+    <string name="grant_dialog_custom_title">Čas v minutah</string>
     <string name="grant_dialog_button_allow_one_hour">Dovoli za 1 uro</string>
     <string name="grant_dialog_button_allow_one_time">Samo tokrat</string>
     <string name="grant_dialog_button_deny">"Zavrni"</string>

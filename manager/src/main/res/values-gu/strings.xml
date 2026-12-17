@@ -257,6 +257,9 @@
     <string name="permission_description">ઍપને Tsuyu વાપરવાની મંજૂરી આપો.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> ને %2$s ની મંજૂરી આપવી છે?]]></string>
     <string name="grant_dialog_button_allow_always">હંમેશાં મંજૂરી આપો</string>
+    <string name="grant_dialog_button_allow_five_minutes">5 મિનિટ માટે મંજૂરી આપો</string>
+    <string name="grant_dialog_button_allow_custom">કસ્ટમ સમય માટે મંજૂરી આપો</string>
+    <string name="grant_dialog_custom_title">મિનિટમાં સમય</string>
     <string name="grant_dialog_button_allow_one_hour">1 કલાક માટે મંજૂરી આપો</string>
     <string name="grant_dialog_button_allow_one_time">ફક્ત આ વખતે</string>
     <string name="grant_dialog_button_deny">"નકારો"</string>

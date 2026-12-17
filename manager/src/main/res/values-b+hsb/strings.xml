@@ -257,6 +257,9 @@
     <string name="permission_description">Dowola nałožkej, Tsuyu wužiwać.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> dowolić, zo by %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Přeco dowolić</string>
+    <string name="grant_dialog_button_allow_five_minutes">Na 5 mjeńšin dowolić</string>
+    <string name="grant_dialog_button_allow_custom">Na swójski čas dowolić</string>
+    <string name="grant_dialog_custom_title">Čas w mjeńšinach</string>
     <string name="grant_dialog_button_allow_one_hour">Na 1 hodźinu dowolić</string>
     <string name="grant_dialog_button_allow_one_time">Jenož tónkróć</string>
     <string name="grant_dialog_button_deny">"Wotpokazać"</string>

@@ -257,6 +257,9 @@
     <string name="permission_description">Mengizinkan aplikasi memakai Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Izinkan <b>%1$s</b> untuk %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Izinkan setiap saat</string>
+    <string name="grant_dialog_button_allow_five_minutes">Izinkan selama 5 menit</string>
+    <string name="grant_dialog_button_allow_custom">Izinkan selama waktu kustom</string>
+    <string name="grant_dialog_custom_title">Waktu dalam menit</string>
     <string name="grant_dialog_button_allow_one_hour">Izinkan selama 1 jam</string>
     <string name="grant_dialog_button_allow_one_time">Hanya kali ini</string>
     <string name="grant_dialog_button_deny">"Tolak"</string>

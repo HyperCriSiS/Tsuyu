@@ -257,6 +257,9 @@
     <string name="permission_description">Sireg i usnas ad yeseqdec Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Sireg i <b>%1$s</b> ad: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Sireg yal tikkelt</string>
+    <string name="grant_dialog_button_allow_five_minutes">Sireg i 5 n tesdatin</string>
+    <string name="grant_dialog_button_allow_custom">Sireg i wakud yettwasagmen</string>
+    <string name="grant_dialog_custom_title">Akud s tesdatin</string>
     <string name="grant_dialog_button_allow_one_hour">Sireg i 1 n usrag</string>
     <string name="grant_dialog_button_allow_one_time">Tikkelt-a kan</string>
     <string name="grant_dialog_button_deny">"Agi"</string>

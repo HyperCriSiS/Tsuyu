@@ -257,6 +257,9 @@
     <string name="permission_description">Sallii sovelluksen käyttää Tsuyua.</string>
     <string name="permission_warning_template"><![CDATA[Sallitaanko sovelluksen <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Salli aina</string>
+    <string name="grant_dialog_button_allow_five_minutes">Salli 5 minuutiksi</string>
+    <string name="grant_dialog_button_allow_custom">Salli omaksi ajaksi</string>
+    <string name="grant_dialog_custom_title">Aika minuutteina</string>
     <string name="grant_dialog_button_allow_one_hour">Salli 1 tunniksi</string>
     <string name="grant_dialog_button_allow_one_time">Vain tämän kerran</string>
     <string name="grant_dialog_button_deny">"Estä"</string>

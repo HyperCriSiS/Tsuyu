@@ -47,6 +47,18 @@ public class ShizukuConfigTest {
     }
 
     @Test
+    public void timedGrantsAreStoredAndMissingInOlderFiles() {
+        assertNull(parse("{\"version\":3,\"packages\":[]}").timed);
+        ShizukuConfig config = parse("{\"version\":3,\"packages\":[],\"bootId\":\"b\","
+                + "\"timed\":[{\"uid\":10123,\"elapsed\":500,\"wall\":10500,\"signers\":[\"ab\"]}]}");
+        assertEquals("b", config.bootId);
+        assertEquals(10123, config.timed.get(0).uid);
+        assertEquals(500, config.timed.get(0).elapsed);
+        assertEquals(10500, config.timed.get(0).wall);
+        assertEquals(Collections.singletonList("ab"), config.timed.get(0).signers);
+    }
+
+    @Test
     public void secondPackageOfASharedUidIsAddedOnce() {
         ShizukuConfig.PackageEntry entry = new ShizukuConfig.PackageEntry(10123, ConfigManager.FLAG_ALLOWED);
         assertTrue(entry.addPackages(Collections.singletonList("com.example.one")));

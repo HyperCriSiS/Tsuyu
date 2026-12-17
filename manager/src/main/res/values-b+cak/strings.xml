@@ -257,6 +257,9 @@
     <string name="permission_description">Nuya\' b\'ey chi ri app nuwokisaj Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[¿Nayaj b\'ey chi <b>%1$s</b> nitikïr nu%2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Taya\' b\'ey junelïk</string>
+    <string name="grant_dialog_button_allow_five_minutes">Taya\' b\'ey 5 ch\'utiramaj</string>
+    <string name="grant_dialog_button_allow_custom">Taya\' b\'ey jun q\'ij rub\'anon awi\'</string>
+    <string name="grant_dialog_custom_title">Q\'ij pa ch\'utiramaj</string>
     <string name="grant_dialog_button_allow_one_hour">Taya\' b\'ey 1 ramaj</string>
     <string name="grant_dialog_button_allow_one_time">Xa xe wakami</string>
     <string name="grant_dialog_button_deny">"Man tiya\' ta"</string>

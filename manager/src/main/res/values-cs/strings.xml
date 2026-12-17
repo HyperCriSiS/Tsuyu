@@ -257,6 +257,9 @@
     <string name="permission_description">Umožňuje aplikaci používat Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Povolit aplikaci <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Povolit trvale</string>
+    <string name="grant_dialog_button_allow_five_minutes">Povolit na 5 minut</string>
+    <string name="grant_dialog_button_allow_custom">Povolit na vlastní dobu</string>
+    <string name="grant_dialog_custom_title">Doba v minutách</string>
     <string name="grant_dialog_button_allow_one_hour">Povolit na 1 hodinu</string>
     <string name="grant_dialog_button_allow_one_time">Pouze tentokrát</string>
     <string name="grant_dialog_button_deny">"Zamítnout"</string>

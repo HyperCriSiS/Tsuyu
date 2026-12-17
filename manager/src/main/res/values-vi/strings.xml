@@ -257,6 +257,9 @@
     <string name="permission_description">Cho phép ứng dụng dùng Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Cho phép <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Luôn cho phép</string>
+    <string name="grant_dialog_button_allow_five_minutes">Cho phép trong 5 phút</string>
+    <string name="grant_dialog_button_allow_custom">Cho phép trong thời gian tùy chỉnh</string>
+    <string name="grant_dialog_custom_title">Thời gian (phút)</string>
     <string name="grant_dialog_button_allow_one_hour">Cho phép trong 1 giờ</string>
     <string name="grant_dialog_button_allow_one_time">Chỉ lần này</string>
     <string name="grant_dialog_button_deny">"Từ chối"</string>

@@ -257,6 +257,9 @@
     <string name="permission_description">Tsuyuను ఉపయోగించడానికి యాప్‌ను అనుమతించండి.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b>ను %2$s అనుమతించాలా?]]></string>
     <string name="grant_dialog_button_allow_always">ఎల్లప్పుడూ అనుమతించు</string>
+    <string name="grant_dialog_button_allow_five_minutes">5 నిమిషాల పాటు అనుమతించు</string>
+    <string name="grant_dialog_button_allow_custom">అనుకూల సమయం పాటు అనుమతించు</string>
+    <string name="grant_dialog_custom_title">నిమిషాలలో సమయం</string>
     <string name="grant_dialog_button_allow_one_hour">1 గంట పాటు అనుమతించు</string>
     <string name="grant_dialog_button_allow_one_time">ఈ ఒక్కసారి మాత్రమే</string>
     <string name="grant_dialog_button_deny">"తిరస్కరించు"</string>

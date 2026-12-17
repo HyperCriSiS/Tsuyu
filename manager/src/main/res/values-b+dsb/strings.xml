@@ -257,6 +257,9 @@
     <string name="permission_description">Dowólujo aplikaciji, Tsuyu wužywaś.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> dowóliś, aby %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Pśecej dowóliś</string>
+    <string name="grant_dialog_button_allow_five_minutes">Na 5 minutow dowóliś</string>
+    <string name="grant_dialog_button_allow_custom">Na swójski cas dowóliś</string>
+    <string name="grant_dialog_custom_title">Cas w minutach</string>
     <string name="grant_dialog_button_allow_one_hour">Na 1 góźinu dowóliś</string>
     <string name="grant_dialog_button_allow_one_time">Jano toś ten raz</string>
     <string name="grant_dialog_button_deny">"Wótpokazaś"</string>

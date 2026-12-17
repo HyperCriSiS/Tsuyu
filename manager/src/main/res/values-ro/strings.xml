@@ -257,6 +257,9 @@
     <string name="permission_description">Permite aplicației să folosească Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Permiți ca <b>%1$s</b> să %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Permite întotdeauna</string>
+    <string name="grant_dialog_button_allow_five_minutes">Permite timp de 5 minute</string>
+    <string name="grant_dialog_button_allow_custom">Permite pentru o durată personalizată</string>
+    <string name="grant_dialog_custom_title">Durată în minute</string>
     <string name="grant_dialog_button_allow_one_hour">Permite timp de 1 oră</string>
     <string name="grant_dialog_button_allow_one_time">Doar de data aceasta</string>
     <string name="grant_dialog_button_deny">"Refuză"</string>

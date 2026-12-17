@@ -257,6 +257,9 @@
     <string name="permission_description">Tillåter appen att använda Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Tillåt <b>%1$s</b> att %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Tillåt alltid</string>
+    <string name="grant_dialog_button_allow_five_minutes">Tillåt i 5 minuter</string>
+    <string name="grant_dialog_button_allow_custom">Tillåt under anpassad tid</string>
+    <string name="grant_dialog_custom_title">Tid i minuter</string>
     <string name="grant_dialog_button_allow_one_hour">Tillåt i 1 timme</string>
     <string name="grant_dialog_button_allow_one_time">Bara den här gången</string>
     <string name="grant_dialog_button_deny">"Neka"</string>

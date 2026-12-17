@@ -257,6 +257,9 @@
     <string name="permission_description">Tətbiqə Tsuyu istifadə etməyə icazə verin.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> tətbiqinə bu əməliyyata icazə verilsin: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Həmişə icazə ver</string>
+    <string name="grant_dialog_button_allow_five_minutes">5 dəqiqəlik icazə ver</string>
+    <string name="grant_dialog_button_allow_custom">Fərdi müddətə icazə ver</string>
+    <string name="grant_dialog_custom_title">Dəqiqə ilə müddət</string>
     <string name="grant_dialog_button_allow_one_hour">1 saatlıq icazə ver</string>
     <string name="grant_dialog_button_allow_one_time">Yalnız bu dəfə</string>
     <string name="grant_dialog_button_deny">"İcazə vermə"</string>

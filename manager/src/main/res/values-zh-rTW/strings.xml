@@ -257,6 +257,9 @@
     <string name="permission_description">允許這個應用程式使用 Tsuyu。</string>
     <string name="permission_warning_template"><![CDATA[要允許 <b>%1$s</b> %2$s 嗎？]]></string>
     <string name="grant_dialog_button_allow_always">一律允許</string>
+    <string name="grant_dialog_button_allow_five_minutes">允許 5 分鐘</string>
+    <string name="grant_dialog_button_allow_custom">允許自訂時間長度</string>
+    <string name="grant_dialog_custom_title">時間長度（分鐘）</string>
     <string name="grant_dialog_button_allow_one_hour">允許 1 小時</string>
     <string name="grant_dialog_button_allow_one_time">僅限這一次</string>
     <string name="grant_dialog_button_deny">"拒絕"</string>

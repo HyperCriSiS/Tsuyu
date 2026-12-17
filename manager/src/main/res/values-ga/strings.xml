@@ -257,6 +257,9 @@
     <string name="permission_description">Lig don aip Tsuyu a úsáid.</string>
     <string name="permission_warning_template"><![CDATA[An ligfidh tú do <b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Lig i gcónaí</string>
+    <string name="grant_dialog_button_allow_five_minutes">Lig ar feadh 5 nóiméad</string>
+    <string name="grant_dialog_button_allow_custom">Lig ar feadh tréimhse shaincheaptha</string>
+    <string name="grant_dialog_custom_title">Am i nóiméid</string>
     <string name="grant_dialog_button_allow_one_hour">Lig ar feadh 1 uair</string>
     <string name="grant_dialog_button_allow_one_time">An uair seo amháin</string>
     <string name="grant_dialog_button_deny">"Diúltaigh"</string>

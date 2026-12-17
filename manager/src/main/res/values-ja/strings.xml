@@ -257,6 +257,9 @@
     <string name="permission_description">アプリによる Tsuyu の使用を許可します。</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> に %2$s を許可しますか？]]></string>
     <string name="grant_dialog_button_allow_always">常に許可</string>
+    <string name="grant_dialog_button_allow_five_minutes">5 分間だけ許可</string>
+    <string name="grant_dialog_button_allow_custom">時間を指定して許可</string>
+    <string name="grant_dialog_custom_title">時間 (分)</string>
     <string name="grant_dialog_button_allow_one_hour">1 時間だけ許可</string>
     <string name="grant_dialog_button_allow_one_time">今回のみ</string>
     <string name="grant_dialog_button_deny">"許可しない"</string>

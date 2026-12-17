@@ -257,6 +257,9 @@
     <string name="permission_description">מאפשר לאפליקציה להשתמש ב-Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[לאפשר ל-<b>%1$s</b> %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">אפשר תמיד</string>
+    <string name="grant_dialog_button_allow_five_minutes">אפשר ל-5 דקות</string>
+    <string name="grant_dialog_button_allow_custom">אפשר לזמן מותאם אישית</string>
+    <string name="grant_dialog_custom_title">זמן בדקות</string>
     <string name="grant_dialog_button_allow_one_hour">אפשר לשעה אחת</string>
     <string name="grant_dialog_button_allow_one_time">רק הפעם</string>
     <string name="grant_dialog_button_deny">"לא לאפשר"</string>

@@ -9,6 +9,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.content.pm.SigningInfo;
 import android.os.Build;
+import android.os.SystemClock;
 import android.system.Os;
 import android.util.AtomicFile;
 
@@ -17,17 +18,21 @@ import androidx.annotation.Nullable;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import kotlin.collections.ArraysKt;
@@ -38,7 +43,7 @@ import rikka.shizuku.server.util.UserHandleCompat;
 import rikka.hidden.compat.UserManagerApis;
 import rikka.shizuku.server.ktx.HandlerKt;
 
-public class ShizukuConfigManager extends ConfigManager {
+public class ShizukuConfigManager extends ConfigManager implements TimedGrants.Store {
 
     private static final Gson GSON_OUT = new GsonBuilder()
             .setVersion(ShizukuConfig.LATEST_VERSION)
@@ -254,6 +259,73 @@ public class ShizukuConfigManager extends ConfigManager {
         scheduleWriteLocked();
     }
 
+    private static final String BOOT_ID = readBootId();
+
+    /** The id the kernel makes up at every boot, null if it can't be read. Then no timed grant is restored. */
+    @Nullable
+    private static String readBootId() {
+        try (BufferedReader reader = new BufferedReader(new FileReader("/proc/sys/kernel/random/boot_id"))) {
+            return reader.readLine();
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "can't read the boot id");
+            return null;
+        }
+    }
+
+    /**
+     * The timed grants the last server left that still last, by UID with their deadline. A grant is dropped
+     * if the app is no longer signed as it was when the grant was given.
+     */
+    synchronized Map<Integer, Long> restoreTimedGrants() {
+        Map<Integer, Long> res = new HashMap<>();
+        List<ShizukuConfig.TimedEntry> stored = config.timed == null ? new ArrayList<>() : config.timed;
+        config.timed = new ArrayList<>();
+        long nowElapsed = SystemClock.elapsedRealtime();
+        long nowWall = System.currentTimeMillis();
+        for (ShizukuConfig.TimedEntry entry : stored) {
+            long deadline = TimedGrants.restoredDeadline(config.bootId, BOOT_ID, entry.elapsed, entry.wall, nowElapsed, nowWall);
+            Set<String> current = new LinkedHashSet<>();
+            if (deadline <= 0 || entry.signers == null || !readSigners(entry.uid, current, new LinkedHashSet<>())
+                    || SignerCheck.check(entry.signers, current, Collections.emptySet()) != SignerCheck.Result.MATCH) {
+                LOGGER.i("the timed grant for uid %d does not continue", entry.uid);
+                continue;
+            }
+            entry.elapsed = deadline;
+            config.timed.add(entry);
+            res.put(entry.uid, deadline);
+        }
+        config.bootId = BOOT_ID;
+        writeNow();
+        return res;
+    }
+
+    @Override
+    public synchronized void putTimed(int uid, long deadline) {
+        config.timed.removeIf(entry -> entry.uid == uid);
+        ShizukuConfig.TimedEntry entry = new ShizukuConfig.TimedEntry();
+        entry.uid = uid;
+        entry.elapsed = deadline;
+        entry.wall = System.currentTimeMillis() + deadline - SystemClock.elapsedRealtime();
+        // Without signers the grant is not restored.
+        Set<String> current = new LinkedHashSet<>();
+        entry.signers = readSigners(uid, current, new LinkedHashSet<>()) ? new ArrayList<>(current) : null;
+        config.timed.add(entry);
+        writeNow();
+    }
+
+    /** Written at once: a grant that ended or was revoked must not come back with the next start. */
+    @Override
+    public synchronized void removeTimed(int uid) {
+        if (config.timed.removeIf(entry -> entry.uid == uid)) {
+            writeNow();
+        }
+    }
+
+    private void writeNow() {
+        HandlerKt.getWorkerHandler().removeCallbacks(mWriteRunner);
+        HandlerKt.getWorkerHandler().post(mWriteRunner);
+    }
+
     /** Writes what is pending right away, for the moment before the server exits. */
     public void flush() {
         HandlerKt.getWorkerHandler().removeCallbacks(mWriteRunner);
@@ -433,8 +505,7 @@ public class ShizukuConfigManager extends ConfigManager {
         if (GrantSync.permissionChanged(oldFlags, entry.flags)) {
             // The runtime permission changes right away. If the server ended before a delayed write, the
             // next start would find a runtime permission without a stored grant and revoke it.
-            HandlerKt.getWorkerHandler().removeCallbacks(mWriteRunner);
-            HandlerKt.getWorkerHandler().post(mWriteRunner);
+            writeNow();
         } else {
             scheduleWriteLocked();
         }
