@@ -284,18 +284,26 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.APPS_PAUSED -> context.getString(R.string.log_apps_paused)
                 ActivityLog.Event.APPS_RESUMED -> context.getString(R.string.log_apps_resumed)
             }
-            val mark = when (e.event) {
-                ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED,
-                ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
-                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.START_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE, ActivityLog.Event.PAIRING_FAILED,
-                ActivityLog.Event.UPDATE_FAILED -> Mark.WARN
-                else -> Mark.INFO
-            }
             // The app may use another language than the system, so format with the app's locale.
             val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
                 context.resources.configuration.locales[0]).format(e.time)
             // Entries of one start attempt show the same number.
-            addRow(mark, text, if (e.start.isEmpty()) date else "$date · #${e.start}", icon = R.drawable.ic_outline_info_24)
+            addRow(Mark.INFO, text, if (e.start.isEmpty()) date else "$date · #${e.start}", icon = logIcon(e.event))
         }
     }
+}
+
+/** The icon of a log entry: check or warning for an outcome, clock for a step on the way, lock for access, "i" for the rest. */
+@DrawableRes
+internal fun logIcon(event: ActivityLog.Event): Int = when (event) {
+    ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED -> R.drawable.ic_check_circle_24
+    ActivityLog.Event.START_FAILED, ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE,
+    ActivityLog.Event.PAIRING_FAILED, ActivityLog.Event.UPDATE_FAILED -> R.drawable.ic_warning_24
+    ActivityLog.Event.BOOT_ATTEMPT, ActivityLog.Event.BOOT_WAITING_WIFI, ActivityLog.Event.BOOT_PORT, ActivityLog.Event.START_RETRY,
+    ActivityLog.Event.WATCHDOG_RESTART, ActivityLog.Event.UPDATE_RESTART -> R.drawable.ic_schedule_24
+    ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED, ActivityLog.Event.APPS_RESUMED -> R.drawable.ic_lock_open_24
+    ActivityLog.Event.REQUEST_DENIED, ActivityLog.Event.REQUEST_BLOCKED, ActivityLog.Event.ACCESS_REVOKED,
+    ActivityLog.Event.ACCESS_REVOKED_UNUSED, ActivityLog.Event.APPS_PAUSED -> R.drawable.ic_lock_24
+    ActivityLog.Event.DEVICE_BOOT, ActivityLog.Event.APP_UPDATED, ActivityLog.Event.UPDATE_FOUND,
+    ActivityLog.Event.SERVICE_STOPPED -> R.drawable.ic_outline_info_24
 }
