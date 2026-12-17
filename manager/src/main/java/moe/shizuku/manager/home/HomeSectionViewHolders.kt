@@ -259,6 +259,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.BOOT_PORT -> context.getString(R.string.boot_log_port, e.detail)
                 ActivityLog.Event.BOOT_FAILED -> context.getString(R.string.boot_log_failed, e.detail)
                 ActivityLog.Event.START_FAILED -> context.getString(R.string.notification_service_start_failed) + " " + e.detail
+                ActivityLog.Event.START_RETRY -> context.getString(R.string.wadb_notification_retry) + ": " + e.detail
                 ActivityLog.Event.SERVICE_STARTED ->
                     if (e.detail.isEmpty()) context.getString(R.string.boot_log_started)
                     else context.getString(R.string.log_service_started_via, e.detail)

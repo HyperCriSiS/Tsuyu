@@ -31,6 +31,23 @@ class BootLogTest {
     }
 
     @Test
+    fun aRetryDoesNotEndTheStartInTheLogTab() {
+        for (boot in listOf(true, false)) {
+            val retry = BootLog.activityEvent(RETRY, boot)!!
+            assertTrue(ActivityLog.ofStart(retry))
+            assertFalse(ActivityLog.endsStart(retry))
+            // Only the failure that is final ends it.
+            assertTrue(ActivityLog.endsStart(BootLog.activityEvent(FAILED, boot)!!))
+        }
+        assertTrue(BootLog.activityEvent(FAILED, boot = true) == ActivityLog.Event.BOOT_FAILED)
+        assertTrue(BootLog.activityEvent(FAILED, boot = false) == ActivityLog.Event.START_FAILED)
+        // The steps of a start that is not the one on boot are not logged.
+        assertTrue(BootLog.activityEvent(ATTEMPT, boot = true) == ActivityLog.Event.BOOT_ATTEMPT)
+        assertTrue(BootLog.activityEvent(ATTEMPT, boot = false) == null)
+        assertTrue(BootLog.activityEvent(STARTED, boot = true) == null)
+    }
+
+    @Test
     fun aLongWaitKeepsTheBootLine() {
         val lines = (0..100).toList()
         val kept = BootLog.trim(lines)

@@ -28,21 +28,28 @@ object BootLog {
         val current = if (event == Event.BOOT) emptyList() else ofBoot(entries(), ShizukuStateMachine.currentBoot())
         if (!accepts(current.map { it.event }, event)) {
             // Not the start on boot. The Log tab still gets the failure of the attempt.
-            if (event == Event.FAILED || event == Event.RETRY) ActivityLog.add(ActivityLog.Event.START_FAILED, detail)
+            activityEvent(event, boot = false)?.let { ActivityLog.add(it, detail) }
             return false
         }
         val line = logLine(System.currentTimeMillis(), event.name, detail, if (event == Event.BOOT) "" else ActivityLog.startId)
         val lines = trim(raw().lines().filter { it.isNotEmpty() } + line)
         ShizukuSettings.getPreferences().edit().putString(KEY, lines.joinToString("\n")).apply()
-        when (event) {
-            Event.ATTEMPT -> ActivityLog.Event.BOOT_ATTEMPT
-            Event.WAITING_WIFI -> ActivityLog.Event.BOOT_WAITING_WIFI
-            Event.PORT_FOUND -> ActivityLog.Event.BOOT_PORT
-            Event.FAILED, Event.RETRY -> ActivityLog.Event.BOOT_FAILED
-            // The boot and the start are recorded where they happen.
-            Event.BOOT, Event.STARTED -> null
-        }?.let { ActivityLog.add(it, detail) }
+        activityEvent(event, boot = true)?.let { ActivityLog.add(it, detail) }
         return true
+    }
+
+    /**
+     * What the Log tab gets for a step, null for none. [boot]: the step belongs to the start on boot. A
+     * retry is no outcome: the start goes on, and what follows belongs to the same attempt.
+     */
+    internal fun activityEvent(event: Event, boot: Boolean) = when (event) {
+        Event.RETRY -> ActivityLog.Event.START_RETRY
+        Event.FAILED -> if (boot) ActivityLog.Event.BOOT_FAILED else ActivityLog.Event.START_FAILED
+        Event.ATTEMPT -> ActivityLog.Event.BOOT_ATTEMPT.takeIf { boot }
+        Event.WAITING_WIFI -> ActivityLog.Event.BOOT_WAITING_WIFI.takeIf { boot }
+        Event.PORT_FOUND -> ActivityLog.Event.BOOT_PORT.takeIf { boot }
+        // The boot and the start are recorded where they happen.
+        Event.BOOT, Event.STARTED -> null
     }
 
     /**

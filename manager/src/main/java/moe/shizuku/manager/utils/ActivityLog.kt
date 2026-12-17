@@ -12,7 +12,7 @@ object ActivityLog {
 
     enum class Event {
         DEVICE_BOOT, BOOT_ATTEMPT, BOOT_WAITING_WIFI, BOOT_PORT, BOOT_FAILED,
-        START_FAILED, SERVICE_STARTED, SERVICE_STOPPED, SERVICE_CRASHED, WATCHDOG_RESTART, UNRESPONSIVE, PAIRED, PAIRING_FAILED, APP_UPDATED, UPDATE_RESTART,
+        START_FAILED, START_RETRY, SERVICE_STARTED, SERVICE_STOPPED, SERVICE_CRASHED, WATCHDOG_RESTART, UNRESPONSIVE, PAIRED, PAIRING_FAILED, APP_UPDATED, UPDATE_RESTART,
         UPDATE_FOUND, UPDATE_FAILED,
         REQUEST_ALLOWED, REQUEST_DENIED, ACCESS_GRANTED, ACCESS_REVOKED, ACCESS_REVOKED_UNUSED, APPS_PAUSED, APPS_RESUMED;
 
@@ -32,10 +32,14 @@ object ActivityLog {
 
     // What a start attempt records: its trigger, its steps and its outcome.
     private val OF_START = setOf(
-        Event.BOOT_ATTEMPT, Event.BOOT_WAITING_WIFI, Event.BOOT_PORT, Event.BOOT_FAILED, Event.START_FAILED,
+        Event.BOOT_ATTEMPT, Event.BOOT_WAITING_WIFI, Event.BOOT_PORT, Event.BOOT_FAILED, Event.START_FAILED, Event.START_RETRY,
         Event.SERVICE_STARTED, Event.WATCHDOG_RESTART, Event.UNRESPONSIVE, Event.UPDATE_RESTART,
     )
     private val ENDS_START = setOf(Event.BOOT_FAILED, Event.START_FAILED, Event.SERVICE_STARTED)
+
+    /** Whether the entry carries the ID of the start going on, and whether it is the outcome that ends it. */
+    internal fun ofStart(event: Event) = event in OF_START
+    internal fun endsStart(event: Event) = event in ENDS_START
 
     const val KEY_ENABLED = "activity_log"
     /** Detail of [Event.SERVICE_STOPPED] when the server stopped itself after being idle. */
@@ -73,9 +77,9 @@ object ActivityLog {
 
     @Synchronized
     fun add(event: Event, detail: String = "") {
-        val start = if (event in OF_START) startId else ""
+        val start = if (ofStart(event)) startId else ""
         // The outcome ends the attempt. A retry sets its ID again.
-        if (event in ENDS_START) startId = ""
+        if (endsStart(event)) startId = ""
         if (!isEnabled()) return
         val lines = raw().lines().filter { it.isNotEmpty() }.takeLast(MAX_ENTRIES - 1)
         val line = logLine(System.currentTimeMillis(), event.name, detail, start)
