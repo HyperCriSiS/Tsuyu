@@ -436,6 +436,8 @@
     <string name="scope_event_packages">Відстеження змін застосунків</string>
     <string name="scope_event_app_ops">Відстеження змін операцій застосунків</string>
     <string name="scope_services_hint">Лише ці системні служби, по одній у рядку (порожньо: усі)</string>
+    <string name="scopes_services_note">Список системних служб не діє, доки дозволено команди оболонки або служби користувача. Зміна системних властивостей вважається командою оболонки. Їх читання дозволено завжди.</string>
+    <string name="scopes_not_saved">Не вдалося зберегти зміну.</string>
     <string name="settings_usage_indicator">Індикатор використання</string>
     <string name="settings_usage_indicator_summary">Показувати сповіщення, поки застосунок використовує Tsuyu</string>
     <string name="usage_notification_one">%1$s використовує Tsuyu</string>

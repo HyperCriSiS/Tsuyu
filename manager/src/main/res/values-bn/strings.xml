@@ -434,6 +434,8 @@
     <string name="scope_event_packages">অ্যাপের পরিবর্তন লক্ষ্য করা</string>
     <string name="scope_event_app_ops">অ্যাপ অপারেশনের পরিবর্তন লক্ষ্য করা</string>
     <string name="scope_services_hint">শুধু এই সিস্টেম পরিষেবাগুলি, প্রতি লাইনে একটি (খালি: সব)</string>
+    <string name="scopes_services_note">শেল কমান্ড বা ইউজার সার্ভিস অনুমোদিত থাকলে সিস্টেম পরিষেবার তালিকার কোনো প্রভাব থাকে না। সিস্টেম প্রপার্টি পরিবর্তন করা শেল কমান্ড হিসেবে গণ্য হয়। সেগুলি পড়া সবসময় অনুমোদিত।</string>
+    <string name="scopes_not_saved">পরিবর্তনটি সংরক্ষণ করা যায়নি।</string>
     <string name="settings_usage_indicator">ব্যবহারের নির্দেশক</string>
     <string name="settings_usage_indicator_summary">কোনো অ্যাপ Tsuyu ব্যবহার করার সময় একটি বিজ্ঞপ্তি দেখান</string>
     <string name="usage_notification_one">%1$s Tsuyu ব্যবহার করছে</string>

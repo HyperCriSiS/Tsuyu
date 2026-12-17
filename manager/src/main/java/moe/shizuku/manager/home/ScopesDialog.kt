@@ -5,6 +5,7 @@ import android.text.InputType
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.utils.UsageInsight
@@ -49,10 +50,13 @@ fun showScopes(context: Context, label: CharSequence, uid: Int) {
             setPadding(pad, pad / 2, pad, 0)
             addView(TextView(context).apply { setText(R.string.scopes_note) })
             addView(input)
+            addView(TextView(context).apply { setText(R.string.scopes_services_note) })
         })
         .setPositiveButton(android.R.string.ok) { _, _ ->
             val chosen = SCOPES.filterIndexed { index, _ -> checked[index] }.fold(0) { all, scope -> all or scope.first }
+            // The server refuses what it can't store, and it may have stopped meanwhile.
             runCatching { UsageInsight.setScopes(uid, chosen, parseServices(input.text.toString())) }
+                .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
         }
         .setNegativeButton(android.R.string.cancel, null)
         .show()

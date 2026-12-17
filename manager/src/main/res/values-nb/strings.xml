@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Følg med på appendringer</string>
     <string name="scope_event_app_ops">Følg med på endringer i apphandlinger</string>
     <string name="scope_services_hint">Bare disse systemtjenestene, én per linje (tom: alle)</string>
+    <string name="scopes_services_note">Listen over systemtjenester har ingen virkning så lenge skallkommandoer eller brukertjenester er tillatt. Å endre systemegenskaper regnes som en skallkommando. Å lese dem er alltid tillatt.</string>
+    <string name="scopes_not_saved">Endringen kunne ikke lagres.</string>
     <string name="settings_usage_indicator">Bruksindikator</string>
     <string name="settings_usage_indicator_summary">Vis et varsel mens en app bruker Tsuyu</string>
     <string name="usage_notification_one">%1$s bruker Tsuyu</string>

@@ -436,6 +436,8 @@
     <string name="scope_event_packages">Śledzenie zmian aplikacji</string>
     <string name="scope_event_app_ops">Śledzenie zmian operacji aplikacji</string>
     <string name="scope_services_hint">Tylko te usługi systemowe, jedna w wierszu (puste: wszystkie)</string>
+    <string name="scopes_services_note">Lista usług systemowych nie ma żadnego skutku, dopóki dozwolone są polecenia powłoki lub usługi użytkownika. Zmiana właściwości systemowych liczy się jako polecenie powłoki. Ich odczyt jest zawsze dozwolony.</string>
+    <string name="scopes_not_saved">Nie udało się zapisać zmiany.</string>
     <string name="settings_usage_indicator">Wskaźnik użycia</string>
     <string name="settings_usage_indicator_summary">Pokazuj powiadomienie, gdy aplikacja korzysta z Tsuyu</string>
     <string name="usage_notification_one">%1$s korzysta z Tsuyu</string>

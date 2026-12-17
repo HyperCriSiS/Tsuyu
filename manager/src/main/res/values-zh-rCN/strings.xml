@@ -433,6 +433,8 @@
     <string name="scope_event_packages">获知应用变更</string>
     <string name="scope_event_app_ops">获知应用操作变更</string>
     <string name="scope_services_hint">仅限这些系统服务，每行一个（留空：全部）</string>
+    <string name="scopes_services_note">只要允许 Shell 命令或用户服务，系统服务列表就不起作用。更改系统属性算作 Shell 命令。读取系统属性始终允许。</string>
+    <string name="scopes_not_saved">无法保存更改。</string>
     <string name="settings_usage_indicator">使用指示</string>
     <string name="settings_usage_indicator_summary">有应用正在使用 Tsuyu 时显示通知</string>
     <string name="usage_notification_one">%1$s 正在使用 Tsuyu</string>

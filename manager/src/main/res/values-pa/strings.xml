@@ -434,6 +434,8 @@
     <string name="scope_event_packages">ਐਪ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਜਾਣੋ</string>
     <string name="scope_event_app_ops">ਐਪ ਕਾਰਵਾਈਆਂ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਜਾਣੋ</string>
     <string name="scope_services_hint">ਸਿਰਫ਼ ਇਹ ਸਿਸਟਮ ਸੇਵਾਵਾਂ, ਹਰ ਲਾਈਨ ਵਿੱਚ ਇੱਕ (ਖਾਲੀ: ਸਾਰੀਆਂ)</string>
+    <string name="scopes_services_note">ਜਦੋਂ ਤੱਕ ਸ਼ੈੱਲ ਕਮਾਂਡਾਂ ਜਾਂ ਵਰਤੋਂਕਾਰ ਸੇਵਾਵਾਂ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਸਿਸਟਮ ਸੇਵਾਵਾਂ ਦੀ ਸੂਚੀ ਦਾ ਕੋਈ ਅਸਰ ਨਹੀਂ ਹੁੰਦਾ। ਸਿਸਟਮ ਪ੍ਰਾਪਰਟੀਆਂ ਬਦਲਣਾ ਸ਼ੈੱਲ ਕਮਾਂਡ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ। ਉਹਨਾਂ ਨੂੰ ਪੜ੍ਹਨ ਦੀ ਹਮੇਸ਼ਾ ਇਜਾਜ਼ਤ ਹੈ।</string>
+    <string name="scopes_not_saved">ਤਬਦੀਲੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
     <string name="settings_usage_indicator">ਵਰਤੋਂ ਸੂਚਕ</string>
     <string name="settings_usage_indicator_summary">ਜਦੋਂ ਕੋਈ ਐਪ Tsuyu ਵਰਤ ਰਹੀ ਹੋਵੇ ਤਾਂ ਸੂਚਨਾ ਦਿਖਾਓ</string>
     <string name="usage_notification_one">%1$s Tsuyu ਵਰਤ ਰਹੀ ਹੈ</string>

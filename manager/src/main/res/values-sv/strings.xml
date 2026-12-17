@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Lägg märke till appändringar</string>
     <string name="scope_event_app_ops">Lägg märke till ändringar i appåtgärder</string>
     <string name="scope_services_hint">Endast dessa systemtjänster, en per rad (tom: alla)</string>
+    <string name="scopes_services_note">Listan över systemtjänster har ingen verkan så länge skalkommandon eller användartjänster är tillåtna. Att ändra systemegenskaper räknas som ett skalkommando. Att läsa dem är alltid tillåtet.</string>
+    <string name="scopes_not_saved">Ändringen kunde inte sparas.</string>
     <string name="settings_usage_indicator">Användningsindikator</string>
     <string name="settings_usage_indicator_summary">Visa en avisering medan en app använder Tsuyu</string>
     <string name="usage_notification_one">%1$s använder Tsuyu</string>

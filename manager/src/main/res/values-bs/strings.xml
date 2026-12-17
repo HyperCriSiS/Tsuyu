@@ -435,6 +435,8 @@
     <string name="scope_event_packages">Praćenje promjena aplikacija</string>
     <string name="scope_event_app_ops">Praćenje promjena operacija aplikacija</string>
     <string name="scope_services_hint">Samo ove sistemske usluge, jedna po retku (prazno: sve)</string>
+    <string name="scopes_services_note">Lista sistemskih usluga nema učinka dok su dozvoljene shell naredbe ili korisničke usluge. Mijenjanje sistemskih svojstava računa se kao shell naredba. Njihovo čitanje je uvijek dozvoljeno.</string>
+    <string name="scopes_not_saved">Promjenu nije bilo moguće sačuvati.</string>
     <string name="settings_usage_indicator">Indikator korištenja</string>
     <string name="settings_usage_indicator_summary">Prikaži obavještenje dok aplikacija koristi Tsuyu</string>
     <string name="usage_notification_one">%1$s koristi Tsuyu</string>

@@ -437,6 +437,8 @@
     <string name="scope_event_packages">Athruithe aipeanna a thabhairt faoi deara</string>
     <string name="scope_event_app_ops">Athruithe ar oibríochtaí aipeanna a thabhairt faoi deara</string>
     <string name="scope_services_hint">Na seirbhísí córais seo amháin, ceann in aghaidh an líne (folamh: gach ceann)</string>
+    <string name="scopes_services_note">Níl aon éifeacht ag liosta na seirbhísí córais fad a cheadaítear orduithe blaoisce nó seirbhísí úsáideora. Áirítear athrú airíonna córais mar ordú blaoisce. Ceadaítear iad a léamh i gcónaí.</string>
+    <string name="scopes_not_saved">Níorbh fhéidir an t-athrú a shábháil.</string>
     <string name="settings_usage_indicator">Táscaire úsáide</string>
     <string name="settings_usage_indicator_summary">Taispeáin fógra fad is atá aip ag úsáid Tsuyu</string>
     <string name="usage_notification_one">Tá %1$s ag úsáid Tsuyu</string>

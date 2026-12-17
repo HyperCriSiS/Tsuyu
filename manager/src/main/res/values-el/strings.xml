@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Παρακολούθηση αλλαγών εφαρμογών</string>
     <string name="scope_event_app_ops">Παρακολούθηση αλλαγών στις λειτουργίες εφαρμογών</string>
     <string name="scope_services_hint">Μόνο αυτές οι υπηρεσίες συστήματος, μία ανά γραμμή (κενό: όλες)</string>
+    <string name="scopes_services_note">Η λίστα υπηρεσιών συστήματος δεν έχει καμία επίδραση όσο επιτρέπονται εντολές κελύφους ή υπηρεσίες χρήστη. Η αλλαγή ιδιοτήτων συστήματος μετρά ως εντολή κελύφους. Η ανάγνωσή τους επιτρέπεται πάντα.</string>
+    <string name="scopes_not_saved">Δεν ήταν δυνατή η αποθήκευση της αλλαγής.</string>
     <string name="settings_usage_indicator">Ένδειξη χρήσης</string>
     <string name="settings_usage_indicator_summary">Εμφάνιση ειδοποίησης όσο μια εφαρμογή χρησιμοποιεί το Tsuyu</string>
     <string name="usage_notification_one">Η εφαρμογή %1$s χρησιμοποιεί το Tsuyu</string>

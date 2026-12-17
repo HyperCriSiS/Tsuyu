@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Аппын өөрчлөлтийг мэдэх</string>
     <string name="scope_event_app_ops">Аппын үйлдлийн өөрчлөлтийг мэдэх</string>
     <string name="scope_services_hint">Зөвхөн эдгээр системийн үйлчилгээ, мөр бүрт нэг (хоосон: бүгд)</string>
+    <string name="scopes_services_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээг зөвшөөрсөн үед системийн үйлчилгээний жагсаалт нөлөөгүй. Системийн шинж чанарыг өөрчлөх нь shell тушаалд тооцогдоно. Тэдгээрийг унших нь үргэлж зөвшөөрөгдөнө.</string>
+    <string name="scopes_not_saved">Өөрчлөлтийг хадгалж чадсангүй.</string>
     <string name="settings_usage_indicator">Ашиглалтын заагч</string>
     <string name="settings_usage_indicator_summary">Апп Tsuyu-г ашиглаж байх үед мэдэгдэл харуулах</string>
     <string name="usage_notification_one">%1$s Tsuyu-г ашиглаж байна</string>

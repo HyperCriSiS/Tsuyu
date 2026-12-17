@@ -436,6 +436,8 @@
     <string name="scope_event_packages">Sledovat změny aplikací</string>
     <string name="scope_event_app_ops">Sledovat změny operací aplikací</string>
     <string name="scope_services_hint">Jen tyto systémové služby, jedna na řádek (prázdné: všechny)</string>
+    <string name="scopes_services_note">Seznam systémových služeb nemá žádný účinek, dokud jsou povoleny příkazy shellu nebo uživatelské služby. Změna systémových vlastností se počítá jako příkaz shellu. Jejich čtení je povoleno vždy.</string>
+    <string name="scopes_not_saved">Změnu se nepodařilo uložit.</string>
     <string name="settings_usage_indicator">Indikátor používání</string>
     <string name="settings_usage_indicator_summary">Zobrazit oznámení, když aplikace používá Tsuyu</string>
     <string name="usage_notification_one">%1$s používá Tsuyu</string>

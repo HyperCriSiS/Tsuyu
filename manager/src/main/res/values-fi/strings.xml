@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Sovellusmuutosten seuraaminen</string>
     <string name="scope_event_app_ops">Sovellustoimintojen muutosten seuraaminen</string>
     <string name="scope_services_hint">Vain nämä järjestelmäpalvelut, yksi riviä kohden (tyhjä: kaikki)</string>
+    <string name="scopes_services_note">Järjestelmäpalvelujen luettelolla ei ole vaikutusta, kun komentotulkin komennot tai käyttäjäpalvelut ovat sallittuja. Järjestelmän ominaisuuksien muuttaminen lasketaan komentotulkin komennoksi. Niiden lukeminen on aina sallittua.</string>
+    <string name="scopes_not_saved">Muutosta ei voitu tallentaa.</string>
     <string name="settings_usage_indicator">Käytön ilmaisin</string>
     <string name="settings_usage_indicator_summary">Näytä ilmoitus, kun sovellus käyttää Tsuyua</string>
     <string name="usage_notification_one">%1$s käyttää Tsuyua</string>

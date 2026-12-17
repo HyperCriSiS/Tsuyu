@@ -433,6 +433,8 @@
     <string name="scope_event_packages">Pantau perubahan aplikasi</string>
     <string name="scope_event_app_ops">Pantau perubahan operasi aplikasi</string>
     <string name="scope_services_hint">Hanya layanan sistem ini, satu per baris (kosong: semua)</string>
+    <string name="scopes_services_note">Daftar layanan sistem tidak berpengaruh selama perintah shell atau layanan pengguna diizinkan. Mengubah properti sistem dihitung sebagai perintah shell. Membacanya selalu diizinkan.</string>
+    <string name="scopes_not_saved">Perubahan tidak dapat disimpan.</string>
     <string name="settings_usage_indicator">Indikator penggunaan</string>
     <string name="settings_usage_indicator_summary">Tampilkan notifikasi selama aplikasi menggunakan Tsuyu</string>
     <string name="usage_notification_one">%1$s sedang menggunakan Tsuyu</string>

@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Uygulama değişikliklerini izle</string>
     <string name="scope_event_app_ops">Uygulama işlemlerindeki değişiklikleri izle</string>
     <string name="scope_services_hint">Yalnızca bu sistem hizmetleri, her satıra bir tane (boş: tümü)</string>
+    <string name="scopes_services_note">Kabuk komutlarına veya kullanıcı hizmetlerine izin verildiği sürece sistem hizmetleri listesinin etkisi yoktur. Sistem özelliklerini değiştirmek kabuk komutu sayılır. Bunları okumaya her zaman izin verilir.</string>
+    <string name="scopes_not_saved">Değişiklik kaydedilemedi.</string>
     <string name="settings_usage_indicator">Kullanım göstergesi</string>
     <string name="settings_usage_indicator_summary">Bir uygulama Tsuyu\'yu kullanırken bildirim göster</string>
     <string name="usage_notification_one">%1$s Tsuyu\'yu kullanıyor</string>

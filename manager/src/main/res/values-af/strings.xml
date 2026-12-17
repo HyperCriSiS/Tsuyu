@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Programveranderinge opmerk</string>
     <string name="scope_event_app_ops">Veranderinge aan programbewerkings opmerk</string>
     <string name="scope_services_hint">Slegs hierdie stelseldienste, een per reël (leeg: almal)</string>
+    <string name="scopes_services_note">Die lys stelseldienste het geen uitwerking solank dopopdragte of gebruikerdienste toegelaat is nie. Die verander van stelseleienskappe tel as \'n dopopdrag. Om hulle te lees is altyd toegelaat.</string>
+    <string name="scopes_not_saved">Die verandering kon nie gestoor word nie.</string>
     <string name="settings_usage_indicator">Gebruiksaanwyser</string>
     <string name="settings_usage_indicator_summary">Wys \'n kennisgewing terwyl \'n program Tsuyu gebruik</string>
     <string name="usage_notification_one">%1$s gebruik Tsuyu</string>

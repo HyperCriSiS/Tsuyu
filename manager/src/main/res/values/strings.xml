@@ -507,6 +507,8 @@
     <string name="scope_event_packages">Notice app changes</string>
     <string name="scope_event_app_ops">Notice app operation changes</string>
     <string name="scope_services_hint">Only these system services, one per line (empty: all)</string>
+    <string name="scopes_services_note">The list of system services has no effect while shell commands or user services are allowed. Changing system properties counts as a shell command. Reading them is always allowed.</string>
+    <string name="scopes_not_saved">The change could not be saved.</string>
     <string name="settings_usage_indicator">Usage indicator</string>
     <string name="settings_usage_indicator_summary">Show a notification while an app is using Tsuyu</string>
     <string name="usage_notification_one">%1$s is using Tsuyu</string>

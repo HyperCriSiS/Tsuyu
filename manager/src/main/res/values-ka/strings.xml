@@ -434,6 +434,8 @@
     <string name="scope_event_packages">აპების ცვლილებების თვალყურის დევნება</string>
     <string name="scope_event_app_ops">აპების ოპერაციების ცვლილებების თვალყურის დევნება</string>
     <string name="scope_services_hint">მხოლოდ ეს სისტემური სერვისები, თითო ხაზზე ერთი (ცარიელი: ყველა)</string>
+    <string name="scopes_services_note">სისტემური სერვისების სიას არ აქვს ეფექტი, სანამ shell-ის ბრძანებები ან მომხმარებლის სერვისები ნებადართულია. სისტემის თვისებების შეცვლა shell-ის ბრძანებად ითვლება. მათი წაკითხვა ყოველთვის ნებადართულია.</string>
+    <string name="scopes_not_saved">ცვლილების შენახვა ვერ მოხერხდა.</string>
     <string name="settings_usage_indicator">გამოყენების ინდიკატორი</string>
     <string name="settings_usage_indicator_summary">შეტყობინების ჩვენება, სანამ აპი იყენებს Tsuyu-ს</string>
     <string name="usage_notification_one">%1$s იყენებს Tsuyu-ს</string>

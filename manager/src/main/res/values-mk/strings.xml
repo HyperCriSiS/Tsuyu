@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Следење промени на апликации</string>
     <string name="scope_event_app_ops">Следење промени на операции на апликации</string>
     <string name="scope_services_hint">Само овие системски услуги, по една во ред (празно: сите)</string>
+    <string name="scopes_services_note">Списокот со системски услуги нема ефект додека се дозволени наредби на школката или кориснички услуги. Менувањето системски својства се смета за наредба на школката. Нивното читање е секогаш дозволено.</string>
+    <string name="scopes_not_saved">Промената не можеше да се зачува.</string>
     <string name="settings_usage_indicator">Индикатор за користење</string>
     <string name="settings_usage_indicator_summary">Прикажи известување додека апликација го користи Tsuyu</string>
     <string name="usage_notification_one">%1$s го користи Tsuyu</string>

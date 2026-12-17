@@ -435,6 +435,8 @@
     <string name="scope_event_packages">Acompanhar mudanças de apps</string>
     <string name="scope_event_app_ops">Acompanhar mudanças em operações de apps</string>
     <string name="scope_services_hint">Somente estes serviços do sistema, um por linha (vazio: todos)</string>
+    <string name="scopes_services_note">A lista de serviços do sistema não tem efeito enquanto comandos de shell ou serviços de usuário estiverem permitidos. Alterar propriedades do sistema conta como um comando de shell. A leitura delas é sempre permitida.</string>
+    <string name="scopes_not_saved">Não foi possível salvar a alteração.</string>
     <string name="settings_usage_indicator">Indicador de uso</string>
     <string name="settings_usage_indicator_summary">Mostrar uma notificação enquanto um app usa o Tsuyu</string>
     <string name="usage_notification_one">%1$s está usando o Tsuyu</string>

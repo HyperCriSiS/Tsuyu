@@ -433,6 +433,8 @@
     <string name="scope_event_packages">Theo dõi thay đổi của ứng dụng</string>
     <string name="scope_event_app_ops">Theo dõi thay đổi thao tác ứng dụng</string>
     <string name="scope_services_hint">Chỉ các dịch vụ hệ thống này, mỗi dòng một dịch vụ (để trống: tất cả)</string>
+    <string name="scopes_services_note">Danh sách dịch vụ hệ thống không có tác dụng khi lệnh shell hoặc dịch vụ người dùng còn được cho phép. Thay đổi thuộc tính hệ thống được tính là lệnh shell. Việc đọc chúng luôn được cho phép.</string>
+    <string name="scopes_not_saved">Không thể lưu thay đổi.</string>
     <string name="settings_usage_indicator">Chỉ báo sử dụng</string>
     <string name="settings_usage_indicator_summary">Hiện thông báo khi có ứng dụng đang dùng Tsuyu</string>
     <string name="usage_notification_one">%1$s đang dùng Tsuyu</string>

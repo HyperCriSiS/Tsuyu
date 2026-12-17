@@ -436,6 +436,8 @@
     <string name="scope_event_packages">Změny nałožkow wobkedźbować</string>
     <string name="scope_event_app_ops">Změny operacijow nałožkow wobkedźbować</string>
     <string name="scope_services_hint">Jenož tute systemowe słužby, jedna na linku (prózdne: wšě)</string>
+    <string name="scopes_services_note">Lisćina systemowych słužbow nima skutk, doniž su shell-přikazy abo wužiwarske słužby dowolene. Změnjenje systemowych kajkosćow płaći jako shell-přikaz. Jich čitanje je přeco dowolene.</string>
+    <string name="scopes_not_saved">Změna njeda so składować.</string>
     <string name="settings_usage_indicator">Wužiwanski pokazowak</string>
     <string name="settings_usage_indicator_summary">Zdźělenku pokazać, mjeztym zo nałožk Tsuyu wužiwa</string>
     <string name="usage_notification_one">%1$s wužiwa Tsuyu</string>

@@ -434,6 +434,8 @@
     <string name="scope_event_packages">App-Änderungen mitbekommen</string>
     <string name="scope_event_app_ops">Änderungen an App-Vorgängen mitbekommen</string>
     <string name="scope_services_hint">Nur diese Systemdienste, einer pro Zeile (leer: alle)</string>
+    <string name="scopes_services_note">Die Liste der Systemdienste wirkt nicht, solange Shell-Befehle oder Benutzerdienste erlaubt sind. Das Ändern von Systemeigenschaften zählt als Shell-Befehl. Das Lesen ist immer erlaubt.</string>
+    <string name="scopes_not_saved">Die Änderung konnte nicht gespeichert werden.</string>
     <string name="settings_usage_indicator">Nutzungsanzeige</string>
     <string name="settings_usage_indicator_summary">Benachrichtigung anzeigen, während eine App Tsuyu nutzt</string>
     <string name="usage_notification_one">%1$s nutzt Tsuyu</string>

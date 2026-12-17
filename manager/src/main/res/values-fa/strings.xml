@@ -434,6 +434,8 @@
     <string name="scope_event_packages">باخبر شدن از تغییرات برنامه‌ها</string>
     <string name="scope_event_app_ops">باخبر شدن از تغییرات عملیات برنامه‌ها</string>
     <string name="scope_services_hint">فقط این سرویس‌های سیستم، هر خط یکی (خالی: همه)</string>
+    <string name="scopes_services_note">تا وقتی فرمان‌های پوسته یا سرویس‌های کاربر مجاز باشند، فهرست سرویس‌های سیستم اثری ندارد. تغییر ویژگی‌های سیستم یک فرمان پوسته به شمار می‌آید. خواندن آن‌ها همیشه مجاز است.</string>
+    <string name="scopes_not_saved">تغییر ذخیره نشد.</string>
     <string name="settings_usage_indicator">نشانگر استفاده</string>
     <string name="settings_usage_indicator_summary">نمایش اعلان هنگامی که برنامه‌ای از Tsuyu استفاده می‌کند</string>
     <string name="usage_notification_one">%1$s در حال استفاده از Tsuyu است</string>

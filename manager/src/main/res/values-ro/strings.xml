@@ -435,6 +435,8 @@
     <string name="scope_event_packages">Urmărirea modificărilor aplicațiilor</string>
     <string name="scope_event_app_ops">Urmărirea modificărilor operațiunilor aplicațiilor</string>
     <string name="scope_services_hint">Doar aceste servicii de sistem, câte unul pe linie (gol: toate)</string>
+    <string name="scopes_services_note">Lista serviciilor de sistem nu are niciun efect cât timp sunt permise comenzile shell sau serviciile de utilizator. Modificarea proprietăților de sistem contează drept comandă shell. Citirea lor este permisă întotdeauna.</string>
+    <string name="scopes_not_saved">Modificarea nu a putut fi salvată.</string>
     <string name="settings_usage_indicator">Indicator de utilizare</string>
     <string name="settings_usage_indicator_summary">Afișează o notificare cât timp o aplicație folosește Tsuyu</string>
     <string name="usage_notification_one">%1$s folosește Tsuyu</string>

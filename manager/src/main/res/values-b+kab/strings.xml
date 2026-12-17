@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Ḍfer ibeddilen n yisnasen</string>
     <string name="scope_event_app_ops">Ḍfer ibeddilen n tmhalin n yisnasen</string>
     <string name="scope_services_hint">Ala imeẓla-a n unagraw, yiwen deg yal izirig (ilem: akk)</string>
+    <string name="scopes_services_note">Tabdart n yimeẓla n unagraw ur tesɛi ara tazrirt skud tiludna n shell neɣ imeẓla n useqdac ttusirgen. Abeddel n tmeẓliyin n unagraw yettwaḥsab d taladna n shell. Taɣuri-nsent tettusireg yal tikkelt.</string>
+    <string name="scopes_not_saved">Ur yezmir ara ad yettwasekles ubeddel.</string>
     <string name="settings_usage_indicator">Anamal n useqdec</string>
     <string name="settings_usage_indicator_summary">Sken ilɣa mi ara yesseqdac usnas Tsuyu</string>
     <string name="usage_notification_one">%1$s yesseqdac Tsuyu</string>

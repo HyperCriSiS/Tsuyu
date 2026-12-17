@@ -433,6 +433,8 @@
     <string name="scope_event_packages">Pantau perubahan apl</string>
     <string name="scope_event_app_ops">Pantau perubahan operasi apl</string>
     <string name="scope_services_hint">Hanya perkhidmatan sistem ini, satu setiap baris (kosong: semua)</string>
+    <string name="scopes_services_note">Senarai perkhidmatan sistem tidak berkesan selagi perintah shell atau perkhidmatan pengguna dibenarkan. Mengubah sifat sistem dikira sebagai perintah shell. Membacanya sentiasa dibenarkan.</string>
+    <string name="scopes_not_saved">Perubahan tidak dapat disimpan.</string>
     <string name="settings_usage_indicator">Penunjuk penggunaan</string>
     <string name="settings_usage_indicator_summary">Tunjukkan pemberitahuan semasa apl menggunakan Tsuyu</string>
     <string name="usage_notification_one">%1$s sedang menggunakan Tsuyu</string>

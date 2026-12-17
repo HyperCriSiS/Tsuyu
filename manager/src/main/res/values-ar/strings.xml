@@ -438,6 +438,8 @@
     <string name="scope_event_packages">ملاحظة تغييرات التطبيقات</string>
     <string name="scope_event_app_ops">ملاحظة تغييرات عمليات التطبيقات</string>
     <string name="scope_services_hint">خدمات النظام هذه فقط، واحدة في كل سطر (فارغ: الكل)</string>
+    <string name="scopes_services_note">قائمة خدمات النظام لا تأثير لها ما دامت أوامر الصدفة أو خدمات المستخدم مسموحًا بها. تغيير خصائص النظام يُعدّ أمر صدفة. قراءتها مسموحة دائمًا.</string>
+    <string name="scopes_not_saved">تعذّر حفظ التغيير.</string>
     <string name="settings_usage_indicator">مؤشر الاستخدام</string>
     <string name="settings_usage_indicator_summary">عرض إشعار أثناء استخدام تطبيق لـ Tsuyu</string>
     <string name="usage_notification_one">%1$s يستخدم Tsuyu</string>

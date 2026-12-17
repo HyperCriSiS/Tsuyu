@@ -434,6 +434,8 @@
     <string name="scope_event_packages">Alkalmazásváltozások figyelése</string>
     <string name="scope_event_app_ops">Alkalmazásműveletek változásainak figyelése</string>
     <string name="scope_services_hint">Csak ezek a rendszerszolgáltatások, soronként egy (üres: mind)</string>
+    <string name="scopes_services_note">A rendszerszolgáltatások listájának nincs hatása, amíg a shell-parancsok vagy a felhasználói szolgáltatások engedélyezve vannak. A rendszertulajdonságok módosítása shell-parancsnak számít. Az olvasásuk mindig engedélyezett.</string>
+    <string name="scopes_not_saved">A módosítást nem sikerült menteni.</string>
     <string name="settings_usage_indicator">Használatjelző</string>
     <string name="settings_usage_indicator_summary">Értesítés megjelenítése, amíg egy alkalmazás a Tsuyu-t használja</string>
     <string name="usage_notification_one">A(z) %1$s a Tsuyu-t használja</string>
