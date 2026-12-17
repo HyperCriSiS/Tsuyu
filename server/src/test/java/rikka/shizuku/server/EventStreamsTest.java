@@ -62,6 +62,8 @@ public class EventStreamsTest {
     }
 
     private int watches;
+    private int unwatches;
+    private boolean canUnwatch = true;
     private boolean supported = true;
     private final Set<Integer> noGrant = new HashSet<>();
     private final EventStreams streams = new EventStreams((uid, stream) -> !noGrant.contains(uid)) {
@@ -70,6 +72,12 @@ public class EventStreamsTest {
         boolean watch(int stream) {
             watches++;
             return supported;
+        }
+
+        @Override
+        boolean unwatch(int stream) {
+            unwatches++;
+            return canUnwatch;
         }
     };
 
@@ -158,6 +166,31 @@ public class EventStreamsTest {
         // An event that is about no app.
         streams.dispatch(EVENT_PACKAGES, -1, null);
         assertEquals(4, owner.events.size() + profile.events.size());
+    }
+
+    @Test
+    public void streamIsWatchedOnlyWhileItHasAListener() {
+        Client a = new Client();
+        Client b = new Client();
+        streams.add(EVENT_APP_OPS, 10001, a);
+        streams.add(EVENT_APP_OPS, 10002, b);
+        streams.add(EVENT_PACKAGES, 10002, b);
+        streams.remove(EVENT_APP_OPS, a.asBinder());
+        assertEquals(0, unwatches);
+        streams.removeUid(10002);
+        assertEquals(2, unwatches);
+        // The next listener starts the watch again.
+        streams.add(EVENT_APP_OPS, 10001, a);
+        assertEquals(3, watches);
+        // A watch that can't be ended is not started a second time, which would report every change twice.
+        canUnwatch = false;
+        streams.remove(EVENT_APP_OPS, a.asBinder());
+        streams.add(EVENT_APP_OPS, 10001, a);
+        assertEquals(3, watches);
+        // A listener that is refused leaves no watch behind.
+        noGrant.add(10003);
+        streams.add(EVENT_PACKAGES, 10003, new Client());
+        assertEquals(3, watches);
     }
 
     @Test

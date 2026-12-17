@@ -31,6 +31,9 @@ public final class PackageShim {
     public static final HiddenMethod WATCH = new HiddenMethod("package", PACKAGE_MANAGER,
             "registerPackageMonitorCallback", "IRemoteCallback,int");
 
+    public static final HiddenMethod UNWATCH = new HiddenMethod("package", PACKAGE_MANAGER,
+            "unregisterPackageMonitorCallback", "IRemoteCallback");
+
     private PackageShim() {
     }
 

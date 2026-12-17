@@ -14,6 +14,10 @@ public final class AppOpsShim {
     public static final HiddenMethod WATCH_MODE = new HiddenMethod("appops", "com.android.internal.app.IAppOpsService",
             "startWatchingMode", "int,String,IAppOpsCallback");
 
+    /** Ends every watch of the com.android.internal.app.IAppOpsCallback. */
+    public static final HiddenMethod STOP_WATCHING_MODE = new HiddenMethod("appops", "com.android.internal.app.IAppOpsService",
+            "stopWatchingMode", "IAppOpsCallback");
+
     private AppOpsShim() {
     }
 

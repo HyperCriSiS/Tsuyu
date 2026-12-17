@@ -15,8 +15,10 @@ import android.os.Parcel;
 import android.os.RemoteException;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import moe.shizuku.server.ITsuyuEventListener;
@@ -29,7 +31,7 @@ import rikka.shizuku.server.util.UserHandleCompat;
 
 /**
  * Changes on the device that apps can listen to instead of asking again and again. The server watches
- * each stream with one observer at the system, from its first listener on, and passes the events on
+ * each stream with one observer at the system, while the stream has a listener, and passes the events on
  * one-way. A listener ends with its process, with the grant of its app, and when it does not take the
  * events in time.
  */
@@ -67,6 +69,8 @@ class EventStreams {
     private final Grants grants;
     private final List<Listener> listeners = new ArrayList<>();
     private final Set<Integer> watched = new HashSet<>();
+    /** What {@link #watch} gave the system, by stream. */
+    private final Map<Integer, Object> callbacks = new HashMap<>();
 
     EventStreams(Grants grants) {
         this.grants = grants;
@@ -76,12 +80,6 @@ class EventStreams {
     synchronized int add(int stream, int uid, ITsuyuEventListener listener) {
         if (listener == null || (stream != EVENT_PACKAGES && stream != EVENT_APP_OPS)) {
             return RESULT_INVALID;
-        }
-        if (!watched.contains(stream)) {
-            if (!watch(stream)) {
-                return RESULT_UNSUPPORTED;
-            }
-            watched.add(stream);
         }
         int count = 0;
         for (Listener l : listeners) {
@@ -94,10 +92,17 @@ class EventStreams {
         if (count >= MAX_LISTENERS_PER_UID || !grants.mayListen(uid, stream)) {
             return RESULT_FAILED;
         }
+        if (!watched.contains(stream)) {
+            if (!watch(stream)) {
+                return RESULT_UNSUPPORTED;
+            }
+            watched.add(stream);
+        }
         Listener l = new Listener(stream, uid, listener);
         try {
             listener.asBinder().linkToDeath(l, 0);
         } catch (RemoteException e) {
+            unwatchUnused();
             return RESULT_FAILED;
         }
         listeners.add(l);
@@ -127,6 +132,20 @@ class EventStreams {
                 } catch (Throwable ignored) {
                     // Already dead.
                 }
+            }
+        }
+        unwatchUnused();
+    }
+
+    /** A stream without a listener costs the system work for nothing. One that can't be ended stays watched. */
+    private void unwatchUnused() {
+        for (int stream : new ArrayList<>(watched)) {
+            boolean used = false;
+            for (Listener l : listeners) {
+                used |= l.stream == stream;
+            }
+            if (!used && unwatch(stream)) {
+                watched.remove(stream);
             }
         }
     }
@@ -160,12 +179,24 @@ class EventStreams {
                 : stream == EVENT_APP_OPS && AppOpsShim.WATCH_MODE.isSupported();
     }
 
-    /** Starts to watch the stream at the system. Called once per stream that could be started. */
+    /** Ends what {@link #watch} started. */
+    boolean unwatch(int stream) {
+        try {
+            (stream == EVENT_PACKAGES ? PackageShim.UNWATCH : AppOpsShim.STOP_WATCHING_MODE).call(callbacks.get(stream));
+            callbacks.remove(stream);
+            return true;
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "can't end the watch of stream %d", stream);
+            return false;
+        }
+    }
+
+    /** Starts to watch the stream at the system. Called only for a stream that is not watched. */
     boolean watch(int stream) {
         try {
             if (stream == EVENT_PACKAGES) {
                 String type = "android.os.IRemoteCallback";
-                PackageShim.WATCH.call(HiddenMethod.asInterface(type, new Callback(type) {
+                Object callback = HiddenMethod.asInterface(type, new Callback(type) {
 
                     @Override
                     void onCall(Parcel data) {
@@ -182,7 +213,9 @@ class EventStreams {
                             }
                         }
                     }
-                }), -1);
+                });
+                PackageShim.WATCH.call(callback, -1);
+                callbacks.put(stream, callback);
             } else {
                 String type = "com.android.internal.app.IAppOpsCallback";
                 Object callback = HiddenMethod.asInterface(type, new Callback(type) {
@@ -212,6 +245,7 @@ class EventStreams {
                         }
                     }
                 }
+                callbacks.put(stream, callback);
             }
             return true;
         } catch (Throwable tr) {
