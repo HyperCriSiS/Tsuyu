@@ -3,6 +3,8 @@ package moe.shizuku.manager.authorization
 import moe.shizuku.manager.utils.ActivityLog
 import android.app.Activity
 import android.app.Dialog
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.hardware.biometrics.BiometricManager
@@ -94,6 +96,17 @@ internal fun Activity.confirmWithScreenLock(label: String, onConfirmed: () -> Un
                 }
             }
         })
+}
+
+/**
+ * The same for a grant made in a list, whose views know only a context. Without an activity nothing is
+ * granted. Taking access away never asks.
+ */
+internal fun Context.confirmGrant(label: String, onConfirmed: () -> Unit) {
+    when (this) {
+        is Activity -> confirmWithScreenLock(label, onConfirmed)
+        is ContextWrapper -> baseContext.confirmGrant(label, onConfirmed)
+    }
 }
 
 class RequestPermissionActivity : AppActivity() {

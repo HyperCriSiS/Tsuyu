@@ -13,6 +13,7 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.confirmGrant
 import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
@@ -149,9 +150,12 @@ class HomeAppsViewHolder(
         actionLabel = if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all
         // Shown in the overflow menu of the screen, not on the card.
         action = if (apps.size > 1) fun() {
-            // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
-            apps.filter { isOn(it) == allGranted }.forEach { setGranted(it, !allGranted) }
-            onChanged()
+            val change = {
+                // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
+                apps.filter { isOn(it) == allGranted }.forEach { setGranted(it, !allGranted) }
+                onChanged()
+            }
+            if (allGranted) change() else context.confirmGrant(context.getString(actionLabel), change)
         } else null
 
         binding.action2.isVisible = pausedApps.isNotEmpty() || count > 0
@@ -175,7 +179,8 @@ class HomeAppsViewHolder(
                     Toast.makeText(context, context.getString(R.string.home_apps_still_allowed,
                         left.joinToString { it.second.label }), Toast.LENGTH_LONG).show()
                 }
-            } else {
+                onChanged()
+            } else context.confirmGrant(context.getString(R.string.home_apps_resume)) {
                 // Apps that were uninstalled since are not in the list anymore.
                 val stored = apps.filter { entry(it) in pausedApps }
                 stored.forEach { setGranted(it, true, log = false) }
@@ -183,8 +188,8 @@ class HomeAppsViewHolder(
                 val failed = stored.filterNot { state(it)?.granted == true }
                 paused = failed.map { entry(it) }.toSet()
                 if (failed.size < stored.size) ActivityLog.add(ActivityLog.Event.APPS_RESUMED)
+                onChanged()
             }
-            onChanged()
         }
 
         bindRows()
@@ -240,9 +245,16 @@ class HomeAppsViewHolder(
             val toggle = View.OnClickListener {
                 // What the row shows decides, not a new read: once a timed grant has run out, turning off
                 // the row that still shows "on" would otherwise grant for good.
-                setGranted(pi, !on)
-                show(state(pi))
-                onChanged()
+                val change = {
+                    setGranted(pi, !on)
+                    show(state(pi))
+                    onChanged()
+                }
+                if (on) change() else {
+                    // The tap has moved the switch already. It goes on once the screen lock is passed.
+                    row.switchWidget.isChecked = false
+                    context.confirmGrant(app.label, change)
+                }
             }
             // With the access log on, the row shows it. Otherwise a tap on an app with access opens
             // its scopes, and on any other app it turns the access on. The switch always changes the access.
