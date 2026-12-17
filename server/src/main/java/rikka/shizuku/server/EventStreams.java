@@ -58,8 +58,19 @@ class EventStreams {
         }
     }
 
+    /** Whether the app of the UID may get the events of the stream right now. */
+    interface Grants {
+
+        boolean mayListen(int uid, int stream);
+    }
+
+    private final Grants grants;
     private final List<Listener> listeners = new ArrayList<>();
     private final Set<Integer> watched = new HashSet<>();
+
+    EventStreams(Grants grants) {
+        this.grants = grants;
+    }
 
     /** @return a RESULT value */
     synchronized int add(int stream, int uid, ITsuyuEventListener listener) {
@@ -79,7 +90,8 @@ class EventStreams {
             }
             count += l.uid == uid ? 1 : 0;
         }
-        if (count >= MAX_LISTENERS_PER_UID) {
+        // Asked again under the lock that removeUid takes: the grant may have ended since the caller was checked.
+        if (count >= MAX_LISTENERS_PER_UID || !grants.mayListen(uid, stream)) {
             return RESULT_FAILED;
         }
         Listener l = new Listener(stream, uid, listener);
@@ -129,9 +141,13 @@ class EventStreams {
                 continue;
             }
             try {
+                // A timed grant can be over before the server takes it back.
+                if (!grants.mayListen(l.uid, stream)) {
+                    throw new SecurityException();
+                }
                 l.listener.onEvent(stream, event);
             } catch (Throwable tr) {
-                // Dead, or it does not take its events and the buffer for them is full.
+                // No grant, dead, or it does not take its events and the buffer for them is full.
                 remove(stream, l.listener.asBinder());
             }
         }

@@ -33,10 +33,11 @@ final class TsuyuService extends ITsuyuService.Stub {
     private static final Logger LOGGER = new Logger("TsuyuService");
 
     private final ShizukuService service;
-    final EventStreams events = new EventStreams();
+    final EventStreams events;
 
     TsuyuService(ShizukuService service) {
         this.service = service;
+        events = new EventStreams(service::mayListen);
     }
 
     /** Whether the server holds the permission, as root always. False also if that can't be told. */

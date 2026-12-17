@@ -84,6 +84,17 @@ public class TimedGrantsTest {
     }
 
     @Test
+    public void grantIsOverFromTheDeadlineUntilItIsDropped() {
+        grants.put(10001, 100);
+        assertFalse(grants.isOver(10001, 99));
+        assertTrue(grants.isOver(10001, 100));
+        // An app that never had a timed grant has none that is over.
+        assertFalse(grants.isOver(10002, 100));
+        grants.expire(10001, 100);
+        assertFalse(grants.isOver(10001, 100));
+    }
+
+    @Test
     public void expireDropsOnlyADueGrantAndReportsItOnce() {
         grants.put(10001, 100);
         assertFalse(grants.expire(10001, 99));

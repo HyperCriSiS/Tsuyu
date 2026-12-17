@@ -432,13 +432,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             return;
         }
         LOGGER.i("the timed grant for uid %d is over", uid);
-        tsuyuService.events.removeUid(uid);
         // The lock attachApplication holds while it adds a client, so none keeps the grant it just read.
         synchronized (this) {
             for (ClientRecord record : clientManager.findClients(uid)) {
                 record.allowed = false;
             }
         }
+        // After the records: a listener that is added meanwhile sees that the grant is gone.
+        tsuyuService.events.removeUid(uid);
         // Also ends the remote processes and user services the app started, as a revoke does.
         int userId = UserHandleCompat.getUserId(uid);
         for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
@@ -491,7 +492,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
             if (!allowed) {
                 clientManager.timedGrants.remove(uid);
-                tsuyuService.events.removeUid(uid);
             }
 
             List<ClientRecord> records = clientManager.findClients(uid);
@@ -501,6 +501,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
                     onPermissionRevoked(record.packageName);
                 }
+            }
+            if (!allowed) {
+                // After the records: a listener that is added meanwhile sees that the grant is gone.
+                tsuyuService.events.removeUid(uid);
             }
 
             for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
@@ -741,6 +745,31 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             enforceScope(configManager.peek(callingUid), scope, name);
             recordUse(callingUid, ServerConstants.ACCESS_TSUYU + name);
         }
+    }
+
+    /**
+     * Whether the app of the UID may get the events of the stream right now, by what the server holds: its
+     * scopes, its grant and a timed grant that may be over without the server having taken it back yet.
+     */
+    boolean mayListen(int uid, int stream) {
+        if (!isApp(uid)) {
+            return true;
+        }
+        ShizukuConfig.PackageEntry entry = configManager.peek(uid);
+        int scope = stream == TsuyuConstants.EVENT_PACKAGES ? TsuyuConstants.SCOPE_EVENT_PACKAGES : TsuyuConstants.SCOPE_EVENT_APP_OPS;
+        boolean kept = entry != null && entry.isAllowed();
+        if ((entry != null && !Scopes.allows(entry.scopes, scope))
+                || (!kept && clientManager.timedGrants.isOver(uid, SystemClock.elapsedRealtime()))) {
+            return false;
+        }
+        List<ClientRecord> records = clientManager.findClients(uid);
+        for (ClientRecord record : records) {
+            if (record.allowed) {
+                return true;
+            }
+        }
+        // A legacy client has no record.
+        return kept && records.isEmpty();
     }
 
     /** For getStartInfo of the Tsuyu service. */

@@ -16,7 +16,9 @@ import org.junit.Test;
 
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import moe.shizuku.server.ITsuyuEventListener;
 
@@ -61,7 +63,8 @@ public class EventStreamsTest {
 
     private int watches;
     private boolean supported = true;
-    private final EventStreams streams = new EventStreams() {
+    private final Set<Integer> noGrant = new HashSet<>();
+    private final EventStreams streams = new EventStreams((uid, stream) -> !noGrant.contains(uid)) {
 
         @Override
         boolean watch(int stream) {
@@ -118,6 +121,26 @@ public class EventStreamsTest {
         assertEquals(0, dies.events.size() + revoked.events.size() + removed.events.size());
         assertEquals(1, stays.events.size());
         assertEquals(0, revoked.deathRecipients.size() + removed.deathRecipients.size());
+    }
+
+    @Test
+    public void appWithoutGrantNeitherAddsAListenerNorGetsEvents() {
+        Client late = new Client();
+        Client expired = new Client();
+        Client stays = new Client();
+        // The grant ended between the check of the caller and the add.
+        noGrant.add(10001);
+        assertEquals(RESULT_FAILED, streams.add(EVENT_PACKAGES, 10001, late));
+        streams.add(EVENT_PACKAGES, 10002, expired);
+        streams.add(EVENT_PACKAGES, 10003, stays);
+        // The grant ended and the server has not taken it back yet.
+        noGrant.add(10002);
+        streams.dispatch(EVENT_PACKAGES, null);
+        noGrant.clear();
+        streams.dispatch(EVENT_PACKAGES, null);
+        assertEquals(0, late.events.size() + expired.events.size());
+        assertEquals(0, late.deathRecipients.size() + expired.deathRecipients.size());
+        assertEquals(2, stays.events.size());
     }
 
     @Test

@@ -64,6 +64,12 @@ final class TimedGrants {
         return deadline != null && now < deadline;
     }
 
+    /** Whether the UID has a grant whose deadline has passed and that {@link #expire} has not dropped yet. */
+    synchronized boolean isOver(int uid, long now) {
+        Long deadline = deadlines.get(uid);
+        return deadline != null && now >= deadline;
+    }
+
     /** The time the grant of the UID still lasts, 0 if there is none. */
     synchronized long remaining(int uid, long now) {
         Long deadline = deadlines.get(uid);
