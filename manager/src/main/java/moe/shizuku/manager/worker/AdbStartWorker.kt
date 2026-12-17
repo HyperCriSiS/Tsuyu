@@ -56,7 +56,7 @@ import rikka.shizuku.Shizuku
 class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     // Wireless debugging stays off outside trusted networks. Look again later: once the delay is over,
     // a new Wi-Fi connection runs the check right away.
-    private fun waitForTrustedWifi(prepareOnly: Boolean, force: Boolean, preferTcp: Boolean): Result {
+    private fun waitForTrustedWifi(prepareOnly: Boolean, force: Boolean): Result {
         val unreadable = TrustedWifi.currentSsid(applicationContext) == null
         if (BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
             BootLog.add(BootLog.Event.WAITING_WIFI, if (unreadable) "network name unreadable, allow location all the time" else "trusted network")
@@ -64,7 +64,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val state = if (unreadable) WorkerState.AWAITING_WIFI_NAME else WorkerState.AWAITING_TRUSTED_WIFI
         updateNotification(applicationContext, state, prepareOnly)
         // Once the old server is gone, a server of any start will do.
-        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force && Shizuku.pingBinder(), preferTcp)
+        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force && Shizuku.pingBinder())
         return Result.success()
     }
 
@@ -78,7 +78,6 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     private suspend fun attempt(): Result {
         val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
         val force = inputData.getBoolean(KEY_FORCE, false)
-        val preferTcp = inputData.getBoolean(KEY_PREFER_TCP, false)
         var start: Int? = null
         // A cold process gets the binder of a running server a moment after it starts.
         while (!force && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() < BINDER_WAIT_MS) delay(100)
@@ -115,7 +114,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 step = env.startStep(adbEnsured = true)
             }
             // Without a TCP port to use, only wireless debugging is left: change no setting while it must stay off.
-            if (step == AdbEnvironment.Step.WAIT_TRUSTED_WIFI) return waitForTrustedWifi(prepareOnly, force, preferTcp)
+            if (step == AdbEnvironment.Step.WAIT_TRUSTED_WIFI) return waitForTrustedWifi(prepareOnly, force)
             env.listeningPort?.let {
                 if (!env.tcpMode && ShizukuSettings.getCloseTcpPort()) AdbStarter.stopTcp(applicationContext, it)
             }
@@ -338,10 +337,11 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         // force: restart a running server. Without it the worker leaves a server alone that came up meanwhile.
         fun enqueue(
             context: Context, delayMinutes: Long = 0, prepareOnly: Boolean = false, force: Boolean = false,
-            preferTcp: Boolean = false, startId: String = ActivityLog.startId,
+            startId: String = ActivityLog.startId,
         ) {
             val cb = Constraints.Builder()
-            if (AdbEnvironment.readForWifi(context).wifiRequired && !(preferTcp && ShizukuSettings.getTcpMode())) {
+            // Also for a restart after an update: with no TCP port open, the search over Wi-Fi has to wait for it.
+            if (AdbEnvironment.readForWifi(context).wifiRequired) {
                 // Any Wi-Fi works for wireless debugging, including metered hotspots and networks without internet.
                 val wifi = NetworkRequest.Builder()
                     .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
@@ -355,7 +355,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val request = OneTimeWorkRequestBuilder<AdbStartWorker>()
                 .setConstraints(constraints)
                 .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
-                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_PREFER_TCP to preferTcp, KEY_START_ID to startId))
+                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_START_ID to startId))
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(
@@ -378,7 +378,6 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
         private const val KEY_PREPARE_ONLY = "prepare_only"
         private const val KEY_FORCE = "force"
-        private const val KEY_PREFER_TCP = "prefer_tcp"
         private const val KEY_START_ID = "start_id"
         private const val BINDER_WAIT_MS = 2_000L
         private const val MAX_WADB_TOGGLES = 2
