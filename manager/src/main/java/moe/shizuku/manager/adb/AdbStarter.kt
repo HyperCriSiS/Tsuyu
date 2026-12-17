@@ -25,8 +25,9 @@ import rikka.shizuku.Shizuku
 
 object AdbStarter {
     // prepareOnly: switch adbd to the TCP port and stop there, without starting the server.
+    // loopback: this start goes the loopback way, which the setting alone does not tell.
     // Returns the number of the start for ShizukuStateMachine.startEnded, null with prepareOnly.
-    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null, prepareOnly: Boolean = false): Int? {
+    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null, prepareOnly: Boolean = false, loopback: Boolean = false): Int? {
         suspend fun AdbClient.runCommand(cmd: String) {
             command(cmd) { log?.invoke(String(it)) }
         }
@@ -63,7 +64,7 @@ object AdbStarter {
                 if (prepareOnly) return@withContext
                 ActivityLog.startPath = when {
                     port != tcpPort && port != EnvironmentUtils.getAdbTcpPort() -> "wireless"
-                    ShizukuSettings.getLoopbackStart() -> "loopback"
+                    loopback -> "loopback"
                     else -> "tcp"
                 } + ":$port"
         

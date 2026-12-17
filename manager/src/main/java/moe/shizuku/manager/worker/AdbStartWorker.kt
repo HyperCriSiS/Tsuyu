@@ -256,7 +256,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }.first()
             
             BootLog.add(BootLog.Event.PORT_FOUND, port.toString())
-            start = AdbStarter.startAdb(applicationContext, port, prepareOnly = prepareOnly)
+            start = AdbStarter.startAdb(applicationContext, port, prepareOnly = prepareOnly, loopback = env.loopback)
             if (prepareOnly) {
                 // The server stays down. Later starts find the open port and need no Wi-Fi.
                 if (!isPortListening(ShizukuSettings.getTcpPort(), waitMs = 5_000)) {
