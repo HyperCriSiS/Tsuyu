@@ -30,6 +30,22 @@ class DiagnosticsTest {
     }
 
     @Test
+    fun developerOptionsFollowFromRunningAdb() {
+        val unreadable = healthy.copy(developerOptions = false)
+        assertEquals(Status.OK, status(unreadable)[Id.DEVELOPER_OPTIONS])
+        val adbOff = env.copy(usbDebugging = false, wirelessDebugging = false)
+        assertEquals(Status.OK, status(unreadable.copy(env = adbOff, transport = Transport.TCP))[Id.DEVELOPER_OPTIONS])
+        assertEquals(Status.PROBLEM, status(unreadable.copy(env = adbOff, transport = null))[Id.DEVELOPER_OPTIONS])
+    }
+
+    @Test
+    fun wirelessDebuggingIsNotNeededOverTcp() {
+        val tcp = healthy.copy(env = env.copy(wirelessDebugging = false), transport = Transport.TCP)
+        assertEquals(Status.OK, status(tcp)[Id.WIRELESS_DEBUGGING])
+        assertEquals(Status.WARNING, status(tcp.copy(transport = null))[Id.WIRELESS_DEBUGGING])
+    }
+
+    @Test
     fun usbOffIsOnlyAWarningWithWirelessDebugging() {
         val off = env.copy(usbDebugging = false)
         assertEquals(Status.WARNING, status(healthy.copy(env = off))[Id.USB_DEBUGGING])

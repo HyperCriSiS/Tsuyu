@@ -32,7 +32,7 @@ object Diagnostics {
     fun evaluate(input: Input): List<Check> = with(input) {
         val root = env.root
         buildList {
-            add(Check(Id.DEVELOPER_OPTIONS, if (developerOptions || root) Status.OK else Status.PROBLEM))
+            add(Check(Id.DEVELOPER_OPTIONS, if (developerOptions || root || env.adbdAlive || transport != null) Status.OK else Status.PROBLEM))
             if (!root) {
                 add(Check(Id.USB_DEBUGGING, when {
                     env.usbDebugging -> Status.OK
@@ -40,7 +40,7 @@ object Diagnostics {
                     else -> Status.PROBLEM
                 }))
                 if (wirelessSupported) {
-                    add(Check(Id.WIRELESS_DEBUGGING, if (env.wirelessDebugging) Status.OK else Status.WARNING))
+                    add(Check(Id.WIRELESS_DEBUGGING, if (env.wirelessDebugging || transport == Transport.TCP) Status.OK else Status.WARNING))
                     add(Check(Id.WIFI, if (onWifi || !env.wifiRequired) Status.OK else Status.PROBLEM))
                 }
             }

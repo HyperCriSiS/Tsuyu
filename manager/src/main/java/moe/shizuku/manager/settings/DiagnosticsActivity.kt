@@ -10,11 +10,17 @@ import android.net.NetworkCapabilities
 import androidx.core.net.toUri
 import android.os.Build
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.ViewGroup
 import android.provider.Settings
 import android.widget.Toast
 import androidx.core.app.NotificationManagerCompat
 import androidx.fragment.app.Fragment
+import androidx.core.content.ContextCompat
 import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import androidx.preference.PreferenceFragmentCompat
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -43,6 +49,9 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         preferenceScreen = preferenceManager.createPreferenceScreen(requireContext())
     }
 
+    override fun onCreateRecyclerView(inflater: LayoutInflater, parent: ViewGroup, savedInstanceState: Bundle?): RecyclerView =
+        super.onCreateRecyclerView(inflater, parent, savedInstanceState).apply { applySettingsInsets() }
+
     override fun onResume() {
         super.onResume()
         refresh()
@@ -50,7 +59,10 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
 
     private fun refresh() {
         val context = requireContext()
-        val screen = preferenceScreen.apply { removeAll() }
+        preferenceScreen.removeAll()
+        // Same structure as the settings screen, so the theme styles the rows as cards.
+        preferenceScreen.addPreference(Preference(context, null, 0, R.style.Preference_Rikka_Material3_Empty))
+        val screen = PreferenceCategory(context).also { preferenceScreen.addPreference(it) }
         val rows = mutableListOf<Pair<Status, String>>()
         val input = read(context)
         for (check in Diagnostics.evaluate(input)) {
@@ -58,11 +70,12 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             rows += check.status to title
             screen.addPreference(Preference(context).apply {
                 isIconSpaceReserved = true
-                setIcon(if (check.status == Status.OK) R.drawable.ic_check_circle_24 else R.drawable.ic_warning_24)
+                icon = statusIcon(context, check.status)
                 this.title = title
                 if (check.status != Status.OK) hint(check.id)?.let { setSummary(it) }
                 val action = action(check.id)
-                if (check.status != Status.OK && action != null) setOnPreferenceClickListener { action(context); true }
+                val alwaysOpen = check.id == Id.USB_DEBUGGING || check.id == Id.WIRELESS_DEBUGGING
+                if (action != null && (check.status != Status.OK || alwaysOpen)) setOnPreferenceClickListener { action(context); true }
             })
         }
         Diagnostics.vendor(Build.MANUFACTURER)?.let { vendor ->
@@ -107,6 +120,13 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             transport = if (running) Diagnostics.transport(env) else null,
         )
     }
+
+    private fun statusIcon(context: Context, status: Status) =
+        ContextCompat.getDrawable(context, if (status == Status.OK) R.drawable.ic_check_circle_24 else R.drawable.ic_warning_24)!!
+            .mutate().apply {
+                setTint(MaterialColors.getColor(context,
+                    if (status == Status.OK) androidx.appcompat.R.attr.colorControlNormal else R.attr.goldColor, 0))
+            }
 
     private fun title(context: Context, id: Id, input: Diagnostics.Input): String = when (id) {
         Id.DEVELOPER_OPTIONS -> context.getString(R.string.development_settings)

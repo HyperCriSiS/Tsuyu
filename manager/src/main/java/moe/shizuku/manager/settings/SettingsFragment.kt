@@ -528,24 +528,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         savedInstanceState: Bundle?
     ): RecyclerView {
         val recyclerView = super.onCreateRecyclerView(inflater, parent, savedInstanceState)
-
-        ViewCompat.setOnApplyWindowInsetsListener(recyclerView) { v, insets ->
-            val systemBarsInsets = insets.getInsets(Type.systemBars() or Type.displayCutout())
-            recyclerView.addItemSpacing(
-                left = systemBarsInsets.left.toFloat(),
-                right = systemBarsInsets.right.toFloat()
-            )
-            recyclerView.setPadding(
-                recyclerView.paddingLeft,
-                recyclerView.paddingTop,
-                recyclerView.paddingRight,
-                systemBarsInsets.bottom
-            )
-            insets
-        }
-
-        recyclerView.fixEdgeEffect()
-
+        recyclerView.applySettingsInsets()
         return recyclerView
     }
 
@@ -806,3 +789,23 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
 // Languages without a name in Android's locale data.
 private val MISSING_LANGUAGE_NAMES = mapOf("cak" to "Kaqchikel")
+
+/** Insets and edge effect shared by the settings screens. */
+internal fun RecyclerView.applySettingsInsets() {
+    ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
+        val systemBarsInsets = insets.getInsets(Type.systemBars() or Type.displayCutout())
+        addItemSpacing(
+            left = systemBarsInsets.left.toFloat(),
+            right = systemBarsInsets.right.toFloat()
+        )
+        setPadding(
+            paddingLeft,
+            paddingTop,
+            paddingRight,
+            systemBarsInsets.bottom
+        )
+        insets
+    }
+
+    fixEdgeEffect()
+}
