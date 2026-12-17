@@ -423,6 +423,16 @@
     <string name="access_log_entry">Jumlah: %1$d, terakhir: %2$s</string>
     <string name="access_log_shell">Perintah shell</string>
     <string name="access_log_user_service">Layanan pengguna</string>
+    <string name="scopes_title">Akses yang diizinkan</string>
+    <string name="scopes_note">Aplikasi yang boleh memakai perintah shell atau layanan pengguna juga dapat melakukan semua hal lainnya.</string>
+    <string name="scope_binder">Layanan sistem</string>
+    <string name="scope_packages">Bekukan, tangguhkan, dan hentikan aplikasi</string>
+    <string name="scope_app_ops">Ubah operasi aplikasi</string>
+    <string name="scope_permissions">Beri dan cabut izin</string>
+    <string name="scope_settings">Ubah setelan</string>
+    <string name="scope_event_packages">Pantau perubahan aplikasi</string>
+    <string name="scope_event_app_ops">Pantau perubahan operasi aplikasi</string>
+    <string name="scope_services_hint">Hanya layanan sistem ini, satu per baris (kosong: semua)</string>
     <string name="settings_usage_indicator">Indikator penggunaan</string>
     <string name="settings_usage_indicator_summary">Tampilkan notifikasi selama aplikasi menggunakan Tsuyu</string>
     <string name="usage_notification_one">%1$s sedang menggunakan Tsuyu</string>

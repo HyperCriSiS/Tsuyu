@@ -424,6 +424,16 @@
     <string name="access_log_entry">რაოდენობა: %1$d, ბოლოს: %2$s</string>
     <string name="access_log_shell">Shell-ის ბრძანებები</string>
     <string name="access_log_user_service">მომხმარებლის სერვისი</string>
+    <string name="scopes_title">დაშვებული წვდომა</string>
+    <string name="scopes_note">აპს, რომელსაც shell-ის ბრძანებების ან მომხმარებლის სერვისების გამოყენება შეუძლია, სხვა ყველაფრის გაკეთებაც შეუძლია.</string>
+    <string name="scope_binder">სისტემური სერვისები</string>
+    <string name="scope_packages">აპების გაყინვა, შეჩერება და გათიშვა</string>
+    <string name="scope_app_ops">აპების ოპერაციების შეცვლა</string>
+    <string name="scope_permissions">ნებართვების მინიჭება და გაუქმება</string>
+    <string name="scope_settings">პარამეტრების შეცვლა</string>
+    <string name="scope_event_packages">აპების ცვლილებების თვალყურის დევნება</string>
+    <string name="scope_event_app_ops">აპების ოპერაციების ცვლილებების თვალყურის დევნება</string>
+    <string name="scope_services_hint">მხოლოდ ეს სისტემური სერვისები, თითო ხაზზე ერთი (ცარიელი: ყველა)</string>
     <string name="settings_usage_indicator">გამოყენების ინდიკატორი</string>
     <string name="settings_usage_indicator_summary">შეტყობინების ჩვენება, სანამ აპი იყენებს Tsuyu-ს</string>
     <string name="usage_notification_one">%1$s იყენებს Tsuyu-ს</string>

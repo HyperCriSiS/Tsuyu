@@ -424,6 +424,16 @@
     <string name="access_log_entry">Sayı: %1$d, son: %2$s</string>
     <string name="access_log_shell">Kabuk komutları</string>
     <string name="access_log_user_service">Kullanıcı hizmeti</string>
+    <string name="scopes_title">İzin verilen erişim</string>
+    <string name="scopes_note">Kabuk komutlarını veya kullanıcı hizmetlerini kullanabilen bir uygulama diğer her şeyi de yapabilir.</string>
+    <string name="scope_binder">Sistem hizmetleri</string>
+    <string name="scope_packages">Uygulamaları dondur, askıya al ve durdur</string>
+    <string name="scope_app_ops">Uygulama işlemlerini değiştir</string>
+    <string name="scope_permissions">İzin ver ve izinleri geri al</string>
+    <string name="scope_settings">Ayarları değiştir</string>
+    <string name="scope_event_packages">Uygulama değişikliklerini izle</string>
+    <string name="scope_event_app_ops">Uygulama işlemlerindeki değişiklikleri izle</string>
+    <string name="scope_services_hint">Yalnızca bu sistem hizmetleri, her satıra bir tane (boş: tümü)</string>
     <string name="settings_usage_indicator">Kullanım göstergesi</string>
     <string name="settings_usage_indicator_summary">Bir uygulama Tsuyu\'yu kullanırken bildirim göster</string>
     <string name="usage_notification_one">%1$s Tsuyu\'yu kullanıyor</string>

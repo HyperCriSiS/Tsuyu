@@ -424,6 +424,16 @@
     <string name="access_log_entry">Antal: %1$d, senast: %2$s</string>
     <string name="access_log_shell">Skalkommandon</string>
     <string name="access_log_user_service">Användartjänst</string>
+    <string name="scopes_title">Tillåten åtkomst</string>
+    <string name="scopes_note">En app som får använda skalkommandon eller användartjänster kan också göra allt annat.</string>
+    <string name="scope_binder">Systemtjänster</string>
+    <string name="scope_packages">Frys, pausa och stoppa appar</string>
+    <string name="scope_app_ops">Ändra appåtgärder</string>
+    <string name="scope_permissions">Bevilja och återkalla behörigheter</string>
+    <string name="scope_settings">Ändra inställningar</string>
+    <string name="scope_event_packages">Lägg märke till appändringar</string>
+    <string name="scope_event_app_ops">Lägg märke till ändringar i appåtgärder</string>
+    <string name="scope_services_hint">Endast dessa systemtjänster, en per rad (tom: alla)</string>
     <string name="settings_usage_indicator">Användningsindikator</string>
     <string name="settings_usage_indicator_summary">Visa en avisering medan en app använder Tsuyu</string>
     <string name="usage_notification_one">%1$s använder Tsuyu</string>

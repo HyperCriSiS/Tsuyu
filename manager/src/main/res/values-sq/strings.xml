@@ -424,6 +424,16 @@
     <string name="access_log_entry">Numri: %1$d, së fundi: %2$s</string>
     <string name="access_log_shell">Komanda shell</string>
     <string name="access_log_user_service">Shërbim përdoruesi</string>
+    <string name="scopes_title">Qasja e lejuar</string>
+    <string name="scopes_note">Një aplikacion që mund të përdorë komanda shell ose shërbime përdoruesi mund të bëjë edhe gjithçka tjetër.</string>
+    <string name="scope_binder">Shërbimet e sistemit</string>
+    <string name="scope_packages">Ngrij, pezullo dhe ndalo aplikacione</string>
+    <string name="scope_app_ops">Ndrysho veprimet e aplikacioneve</string>
+    <string name="scope_permissions">Jep dhe hiq leje</string>
+    <string name="scope_settings">Ndrysho cilësimet</string>
+    <string name="scope_event_packages">Vëre ndryshimet e aplikacioneve</string>
+    <string name="scope_event_app_ops">Vëre ndryshimet e veprimeve të aplikacioneve</string>
+    <string name="scope_services_hint">Vetëm këto shërbime të sistemit, një për rresht (bosh: të gjitha)</string>
     <string name="settings_usage_indicator">Treguesi i përdorimit</string>
     <string name="settings_usage_indicator_summary">Shfaq një njoftim ndërsa një aplikacion përdor Tsuyu</string>
     <string name="usage_notification_one">%1$s po përdor Tsuyu</string>

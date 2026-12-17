@@ -428,6 +428,16 @@
     <string name="access_log_entry">العدد: %1$d، آخر مرة: %2$s</string>
     <string name="access_log_shell">أوامر Shell</string>
     <string name="access_log_user_service">خدمة المستخدم</string>
+    <string name="scopes_title">الوصول المسموح به</string>
+    <string name="scopes_note">التطبيق الذي يُسمح له بأوامر الصدفة أو خدمات المستخدم يستطيع فعل كل شيء آخر أيضًا.</string>
+    <string name="scope_binder">خدمات النظام</string>
+    <string name="scope_packages">تجميد التطبيقات وتعليقها وإيقافها</string>
+    <string name="scope_app_ops">تغيير عمليات التطبيقات</string>
+    <string name="scope_permissions">منح الأذونات وإلغاؤها</string>
+    <string name="scope_settings">تغيير الإعدادات</string>
+    <string name="scope_event_packages">ملاحظة تغييرات التطبيقات</string>
+    <string name="scope_event_app_ops">ملاحظة تغييرات عمليات التطبيقات</string>
+    <string name="scope_services_hint">خدمات النظام هذه فقط، واحدة في كل سطر (فارغ: الكل)</string>
     <string name="settings_usage_indicator">مؤشر الاستخدام</string>
     <string name="settings_usage_indicator_summary">عرض إشعار أثناء استخدام تطبيق لـ Tsuyu</string>
     <string name="usage_notification_one">%1$s يستخدم Tsuyu</string>

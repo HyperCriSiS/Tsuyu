@@ -424,6 +424,16 @@
     <string name="access_log_entry">تعداد: %1$d، آخری: %2$s</string>
     <string name="access_log_shell">شیل کمانڈز</string>
     <string name="access_log_user_service">یوزر سروس</string>
+    <string name="scopes_title">اجازت یافتہ رسائی</string>
+    <string name="scopes_note">جو ایپ شیل کمانڈز یا یوزر سروسز استعمال کر سکتی ہے، وہ باقی سب کچھ بھی کر سکتی ہے۔</string>
+    <string name="scope_binder">سسٹم سروسز</string>
+    <string name="scope_packages">ایپس کو منجمد، معطل اور بند کریں</string>
+    <string name="scope_app_ops">ایپ آپریشنز تبدیل کریں</string>
+    <string name="scope_permissions">اجازتیں دیں اور واپس لیں</string>
+    <string name="scope_settings">ترتیبات تبدیل کریں</string>
+    <string name="scope_event_packages">ایپ کی تبدیلیوں سے باخبر رہیں</string>
+    <string name="scope_event_app_ops">ایپ آپریشنز کی تبدیلیوں سے باخبر رہیں</string>
+    <string name="scope_services_hint">صرف یہ سسٹم سروسز، ہر سطر میں ایک (خالی: سب)</string>
     <string name="settings_usage_indicator">استعمال کا اشارہ</string>
     <string name="settings_usage_indicator_summary">جب کوئی ایپ Tsuyu استعمال کر رہی ہو تو اطلاع دکھائیں</string>
     <string name="usage_notification_one">%1$s Tsuyu استعمال کر رہی ہے</string>

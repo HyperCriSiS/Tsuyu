@@ -425,6 +425,16 @@
     <string name="access_log_entry">מספר: %1$d, לאחרונה: %2$s</string>
     <string name="access_log_shell">פקודות Shell</string>
     <string name="access_log_user_service">שירות משתמש</string>
+    <string name="scopes_title">גישה מותרת</string>
+    <string name="scopes_note">אפליקציה שמותר לה להשתמש בפקודות מעטפת או בשירותי משתמש יכולה לעשות גם את כל השאר.</string>
+    <string name="scope_binder">שירותי מערכת</string>
+    <string name="scope_packages">הקפאה, השהיה ועצירה של אפליקציות</string>
+    <string name="scope_app_ops">שינוי פעולות של אפליקציות</string>
+    <string name="scope_permissions">הענקה וביטול של הרשאות</string>
+    <string name="scope_settings">שינוי הגדרות</string>
+    <string name="scope_event_packages">מעקב אחר שינויים באפליקציות</string>
+    <string name="scope_event_app_ops">מעקב אחר שינויים בפעולות של אפליקציות</string>
+    <string name="scope_services_hint">רק שירותי המערכת האלה, אחד בכל שורה (ריק: הכול)</string>
     <string name="settings_usage_indicator">מחוון שימוש</string>
     <string name="settings_usage_indicator_summary">הצגת התראה כל עוד אפליקציה משתמשת ב-Tsuyu</string>
     <string name="usage_notification_one">%1$s משתמשת ב-Tsuyu</string>

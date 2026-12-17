@@ -425,6 +425,16 @@
     <string name="access_log_entry">Broj: %1$d, posljednji put: %2$s</string>
     <string name="access_log_shell">Shell naredbe</string>
     <string name="access_log_user_service">Korisnička usluga</string>
+    <string name="scopes_title">Dozvoljeni pristup</string>
+    <string name="scopes_note">Aplikacija koja smije koristiti shell naredbe ili korisničke usluge može raditi i sve ostalo.</string>
+    <string name="scope_binder">Sistemske usluge</string>
+    <string name="scope_packages">Zamrzavanje, obustavljanje i zaustavljanje aplikacija</string>
+    <string name="scope_app_ops">Promjena operacija aplikacija</string>
+    <string name="scope_permissions">Davanje i opoziv dozvola</string>
+    <string name="scope_settings">Promjena postavki</string>
+    <string name="scope_event_packages">Praćenje promjena aplikacija</string>
+    <string name="scope_event_app_ops">Praćenje promjena operacija aplikacija</string>
+    <string name="scope_services_hint">Samo ove sistemske usluge, jedna po retku (prazno: sve)</string>
     <string name="settings_usage_indicator">Indikator korištenja</string>
     <string name="settings_usage_indicator_summary">Prikaži obavještenje dok aplikacija koristi Tsuyu</string>
     <string name="usage_notification_one">%1$s koristi Tsuyu</string>

@@ -497,6 +497,16 @@
     <string name="access_log_entry">Count: %1$d, last: %2$s</string>
     <string name="access_log_shell">Shell commands</string>
     <string name="access_log_user_service">User service</string>
+    <string name="scopes_title">Allowed access</string>
+    <string name="scopes_note">An app that may run shell commands or user services can do everything else too.</string>
+    <string name="scope_binder">System services</string>
+    <string name="scope_packages">Freeze, suspend and stop apps</string>
+    <string name="scope_app_ops">Change app operations</string>
+    <string name="scope_permissions">Grant and revoke permissions</string>
+    <string name="scope_settings">Change settings</string>
+    <string name="scope_event_packages">Notice app changes</string>
+    <string name="scope_event_app_ops">Notice app operation changes</string>
+    <string name="scope_services_hint">Only these system services, one per line (empty: all)</string>
     <string name="settings_usage_indicator">Usage indicator</string>
     <string name="settings_usage_indicator_summary">Show a notification while an app is using Tsuyu</string>
     <string name="usage_notification_one">%1$s is using Tsuyu</string>

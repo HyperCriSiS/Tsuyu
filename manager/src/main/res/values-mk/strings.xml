@@ -424,6 +424,16 @@
     <string name="access_log_entry">Број: %1$d, последно: %2$s</string>
     <string name="access_log_shell">Shell-команди</string>
     <string name="access_log_user_service">Корисничка услуга</string>
+    <string name="scopes_title">Дозволен пристап</string>
+    <string name="scopes_note">Апликација што смее да користи наредби на школката или кориснички услуги може да прави и сè друго.</string>
+    <string name="scope_binder">Системски услуги</string>
+    <string name="scope_packages">Замрзнување, суспендирање и запирање апликации</string>
+    <string name="scope_app_ops">Менување операции на апликации</string>
+    <string name="scope_permissions">Давање и одземање дозволи</string>
+    <string name="scope_settings">Менување поставки</string>
+    <string name="scope_event_packages">Следење промени на апликации</string>
+    <string name="scope_event_app_ops">Следење промени на операции на апликации</string>
+    <string name="scope_services_hint">Само овие системски услуги, по една во ред (празно: сите)</string>
     <string name="settings_usage_indicator">Индикатор за користење</string>
     <string name="settings_usage_indicator_summary">Прикажи известување додека апликација го користи Tsuyu</string>
     <string name="usage_notification_one">%1$s го користи Tsuyu</string>

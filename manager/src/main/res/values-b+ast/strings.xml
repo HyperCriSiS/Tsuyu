@@ -425,6 +425,16 @@
     <string name="access_log_entry">Cuenta: %1$d, últimu: %2$s</string>
     <string name="access_log_shell">Comandos de shell</string>
     <string name="access_log_user_service">Serviciu d\'usuariu</string>
+    <string name="scopes_title">Accesu permitíu</string>
+    <string name="scopes_note">Una aplicación que pue usar comandos de shell o servicios d\'usuariu pue facer tamién tolo demás.</string>
+    <string name="scope_binder">Servicios del sistema</string>
+    <string name="scope_packages">Conxelar, suspender y parar aplicaciones</string>
+    <string name="scope_app_ops">Camudar operaciones d\'aplicaciones</string>
+    <string name="scope_permissions">Conceder y revocar permisos</string>
+    <string name="scope_settings">Camudar axustes</string>
+    <string name="scope_event_packages">Decatase de los cambeos d\'aplicaciones</string>
+    <string name="scope_event_app_ops">Decatase de los cambeos d\'operaciones d\'aplicaciones</string>
+    <string name="scope_services_hint">Namás estos servicios del sistema, ún per llinia (baleru: toos)</string>
     <string name="settings_usage_indicator">Indicador d\'usu</string>
     <string name="settings_usage_indicator_summary">Amosar un avisu mentes una aplicación usa Tsuyu</string>
     <string name="usage_notification_one">%1$s ta usando Tsuyu</string>

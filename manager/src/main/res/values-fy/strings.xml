@@ -424,6 +424,16 @@
     <string name="access_log_entry">Oantal: %1$d, lêst: %2$s</string>
     <string name="access_log_shell">Shell-kommando\'s</string>
     <string name="access_log_user_service">Brûkerstsjinst</string>
+    <string name="scopes_title">Tastiene tagong</string>
+    <string name="scopes_note">In app dy\'t shell-opdrachten of brûkerstsjinsten brûke mei, kin ek al it oare.</string>
+    <string name="scope_binder">Systeemtsjinsten</string>
+    <string name="scope_packages">Apps befrieze, opskoarte en stopje</string>
+    <string name="scope_app_ops">App-bewurkingen wizigje</string>
+    <string name="scope_permissions">Tastimmingen jaan en ynlûke</string>
+    <string name="scope_settings">Ynstellingen wizigje</string>
+    <string name="scope_event_packages">App-wizigingen opmerke</string>
+    <string name="scope_event_app_ops">Wizigingen yn app-bewurkingen opmerke</string>
+    <string name="scope_services_hint">Allinnich dizze systeemtsjinsten, ien per rigel (leech: alle)</string>
     <string name="settings_usage_indicator">Gebrûksyndikator</string>
     <string name="settings_usage_indicator_summary">In melding toane wylst in app Tsuyu brûkt</string>
     <string name="usage_notification_one">%1$s brûkt Tsuyu</string>

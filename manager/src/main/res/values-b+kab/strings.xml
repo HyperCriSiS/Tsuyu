@@ -424,6 +424,16 @@
     <string name="access_log_entry">Amḍan: %1$d, aneggaru: %2$s</string>
     <string name="access_log_shell">Tiludna n shell</string>
     <string name="access_log_user_service">Ameẓlu n useqdac</string>
+    <string name="scopes_title">Anekcum yettusirgen</string>
+    <string name="scopes_note">Asnas i izemren ad iseqdec tiludna n shell neɣ imeẓla n useqdac yezmer ad yexdem ula d ayen nniḍen akk.</string>
+    <string name="scope_binder">Imeẓla n unagraw</string>
+    <string name="scope_packages">Sgugem, seḥbes ticki, tḥebseḍ isnasen</string>
+    <string name="scope_app_ops">Beddel timhalin n yisnasen</string>
+    <string name="scope_permissions">Efk, tekkseḍ tisirag</string>
+    <string name="scope_settings">Beddel iɣewwaren</string>
+    <string name="scope_event_packages">Ḍfer ibeddilen n yisnasen</string>
+    <string name="scope_event_app_ops">Ḍfer ibeddilen n tmhalin n yisnasen</string>
+    <string name="scope_services_hint">Ala imeẓla-a n unagraw, yiwen deg yal izirig (ilem: akk)</string>
     <string name="settings_usage_indicator">Anamal n useqdec</string>
     <string name="settings_usage_indicator_summary">Sken ilɣa mi ara yesseqdac usnas Tsuyu</string>
     <string name="usage_notification_one">%1$s yesseqdac Tsuyu</string>

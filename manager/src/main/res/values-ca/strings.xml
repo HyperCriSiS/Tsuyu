@@ -424,6 +424,16 @@
     <string name="access_log_entry">Recompte: %1$d, últim: %2$s</string>
     <string name="access_log_shell">Ordres de shell</string>
     <string name="access_log_user_service">Servei d\'usuari</string>
+    <string name="scopes_title">Accés permès</string>
+    <string name="scopes_note">Una aplicació que pot utilitzar ordres de shell o serveis d\'usuari també pot fer tota la resta.</string>
+    <string name="scope_binder">Serveis del sistema</string>
+    <string name="scope_packages">Congelar, suspendre i aturar aplicacions</string>
+    <string name="scope_app_ops">Canviar operacions d\'aplicacions</string>
+    <string name="scope_permissions">Concedir i revocar permisos</string>
+    <string name="scope_settings">Canviar la configuració</string>
+    <string name="scope_event_packages">Detectar canvis d\'aplicacions</string>
+    <string name="scope_event_app_ops">Detectar canvis d\'operacions d\'aplicacions</string>
+    <string name="scope_services_hint">Només aquests serveis del sistema, un per línia (buit: tots)</string>
     <string name="settings_usage_indicator">Indicador d\'ús</string>
     <string name="settings_usage_indicator_summary">Mostra una notificació mentre una aplicació utilitza Tsuyu</string>
     <string name="usage_notification_one">%1$s està utilitzant Tsuyu</string>

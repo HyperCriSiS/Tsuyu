@@ -1,0 +1,86 @@
+package rikka.shizuku.server;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+import static rikka.shizuku.TsuyuConstants.SCOPE_APP_OPS;
+import static rikka.shizuku.TsuyuConstants.SCOPE_BINDER;
+import static rikka.shizuku.TsuyuConstants.SCOPE_EVENT_APP_OPS;
+import static rikka.shizuku.TsuyuConstants.SCOPE_PACKAGES;
+import static rikka.shizuku.TsuyuConstants.SCOPE_SHELL;
+import static rikka.shizuku.TsuyuConstants.SCOPE_USER_SERVICE;
+
+import org.junit.Test;
+
+import java.io.StringReader;
+import java.util.Arrays;
+import java.util.Collections;
+
+public class ScopesTest {
+
+    @Test
+    public void appThatWasNeverLimitedMayUseEverything() {
+        assertTrue(Scopes.allows(null, SCOPE_BINDER));
+        assertTrue(Scopes.allows(null, SCOPE_EVENT_APP_OPS));
+        // Also what a later version adds.
+        assertTrue(Scopes.allows(null, 1 << 20));
+        assertTrue(Scopes.allows(Scopes.ALL, SCOPE_EVENT_APP_OPS));
+    }
+
+    @Test
+    public void limitedAppMayUseOnlyItsScopes() {
+        int stored = SCOPE_PACKAGES | SCOPE_APP_OPS;
+        assertTrue(Scopes.allows(stored, SCOPE_PACKAGES));
+        assertTrue(Scopes.allows(stored, SCOPE_APP_OPS));
+        assertFalse(Scopes.allows(stored, SCOPE_BINDER));
+        assertFalse(Scopes.allows(stored, SCOPE_SHELL));
+        assertFalse(Scopes.allows(0, SCOPE_PACKAGES));
+        // What a later version adds is not given to an app the user limited.
+        assertFalse(Scopes.allows(Scopes.ALL, 1 << 20));
+        // A call that needs no scope.
+        assertTrue(Scopes.allows(0, 0));
+    }
+
+    @Test
+    public void namedServicesAreTheOnlyOnes() {
+        assertTrue(Scopes.allowsService(null, "android.os.IPowerManager"));
+        assertTrue(Scopes.allowsService(Collections.emptyList(), "android.os.IPowerManager"));
+        assertTrue(Scopes.allowsService(Collections.emptyList(), null));
+        assertTrue(Scopes.allowsService(Arrays.asList("android.content.pm.IPackageManager"), "android.content.pm.IPackageManager"));
+        assertFalse(Scopes.allowsService(Arrays.asList("android.content.pm.IPackageManager"), "android.os.IPowerManager"));
+        // No prefix or pattern match, and a binder without an interface is none of the named ones.
+        assertFalse(Scopes.allowsService(Arrays.asList("android.content.pm.IPackageManager"), "android.content.pm.IPackageManagerNative"));
+        assertFalse(Scopes.allowsService(Arrays.asList("android.content.pm.IPackageManager"), null));
+    }
+
+    @Test
+    public void onlyTakingSomethingAwayEndsWhatRuns() {
+        assertFalse(Scopes.reduces(null, null));
+        assertFalse(Scopes.reduces(SCOPE_PACKAGES, null));
+        assertFalse(Scopes.reduces(SCOPE_PACKAGES, SCOPE_PACKAGES | SCOPE_SHELL));
+        assertTrue(Scopes.reduces(null, Scopes.ALL & ~SCOPE_SHELL));
+        assertTrue(Scopes.reduces(SCOPE_PACKAGES | SCOPE_SHELL, SCOPE_PACKAGES));
+        assertTrue(Scopes.reduces(SCOPE_PACKAGES, SCOPE_SHELL));
+    }
+
+    @Test
+    public void usesOfTheShizukuApiHaveTheirScope() {
+        assertEquals(SCOPE_BINDER, Scopes.ofUse(""));
+        assertEquals(SCOPE_SHELL, Scopes.ofUse(ServerConstants.ACCESS_SHELL));
+        assertEquals(SCOPE_USER_SERVICE, Scopes.ofUse(ServerConstants.ACCESS_USER_SERVICE));
+    }
+
+    @Test
+    public void olderConfigHasNoLimitsAndNewOneKeepsThem() {
+        ShizukuConfig old = ShizukuConfig.parse(new StringReader(
+                "{\"version\":3,\"packages\":[{\"uid\":10123,\"flags\":2,\"packages\":[\"com.example.app\"]}]}"));
+        assertNull(old.packages.get(0).scopes);
+        assertNull(old.packages.get(0).services);
+        assertTrue(Scopes.allows(old.packages.get(0).scopes, SCOPE_SHELL));
+        ShizukuConfig limited = ShizukuConfig.parse(new StringReader("{\"version\":3,\"packages\":[{\"uid\":10123,\"flags\":2,"
+                + "\"packages\":[\"com.example.app\"],\"scopes\":9,\"services\":[\"android.content.pm.IPackageManager\"]}]}"));
+        assertEquals(Integer.valueOf(SCOPE_BINDER | SCOPE_PACKAGES), limited.packages.get(0).scopes);
+        assertEquals(Collections.singletonList("android.content.pm.IPackageManager"), limited.packages.get(0).services);
+    }
+}

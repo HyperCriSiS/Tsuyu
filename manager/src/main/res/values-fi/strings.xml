@@ -424,6 +424,16 @@
     <string name="access_log_entry">Määrä: %1$d, viimeksi: %2$s</string>
     <string name="access_log_shell">Shell-komennot</string>
     <string name="access_log_user_service">Käyttäjäpalvelu</string>
+    <string name="scopes_title">Sallittu käyttö</string>
+    <string name="scopes_note">Sovellus, joka saa käyttää komentotulkin komentoja tai käyttäjäpalveluja, voi tehdä myös kaiken muun.</string>
+    <string name="scope_binder">Järjestelmäpalvelut</string>
+    <string name="scope_packages">Sovellusten jäädytys, keskeytys ja pysäytys</string>
+    <string name="scope_app_ops">Sovellustoimintojen muuttaminen</string>
+    <string name="scope_permissions">Lupien myöntäminen ja peruminen</string>
+    <string name="scope_settings">Asetusten muuttaminen</string>
+    <string name="scope_event_packages">Sovellusmuutosten seuraaminen</string>
+    <string name="scope_event_app_ops">Sovellustoimintojen muutosten seuraaminen</string>
+    <string name="scope_services_hint">Vain nämä järjestelmäpalvelut, yksi riviä kohden (tyhjä: kaikki)</string>
     <string name="settings_usage_indicator">Käytön ilmaisin</string>
     <string name="settings_usage_indicator_summary">Näytä ilmoitus, kun sovellus käyttää Tsuyua</string>
     <string name="usage_notification_one">%1$s käyttää Tsuyua</string>

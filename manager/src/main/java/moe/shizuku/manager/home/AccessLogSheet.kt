@@ -33,6 +33,9 @@ fun showAccessLog(context: Context, label: CharSequence, uid: Int) {
             runCatching { UsageInsight.clearAccessLog(uid) }
             bind()
         }
+        sheet.action2.isVisible = true
+        sheet.action2.setText(R.string.scopes_title)
+        sheet.action2.setOnClickListener { showScopes(context, label, uid) }
         sheet.rows.removeAllViews()
         for (access in accesses) {
             val row = HomeRowBinding.inflate(inflater, sheet.rows, false)

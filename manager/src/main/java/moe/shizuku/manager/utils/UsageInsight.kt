@@ -107,4 +107,16 @@ object UsageInsight {
 
     fun clearAccessLog(uid: Int) =
         transact(ServerConstants.BINDER_TRANSACTION_clearAccessLog, { it.writeInt(uid) }) {}
+
+    /**
+     * What the user left to the app: its scopes and the system services it may call, empty for all. Null
+     * from a server that is older than this app and does not know scopes.
+     */
+    fun scopes(uid: Int): Pair<Int, List<String>>? =
+        transact(ServerConstants.BINDER_TRANSACTION_getScopes, { it.writeInt(uid) }) { reply ->
+            if (reply.dataAvail() < 4) null else reply.readInt() to reply.createStringArrayList().orEmpty()
+        }
+
+    fun setScopes(uid: Int, scopes: Int, services: List<String>) =
+        transact(ServerConstants.BINDER_TRANSACTION_setScopes, { it.writeInt(uid); it.writeInt(scopes); it.writeStringList(services) }) {}
 }

@@ -423,6 +423,16 @@
     <string name="access_log_entry">次數：%1$d，最近：%2$s</string>
     <string name="access_log_shell">Shell 指令</string>
     <string name="access_log_user_service">使用者服務</string>
+    <string name="scopes_title">允許的存取</string>
+    <string name="scopes_note">可以使用 Shell 指令或使用者服務的應用程式也能做其他所有事情。</string>
+    <string name="scope_binder">系統服務</string>
+    <string name="scope_packages">凍結、暫停和停止應用程式</string>
+    <string name="scope_app_ops">變更應用程式操作</string>
+    <string name="scope_permissions">授予和撤銷權限</string>
+    <string name="scope_settings">變更設定</string>
+    <string name="scope_event_packages">得知應用程式變更</string>
+    <string name="scope_event_app_ops">得知應用程式操作變更</string>
+    <string name="scope_services_hint">僅限這些系統服務，每行一個（留空：全部）</string>
     <string name="settings_usage_indicator">使用指示</string>
     <string name="settings_usage_indicator_summary">有應用程式正在使用 Tsuyu 時顯示通知</string>
     <string name="usage_notification_one">%1$s 正在使用 Tsuyu</string>

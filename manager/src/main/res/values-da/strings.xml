@@ -424,6 +424,16 @@
     <string name="access_log_entry">Antal: %1$d, senest: %2$s</string>
     <string name="access_log_shell">Shell-kommandoer</string>
     <string name="access_log_user_service">Brugertjeneste</string>
+    <string name="scopes_title">Tilladt adgang</string>
+    <string name="scopes_note">En app, der må bruge shell-kommandoer eller brugertjenester, kan også alt det andet.</string>
+    <string name="scope_binder">Systemtjenester</string>
+    <string name="scope_packages">Frys, suspender og stop apps</string>
+    <string name="scope_app_ops">Skift apphandlinger</string>
+    <string name="scope_permissions">Giv og tilbagekald tilladelser</string>
+    <string name="scope_settings">Skift indstillinger</string>
+    <string name="scope_event_packages">Bemærk appændringer</string>
+    <string name="scope_event_app_ops">Bemærk ændringer i apphandlinger</string>
+    <string name="scope_services_hint">Kun disse systemtjenester, én pr. linje (tom: alle)</string>
     <string name="settings_usage_indicator">Brugsindikator</string>
     <string name="settings_usage_indicator_summary">Vis en notifikation, mens en app bruger Tsuyu</string>
     <string name="usage_notification_one">%1$s bruger Tsuyu</string>

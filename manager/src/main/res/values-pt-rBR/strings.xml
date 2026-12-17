@@ -425,6 +425,16 @@
     <string name="access_log_entry">Quantidade: %1$d, último: %2$s</string>
     <string name="access_log_shell">Comandos de shell</string>
     <string name="access_log_user_service">Serviço de usuário</string>
+    <string name="scopes_title">Acesso permitido</string>
+    <string name="scopes_note">Um app que pode usar comandos de shell ou serviços de usuário também pode fazer todo o resto.</string>
+    <string name="scope_binder">Serviços do sistema</string>
+    <string name="scope_packages">Congelar, suspender e parar apps</string>
+    <string name="scope_app_ops">Alterar operações de apps</string>
+    <string name="scope_permissions">Conceder e revogar permissões</string>
+    <string name="scope_settings">Alterar configurações</string>
+    <string name="scope_event_packages">Acompanhar mudanças de apps</string>
+    <string name="scope_event_app_ops">Acompanhar mudanças em operações de apps</string>
+    <string name="scope_services_hint">Somente estes serviços do sistema, um por linha (vazio: todos)</string>
     <string name="settings_usage_indicator">Indicador de uso</string>
     <string name="settings_usage_indicator_summary">Mostrar uma notificação enquanto um app usa o Tsuyu</string>
     <string name="usage_notification_one">%1$s está usando o Tsuyu</string>

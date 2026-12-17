@@ -424,6 +424,16 @@
     <string name="access_log_entry">Say: %1$d, sonuncu: %2$s</string>
     <string name="access_log_shell">Shell əmrləri</string>
     <string name="access_log_user_service">İstifadəçi xidməti</string>
+    <string name="scopes_title">İcazə verilən giriş</string>
+    <string name="scopes_note">Shell əmrlərindən və ya istifadəçi xidmətlərindən istifadə edə bilən tətbiq qalan hər şeyi də edə bilər.</string>
+    <string name="scope_binder">Sistem xidmətləri</string>
+    <string name="scope_packages">Tətbiqləri dondur, dayandır və bağla</string>
+    <string name="scope_app_ops">Tətbiq əməliyyatlarını dəyiş</string>
+    <string name="scope_permissions">İcazələri ver və geri al</string>
+    <string name="scope_settings">Ayarları dəyiş</string>
+    <string name="scope_event_packages">Tətbiq dəyişikliklərini izlə</string>
+    <string name="scope_event_app_ops">Tətbiq əməliyyatlarının dəyişikliklərini izlə</string>
+    <string name="scope_services_hint">Yalnız bu sistem xidmətləri, hər sətirdə biri (boş: hamısı)</string>
     <string name="settings_usage_indicator">İstifadə göstəricisi</string>
     <string name="settings_usage_indicator_summary">Tətbiq Tsuyu istifadə edərkən bildiriş göstər</string>
     <string name="usage_notification_one">%1$s Tsuyu istifadə edir</string>

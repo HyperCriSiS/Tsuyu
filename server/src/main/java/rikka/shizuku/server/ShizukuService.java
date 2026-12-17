@@ -640,11 +640,41 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 mainHandler.post(() -> setIdleTimeout(timeout));
             }
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_getScopes) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("getScopes");
+            ShizukuConfig.PackageEntry entry = configManager.peek(data.readInt());
+            reply.writeNoException();
+            reply.writeInt(entry == null || entry.scopes == null ? Scopes.ALL : entry.scopes);
+            reply.writeStringList(entry == null || entry.services == null ? new ArrayList<>() : entry.services);
+            return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_setScopes) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("setScopes");
+            setScopes(data.readInt(), data.readInt(), data.createStringArrayList());
+            reply.writeNoException();
+            return true;
         }
         boolean app = isApp(callingUid);
         String used = app ? usedName(code) : null;
-        IBinder target = used != null && code == ShizukuApiConstants.BINDER_TRANSACTION_transact
-                && (usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0 ? peekTarget(data) : null;
+        IBinder target = null;
+        if (used != null) {
+            boolean transact = code == ShizukuApiConstants.BINDER_TRANSACTION_transact;
+            ShizukuConfig.PackageEntry entry = configManager.peek(callingUid);
+            enforceScope(entry, Scopes.ofUse(used), transact ? "transact" : used);
+            // The user named the system services the app may call.
+            boolean named = transact && entry != null && entry.services != null && !entry.services.isEmpty();
+            if (transact && (named || (usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0)) {
+                target = peekTarget(data);
+            }
+            if (named) {
+                String descriptor = target == null ? null : target.getInterfaceDescriptor();
+                if (!Scopes.allowsService(entry.services, descriptor)) {
+                    LOGGER.w("uid %d may not call %s", callingUid, descriptor);
+                    throw new SecurityException("The user has not allowed this system service");
+                }
+            }
+        }
         boolean res = super.onTransact(code, data, reply, flags);
         // Reached only if the call was allowed: a denied one throws.
         if (used != null) {
@@ -702,12 +732,46 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
      * The check of every call of the Tsuyu service: the caller must be allowed right now. What it used goes
      * to the usage log.
      */
-    void enforceTsuyu(String name) {
+    void enforceTsuyu(String name, int scope) {
         int callingUid = Binder.getCallingUid();
         expireTimedGrant(callingUid);
         enforceCallingPermission(name);
         if (isApp(callingUid)) {
+            enforceScope(configManager.peek(callingUid), scope, name);
             recordUse(callingUid, ServerConstants.ACCESS_TSUYU + name);
+        }
+    }
+
+    /** The SCOPE values the user left to the app that is calling. */
+    int callingScopes() {
+        ShizukuConfig.PackageEntry entry = configManager.peek(Binder.getCallingUid());
+        return entry == null || entry.scopes == null ? Scopes.ALL : entry.scopes;
+    }
+
+    private static void enforceScope(@Nullable ShizukuConfig.PackageEntry entry, int scope, String what) {
+        if (entry != null && !Scopes.allows(entry.scopes, scope)) {
+            LOGGER.w("uid %d may not use %s", entry.uid, what);
+            throw new SecurityException("The user has not allowed this part of the access");
+        }
+    }
+
+    /** What the manager sends for an app. All scopes and no named service mean that the app is not limited. */
+    private void setScopes(int uid, int scopes, List<String> services) {
+        if (!isApp(uid)) {
+            return;
+        }
+        ShizukuConfig.PackageEntry entry = configManager.peek(uid);
+        boolean reduces = Scopes.reduces(entry == null ? null : entry.scopes, scopes);
+        List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
+        configManager.setScopes(uid, packages, (scopes & Scopes.ALL) == Scopes.ALL ? null : scopes,
+                services == null || services.isEmpty() ? null : services);
+        if (reduces) {
+            // What the app started with the scopes it had ends, as with a revoke.
+            tsuyuService.events.removeUid(uid);
+            for (String packageName : packages) {
+                ActivityManagerApis.forceStopPackageNoThrow(packageName, UserHandleCompat.getUserId(uid));
+            }
+            getUserServiceManager().removeUserServicesForUid(uid);
         }
     }
 

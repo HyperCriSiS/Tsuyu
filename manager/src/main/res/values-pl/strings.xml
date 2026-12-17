@@ -426,6 +426,16 @@
     <string name="access_log_entry">Liczba: %1$d, ostatnio: %2$s</string>
     <string name="access_log_shell">Polecenia powłoki</string>
     <string name="access_log_user_service">Usługa użytkownika</string>
+    <string name="scopes_title">Dozwolony dostęp</string>
+    <string name="scopes_note">Aplikacja, która może używać poleceń powłoki lub usług użytkownika, może też robić wszystko inne.</string>
+    <string name="scope_binder">Usługi systemowe</string>
+    <string name="scope_packages">Zamrażanie, zawieszanie i zatrzymywanie aplikacji</string>
+    <string name="scope_app_ops">Zmiana operacji aplikacji</string>
+    <string name="scope_permissions">Przyznawanie i cofanie uprawnień</string>
+    <string name="scope_settings">Zmiana ustawień</string>
+    <string name="scope_event_packages">Śledzenie zmian aplikacji</string>
+    <string name="scope_event_app_ops">Śledzenie zmian operacji aplikacji</string>
+    <string name="scope_services_hint">Tylko te usługi systemowe, jedna w wierszu (puste: wszystkie)</string>
     <string name="settings_usage_indicator">Wskaźnik użycia</string>
     <string name="settings_usage_indicator_summary">Pokazuj powiadomienie, gdy aplikacja korzysta z Tsuyu</string>
     <string name="usage_notification_one">%1$s korzysta z Tsuyu</string>

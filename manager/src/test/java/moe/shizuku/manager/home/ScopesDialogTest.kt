@@ -1,0 +1,22 @@
+package moe.shizuku.manager.home
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class ScopesDialogTest {
+
+    @Test
+    fun servicesAreReadOnePerLine() {
+        assertEquals(
+            listOf("android.content.pm.IPackageManager", "com.android.internal.app.IAppOpsService"),
+            parseServices(" android.content.pm.IPackageManager \n\n\tcom.android.internal.app.IAppOpsService\nandroid.content.pm.IPackageManager\n")
+        )
+        assertEquals(emptyList<String>(), parseServices(" \n "))
+    }
+
+    @Test
+    fun tooLongAndTooManyLinesAreLeftOut() {
+        assertEquals(listOf("a"), parseServices("a\n" + "x".repeat(201)))
+        assertEquals(32, parseServices((1..40).joinToString("\n") { "service$it" }).size)
+    }
+}

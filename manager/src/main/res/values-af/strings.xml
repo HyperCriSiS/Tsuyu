@@ -424,6 +424,16 @@
     <string name="access_log_entry">Aantal: %1$d, laaste: %2$s</string>
     <string name="access_log_shell">Shell-opdragte</string>
     <string name="access_log_user_service">Gebruikerdiens</string>
+    <string name="scopes_title">Toegelate toegang</string>
+    <string name="scopes_note">\'n Program wat dopopdragte of gebruikerdienste mag gebruik, kan ook alles anders doen.</string>
+    <string name="scope_binder">Stelseldienste</string>
+    <string name="scope_packages">Programme vries, opskort en stop</string>
+    <string name="scope_app_ops">Programbewerkings verander</string>
+    <string name="scope_permissions">Toestemmings verleen en herroep</string>
+    <string name="scope_settings">Instellings verander</string>
+    <string name="scope_event_packages">Programveranderinge opmerk</string>
+    <string name="scope_event_app_ops">Veranderinge aan programbewerkings opmerk</string>
+    <string name="scope_services_hint">Slegs hierdie stelseldienste, een per reël (leeg: almal)</string>
     <string name="settings_usage_indicator">Gebruiksaanwyser</string>
     <string name="settings_usage_indicator_summary">Wys \'n kennisgewing terwyl \'n program Tsuyu gebruik</string>
     <string name="usage_notification_one">%1$s gebruik Tsuyu</string>

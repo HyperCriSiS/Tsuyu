@@ -373,6 +373,31 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         }
     }
 
+    /** The entry as it is stored, without a look at the signers. For the scopes, which are read on every call. */
+    @Nullable
+    public synchronized ShizukuConfig.PackageEntry peek(int uid) {
+        return findLocked(uid);
+    }
+
+    /**
+     * Stores what the user left to the app. Written at once: a limit must not get lost.
+     *
+     * @param packages the packages of the UID, for an app that has no entry yet
+     * @param scopes   null for all
+     * @param services null for all
+     */
+    public synchronized void setScopes(int uid, List<String> packages, @Nullable Integer scopes, @Nullable List<String> services) {
+        ShizukuConfig.PackageEntry entry = findLocked(uid);
+        if (entry == null) {
+            entry = new ShizukuConfig.PackageEntry(uid, 0);
+            config.packages.add(entry);
+        }
+        entry.addPackages(packages);
+        entry.scopes = scopes;
+        entry.services = services;
+        writeNow();
+    }
+
     /**
      * A grant belongs to the signing certificate it was given to. An app with the same UID or package name
      * but another signer loses the grant and is asked again.

@@ -424,6 +424,16 @@
     <string name="access_log_entry">સંખ્યા: %1$d, છેલ્લે: %2$s</string>
     <string name="access_log_shell">શેલ આદેશો</string>
     <string name="access_log_user_service">વપરાશકર્તા સેવા</string>
+    <string name="scopes_title">મંજૂર ઍક્સેસ</string>
+    <string name="scopes_note">જે ઍપ શેલ કમાન્ડ અથવા વપરાશકર્તા સેવાઓ વાપરી શકે છે, તે બાકીનું બધું પણ કરી શકે છે.</string>
+    <string name="scope_binder">સિસ્ટમ સેવાઓ</string>
+    <string name="scope_packages">ઍપ ફ્રીઝ, સસ્પેન્ડ અને બંધ કરો</string>
+    <string name="scope_app_ops">ઍપ ઑપરેશન બદલો</string>
+    <string name="scope_permissions">પરવાનગીઓ આપો અને પાછી લો</string>
+    <string name="scope_settings">સેટિંગ બદલો</string>
+    <string name="scope_event_packages">ઍપના ફેરફારો જાણો</string>
+    <string name="scope_event_app_ops">ઍપ ઑપરેશનના ફેરફારો જાણો</string>
+    <string name="scope_services_hint">ફક્ત આ સિસ્ટમ સેવાઓ, દરેક લાઇનમાં એક (ખાલી: બધી)</string>
     <string name="settings_usage_indicator">વપરાશ સૂચક</string>
     <string name="settings_usage_indicator_summary">કોઈ ઍપ Tsuyu વાપરતી હોય ત્યારે નોટિફિકેશન બતાવો</string>
     <string name="usage_notification_one">%1$s Tsuyu વાપરી રહી છે</string>

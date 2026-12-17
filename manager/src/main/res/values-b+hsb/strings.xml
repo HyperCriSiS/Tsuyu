@@ -426,6 +426,16 @@
     <string name="access_log_entry">Ličba: %1$d, posledni raz: %2$s</string>
     <string name="access_log_shell">Shell-přikazy</string>
     <string name="access_log_user_service">Wužiwarska słužba</string>
+    <string name="scopes_title">Dowoleny přistup</string>
+    <string name="scopes_note">Nałožk, kotryž smě shell-přikazy abo wužiwarske słužby wužiwać, móže tež wšo druhe činić.</string>
+    <string name="scope_binder">Systemowe słužby</string>
+    <string name="scope_packages">Nałožki zamróžeć, přetorhnyć a zastajić</string>
+    <string name="scope_app_ops">Operacije nałožkow změnić</string>
+    <string name="scope_permissions">Prawa dowolić a zebrać</string>
+    <string name="scope_settings">Nastajenja změnić</string>
+    <string name="scope_event_packages">Změny nałožkow wobkedźbować</string>
+    <string name="scope_event_app_ops">Změny operacijow nałožkow wobkedźbować</string>
+    <string name="scope_services_hint">Jenož tute systemowe słužby, jedna na linku (prózdne: wšě)</string>
     <string name="settings_usage_indicator">Wužiwanski pokazowak</string>
     <string name="settings_usage_indicator_summary">Zdźělenku pokazać, mjeztym zo nałožk Tsuyu wužiwa</string>
     <string name="usage_notification_one">%1$s wužiwa Tsuyu</string>

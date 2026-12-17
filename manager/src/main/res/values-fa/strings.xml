@@ -424,6 +424,16 @@
     <string name="access_log_entry">تعداد: %1$d، آخرین: %2$s</string>
     <string name="access_log_shell">فرمان‌های Shell</string>
     <string name="access_log_user_service">سرویس کاربر</string>
+    <string name="scopes_title">دسترسی مجاز</string>
+    <string name="scopes_note">برنامه‌ای که اجازهٔ استفاده از فرمان‌های پوسته یا سرویس‌های کاربر را دارد، می‌تواند هر کار دیگری را هم انجام دهد.</string>
+    <string name="scope_binder">سرویس‌های سیستم</string>
+    <string name="scope_packages">منجمد کردن، تعلیق و توقف برنامه‌ها</string>
+    <string name="scope_app_ops">تغییر عملیات برنامه‌ها</string>
+    <string name="scope_permissions">دادن و لغو مجوزها</string>
+    <string name="scope_settings">تغییر تنظیمات</string>
+    <string name="scope_event_packages">باخبر شدن از تغییرات برنامه‌ها</string>
+    <string name="scope_event_app_ops">باخبر شدن از تغییرات عملیات برنامه‌ها</string>
+    <string name="scope_services_hint">فقط این سرویس‌های سیستم، هر خط یکی (خالی: همه)</string>
     <string name="settings_usage_indicator">نشانگر استفاده</string>
     <string name="settings_usage_indicator_summary">نمایش اعلان هنگامی که برنامه‌ای از Tsuyu استفاده می‌کند</string>
     <string name="usage_notification_one">%1$s در حال استفاده از Tsuyu است</string>

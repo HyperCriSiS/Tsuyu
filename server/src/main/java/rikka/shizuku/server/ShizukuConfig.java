@@ -81,6 +81,14 @@ public class ShizukuConfig {
         @SerializedName("lastUsed")
         public long lastUsed;
 
+        /** The {@link Scopes} the user left to the app. Null for all, as in older files. */
+        @SerializedName("scopes")
+        public Integer scopes;
+
+        /** The interfaces of the system services the app may call. Null or empty for all, as in older files. */
+        @SerializedName("services")
+        public List<String> services;
+
         public PackageEntry(int uid, int flags) {
             this.uid = uid;
             this.flags = flags;

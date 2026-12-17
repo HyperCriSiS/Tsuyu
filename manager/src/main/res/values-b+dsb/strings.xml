@@ -426,6 +426,16 @@
     <string name="access_log_entry">Licba: %1$d, slědny raz: %2$s</string>
     <string name="access_log_shell">Shell-pśikaze</string>
     <string name="access_log_user_service">Wužywarska słužba</string>
+    <string name="scopes_title">Dowólony pśistup</string>
+    <string name="scopes_note">Nałoženje, kótarež smějo shell-pśikaze abo wužywarske słužby wužywaś, móžo teke wšo druge cyniś.</string>
+    <string name="scope_binder">Systemowe słužby</string>
+    <string name="scope_packages">Nałoženja zamarznuś, pśetergnuś a zastajiś</string>
+    <string name="scope_app_ops">Operacije nałoženjow změniś</string>
+    <string name="scope_permissions">Pšawa dowóliś a zajmjeś</string>
+    <string name="scope_settings">Nastajenja změniś</string>
+    <string name="scope_event_packages">Změny nałoženjow wobglědowaś</string>
+    <string name="scope_event_app_ops">Změny operacijow nałoženjow wobglědowaś</string>
+    <string name="scope_services_hint">Jano toś te systemowe słužby, jadna na smužku (prozne: wšykne)</string>
     <string name="settings_usage_indicator">Wužywański pokazowak</string>
     <string name="settings_usage_indicator_summary">Powěźeńku pokazaś, mjaztym až nałoženje Tsuyu wužywa</string>
     <string name="usage_notification_one">%1$s wužywa Tsuyu</string>

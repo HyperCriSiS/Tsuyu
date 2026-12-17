@@ -424,6 +424,16 @@
     <string name="access_log_entry">Тоо: %1$d, сүүлд: %2$s</string>
     <string name="access_log_shell">Shell тушаал</string>
     <string name="access_log_user_service">Хэрэглэгчийн үйлчилгээ</string>
+    <string name="scopes_title">Зөвшөөрөгдсөн хандалт</string>
+    <string name="scopes_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээ ашиглаж чадах апп бусад бүх зүйлийг ч хийж чадна.</string>
+    <string name="scope_binder">Системийн үйлчилгээ</string>
+    <string name="scope_packages">Апп хөлдөөх, түр зогсоох, зогсоох</string>
+    <string name="scope_app_ops">Аппын үйлдлийг өөрчлөх</string>
+    <string name="scope_permissions">Зөвшөөрөл олгох, цуцлах</string>
+    <string name="scope_settings">Тохиргоог өөрчлөх</string>
+    <string name="scope_event_packages">Аппын өөрчлөлтийг мэдэх</string>
+    <string name="scope_event_app_ops">Аппын үйлдлийн өөрчлөлтийг мэдэх</string>
+    <string name="scope_services_hint">Зөвхөн эдгээр системийн үйлчилгээ, мөр бүрт нэг (хоосон: бүгд)</string>
     <string name="settings_usage_indicator">Ашиглалтын заагч</string>
     <string name="settings_usage_indicator_summary">Апп Tsuyu-г ашиглаж байх үед мэдэгдэл харуулах</string>
     <string name="usage_notification_one">%1$s Tsuyu-г ашиглаж байна</string>

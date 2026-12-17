@@ -424,6 +424,16 @@
     <string name="access_log_entry">Tal: %1$d, sist: %2$s</string>
     <string name="access_log_shell">Shell-kommandoar</string>
     <string name="access_log_user_service">Brukarteneste</string>
+    <string name="scopes_title">Tillaten tilgang</string>
+    <string name="scopes_note">Ein app som kan bruke skalkommandoar eller brukartenester, kan òg gjere alt det andre.</string>
+    <string name="scope_binder">Systemtenester</string>
+    <string name="scope_packages">Frys, suspender og stopp appar</string>
+    <string name="scope_app_ops">Endre apphandlingar</string>
+    <string name="scope_permissions">Gi og trekk tilbake løyve</string>
+    <string name="scope_settings">Endre innstillingar</string>
+    <string name="scope_event_packages">Følg med på appendringar</string>
+    <string name="scope_event_app_ops">Følg med på endringar i apphandlingar</string>
+    <string name="scope_services_hint">Berre desse systemtenestene, éi per linje (tom: alle)</string>
     <string name="settings_usage_indicator">Bruksindikator</string>
     <string name="settings_usage_indicator_summary">Vis eit varsel medan ein app brukar Tsuyu</string>
     <string name="usage_notification_one">%1$s brukar Tsuyu</string>

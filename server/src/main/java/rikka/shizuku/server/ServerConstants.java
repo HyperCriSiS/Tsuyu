@@ -78,6 +78,11 @@ public class ServerConstants {
     /** Manager only. Returns an int, the version code of the app the server was built with. */
     public static final int BINDER_TRANSACTION_getManagerVersionCode = 10011;
 
+    /** Manager only. Takes the UID and returns its {@link Scopes} (int) and the system services it may call (String list, empty for all). */
+    public static final int BINDER_TRANSACTION_getScopes = 10020;
+    /** Manager only. Takes the UID, its {@link Scopes} (int) and the system services it may call (String list, empty for all). */
+    public static final int BINDER_TRANSACTION_setScopes = 10021;
+
     /** Method the server calls on the provider of the manager right before it exits because it was idle. */
     public static final String PROVIDER_METHOD_IDLE_STOP = "idleStop";
     /** Boolean of that call: the server is in use again and does not exit after all. */

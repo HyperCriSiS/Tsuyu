@@ -424,6 +424,16 @@
     <string name="access_log_entry">Ajilab\'äl: %1$d, k\'isb\'äl: %2$s</string>
     <string name="access_log_shell">Taq taqoj shell</string>
     <string name="access_log_user_service">Samaj richin okisanel</string>
+    <string name="scopes_title">Okem ya\'on q\'ij chi re</string>
+    <string name="scopes_note">Jun app ya\'on q\'ij chi re richin nukusaj taq taqoj shell o samaj richin okisanel, nitikïr nub\'än ronojel ri ch\'aqa\' chik.</string>
+    <string name="scope_binder">Taq samaj richin ri q\'inoj</string>
+    <string name="scope_packages">Tipab\'äx, tiq\'at chuqa\' tiq\'at taq app</string>
+    <string name="scope_app_ops">Kejal kisamaj taq app</string>
+    <string name="scope_permissions">Tiya\' chuqa\' telesäx taq q\'ijnem</string>
+    <string name="scope_settings">Kejal taq nuk\'ulem</string>
+    <string name="scope_event_packages">Ketz\'et kijaloj taq app</string>
+    <string name="scope_event_app_ops">Ketz\'et kijaloj kisamaj taq app</string>
+    <string name="scope_services_hint">Xa xe re taq samaj richin ri q\'inoj re\', jun pa jujun cholaj (majun: ronojel)</string>
     <string name="settings_usage_indicator">Retal okisanïk</string>
     <string name="settings_usage_indicator_summary">Tik\'ut jun rutzijol toq jun app nukusaj Tsuyu</string>
     <string name="usage_notification_one">%1$s nukusaj Tsuyu</string>

@@ -426,6 +426,16 @@
     <string name="access_log_entry">Počet: %1$d, naposledy: %2$s</string>
     <string name="access_log_shell">Príkazy shellu</string>
     <string name="access_log_user_service">Používateľská služba</string>
+    <string name="scopes_title">Povolený prístup</string>
+    <string name="scopes_note">Aplikácia, ktorá smie používať príkazy shellu alebo používateľské služby, môže robiť aj všetko ostatné.</string>
+    <string name="scope_binder">Systémové služby</string>
+    <string name="scope_packages">Zmraziť, pozastaviť a zastaviť aplikácie</string>
+    <string name="scope_app_ops">Meniť operácie aplikácií</string>
+    <string name="scope_permissions">Udeľovať a odoberať povolenia</string>
+    <string name="scope_settings">Meniť nastavenia</string>
+    <string name="scope_event_packages">Sledovať zmeny aplikácií</string>
+    <string name="scope_event_app_ops">Sledovať zmeny operácií aplikácií</string>
+    <string name="scope_services_hint">Len tieto systémové služby, jedna na riadok (prázdne: všetky)</string>
     <string name="settings_usage_indicator">Indikátor používania</string>
     <string name="settings_usage_indicator_summary">Zobraziť upozornenie, keď aplikácia používa Tsuyu</string>
     <string name="usage_notification_one">%1$s používa Tsuyu</string>

@@ -427,6 +427,16 @@
     <string name="access_log_entry">Líon: %1$d, is déanaí: %2$s</string>
     <string name="access_log_shell">Orduithe shell</string>
     <string name="access_log_user_service">Seirbhís úsáideora</string>
+    <string name="scopes_title">Rochtain cheadaithe</string>
+    <string name="scopes_note">Is féidir le haip a bhfuil cead aici orduithe blaoisce nó seirbhísí úsáideora a úsáid gach rud eile a dhéanamh freisin.</string>
+    <string name="scope_binder">Seirbhísí córais</string>
+    <string name="scope_packages">Aipeanna a reo, a chur ar fionraí agus a stopadh</string>
+    <string name="scope_app_ops">Oibríochtaí aipeanna a athrú</string>
+    <string name="scope_permissions">Ceadanna a dheonú agus a chúlghairm</string>
+    <string name="scope_settings">Socruithe a athrú</string>
+    <string name="scope_event_packages">Athruithe aipeanna a thabhairt faoi deara</string>
+    <string name="scope_event_app_ops">Athruithe ar oibríochtaí aipeanna a thabhairt faoi deara</string>
+    <string name="scope_services_hint">Na seirbhísí córais seo amháin, ceann in aghaidh an líne (folamh: gach ceann)</string>
     <string name="settings_usage_indicator">Táscaire úsáide</string>
     <string name="settings_usage_indicator_summary">Taispeáin fógra fad is atá aip ag úsáid Tsuyu</string>
     <string name="usage_notification_one">Tá %1$s ag úsáid Tsuyu</string>

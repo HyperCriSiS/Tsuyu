@@ -222,6 +222,10 @@ class HomeAppsViewHolder(
                 row.switchWidget.setOnClickListener(toggle)
                 row.root.setOnClickListener { showAccessLog(context, app.label, ai.uid) }
             } else row.root.setOnClickListener(toggle)
+            row.root.setOnLongClickListener {
+                showScopes(context, app.label, ai.uid)
+                true
+            }
             row.root.tag = entry(pi)
             binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }

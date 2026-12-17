@@ -426,6 +426,16 @@
     <string name="access_log_entry">Število: %1$d, nazadnje: %2$s</string>
     <string name="access_log_shell">Ukazi lupine</string>
     <string name="access_log_user_service">Uporabniška storitev</string>
+    <string name="scopes_title">Dovoljen dostop</string>
+    <string name="scopes_note">Aplikacija, ki sme uporabljati ukaze lupine ali uporabniške storitve, lahko počne tudi vse drugo.</string>
+    <string name="scope_binder">Sistemske storitve</string>
+    <string name="scope_packages">Zamrznitev, začasna ustavitev in ustavitev aplikacij</string>
+    <string name="scope_app_ops">Spreminjanje operacij aplikacij</string>
+    <string name="scope_permissions">Dodeljevanje in preklic dovoljenj</string>
+    <string name="scope_settings">Spreminjanje nastavitev</string>
+    <string name="scope_event_packages">Spremljanje sprememb aplikacij</string>
+    <string name="scope_event_app_ops">Spremljanje sprememb operacij aplikacij</string>
+    <string name="scope_services_hint">Samo te sistemske storitve, ena na vrstico (prazno: vse)</string>
     <string name="settings_usage_indicator">Kazalnik uporabe</string>
     <string name="settings_usage_indicator_summary">Prikaži obvestilo, medtem ko aplikacija uporablja Tsuyu</string>
     <string name="usage_notification_one">%1$s uporablja Tsuyu</string>
