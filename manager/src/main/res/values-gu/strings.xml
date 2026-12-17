@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">સેટિંગ્સમાં સુરક્ષા અને ગોપનીયતા હેઠળ ઑટો બ્લૉકર બંધ કરો.</string>
     <string name="home_check_death_fix_xiaomi">ડેવલપર વિકલ્પોમાં USB ડિબગીંગ (સુરક્ષા સેટિંગ્સ) ચાલુ કરો.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu સેટિંગ્સમાં “%1$s” ચાલુ કરો અને Tsuyu માટે બૅટરી ઑપ્ટિમાઇઝેશન બંધ કરો.</string>
+    <string name="settings_category_backup">બૅકઅપ</string>
+    <string name="settings_backup_folder">બૅકઅપ ફોલ્ડર</string>
+    <string name="settings_backup_now">હમણાં બૅકઅપ લો</string>
+    <string name="settings_backup_auto">ઑટોમૅટિક બૅકઅપ</string>
+    <string name="backup_interval_monthly">દર મહિને</string>
+    <string name="backup_interval_custom_title">દિવસોમાં અંતરાલ</string>
+    <string name="settings_backup_keep">રાખવાના બૅકઅપ</string>
+    <string name="settings_backup_restore">રિસ્ટોર કરો</string>
+    <string name="backup_restore_offer">પહેલાંનું બૅકઅપ ફોલ્ડર મળ્યું છે. રિસ્ટોર કરવું છે?</string>
+    <string name="backup_saved">બૅકઅપ સાચવ્યું: %1$s</string>
+    <string name="backup_failed">બૅકઅપ સાચવી શકાયું નથી</string>
+    <string name="backup_none">કોઈ માન્ય બૅકઅપ મળ્યું નથી</string>
+    <string name="backup_restore_settings">આ ડિવાઇસના સેટિંગ બદલાઈ જશે.</string>
+    <string name="backup_restore_apps">આ ઍપને ફરી ઍક્સેસ મળશે:</string>
+    <string name="backup_restore_skipped">છોડી દીધું, કારણ કે ઍપ ઇન્સ્ટોલ નથી અથવા અલગ રીતે સાઇન કરેલી છે:</string>
 </resources>

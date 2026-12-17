@@ -257,6 +257,39 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="category_backup"
+        android:title="@string/settings_category_backup">
+
+        <Preference
+            android:key="backup_folder"
+            android:title="@string/settings_backup_folder" />
+
+        <Preference
+            android:key="backup_now"
+            android:title="@string/settings_backup_now" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:entries="@array/backup_interval"
+            android:entryValues="@array/backup_interval_value"
+            android:key="backup_interval"
+            android:summary="%s"
+            android:title="@string/settings_backup_auto" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="5"
+            android:entryValues="@array/backup_keep_value"
+            android:key="backup_keep"
+            android:summary="%s"
+            android:title="@string/settings_backup_keep" />
+
+        <Preference
+            android:key="backup_restore"
+            android:title="@string/settings_backup_restore" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="category_log"
         android:title="@string/settings_log">
 

@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Schakel in Instellingen onder Beveiliging en privacy Automatische blokkering uit.</string>
     <string name="home_check_death_fix_xiaomi">Schakel bij Ontwikkelaarsopties USB-foutopsporing (Beveiligingsinstellingen) in.</string>
     <string name="home_check_death_fix_screen_off">Schakel in de instellingen van Tsuyu \"%1$s\" in en schakel batterijoptimalisatie voor Tsuyu uit.</string>
+    <string name="settings_category_backup">Back-up</string>
+    <string name="settings_backup_folder">Back-upmap</string>
+    <string name="settings_backup_now">Nu back-up maken</string>
+    <string name="settings_backup_auto">Automatische back-up</string>
+    <string name="backup_interval_monthly">Maandelijks</string>
+    <string name="backup_interval_custom_title">Interval in dagen</string>
+    <string name="settings_backup_keep">Te bewaren back-ups</string>
+    <string name="settings_backup_restore">Herstellen</string>
+    <string name="backup_restore_offer">Er is een back-upmap van eerder gevonden. Herstellen?</string>
+    <string name="backup_saved">Back-up opgeslagen: %1$s</string>
+    <string name="backup_failed">De back-up kon niet worden opgeslagen</string>
+    <string name="backup_none">Geen geldige back-up gevonden</string>
+    <string name="backup_restore_settings">De instellingen van dit apparaat worden vervangen.</string>
+    <string name="backup_restore_apps">Deze apps krijgen weer toegang:</string>
+    <string name="backup_restore_skipped">Overgeslagen, omdat de app niet is geïnstalleerd of anders is ondertekend:</string>
 </resources>

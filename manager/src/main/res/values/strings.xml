@@ -553,4 +553,19 @@
     <string name="settings_revoke_unused">Remove access from unused apps</string>
     <string name="revoke_unused_after_days">After %1$d days</string>
     <string name="log_access_revoked_unused">%1$s: access removed, not used for a long time</string>
+    <string name="settings_category_backup">Backup</string>
+    <string name="settings_backup_folder">Backup folder</string>
+    <string name="settings_backup_now">Back up now</string>
+    <string name="settings_backup_auto">Automatic backup</string>
+    <string name="backup_interval_monthly">Monthly</string>
+    <string name="backup_interval_custom_title">Interval in days</string>
+    <string name="settings_backup_keep">Keep backups</string>
+    <string name="settings_backup_restore">Restore</string>
+    <string name="backup_restore_offer">A backup folder from before was found. Restore?</string>
+    <string name="backup_saved">Backup saved: %1$s</string>
+    <string name="backup_failed">The backup could not be saved</string>
+    <string name="backup_none">No valid backup found</string>
+    <string name="backup_restore_settings">The settings of this device are replaced.</string>
+    <string name="backup_restore_apps">These apps get access again:</string>
+    <string name="backup_restore_skipped">Skipped, because the app is not installed or is signed differently:</string>
 </resources>

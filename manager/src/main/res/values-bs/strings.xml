@@ -488,4 +488,19 @@
     <string name="home_check_death_fix_samsung">U Postavkama, pod Sigurnost i privatnost, isključite Automatsko blokiranje.</string>
     <string name="home_check_death_fix_xiaomi">U opcijama za programere uključite USB otklanjanje grešaka (Sigurnosne postavke).</string>
     <string name="home_check_death_fix_screen_off">U postavkama Tsuyu uključite „%1$s“ i isključite optimizaciju baterije za Tsuyu.</string>
+    <string name="settings_category_backup">Sigurnosna kopija</string>
+    <string name="settings_backup_folder">Mapa za sigurnosne kopije</string>
+    <string name="settings_backup_now">Napravi kopiju sada</string>
+    <string name="settings_backup_auto">Automatska sigurnosna kopija</string>
+    <string name="backup_interval_monthly">Mjesečno</string>
+    <string name="backup_interval_custom_title">Interval u danima</string>
+    <string name="settings_backup_keep">Broj sačuvanih kopija</string>
+    <string name="settings_backup_restore">Vrati</string>
+    <string name="backup_restore_offer">Pronađena je mapa sa sigurnosnim kopijama od ranije. Vratiti?</string>
+    <string name="backup_saved">Sigurnosna kopija sačuvana: %1$s</string>
+    <string name="backup_failed">Sigurnosnu kopiju nije moguće sačuvati</string>
+    <string name="backup_none">Nije pronađena važeća sigurnosna kopija</string>
+    <string name="backup_restore_settings">Postavke ovog uređaja bit će zamijenjene.</string>
+    <string name="backup_restore_apps">Ove aplikacije ponovo dobijaju pristup:</string>
+    <string name="backup_restore_skipped">Preskočeno jer aplikacija nije instalirana ili je drugačije potpisana:</string>
 </resources>

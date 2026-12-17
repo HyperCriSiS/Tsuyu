@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Stäng av Automatisk blockering i Inställningar under Säkerhet och integritet.</string>
     <string name="home_check_death_fix_xiaomi">Aktivera USB-felsökning (Säkerhetsinställningar) under Utvecklaralternativ.</string>
     <string name="home_check_death_fix_screen_off">Aktivera ”%1$s” i Tsuyus inställningar och stäng av batterioptimering för Tsuyu.</string>
+    <string name="settings_category_backup">Säkerhetskopia</string>
+    <string name="settings_backup_folder">Mapp för säkerhetskopior</string>
+    <string name="settings_backup_now">Säkerhetskopiera nu</string>
+    <string name="settings_backup_auto">Automatisk säkerhetskopiering</string>
+    <string name="backup_interval_monthly">Varje månad</string>
+    <string name="backup_interval_custom_title">Intervall i dagar</string>
+    <string name="settings_backup_keep">Antal kopior som sparas</string>
+    <string name="settings_backup_restore">Återställ</string>
+    <string name="backup_restore_offer">En tidigare mapp med säkerhetskopior hittades. Återställa?</string>
+    <string name="backup_saved">Säkerhetskopian sparades: %1$s</string>
+    <string name="backup_failed">Säkerhetskopian kunde inte sparas</string>
+    <string name="backup_none">Ingen giltig säkerhetskopia hittades</string>
+    <string name="backup_restore_settings">Inställningarna på den här enheten ersätts.</string>
+    <string name="backup_restore_apps">De här apparna får åtkomst igen:</string>
+    <string name="backup_restore_skipped">Hoppades över, eftersom appen inte är installerad eller är signerad på annat sätt:</string>
 </resources>

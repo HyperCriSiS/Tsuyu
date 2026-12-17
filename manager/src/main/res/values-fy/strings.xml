@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Skeakelje yn Ynstellingen ûnder Befeiliging en privacy Auto Blocker út.</string>
     <string name="home_check_death_fix_xiaomi">Skeakelje by Ûntwikkelaarsopsjes USB-debugging (Befeiligingsynstellingen) yn.</string>
     <string name="home_check_death_fix_screen_off">Skeakelje yn de ynstellingen fan Tsuyu “%1$s” yn en skeakelje batterijoptimalisaasje foar Tsuyu út.</string>
+    <string name="settings_category_backup">Reservekopy</string>
+    <string name="settings_backup_folder">Reservekopymap</string>
+    <string name="settings_backup_now">No reservekopy meitsje</string>
+    <string name="settings_backup_auto">Automatyske reservekopy</string>
+    <string name="backup_interval_monthly">Moanliks</string>
+    <string name="backup_interval_custom_title">Ynterval yn dagen</string>
+    <string name="settings_backup_keep">Reservekopyen bewarje</string>
+    <string name="settings_backup_restore">Weromsette</string>
+    <string name="backup_restore_offer">Der is in reservekopymap fan earder fûn. Weromsette?</string>
+    <string name="backup_saved">Reservekopy bewarre: %1$s</string>
+    <string name="backup_failed">De reservekopy koe net bewarre wurde</string>
+    <string name="backup_none">Gjin jildige reservekopy fûn</string>
+    <string name="backup_restore_settings">De ynstellingen fan dit apparaat wurde ferfongen.</string>
+    <string name="backup_restore_apps">Dizze apps krije wer tagong:</string>
+    <string name="backup_restore_skipped">Oerslein, omdat de app net ynstallearre is of oars ûndertekene is:</string>
 </resources>

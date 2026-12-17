@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">సెట్టింగ్‌లలో సెక్యూరిటీ మరియు గోప్యత కింద ఆటో బ్లాకర్‌ను ఆఫ్ చేయండి.</string>
     <string name="home_check_death_fix_xiaomi">డెవలపర్ ఎంపికలలో USB డీబగ్గింగ్ (సెక్యూరిటీ సెట్టింగ్‌లు) ఆన్ చేయండి.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu సెట్టింగ్‌లలో “%1$s”ను ఆన్ చేసి, Tsuyu కోసం బ్యాటరీ ఆప్టిమైజేషన్‌ను ఆఫ్ చేయండి.</string>
+    <string name="settings_category_backup">బ్యాకప్</string>
+    <string name="settings_backup_folder">బ్యాకప్ ఫోల్డర్</string>
+    <string name="settings_backup_now">ఇప్పుడే బ్యాకప్ చేయండి</string>
+    <string name="settings_backup_auto">ఆటోమేటిక్ బ్యాకప్</string>
+    <string name="backup_interval_monthly">ప్రతి నెల</string>
+    <string name="backup_interval_custom_title">రోజుల్లో విరామం</string>
+    <string name="settings_backup_keep">ఉంచాల్సిన బ్యాకప్‌లు</string>
+    <string name="settings_backup_restore">పునరుద్ధరించండి</string>
+    <string name="backup_restore_offer">మునుపటి బ్యాకప్ ఫోల్డర్ కనుగొనబడింది. పునరుద్ధరించాలా?</string>
+    <string name="backup_saved">బ్యాకప్ సేవ్ అయింది: %1$s</string>
+    <string name="backup_failed">బ్యాకప్‌ను సేవ్ చేయడం సాధ్యపడలేదు</string>
+    <string name="backup_none">చెల్లుబాటు అయ్యే బ్యాకప్ కనుగొనబడలేదు</string>
+    <string name="backup_restore_settings">ఈ పరికరం సెట్టింగ్‌లు భర్తీ చేయబడతాయి.</string>
+    <string name="backup_restore_apps">ఈ యాప్‌లకు మళ్లీ యాక్సెస్ లభిస్తుంది:</string>
+    <string name="backup_restore_skipped">యాప్ ఇన్‌స్టాల్ కాలేదు లేదా వేరే విధంగా సంతకం చేయబడింది కాబట్టి దాటవేయబడింది:</string>
 </resources>

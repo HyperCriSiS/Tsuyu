@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">در تنظیمات، در بخش امنیت و حریم خصوصی، مسدودکننده خودکار را خاموش کنید.</string>
     <string name="home_check_death_fix_xiaomi">در گزینه‌های برنامه‌نویس، اشکال‌زدایی USB (تنظیمات امنیتی) را روشن کنید.</string>
     <string name="home_check_death_fix_screen_off">در تنظیمات Tsuyu، «%1$s» را روشن و بهینه‌سازی باتری را برای Tsuyu خاموش کنید.</string>
+    <string name="settings_category_backup">پشتیبان‌گیری</string>
+    <string name="settings_backup_folder">پوشهٔ پشتیبان</string>
+    <string name="settings_backup_now">اکنون پشتیبان بگیر</string>
+    <string name="settings_backup_auto">پشتیبان‌گیری خودکار</string>
+    <string name="backup_interval_monthly">ماهانه</string>
+    <string name="backup_interval_custom_title">فاصله به روز</string>
+    <string name="settings_backup_keep">تعداد پشتیبان‌های نگه‌داری‌شده</string>
+    <string name="settings_backup_restore">بازیابی</string>
+    <string name="backup_restore_offer">یک پوشهٔ پشتیبان از قبل پیدا شد. بازیابی شود؟</string>
+    <string name="backup_saved">پشتیبان ذخیره شد: %1$s</string>
+    <string name="backup_failed">پشتیبان ذخیره نشد</string>
+    <string name="backup_none">هیچ پشتیبان معتبری پیدا نشد</string>
+    <string name="backup_restore_settings">تنظیمات این دستگاه جایگزین می‌شود.</string>
+    <string name="backup_restore_apps">این برنامه‌ها دوباره دسترسی می‌گیرند:</string>
+    <string name="backup_restore_skipped">رد شد، چون برنامه نصب نیست یا با امضای دیگری امضا شده است:</string>
 </resources>

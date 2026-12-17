@@ -486,4 +486,19 @@
     <string name="home_check_death_fix_samsung">Dalam Tetapan, di bawah Keselamatan dan privasi, matikan Penyekat Auto.</string>
     <string name="home_check_death_fix_xiaomi">Dalam Pilihan pembangun, hidupkan Penyahpepijatan USB (Tetapan keselamatan).</string>
     <string name="home_check_death_fix_screen_off">Dalam tetapan Tsuyu, hidupkan \"%1$s\" dan matikan pengoptimuman bateri untuk Tsuyu.</string>
+    <string name="settings_category_backup">Sandaran</string>
+    <string name="settings_backup_folder">Folder sandaran</string>
+    <string name="settings_backup_now">Sandarkan sekarang</string>
+    <string name="settings_backup_auto">Sandaran automatik</string>
+    <string name="backup_interval_monthly">Bulanan</string>
+    <string name="backup_interval_custom_title">Selang dalam hari</string>
+    <string name="settings_backup_keep">Sandaran yang disimpan</string>
+    <string name="settings_backup_restore">Pulihkan</string>
+    <string name="backup_restore_offer">Folder sandaran dari sebelum ini ditemui. Pulihkan?</string>
+    <string name="backup_saved">Sandaran disimpan: %1$s</string>
+    <string name="backup_failed">Sandaran tidak dapat disimpan</string>
+    <string name="backup_none">Tiada sandaran yang sah ditemui</string>
+    <string name="backup_restore_settings">Tetapan peranti ini akan diganti.</string>
+    <string name="backup_restore_apps">Apl ini mendapat akses semula:</string>
+    <string name="backup_restore_skipped">Dilangkau, kerana apl tidak dipasang atau ditandatangani secara berbeza:</string>
 </resources>

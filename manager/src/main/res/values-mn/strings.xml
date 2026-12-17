@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Тохиргооны Аюулгүй байдал ба нууцлал хэсэгт Автомат хориглогчийг унтраана уу.</string>
     <string name="home_check_death_fix_xiaomi">Хөгжүүлэгчийн сонголтууд дотор USB дебаг (Аюулгүй байдлын тохиргоо)-г асаана уу.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu-гийн тохиргоонд \"%1$s\"-г асааж, Tsuyu-д батарейн оновчлолыг унтраана уу.</string>
+    <string name="settings_category_backup">Нөөцлөлт</string>
+    <string name="settings_backup_folder">Нөөцлөлтийн хавтас</string>
+    <string name="settings_backup_now">Одоо нөөцлөх</string>
+    <string name="settings_backup_auto">Автомат нөөцлөлт</string>
+    <string name="backup_interval_monthly">Сар бүр</string>
+    <string name="backup_interval_custom_title">Өдрөөр давтамж</string>
+    <string name="settings_backup_keep">Хадгалах нөөцлөлтийн тоо</string>
+    <string name="settings_backup_restore">Сэргээх</string>
+    <string name="backup_restore_offer">Өмнөх нөөцлөлтийн хавтас олдлоо. Сэргээх үү?</string>
+    <string name="backup_saved">Нөөцлөлтийг хадгаллаа: %1$s</string>
+    <string name="backup_failed">Нөөцлөлтийг хадгалж чадсангүй</string>
+    <string name="backup_none">Хүчинтэй нөөцлөлт олдсонгүй</string>
+    <string name="backup_restore_settings">Энэ төхөөрөмжийн тохиргоо солигдоно.</string>
+    <string name="backup_restore_apps">Эдгээр апп дахин хандалттай болно:</string>
+    <string name="backup_restore_skipped">Апп суулгаагүй эсвэл өөрөөр гарын үсэг зурсан тул алгассан:</string>
 </resources>

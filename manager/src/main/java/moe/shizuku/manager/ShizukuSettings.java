@@ -73,6 +73,8 @@ public class ShizukuSettings {
     private static SharedPreferences sPreferences;
     // Stays on this device: the backup rules only name the settings file.
     private static SharedPreferences sLocalPreferences;
+    // Where the backups are. Android's own backup carries it, so a new or reset device finds them again.
+    private static SharedPreferences sBackupPointer;
     private static final String KEY_AUTOMATION_OFF_WITHOUT_TOKEN = "automation_migrated_without_token";
 
     public static SharedPreferences getPreferences() {
@@ -81,6 +83,10 @@ public class ShizukuSettings {
 
     public static SharedPreferences getLocalPreferences() {
         return sLocalPreferences;
+    }
+
+    public static SharedPreferences getBackupPointer() {
+        return sBackupPointer;
     }
 
     @NonNull
@@ -112,6 +118,7 @@ public class ShizukuSettings {
             Context storageContext = getSettingsStorageContext(context);
             sPreferences = storageContext.getSharedPreferences(NAME, Context.MODE_PRIVATE);
             sLocalPreferences = storageContext.getSharedPreferences("local", Context.MODE_PRIVATE);
+            sBackupPointer = storageContext.getSharedPreferences("backup_pointer", Context.MODE_PRIVATE);
             // The token used to be in the settings file, which a backup carries to other devices.
             String token = sPreferences.getString("auth_token", null);
             if (token != null) {

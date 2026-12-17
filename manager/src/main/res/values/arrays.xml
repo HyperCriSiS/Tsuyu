@@ -59,6 +59,30 @@
         <item>0</item>
     </integer-array>
 
+    <string-array name="backup_interval">
+        <item>@string/off</item>
+        <item>@string/update_interval_daily</item>
+        <item>@string/update_interval_weekly</item>
+        <item>@string/backup_interval_monthly</item>
+        <item>@string/update_interval_custom</item>
+    </string-array>
+
+    <integer-array name="backup_interval_value">
+        <item>0</item>
+        <item>1</item>
+        <item>7</item>
+        <item>30</item>
+        <item>-1</item>
+    </integer-array>
+
+    <integer-array name="backup_keep_value">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+        <item>30</item>
+    </integer-array>
+
     <integer-array name="revoke_unused_value">
         <item>0</item>
         <item>30</item>

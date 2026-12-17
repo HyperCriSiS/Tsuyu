@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">In den Einstellungen unter Sicherheit und Datenschutz den Auto-Blocker ausschalten.</string>
     <string name="home_check_death_fix_xiaomi">In den Entwickleroptionen USB-Debugging (Sicherheitseinstellungen) einschalten.</string>
     <string name="home_check_death_fix_screen_off">In den Tsuyu-Einstellungen „%1$s“ einschalten und die Akkuoptimierung für Tsuyu ausschalten.</string>
+    <string name="settings_category_backup">Sicherung</string>
+    <string name="settings_backup_folder">Sicherungsordner</string>
+    <string name="settings_backup_now">Jetzt sichern</string>
+    <string name="settings_backup_auto">Automatische Sicherung</string>
+    <string name="backup_interval_monthly">Monatlich</string>
+    <string name="backup_interval_custom_title">Intervall in Tagen</string>
+    <string name="settings_backup_keep">Aufbewahrte Sicherungen</string>
+    <string name="settings_backup_restore">Wiederherstellen</string>
+    <string name="backup_restore_offer">Ein Sicherungsordner von früher wurde gefunden. Wiederherstellen?</string>
+    <string name="backup_saved">Sicherung gespeichert: %1$s</string>
+    <string name="backup_failed">Die Sicherung konnte nicht gespeichert werden</string>
+    <string name="backup_none">Keine gültige Sicherung gefunden</string>
+    <string name="backup_restore_settings">Die Einstellungen dieses Geräts werden ersetzt.</string>
+    <string name="backup_restore_apps">Diese Apps erhalten wieder Zugriff:</string>
+    <string name="backup_restore_skipped">Übersprungen, weil die App nicht installiert oder anders signiert ist:</string>
 </resources>

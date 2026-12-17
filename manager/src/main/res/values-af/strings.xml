@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Skakel Auto Blocker af in Instellings onder Sekuriteit en privaatheid.</string>
     <string name="home_check_death_fix_xiaomi">Skakel USB-ontfouting (Sekuriteitinstellings) aan onder Ontwikkelaaropsies.</string>
     <string name="home_check_death_fix_screen_off">Skakel \"%1$s\" in Tsuyu se instellings aan en skakel batteryoptimering vir Tsuyu af.</string>
+    <string name="settings_category_backup">Rugsteun</string>
+    <string name="settings_backup_folder">Rugsteunvouer</string>
+    <string name="settings_backup_now">Rugsteun nou</string>
+    <string name="settings_backup_auto">Outomatiese rugsteun</string>
+    <string name="backup_interval_monthly">Maandeliks</string>
+    <string name="backup_interval_custom_title">Interval in dae</string>
+    <string name="settings_backup_keep">Rugsteune om te hou</string>
+    <string name="settings_backup_restore">Herstel</string>
+    <string name="backup_restore_offer">’n Rugsteunvouer van vroeër is gevind. Herstel?</string>
+    <string name="backup_saved">Rugsteun gestoor: %1$s</string>
+    <string name="backup_failed">Die rugsteun kon nie gestoor word nie</string>
+    <string name="backup_none">Geen geldige rugsteun gevind nie</string>
+    <string name="backup_restore_settings">Die instellings van hierdie toestel word vervang.</string>
+    <string name="backup_restore_apps">Hierdie apps kry weer toegang:</string>
+    <string name="backup_restore_skipped">Oorgeslaan, omdat die app nie geïnstalleer is nie of anders onderteken is:</string>
 </resources>

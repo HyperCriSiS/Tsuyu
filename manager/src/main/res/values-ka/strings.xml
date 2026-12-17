@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">პარამეტრებში, განყოფილებაში უსაფრთხოება და კონფიდენციალურობა, გამორთეთ ავტომატური ბლოკირება.</string>
     <string name="home_check_death_fix_xiaomi">დეველოპერის პარამეტრებში ჩართეთ USB გამართვა (უსაფრთხოების პარამეტრები).</string>
     <string name="home_check_death_fix_screen_off">Tsuyu-ს პარამეტრებში ჩართეთ „%1$s“ და გამორთეთ ბატარეის ოპტიმიზაცია Tsuyu-სთვის.</string>
+    <string name="settings_category_backup">სარეზერვო ასლი</string>
+    <string name="settings_backup_folder">სარეზერვო ასლების საქაღალდე</string>
+    <string name="settings_backup_now">ასლის შექმნა ახლავე</string>
+    <string name="settings_backup_auto">ავტომატური სარეზერვო ასლი</string>
+    <string name="backup_interval_monthly">ყოველთვიურად</string>
+    <string name="backup_interval_custom_title">ინტერვალი დღეებში</string>
+    <string name="settings_backup_keep">შესანახი ასლების რაოდენობა</string>
+    <string name="settings_backup_restore">აღდგენა</string>
+    <string name="backup_restore_offer">ნაპოვნია ადრინდელი სარეზერვო ასლების საქაღალდე. აღვადგინოთ?</string>
+    <string name="backup_saved">სარეზერვო ასლი შენახულია: %1$s</string>
+    <string name="backup_failed">სარეზერვო ასლის შენახვა ვერ მოხერხდა</string>
+    <string name="backup_none">მოქმედი სარეზერვო ასლი ვერ მოიძებნა</string>
+    <string name="backup_restore_settings">ამ მოწყობილობის პარამეტრები ჩანაცვლდება.</string>
+    <string name="backup_restore_apps">ეს აპები კვლავ მიიღებს წვდომას:</string>
+    <string name="backup_restore_skipped">გამოტოვებულია, რადგან აპი არ არის დაინსტალირებული ან სხვაგვარადაა ხელმოწერილი:</string>
 </resources>

@@ -488,4 +488,19 @@
     <string name="home_check_death_fix_samsung">N\'Axustes, en Seguranza y privacidá, desactiva\'l Bloquéu automáticu.</string>
     <string name="home_check_death_fix_xiaomi">Nes opciones de desendolcador, activa Depuración USB (Axustes de seguranza).</string>
     <string name="home_check_death_fix_screen_off">Nos axustes de Tsuyu, activa \"%1$s\" y desactiva la optimización de batería pa Tsuyu.</string>
+    <string name="settings_category_backup">Copia de seguranza</string>
+    <string name="settings_backup_folder">Carpeta de copies de seguranza</string>
+    <string name="settings_backup_now">Facer una copia agora</string>
+    <string name="settings_backup_auto">Copia de seguranza automática</string>
+    <string name="backup_interval_monthly">Cada mes</string>
+    <string name="backup_interval_custom_title">Intervalu en díes</string>
+    <string name="settings_backup_keep">Copies a caltener</string>
+    <string name="settings_backup_restore">Restaurar</string>
+    <string name="backup_restore_offer">Atopóse una carpeta de copies de seguranza d\'enantes. ¿Restaurar?</string>
+    <string name="backup_saved">Copia guardada: %1$s</string>
+    <string name="backup_failed">Nun se pudo guardar la copia de seguranza</string>
+    <string name="backup_none">Nun s\'atopó nenguna copia de seguranza válida</string>
+    <string name="backup_restore_settings">Los axustes d\'esti preséu van trocase.</string>
+    <string name="backup_restore_apps">Estes aplicaciones vuelven tener accesu:</string>
+    <string name="backup_restore_skipped">Saltóse, porque l\'aplicación nun ta instalada o ta roblada d\'otra manera:</string>
 </resources>

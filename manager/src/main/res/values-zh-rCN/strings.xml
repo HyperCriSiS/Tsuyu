@@ -486,4 +486,19 @@
     <string name="home_check_death_fix_samsung">在设置的“安全和隐私”中关闭“自动阻止程序”。</string>
     <string name="home_check_death_fix_xiaomi">在开发者选项中开启“USB 调试(安全设置)”。</string>
     <string name="home_check_death_fix_screen_off">在 Tsuyu 设置中开启“%1$s”,并为 Tsuyu 关闭电池优化。</string>
+    <string name="settings_category_backup">备份</string>
+    <string name="settings_backup_folder">备份文件夹</string>
+    <string name="settings_backup_now">立即备份</string>
+    <string name="settings_backup_auto">自动备份</string>
+    <string name="backup_interval_monthly">每月</string>
+    <string name="backup_interval_custom_title">间隔天数</string>
+    <string name="settings_backup_keep">保留的备份数量</string>
+    <string name="settings_backup_restore">恢复</string>
+    <string name="backup_restore_offer">找到了之前的备份文件夹。要恢复吗？</string>
+    <string name="backup_saved">备份已保存：%1$s</string>
+    <string name="backup_failed">无法保存备份</string>
+    <string name="backup_none">未找到有效的备份</string>
+    <string name="backup_restore_settings">此设备的设置将被替换。</string>
+    <string name="backup_restore_apps">以下应用将重新获得访问权限：</string>
+    <string name="backup_restore_skipped">已跳过，因为应用未安装或签名不同：</string>
 </resources>

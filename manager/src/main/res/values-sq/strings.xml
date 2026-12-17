@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Te Cilësimet, nën Siguria dhe privatësia, çaktivizoni Bllokuesin automatik.</string>
     <string name="home_check_death_fix_xiaomi">Te Opsionet e zhvilluesit, aktivizoni Korrigjimin e USB-së (Cilësimet e sigurisë).</string>
     <string name="home_check_death_fix_screen_off">Te cilësimet e Tsuyu, aktivizoni „%1$s“ dhe çaktivizoni optimizimin e baterisë për Tsuyu.</string>
+    <string name="settings_category_backup">Kopje rezervë</string>
+    <string name="settings_backup_folder">Dosja e kopjeve rezervë</string>
+    <string name="settings_backup_now">Krijo kopje tani</string>
+    <string name="settings_backup_auto">Kopje rezervë automatike</string>
+    <string name="backup_interval_monthly">Çdo muaj</string>
+    <string name="backup_interval_custom_title">Intervali në ditë</string>
+    <string name="settings_backup_keep">Kopjet që ruhen</string>
+    <string name="settings_backup_restore">Rikthe</string>
+    <string name="backup_restore_offer">U gjet një dosje kopjesh rezervë e mëparshme. Të rikthehet?</string>
+    <string name="backup_saved">Kopja rezervë u ruajt: %1$s</string>
+    <string name="backup_failed">Kopja rezervë nuk mund të ruhej</string>
+    <string name="backup_none">Nuk u gjet asnjë kopje rezervë e vlefshme</string>
+    <string name="backup_restore_settings">Cilësimet e kësaj pajisjeje zëvendësohen.</string>
+    <string name="backup_restore_apps">Këto aplikacione marrin sërish qasje:</string>
+    <string name="backup_restore_skipped">U anashkalua, sepse aplikacioni nuk është i instaluar ose është nënshkruar ndryshe:</string>
 </resources>

@@ -1,6 +1,7 @@
 package moe.shizuku.manager.authorization
 
 import moe.shizuku.manager.utils.ActivityLog
+import android.app.Activity
 import android.app.Dialog
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -69,6 +70,32 @@ internal fun sanitizeLabel(label: CharSequence): String {
 internal fun noScreenLock(status: Int) =
     status == BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED || status == BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE
 
+/** Runs [onConfirmed] once the user has passed the screen lock, or at once if that is off or there is none. */
+internal fun Activity.confirmWithScreenLock(label: String, onConfirmed: () -> Unit) {
+    val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !ShizukuSettings.getConfirmGrants() ||
+        noScreenLock(getSystemService(BiometricManager::class.java).canAuthenticate(authenticators))
+    ) {
+        onConfirmed()
+        return
+    }
+    BiometricPrompt.Builder(this)
+        .setTitle(getString(R.string.settings_confirm_grants))
+        .setSubtitle(label)
+        .setAllowedAuthenticators(authenticators)
+        .build()
+        .authenticate(CancellationSignal(), mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onConfirmed()
+
+            // The dialog stays, so say why nothing happened. Android brings the text.
+            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                if (errorCode != BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) {
+                    Toast.makeText(this@confirmWithScreenLock, errString, Toast.LENGTH_LONG).show()
+                }
+            }
+        })
+}
+
 class RequestPermissionActivity : AppActivity() {
 
     private lateinit var dialog: Dialog
@@ -129,32 +156,6 @@ class RequestPermissionActivity : AppActivity() {
             onDeny()
         }
         return false
-    }
-
-    /** Runs [onConfirmed] once the user has passed the screen lock, or at once if that is off or there is none. */
-    private fun confirmWithScreenLock(label: String, onConfirmed: () -> Unit) {
-        val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !ShizukuSettings.getConfirmGrants() ||
-            noScreenLock(getSystemService(BiometricManager::class.java).canAuthenticate(authenticators))
-        ) {
-            onConfirmed()
-            return
-        }
-        BiometricPrompt.Builder(this)
-            .setTitle(getString(R.string.settings_confirm_grants))
-            .setSubtitle(label)
-            .setAllowedAuthenticators(authenticators)
-            .build()
-            .authenticate(CancellationSignal(), mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
-                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onConfirmed()
-
-                // The dialog stays, so say why nothing happened. Android brings the text.
-                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    if (errorCode != BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) {
-                        Toast.makeText(this@RequestPermissionActivity, errString, Toast.LENGTH_LONG).show()
-                    }
-                }
-            })
     }
 
     /** Asks for the minutes of a custom grant. Nothing happens if the dialog is canceled or the input is no valid time. */

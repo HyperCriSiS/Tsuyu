@@ -488,4 +488,19 @@
     <string name="home_check_death_fix_samsung">În Setări, la Securitate și confidențialitate, dezactivează Blocare automată.</string>
     <string name="home_check_death_fix_xiaomi">În Opțiuni pentru dezvoltatori, activează Depanare USB (Setări de securitate).</string>
     <string name="home_check_death_fix_screen_off">În setările Tsuyu, activează „%1$s” și dezactivează optimizarea bateriei pentru Tsuyu.</string>
+    <string name="settings_category_backup">Copie de rezervă</string>
+    <string name="settings_backup_folder">Dosar pentru copii de rezervă</string>
+    <string name="settings_backup_now">Creează o copie acum</string>
+    <string name="settings_backup_auto">Copie de rezervă automată</string>
+    <string name="backup_interval_monthly">Lunar</string>
+    <string name="backup_interval_custom_title">Interval în zile</string>
+    <string name="settings_backup_keep">Copii păstrate</string>
+    <string name="settings_backup_restore">Restaurează</string>
+    <string name="backup_restore_offer">A fost găsit un dosar cu copii de rezervă de dinainte. Restaurezi?</string>
+    <string name="backup_saved">Copie de rezervă salvată: %1$s</string>
+    <string name="backup_failed">Copia de rezervă nu a putut fi salvată</string>
+    <string name="backup_none">Nu s-a găsit nicio copie de rezervă validă</string>
+    <string name="backup_restore_settings">Setările acestui dispozitiv vor fi înlocuite.</string>
+    <string name="backup_restore_apps">Aceste aplicații primesc din nou acces:</string>
+    <string name="backup_restore_skipped">Omisă, deoarece aplicația nu este instalată sau este semnată diferit:</string>
 </resources>

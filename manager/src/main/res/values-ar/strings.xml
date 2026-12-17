@@ -491,4 +491,19 @@
     <string name="home_check_death_fix_samsung">في الإعدادات، ضمن الأمان والخصوصية، أوقف الحظر التلقائي.</string>
     <string name="home_check_death_fix_xiaomi">في خيارات المطور، فعّل تصحيح أخطاء USB (إعدادات الأمان).</string>
     <string name="home_check_death_fix_screen_off">في إعدادات Tsuyu، فعّل «%1$s» وأوقف تحسين البطارية لـ Tsuyu.</string>
+    <string name="settings_category_backup">النسخ الاحتياطي</string>
+    <string name="settings_backup_folder">مجلد النسخ الاحتياطي</string>
+    <string name="settings_backup_now">إنشاء نسخة احتياطية الآن</string>
+    <string name="settings_backup_auto">النسخ الاحتياطي التلقائي</string>
+    <string name="backup_interval_monthly">شهريًا</string>
+    <string name="backup_interval_custom_title">الفاصل الزمني بالأيام</string>
+    <string name="settings_backup_keep">عدد النسخ المحفوظة</string>
+    <string name="settings_backup_restore">استعادة</string>
+    <string name="backup_restore_offer">تم العثور على مجلد نسخ احتياطي سابق. هل تريد الاستعادة؟</string>
+    <string name="backup_saved">تم حفظ النسخة الاحتياطية: %1$s</string>
+    <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية</string>
+    <string name="backup_none">لم يُعثر على نسخة احتياطية صالحة</string>
+    <string name="backup_restore_settings">سيتم استبدال إعدادات هذا الجهاز.</string>
+    <string name="backup_restore_apps">ستحصل هذه التطبيقات على الوصول من جديد:</string>
+    <string name="backup_restore_skipped">تم التخطي لأن التطبيق غير مثبّت أو موقّع بشكل مختلف:</string>
 </resources>

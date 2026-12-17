@@ -1,0 +1,114 @@
+package moe.shizuku.manager.settings
+
+import android.content.ComponentName
+import android.net.Uri
+import android.os.Build
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.app.AppAlertDialogBuilder
+import moe.shizuku.manager.authorization.confirmWithScreenLock
+import moe.shizuku.manager.home.scopesSummary
+import moe.shizuku.manager.ktx.setComponentEnabled
+import moe.shizuku.manager.receiver.BootReminderReceiver
+import moe.shizuku.manager.utils.ActivityLog
+import moe.shizuku.manager.utils.Backup
+import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UsageInsight
+import moe.shizuku.manager.utils.UserHandleCompat
+import moe.shizuku.manager.worker.BackupWorker
+import moe.shizuku.manager.worker.UpdateCheckWorker
+import rikka.material.app.LocaleDelegate
+
+/** Lets the user pick a backup from the folder and restore it. Only the running server can check and grant the apps. */
+fun showRestore(activity: FragmentActivity) {
+    if (!ShizukuStateMachine.isRunning()) {
+        val message = activity.getString(R.string.home_status_service_not_running, activity.getString(R.string.service_name))
+        Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
+        return
+    }
+    activity.lifecycleScope.launch {
+        val files = withContext(Dispatchers.IO) { runCatching { Backup.files(activity) }.getOrDefault(emptyList()) }
+        when (files.size) {
+            0 -> Toast.makeText(activity, R.string.backup_none, Toast.LENGTH_LONG).show()
+            1 -> confirmRestore(activity, files[0].first, files[0].second)
+            else -> AppAlertDialogBuilder(activity)
+                .setTitle(R.string.settings_backup_restore)
+                .setItems(files.map { it.first }.toTypedArray()) { _, which -> confirmRestore(activity, files[which].first, files[which].second) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+    }
+}
+
+// Nothing is restored before the user has seen which apps get which access.
+private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) {
+    activity.lifecycleScope.launch {
+        val plan = withContext(Dispatchers.IO) {
+            runCatching { Backup.read(activity, file)?.let { Backup.plan(activity, it) } }.getOrNull()
+        }
+        if (plan == null) {
+            Toast.makeText(activity, R.string.backup_none, Toast.LENGTH_LONG).show()
+            return@launch
+        }
+        fun user(grant: Backup.Grant) = if (grant.userId == UserHandleCompat.myUserId()) "" else " [${grant.userId}]"
+        val message = buildString {
+            append(name).append("\n\n").append(activity.getString(R.string.backup_restore_settings))
+            if (plan.restore.isNotEmpty()) {
+                append("\n\n").append(activity.getString(R.string.backup_restore_apps))
+                plan.restore.forEach { (grant, _) ->
+                    append("\n• ").append(UsageInsight.label(grant.packageName)).append(user(grant)).append(": ")
+                        .append(scopesSummary(activity, grant.scopes, grant.services))
+                }
+            }
+            if (plan.skipped.isNotEmpty()) {
+                append("\n\n").append(activity.getString(R.string.backup_restore_skipped))
+                plan.skipped.forEach { append("\n• ").append(it.packageName).append(user(it)) }
+            }
+        }
+        AppAlertDialogBuilder(activity)
+            .setTitle(R.string.settings_backup_restore)
+            .setMessage(message)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                activity.confirmWithScreenLock(activity.getString(R.string.settings_backup_restore)) {
+                    activity.lifecycleScope.launch {
+                        val restored = withContext(Dispatchers.IO) { runCatching { Backup.apply(activity, plan) }.getOrDefault(emptyList()) }
+                        restored.forEach { ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, UsageInsight.label(it.packageName)) }
+                        applySettings(activity, plan.data.settings.keys)
+                    }
+                }
+            }
+            .show()
+    }
+}
+
+// What the settings screen does when one of the restored settings changes.
+private fun applySettings(activity: FragmentActivity, keys: Set<String>) {
+    val prefs = ShizukuSettings.getPreferences()
+    val canStartOnBoot = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.isRooted()
+    if (ShizukuSettings.Keys.KEY_START_ON_BOOT in keys) {
+        ShizukuSettings.setStartOnBoot(activity, canStartOnBoot && prefs.getBoolean(ShizukuSettings.Keys.KEY_START_ON_BOOT, false))
+    }
+    if (ShizukuSettings.Keys.KEY_WATCHDOG in keys) ShizukuSettings.setWatchdog(activity, ShizukuSettings.getWatchdog())
+    activity.packageManager.setComponentEnabled(
+        ComponentName(activity, BootReminderReceiver::class.java),
+        ShizukuSettings.getRemindAfterBoot() && !ShizukuSettings.getStartOnBoot(activity)
+    )
+    UpdateCheckWorker.schedule(activity)
+    BackupWorker.schedule(activity)
+    TrustedWifi.updateWatch(activity)
+    UsageInsight.pushOptions()
+    ShizukuStateMachine.sendIdleTimeout()
+    LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
+    AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())
+    activity.recreate()
+}

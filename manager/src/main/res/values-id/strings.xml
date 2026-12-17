@@ -486,4 +486,19 @@
     <string name="home_check_death_fix_samsung">Di Setelan, pada Keamanan dan privasi, nonaktifkan Pemblokir Otomatis.</string>
     <string name="home_check_death_fix_xiaomi">Di Opsi developer, aktifkan Proses debug USB (Setelan keamanan).</string>
     <string name="home_check_death_fix_screen_off">Di setelan Tsuyu, aktifkan \"%1$s\" dan nonaktifkan pengoptimalan baterai untuk Tsuyu.</string>
+    <string name="settings_category_backup">Cadangan</string>
+    <string name="settings_backup_folder">Folder cadangan</string>
+    <string name="settings_backup_now">Cadangkan sekarang</string>
+    <string name="settings_backup_auto">Pencadangan otomatis</string>
+    <string name="backup_interval_monthly">Bulanan</string>
+    <string name="backup_interval_custom_title">Interval dalam hari</string>
+    <string name="settings_backup_keep">Cadangan yang disimpan</string>
+    <string name="settings_backup_restore">Pulihkan</string>
+    <string name="backup_restore_offer">Folder cadangan dari sebelumnya ditemukan. Pulihkan?</string>
+    <string name="backup_saved">Cadangan disimpan: %1$s</string>
+    <string name="backup_failed">Cadangan tidak dapat disimpan</string>
+    <string name="backup_none">Tidak ada cadangan yang valid</string>
+    <string name="backup_restore_settings">Setelan perangkat ini akan diganti.</string>
+    <string name="backup_restore_apps">Aplikasi ini mendapat akses lagi:</string>
+    <string name="backup_restore_skipped">Dilewati, karena aplikasi tidak terpasang atau ditandatangani secara berbeda:</string>
 </resources>

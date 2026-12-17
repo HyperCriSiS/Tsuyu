@@ -488,4 +488,19 @@
     <string name="home_check_death_fix_samsung">Nas Configurações, em Segurança e privacidade, desative o Bloqueador automático.</string>
     <string name="home_check_death_fix_xiaomi">Nas opções do desenvolvedor, ative Depuração USB (Configurações de segurança).</string>
     <string name="home_check_death_fix_screen_off">Nas configurações do Tsuyu, ative “%1$s” e desative a otimização de bateria para o Tsuyu.</string>
+    <string name="settings_category_backup">Backup</string>
+    <string name="settings_backup_folder">Pasta de backup</string>
+    <string name="settings_backup_now">Fazer backup agora</string>
+    <string name="settings_backup_auto">Backup automático</string>
+    <string name="backup_interval_monthly">Todo mês</string>
+    <string name="backup_interval_custom_title">Intervalo em dias</string>
+    <string name="settings_backup_keep">Backups mantidos</string>
+    <string name="settings_backup_restore">Restaurar</string>
+    <string name="backup_restore_offer">Uma pasta de backup anterior foi encontrada. Restaurar?</string>
+    <string name="backup_saved">Backup salvo: %1$s</string>
+    <string name="backup_failed">Não foi possível salvar o backup</string>
+    <string name="backup_none">Nenhum backup válido encontrado</string>
+    <string name="backup_restore_settings">As configurações deste dispositivo serão substituídas.</string>
+    <string name="backup_restore_apps">Estes apps voltam a ter acesso:</string>
+    <string name="backup_restore_skipped">Ignorado, porque o app não está instalado ou tem outra assinatura:</string>
 </resources>

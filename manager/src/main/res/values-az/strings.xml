@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Ayarlarda Təhlükəsizlik və məxfilik bölməsində Avtomatik bloklayıcını söndürün.</string>
     <string name="home_check_death_fix_xiaomi">Developer seçimlərində USB sazlaması (Təhlükəsizlik ayarları) seçimini aktiv edin.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu ayarlarında \"%1$s\" seçimini aktiv edin və Tsuyu üçün batareya optimallaşdırmasını söndürün.</string>
+    <string name="settings_category_backup">Ehtiyat nüsxə</string>
+    <string name="settings_backup_folder">Ehtiyat nüsxə qovluğu</string>
+    <string name="settings_backup_now">İndi ehtiyat nüsxə yarat</string>
+    <string name="settings_backup_auto">Avtomatik ehtiyat nüsxə</string>
+    <string name="backup_interval_monthly">Aylıq</string>
+    <string name="backup_interval_custom_title">Günlərlə interval</string>
+    <string name="settings_backup_keep">Saxlanılan nüsxələr</string>
+    <string name="settings_backup_restore">Bərpa et</string>
+    <string name="backup_restore_offer">Əvvəlki ehtiyat nüsxə qovluğu tapıldı. Bərpa edilsin?</string>
+    <string name="backup_saved">Ehtiyat nüsxə saxlanıldı: %1$s</string>
+    <string name="backup_failed">Ehtiyat nüsxəni saxlamaq mümkün olmadı</string>
+    <string name="backup_none">Etibarlı ehtiyat nüsxə tapılmadı</string>
+    <string name="backup_restore_settings">Bu cihazın ayarları əvəz olunur.</string>
+    <string name="backup_restore_apps">Bu tətbiqlər yenidən giriş əldə edir:</string>
+    <string name="backup_restore_skipped">Ötürüldü, çünki tətbiq quraşdırılmayıb və ya başqa cür imzalanıb:</string>
 </resources>

@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Στις Ρυθμίσεις, στην ενότητα Ασφάλεια και απόρρητο, απενεργοποιήστε τον Αυτόματο αποκλεισμό.</string>
     <string name="home_check_death_fix_xiaomi">Στις Επιλογές προγραμματιστή, ενεργοποιήστε τον Εντοπισμό σφαλμάτων USB (Ρυθμίσεις ασφαλείας).</string>
     <string name="home_check_death_fix_screen_off">Στις ρυθμίσεις του Tsuyu, ενεργοποιήστε το «%1$s» και απενεργοποιήστε τη βελτιστοποίηση μπαταρίας για το Tsuyu.</string>
+    <string name="settings_category_backup">Αντίγραφο ασφαλείας</string>
+    <string name="settings_backup_folder">Φάκελος αντιγράφων ασφαλείας</string>
+    <string name="settings_backup_now">Δημιουργία αντιγράφου τώρα</string>
+    <string name="settings_backup_auto">Αυτόματο αντίγραφο ασφαλείας</string>
+    <string name="backup_interval_monthly">Κάθε μήνα</string>
+    <string name="backup_interval_custom_title">Διάστημα σε ημέρες</string>
+    <string name="settings_backup_keep">Αντίγραφα που διατηρούνται</string>
+    <string name="settings_backup_restore">Επαναφορά</string>
+    <string name="backup_restore_offer">Βρέθηκε φάκελος αντιγράφων ασφαλείας από παλιότερα. Επαναφορά;</string>
+    <string name="backup_saved">Το αντίγραφο ασφαλείας αποθηκεύτηκε: %1$s</string>
+    <string name="backup_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
+    <string name="backup_none">Δεν βρέθηκε έγκυρο αντίγραφο ασφαλείας</string>
+    <string name="backup_restore_settings">Οι ρυθμίσεις αυτής της συσκευής αντικαθίστανται.</string>
+    <string name="backup_restore_apps">Αυτές οι εφαρμογές αποκτούν ξανά πρόσβαση:</string>
+    <string name="backup_restore_skipped">Παραλείφθηκε, επειδή η εφαρμογή δεν είναι εγκατεστημένη ή έχει άλλη υπογραφή:</string>
 </resources>

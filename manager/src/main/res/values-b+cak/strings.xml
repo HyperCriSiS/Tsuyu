@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Pa Ajustes, pa Seguridad y privacidad, tachupu\' ri Bloqueo automático.</string>
     <string name="home_check_death_fix_xiaomi">Pa Opciones para desarrolladores, tatzija\' ri Depuración por USB (Ajustes de seguridad).</string>
     <string name="home_check_death_fix_screen_off">Pa ri runuk\'ulem Tsuyu, tatzija\' «%1$s» chuqa\' tachupu\' ri optimización de batería richin Tsuyu.</string>
+    <string name="settings_category_backup">Ruwachib\'äl yakb\'äl</string>
+    <string name="settings_backup_folder">Ruyakwuj ruwachib\'äl</string>
+    <string name="settings_backup_now">Tib\'an ruwachib\'äl wakami</string>
+    <string name="settings_backup_auto">Ruwachib\'äl pa ruyonil</string>
+    <string name="backup_interval_monthly">Kijujun ik\'</string>
+    <string name="backup_interval_custom_title">Q\'ij pa taq q\'ij</string>
+    <string name="settings_backup_keep">Ruwachib\'äl yeyak</string>
+    <string name="settings_backup_restore">Titzolïx</string>
+    <string name="backup_restore_offer">Xilitäj jun ruyakwuj ruwachib\'äl ojer. ¿Nitzolïx?</string>
+    <string name="backup_saved">Xyak ri ruwachib\'äl: %1$s</string>
+    <string name="backup_failed">Man xtikïr ta xyak ri ruwachib\'äl</string>
+    <string name="backup_none">Majun ütz ruwachib\'äl xilitäj</string>
+    <string name="backup_restore_settings">Yejal ri runuk\'ulem re okisab\'äl re\'.</string>
+    <string name="backup_restore_apps">Re taq app re\' nik\'oje\' chik kib\'ey richin ye\'ok:</string>
+    <string name="backup_restore_skipped">Xq\'ax, ruma ri app man yakon ta o jun wi rufirma:</string>
 </resources>

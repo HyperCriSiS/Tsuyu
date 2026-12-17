@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">ترتیبات میں سیکیورٹی اور رازداری کے تحت آٹو بلاکر بند کریں۔</string>
     <string name="home_check_death_fix_xiaomi">ڈویلپر کے اختیارات میں USB ڈیبگنگ (سیکیورٹی ترتیبات) آن کریں۔</string>
     <string name="home_check_death_fix_screen_off">Tsuyu کی ترتیبات میں “%1$s” آن کریں اور Tsuyu کے لیے بیٹری کی اصلاح بند کریں۔</string>
+    <string name="settings_category_backup">بیک اپ</string>
+    <string name="settings_backup_folder">بیک اپ فولڈر</string>
+    <string name="settings_backup_now">ابھی بیک اپ لیں</string>
+    <string name="settings_backup_auto">خودکار بیک اپ</string>
+    <string name="backup_interval_monthly">ہر ماہ</string>
+    <string name="backup_interval_custom_title">دنوں میں وقفہ</string>
+    <string name="settings_backup_keep">رکھے جانے والے بیک اپ</string>
+    <string name="settings_backup_restore">بحال کریں</string>
+    <string name="backup_restore_offer">پہلے کا ایک بیک اپ فولڈر ملا ہے۔ بحال کریں؟</string>
+    <string name="backup_saved">بیک اپ محفوظ ہو گیا: %1$s</string>
+    <string name="backup_failed">بیک اپ محفوظ نہیں ہو سکا</string>
+    <string name="backup_none">کوئی درست بیک اپ نہیں ملا</string>
+    <string name="backup_restore_settings">اس آلے کی ترتیبات بدل دی جائیں گی۔</string>
+    <string name="backup_restore_apps">ان ایپس کو دوبارہ رسائی ملے گی:</string>
+    <string name="backup_restore_skipped">چھوڑ دیا گیا، کیونکہ ایپ انسٹال نہیں ہے یا مختلف طریقے سے دستخط شدہ ہے:</string>
 </resources>

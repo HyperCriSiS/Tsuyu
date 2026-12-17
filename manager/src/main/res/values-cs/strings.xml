@@ -489,4 +489,19 @@
     <string name="home_check_death_fix_samsung">V Nastavení v části Zabezpečení a soukromí vypněte Automatické blokování.</string>
     <string name="home_check_death_fix_xiaomi">V Možnostech pro vývojáře zapněte Ladění přes USB (Nastavení zabezpečení).</string>
     <string name="home_check_death_fix_screen_off">V nastavení Tsuyu zapněte „%1$s“ a vypněte optimalizaci baterie pro Tsuyu.</string>
+    <string name="settings_category_backup">Záloha</string>
+    <string name="settings_backup_folder">Složka pro zálohy</string>
+    <string name="settings_backup_now">Zálohovat nyní</string>
+    <string name="settings_backup_auto">Automatické zálohování</string>
+    <string name="backup_interval_monthly">Měsíčně</string>
+    <string name="backup_interval_custom_title">Interval ve dnech</string>
+    <string name="settings_backup_keep">Počet uchovaných záloh</string>
+    <string name="settings_backup_restore">Obnovit</string>
+    <string name="backup_restore_offer">Byla nalezena dřívější složka se zálohami. Obnovit?</string>
+    <string name="backup_saved">Záloha uložena: %1$s</string>
+    <string name="backup_failed">Zálohu se nepodařilo uložit</string>
+    <string name="backup_none">Nebyla nalezena žádná platná záloha</string>
+    <string name="backup_restore_settings">Nastavení tohoto zařízení bude nahrazeno.</string>
+    <string name="backup_restore_apps">Tyto aplikace znovu získají přístup:</string>
+    <string name="backup_restore_skipped">Přeskočeno, protože aplikace není nainstalována nebo je podepsána jinak:</string>
 </resources>

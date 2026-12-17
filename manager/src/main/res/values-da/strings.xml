@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Slå Automatisk blokering fra i Indstillinger under Sikkerhed og privatliv.</string>
     <string name="home_check_death_fix_xiaomi">Slå USB-fejlretning (Sikkerhedsindstillinger) til under Udviklerindstillinger.</string>
     <string name="home_check_death_fix_screen_off">Slå “%1$s” til i Tsuyus indstillinger, og slå batterioptimering fra for Tsuyu.</string>
+    <string name="settings_category_backup">Sikkerhedskopi</string>
+    <string name="settings_backup_folder">Mappe til sikkerhedskopier</string>
+    <string name="settings_backup_now">Sikkerhedskopiér nu</string>
+    <string name="settings_backup_auto">Automatisk sikkerhedskopiering</string>
+    <string name="backup_interval_monthly">Månedligt</string>
+    <string name="backup_interval_custom_title">Interval i dage</string>
+    <string name="settings_backup_keep">Antal kopier, der gemmes</string>
+    <string name="settings_backup_restore">Gendan</string>
+    <string name="backup_restore_offer">En tidligere mappe med sikkerhedskopier blev fundet. Gendan?</string>
+    <string name="backup_saved">Sikkerhedskopi gemt: %1$s</string>
+    <string name="backup_failed">Sikkerhedskopien kunne ikke gemmes</string>
+    <string name="backup_none">Ingen gyldig sikkerhedskopi fundet</string>
+    <string name="backup_restore_settings">Indstillingerne på denne enhed erstattes.</string>
+    <string name="backup_restore_apps">Disse apps får adgang igen:</string>
+    <string name="backup_restore_skipped">Sprunget over, fordi appen ikke er installeret eller er signeret anderledes:</string>
 </resources>

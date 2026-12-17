@@ -60,7 +60,11 @@ import moe.shizuku.manager.receiver.BootReminderReceiver
 import moe.shizuku.manager.receiver.NotifCancelReceiver
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.CustomTabsHelper
+import moe.shizuku.manager.worker.BackupWorker
 import moe.shizuku.manager.worker.UpdateCheckWorker
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import moe.shizuku.manager.utils.Backup
 import android.widget.EditText
 import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.EnvironmentUtils
@@ -104,6 +108,44 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private val backgroundLocationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
     private val locationRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (it[ACCESS_FINE_LOCATION] == true) backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
+    }
+
+    // What to do once the user has chosen a backup folder.
+    private var afterBackupFolder: (() -> Unit)? = null
+    private val backupFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        val then = afterBackupFolder
+        afterBackupFolder = null
+        if (uri == null) return@registerForActivityResult
+        Backup.setFolder(requireContext(), uri)
+        updateBackup()
+        then?.invoke()
+    }
+
+    private fun withBackupFolder(then: () -> Unit) {
+        if (Backup.hasAccess(requireContext())) return then()
+        afterBackupFolder = then
+        backupFolder.launch(Backup.folderDocument())
+    }
+
+    private fun updateBackup() {
+        findPreference<Preference>("backup_folder")!!.summary =
+            Backup.folder()?.takeIf { Backup.hasAccess(requireContext()) }?.lastPathSegment
+        findPreference<Preference>("backup_now")!!.summary = Backup.lastFile()
+    }
+
+    private fun backupNow() {
+        val context = requireContext()
+        if (!ShizukuStateMachine.isRunning()) {
+            val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
+            SnackbarHelper.show(context, requireView(), message)
+            return
+        }
+        lifecycleScope.launch {
+            val name = withContext(Dispatchers.IO) { runCatching { Backup.write(context.applicationContext) }.getOrNull() }
+            val message = if (name != null) getString(R.string.backup_saved, name) else getString(R.string.backup_failed)
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+            if (isAdded) updateBackup()
+        }
     }
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
@@ -446,6 +488,52 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
         }
 
+        updateBackup()
+        findPreference<Preference>("backup_folder")!!.setOnPreferenceClickListener {
+            backupFolder.launch(Backup.folderDocument())
+            true
+        }
+        findPreference<Preference>("backup_now")!!.setOnPreferenceClickListener {
+            withBackupFolder { backupNow() }
+            true
+        }
+        findPreference<Preference>("backup_restore")!!.setOnPreferenceClickListener {
+            withBackupFolder { showRestore(requireActivity()) }
+            true
+        }
+        findPreference<IntegerSimpleMenuPreference>(Backup.KEY_KEEP)!!.entries = arrayOf<CharSequence>("1", "3", "5", "10", "30")
+        findPreference<IntegerSimpleMenuPreference>(Backup.KEY_INTERVAL)!!.apply {
+            fun showSummary(value: Int) {
+                summary = if (value == Backup.CUSTOM)
+                    getString(R.string.backup_interval_custom_title) + ": " + Backup.customDays() else "%s"
+            }
+            showSummary(value)
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != Backup.CUSTOM) {
+                    showSummary(newValue as Int)
+                    return@setOnPreferenceChangeListener true
+                }
+                val pad = (24 * resources.displayMetrics.density).toInt()
+                val input = EditText(context).apply {
+                    inputType = InputType.TYPE_CLASS_NUMBER
+                    setText(Backup.customDays().toString())
+                }
+                AppAlertDialogBuilder(context)
+                    .setTitle(R.string.backup_interval_custom_title)
+                    .setView(FrameLayout(context).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        val days = input.text.toString().toIntOrNull()?.coerceIn(1, Backup.MAX_DAYS)
+                            ?: return@setPositiveButton
+                        ShizukuSettings.getPreferences().edit().putInt(Backup.KEY_INTERVAL_CUSTOM, days).apply()
+                        value = Backup.CUSTOM
+                        showSummary(value)
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+                false
+            }
+        }
+
         helpPreference.setOnPreferenceClickListener {
             CustomTabsHelper.launchUrlOrCopy(context, context.getString(R.string.help_url))
             true
@@ -514,6 +602,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     }
                 } else UsageInsight.showIndicator(emptyList())
             }
+            Backup.KEY_INTERVAL, Backup.KEY_INTERVAL_CUSTOM -> BackupWorker.schedule(requireContext())
             KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
             UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
                 updateBackgroundState()

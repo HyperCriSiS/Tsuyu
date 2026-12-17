@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Ezarpenetan, Segurtasuna eta pribatutasuna atalean, desaktibatu Blokeatze automatikoa.</string>
     <string name="home_check_death_fix_xiaomi">Garatzaileentzako aukeretan, aktibatu USB bidezko arazketa (Segurtasun-ezarpenak).</string>
     <string name="home_check_death_fix_screen_off">Tsuyuren ezarpenetan, aktibatu \"%1$s\" eta desaktibatu Tsuyuren bateria-optimizazioa.</string>
+    <string name="settings_category_backup">Babeskopia</string>
+    <string name="settings_backup_folder">Babeskopien karpeta</string>
+    <string name="settings_backup_now">Egin babeskopia orain</string>
+    <string name="settings_backup_auto">Babeskopia automatikoa</string>
+    <string name="backup_interval_monthly">Hilero</string>
+    <string name="backup_interval_custom_title">Tartea egunetan</string>
+    <string name="settings_backup_keep">Gordetzen diren babeskopiak</string>
+    <string name="settings_backup_restore">Leheneratu</string>
+    <string name="backup_restore_offer">Lehenagoko babeskopien karpeta bat aurkitu da. Leheneratu?</string>
+    <string name="backup_saved">Babeskopia gorde da: %1$s</string>
+    <string name="backup_failed">Ezin izan da babeskopia gorde</string>
+    <string name="backup_none">Ez da baliozko babeskopiarik aurkitu</string>
+    <string name="backup_restore_settings">Gailu honen ezarpenak ordeztuko dira.</string>
+    <string name="backup_restore_apps">Aplikazio hauek berriro izango dute sarbidea:</string>
+    <string name="backup_restore_skipped">Saltatu da, aplikazioa instalatuta ez dagoelako edo beste modu batean sinatuta dagoelako:</string>
 </resources>

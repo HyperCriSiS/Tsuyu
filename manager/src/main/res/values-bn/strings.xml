@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">সেটিংসে নিরাপত্তা এবং গোপনীয়তার অধীনে অটো ব্লকার বন্ধ করুন।</string>
     <string name="home_check_death_fix_xiaomi">ডেভেলপার বিকল্পে USB ডিবাগিং (নিরাপত্তা সেটিংস) চালু করুন।</string>
     <string name="home_check_death_fix_screen_off">Tsuyu-র সেটিংসে \"%1$s\" চালু করুন এবং Tsuyu-র জন্য ব্যাটারি অপ্টিমাইজেশন বন্ধ করুন।</string>
+    <string name="settings_category_backup">ব্যাকআপ</string>
+    <string name="settings_backup_folder">ব্যাকআপ ফোল্ডার</string>
+    <string name="settings_backup_now">এখনই ব্যাকআপ নিন</string>
+    <string name="settings_backup_auto">স্বয়ংক্রিয় ব্যাকআপ</string>
+    <string name="backup_interval_monthly">প্রতি মাসে</string>
+    <string name="backup_interval_custom_title">দিনে ব্যবধান</string>
+    <string name="settings_backup_keep">যতগুলো ব্যাকআপ রাখা হবে</string>
+    <string name="settings_backup_restore">পুনরুদ্ধার</string>
+    <string name="backup_restore_offer">আগের একটি ব্যাকআপ ফোল্ডার পাওয়া গেছে। পুনরুদ্ধার করবেন?</string>
+    <string name="backup_saved">ব্যাকআপ সংরক্ষিত হয়েছে: %1$s</string>
+    <string name="backup_failed">ব্যাকআপ সংরক্ষণ করা যায়নি</string>
+    <string name="backup_none">কোনো বৈধ ব্যাকআপ পাওয়া যায়নি</string>
+    <string name="backup_restore_settings">এই ডিভাইসের সেটিংস প্রতিস্থাপিত হবে।</string>
+    <string name="backup_restore_apps">এই অ্যাপগুলো আবার অ্যাক্সেস পাবে:</string>
+    <string name="backup_restore_skipped">বাদ দেওয়া হয়েছে, কারণ অ্যাপটি ইনস্টল করা নেই বা ভিন্নভাবে স্বাক্ষরিত:</string>
 </resources>

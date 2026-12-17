@@ -489,4 +489,19 @@
     <string name="home_check_death_fix_samsung">У налаштуваннях у розділі «Безпека й конфіденційність» вимкніть автоблокування.</string>
     <string name="home_check_death_fix_xiaomi">У параметрах розробника ввімкніть «Налагодження USB (налаштування безпеки)».</string>
     <string name="home_check_death_fix_screen_off">У налаштуваннях Tsuyu ввімкніть «%1$s» і вимкніть оптимізацію заряду акумулятора для Tsuyu.</string>
+    <string name="settings_category_backup">Резервна копія</string>
+    <string name="settings_backup_folder">Тека резервних копій</string>
+    <string name="settings_backup_now">Створити копію зараз</string>
+    <string name="settings_backup_auto">Автоматичне резервне копіювання</string>
+    <string name="backup_interval_monthly">Щомісяця</string>
+    <string name="backup_interval_custom_title">Інтервал у днях</string>
+    <string name="settings_backup_keep">Скільки копій зберігати</string>
+    <string name="settings_backup_restore">Відновити</string>
+    <string name="backup_restore_offer">Знайдено попередню теку з резервними копіями. Відновити?</string>
+    <string name="backup_saved">Резервну копію збережено: %1$s</string>
+    <string name="backup_failed">Не вдалося зберегти резервну копію</string>
+    <string name="backup_none">Дійсної резервної копії не знайдено</string>
+    <string name="backup_restore_settings">Налаштування цього пристрою буде замінено.</string>
+    <string name="backup_restore_apps">Ці застосунки знову отримають доступ:</string>
+    <string name="backup_restore_skipped">Пропущено, бо застосунок не встановлено або його підписано інакше:</string>
 </resources>

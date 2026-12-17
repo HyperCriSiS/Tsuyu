@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Ayarlar içinde Güvenlik ve gizlilik altında Otomatik engelleyiciyi kapatın.</string>
     <string name="home_check_death_fix_xiaomi">Geliştirici seçeneklerinde USB hata ayıklama (Güvenlik ayarları) seçeneğini açın.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu ayarlarında “%1$s” seçeneğini açın ve Tsuyu için pil optimizasyonunu kapatın.</string>
+    <string name="settings_category_backup">Yedekleme</string>
+    <string name="settings_backup_folder">Yedekleme klasörü</string>
+    <string name="settings_backup_now">Şimdi yedekle</string>
+    <string name="settings_backup_auto">Otomatik yedekleme</string>
+    <string name="backup_interval_monthly">Aylık</string>
+    <string name="backup_interval_custom_title">Gün olarak aralık</string>
+    <string name="settings_backup_keep">Saklanacak yedek sayısı</string>
+    <string name="settings_backup_restore">Geri yükle</string>
+    <string name="backup_restore_offer">Önceki bir yedekleme klasörü bulundu. Geri yüklensin mi?</string>
+    <string name="backup_saved">Yedek kaydedildi: %1$s</string>
+    <string name="backup_failed">Yedek kaydedilemedi</string>
+    <string name="backup_none">Geçerli bir yedek bulunamadı</string>
+    <string name="backup_restore_settings">Bu cihazın ayarları değiştirilecek.</string>
+    <string name="backup_restore_apps">Bu uygulamalar yeniden erişim alacak:</string>
+    <string name="backup_restore_skipped">Atlandı, çünkü uygulama yüklü değil veya farklı imzalanmış:</string>
 </resources>

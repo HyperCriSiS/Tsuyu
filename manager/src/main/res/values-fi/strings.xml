@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Poista Automaattinen esto käytöstä Asetusten kohdassa Turvallisuus ja yksityisyys.</string>
     <string name="home_check_death_fix_xiaomi">Ota Kehittäjäasetuksissa käyttöön USB-vianetsintä (Suojausasetukset).</string>
     <string name="home_check_death_fix_screen_off">Ota Tsuyun asetuksissa käyttöön \"%1$s\" ja poista akun optimointi käytöstä Tsuyulta.</string>
+    <string name="settings_category_backup">Varmuuskopio</string>
+    <string name="settings_backup_folder">Varmuuskopiokansio</string>
+    <string name="settings_backup_now">Varmuuskopioi nyt</string>
+    <string name="settings_backup_auto">Automaattinen varmuuskopiointi</string>
+    <string name="backup_interval_monthly">Kuukausittain</string>
+    <string name="backup_interval_custom_title">Väli päivinä</string>
+    <string name="settings_backup_keep">Säilytettävät varmuuskopiot</string>
+    <string name="settings_backup_restore">Palauta</string>
+    <string name="backup_restore_offer">Aiempi varmuuskopiokansio löytyi. Palautetaanko?</string>
+    <string name="backup_saved">Varmuuskopio tallennettu: %1$s</string>
+    <string name="backup_failed">Varmuuskopiota ei voitu tallentaa</string>
+    <string name="backup_none">Kelvollista varmuuskopiota ei löytynyt</string>
+    <string name="backup_restore_settings">Tämän laitteen asetukset korvataan.</string>
+    <string name="backup_restore_apps">Nämä sovellukset saavat käyttöoikeuden takaisin:</string>
+    <string name="backup_restore_skipped">Ohitettu, koska sovellusta ei ole asennettu tai se on allekirjoitettu eri tavalla:</string>
 </resources>

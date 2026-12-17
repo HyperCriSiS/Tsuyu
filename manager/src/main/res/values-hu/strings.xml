@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">A Beállításokban, a Biztonság és adatvédelem alatt kapcsolja ki az Automatikus blokkolót.</string>
     <string name="home_check_death_fix_xiaomi">A fejlesztői beállítások között kapcsolja be az USB-hibakeresés (Biztonsági beállítások) lehetőséget.</string>
     <string name="home_check_death_fix_screen_off">A Tsuyu beállításaiban kapcsolja be a(z) „%1$s” lehetőséget, és kapcsolja ki az akkumulátoroptimalizálást a Tsuyu számára.</string>
+    <string name="settings_category_backup">Biztonsági mentés</string>
+    <string name="settings_backup_folder">Mentések mappája</string>
+    <string name="settings_backup_now">Mentés most</string>
+    <string name="settings_backup_auto">Automatikus mentés</string>
+    <string name="backup_interval_monthly">Havonta</string>
+    <string name="backup_interval_custom_title">Időköz napokban</string>
+    <string name="settings_backup_keep">Megőrzött mentések</string>
+    <string name="settings_backup_restore">Visszaállítás</string>
+    <string name="backup_restore_offer">Egy korábbi mentési mappa található. Visszaállítja?</string>
+    <string name="backup_saved">Mentés elmentve: %1$s</string>
+    <string name="backup_failed">A mentést nem sikerült elmenteni</string>
+    <string name="backup_none">Nem található érvényes mentés</string>
+    <string name="backup_restore_settings">Az eszköz beállításai lecserélődnek.</string>
+    <string name="backup_restore_apps">Ezek az alkalmazások újra hozzáférést kapnak:</string>
+    <string name="backup_restore_skipped">Kihagyva, mert az alkalmazás nincs telepítve, vagy más az aláírása:</string>
 </resources>

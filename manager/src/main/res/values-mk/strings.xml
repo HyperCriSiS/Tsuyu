@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Во Поставки, под Безбедност и приватност, исклучете го Автоматското блокирање.</string>
     <string name="home_check_death_fix_xiaomi">Во Опции за програмери, вклучете Отстранување грешки преку USB (Безбедносни поставки).</string>
     <string name="home_check_death_fix_screen_off">Во поставките на Tsuyu, вклучете „%1$s“ и исклучете ја оптимизацијата на батеријата за Tsuyu.</string>
+    <string name="settings_category_backup">Резервна копија</string>
+    <string name="settings_backup_folder">Папка за резервни копии</string>
+    <string name="settings_backup_now">Направи копија сега</string>
+    <string name="settings_backup_auto">Автоматска резервна копија</string>
+    <string name="backup_interval_monthly">Месечно</string>
+    <string name="backup_interval_custom_title">Интервал во денови</string>
+    <string name="settings_backup_keep">Копии што се чуваат</string>
+    <string name="settings_backup_restore">Врати</string>
+    <string name="backup_restore_offer">Пронајдена е папка со резервни копии од порано. Да се врати?</string>
+    <string name="backup_saved">Резервната копија е зачувана: %1$s</string>
+    <string name="backup_failed">Резервната копија не можеше да се зачува</string>
+    <string name="backup_none">Не е пронајдена важечка резервна копија</string>
+    <string name="backup_restore_settings">Поставките на овој уред се заменуваат.</string>
+    <string name="backup_restore_apps">Овие апликации повторно добиваат пристап:</string>
+    <string name="backup_restore_skipped">Прескокнато, бидејќи апликацијата не е инсталирана или е поинаку потпишана:</string>
 </resources>

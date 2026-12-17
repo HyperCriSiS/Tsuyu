@@ -488,4 +488,19 @@
     <string name="home_check_death_fix_samsung">בהגדרות, תחת אבטחה ופרטיות, יש לכבות את החסימה האוטומטית.</string>
     <string name="home_check_death_fix_xiaomi">באפשרויות מפתחים, יש להפעיל את ניפוי באגים ב-USB (הגדרות אבטחה).</string>
     <string name="home_check_death_fix_screen_off">בהגדרות Tsuyu, יש להפעיל את \"%1$s\" ולכבות את אופטימיזציית הסוללה עבור Tsuyu.</string>
+    <string name="settings_category_backup">גיבוי</string>
+    <string name="settings_backup_folder">תיקיית גיבוי</string>
+    <string name="settings_backup_now">לגבות עכשיו</string>
+    <string name="settings_backup_auto">גיבוי אוטומטי</string>
+    <string name="backup_interval_monthly">כל חודש</string>
+    <string name="backup_interval_custom_title">מרווח בימים</string>
+    <string name="settings_backup_keep">מספר הגיבויים שנשמרים</string>
+    <string name="settings_backup_restore">שחזור</string>
+    <string name="backup_restore_offer">נמצאה תיקיית גיבוי מהעבר. לשחזר?</string>
+    <string name="backup_saved">הגיבוי נשמר: %1$s</string>
+    <string name="backup_failed">לא ניתן היה לשמור את הגיבוי</string>
+    <string name="backup_none">לא נמצא גיבוי תקין</string>
+    <string name="backup_restore_settings">ההגדרות של המכשיר הזה יוחלפו.</string>
+    <string name="backup_restore_apps">האפליקציות האלה יקבלו שוב גישה:</string>
+    <string name="backup_restore_skipped">דילוג, כי האפליקציה לא מותקנת או חתומה בצורה אחרת:</string>
 </resources>

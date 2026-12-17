@@ -489,4 +489,19 @@
     <string name="home_check_death_fix_samsung">Wupinće w nastajenjach pod Wěstota a priwatnosć Awtomatiske blokowanje.</string>
     <string name="home_check_death_fix_xiaomi">Zapinće we wuwiwarskich opcijach USB-debugowanje (Wěstotne nastajenja).</string>
     <string name="home_check_death_fix_screen_off">Zapinće w nastajenjach Tsuyu „%1$s“ a wupinće optimowanje baterije za Tsuyu.</string>
+    <string name="settings_category_backup">Zawěsćenje</string>
+    <string name="settings_backup_folder">Rjadowak za zawěsćenja</string>
+    <string name="settings_backup_now">Nětko zawěsćić</string>
+    <string name="settings_backup_auto">Awtomatiske zawěsćenje</string>
+    <string name="backup_interval_monthly">Kóždy měsac</string>
+    <string name="backup_interval_custom_title">Interwal w dnjach</string>
+    <string name="settings_backup_keep">Zawěsćenja wobchować</string>
+    <string name="settings_backup_restore">Wobnowić</string>
+    <string name="backup_restore_offer">Rjadowak za zawěsćenja z prjedawšeho časa je so namakał. Wobnowić?</string>
+    <string name="backup_saved">Zawěsćenje składowane: %1$s</string>
+    <string name="backup_failed">Zawěsćenje njeda so składować</string>
+    <string name="backup_none">Žane płaćiwe zawěsćenje namakane</string>
+    <string name="backup_restore_settings">Nastajenja tutoho grata so wuměnja.</string>
+    <string name="backup_restore_apps">Tute nałožki dóstanu zaso přistup:</string>
+    <string name="backup_restore_skipped">Přeskočene, dokelž nałožk instalowany njeje abo je hinak podpisany:</string>
 </resources>

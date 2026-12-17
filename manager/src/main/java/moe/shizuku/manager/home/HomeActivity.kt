@@ -33,6 +33,8 @@ import moe.shizuku.manager.ktx.toHtml
 import androidx.core.view.isVisible
 import moe.shizuku.manager.management.AppsViewModel
 import moe.shizuku.manager.settings.SettingsFragment
+import moe.shizuku.manager.settings.showRestore
+import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.ApkSigner
 import moe.shizuku.manager.utils.ApkUtils.signingKeyFilename
 import moe.shizuku.manager.utils.AppIconCache
@@ -83,6 +85,22 @@ abstract class HomeActivity : AppBarActivity() {
             .show()
     }
 
+    private val restoreFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        Backup.setFolder(this, uri)
+        showRestore(this)
+    }
+
+    // After a reinstall or on a new device Android's backup brings back where the backups are, but not the access.
+    private fun offerRestore() {
+        if (!ShizukuStateMachine.isRunning() || isFinishing || !Backup.takeRestoreOffer(this)) return
+        AppAlertDialogBuilder(this)
+            .setMessage(R.string.backup_restore_offer)
+            .setPositiveButton(android.R.string.ok) { _, _ -> restoreFolder.launch(Backup.folderDocument()) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
     private val appsModel: AppsViewModel by viewModels()
     private val adapter by unsafeLazy {
         HomeAdapter(homeModel, appsModel, lifecycleScope) {
@@ -97,6 +115,7 @@ abstract class HomeActivity : AppBarActivity() {
         if (ShizukuStateMachine.isRunning()) {
             checkServerStatus()
             appsModel.load()
+            runOnUiThread { offerRestore() }
         } else if (ShizukuStateMachine.isDead()) {
             checkServerStatus()
         }

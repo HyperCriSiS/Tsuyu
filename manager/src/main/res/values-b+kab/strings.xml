@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">Deg Iɣewwaren, ddaw Taɣellist d tbaḍnit, sens Asewḥel awurman.</string>
     <string name="home_check_death_fix_xiaomi">Deg Iɣewwaren n uneflay, rmed Asefsad USB (Iɣewwaren n tɣellist).</string>
     <string name="home_check_death_fix_screen_off">Deg yiɣewwaren n Tsuyu, rmed \"%1$s\" syen sens asefrek n uẓru i Tsuyu.</string>
+    <string name="settings_category_backup">Aḥraz</string>
+    <string name="settings_backup_folder">Akaram n uḥraz</string>
+    <string name="settings_backup_now">Ḥrez tura</string>
+    <string name="settings_backup_auto">Aḥraz awurman</string>
+    <string name="backup_interval_monthly">Yal aggur</string>
+    <string name="backup_interval_custom_title">Azilal s wussan</string>
+    <string name="settings_backup_keep">Iḥrazen ara yeqqimen</string>
+    <string name="settings_backup_restore">Err-d</string>
+    <string name="backup_restore_offer">Yettwaf ukaram n uḥraz n zik. Ad d-yettwarr?</string>
+    <string name="backup_saved">Aḥraz yettwasekles: %1$s</string>
+    <string name="backup_failed">Ur yezmir ara ad yettwasekles uḥraz</string>
+    <string name="backup_none">Ulac aḥraz ameɣtu i yettwafen</string>
+    <string name="backup_restore_settings">Iɣewwaren n yibenk-a ad ttwabeddlen.</string>
+    <string name="backup_restore_apps">Isnasen-a ad sɛun daɣen anekcum:</string>
+    <string name="backup_restore_skipped">Yettwazgel, acku asnas ur yettwasbedd ara neɣ yettwazmel s wudem niḍen:</string>
 </resources>

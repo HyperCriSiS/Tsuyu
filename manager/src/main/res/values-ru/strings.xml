@@ -489,4 +489,19 @@
     <string name="home_check_death_fix_samsung">В настройках в разделе «Безопасность и конфиденциальность» отключите автоблокировку.</string>
     <string name="home_check_death_fix_xiaomi">В разделе «Для разработчиков» включите «Отладка по USB (настройки безопасности)».</string>
     <string name="home_check_death_fix_screen_off">В настройках Tsuyu включите «%1$s» и отключите оптимизацию батареи для Tsuyu.</string>
+    <string name="settings_category_backup">Резервная копия</string>
+    <string name="settings_backup_folder">Папка резервных копий</string>
+    <string name="settings_backup_now">Создать копию сейчас</string>
+    <string name="settings_backup_auto">Автоматическое резервное копирование</string>
+    <string name="backup_interval_monthly">Ежемесячно</string>
+    <string name="backup_interval_custom_title">Интервал в днях</string>
+    <string name="settings_backup_keep">Сколько копий хранить</string>
+    <string name="settings_backup_restore">Восстановить</string>
+    <string name="backup_restore_offer">Найдена прежняя папка с резервными копиями. Восстановить?</string>
+    <string name="backup_saved">Резервная копия сохранена: %1$s</string>
+    <string name="backup_failed">Не удалось сохранить резервную копию</string>
+    <string name="backup_none">Действительная резервная копия не найдена</string>
+    <string name="backup_restore_settings">Настройки этого устройства будут заменены.</string>
+    <string name="backup_restore_apps">Эти приложения снова получат доступ:</string>
+    <string name="backup_restore_skipped">Пропущено, так как приложение не установлено или подписано иначе:</string>
 </resources>

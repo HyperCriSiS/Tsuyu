@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content xmlns:tools="http://schemas.android.com/tools">
-    <!-- The settings live in device-protected storage. The automation token is kept in another file and stays on the device. -->
+    <!-- The settings live in device-protected storage. The automation token is kept in another file and stays on the device.
+         backup_pointer.xml only says in which folder the backups of the app are, so they are found again. -->
     <include
         domain="device_sharedpref"
         path="settings.xml" />
+    <include
+        domain="device_sharedpref"
+        path="backup_pointer.xml" />
 </full-backup-content>

@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">A Configuració, a Seguretat i privadesa, desactiva el Bloqueig automàtic.</string>
     <string name="home_check_death_fix_xiaomi">A les opcions per a desenvolupadors, activa Depuració per USB (Configuració de seguretat).</string>
     <string name="home_check_death_fix_screen_off">A la configuració de Tsuyu, activa «%1$s» i desactiva l\'optimització de la bateria per a Tsuyu.</string>
+    <string name="settings_category_backup">Còpia de seguretat</string>
+    <string name="settings_backup_folder">Carpeta de còpies de seguretat</string>
+    <string name="settings_backup_now">Fes una còpia ara</string>
+    <string name="settings_backup_auto">Còpia de seguretat automàtica</string>
+    <string name="backup_interval_monthly">Cada mes</string>
+    <string name="backup_interval_custom_title">Interval en dies</string>
+    <string name="settings_backup_keep">Còpies que es conserven</string>
+    <string name="settings_backup_restore">Restaura</string>
+    <string name="backup_restore_offer">S\'ha trobat una carpeta de còpies de seguretat d\'abans. Voleu restaurar?</string>
+    <string name="backup_saved">Còpia de seguretat desada: %1$s</string>
+    <string name="backup_failed">No s\'ha pogut desar la còpia de seguretat</string>
+    <string name="backup_none">No s\'ha trobat cap còpia de seguretat vàlida</string>
+    <string name="backup_restore_settings">La configuració d\'aquest dispositiu se substitueix.</string>
+    <string name="backup_restore_apps">Aquestes aplicacions tornen a tenir accés:</string>
+    <string name="backup_restore_skipped">S\'ha omès perquè l\'aplicació no està instal·lada o està signada de manera diferent:</string>
 </resources>

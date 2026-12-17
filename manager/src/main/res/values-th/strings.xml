@@ -486,4 +486,19 @@
     <string name="home_check_death_fix_samsung">ในการตั้งค่า ใต้ความปลอดภัยและความเป็นส่วนตัว ให้ปิดตัวบล็อกอัตโนมัติ</string>
     <string name="home_check_death_fix_xiaomi">ในตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ ให้เปิดการแก้ไขข้อบกพร่องผ่าน USB (การตั้งค่าความปลอดภัย)</string>
     <string name="home_check_death_fix_screen_off">ในการตั้งค่า Tsuyu ให้เปิด \"%1$s\" และปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ Tsuyu</string>
+    <string name="settings_category_backup">สำรองข้อมูล</string>
+    <string name="settings_backup_folder">โฟลเดอร์สำรองข้อมูล</string>
+    <string name="settings_backup_now">สำรองข้อมูลตอนนี้</string>
+    <string name="settings_backup_auto">สำรองข้อมูลอัตโนมัติ</string>
+    <string name="backup_interval_monthly">ทุกเดือน</string>
+    <string name="backup_interval_custom_title">ช่วงเวลาเป็นวัน</string>
+    <string name="settings_backup_keep">จำนวนข้อมูลสำรองที่เก็บไว้</string>
+    <string name="settings_backup_restore">กู้คืน</string>
+    <string name="backup_restore_offer">พบโฟลเดอร์สำรองข้อมูลจากก่อนหน้านี้ ต้องการกู้คืนหรือไม่</string>
+    <string name="backup_saved">บันทึกข้อมูลสำรองแล้ว: %1$s</string>
+    <string name="backup_failed">ไม่สามารถบันทึกข้อมูลสำรองได้</string>
+    <string name="backup_none">ไม่พบข้อมูลสำรองที่ใช้ได้</string>
+    <string name="backup_restore_settings">การตั้งค่าของอุปกรณ์นี้จะถูกแทนที่</string>
+    <string name="backup_restore_apps">แอปเหล่านี้จะได้รับสิทธิ์เข้าถึงอีกครั้ง:</string>
+    <string name="backup_restore_skipped">ข้ามไป เพราะแอปไม่ได้ติดตั้งอยู่หรือลงนามต่างออกไป:</string>
 </resources>

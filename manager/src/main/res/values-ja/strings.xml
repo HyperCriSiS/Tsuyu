@@ -486,4 +486,19 @@
     <string name="home_check_death_fix_samsung">設定の「セキュリティおよびプライバシー」で「オートブロッカー」をオフにしてください。</string>
     <string name="home_check_death_fix_xiaomi">開発者向けオプションで「USB デバッグ(セキュリティ設定)」をオンにしてください。</string>
     <string name="home_check_death_fix_screen_off">Tsuyu の設定で「%1$s」をオンにし、Tsuyu の電池の最適化をオフにしてください。</string>
+    <string name="settings_category_backup">バックアップ</string>
+    <string name="settings_backup_folder">バックアップフォルダ</string>
+    <string name="settings_backup_now">今すぐバックアップ</string>
+    <string name="settings_backup_auto">自動バックアップ</string>
+    <string name="backup_interval_monthly">毎月</string>
+    <string name="backup_interval_custom_title">間隔（日数）</string>
+    <string name="settings_backup_keep">保持するバックアップ数</string>
+    <string name="settings_backup_restore">復元</string>
+    <string name="backup_restore_offer">以前のバックアップフォルダが見つかりました。復元しますか？</string>
+    <string name="backup_saved">バックアップを保存しました: %1$s</string>
+    <string name="backup_failed">バックアップを保存できませんでした</string>
+    <string name="backup_none">有効なバックアップが見つかりません</string>
+    <string name="backup_restore_settings">このデバイスの設定は置き換えられます。</string>
+    <string name="backup_restore_apps">次のアプリに再びアクセスが許可されます:</string>
+    <string name="backup_restore_skipped">アプリがインストールされていないか、署名が異なるためスキップ:</string>
 </resources>

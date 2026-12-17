@@ -487,4 +487,19 @@
     <string name="home_check_death_fix_samsung">ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸੁਰੱਖਿਆ ਅਤੇ ਪਰਦੇਦਾਰੀ ਹੇਠ ਆਟੋ ਬਲੌਕਰ ਬੰਦ ਕਰੋ।</string>
     <string name="home_check_death_fix_xiaomi">ਵਿਕਾਸਕਾਰ ਵਿਕਲਪਾਂ ਵਿੱਚ USB ਡੀਬੱਗਿੰਗ (ਸੁਰੱਖਿਆ ਸੈਟਿੰਗਾਂ) ਚਾਲੂ ਕਰੋ।</string>
     <string name="home_check_death_fix_screen_off">Tsuyu ਸੈਟਿੰਗਾਂ ਵਿੱਚ “%1$s” ਚਾਲੂ ਕਰੋ ਅਤੇ Tsuyu ਲਈ ਬੈਟਰੀ ਸੁਯੋਗਤਾ ਬੰਦ ਕਰੋ।</string>
+    <string name="settings_category_backup">ਬੈਕਅੱਪ</string>
+    <string name="settings_backup_folder">ਬੈਕਅੱਪ ਫੋਲਡਰ</string>
+    <string name="settings_backup_now">ਹੁਣੇ ਬੈਕਅੱਪ ਲਓ</string>
+    <string name="settings_backup_auto">ਆਟੋਮੈਟਿਕ ਬੈਕਅੱਪ</string>
+    <string name="backup_interval_monthly">ਹਰ ਮਹੀਨੇ</string>
+    <string name="backup_interval_custom_title">ਦਿਨਾਂ ਵਿੱਚ ਅੰਤਰਾਲ</string>
+    <string name="settings_backup_keep">ਰੱਖੇ ਜਾਣ ਵਾਲੇ ਬੈਕਅੱਪ</string>
+    <string name="settings_backup_restore">ਰੀਸਟੋਰ ਕਰੋ</string>
+    <string name="backup_restore_offer">ਪਹਿਲਾਂ ਦਾ ਬੈਕਅੱਪ ਫੋਲਡਰ ਮਿਲਿਆ ਹੈ। ਰੀਸਟੋਰ ਕਰਨਾ ਹੈ?</string>
+    <string name="backup_saved">ਬੈਕਅੱਪ ਸੰਭਾਲਿਆ ਗਿਆ: %1$s</string>
+    <string name="backup_failed">ਬੈਕਅੱਪ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
+    <string name="backup_none">ਕੋਈ ਵੈਧ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="backup_restore_settings">ਇਸ ਡਿਵਾਈਸ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਬਦਲ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।</string>
+    <string name="backup_restore_apps">ਇਨ੍ਹਾਂ ਐਪਾਂ ਨੂੰ ਮੁੜ ਪਹੁੰਚ ਮਿਲੇਗੀ:</string>
+    <string name="backup_restore_skipped">ਛੱਡਿਆ ਗਿਆ, ਕਿਉਂਕਿ ਐਪ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ ਜਾਂ ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਸਾਈਨ ਕੀਤੀ ਗਈ ਹੈ:</string>
 </resources>

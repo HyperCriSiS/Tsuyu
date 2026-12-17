@@ -488,4 +488,19 @@
     <string name="home_check_death_fix_samsung">Dans Paramètres, sous Sécurité et confidentialité, désactivez le Blocage automatique.</string>
     <string name="home_check_death_fix_xiaomi">Dans les options pour les développeurs, activez Débogage USB (Paramètres de sécurité).</string>
     <string name="home_check_death_fix_screen_off">Dans les paramètres de Tsuyu, activez « %1$s » et désactivez l\'optimisation de la batterie pour Tsuyu.</string>
+    <string name="settings_category_backup">Sauvegarde</string>
+    <string name="settings_backup_folder">Dossier de sauvegarde</string>
+    <string name="settings_backup_now">Sauvegarder maintenant</string>
+    <string name="settings_backup_auto">Sauvegarde automatique</string>
+    <string name="backup_interval_monthly">Tous les mois</string>
+    <string name="backup_interval_custom_title">Intervalle en jours</string>
+    <string name="settings_backup_keep">Sauvegardes conservées</string>
+    <string name="settings_backup_restore">Restaurer</string>
+    <string name="backup_restore_offer">Un ancien dossier de sauvegarde a été trouvé. Restaurer ?</string>
+    <string name="backup_saved">Sauvegarde enregistrée : %1$s</string>
+    <string name="backup_failed">La sauvegarde n\'a pas pu être enregistrée</string>
+    <string name="backup_none">Aucune sauvegarde valide trouvée</string>
+    <string name="backup_restore_settings">Les paramètres de cet appareil sont remplacés.</string>
+    <string name="backup_restore_apps">Ces applications retrouvent leur accès :</string>
+    <string name="backup_restore_skipped">Ignorée, car l\'application n\'est pas installée ou est signée différemment :</string>
 </resources>

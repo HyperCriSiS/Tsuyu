@@ -486,4 +486,19 @@
     <string name="home_check_death_fix_samsung">Trong Cài đặt, ở mục Bảo mật và quyền riêng tư, hãy tắt Trình chặn tự động.</string>
     <string name="home_check_death_fix_xiaomi">Trong Tùy chọn nhà phát triển, bật Gỡ lỗi USB (Cài đặt bảo mật).</string>
     <string name="home_check_death_fix_screen_off">Trong cài đặt Tsuyu, hãy bật “%1$s” và tắt tối ưu hóa pin cho Tsuyu.</string>
+    <string name="settings_category_backup">Sao lưu</string>
+    <string name="settings_backup_folder">Thư mục sao lưu</string>
+    <string name="settings_backup_now">Sao lưu ngay</string>
+    <string name="settings_backup_auto">Sao lưu tự động</string>
+    <string name="backup_interval_monthly">Hằng tháng</string>
+    <string name="backup_interval_custom_title">Khoảng cách tính bằng ngày</string>
+    <string name="settings_backup_keep">Số bản sao lưu được giữ</string>
+    <string name="settings_backup_restore">Khôi phục</string>
+    <string name="backup_restore_offer">Đã tìm thấy một thư mục sao lưu từ trước. Khôi phục?</string>
+    <string name="backup_saved">Đã lưu bản sao lưu: %1$s</string>
+    <string name="backup_failed">Không thể lưu bản sao lưu</string>
+    <string name="backup_none">Không tìm thấy bản sao lưu hợp lệ</string>
+    <string name="backup_restore_settings">Cài đặt của thiết bị này sẽ được thay thế.</string>
+    <string name="backup_restore_apps">Các ứng dụng này sẽ được cấp lại quyền truy cập:</string>
+    <string name="backup_restore_skipped">Đã bỏ qua vì ứng dụng chưa được cài đặt hoặc được ký khác:</string>
 </resources>
