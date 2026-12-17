@@ -79,4 +79,17 @@ public class CallerChecksTest {
         }
         assertTrue(checked >= 7);
     }
+
+    /** The manager trusts a call as shell only with the token, so every call of the server must carry it. */
+    @Test
+    public void everyCallToTheManagerCarriesTheCallToken() throws Exception {
+        String source = source("ShizukuService.java");
+        for (String call : new String[]{"ServerConstants.PROVIDER_METHOD_USAGE, null, extras)",
+                "ServerConstants.PROVIDER_METHOD_IDLE_STOP, null, extras)", "putExtra(\"applicationInfo\", ai)"}) {
+            int at = source.indexOf(call);
+            assertTrue(call, at >= 0 && at == source.lastIndexOf(call));
+            int token = source.lastIndexOf("(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN)", at);
+            assertTrue(call, token >= 0 && at - token < 1000);
+        }
+    }
 }

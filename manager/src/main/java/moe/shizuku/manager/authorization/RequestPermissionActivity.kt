@@ -48,6 +48,7 @@ import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.Logger.LOGGER
 import moe.shizuku.manager.utils.ShizukuSystemApis
+import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
@@ -268,7 +269,8 @@ class RequestPermissionActivity : AppActivity() {
         val pid = intent.getIntExtra("pid", -1)
         val requestCode = intent.getIntExtra("requestCode", -1)
         val ai = intent.getParcelableExtra<ApplicationInfo>("applicationInfo")
-        if (uid == -1 || pid == -1 || ai == null) {
+        // An app that may call system services can start this dialog as shell, with any name and UID in it.
+        if (uid == -1 || pid == -1 || ai == null || !UsageInsight.isFromServer(intent.extras)) {
             finish()
             return
         }

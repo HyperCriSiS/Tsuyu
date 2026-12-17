@@ -58,7 +58,36 @@ object UsageInsight {
         runCatching {
             transact(ServerConstants.BINDER_TRANSACTION_setUsageOptions, { it.writeInt(options); it.writeInt(days) }) {}
         }
+        // Kept for the calls of the server that start this app, when it has no binder to ask yet.
+        fetchCallToken()
     }
+
+    private const val KEY_CALL_TOKEN = "server_call_token"
+
+    /** The token of the running server, 0 from a server that is older than this app and has none. Null if it can't be asked. */
+    private fun fetchCallToken(): Long? = runCatching {
+        transact(ServerConstants.BINDER_TRANSACTION_getCallToken, {}) { if (it.dataAvail() < 8) 0L else it.readLong() }
+    }.getOrNull()?.also { ShizukuSettings.getLocalPreferences().edit().putLong(KEY_CALL_TOKEN, it).apply() }
+
+    /**
+     * Whether a call carries the token of the server. The shell UID alone proves nothing: an app that may
+     * call system services does so with the identity of the server, and could report or request anything.
+     *
+     * @param known the token kept from before, 0 for none
+     * @param fetch asks the server, see [fetchCallToken]
+     */
+    internal fun callTokenMatches(token: Long, known: Long, fetch: () -> Long?): Boolean {
+        if (token != 0L && token == known) return true
+        val current = fetch() ?: return false
+        return current == 0L || current == token
+    }
+
+    /** Whether the server itself made the call these extras came with. */
+    fun isFromServer(extras: Bundle?): Boolean = callTokenMatches(
+        extras?.getLong(ServerConstants.EXTRA_CALL_TOKEN) ?: 0,
+        ShizukuSettings.getLocalPreferences().getLong(KEY_CALL_TOKEN, 0),
+        ::fetchCallToken
+    )
 
     /** What the server reports through the provider. */
     fun onServerEvent(extras: Bundle) {

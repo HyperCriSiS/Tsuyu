@@ -38,6 +38,7 @@ import androidx.annotation.Nullable;
 import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -126,6 +127,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final int managerAppId;
     private final UsageLog usageLog = new UsageLog();
     private final BlockedRequests blockedRequests = new BlockedRequests();
+    /** See {@link ServerConstants#EXTRA_CALL_TOKEN}. */
+    private static final long CALL_TOKEN = new SecureRandom().nextLong() | 1;
     private volatile int usageOptions;
     private volatile int revokeUnusedDays;
     private final long startTime = SystemClock.elapsedRealtime();
@@ -332,6 +335,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 .putExtra("uid", callingUid)
                 .putExtra("pid", callingPid)
                 .putExtra("requestCode", requestCode)
+                .putExtra(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN)
                 .putExtra("applicationInfo", ai);
         ActivityManagerApis.startActivityNoThrow(intent, null, isWorkProfileUser ? 0 : userId);
     }
@@ -658,6 +662,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             reply.writeNoException();
             reply.writeInt(moe.shizuku.server.BuildConfig.MANAGER_VERSION_CODE);
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_getCallToken) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("getCallToken");
+            reply.writeNoException();
+            reply.writeLong(CALL_TOKEN);
+            return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_setIdleTimeout) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setIdleTimeout");
@@ -958,6 +968,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
      */
     private static boolean sendUsageToManager(Bundle extras) {
         String name = MANAGER_APPLICATION_ID + ".shizuku";
+        extras.putLong(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN);
         IContentProvider provider = null;
         try {
             provider = ActivityManagerApis.getContentProviderExternal(name, 0, null, name);
@@ -1036,6 +1047,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         String name = MANAGER_APPLICATION_ID + ".shizuku";
         Bundle extras = new Bundle();
         extras.putBoolean(ServerConstants.EXTRA_CANCELED, canceled);
+        extras.putLong(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN);
         List<Integer> userIds = new ArrayList<>(UserManagerApis.getUserIdsNoThrow());
         userIds.remove((Integer) 0);
         userIds.add(0);

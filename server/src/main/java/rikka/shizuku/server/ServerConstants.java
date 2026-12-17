@@ -88,6 +88,15 @@ public class ServerConstants {
     /** Manager only. Takes the UID, its {@link Scopes} (int) and the system services it may call (String list, empty for all). */
     public static final int BINDER_TRANSACTION_setScopes = 10021;
 
+    /**
+     * Long in every call the server makes to the manager on its own account, and in the request it shows.
+     * The shell UID does not tell the server from an app that calls system services through it, so the
+     * manager compares this with {@link #BINDER_TRANSACTION_getCallToken}. Never 0.
+     */
+    public static final String EXTRA_CALL_TOKEN = "moe.shizuku.privileged.api.CALL_TOKEN";
+    /** Manager only. Returns a long: the {@link #EXTRA_CALL_TOKEN} of this run of the server. */
+    public static final int BINDER_TRANSACTION_getCallToken = 10030;
+
     /** Method the server calls on the provider of the manager right before it exits because it was idle. */
     public static final String PROVIDER_METHOD_IDLE_STOP = "idleStop";
     /** Boolean of that call: the server is in use again and does not exit after all. */

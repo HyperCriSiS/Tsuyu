@@ -34,18 +34,22 @@ class ShizukuManagerProvider : ShizukuProvider() {
         return super.onCreate()
     }
 
+    private fun isServer(extras: Bundle): Boolean {
+        val uid = Binder.getCallingUid()
+        return (uid == Process.SHELL_UID || uid == Process.ROOT_UID) && UsageInsight.isFromServer(extras)
+    }
+
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         if (extras == null) return null
 
         if (method == ServerConstants.PROVIDER_METHOD_USAGE) {
-            // Only the server, which runs as shell or root, reports what the apps do.
-            val uid = Binder.getCallingUid()
-            if (uid == Process.SHELL_UID || uid == Process.ROOT_UID) UsageInsight.onServerEvent(extras)
+            // Only the server, which runs as shell or root, reports what the apps do. Without an answer it tries again.
+            if (!isServer(extras)) return null
+            UsageInsight.onServerEvent(extras)
             return Bundle()
         }
         if (method == ServerConstants.PROVIDER_METHOD_IDLE_STOP) {
-            val uid = Binder.getCallingUid()
-            if ((uid == Process.SHELL_UID || uid == Process.ROOT_UID) && ShizukuSettings.getIdleStop() > 0) {
+            if (isServer(extras) && ShizukuSettings.getIdleStop() > 0) {
                 ShizukuStateMachine.onIdleStop(extras.getBoolean(ServerConstants.EXTRA_CANCELED))
             }
             return Bundle()
