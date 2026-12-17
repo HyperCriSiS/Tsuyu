@@ -232,6 +232,7 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     @Override
     public void removeEventListener(int stream, ITsuyuEventListener listener) {
+        service.enforceTsuyu("removeEventListener", 0);
         if (listener != null) {
             events.remove(stream, listener.asBinder());
         }
