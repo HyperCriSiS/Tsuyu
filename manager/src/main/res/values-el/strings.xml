@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Οι ρυθμίσεις αυτής της συσκευής αντικαθίστανται.</string>
     <string name="backup_restore_apps">Αυτές οι εφαρμογές αποκτούν ξανά πρόσβαση:</string>
     <string name="backup_restore_skipped">Παραλείφθηκε, επειδή η εφαρμογή δεν είναι εγκατεστημένη ή έχει άλλη υπογραφή:</string>
+    <string name="settings_block_requests">Αποκλεισμός νέων αιτημάτων</string>
+    <string name="settings_block_requests_summary">Οι εφαρμογές χωρίς πρόσβαση απορρίπτονται χωρίς ερώτηση. Οι εφαρμογές που έχουν ήδη πρόσβαση τη διατηρούν.</string>
+    <string name="log_request_blocked">%1$s: το αίτημα αποκλείστηκε</string>
 </resources>

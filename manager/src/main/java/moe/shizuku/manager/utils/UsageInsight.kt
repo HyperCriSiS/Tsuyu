@@ -52,7 +52,8 @@ object UsageInsight {
      */
     fun pushOptions() {
         val options = (if (isAccessLogEnabled()) ServerConstants.USAGE_OPTION_ACCESS_LOG else 0) or
-            (if (isIndicatorEnabled()) ServerConstants.USAGE_OPTION_INDICATOR else 0)
+            (if (isIndicatorEnabled()) ServerConstants.USAGE_OPTION_INDICATOR else 0) or
+            (if (ShizukuSettings.getBlockRequests()) ServerConstants.USAGE_OPTION_BLOCK_REQUESTS else 0)
         val days = ShizukuSettings.getPreferences().getInt(KEY_REVOKE_UNUSED, 0)
         runCatching {
             transact(ServerConstants.BINDER_TRANSACTION_setUsageOptions, { it.writeInt(options); it.writeInt(days) }) {}
@@ -64,6 +65,9 @@ object UsageInsight {
         extras.getStringArrayList(ServerConstants.EXTRA_ACTIVE)?.let { showIndicator(it) }
         extras.getStringArrayList(ServerConstants.EXTRA_REVOKED)?.forEach {
             ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED_UNUSED, label(it))
+        }
+        extras.getStringArrayList(ServerConstants.EXTRA_BLOCKED)?.forEach {
+            ActivityLog.add(ActivityLog.Event.REQUEST_BLOCKED, label(it))
         }
     }
 

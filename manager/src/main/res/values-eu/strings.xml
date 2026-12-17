@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Gailu honen ezarpenak ordeztuko dira.</string>
     <string name="backup_restore_apps">Aplikazio hauek berriro izango dute sarbidea:</string>
     <string name="backup_restore_skipped">Saltatu da, aplikazioa instalatuta ez dagoelako edo beste modu batean sinatuta dagoelako:</string>
+    <string name="settings_block_requests">Blokeatu eskaera berriak</string>
+    <string name="settings_block_requests_summary">Sarbiderik gabeko aplikazioak galdetu gabe ukatzen dira. Dagoeneko sarbidea dutenek mantendu egiten dute.</string>
+    <string name="log_request_blocked">%1$s: eskaera blokeatu da</string>
 </resources>

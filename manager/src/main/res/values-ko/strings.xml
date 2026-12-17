@@ -501,4 +501,7 @@
     <string name="backup_restore_settings">이 기기의 설정이 대체됩니다.</string>
     <string name="backup_restore_apps">다음 앱이 다시 액세스 권한을 받습니다:</string>
     <string name="backup_restore_skipped">앱이 설치되어 있지 않거나 서명이 달라 건너뜀:</string>
+    <string name="settings_block_requests">새 요청 차단</string>
+    <string name="settings_block_requests_summary">액세스 권한이 없는 앱의 요청은 묻지 않고 거부됩니다. 이미 액세스 권한이 있는 앱은 그대로 유지됩니다.</string>
+    <string name="log_request_blocked">%1$s: 요청 차단됨</string>
 </resources>

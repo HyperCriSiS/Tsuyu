@@ -59,6 +59,8 @@ public class ServerConstants {
     public static final int USAGE_OPTION_ACCESS_LOG = 1;
     /** Tell the manager which apps are using the server, see {@link #PROVIDER_METHOD_USAGE}. */
     public static final int USAGE_OPTION_INDICATOR = 1 << 1;
+    /** Deny every request of an app that has no grant, without showing the dialog. */
+    public static final int USAGE_OPTION_BLOCK_REQUESTS = 1 << 2;
 
     /** Method the server calls on the provider of the manager to report what the apps do. */
     public static final String PROVIDER_METHOD_USAGE = "usage";
@@ -66,6 +68,8 @@ public class ServerConstants {
     public static final String EXTRA_ACTIVE = "active";
     /** ArrayList of String: a package name for each app whose unused grant was just revoked. */
     public static final String EXTRA_REVOKED = "revoked";
+    /** ArrayList of String: the package name of an app whose request was just denied by {@link #USAGE_OPTION_BLOCK_REQUESTS}. */
+    public static final String EXTRA_BLOCKED = "blocked";
 
     /** Names in the access log that are no system service. */
     public static final String ACCESS_SHELL = "shell";

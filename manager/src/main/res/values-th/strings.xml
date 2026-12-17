@@ -501,4 +501,7 @@
     <string name="backup_restore_settings">การตั้งค่าของอุปกรณ์นี้จะถูกแทนที่</string>
     <string name="backup_restore_apps">แอปเหล่านี้จะได้รับสิทธิ์เข้าถึงอีกครั้ง:</string>
     <string name="backup_restore_skipped">ข้ามไป เพราะแอปไม่ได้ติดตั้งอยู่หรือลงนามต่างออกไป:</string>
+    <string name="settings_block_requests">บล็อกคำขอใหม่</string>
+    <string name="settings_block_requests_summary">แอปที่ไม่มีสิทธิ์เข้าถึงจะถูกปฏิเสธโดยไม่ถาม แอปที่มีสิทธิ์เข้าถึงอยู่แล้วจะยังคงมีสิทธิ์ต่อไป</string>
+    <string name="log_request_blocked">%1$s: บล็อกคำขอ</string>
 </resources>

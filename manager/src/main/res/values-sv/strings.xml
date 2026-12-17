@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Inställningarna på den här enheten ersätts.</string>
     <string name="backup_restore_apps">De här apparna får åtkomst igen:</string>
     <string name="backup_restore_skipped">Hoppades över, eftersom appen inte är installerad eller är signerad på annat sätt:</string>
+    <string name="settings_block_requests">Blockera nya begäranden</string>
+    <string name="settings_block_requests_summary">Appar utan åtkomst nekas utan att du tillfrågas. Appar som redan har åtkomst behåller den.</string>
+    <string name="log_request_blocked">%1$s: begäran blockerad</string>
 </resources>

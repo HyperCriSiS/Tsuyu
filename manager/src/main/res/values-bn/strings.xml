@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">এই ডিভাইসের সেটিংস প্রতিস্থাপিত হবে।</string>
     <string name="backup_restore_apps">এই অ্যাপগুলো আবার অ্যাক্সেস পাবে:</string>
     <string name="backup_restore_skipped">বাদ দেওয়া হয়েছে, কারণ অ্যাপটি ইনস্টল করা নেই বা ভিন্নভাবে স্বাক্ষরিত:</string>
+    <string name="settings_block_requests">নতুন অনুরোধ ব্লক করুন</string>
+    <string name="settings_block_requests_summary">অ্যাক্সেস নেই এমন অ্যাপকে জিজ্ঞাসা না করেই প্রত্যাখ্যান করা হয়। যেসব অ্যাপের আগে থেকেই অ্যাক্সেস আছে, সেগুলোর অ্যাক্সেস থাকে।</string>
+    <string name="log_request_blocked">%1$s: অনুরোধ ব্লক করা হয়েছে</string>
 </resources>

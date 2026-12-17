@@ -501,4 +501,7 @@
     <string name="backup_restore_settings">Tetapan peranti ini akan diganti.</string>
     <string name="backup_restore_apps">Apl ini mendapat akses semula:</string>
     <string name="backup_restore_skipped">Dilangkau, kerana apl tidak dipasang atau ditandatangani secara berbeza:</string>
+    <string name="settings_block_requests">Sekat permintaan baharu</string>
+    <string name="settings_block_requests_summary">Apl tanpa akses ditolak tanpa bertanya. Apl yang sudah mempunyai akses mengekalkannya.</string>
+    <string name="log_request_blocked">%1$s: permintaan disekat</string>
 </resources>

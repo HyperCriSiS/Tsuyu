@@ -501,4 +501,7 @@
     <string name="backup_restore_settings">此设备的设置将被替换。</string>
     <string name="backup_restore_apps">以下应用将重新获得访问权限：</string>
     <string name="backup_restore_skipped">已跳过，因为应用未安装或签名不同：</string>
+    <string name="settings_block_requests">阻止新请求</string>
+    <string name="settings_block_requests_summary">没有访问权限的应用会被直接拒绝，不再询问。已有访问权限的应用不受影响。</string>
+    <string name="log_request_blocked">%1$s：已阻止请求</string>
 </resources>

@@ -39,6 +39,7 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -124,6 +125,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final ShizukuConfigManager configManager;
     private final int managerAppId;
     private final UsageLog usageLog = new UsageLog();
+    private final BlockedRequests blockedRequests = new BlockedRequests();
     private volatile int usageOptions;
     private volatile int revokeUnusedDays;
     private final long startTime = SystemClock.elapsedRealtime();
@@ -292,6 +294,18 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     @Override
     public void showPermissionConfirmation(int requestCode, @NonNull ClientRecord clientRecord, int callingUid, int callingPid, int userId) {
+        // "Block new requests": every request of an app without a grant ends up here. Nothing is stored,
+        // so the app can ask again once the setting is off.
+        if ((usageOptions & ServerConstants.USAGE_OPTION_BLOCK_REQUESTS) != 0) {
+            clientRecord.dispatchRequestPermissionResult(requestCode, false);
+            if (blockedRequests.report(callingUid, SystemClock.elapsedRealtime())) {
+                Bundle extras = new Bundle();
+                extras.putStringArrayList(ServerConstants.EXTRA_BLOCKED, new ArrayList<>(Collections.singletonList(clientRecord.packageName)));
+                HandlerKt.getWorkerHandler().post(() -> sendUsageToManager(extras));
+            }
+            return;
+        }
+
         ApplicationInfo ai = Android17Compat.getApplicationInfo(clientRecord.packageName, 0, userId);
         if (ai == null) {
             return;

@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">ఈ పరికరం సెట్టింగ్‌లు భర్తీ చేయబడతాయి.</string>
     <string name="backup_restore_apps">ఈ యాప్‌లకు మళ్లీ యాక్సెస్ లభిస్తుంది:</string>
     <string name="backup_restore_skipped">యాప్ ఇన్‌స్టాల్ కాలేదు లేదా వేరే విధంగా సంతకం చేయబడింది కాబట్టి దాటవేయబడింది:</string>
+    <string name="settings_block_requests">కొత్త అభ్యర్థనలను బ్లాక్ చేయి</string>
+    <string name="settings_block_requests_summary">యాక్సెస్ లేని యాప్‌లు అడగకుండానే తిరస్కరించబడతాయి. ఇప్పటికే యాక్సెస్ ఉన్న యాప్‌లకు అది అలాగే ఉంటుంది.</string>
+    <string name="log_request_blocked">%1$s: అభ్యర్థన బ్లాక్ చేయబడింది</string>
 </resources>

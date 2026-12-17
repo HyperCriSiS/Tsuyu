@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Поставките на овој уред се заменуваат.</string>
     <string name="backup_restore_apps">Овие апликации повторно добиваат пристап:</string>
     <string name="backup_restore_skipped">Прескокнато, бидејќи апликацијата не е инсталирана или е поинаку потпишана:</string>
+    <string name="settings_block_requests">Блокирај нови барања</string>
+    <string name="settings_block_requests_summary">Апликациите без пристап се одбиваат без прашање. Апликациите што веќе имаат пристап го задржуваат.</string>
+    <string name="log_request_blocked">%1$s: барањето е блокирано</string>
 </resources>

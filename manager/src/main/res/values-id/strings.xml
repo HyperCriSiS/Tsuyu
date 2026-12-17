@@ -501,4 +501,7 @@
     <string name="backup_restore_settings">Setelan perangkat ini akan diganti.</string>
     <string name="backup_restore_apps">Aplikasi ini mendapat akses lagi:</string>
     <string name="backup_restore_skipped">Dilewati, karena aplikasi tidak terpasang atau ditandatangani secara berbeda:</string>
+    <string name="settings_block_requests">Blokir permintaan baru</string>
+    <string name="settings_block_requests_summary">Aplikasi tanpa akses ditolak tanpa bertanya. Aplikasi yang sudah punya akses tetap memilikinya.</string>
+    <string name="log_request_blocked">%1$s: permintaan diblokir</string>
 </resources>

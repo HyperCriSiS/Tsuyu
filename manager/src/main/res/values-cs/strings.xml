@@ -504,4 +504,7 @@
     <string name="backup_restore_settings">Nastavení tohoto zařízení bude nahrazeno.</string>
     <string name="backup_restore_apps">Tyto aplikace znovu získají přístup:</string>
     <string name="backup_restore_skipped">Přeskočeno, protože aplikace není nainstalována nebo je podepsána jinak:</string>
+    <string name="settings_block_requests">Blokovat nové žádosti</string>
+    <string name="settings_block_requests_summary">Aplikace bez přístupu jsou zamítnuty bez dotazu. Aplikace, které už přístup mají, si ho ponechají.</string>
+    <string name="log_request_blocked">%1$s: žádost zablokována</string>
 </resources>

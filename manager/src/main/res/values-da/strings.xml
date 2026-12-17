@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Indstillingerne på denne enhed erstattes.</string>
     <string name="backup_restore_apps">Disse apps får adgang igen:</string>
     <string name="backup_restore_skipped">Sprunget over, fordi appen ikke er installeret eller er signeret anderledes:</string>
+    <string name="settings_block_requests">Bloker nye anmodninger</string>
+    <string name="settings_block_requests_summary">Apps uden adgang afvises uden at spørge. Apps, der allerede har adgang, beholder den.</string>
+    <string name="log_request_blocked">%1$s: anmodning blokeret</string>
 </resources>

@@ -140,6 +140,11 @@
             android:title="@string/settings_confirm_grants"
             android:summary="@string/settings_confirm_grants_summary" />
 
+        <SwitchPreferenceCompat
+            android:key="block_requests"
+            android:title="@string/settings_block_requests"
+            android:summary="@string/settings_block_requests_summary" />
+
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="0"
             android:entryValues="@array/revoke_unused_value"

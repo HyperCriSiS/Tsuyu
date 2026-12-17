@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Az eszköz beállításai lecserélődnek.</string>
     <string name="backup_restore_apps">Ezek az alkalmazások újra hozzáférést kapnak:</string>
     <string name="backup_restore_skipped">Kihagyva, mert az alkalmazás nincs telepítve, vagy más az aláírása:</string>
+    <string name="settings_block_requests">Új kérések tiltása</string>
+    <string name="settings_block_requests_summary">A hozzáférés nélküli alkalmazások kérdés nélkül elutasításra kerülnek. A már hozzáféréssel rendelkező alkalmazások megtartják azt.</string>
+    <string name="log_request_blocked">%1$s: kérés letiltva</string>
 </resources>

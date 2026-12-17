@@ -501,4 +501,7 @@
     <string name="backup_restore_settings">このデバイスの設定は置き換えられます。</string>
     <string name="backup_restore_apps">次のアプリに再びアクセスが許可されます:</string>
     <string name="backup_restore_skipped">アプリがインストールされていないか、署名が異なるためスキップ:</string>
+    <string name="settings_block_requests">新しいリクエストをブロック</string>
+    <string name="settings_block_requests_summary">アクセス権のないアプリのリクエストは、確認なしで拒否されます。すでにアクセス権のあるアプリには影響しません。</string>
+    <string name="log_request_blocked">%1$s: リクエストをブロック</string>
 </resources>

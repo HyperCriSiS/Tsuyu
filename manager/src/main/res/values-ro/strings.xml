@@ -503,4 +503,7 @@
     <string name="backup_restore_settings">Setările acestui dispozitiv vor fi înlocuite.</string>
     <string name="backup_restore_apps">Aceste aplicații primesc din nou acces:</string>
     <string name="backup_restore_skipped">Omisă, deoarece aplicația nu este instalată sau este semnată diferit:</string>
+    <string name="settings_block_requests">Blochează cererile noi</string>
+    <string name="settings_block_requests_summary">Aplicațiile fără acces sunt refuzate fără întrebare. Aplicațiile care au deja acces îl păstrează.</string>
+    <string name="log_request_blocked">%1$s: cerere blocată</string>
 </resources>

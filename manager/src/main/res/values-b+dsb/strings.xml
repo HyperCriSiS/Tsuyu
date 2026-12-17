@@ -504,4 +504,7 @@
     <string name="backup_restore_settings">Nastajenja toś togo rěda se wuměnjaju.</string>
     <string name="backup_restore_apps">Toś te nałoženja dostanu zasej pśistup:</string>
     <string name="backup_restore_skipped">Pśeskócone, dokulaž nałoženje njejo instalěrowane abo jo hynac signěrowane:</string>
+    <string name="settings_block_requests">Nowe napšašowanja blokěrowaś</string>
+    <string name="settings_block_requests_summary">Nałoženja bźez pśistupa se bźez pšašanja wótpokazuju. Nałoženja, kótarež južo pśistup maju, jen wobchowaju.</string>
+    <string name="log_request_blocked">%1$s: napšašowanje zablokěrowane</string>
 </resources>

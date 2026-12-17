@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Die instellings van hierdie toestel word vervang.</string>
     <string name="backup_restore_apps">Hierdie apps kry weer toegang:</string>
     <string name="backup_restore_skipped">Oorgeslaan, omdat die app nie geïnstalleer is nie of anders onderteken is:</string>
+    <string name="settings_block_requests">Blokkeer nuwe versoeke</string>
+    <string name="settings_block_requests_summary">Programme sonder toegang word geweier sonder om te vra. Programme wat reeds toegang het, behou dit.</string>
+    <string name="log_request_blocked">%1$s: versoek geblokkeer</string>
 </resources>

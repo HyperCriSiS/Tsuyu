@@ -501,4 +501,7 @@
     <string name="backup_restore_settings">此裝置的設定將被取代。</string>
     <string name="backup_restore_apps">下列應用程式將重新取得存取權：</string>
     <string name="backup_restore_skipped">已略過，因為應用程式未安裝或簽署不同：</string>
+    <string name="settings_block_requests">封鎖新要求</string>
+    <string name="settings_block_requests_summary">沒有存取權的應用程式會直接遭到拒絕，不再詢問。已有存取權的應用程式不受影響。</string>
+    <string name="log_request_blocked">%1$s：已封鎖要求</string>
 </resources>

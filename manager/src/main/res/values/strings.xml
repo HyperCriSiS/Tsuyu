@@ -568,4 +568,7 @@
     <string name="backup_restore_settings">The settings of this device are replaced.</string>
     <string name="backup_restore_apps">These apps get access again:</string>
     <string name="backup_restore_skipped">Skipped, because the app is not installed or is signed differently:</string>
+    <string name="settings_block_requests">Block new requests</string>
+    <string name="settings_block_requests_summary">Apps without access are denied without being asked. Apps that already have access keep it.</string>
+    <string name="log_request_blocked">%1$s: request blocked</string>
 </resources>

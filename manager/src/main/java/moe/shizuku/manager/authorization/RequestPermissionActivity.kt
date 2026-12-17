@@ -203,6 +203,13 @@ class RequestPermissionActivity : AppActivity() {
             ""
         }.ifEmpty { ai.packageName }
 
+        // "Block new requests": the server answers itself. Right after its start it may not know the setting yet.
+        if (ShizukuSettings.getBlockRequests()) {
+            if (setResult(uid, pid, requestCode, allowed = false, onetime = true)) ActivityLog.add(ActivityLog.Event.REQUEST_BLOCKED, label)
+            finish()
+            return
+        }
+
         pendingDeny = { setResult(uid, pid, requestCode, allowed = false, onetime = true) }
         val canGrant = checkSelfPermission(
             onDeny = {

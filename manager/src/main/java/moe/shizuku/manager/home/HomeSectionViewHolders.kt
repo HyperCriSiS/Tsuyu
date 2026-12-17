@@ -277,6 +277,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.SERVICE_CRASHED -> context.getString(DeathCause.of(e.detail)?.title ?: R.string.log_service_crashed)
                 ActivityLog.Event.REQUEST_ALLOWED -> context.getString(R.string.log_request_allowed, e.detail)
                 ActivityLog.Event.REQUEST_DENIED -> context.getString(R.string.log_request_denied, e.detail)
+                ActivityLog.Event.REQUEST_BLOCKED -> context.getString(R.string.log_request_blocked, e.detail)
                 ActivityLog.Event.ACCESS_GRANTED -> context.getString(R.string.log_access_granted, e.detail)
                 ActivityLog.Event.ACCESS_REVOKED -> context.getString(R.string.log_access_revoked, e.detail)
                 ActivityLog.Event.ACCESS_REVOKED_UNUSED -> context.getString(R.string.log_access_revoked_unused, e.detail)

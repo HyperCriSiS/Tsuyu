@@ -504,4 +504,7 @@
     <string name="backup_restore_settings">Nastajenja tutoho grata so wuměnja.</string>
     <string name="backup_restore_apps">Tute nałožki dóstanu zaso přistup:</string>
     <string name="backup_restore_skipped">Přeskočene, dokelž nałožk instalowany njeje abo je hinak podpisany:</string>
+    <string name="settings_block_requests">Nowe žadanja blokować</string>
+    <string name="settings_block_requests_summary">Nałožki bjez přistupa so bjez prašenja wotpokazuja. Nałožki, kotrež hižo přistup maja, jón wobchowaja.</string>
+    <string name="log_request_blocked">%1$s: žadanje zablokowane</string>
 </resources>

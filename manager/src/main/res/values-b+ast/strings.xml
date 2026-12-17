@@ -503,4 +503,7 @@
     <string name="backup_restore_settings">Los axustes d\'esti preséu van trocase.</string>
     <string name="backup_restore_apps">Estes aplicaciones vuelven tener accesu:</string>
     <string name="backup_restore_skipped">Saltóse, porque l\'aplicación nun ta instalada o ta roblada d\'otra manera:</string>
+    <string name="settings_block_requests">Bloquiar les solicitúes nueves</string>
+    <string name="settings_block_requests_summary">Les aplicaciones ensin accesu refúguense ensin entrugar. Les que yá tienen accesu calténenlu.</string>
+    <string name="log_request_blocked">%1$s: solicitú bloquiada</string>
 </resources>

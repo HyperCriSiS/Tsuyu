@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Cilësimet e kësaj pajisjeje zëvendësohen.</string>
     <string name="backup_restore_apps">Këto aplikacione marrin sërish qasje:</string>
     <string name="backup_restore_skipped">U anashkalua, sepse aplikacioni nuk është i instaluar ose është nënshkruar ndryshe:</string>
+    <string name="settings_block_requests">Blloko kërkesat e reja</string>
+    <string name="settings_block_requests_summary">Aplikacionet pa qasje refuzohen pa u pyetur. Aplikacionet që kanë tashmë qasje e ruajnë atë.</string>
+    <string name="log_request_blocked">%1$s: kërkesa u bllokua</string>
 </resources>

@@ -504,4 +504,7 @@
     <string name="backup_restore_settings">Налаштування цього пристрою буде замінено.</string>
     <string name="backup_restore_apps">Ці застосунки знову отримають доступ:</string>
     <string name="backup_restore_skipped">Пропущено, бо застосунок не встановлено або його підписано інакше:</string>
+    <string name="settings_block_requests">Блокувати нові запити</string>
+    <string name="settings_block_requests_summary">Запити застосунків без доступу відхиляються без запитання. Застосунки, які вже мають доступ, зберігають його.</string>
+    <string name="log_request_blocked">%1$s: запит заблоковано</string>
 </resources>

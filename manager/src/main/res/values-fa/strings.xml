@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">تنظیمات این دستگاه جایگزین می‌شود.</string>
     <string name="backup_restore_apps">این برنامه‌ها دوباره دسترسی می‌گیرند:</string>
     <string name="backup_restore_skipped">رد شد، چون برنامه نصب نیست یا با امضای دیگری امضا شده است:</string>
+    <string name="settings_block_requests">مسدود کردن درخواست‌های جدید</string>
+    <string name="settings_block_requests_summary">برنامه‌های بدون دسترسی بدون پرسش رد می‌شوند. برنامه‌هایی که از قبل دسترسی دارند آن را حفظ می‌کنند.</string>
+    <string name="log_request_blocked">%1$s: درخواست مسدود شد</string>
 </resources>

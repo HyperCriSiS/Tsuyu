@@ -60,6 +60,7 @@ public class ShizukuSettings {
         public static final String KEY_REPORT_BUG = "report_bug";
         public static final String KEY_LEGACY_PAIRING = "legacy_pairing";
         public static final String KEY_CONFIRM_GRANTS = "confirm_grants";
+        public static final String KEY_BLOCK_REQUESTS = "block_requests";
         public static final String KEY_ANNOUNCE_STATE = "announce_state";
         public static final String KEY_APPS_SEARCH = "apps_search";
     }
@@ -372,6 +373,10 @@ public class ShizukuSettings {
 
     public static boolean getConfirmGrants() {
         return getPreferences().getBoolean(Keys.KEY_CONFIRM_GRANTS, false);
+    }
+
+    public static boolean getBlockRequests() {
+        return getPreferences().getBoolean(Keys.KEY_BLOCK_REQUESTS, false);
     }
 
     public static boolean getAnnounceState() {

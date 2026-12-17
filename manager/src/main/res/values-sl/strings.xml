@@ -504,4 +504,7 @@
     <string name="backup_restore_settings">Nastavitve te naprave bodo zamenjane.</string>
     <string name="backup_restore_apps">Te aplikacije znova dobijo dostop:</string>
     <string name="backup_restore_skipped">Preskočeno, ker aplikacija ni nameščena ali je podpisana drugače:</string>
+    <string name="settings_block_requests">Blokiraj nove zahteve</string>
+    <string name="settings_block_requests_summary">Aplikacije brez dostopa so zavrnjene brez vprašanja. Aplikacije, ki dostop že imajo, ga obdržijo.</string>
+    <string name="log_request_blocked">%1$s: zahteva blokirana</string>
 </resources>

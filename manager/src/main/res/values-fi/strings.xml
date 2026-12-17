@@ -502,4 +502,7 @@
     <string name="backup_restore_settings">Tämän laitteen asetukset korvataan.</string>
     <string name="backup_restore_apps">Nämä sovellukset saavat käyttöoikeuden takaisin:</string>
     <string name="backup_restore_skipped">Ohitettu, koska sovellusta ei ole asennettu tai se on allekirjoitettu eri tavalla:</string>
+    <string name="settings_block_requests">Estä uudet pyynnöt</string>
+    <string name="settings_block_requests_summary">Sovellukset, joilla ei ole käyttöoikeutta, hylätään kysymättä. Sovellukset, joilla on jo käyttöoikeus, säilyttävät sen.</string>
+    <string name="log_request_blocked">%1$s: pyyntö hylätty kysymättä</string>
 </resources>

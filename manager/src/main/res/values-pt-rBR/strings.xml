@@ -503,4 +503,7 @@
     <string name="backup_restore_settings">As configurações deste dispositivo serão substituídas.</string>
     <string name="backup_restore_apps">Estes apps voltam a ter acesso:</string>
     <string name="backup_restore_skipped">Ignorado, porque o app não está instalado ou tem outra assinatura:</string>
+    <string name="settings_block_requests">Bloquear novas solicitações</string>
+    <string name="settings_block_requests_summary">Apps sem acesso são negados sem perguntar. Apps que já têm acesso continuam com ele.</string>
+    <string name="log_request_blocked">%1$s: solicitação bloqueada</string>
 </resources>

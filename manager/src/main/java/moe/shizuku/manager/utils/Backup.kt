@@ -60,7 +60,7 @@ object Backup {
     private val BOOLEANS = setOf(
         "start_on_boot", "remind_after_boot", "restart_after_update", "watchdog", "liveness_probe", "start_on_app",
         "tcp_mode", "loopback_start", "keep_wireless_debugging", "trusted_wifi_only", "auto_disable_usb_debugging",
-        "confirm_grants", "usage_indicator", "access_log", "black_night_theme", "use_system_color", "apps_while_stopped",
+        "confirm_grants", "block_requests", "usage_indicator", "access_log", "black_night_theme", "use_system_color", "apps_while_stopped",
         "apps_search", "update_background", "update_auto_install", "activity_log", "announce_state", "legacy_pairing",
     )
     private val INTS = setOf(

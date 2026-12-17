@@ -501,4 +501,7 @@
     <string name="backup_restore_settings">Cài đặt của thiết bị này sẽ được thay thế.</string>
     <string name="backup_restore_apps">Các ứng dụng này sẽ được cấp lại quyền truy cập:</string>
     <string name="backup_restore_skipped">Đã bỏ qua vì ứng dụng chưa được cài đặt hoặc được ký khác:</string>
+    <string name="settings_block_requests">Chặn yêu cầu mới</string>
+    <string name="settings_block_requests_summary">Ứng dụng chưa có quyền truy cập sẽ bị từ chối mà không hỏi. Ứng dụng đã có quyền truy cập vẫn giữ nguyên.</string>
+    <string name="log_request_blocked">%1$s: đã chặn yêu cầu</string>
 </resources>
