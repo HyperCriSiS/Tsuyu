@@ -27,6 +27,14 @@ object StartReason {
         val edit = prefs.edit().remove(KEY).remove(KEY_PENDING)
         if (reason != null) edit.putString(KEY_PENDING, "${reason.name}\t$detail")
         edit.apply()
+        // The trigger is the first entry of the attempt.
+        ActivityLog.startBegins()
+        when (reason) {
+            Reason.WATCHDOG -> ActivityLog.Event.WATCHDOG_RESTART
+            Reason.UPDATE -> ActivityLog.Event.UPDATE_RESTART
+            Reason.UNRESPONSIVE -> ActivityLog.Event.UNRESPONSIVE
+            else -> null
+        }?.let { ActivityLog.add(it) }
     }
 
     /** The server came up: a start that named its reason becomes the entry of this server run. */

@@ -258,6 +258,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.BOOT_WAITING_WIFI -> context.getString(R.string.boot_log_waiting_wifi)
                 ActivityLog.Event.BOOT_PORT -> context.getString(R.string.boot_log_port, e.detail)
                 ActivityLog.Event.BOOT_FAILED -> context.getString(R.string.boot_log_failed, e.detail)
+                ActivityLog.Event.START_FAILED -> context.getString(R.string.notification_service_start_failed) + " " + e.detail
                 ActivityLog.Event.SERVICE_STARTED ->
                     if (e.detail.isEmpty()) context.getString(R.string.boot_log_started)
                     else context.getString(R.string.log_service_started_via, e.detail)
@@ -283,14 +284,15 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
             val mark = when (e.event) {
                 ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED,
                 ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
-                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE, ActivityLog.Event.PAIRING_FAILED,
+                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.START_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE, ActivityLog.Event.PAIRING_FAILED,
                 ActivityLog.Event.UPDATE_FAILED -> Mark.WARN
                 else -> Mark.NONE
             }
             // The app may use another language than the system, so format with the app's locale.
             val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
                 context.resources.configuration.locales[0]).format(e.time)
-            addRow(mark, text, date, icon = R.drawable.ic_outline_info_24)
+            // Entries of one start attempt show the same number.
+            addRow(mark, text, if (e.start.isEmpty()) date else "$date · #${e.start}", icon = R.drawable.ic_outline_info_24)
         }
     }
 }

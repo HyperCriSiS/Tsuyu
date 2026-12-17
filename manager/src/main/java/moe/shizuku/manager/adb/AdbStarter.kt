@@ -15,6 +15,7 @@ import moe.shizuku.manager.adb.AdbClient
 import moe.shizuku.manager.adb.AdbKey
 import moe.shizuku.manager.adb.PreferenceAdbKeyStore
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
@@ -60,6 +61,7 @@ object AdbStarter {
                     }
                 }
                 if (prepareOnly) return@withContext
+                ActivityLog.startPath = (if (port == tcpPort || port == EnvironmentUtils.getAdbTcpPort()) "tcp" else "wireless") + ":$port"
         
                 log?.invoke("Connecting on port $activePort...")
 

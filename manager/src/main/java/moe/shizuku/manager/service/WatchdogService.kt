@@ -1,6 +1,5 @@
 package moe.shizuku.manager.service
 
-import moe.shizuku.manager.utils.ActivityLog
 import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -54,7 +53,6 @@ class WatchdogService : Service() {
                 AdbStartWorker.isPending(applicationContext)
             ) return@execute
             if (ShizukuStateMachine.update() != ShizukuStateMachine.State.RUNNING) {
-                ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
                 ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
             }
         }
@@ -132,7 +130,6 @@ class WatchdogService : Service() {
         worker.execute {
             // Never while a start is in progress.
             if (!ShizukuStateMachine.isRunning() || AdbStartWorker.isPending(applicationContext)) return@execute
-            ActivityLog.add(ActivityLog.Event.UNRESPONSIVE)
             // The starter kills the old server itself, as after an app update.
             ShizukuReceiverStarter.start(applicationContext, true, reason = StartReason.Reason.UNRESPONSIVE)
         }
@@ -167,7 +164,6 @@ class WatchdogService : Service() {
         armLivenessCheck()
         if (it == ShizukuStateMachine.State.CRASHED) {
             recovering = true
-            ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
             worker.execute { ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG) }
         } else if (it == ShizukuStateMachine.State.RUNNING && recovering) {
             recovering = false

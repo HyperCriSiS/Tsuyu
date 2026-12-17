@@ -44,6 +44,7 @@ import moe.shizuku.manager.receiver.ShizukuReceiverStarter.WorkerState
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.updateNotification
 import moe.shizuku.manager.settings.BugReportDialogActivity
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.isPortListening
@@ -68,6 +69,13 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     override suspend fun doWork(): Result {
+        // The attempt may go on in a new process, or as a retry.
+        val startId = inputData.getString(KEY_START_ID).orEmpty()
+        ActivityLog.startId = startId
+        return attempt().also { if (it != Result.retry() && ActivityLog.startId == startId) ActivityLog.startId = "" }
+    }
+
+    private suspend fun attempt(): Result {
         val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
         val force = inputData.getBoolean(KEY_FORCE, false)
         val preferTcp = inputData.getBoolean(KEY_PREFER_TCP, false)
@@ -330,7 +338,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         // force: restart a running server. Without it the worker leaves a server alone that came up meanwhile.
         fun enqueue(
             context: Context, delayMinutes: Long = 0, prepareOnly: Boolean = false, force: Boolean = false,
-            preferTcp: Boolean = false,
+            preferTcp: Boolean = false, startId: String = ActivityLog.startId,
         ) {
             val cb = Constraints.Builder()
             if (AdbEnvironment.read(context).wifiRequired && !(preferTcp && ShizukuSettings.getTcpMode())) {
@@ -347,7 +355,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val request = OneTimeWorkRequestBuilder<AdbStartWorker>()
                 .setConstraints(constraints)
                 .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
-                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_PREFER_TCP to preferTcp))
+                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_PREFER_TCP to preferTcp, KEY_START_ID to startId))
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(
@@ -371,6 +379,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         private const val KEY_PREPARE_ONLY = "prepare_only"
         private const val KEY_FORCE = "force"
         private const val KEY_PREFER_TCP = "prefer_tcp"
+        private const val KEY_START_ID = "start_id"
         private const val BINDER_WAIT_MS = 2_000L
         private const val MAX_WADB_TOGGLES = 2
         private const val AUTH_TIMEOUT_MS = 120_000L

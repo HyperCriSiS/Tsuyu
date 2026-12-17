@@ -11,7 +11,8 @@ object BootLog {
     // RETRY is a failed attempt that will be repeated, FAILED the end of the start.
     enum class Event { BOOT, ATTEMPT, WAITING_WIFI, PORT_FOUND, STARTED, FAILED, RETRY }
 
-    data class Entry(val time: Long, val event: Event, val detail: String)
+    /** [start] is the ID of the start attempt, see [ActivityLog.startId]. Empty in older logs. */
+    data class Entry(val time: Long, val event: Event, val detail: String, val start: String = "")
 
     private const val KEY = "boot_log"
     private const val MAX_ENTRIES = 30
@@ -25,8 +26,12 @@ object BootLog {
     @Synchronized
     fun add(event: Event, detail: String = ""): Boolean {
         val current = if (event == Event.BOOT) emptyList() else ofBoot(entries(), ShizukuStateMachine.currentBoot())
-        if (!accepts(current.map { it.event }, event)) return false
-        val line = "${System.currentTimeMillis()}\t${event.name}\t${detail.replace('\n', ' ').replace('\t', ' ')}"
+        if (!accepts(current.map { it.event }, event)) {
+            // Not the start on boot. The Log tab still gets the failure of the attempt.
+            if (event == Event.FAILED || event == Event.RETRY) ActivityLog.add(ActivityLog.Event.START_FAILED, detail)
+            return false
+        }
+        val line = logLine(System.currentTimeMillis(), event.name, detail, if (event == Event.BOOT) "" else ActivityLog.startId)
         val lines = trim(raw().lines().filter { it.isNotEmpty() } + line)
         ShizukuSettings.getPreferences().edit().putString(KEY, lines.joinToString("\n")).apply()
         when (event) {
@@ -56,11 +61,9 @@ object BootLog {
         entries.takeIf { it.firstOrNull()?.detail == boot.toString() }.orEmpty()
 
     fun entries(): List<Entry> = raw().lines().mapNotNull { line ->
-        val parts = line.split('\t', limit = 3)
-        if (parts.size < 2) return@mapNotNull null
-        val time = parts[0].toLongOrNull() ?: return@mapNotNull null
-        val event = runCatching { Event.valueOf(parts[1]) }.getOrNull() ?: return@mapNotNull null
-        Entry(time, event, parts.getOrElse(2) { "" })
+        parseLogLine(line) { time, event, detail, start ->
+            runCatching { Event.valueOf(event) }.getOrNull()?.let { Entry(time, it, detail, start) }
+        }
     }
 
     private fun raw(): String = ShizukuSettings.getPreferences().getString(KEY, null) ?: ""

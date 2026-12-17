@@ -26,6 +26,7 @@ import moe.shizuku.manager.ShortcutActivity
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.LaunchMethod
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsPage
@@ -249,6 +250,7 @@ object ShizukuReceiverStarter {
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
         } finally {
             ShizukuStateMachine.startEnded(start)
+            ActivityLog.startId = ""
         }
     }
 
