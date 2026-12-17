@@ -171,8 +171,11 @@ object ShizukuStateMachine {
         val idle = isIdleStop()
         // As after a stop by the user: the watchdog must not bring the server back.
         if (idle) ShizukuSettings.setServerExpectedBoot(-1)
+        val before = transition { it.afterDeath(idle) }
+        // A start replaces the server that died here, so the one that comes up is a start of its own for the log.
+        if (before == State.STARTING) ActivityLog.onServerReplaced()
         // Once, and only for the stop that ended here.
-        if (transition { it.afterDeath(idle) } == State.STOPPING) {
+        if (before == State.STOPPING) {
             try {
                 val permissionGranted = appContext.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
                 val shouldDisableUsbDebugging = permissionGranted && ShizukuSettings.getAutoDisableUsbDebugging()

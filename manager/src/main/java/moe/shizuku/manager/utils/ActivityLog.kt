@@ -120,6 +120,9 @@ object ActivityLog {
         return true
     }
 
+    /** The running server died during a start that replaces it (after an update, or forced): the next one counts as started. */
+    fun onServerReplaced() = prefs.edit().putBoolean(KEY_RUNNING, false).apply()
+
     /** Called on every app start; records the first start after an update. */
     fun onAppStart(version: String) {
         val last = prefs.getString(KEY_VERSION, null)
