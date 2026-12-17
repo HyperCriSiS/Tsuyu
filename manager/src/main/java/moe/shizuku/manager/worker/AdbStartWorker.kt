@@ -349,6 +349,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
                     .build()
                 cb.setRequiredNetworkRequest(wifi, NetworkType.UNMETERED)
+                // Only a start on boot is recorded, see BootLog.accepts.
+                if (!TrustedWifi.isOnWifi(context) && BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
+                    BootLog.add(BootLog.Event.WAITING_WIFI)
+                }
             }
             val constraints = cb.build()
 

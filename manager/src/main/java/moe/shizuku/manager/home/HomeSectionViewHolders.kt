@@ -3,8 +3,6 @@ package moe.shizuku.manager.home
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Build
 import android.provider.Settings
 import android.text.format.DateFormat
@@ -33,6 +31,7 @@ import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.TrustedWifi
 import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
@@ -155,7 +154,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View, private val s
                 }
             }
             if (StartActions.isWirelessSupported() && env.wifiRequired) {
-                if (isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
+                if (TrustedWifi.isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
                 else addRow(Mark.WARN, context.getString(R.string.home_check_no_wifi), context.getString(R.string.home_check_no_wifi_summary))
             }
         }
@@ -170,11 +169,6 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View, private val s
             BootLog.Event.WAITING_WIFI -> addRow(Mark.WARN, context.getString(R.string.home_check_last_start_waiting))
             else -> Unit
         }
-    }
-
-    private fun isOnWifi(context: Context): Boolean {
-        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
-        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
     }
 }
 
