@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">已啟用</string>
     <string name="home_status_badge_off">已關閉</string>
     <string name="home_status_stopped_summary">使用 Tsuyu 的應用程式只有在它執行時才能運作。</string>
+    <string name="home_status_waiting_wifi">正在等待 Wi-Fi。連上 Wi-Fi 後，Tsuyu 會自動啟動。</string>
     <string name="home_status_boot_started">開機時已自動啟動，%1$s</string>
     <string name="home_status_started_update">更新後已重新啟動，%1$s</string>
     <string name="home_status_started_watchdog">已由 Watchdog 重新啟動，%1$s</string>

@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Käytössä</string>
     <string name="home_status_badge_off">Pois päältä</string>
     <string name="home_status_stopped_summary">Tsuyua käyttävät sovellukset toimivat vain, kun se on käynnissä.</string>
+    <string name="home_status_waiting_wifi">Odotetaan Wi-Fiä. Tsuyu käynnistyy automaattisesti heti, kun Wi-Fi-yhteys on muodostettu.</string>
     <string name="home_status_boot_started">Käynnistyi automaattisesti laitteen käynnistyessä, %1$s</string>
     <string name="home_status_started_update">Käynnistettiin uudelleen päivityksen jälkeen, %1$s</string>
     <string name="home_status_started_watchdog">Watchdog käynnisti uudelleen, %1$s</string>

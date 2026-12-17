@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Nichakun</string>
     <string name="home_status_badge_off">Chupül</string>
     <string name="home_status_stopped_summary">Ri app chi nikiwokisaj Tsuyu xa xe nikichakun toq nichakun Tsuyu.</string>
+    <string name="home_status_waiting_wifi">Niroyobej ri Wi-Fi. Tsuyu xtunichäp ruyon toq xtujunamäx rik\'in Wi-Fi.</string>
     <string name="home_status_boot_started">Xkirisäx rakän toq xkirisäx ri samajib\'äl, %1$s</string>
     <string name="home_status_started_update">Xkirisäx chik chi rij ri k\'ak\'arisanïk, %1$s</string>
     <string name="home_status_started_watchdog">Xkirisäx chik ruma Watchdog, %1$s</string>

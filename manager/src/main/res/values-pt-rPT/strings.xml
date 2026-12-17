@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Ativo</string>
     <string name="home_status_badge_off">Desativado</string>
     <string name="home_status_stopped_summary">As apps que usam o Tsuyu só funcionam enquanto ele está em execução.</string>
+    <string name="home_status_waiting_wifi">A aguardar Wi-Fi. O Tsuyu inicia automaticamente assim que o Wi-Fi estiver ligado.</string>
     <string name="home_status_boot_started">Iniciado automaticamente com o dispositivo, %1$s</string>
     <string name="home_status_started_update">Reiniciado após uma atualização, %1$s</string>
     <string name="home_status_started_watchdog">Reiniciado pelo Watchdog, %1$s</string>

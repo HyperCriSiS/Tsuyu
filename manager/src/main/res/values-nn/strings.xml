@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Aktiv</string>
     <string name="home_status_badge_off">Av</string>
     <string name="home_status_stopped_summary">Appar som brukar Tsuyu fungerer berre medan han køyrer.</string>
+    <string name="home_status_waiting_wifi">Ventar på Wi-Fi. Tsuyu startar automatisk så snart Wi-Fi er kopla til.</string>
     <string name="home_status_boot_started">Starta automatisk ved oppstart, %1$s</string>
     <string name="home_status_started_update">Starta på nytt etter ei oppdatering, %1$s</string>
     <string name="home_status_started_watchdog">Starta på nytt av Watchdog, %1$s</string>

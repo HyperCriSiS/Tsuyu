@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Etkin</string>
     <string name="home_status_badge_off">Kapalı</string>
     <string name="home_status_stopped_summary">Tsuyu kullanan uygulamalar yalnızca o çalışırken işe yarar.</string>
+    <string name="home_status_waiting_wifi">Wi-Fi bekleniyor. Wi-Fi bağlanır bağlanmaz Tsuyu otomatik olarak başlar.</string>
     <string name="home_status_boot_started">Açılışta otomatik başlatıldı, %1$s</string>
     <string name="home_status_started_update">Güncellemeden sonra yeniden başlatıldı, %1$s</string>
     <string name="home_status_started_watchdog">Watchdog tarafından yeniden başlatıldı, %1$s</string>

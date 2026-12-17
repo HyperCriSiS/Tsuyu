@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">نشط</string>
     <string name="home_status_badge_off">متوقف</string>
     <string name="home_status_stopped_summary">لا تعمل التطبيقات التي تستخدم Tsuyu إلا أثناء تشغيله.</string>
+    <string name="home_status_waiting_wifi">في انتظار Wi-Fi. يبدأ Tsuyu تلقائيًا بمجرد الاتصال بشبكة Wi-Fi.</string>
     <string name="home_status_boot_started">تم التشغيل تلقائيًا عند بدء النظام، %1$s</string>
     <string name="home_status_started_update">تمت إعادة التشغيل بعد التحديث، %1$s</string>
     <string name="home_status_started_watchdog">تمت إعادة التشغيل بواسطة Watchdog، %1$s</string>

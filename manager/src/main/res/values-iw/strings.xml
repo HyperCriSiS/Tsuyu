@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">פעיל</string>
     <string name="home_status_badge_off">כבוי</string>
     <string name="home_status_stopped_summary">אפליקציות שמשתמשות ב-Tsuyu פועלות רק כל עוד הוא פועל.</string>
+    <string name="home_status_waiting_wifi">ממתין ל-Wi-Fi. ‏Tsuyu יופעל אוטומטית ברגע שיהיה חיבור ל-Wi-Fi.</string>
     <string name="home_status_boot_started">הופעל אוטומטית באתחול, %1$s</string>
     <string name="home_status_started_update">הופעל מחדש לאחר עדכון, %1$s</string>
     <string name="home_status_started_watchdog">הופעל מחדש על ידי Watchdog, %1$s</string>

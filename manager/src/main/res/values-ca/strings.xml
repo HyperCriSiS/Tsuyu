@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Actiu</string>
     <string name="home_status_badge_off">Desactivat</string>
     <string name="home_status_stopped_summary">Les aplicacions que fan servir Tsuyu només funcionen mentre s\'executa.</string>
+    <string name="home_status_waiting_wifi">S\'està esperant el Wi-Fi. Tsuyu s\'iniciarà automàticament quan es connecti al Wi-Fi.</string>
     <string name="home_status_boot_started">Iniciat automàticament en arrencar, %1$s</string>
     <string name="home_status_started_update">Reiniciat després d\'una actualització, %1$s</string>
     <string name="home_status_started_watchdog">Reiniciat per Watchdog, %1$s</string>

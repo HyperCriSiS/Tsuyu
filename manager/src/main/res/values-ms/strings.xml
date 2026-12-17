@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Aktif</string>
     <string name="home_status_badge_off">Mati</string>
     <string name="home_status_stopped_summary">Apl yang menggunakan Tsuyu hanya berfungsi semasa ia berjalan.</string>
+    <string name="home_status_waiting_wifi">Menunggu Wi-Fi. Tsuyu bermula secara automatik sebaik sahaja Wi-Fi disambungkan.</string>
     <string name="home_status_boot_started">Dimulakan secara automatik semasa but, %1$s</string>
     <string name="home_status_started_update">Dimulakan semula selepas kemas kini, %1$s</string>
     <string name="home_status_started_watchdog">Dimulakan semula oleh Watchdog, %1$s</string>

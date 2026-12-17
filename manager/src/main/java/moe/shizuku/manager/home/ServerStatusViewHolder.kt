@@ -8,6 +8,10 @@ import androidx.core.view.isVisible
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.R
 import moe.shizuku.manager.utils.EnvironmentUtils
@@ -18,13 +22,16 @@ import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.UserHandleCompat
+import moe.shizuku.manager.worker.AdbStartWorker
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants
 
-class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root: View, scope: CoroutineScope) :
+class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root: View, private val scope: CoroutineScope) :
     BaseViewHolder<ServiceStatus>(root) {
+
+    private var wifiCheck: Job? = null
 
     companion object {
         fun creator(scope: CoroutineScope) = Creator<ServiceStatus> { inflater: LayoutInflater, parent: ViewGroup? ->
@@ -85,6 +92,15 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
                 StartReason.Reason.WATCHDOG -> context.getString(R.string.home_status_started_watchdog, time)
                 StartReason.Reason.APP -> context.getString(R.string.home_status_started_app, UsageInsight.label(start.detail), time)
                 StartReason.Reason.UNRESPONSIVE -> context.getString(R.string.home_status_started_unresponsive, time)
+            }
+        }
+
+        wifiCheck?.cancel()
+        if (!running && canStart) {
+            wifiCheck = scope.launch {
+                val waiting = withContext(Dispatchers.IO) { AdbStartWorker.isWaitingForWifi(context) }
+                binding.text2.isVisible = waiting
+                if (waiting) binding.text2.setText(R.string.home_status_waiting_wifi)
             }
         }
 

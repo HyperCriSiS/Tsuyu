@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Aktiv</string>
     <string name="home_status_badge_off">Av</string>
     <string name="home_status_stopped_summary">Appar som använder Tsuyu fungerar bara medan den körs.</string>
+    <string name="home_status_waiting_wifi">Väntar på Wi-Fi. Tsuyu startar automatiskt så snart Wi-Fi är anslutet.</string>
     <string name="home_status_boot_started">Startades automatiskt vid uppstart, %1$s</string>
     <string name="home_status_started_update">Startades om efter en uppdatering, %1$s</string>
     <string name="home_status_started_watchdog">Startades om av Watchdog, %1$s</string>

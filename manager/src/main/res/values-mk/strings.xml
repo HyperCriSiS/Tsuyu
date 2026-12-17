@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Активно</string>
     <string name="home_status_badge_off">Исклучено</string>
     <string name="home_status_stopped_summary">Апликациите што го користат Tsuyu работат само додека тој работи.</string>
+    <string name="home_status_waiting_wifi">Се чека Wi-Fi. Tsuyu ќе се стартува автоматски штом се поврзе Wi-Fi.</string>
     <string name="home_status_boot_started">Автоматски стартувано при вклучување, %1$s</string>
     <string name="home_status_started_update">Рестартирано по ажурирање, %1$s</string>
     <string name="home_status_started_watchdog">Рестартирано од Watchdog, %1$s</string>

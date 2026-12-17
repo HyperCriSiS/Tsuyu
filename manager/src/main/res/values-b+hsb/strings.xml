@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Aktiwny</string>
     <string name="home_status_badge_off">Wupinjeny</string>
     <string name="home_status_stopped_summary">Nałožki, kotrež Tsuyu wužiwaja, fungujetej jenož, mjeztym zo Tsuyu běži.</string>
+    <string name="home_status_waiting_wifi">Čaka so na WLAN. Tsuyu startuje awtomatisce, hdyž je WLAN zwjazany.</string>
     <string name="home_status_boot_started">Při startowanju grata awtomatisce startowany, %1$s</string>
     <string name="home_status_started_update">Po aktualizaciji znowa startowany, %1$s</string>
     <string name="home_status_started_watchdog">Wot Watchdog znowa startowany, %1$s</string>

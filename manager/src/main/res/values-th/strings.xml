@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">ทำงานอยู่</string>
     <string name="home_status_badge_off">ปิด</string>
     <string name="home_status_stopped_summary">แอปที่ใช้ Tsuyu จะทำงานได้เฉพาะเมื่อ Tsuyu ทำงานอยู่</string>
+    <string name="home_status_waiting_wifi">กำลังรอ Wi-Fi Tsuyu จะเริ่มทำงานโดยอัตโนมัติเมื่อเชื่อมต่อ Wi-Fi แล้ว</string>
     <string name="home_status_boot_started">เริ่มอัตโนมัติเมื่อเปิดเครื่อง, %1$s</string>
     <string name="home_status_started_update">เริ่มใหม่หลังการอัปเดต, %1$s</string>
     <string name="home_status_started_watchdog">เริ่มใหม่โดย Watchdog, %1$s</string>

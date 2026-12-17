@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Aktív</string>
     <string name="home_status_badge_off">Ki</string>
     <string name="home_status_stopped_summary">A Tsuyu-t használó alkalmazások csak akkor működnek, amíg az fut.</string>
+    <string name="home_status_waiting_wifi">Várakozás Wi-Fi-re. A Tsuyu automatikusan elindul, amint van Wi-Fi-kapcsolat.</string>
     <string name="home_status_boot_started">Automatikusan elindult rendszerindításkor, %1$s</string>
     <string name="home_status_started_update">Újraindult frissítés után, %1$s</string>
     <string name="home_status_started_watchdog">A Watchdog újraindította, %1$s</string>

@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Aktívna</string>
     <string name="home_status_badge_off">Vypnutá</string>
     <string name="home_status_stopped_summary">Aplikácie, ktoré používajú Tsuyu, fungujú iba dovtedy, kým beží.</string>
+    <string name="home_status_waiting_wifi">Čaká sa na Wi-Fi. Tsuyu sa spustí automaticky, hneď ako sa pripojí Wi-Fi.</string>
     <string name="home_status_boot_started">Automaticky spustená pri štarte zariadenia, %1$s</string>
     <string name="home_status_started_update">Znova spustená po aktualizácii, %1$s</string>
     <string name="home_status_started_watchdog">Znova spustená službou Watchdog, %1$s</string>

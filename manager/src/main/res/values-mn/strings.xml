@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Идэвхтэй</string>
     <string name="home_status_badge_off">Унтраалттай</string>
     <string name="home_status_stopped_summary">Tsuyu ашигладаг аппууд зөвхөн Tsuyu ажиллаж байх үед л ажиллана.</string>
+    <string name="home_status_waiting_wifi">Wi-Fi хүлээж байна. Wi-Fi холбогдмогц Tsuyu автоматаар эхэлнэ.</string>
     <string name="home_status_boot_started">Асахад автоматаар эхэлсэн, %1$s</string>
     <string name="home_status_started_update">Шинэчлэлтийн дараа дахин эхэлсэн, %1$s</string>
     <string name="home_status_started_watchdog">Watchdog дахин эхлүүлсэн, %1$s</string>

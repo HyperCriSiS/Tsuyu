@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Aktive</string>
     <string name="home_status_badge_off">Joaktive</string>
     <string name="home_status_stopped_summary">Aplikacionet që përdorin Tsuyu funksionojnë vetëm sa kohë që ajo ekzekutohet.</string>
+    <string name="home_status_waiting_wifi">Në pritje të Wi-Fi. Tsuyu niset automatikisht sapo të lidhet Wi-Fi.</string>
     <string name="home_status_boot_started">U nis automatikisht gjatë ndezjes, %1$s</string>
     <string name="home_status_started_update">U rinis pas një përditësimi, %1$s</string>
     <string name="home_status_started_watchdog">U rinis nga Watchdog, %1$s</string>

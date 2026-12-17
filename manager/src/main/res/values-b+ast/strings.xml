@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Activu</string>
     <string name="home_status_badge_off">Desactiváu</string>
     <string name="home_status_stopped_summary">Les aplicaciones que usen Tsuyu namás funcionen mentanto s\'executa.</string>
+    <string name="home_status_waiting_wifi">Esperando pol Wi-Fi. Tsuyu aníciase automáticamente en cuantes se conecte al Wi-Fi.</string>
     <string name="home_status_boot_started">Aniciáu automáticamente al arrancar, %1$s</string>
     <string name="home_status_started_update">Reaniciáu tres un anovamientu, %1$s</string>
     <string name="home_status_started_watchdog">Reaniciáu por Watchdog, %1$s</string>

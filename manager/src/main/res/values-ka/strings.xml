@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">აქტიურია</string>
     <string name="home_status_badge_off">გამორთულია</string>
     <string name="home_status_stopped_summary">აპები, რომლებიც Tsuyu-ს იყენებენ, მხოლოდ მისი გაშვებისას მუშაობენ.</string>
+    <string name="home_status_waiting_wifi">ელოდება Wi-Fi-ს. Tsuyu ავტომატურად გაეშვება Wi-Fi-თან დაკავშირებისთანავე.</string>
     <string name="home_status_boot_started">ავტომატურად გაეშვა ჩატვირთვისას, %1$s</string>
     <string name="home_status_started_update">გადაიტვირთა განახლების შემდეგ, %1$s</string>
     <string name="home_status_started_watchdog">გადაიტვირთა Watchdog-ის მიერ, %1$s</string>

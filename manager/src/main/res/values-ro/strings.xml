@@ -334,6 +334,7 @@
     <string name="home_status_badge_on">Activ</string>
     <string name="home_status_badge_off">Oprit</string>
     <string name="home_status_stopped_summary">Aplicațiile care folosesc Tsuyu funcționează doar cât timp rulează.</string>
+    <string name="home_status_waiting_wifi">Se așteaptă Wi-Fi. Tsuyu pornește automat imediat ce Wi-Fi este conectat.</string>
     <string name="home_status_boot_started">Pornit automat la boot, %1$s</string>
     <string name="home_status_started_update">Repornit după o actualizare, %1$s</string>
     <string name="home_status_started_watchdog">Repornit de Watchdog, %1$s</string>
