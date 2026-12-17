@@ -62,7 +62,7 @@ object ActivityLog {
     @Volatile
     var startId = ""
 
-    /** How the attempt reached adb, for the entry of the start. */
+    /** How the attempt of Tsuyu reached adb, for the entry of the start. Empty for a start from elsewhere. */
     @Volatile
     var startPath = ""
 
@@ -78,8 +78,12 @@ object ActivityLog {
     @Synchronized
     fun add(event: Event, detail: String = "") {
         val start = if (ofStart(event)) startId else ""
-        // The outcome ends the attempt. A retry sets its ID again.
-        if (endsStart(event)) startId = ""
+        // The outcome ends the attempt. A retry sets its ID again. The path is used up as well, so a server
+        // started outside of Tsuyu later does not show the path of this one.
+        if (endsStart(event)) {
+            startId = ""
+            startPath = ""
+        }
         if (!isEnabled()) return
         val lines = raw().lines().filter { it.isNotEmpty() }.takeLast(MAX_ENTRIES - 1)
         val line = logLine(System.currentTimeMillis(), event.name, detail, start)
