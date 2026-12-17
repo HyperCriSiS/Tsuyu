@@ -10,6 +10,10 @@ public final class AppOpsShim {
     public static final HiddenMethod SET_MODE = new HiddenMethod("appops", "com.android.internal.app.IAppOpsService",
             "setMode", "int,int,String,int");
 
+    /** Takes the number of the op, a package or null for all, and a com.android.internal.app.IAppOpsCallback. */
+    public static final HiddenMethod WATCH_MODE = new HiddenMethod("appops", "com.android.internal.app.IAppOpsService",
+            "startWatchingMode", "int,String,IAppOpsCallback");
+
     private AppOpsShim() {
     }
 
@@ -33,5 +37,15 @@ public final class AppOpsShim {
 
     public static void setMode(int code, int uid, String packageName, int mode) throws Exception {
         SET_MODE.call(code, uid, packageName, mode);
+    }
+
+    /** How many ops the device has: their numbers go from 0 up to this. */
+    public static int count() throws Exception {
+        return AppOpsManager.class.getField("_NUM_OP").getInt(null);
+    }
+
+    /** The name of the op as "appops" prints it and as {@link #code} takes it. */
+    public static String name(int code) throws Exception {
+        return (String) AppOpsManager.class.getMethod("opToName", int.class).invoke(null, code);
     }
 }

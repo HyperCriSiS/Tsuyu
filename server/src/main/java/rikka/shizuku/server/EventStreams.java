@@ -1,0 +1,249 @@
+package rikka.shizuku.server;
+
+import static rikka.shizuku.TsuyuConstants.EVENT_APP_OPS;
+import static rikka.shizuku.TsuyuConstants.EVENT_PACKAGES;
+import static rikka.shizuku.TsuyuConstants.RESULT_FAILED;
+import static rikka.shizuku.TsuyuConstants.RESULT_INVALID;
+import static rikka.shizuku.TsuyuConstants.RESULT_OK;
+import static rikka.shizuku.TsuyuConstants.RESULT_UNSUPPORTED;
+
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.RemoteException;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import moe.shizuku.server.ITsuyuEventListener;
+import rikka.shizuku.TsuyuConstants;
+import rikka.shizuku.server.ops.AppOpsShim;
+import rikka.shizuku.server.ops.HiddenMethod;
+import rikka.shizuku.server.ops.PackageShim;
+import rikka.shizuku.server.util.Logger;
+import rikka.shizuku.server.util.UserHandleCompat;
+
+/**
+ * Changes on the device that apps can listen to instead of asking again and again. The server watches
+ * each stream with one observer at the system, from its first listener on, and passes the events on
+ * one-way. A listener ends with its process, with the grant of its app, and when it does not take the
+ * events in time.
+ */
+class EventStreams {
+
+    private static final Logger LOGGER = new Logger("EventStreams");
+
+    /** More than an app needs, and few enough that an app can't fill the memory of the server. */
+    static final int MAX_LISTENERS_PER_UID = 8;
+
+    private final class Listener implements IBinder.DeathRecipient {
+
+        final int stream;
+        final int uid;
+        final ITsuyuEventListener listener;
+
+        Listener(int stream, int uid, ITsuyuEventListener listener) {
+            this.stream = stream;
+            this.uid = uid;
+            this.listener = listener;
+        }
+
+        @Override
+        public void binderDied() {
+            remove(stream, listener.asBinder());
+        }
+    }
+
+    private final List<Listener> listeners = new ArrayList<>();
+    private final Set<Integer> watched = new HashSet<>();
+
+    /** @return a RESULT value */
+    synchronized int add(int stream, int uid, ITsuyuEventListener listener) {
+        if (listener == null || (stream != EVENT_PACKAGES && stream != EVENT_APP_OPS)) {
+            return RESULT_INVALID;
+        }
+        if (!watched.contains(stream)) {
+            if (!watch(stream)) {
+                return RESULT_UNSUPPORTED;
+            }
+            watched.add(stream);
+        }
+        int count = 0;
+        for (Listener l : listeners) {
+            if (l.stream == stream && l.listener.asBinder() == listener.asBinder()) {
+                return RESULT_OK;
+            }
+            count += l.uid == uid ? 1 : 0;
+        }
+        if (count >= MAX_LISTENERS_PER_UID) {
+            return RESULT_FAILED;
+        }
+        Listener l = new Listener(stream, uid, listener);
+        try {
+            listener.asBinder().linkToDeath(l, 0);
+        } catch (RemoteException e) {
+            return RESULT_FAILED;
+        }
+        listeners.add(l);
+        return RESULT_OK;
+    }
+
+    synchronized void remove(int stream, IBinder listener) {
+        removeIf(l -> l.stream == stream && l.listener.asBinder() == listener);
+    }
+
+    /** For an app that lost its grant. */
+    synchronized void removeUid(int uid) {
+        removeIf(l -> l.uid == uid);
+    }
+
+    private interface Filter {
+
+        boolean matches(Listener l);
+    }
+
+    private void removeIf(Filter filter) {
+        for (Listener l : new ArrayList<>(listeners)) {
+            if (filter.matches(l)) {
+                listeners.remove(l);
+                try {
+                    l.listener.asBinder().unlinkToDeath(l, 0);
+                } catch (Throwable ignored) {
+                    // Already dead.
+                }
+            }
+        }
+    }
+
+    void dispatch(int stream, Bundle event) {
+        List<Listener> current;
+        synchronized (this) {
+            current = new ArrayList<>(listeners);
+        }
+        for (Listener l : current) {
+            if (l.stream != stream) {
+                continue;
+            }
+            try {
+                l.listener.onEvent(stream, event);
+            } catch (Throwable tr) {
+                // Dead, or it does not take its events and the buffer for them is full.
+                remove(stream, l.listener.asBinder());
+            }
+        }
+    }
+
+    /** Whether the device has the stream. Asks no service. */
+    static boolean isSupported(int stream) {
+        return stream == EVENT_PACKAGES ? PackageShim.WATCH.isSupported()
+                : stream == EVENT_APP_OPS && AppOpsShim.WATCH_MODE.isSupported();
+    }
+
+    /** Starts to watch the stream at the system. Called once per stream that could be started. */
+    boolean watch(int stream) {
+        try {
+            if (stream == EVENT_PACKAGES) {
+                String type = "android.os.IRemoteCallback";
+                PackageShim.WATCH.call(HiddenMethod.asInterface(type, new Callback(type) {
+
+                    @Override
+                    void onCall(Parcel data) {
+                        Bundle result = data.readInt() != 0 ? Bundle.CREATOR.createFromParcel(data) : null;
+                        if (result == null) {
+                            return;
+                        }
+                        // The system wraps the broadcast it would send. The key is no public constant.
+                        for (String key : result.keySet()) {
+                            Object value = result.get(key);
+                            if (value instanceof Intent) {
+                                dispatch(EVENT_PACKAGES, packageEvent((Intent) value));
+                            }
+                        }
+                    }
+                }), -1);
+            } else {
+                String type = "com.android.internal.app.IAppOpsCallback";
+                Object callback = HiddenMethod.asInterface(type, new Callback(type) {
+
+                    @Override
+                    void onCall(Parcel data) throws Exception {
+                        // Later versions send more, which is not needed.
+                        int code = data.readInt();
+                        Bundle event = new Bundle();
+                        event.putString(TsuyuConstants.EVENT_OP, AppOpsShim.name(code));
+                        event.putInt(TsuyuConstants.EVENT_UID, data.readInt());
+                        event.putString(TsuyuConstants.EVENT_PACKAGE, data.readString());
+                        dispatch(EVENT_APP_OPS, event);
+                    }
+                });
+                // There is no way to watch all ops at once. Once one is watched there is no trying again,
+                // which would report its changes twice.
+                boolean any = false;
+                for (int code = AppOpsShim.count() - 1; code >= 0; code--) {
+                    try {
+                        AppOpsShim.WATCH_MODE.call(code, null, callback);
+                        any = true;
+                    } catch (Exception e) {
+                        if (!any) {
+                            throw e;
+                        }
+                    }
+                }
+            }
+            return true;
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "can't watch stream %d", stream);
+            return false;
+        }
+    }
+
+    private static Bundle packageEvent(Intent intent) {
+        Bundle event = new Bundle();
+        event.putString(TsuyuConstants.EVENT_ACTION, intent.getAction());
+        if (intent.getData() != null) {
+            event.putString(TsuyuConstants.EVENT_PACKAGE, intent.getData().getSchemeSpecificPart());
+        }
+        event.putStringArray(TsuyuConstants.EVENT_PACKAGES_LIST, intent.getStringArrayExtra(Intent.EXTRA_CHANGED_PACKAGE_LIST));
+        event.putInt(TsuyuConstants.EVENT_UID, intent.getIntExtra(Intent.EXTRA_UID, -1));
+        event.putBoolean(TsuyuConstants.EVENT_REPLACING, intent.getBooleanExtra(Intent.EXTRA_REPLACING, false));
+        return event;
+    }
+
+    /**
+     * The receiving end of a one-way callback interface of the system with a single method. Read by hand:
+     * the interfaces are hidden, and of their arguments only the first ones are needed.
+     */
+    private abstract static class Callback extends Binder {
+
+        private final String descriptor;
+
+        Callback(String descriptor) {
+            this.descriptor = descriptor;
+            attachInterface(null, descriptor);
+        }
+
+        abstract void onCall(Parcel data) throws Exception;
+
+        @Override
+        protected boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
+            if (code != FIRST_CALL_TRANSACTION) {
+                return super.onTransact(code, data, reply, flags);
+            }
+            // Only the system got this binder. Checked anyway, since what arrives here goes to apps.
+            if (UserHandleCompat.getAppId(Binder.getCallingUid()) != 1000) {
+                return false;
+            }
+            try {
+                data.enforceInterface(descriptor);
+                onCall(data);
+            } catch (Throwable tr) {
+                LOGGER.w(tr, descriptor);
+            }
+            return true;
+        }
+    }
+}

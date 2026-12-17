@@ -27,6 +27,10 @@ public final class PackageShim {
     public static final HiddenMethod SET_SUSPENDED = new HiddenMethod("package", PACKAGE_MANAGER,
             "setPackagesSuspendedAsUser", SUSPEND_SIGNATURES);
 
+    /** Android 14. Takes an android.os.IRemoteCallback and the user, -1 for all. */
+    public static final HiddenMethod WATCH = new HiddenMethod("package", PACKAGE_MANAGER,
+            "registerPackageMonitorCallback", "IRemoteCallback,int");
+
     private PackageShim() {
     }
 

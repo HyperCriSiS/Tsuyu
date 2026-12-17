@@ -1,0 +1,145 @@
+package rikka.shizuku.server;
+
+import static org.junit.Assert.assertEquals;
+import static rikka.shizuku.TsuyuConstants.EVENT_APP_OPS;
+import static rikka.shizuku.TsuyuConstants.EVENT_PACKAGES;
+import static rikka.shizuku.TsuyuConstants.RESULT_FAILED;
+import static rikka.shizuku.TsuyuConstants.RESULT_INVALID;
+import static rikka.shizuku.TsuyuConstants.RESULT_OK;
+import static rikka.shizuku.TsuyuConstants.RESULT_UNSUPPORTED;
+
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.RemoteException;
+
+import org.junit.Test;
+
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
+import java.util.List;
+
+import moe.shizuku.server.ITsuyuEventListener;
+
+public class EventStreamsTest {
+
+    /** A listener in another process, as far as the streams can tell. */
+    private static final class Client implements ITsuyuEventListener {
+
+        final List<Integer> events = new ArrayList<>();
+        final List<IBinder.DeathRecipient> deathRecipients = new ArrayList<>();
+        boolean full;
+        private final IBinder binder = (IBinder) Proxy.newProxyInstance(IBinder.class.getClassLoader(),
+                new Class<?>[]{IBinder.class}, (proxy, method, args) -> {
+                    switch (method.getName()) {
+                        case "linkToDeath":
+                            deathRecipients.add((IBinder.DeathRecipient) args[0]);
+                            return null;
+                        case "unlinkToDeath":
+                            return deathRecipients.remove(args[0]);
+                        case "equals":
+                            return proxy == args[0];
+                        case "hashCode":
+                            return System.identityHashCode(proxy);
+                        default:
+                            return null;
+                    }
+                });
+
+        @Override
+        public void onEvent(int stream, Bundle event) throws RemoteException {
+            if (full) {
+                throw new RemoteException();
+            }
+            events.add(stream);
+        }
+
+        @Override
+        public IBinder asBinder() {
+            return binder;
+        }
+    }
+
+    private int watches;
+    private boolean supported = true;
+    private final EventStreams streams = new EventStreams() {
+
+        @Override
+        boolean watch(int stream) {
+            watches++;
+            return supported;
+        }
+    };
+
+    @Test
+    public void eachStreamIsWatchedOnceAndGoesToItsListenersOnly() {
+        Client a = new Client();
+        Client b = new Client();
+        assertEquals(RESULT_OK, streams.add(EVENT_PACKAGES, 10001, a));
+        assertEquals(RESULT_OK, streams.add(EVENT_PACKAGES, 10002, b));
+        assertEquals(RESULT_OK, streams.add(EVENT_APP_OPS, 10002, b));
+        // Adding a listener again changes nothing.
+        assertEquals(RESULT_OK, streams.add(EVENT_PACKAGES, 10001, a));
+        assertEquals(2, watches);
+        streams.dispatch(EVENT_PACKAGES, null);
+        streams.dispatch(EVENT_APP_OPS, null);
+        assertEquals(1, a.events.size());
+        assertEquals(2, b.events.size());
+    }
+
+    @Test
+    public void unknownOrUnsupportedStreamTakesNoListener() {
+        Client a = new Client();
+        assertEquals(RESULT_INVALID, streams.add(99, 10001, a));
+        assertEquals(RESULT_INVALID, streams.add(EVENT_PACKAGES, 10001, null));
+        supported = false;
+        assertEquals(RESULT_UNSUPPORTED, streams.add(EVENT_PACKAGES, 10001, a));
+        // The next listener tries again.
+        supported = true;
+        assertEquals(RESULT_OK, streams.add(EVENT_PACKAGES, 10001, a));
+        assertEquals(2, watches);
+    }
+
+    @Test
+    public void listenerEndsWithItsProcessItsGrantAndWhenItIsRemoved() {
+        Client dies = new Client();
+        Client revoked = new Client();
+        Client removed = new Client();
+        Client stays = new Client();
+        streams.add(EVENT_PACKAGES, 10001, dies);
+        streams.add(EVENT_PACKAGES, 10002, revoked);
+        streams.add(EVENT_PACKAGES, 10003, removed);
+        streams.add(EVENT_PACKAGES, 10004, stays);
+        dies.deathRecipients.get(0).binderDied();
+        streams.removeUid(10002);
+        streams.remove(EVENT_PACKAGES, removed.asBinder());
+        // Another stream of the same listener is not meant.
+        streams.remove(EVENT_APP_OPS, stays.asBinder());
+        streams.dispatch(EVENT_PACKAGES, null);
+        assertEquals(0, dies.events.size() + revoked.events.size() + removed.events.size());
+        assertEquals(1, stays.events.size());
+        assertEquals(0, revoked.deathRecipients.size() + removed.deathRecipients.size());
+    }
+
+    @Test
+    public void listenerThatDoesNotTakeItsEventsIsDropped() {
+        Client slow = new Client();
+        Client other = new Client();
+        streams.add(EVENT_PACKAGES, 10001, slow);
+        streams.add(EVENT_PACKAGES, 10002, other);
+        slow.full = true;
+        streams.dispatch(EVENT_PACKAGES, null);
+        slow.full = false;
+        streams.dispatch(EVENT_PACKAGES, null);
+        assertEquals(0, slow.events.size());
+        assertEquals(2, other.events.size());
+    }
+
+    @Test
+    public void anAppCanNotAddListenersWithoutEnd() {
+        for (int i = 0; i < EventStreams.MAX_LISTENERS_PER_UID; i++) {
+            assertEquals(RESULT_OK, streams.add(EVENT_PACKAGES, 10001, new Client()));
+        }
+        assertEquals(RESULT_FAILED, streams.add(EVENT_PACKAGES, 10001, new Client()));
+        assertEquals(RESULT_OK, streams.add(EVENT_PACKAGES, 10002, new Client()));
+    }
+}

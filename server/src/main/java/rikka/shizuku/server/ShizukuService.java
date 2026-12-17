@@ -431,6 +431,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             return;
         }
         LOGGER.i("the timed grant for uid %d is over", uid);
+        tsuyuService.events.removeUid(uid);
         // The lock attachApplication holds while it adds a client, so none keeps the grant it just read.
         synchronized (this) {
             for (ClientRecord record : clientManager.findClients(uid)) {
@@ -489,6 +490,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
             if (!allowed) {
                 clientManager.timedGrants.remove(uid);
+                tsuyuService.events.removeUid(uid);
             }
 
             List<ClientRecord> records = clientManager.findClients(uid);

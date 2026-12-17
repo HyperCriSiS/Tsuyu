@@ -9,6 +9,7 @@ import static rikka.shizuku.TsuyuConstants.RESULT_UNSUPPORTED;
 
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
 import android.system.Os;
@@ -16,6 +17,7 @@ import android.system.Os;
 import java.util.ArrayList;
 
 import moe.shizuku.server.BuildConfig;
+import moe.shizuku.server.ITsuyuEventListener;
 import moe.shizuku.server.ITsuyuService;
 import rikka.hidden.compat.ActivityManagerApis;
 import rikka.shizuku.TsuyuConstants;
@@ -31,6 +33,7 @@ final class TsuyuService extends ITsuyuService.Stub {
     private static final Logger LOGGER = new Logger("TsuyuService");
 
     private final ShizukuService service;
+    final EventStreams events = new EventStreams();
 
     TsuyuService(ShizukuService service) {
         this.service = service;
@@ -77,7 +80,13 @@ final class TsuyuService extends ITsuyuService.Stub {
         res.putInt(TsuyuConstants.CAPABILITY_SDK, Build.VERSION.SDK_INT);
         res.putInt(TsuyuConstants.CAPABILITY_SERVER_BUILD, BuildConfig.MANAGER_VERSION_CODE);
         res.putStringArrayList(TsuyuConstants.CAPABILITY_OPS, ops);
-        res.putIntArray(TsuyuConstants.CAPABILITY_EVENTS, new int[0]);
+        boolean packages = EventStreams.isSupported(TsuyuConstants.EVENT_PACKAGES);
+        // Without the permission the system reports only the changes of the server itself.
+        boolean appOps = EventStreams.isSupported(TsuyuConstants.EVENT_APP_OPS) && has("android.permission.UPDATE_APP_OPS_STATS");
+        res.putIntArray(TsuyuConstants.CAPABILITY_EVENTS, packages && appOps
+                ? new int[]{TsuyuConstants.EVENT_PACKAGES, TsuyuConstants.EVENT_APP_OPS}
+                : packages ? new int[]{TsuyuConstants.EVENT_PACKAGES}
+                : appOps ? new int[]{TsuyuConstants.EVENT_APP_OPS} : new int[0]);
         return res;
     }
 
@@ -200,5 +209,19 @@ final class TsuyuService extends ITsuyuService.Stub {
             SettingsShim.putGlobal(key, accepted, userId);
             return RESULT_OK;
         });
+    }
+
+    @Override
+    public int addEventListener(int stream, ITsuyuEventListener listener) {
+        service.enforceTsuyu(stream == TsuyuConstants.EVENT_PACKAGES ? "addEventListener:packages"
+                : stream == TsuyuConstants.EVENT_APP_OPS ? "addEventListener:appops" : "addEventListener");
+        return events.add(stream, Binder.getCallingUid(), listener);
+    }
+
+    @Override
+    public void removeEventListener(int stream, ITsuyuEventListener listener) {
+        if (listener != null) {
+            events.remove(stream, listener.asBinder());
+        }
     }
 }

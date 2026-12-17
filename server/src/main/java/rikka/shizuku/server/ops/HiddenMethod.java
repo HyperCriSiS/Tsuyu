@@ -76,6 +76,11 @@ public final class HiddenMethod {
         return variant() >= 0;
     }
 
+    /** The binder as the hidden interface of that class name. */
+    public static Object asInterface(String type, IBinder binder) throws Exception {
+        return Class.forName(type + "$Stub").getMethod("asInterface", IBinder.class).invoke(null, binder);
+    }
+
     /**
      * @param args the arguments for the signature {@link #variant} returned
      * @throws UnsupportedOperationException if this Android version has none of the signatures
@@ -84,8 +89,7 @@ public final class HiddenMethod {
         if (!isSupported()) {
             throw new UnsupportedOperationException(name);
         }
-        Object target = Class.forName(type + "$Stub").getMethod("asInterface", IBinder.class)
-                .invoke(null, ServiceManager.getService(service));
+        Object target = asInterface(type, ServiceManager.getService(service));
         try {
             return method.invoke(target, args);
         } catch (InvocationTargetException e) {
