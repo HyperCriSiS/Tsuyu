@@ -271,8 +271,8 @@
             android:name=".receiver.BootCompleteReceiver"
             android:enabled="false"
             android:exported="true">
-            <!-- Android hands BOOT_COMPLETED to apps one after another; a high priority puts this one near the front. -->
-            <intent-filter android:priority="999">
+            <!-- Android hands BOOT_COMPLETED to apps one after another; the highest priority puts this one at the front, as the server is what other apps wait for. -->
+            <intent-filter android:priority="2147483647">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
