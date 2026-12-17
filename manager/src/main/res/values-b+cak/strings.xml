@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">K\'o b\'ey chike</string>
     <string name="home_apps_allowed_all">K\'o b\'ey chike · ronojel ri taq ya\'oj q\'ij</string>
     <string name="home_apps_allowed_scopes">K\'o b\'ey chike · %1$d chi ke %2$d ya\'oj q\'ij</string>
-    <string name="home_apps_scopes_hint">Tachapa\' jun chokoy richin nak\'is ri ya\'oj q\'ij</string>
+    <string name="home_apps_scopes_hint">Tachapa\' o tapitz\'a\' jun chokoy ruk\'amon q\'ij richin nak\'is ri ya\'oj q\'ij</string>
+    <string name="home_apps_scopes_hint_log">Tapitz\'a\' jun chokoy richin nak\'is ri ya\'oj q\'ij</string>
     <string name="home_apps_allowed_until">K\'o b\'ey chike k\'a %1$s</string>
     <string name="home_apps_wants_access">Nrajo\' nok</string>
     <string name="home_apps_denied">Man xya\' ta</string>

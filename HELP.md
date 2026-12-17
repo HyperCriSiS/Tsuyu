@@ -55,7 +55,7 @@ adb tcpip 5555
 
 ## App access
 
-Tap an app in the list on the home screen to see and limit what it may use:
+Tap an allowed app in the list on the home screen, or long-press any app, to see and limit what it may use. With the access log on, a tap opens the log instead and long-press opens the permissions.
 
 - **System services**: call Android's system services directly.
 - **Shell commands**: run commands with adb or root rights.
@@ -67,7 +67,7 @@ Tap an app in the list on the home screen to see and limit what it may use:
 - **Notice app changes**: be told when apps are installed, updated or removed.
 - **Notice app operation changes**: be told when app ops change.
 
-An app that may run shell commands or a user service can do everything else too. Limit those two first if you want the other limits to matter. Under **System services** you can pick single services from a list; this list has no effect while shell commands or a user service are allowed.
+An app that may run shell commands or a user service can do everything else too. Limit those two first if you want the other limits to matter. Under **System services** you can pick single services from a list; this list has no effect while shell commands or a user service are allowed. Saving with no service selected turns **System services** off.
 
 ### Access requests
 

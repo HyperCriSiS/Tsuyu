@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Dibenarkan</string>
     <string name="home_apps_allowed_all">Dibenarkan · semua kebenaran</string>
     <string name="home_apps_allowed_scopes">Dibenarkan · %1$d daripada %2$d kebenaran</string>
-    <string name="home_apps_scopes_hint">Ketik apl untuk mengehadkan kebenarannya</string>
+    <string name="home_apps_scopes_hint">Ketik atau tekan lama apl yang dibenarkan untuk mengehadkan kebenarannya</string>
+    <string name="home_apps_scopes_hint_log">Tekan lama apl untuk mengehadkan kebenarannya</string>
     <string name="home_apps_allowed_until">Dibenarkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>
     <string name="home_apps_denied">Ditolak</string>

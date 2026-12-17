@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">已允許</string>
     <string name="home_apps_allowed_all">已允許 · 全部權限</string>
     <string name="home_apps_allowed_scopes">已允許 · %1$d/%2$d 項權限</string>
-    <string name="home_apps_scopes_hint">輕觸應用程式即可限制其權限</string>
+    <string name="home_apps_scopes_hint">輕觸或長按已允許的應用程式即可限制其權限</string>
+    <string name="home_apps_scopes_hint_log">長按應用程式即可限制其權限</string>
     <string name="home_apps_allowed_until">已允許至 %1$s</string>
     <string name="home_apps_wants_access">要求存取</string>
     <string name="home_apps_denied">已拒絕</string>

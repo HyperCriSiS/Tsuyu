@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Autorisées</string>
     <string name="home_apps_allowed_all">Autorisées · toutes les autorisations</string>
     <string name="home_apps_allowed_scopes">Autorisées · %1$d autorisations sur %2$d</string>
-    <string name="home_apps_scopes_hint">Appuyez sur une application pour limiter ses autorisations</string>
+    <string name="home_apps_scopes_hint">Appuyez ou appuyez de manière prolongée sur une application autorisée pour limiter ses autorisations</string>
+    <string name="home_apps_scopes_hint_log">Appuyez de manière prolongée sur une application pour limiter ses autorisations</string>
     <string name="home_apps_allowed_until">Autorisées jusqu\'à %1$s</string>
     <string name="home_apps_wants_access">Demandent l\'accès</string>
     <string name="home_apps_denied">Refusées</string>

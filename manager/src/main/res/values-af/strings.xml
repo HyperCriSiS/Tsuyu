@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Toegelaat</string>
     <string name="home_apps_allowed_all">Toegelaat · alle regte</string>
     <string name="home_apps_allowed_scopes">Toegelaat · %1$d van %2$d regte</string>
-    <string name="home_apps_scopes_hint">Tik op \'n app om sy regte te beperk</string>
+    <string name="home_apps_scopes_hint">Tik of druk lank op \'n toegelate app om sy regte te beperk</string>
+    <string name="home_apps_scopes_hint_log">Druk lank op \'n app om sy regte te beperk</string>
     <string name="home_apps_allowed_until">Toegelaat tot %1$s</string>
     <string name="home_apps_wants_access">Wil toegang hê</string>
     <string name="home_apps_denied">Geweier</string>

@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Diizinkan</string>
     <string name="home_apps_allowed_all">Diizinkan · semua izin</string>
     <string name="home_apps_allowed_scopes">Diizinkan · %1$d dari %2$d izin</string>
-    <string name="home_apps_scopes_hint">Ketuk aplikasi untuk membatasi izinnya</string>
+    <string name="home_apps_scopes_hint">Ketuk atau tekan lama aplikasi yang diizinkan untuk membatasi izinnya</string>
+    <string name="home_apps_scopes_hint_log">Tekan lama aplikasi untuk membatasi izinnya</string>
     <string name="home_apps_allowed_until">Diizinkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>
     <string name="home_apps_denied">Ditolak</string>

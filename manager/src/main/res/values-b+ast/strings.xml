@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Permitíes</string>
     <string name="home_apps_allowed_all">Permitíes · tolos permisos</string>
     <string name="home_apps_allowed_scopes">Permitíes · %1$d de %2$d permisos</string>
-    <string name="home_apps_scopes_hint">Toca una aplicación pa llendar los sos permisos</string>
+    <string name="home_apps_scopes_hint">Toca o calca de forma prolongada una aplicación permitida pa llendar los sos permisos</string>
+    <string name="home_apps_scopes_hint_log">Calca de forma prolongada una aplicación pa llendar los sos permisos</string>
     <string name="home_apps_allowed_until">Permitíes hasta %1$s</string>
     <string name="home_apps_wants_access">Quier accesu</string>
     <string name="home_apps_denied">Refugaes</string>

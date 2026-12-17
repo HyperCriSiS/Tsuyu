@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">مجاز</string>
     <string name="home_apps_allowed_all">مجاز · همه مجوزها</string>
     <string name="home_apps_allowed_scopes">مجاز · %1$d از %2$d مجوز</string>
-    <string name="home_apps_scopes_hint">برای محدود کردن مجوزهای یک برنامه روی آن ضربه بزنید</string>
+    <string name="home_apps_scopes_hint">برای محدود کردن مجوزهای یک برنامهٔ مجاز، روی آن ضربه بزنید یا آن را نگه دارید</string>
+    <string name="home_apps_scopes_hint_log">برای محدود کردن مجوزهای یک برنامه، آن را نگه دارید</string>
     <string name="home_apps_allowed_until">مجاز تا %1$s</string>
     <string name="home_apps_wants_access">درخواست دسترسی</string>
     <string name="home_apps_denied">رد شده</string>

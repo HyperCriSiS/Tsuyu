@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Freigegeben</string>
     <string name="home_apps_allowed_all">Freigegeben · alle Rechte</string>
     <string name="home_apps_allowed_scopes">Freigegeben · %1$d von %2$d Rechten</string>
-    <string name="home_apps_scopes_hint">Tippe auf eine App, um ihre Rechte einzuschränken</string>
+    <string name="home_apps_scopes_hint">Tippe auf eine erlaubte App oder halte sie gedrückt, um ihre Rechte einzuschränken</string>
+    <string name="home_apps_scopes_hint_log">Halte eine App gedrückt, um ihre Rechte einzuschränken</string>
     <string name="home_apps_allowed_until">Freigegeben bis %1$s</string>
     <string name="home_apps_wants_access">Möchte Zugriff</string>
     <string name="home_apps_denied">Abgelehnt</string>

@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Επιτρέπεται</string>
     <string name="home_apps_allowed_all">Επιτρέπεται · όλα τα δικαιώματα</string>
     <string name="home_apps_allowed_scopes">Επιτρέπεται · %1$d από %2$d δικαιώματα</string>
-    <string name="home_apps_scopes_hint">Πατήστε μια εφαρμογή για να περιορίσετε τα δικαιώματά της</string>
+    <string name="home_apps_scopes_hint">Πατήστε ή πατήστε παρατεταμένα μια επιτρεπόμενη εφαρμογή για να περιορίσετε τα δικαιώματά της</string>
+    <string name="home_apps_scopes_hint_log">Πατήστε παρατεταμένα μια εφαρμογή για να περιορίσετε τα δικαιώματά της</string>
     <string name="home_apps_allowed_until">Επιτρέπεται έως %1$s</string>
     <string name="home_apps_wants_access">Ζητά πρόσβαση</string>
     <string name="home_apps_denied">Απορρίφθηκε</string>

@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">許可済み</string>
     <string name="home_apps_allowed_all">許可済み · すべての権限</string>
     <string name="home_apps_allowed_scopes">許可済み · %2$d 件中 %1$d 件の権限</string>
-    <string name="home_apps_scopes_hint">アプリをタップすると権限を制限できます</string>
+    <string name="home_apps_scopes_hint">許可済みのアプリをタップまたは長押しすると権限を制限できます</string>
+    <string name="home_apps_scopes_hint_log">アプリを長押しすると権限を制限できます</string>
     <string name="home_apps_allowed_until">%1$s まで許可</string>
     <string name="home_apps_wants_access">アクセスをリクエスト中</string>
     <string name="home_apps_denied">拒否済み</string>

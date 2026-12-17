@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Povoleno</string>
     <string name="home_apps_allowed_all">Povoleno · všechna oprávnění</string>
     <string name="home_apps_allowed_scopes">Povoleno · %1$d z %2$d oprávnění</string>
-    <string name="home_apps_scopes_hint">Klepnutím na aplikaci omezíte její oprávnění</string>
+    <string name="home_apps_scopes_hint">Klepnutím nebo dlouhým stisknutím povolené aplikace omezíte její oprávnění</string>
+    <string name="home_apps_scopes_hint_log">Dlouhým stisknutím aplikace omezíte její oprávnění</string>
     <string name="home_apps_allowed_until">Povoleno do %1$s</string>
     <string name="home_apps_wants_access">Žádá o přístup</string>
     <string name="home_apps_denied">Zamítnuto</string>

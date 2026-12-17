@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Permeses</string>
     <string name="home_apps_allowed_all">Permeses · tots els permisos</string>
     <string name="home_apps_allowed_scopes">Permeses · %1$d de %2$d permisos</string>
-    <string name="home_apps_scopes_hint">Toca una aplicació per limitar-ne els permisos</string>
+    <string name="home_apps_scopes_hint">Toca o mantén premuda una aplicació permesa per limitar-ne els permisos</string>
+    <string name="home_apps_scopes_hint_log">Mantén premuda una aplicació per limitar-ne els permisos</string>
     <string name="home_apps_allowed_until">Permeses fins a %1$s</string>
     <string name="home_apps_wants_access">Volen accés</string>
     <string name="home_apps_denied">Denegades</string>

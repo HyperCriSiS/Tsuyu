@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">İzin verildi</string>
     <string name="home_apps_allowed_all">İzin verildi · tüm izinler</string>
     <string name="home_apps_allowed_scopes">İzin verildi · %2$d izinden %1$d tanesi</string>
-    <string name="home_apps_scopes_hint">İzinlerini sınırlamak için bir uygulamaya dokunun</string>
+    <string name="home_apps_scopes_hint">İzinlerini sınırlamak için izin verilen bir uygulamaya dokunun veya basılı tutun</string>
+    <string name="home_apps_scopes_hint_log">İzinlerini sınırlamak için bir uygulamayı basılı tutun</string>
     <string name="home_apps_allowed_until">%1$s saatine kadar izin verildi</string>
     <string name="home_apps_wants_access">Erişim istiyor</string>
     <string name="home_apps_denied">Reddedildi</string>

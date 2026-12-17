@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Разрешени</string>
     <string name="home_apps_allowed_all">Разрешени · всички права</string>
     <string name="home_apps_allowed_scopes">Разрешени · %1$d от %2$d права</string>
-    <string name="home_apps_scopes_hint">Докоснете приложение, за да ограничите правата му</string>
+    <string name="home_apps_scopes_hint">Докоснете или задръжте разрешено приложение, за да ограничите правата му</string>
+    <string name="home_apps_scopes_hint_log">Задръжте приложение, за да ограничите правата му</string>
     <string name="home_apps_allowed_until">Разрешени до %1$s</string>
     <string name="home_apps_wants_access">Искат достъп</string>
     <string name="home_apps_denied">Отказани</string>

@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">મંજૂર</string>
     <string name="home_apps_allowed_all">મંજૂર · બધી પરવાનગીઓ</string>
     <string name="home_apps_allowed_scopes">મંજૂર · %2$d માંથી %1$d પરવાનગીઓ</string>
-    <string name="home_apps_scopes_hint">કોઈ ઍપની પરવાનગીઓ મર્યાદિત કરવા તેના પર ટૅપ કરો</string>
+    <string name="home_apps_scopes_hint">મંજૂર ઍપની પરવાનગીઓ મર્યાદિત કરવા તેના પર ટૅપ કરો અથવા લાંબું દબાવો</string>
+    <string name="home_apps_scopes_hint_log">કોઈ ઍપની પરવાનગીઓ મર્યાદિત કરવા તેને લાંબું દબાવો</string>
     <string name="home_apps_allowed_until">%1$s સુધી મંજૂર</string>
     <string name="home_apps_wants_access">ઍક્સેસ માગે છે</string>
     <string name="home_apps_denied">નકારેલ</string>

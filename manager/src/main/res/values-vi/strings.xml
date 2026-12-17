@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Đã cho phép</string>
     <string name="home_apps_allowed_all">Đã cho phép · tất cả quyền</string>
     <string name="home_apps_allowed_scopes">Đã cho phép · %1$d/%2$d quyền</string>
-    <string name="home_apps_scopes_hint">Nhấn vào một ứng dụng để giới hạn quyền của nó</string>
+    <string name="home_apps_scopes_hint">Nhấn hoặc nhấn giữ vào một ứng dụng được phép để giới hạn quyền của nó</string>
+    <string name="home_apps_scopes_hint_log">Nhấn giữ vào một ứng dụng để giới hạn quyền của nó</string>
     <string name="home_apps_allowed_until">Đã cho phép đến %1$s</string>
     <string name="home_apps_wants_access">Yêu cầu truy cập</string>
     <string name="home_apps_denied">Đã từ chối</string>

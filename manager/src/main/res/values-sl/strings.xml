@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Dovoljeno</string>
     <string name="home_apps_allowed_all">Dovoljeno · vse pravice</string>
     <string name="home_apps_allowed_scopes">Dovoljeno · %1$d od %2$d pravic</string>
-    <string name="home_apps_scopes_hint">Dotaknite se aplikacije, da omejite njene pravice</string>
+    <string name="home_apps_scopes_hint">Dotaknite se dovoljene aplikacije ali jo pridržite, da omejite njene pravice</string>
+    <string name="home_apps_scopes_hint_log">Pridržite aplikacijo, da omejite njene pravice</string>
     <string name="home_apps_allowed_until">Dovoljeno do %1$s</string>
     <string name="home_apps_wants_access">Zahteva dostop</string>
     <string name="home_apps_denied">Zavrnjeno</string>

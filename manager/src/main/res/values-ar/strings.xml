@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">مسموح</string>
     <string name="home_apps_allowed_all">مسموح · كل الصلاحيات</string>
     <string name="home_apps_allowed_scopes">مسموح · %1$d من %2$d صلاحيات</string>
-    <string name="home_apps_scopes_hint">انقر على تطبيق لتقييد صلاحياته</string>
+    <string name="home_apps_scopes_hint">انقر أو اضغط مطولاً على تطبيق مسموح له لتقييد صلاحياته</string>
+    <string name="home_apps_scopes_hint_log">اضغط مطولاً على تطبيق لتقييد صلاحياته</string>
     <string name="home_apps_allowed_until">مسموح حتى %1$s</string>
     <string name="home_apps_wants_access">يطلب الوصول</string>
     <string name="home_apps_denied">مرفوض</string>

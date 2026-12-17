@@ -466,7 +466,8 @@
     <string name="home_apps_allowed">Allowed</string>
     <string name="home_apps_allowed_all">Allowed · all permissions</string>
     <string name="home_apps_allowed_scopes">Allowed · %1$d of %2$d permissions</string>
-    <string name="home_apps_scopes_hint">Tap an app to limit its permissions</string>
+    <string name="home_apps_scopes_hint">Tap or long-press an allowed app to limit its permissions</string>
+    <string name="home_apps_scopes_hint_log">Long-press an app to limit its permissions</string>
     <string name="home_apps_allowed_until">Allowed until %1$s</string>
     <string name="home_apps_wants_access">Wants access</string>
     <string name="home_apps_denied">Denied</string>

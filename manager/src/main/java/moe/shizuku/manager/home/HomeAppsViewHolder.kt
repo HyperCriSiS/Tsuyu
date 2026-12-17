@@ -135,7 +135,9 @@ class HomeAppsViewHolder(
         // Once ever, as soon as an app has access: a snackbar needs the row to be on screen.
         if (count > 0) itemView.post {
             if (itemView.isAttachedToWindow && ShizukuSettings.takeScopesHint())
-                SnackbarHelper.show(context, itemView, context.getString(R.string.home_apps_scopes_hint), Snackbar.LENGTH_LONG)
+                // With the access log on, a tap opens the log.
+                SnackbarHelper.show(context, itemView, context.getString(if (UsageInsight.isAccessLogEnabled())
+                    R.string.home_apps_scopes_hint_log else R.string.home_apps_scopes_hint), Snackbar.LENGTH_LONG)
         }
         binding.summary.isVisible = true
         val pausedApps = paused

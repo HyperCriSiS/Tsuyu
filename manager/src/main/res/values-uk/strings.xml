@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Дозволено</string>
     <string name="home_apps_allowed_all">Дозволено · усі права</string>
     <string name="home_apps_allowed_scopes">Дозволено · %1$d з %2$d прав</string>
-    <string name="home_apps_scopes_hint">Торкніться застосунку, щоб обмежити його права</string>
+    <string name="home_apps_scopes_hint">Торкніться дозволеного застосунку або утримуйте його, щоб обмежити його права</string>
+    <string name="home_apps_scopes_hint_log">Утримуйте застосунок, щоб обмежити його права</string>
     <string name="home_apps_allowed_until">Дозволено до %1$s</string>
     <string name="home_apps_wants_access">Запитує доступ</string>
     <string name="home_apps_denied">Заборонено</string>

@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">Permitido</string>
     <string name="home_apps_allowed_all">Permitido · todas as permissões</string>
     <string name="home_apps_allowed_scopes">Permitido · %1$d de %2$d permissões</string>
-    <string name="home_apps_scopes_hint">Toque em um app para limitar as permissões dele</string>
+    <string name="home_apps_scopes_hint">Toque ou toque e segure em um app permitido para limitar as permissões dele</string>
+    <string name="home_apps_scopes_hint_log">Toque e segure em um app para limitar as permissões dele</string>
     <string name="home_apps_allowed_until">Permitido até %1$s</string>
     <string name="home_apps_wants_access">Quer acesso</string>
     <string name="home_apps_denied">Negado</string>

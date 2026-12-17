@@ -393,7 +393,8 @@
     <string name="home_apps_allowed">허용됨</string>
     <string name="home_apps_allowed_all">허용됨 · 모든 권한</string>
     <string name="home_apps_allowed_scopes">허용됨 · 권한 %2$d개 중 %1$d개</string>
-    <string name="home_apps_scopes_hint">앱을 탭하여 권한을 제한하세요</string>
+    <string name="home_apps_scopes_hint">허용된 앱을 탭하거나 길게 눌러 권한을 제한하세요</string>
+    <string name="home_apps_scopes_hint_log">앱을 길게 눌러 권한을 제한하세요</string>
     <string name="home_apps_allowed_until">%1$s까지 허용됨</string>
     <string name="home_apps_wants_access">접근 요청</string>
     <string name="home_apps_denied">거부됨</string>
