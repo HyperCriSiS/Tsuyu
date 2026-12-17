@@ -203,7 +203,8 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
     dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT)
     // Set here, so the dialog stays open when there are too many services.
     dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-        val chosen = servicesToSave(chosen(), listed)
+        // The list is hidden without the system services scope: what is stored stays as it is.
+        val chosen = if (boxes[0].isChecked) servicesToSave(chosen(), listed) else services
         if (chosen == null) {
             Toast.makeText(context, context.getString(R.string.scope_services_too_many, MAX_SERVICES), Toast.LENGTH_LONG).show()
             return@setOnClickListener
