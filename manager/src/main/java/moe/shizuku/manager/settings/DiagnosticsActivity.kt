@@ -62,7 +62,10 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         preferenceScreen.removeAll()
         // Same structure as the settings screen, so the theme styles the rows as cards.
         preferenceScreen.addPreference(Preference(context, null, 0, R.style.Preference_Rikka_Material3_Empty))
-        val screen = PreferenceCategory(context).also { preferenceScreen.addPreference(it) }
+        val screen = PreferenceCategory(context).also {
+            preferenceScreen.addPreference(it)
+            it.setTitle(R.string.tab_status)
+        }
         val rows = mutableListOf<Pair<Status, String>>()
         val input = read(context)
         for (check in Diagnostics.evaluate(input)) {
@@ -70,7 +73,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             rows += check.status to title
             screen.addPreference(Preference(context).apply {
                 isIconSpaceReserved = true
-                icon = statusIcon(context, check.status)
+                icon = goldIcon(context, if (check.status == Status.OK) R.drawable.ic_check_circle_24 else R.drawable.ic_warning_24)
                 this.title = title
                 if (check.status != Status.OK) hint(check.id)?.let { setSummary(it) }
                 val action = action(check.id)
@@ -88,7 +91,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         val header = listOf("Tsuyu ${context.packageManager.getPackageInfo(context.packageName, 0).versionName}",
             "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER}")
         screen.addPreference(Preference(context).apply {
-            isIconSpaceReserved = true
+            icon = goldIcon(context, R.drawable.ic_copy)
             setTitle(R.string.diagnostics_copy_report)
             setOnPreferenceClickListener {
                 context.getSystemService(ClipboardManager::class.java)
@@ -121,12 +124,8 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         )
     }
 
-    private fun statusIcon(context: Context, status: Status) =
-        ContextCompat.getDrawable(context, if (status == Status.OK) R.drawable.ic_check_circle_24 else R.drawable.ic_warning_24)!!
-            .mutate().apply {
-                setTint(MaterialColors.getColor(context,
-                    if (status == Status.OK) androidx.appcompat.R.attr.colorControlNormal else R.attr.goldColor, 0))
-            }
+    private fun goldIcon(context: Context, res: Int) =
+        ContextCompat.getDrawable(context, res)!!.mutate().apply { setTint(MaterialColors.getColor(context, R.attr.goldColor, 0)) }
 
     private fun title(context: Context, id: Id, input: Diagnostics.Input): String = when (id) {
         Id.DEVELOPER_OPTIONS -> context.getString(R.string.development_settings)
