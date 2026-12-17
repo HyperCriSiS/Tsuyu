@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">అనుమతించినవి ముందు</string>
     <string name="home_apps_stopped">యాక్సెస్ మార్చడానికి Tsuyuను ప్రారంభించండి</string>
     <string name="settings_apps_while_stopped">ఆపివేసినప్పుడు యాప్‌ల జాబితాను చూపు</string>
+    <string name="settings_apps_search">యాప్ శోధనను చూపించు</string>
+    <string name="settings_apps_search_summary">యాప్ జాబితా పైన శోధన ఫీల్డ్‌ను చూపించు</string>
     <string name="home_apps_allowed">అనుమతించినవి</string>
     <string name="home_apps_allowed_until">%1$s వరకు అనుమతించినవి</string>
     <string name="home_apps_wants_access">యాక్సెస్ కోరుతున్నవి</string>

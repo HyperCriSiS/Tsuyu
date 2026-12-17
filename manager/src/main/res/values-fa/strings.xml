@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">ابتدا مجازها</string>
     <string name="home_apps_stopped">برای تغییر دسترسی، Tsuyu را شروع کنید</string>
     <string name="settings_apps_while_stopped">نمایش فهرست برنامه‌ها هنگام توقف</string>
+    <string name="settings_apps_search">نمایش جستجوی برنامه‌ها</string>
+    <string name="settings_apps_search_summary">نمایش یک کادر جستجو بالای فهرست برنامه‌ها</string>
     <string name="home_apps_allowed">مجاز</string>
     <string name="home_apps_allowed_until">مجاز تا %1$s</string>
     <string name="home_apps_wants_access">درخواست دسترسی</string>

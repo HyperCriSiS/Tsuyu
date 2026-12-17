@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Dibenarkan dahulu</string>
     <string name="home_apps_stopped">Mulakan Tsuyu untuk menukar akses</string>
     <string name="settings_apps_while_stopped">Tunjukkan senarai apl semasa berhenti</string>
+    <string name="settings_apps_search">Tunjukkan carian apl</string>
+    <string name="settings_apps_search_summary">Tunjukkan medan carian di atas senarai apl</string>
     <string name="home_apps_allowed">Dibenarkan</string>
     <string name="home_apps_allowed_until">Dibenarkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>

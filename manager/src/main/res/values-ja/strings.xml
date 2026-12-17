@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">許可済みを先頭に</string>
     <string name="home_apps_stopped">アクセスを変更するには Tsuyu を開始してください</string>
     <string name="settings_apps_while_stopped">停止中もアプリ一覧を表示</string>
+    <string name="settings_apps_search">アプリ検索を表示</string>
+    <string name="settings_apps_search_summary">アプリ一覧の上に検索欄を表示</string>
     <string name="home_apps_allowed">許可済み</string>
     <string name="home_apps_allowed_until">%1$s まで許可</string>
     <string name="home_apps_wants_access">アクセスをリクエスト中</string>

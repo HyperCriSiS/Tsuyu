@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Freigegebene zuerst</string>
     <string name="home_apps_stopped">Tsuyu starten, um den Zugriff zu ändern</string>
     <string name="settings_apps_while_stopped">App-Liste auch im gestoppten Zustand anzeigen</string>
+    <string name="settings_apps_search">App-Suche anzeigen</string>
+    <string name="settings_apps_search_summary">Suchfeld über der App-Liste anzeigen</string>
     <string name="home_apps_allowed">Freigegeben</string>
     <string name="home_apps_allowed_until">Freigegeben bis %1$s</string>
     <string name="home_apps_wants_access">Möchte Zugriff</string>

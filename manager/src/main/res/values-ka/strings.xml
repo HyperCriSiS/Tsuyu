@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">ჯერ დაშვებული</string>
     <string name="home_apps_stopped">წვდომის შესაცვლელად გაუშვით Tsuyu</string>
     <string name="settings_apps_while_stopped">აპების სიის ჩვენება გაჩერებისას</string>
+    <string name="settings_apps_search">აპების ძიების ჩვენება</string>
+    <string name="settings_apps_search_summary">საძიებო ველის ჩვენება აპების სიის ზემოთ</string>
     <string name="home_apps_allowed">დაშვებული</string>
     <string name="home_apps_allowed_until">დაშვებულია %1$s-მდე</string>
     <string name="home_apps_wants_access">ითხოვს წვდომას</string>

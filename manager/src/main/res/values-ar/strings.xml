@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">المسموح أولاً</string>
     <string name="home_apps_stopped">شغّل Tsuyu لتغيير الوصول</string>
     <string name="settings_apps_while_stopped">عرض قائمة التطبيقات أثناء التوقف</string>
+    <string name="settings_apps_search">إظهار البحث في التطبيقات</string>
+    <string name="settings_apps_search_summary">إظهار حقل بحث فوق قائمة التطبيقات</string>
     <string name="home_apps_allowed">مسموح</string>
     <string name="home_apps_allowed_until">مسموح حتى %1$s</string>
     <string name="home_apps_wants_access">يطلب الوصول</string>

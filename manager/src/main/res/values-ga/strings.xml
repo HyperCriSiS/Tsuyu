@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Ceadaithe ar dtús</string>
     <string name="home_apps_stopped">Tosaigh Tsuyu chun rochtain a athrú</string>
     <string name="settings_apps_while_stopped">Taispeáin liosta na n-aipeanna agus é stoptha</string>
+    <string name="settings_apps_search">Taispeáin cuardach aipeanna</string>
+    <string name="settings_apps_search_summary">Taispeáin réimse cuardaigh os cionn liosta na n-aipeanna</string>
     <string name="home_apps_allowed">Ceadaithe</string>
     <string name="home_apps_allowed_until">Ceadaithe go dtí %1$s</string>
     <string name="home_apps_wants_access">Ag iarraidh rochtana</string>

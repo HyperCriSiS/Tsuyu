@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Engedélyezettek elöl</string>
     <string name="home_apps_stopped">Indítsa el a Tsuyut a hozzáférés módosításához</string>
     <string name="settings_apps_while_stopped">Alkalmazáslista megjelenítése leállított állapotban</string>
+    <string name="settings_apps_search">Alkalmazáskeresés megjelenítése</string>
+    <string name="settings_apps_search_summary">Keresőmező megjelenítése az alkalmazáslista felett</string>
     <string name="home_apps_allowed">Engedélyezve</string>
     <string name="home_apps_allowed_until">Engedélyezve eddig: %1$s</string>
     <string name="home_apps_wants_access">Hozzáférést kér</string>

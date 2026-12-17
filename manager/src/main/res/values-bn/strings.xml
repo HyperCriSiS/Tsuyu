@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">অনুমোদিত আগে</string>
     <string name="home_apps_stopped">অ্যাক্সেস পরিবর্তন করতে Tsuyu চালু করুন</string>
     <string name="settings_apps_while_stopped">বন্ধ থাকা অবস্থায় অ্যাপের তালিকা দেখান</string>
+    <string name="settings_apps_search">অ্যাপ সার্চ দেখান</string>
+    <string name="settings_apps_search_summary">অ্যাপ তালিকার উপরে একটি সার্চ ফিল্ড দেখান</string>
     <string name="home_apps_allowed">অনুমোদিত</string>
     <string name="home_apps_allowed_until">%1$s পর্যন্ত অনুমোদিত</string>
     <string name="home_apps_wants_access">অ্যাক্সেস চায়</string>

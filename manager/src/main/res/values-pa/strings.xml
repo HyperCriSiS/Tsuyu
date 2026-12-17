@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">ਇਜਾਜ਼ਤ ਵਾਲੀਆਂ ਪਹਿਲਾਂ</string>
     <string name="home_apps_stopped">ਪਹੁੰਚ ਬਦਲਣ ਲਈ Tsuyu ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_apps_while_stopped">ਬੰਦ ਹੋਣ ਵੇਲੇ ਐਪਾਂ ਦੀ ਸੂਚੀ ਦਿਖਾਓ</string>
+    <string name="settings_apps_search">ਐਪ ਖੋਜ ਦਿਖਾਓ</string>
+    <string name="settings_apps_search_summary">ਐਪ ਸੂਚੀ ਦੇ ਉੱਪਰ ਖੋਜ ਖੇਤਰ ਦਿਖਾਓ</string>
     <string name="home_apps_allowed">ਇਜਾਜ਼ਤ ਹੈ</string>
     <string name="home_apps_allowed_until">%1$s ਤੱਕ ਇਜਾਜ਼ਤ ਹੈ</string>
     <string name="home_apps_wants_access">ਪਹੁੰਚ ਮੰਗ ਰਹੀ ਹੈ</string>

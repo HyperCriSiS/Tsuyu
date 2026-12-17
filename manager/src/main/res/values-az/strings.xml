@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">İcazəlilər əvvəl</string>
     <string name="home_apps_stopped">Girişi dəyişmək üçün Tsuyu-nu başladın</string>
     <string name="settings_apps_while_stopped">Dayandırılmış halda tətbiq siyahısını göstər</string>
+    <string name="settings_apps_search">Tətbiq axtarışını göstər</string>
+    <string name="settings_apps_search_summary">Tətbiq siyahısının üstündə axtarış sahəsi göstər</string>
     <string name="home_apps_allowed">İcazəli</string>
     <string name="home_apps_allowed_until">%1$s vaxtınadək icazəli</string>
     <string name="home_apps_wants_access">Giriş istəyir</string>

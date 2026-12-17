@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">已允許優先</string>
     <string name="home_apps_stopped">啟動 Tsuyu 以變更存取權</string>
     <string name="settings_apps_while_stopped">停止時顯示應用程式清單</string>
+    <string name="settings_apps_search">顯示應用程式搜尋</string>
+    <string name="settings_apps_search_summary">在應用程式清單上方顯示搜尋欄位</string>
     <string name="home_apps_allowed">已允許</string>
     <string name="home_apps_allowed_until">已允許至 %1$s</string>
     <string name="home_apps_wants_access">要求存取</string>

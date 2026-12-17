@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Tillatne først</string>
     <string name="home_apps_stopped">Start Tsuyu for å endre tilgang</string>
     <string name="settings_apps_while_stopped">Vis applista medan tenesta er stoppa</string>
+    <string name="settings_apps_search">Vis appsøk</string>
+    <string name="settings_apps_search_summary">Vis eit søkjefelt over applista</string>
     <string name="home_apps_allowed">Tillate</string>
     <string name="home_apps_allowed_until">Tillate til %1$s</string>
     <string name="home_apps_wants_access">Ber om tilgang</string>

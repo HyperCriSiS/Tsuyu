@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Najprej dovoljene</string>
     <string name="home_apps_stopped">Zaženite Tsuyu za spremembo dostopa</string>
     <string name="settings_apps_while_stopped">Pokaži seznam aplikacij, ko je ustavljeno</string>
+    <string name="settings_apps_search">Prikaži iskanje aplikacij</string>
+    <string name="settings_apps_search_summary">Prikaži iskalno polje nad seznamom aplikacij</string>
     <string name="home_apps_allowed">Dovoljeno</string>
     <string name="home_apps_allowed_until">Dovoljeno do %1$s</string>
     <string name="home_apps_wants_access">Zahteva dostop</string>

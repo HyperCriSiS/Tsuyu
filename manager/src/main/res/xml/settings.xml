@@ -201,6 +201,12 @@
             android:key="apps_while_stopped"
             android:title="@string/settings_apps_while_stopped" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="apps_search"
+            android:summary="@string/settings_apps_search_summary"
+            android:title="@string/settings_apps_search" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

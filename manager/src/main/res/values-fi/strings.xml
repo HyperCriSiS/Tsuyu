@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Sallitut ensin</string>
     <string name="home_apps_stopped">Käynnistä Tsuyu muuttaaksesi käyttöoikeuksia</string>
     <string name="settings_apps_while_stopped">Näytä sovellusluettelo, kun palvelu on pysäytetty</string>
+    <string name="settings_apps_search">Näytä sovellushaku</string>
+    <string name="settings_apps_search_summary">Näytä hakukenttä sovellusluettelon yläpuolella</string>
     <string name="home_apps_allowed">Sallitut</string>
     <string name="home_apps_allowed_until">Sallitut %1$s asti</string>
     <string name="home_apps_wants_access">Pyytää käyttöoikeutta</string>

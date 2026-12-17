@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Toegelate eerste</string>
     <string name="home_apps_stopped">Begin Tsuyu om toegang te verander</string>
     <string name="settings_apps_while_stopped">Wys programlys terwyl gestop</string>
+    <string name="settings_apps_search">Wys programsoektog</string>
+    <string name="settings_apps_search_summary">Wys \'n soekveld bo die programlys</string>
     <string name="home_apps_allowed">Toegelaat</string>
     <string name="home_apps_allowed_until">Toegelaat tot %1$s</string>
     <string name="home_apps_wants_access">Wil toegang hê</string>

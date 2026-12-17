@@ -61,6 +61,7 @@ public class ShizukuSettings {
         public static final String KEY_LEGACY_PAIRING = "legacy_pairing";
         public static final String KEY_CONFIRM_GRANTS = "confirm_grants";
         public static final String KEY_ANNOUNCE_STATE = "announce_state";
+        public static final String KEY_APPS_SEARCH = "apps_search";
     }
 
     public static class UpdateMode {
@@ -147,6 +148,10 @@ public class ShizukuSettings {
     
     public static boolean getKeepWirelessDebugging() {
         return getPreferences().getBoolean(Keys.KEY_KEEP_WIRELESS_DEBUGGING, false);
+    }
+
+    public static boolean getAppsSearch() {
+        return getPreferences().getBoolean(Keys.KEY_APPS_SEARCH, false);
     }
 
     public static boolean getTrustedWifiOnly() {

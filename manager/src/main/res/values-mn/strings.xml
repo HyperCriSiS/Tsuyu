@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Зөвшөөрсөн нь эхэнд</string>
     <string name="home_apps_stopped">Хандалтыг өөрчлөхийн тулд Tsuyu-г эхлүүлнэ үү</string>
     <string name="settings_apps_while_stopped">Зогссон үед аппын жагсаалтыг харуулах</string>
+    <string name="settings_apps_search">Апп хайлт харуулах</string>
+    <string name="settings_apps_search_summary">Аппын жагсаалтын дээр хайлтын талбар харуулах</string>
     <string name="home_apps_allowed">Зөвшөөрсөн</string>
     <string name="home_apps_allowed_until">%1$s хүртэл зөвшөөрсөн</string>
     <string name="home_apps_wants_access">Хандалт хүсэж байна</string>

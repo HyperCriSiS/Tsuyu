@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Спочатку дозволені</string>
     <string name="home_apps_stopped">Запустіть Tsuyu, щоб змінити доступ</string>
     <string name="settings_apps_while_stopped">Показувати список застосунків, коли службу зупинено</string>
+    <string name="settings_apps_search">Показувати пошук застосунків</string>
+    <string name="settings_apps_search_summary">Показувати поле пошуку над списком застосунків</string>
     <string name="home_apps_allowed">Дозволено</string>
     <string name="home_apps_allowed_until">Дозволено до %1$s</string>
     <string name="home_apps_wants_access">Запитує доступ</string>

@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Nab\'ey ri k\'o b\'ey chike</string>
     <string name="home_apps_stopped">Titikirisäx Tsuyu richin nijal ri okem</string>
     <string name="settings_apps_while_stopped">Tik\'ut ri kicholajem app toq pa\'äl</string>
+    <string name="settings_apps_search">Tik\'ut ri rukanoxik chokoy</string>
+    <string name="settings_apps_search_summary">Tik\'ut jun k\'ojlib\'äl richin kanoxïk pa ruwi\' ri rucholajem chokoy</string>
     <string name="home_apps_allowed">K\'o b\'ey chike</string>
     <string name="home_apps_allowed_until">K\'o b\'ey chike k\'a %1$s</string>
     <string name="home_apps_wants_access">Nrajo\' nok</string>

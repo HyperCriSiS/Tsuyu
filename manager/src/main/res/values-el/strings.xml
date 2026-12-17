@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Πρώτα οι επιτρεπόμενες</string>
     <string name="home_apps_stopped">Εκκινήστε το Tsuyu για αλλαγή πρόσβασης</string>
     <string name="settings_apps_while_stopped">Εμφάνιση λίστας εφαρμογών όταν είναι σταματημένο</string>
+    <string name="settings_apps_search">Εμφάνιση αναζήτησης εφαρμογών</string>
+    <string name="settings_apps_search_summary">Εμφάνιση πεδίου αναζήτησης πάνω από τη λίστα εφαρμογών</string>
     <string name="home_apps_allowed">Επιτρέπεται</string>
     <string name="home_apps_allowed_until">Επιτρέπεται έως %1$s</string>
     <string name="home_apps_wants_access">Ζητά πρόσβαση</string>

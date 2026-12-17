@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Permitidos primeiro</string>
     <string name="home_apps_stopped">Inicie o Tsuyu para alterar o acesso</string>
     <string name="settings_apps_while_stopped">Mostrar a lista de apps enquanto parado</string>
+    <string name="settings_apps_search">Mostrar busca de apps</string>
+    <string name="settings_apps_search_summary">Mostra um campo de busca acima da lista de apps</string>
     <string name="home_apps_allowed">Permitido</string>
     <string name="home_apps_allowed_until">Permitido até %1$s</string>
     <string name="home_apps_wants_access">Quer acesso</string>

@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Autorisées d\'abord</string>
     <string name="home_apps_stopped">Démarrez Tsuyu pour modifier l\'accès</string>
     <string name="settings_apps_while_stopped">Afficher la liste des applications à l\'arrêt</string>
+    <string name="settings_apps_search">Afficher la recherche d\'applis</string>
+    <string name="settings_apps_search_summary">Affiche un champ de recherche au-dessus de la liste des applis</string>
     <string name="home_apps_allowed">Autorisées</string>
     <string name="home_apps_allowed_until">Autorisées jusqu\'à %1$s</string>
     <string name="home_apps_wants_access">Demandent l\'accès</string>

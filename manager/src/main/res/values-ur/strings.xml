@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">اجازت یافتہ پہلے</string>
     <string name="home_apps_stopped">رسائی تبدیل کرنے کے لیے Tsuyu شروع کریں</string>
     <string name="settings_apps_while_stopped">رکے ہونے پر ایپس کی فہرست دکھائیں</string>
+    <string name="settings_apps_search">ایپ تلاش دکھائیں</string>
+    <string name="settings_apps_search_summary">ایپ فہرست کے اوپر تلاش کا خانہ دکھائیں</string>
     <string name="home_apps_allowed">اجازت یافتہ</string>
     <string name="home_apps_allowed_until">%1$s تک اجازت یافتہ</string>
     <string name="home_apps_wants_access">رسائی چاہتی ہے</string>

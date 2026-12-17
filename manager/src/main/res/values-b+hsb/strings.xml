@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Dowolene najprjedy</string>
     <string name="home_apps_stopped">Startujće Tsuyu, zo byšće přistup změnił</string>
     <string name="settings_apps_while_stopped">Lisćinu nałožkow pokazać, hdyž je zastajeny</string>
+    <string name="settings_apps_search">Pytanje aplikacijow pokazać</string>
+    <string name="settings_apps_search_summary">Pytanske polo nad lisćinu aplikacijow pokazać</string>
     <string name="home_apps_allowed">Dowolene</string>
     <string name="home_apps_allowed_until">Dowolene hač do %1$s</string>
     <string name="home_apps_wants_access">Žada přistup</string>

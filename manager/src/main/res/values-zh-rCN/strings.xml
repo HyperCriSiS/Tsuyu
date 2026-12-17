@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">已允许优先</string>
     <string name="home_apps_stopped">启动 Tsuyu 以更改访问权限</string>
     <string name="settings_apps_while_stopped">停止时显示应用列表</string>
+    <string name="settings_apps_search">显示应用搜索</string>
+    <string name="settings_apps_search_summary">在应用列表上方显示搜索框</string>
     <string name="home_apps_allowed">已允许</string>
     <string name="home_apps_allowed_until">已允许至 %1$s</string>
     <string name="home_apps_wants_access">请求访问</string>

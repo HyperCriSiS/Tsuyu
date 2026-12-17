@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Toegestane eerst</string>
     <string name="home_apps_stopped">Start Tsuyu om toegang te wijzigen</string>
     <string name="settings_apps_while_stopped">Applijst tonen terwijl gestopt</string>
+    <string name="settings_apps_search">App-zoeken tonen</string>
+    <string name="settings_apps_search_summary">Een zoekveld boven de app-lijst tonen</string>
     <string name="home_apps_allowed">Toegestaan</string>
     <string name="home_apps_allowed_until">Toegestaan tot %1$s</string>
     <string name="home_apps_wants_access">Wil toegang</string>

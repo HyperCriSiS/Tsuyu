@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Diizinkan lebih dulu</string>
     <string name="home_apps_stopped">Mulai Tsuyu untuk mengubah akses</string>
     <string name="settings_apps_while_stopped">Tampilkan daftar aplikasi saat berhenti</string>
+    <string name="settings_apps_search">Tampilkan pencarian aplikasi</string>
+    <string name="settings_apps_search_summary">Tampilkan kolom pencarian di atas daftar aplikasi</string>
     <string name="home_apps_allowed">Diizinkan</string>
     <string name="home_apps_allowed_until">Diizinkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>

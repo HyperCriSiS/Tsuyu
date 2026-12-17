@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Wid yettwasirgen d imezwura</string>
     <string name="home_apps_stopped">Senker Tsuyu i ubeddel n unekcum</string>
     <string name="settings_apps_while_stopped">Sken tabdart n yisnasen mi yeḥbes</string>
+    <string name="settings_apps_search">Sken anadi n yisnasen</string>
+    <string name="settings_apps_search_summary">Sken urti n unadi nnig tebdart n yisnasen</string>
     <string name="home_apps_allowed">Yettwasireg</string>
     <string name="home_apps_allowed_until">Yettwasireg alamma d %1$s</string>
     <string name="home_apps_wants_access">Yebɣa anekcum</string>

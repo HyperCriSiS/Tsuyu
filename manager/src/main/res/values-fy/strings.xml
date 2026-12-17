@@ -379,6 +379,8 @@
     <string name="apps_sort_allowed_first">Tastiene earst</string>
     <string name="home_apps_stopped">Start Tsuyu om tagong te wizigjen</string>
     <string name="settings_apps_while_stopped">Applist toane wylst stoppe</string>
+    <string name="settings_apps_search">Appsykjen toane</string>
+    <string name="settings_apps_search_summary">In sykfjild boppe de applist toane</string>
     <string name="home_apps_allowed">Tastien</string>
     <string name="home_apps_allowed_until">Tastien oant %1$s</string>
     <string name="home_apps_wants_access">Wol tagong</string>
