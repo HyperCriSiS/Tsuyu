@@ -131,13 +131,14 @@ class EventStreams {
         }
     }
 
-    void dispatch(int stream, Bundle event) {
+    /** @param uid the UID the event is about, negative if it has none. Only listeners of its user get the event. */
+    void dispatch(int stream, int uid, Bundle event) {
         List<Listener> current;
         synchronized (this) {
             current = new ArrayList<>(listeners);
         }
         for (Listener l : current) {
-            if (l.stream != stream) {
+            if (l.stream != stream || (uid >= 0 && UserHandleCompat.getUserId(uid) != UserHandleCompat.getUserId(l.uid))) {
                 continue;
             }
             try {
@@ -176,7 +177,8 @@ class EventStreams {
                         for (String key : result.keySet()) {
                             Object value = result.get(key);
                             if (value instanceof Intent) {
-                                dispatch(EVENT_PACKAGES, packageEvent((Intent) value));
+                                Bundle event = packageEvent((Intent) value);
+                                dispatch(EVENT_PACKAGES, event.getInt(TsuyuConstants.EVENT_UID), event);
                             }
                         }
                     }
@@ -189,11 +191,12 @@ class EventStreams {
                     void onCall(Parcel data) throws Exception {
                         // Later versions send more, which is not needed.
                         int code = data.readInt();
+                        int uid = data.readInt();
                         Bundle event = new Bundle();
                         event.putString(TsuyuConstants.EVENT_OP, AppOpsShim.name(code));
-                        event.putInt(TsuyuConstants.EVENT_UID, data.readInt());
+                        event.putInt(TsuyuConstants.EVENT_UID, uid);
                         event.putString(TsuyuConstants.EVENT_PACKAGE, data.readString());
-                        dispatch(EVENT_APP_OPS, event);
+                        dispatch(EVENT_APP_OPS, uid, event);
                     }
                 });
                 // There is no way to watch all ops at once. Once one is watched there is no trying again,
