@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.database.ContentObserver
+import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.Uri
@@ -17,6 +18,7 @@ import android.os.Build
 import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.asFlow
 import androidx.work.*
@@ -35,6 +37,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import moe.shizuku.manager.AppConstants
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.AdbMdns
@@ -42,6 +45,7 @@ import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.WorkerState
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.updateNotification
+import moe.shizuku.manager.receiver.WifiAvailableReceiver
 import moe.shizuku.manager.settings.BugReportDialogActivity
 import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.utils.ActivityLog
@@ -63,8 +67,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         }
         val state = if (unreadable) WorkerState.AWAITING_WIFI_NAME else WorkerState.AWAITING_TRUSTED_WIFI
         updateNotification(applicationContext, state, prepareOnly)
-        // Once the old server is gone, a server of any start will do.
-        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force && Shizuku.pingBinder())
+        // Once the old server is gone, a server of any start will do. No new Wi-Fi watch: on a Wi-Fi that is
+        // not the default network it would fire at once and run this check in a loop.
+        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force && Shizuku.pingBinder(), watchWifi = false)
         return Result.success()
     }
 
@@ -335,9 +340,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     companion object {
         // A delayed request waits behind the running one instead of canceling it.
         // force: restart a running server. Without it the worker leaves a server alone that came up meanwhile.
+        // watchWifi: without Wi-Fi, ask the system to call WifiAvailableReceiver once it is there.
         fun enqueue(
             context: Context, delayMinutes: Long = 0, prepareOnly: Boolean = false, force: Boolean = false,
-            startId: String = ActivityLog.startId,
+            startId: String = ActivityLog.startId, watchWifi: Boolean = true,
         ) {
             val cb = Constraints.Builder()
             // Also for a restart after an update: with no TCP port open, the search over Wi-Fi has to wait for it.
@@ -350,9 +356,16 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     .build()
                 cb.setRequiredNetworkRequest(wifi, NetworkType.UNMETERED)
                 // Only a start on boot is recorded, see BootLog.accepts.
-                if (!TrustedWifi.isOnWifi(context) && BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
+                val onWifi = TrustedWifi.isOnWifi(context)
+                if (!onWifi && BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
                     BootLog.add(BootLog.Event.WAITING_WIFI)
                 }
+                // The constraint alone can leave the start in its backoff or delay once Wi-Fi is back.
+                // The system keeps this watch even when the process dies.
+                if (!onWifi && watchWifi) runCatching {
+                    context.getSystemService(ConnectivityManager::class.java)
+                        .registerNetworkCallback(wifi, WifiAvailableReceiver.pendingIntent(context, prepareOnly, force, startId))
+                }.onFailure { Log.w(AppConstants.TAG, "Cannot watch for Wi-Fi", it) }
             }
             val constraints = cb.build()
 
@@ -386,6 +399,11 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         internal fun turnsOffAfterSearch(found: Boolean, wasOn: Boolean): Boolean = !found && !wasOn
 
         internal fun isNewServer(before: Any?, now: Any?): Boolean = now != null && now !== before
+
+        /** Wi-Fi is back: run a waiting start now, but never over a running attempt or a server that needs no restart. */
+        internal fun shouldRestart(states: List<WorkInfo.State>, serverRunning: Boolean, force: Boolean): Boolean =
+            (force || !serverRunning) && WorkInfo.State.RUNNING !in states &&
+                states.any { it == WorkInfo.State.ENQUEUED || it == WorkInfo.State.BLOCKED }
 
         private const val KEY_PREPARE_ONLY = "prepare_only"
         private const val KEY_FORCE = "force"

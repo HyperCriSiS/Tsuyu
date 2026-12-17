@@ -1,5 +1,9 @@
 package moe.shizuku.manager.worker
 
+import androidx.work.WorkInfo.State.BLOCKED
+import androidx.work.WorkInfo.State.ENQUEUED
+import androidx.work.WorkInfo.State.RUNNING
+import androidx.work.WorkInfo.State.SUCCEEDED
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -37,5 +41,26 @@ class AdbStartWorkerTest {
     fun anotherServerProvesTheStart() {
         assertTrue(AdbStartWorker.isNewServer(old, Any()))
         assertTrue(AdbStartWorker.isNewServer(null, Any()))
+    }
+
+    @Test
+    fun wifiRunsAWaitingStartNow() {
+        assertTrue(AdbStartWorker.shouldRestart(listOf(ENQUEUED), serverRunning = false, force = false))
+        assertTrue(AdbStartWorker.shouldRestart(listOf(SUCCEEDED, BLOCKED), serverRunning = false, force = false))
+    }
+
+    @Test
+    fun wifiLeavesARunningAttemptAlone() = assertFalse(AdbStartWorker.shouldRestart(listOf(RUNNING, BLOCKED), serverRunning = false, force = false))
+
+    @Test
+    fun wifiStartsNothingWithoutAWaitingStart() {
+        assertFalse(AdbStartWorker.shouldRestart(emptyList(), serverRunning = false, force = false))
+        assertFalse(AdbStartWorker.shouldRestart(listOf(SUCCEEDED), serverRunning = false, force = false))
+    }
+
+    @Test
+    fun onlyAForcedStartReplacesARunningServer() {
+        assertFalse(AdbStartWorker.shouldRestart(listOf(ENQUEUED), serverRunning = true, force = false))
+        assertTrue(AdbStartWorker.shouldRestart(listOf(ENQUEUED), serverRunning = true, force = true))
     }
 }

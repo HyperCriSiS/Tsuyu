@@ -316,6 +316,9 @@
         <receiver android:name=".receiver.NotifAttemptReceiver" />
         <receiver android:name=".receiver.NotifCancelReceiver" />
         <receiver android:name=".receiver.NotifRestoreReceiver" />
+        <receiver
+            android:name=".receiver.WifiAvailableReceiver"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
