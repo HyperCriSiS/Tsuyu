@@ -1,0 +1,1 @@
+Apps nutzen System-APIs per ADB oder Root, mit genauer Zugriffskontrolle

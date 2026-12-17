@@ -1,0 +1,5 @@
+- Limit per app what an allowed app may use.
+- Timed grants survive a server restart; new 5 minute and custom durations.
+- Allowed apps can ask what the server supports and get notified about package and app op changes.
+- Optional loopback start and a diagnostics screen in settings.
+- Fixes for pairing, developer options guidance and recovery after a TCP update.

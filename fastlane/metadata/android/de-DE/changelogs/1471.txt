@@ -1,0 +1,5 @@
+- Pro App festlegen, was eine erlaubte App nutzen darf.
+- Zeitlich begrenzte Freigaben überstehen einen Neustart des Servers, neu sind 5 Minuten und eigene Zeiträume.
+- Erlaubte Apps können abfragen, was der Server unterstützt, und erfahren von Änderungen an Paketen und App-Ops.
+- Optionaler Loopback-Start und ein Diagnosebildschirm in den Einstellungen.
+- Korrekturen beim Koppeln, bei den Hinweisen zu den Entwickleroptionen und bei der Wiederherstellung nach einem TCP-Update.
