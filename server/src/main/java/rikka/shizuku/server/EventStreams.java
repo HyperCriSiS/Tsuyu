@@ -150,14 +150,22 @@ class EventStreams {
         }
     }
 
-    /** @param uid the UID the event is about, negative if it has none. Only listeners of its user get the event. */
-    void dispatch(int stream, int uid, Bundle event) {
+    /**
+     * The user an event belongs to: that of the UID it is about, else the one the system sent it for.
+     * Negative if neither is known.
+     */
+    static int userOf(int uid, int userHandle) {
+        return uid >= 0 ? UserHandleCompat.getUserId(uid) : userHandle;
+    }
+
+    /** @param userId the user the event belongs to. Only its listeners get the event, none if it is negative. */
+    void dispatch(int stream, int userId, Bundle event) {
         List<Listener> current;
         synchronized (this) {
             current = new ArrayList<>(listeners);
         }
         for (Listener l : current) {
-            if (l.stream != stream || (uid >= 0 && UserHandleCompat.getUserId(uid) != UserHandleCompat.getUserId(l.uid))) {
+            if (l.stream != stream || userId != UserHandleCompat.getUserId(l.uid)) {
                 continue;
             }
             try {
@@ -208,8 +216,10 @@ class EventStreams {
                         for (String key : result.keySet()) {
                             Object value = result.get(key);
                             if (value instanceof Intent) {
-                                Bundle event = packageEvent((Intent) value);
-                                dispatch(EVENT_PACKAGES, event.getInt(TsuyuConstants.EVENT_UID), event);
+                                Intent intent = (Intent) value;
+                                // An event for several packages names no UID. Intent.EXTRA_USER_HANDLE is hidden.
+                                dispatch(EVENT_PACKAGES, userOf(intent.getIntExtra(Intent.EXTRA_UID, -1),
+                                        intent.getIntExtra("android.intent.extra.user_handle", -1)), packageEvent(intent));
                             }
                         }
                     }
@@ -229,7 +239,7 @@ class EventStreams {
                         event.putString(TsuyuConstants.EVENT_OP, AppOpsShim.name(code));
                         event.putInt(TsuyuConstants.EVENT_UID, uid);
                         event.putString(TsuyuConstants.EVENT_PACKAGE, data.readString());
-                        dispatch(EVENT_APP_OPS, uid, event);
+                        dispatch(EVENT_APP_OPS, userOf(uid, -1), event);
                     }
                 });
                 // There is no way to watch all ops at once. Once one is watched there is no trying again,

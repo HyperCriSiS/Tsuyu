@@ -91,8 +91,8 @@ public class EventStreamsTest {
         // Adding a listener again changes nothing.
         assertEquals(RESULT_OK, streams.add(EVENT_PACKAGES, 10001, a));
         assertEquals(2, watches);
-        streams.dispatch(EVENT_PACKAGES, -1, null);
-        streams.dispatch(EVENT_APP_OPS, -1, null);
+        streams.dispatch(EVENT_PACKAGES, 0, null);
+        streams.dispatch(EVENT_APP_OPS, 0, null);
         assertEquals(1, a.events.size());
         assertEquals(2, b.events.size());
     }
@@ -125,7 +125,7 @@ public class EventStreamsTest {
         streams.remove(EVENT_PACKAGES, removed.asBinder());
         // Another stream of the same listener is not meant.
         streams.remove(EVENT_APP_OPS, stays.asBinder());
-        streams.dispatch(EVENT_PACKAGES, -1, null);
+        streams.dispatch(EVENT_PACKAGES, 0, null);
         assertEquals(0, dies.events.size() + revoked.events.size() + removed.events.size());
         assertEquals(1, stays.events.size());
         assertEquals(0, revoked.deathRecipients.size() + removed.deathRecipients.size());
@@ -143,9 +143,9 @@ public class EventStreamsTest {
         streams.add(EVENT_PACKAGES, 10003, stays);
         // The grant ended and the server has not taken it back yet.
         noGrant.add(10002);
-        streams.dispatch(EVENT_PACKAGES, -1, null);
+        streams.dispatch(EVENT_PACKAGES, 0, null);
         noGrant.clear();
-        streams.dispatch(EVENT_PACKAGES, -1, null);
+        streams.dispatch(EVENT_PACKAGES, 0, null);
         assertEquals(0, late.events.size() + expired.events.size());
         assertEquals(0, late.deathRecipients.size() + expired.deathRecipients.size());
         assertEquals(2, stays.events.size());
@@ -157,15 +157,20 @@ public class EventStreamsTest {
         Client profile = new Client();
         streams.add(EVENT_PACKAGES, 10001, owner);
         streams.add(EVENT_PACKAGES, 1010001, profile);
-        streams.dispatch(EVENT_PACKAGES, 10123, null);
+        streams.dispatch(EVENT_PACKAGES, EventStreams.userOf(10123, -1), null);
         assertEquals(1, owner.events.size());
         assertEquals(0, profile.events.size());
-        streams.dispatch(EVENT_PACKAGES, 1010123, null);
+        // The UID counts, whatever user the system names next to it.
+        streams.dispatch(EVENT_PACKAGES, EventStreams.userOf(1010123, 0), null);
         assertEquals(1, owner.events.size());
         assertEquals(1, profile.events.size());
-        // An event that is about no app.
-        streams.dispatch(EVENT_PACKAGES, -1, null);
-        assertEquals(4, owner.events.size() + profile.events.size());
+        // An event for several packages has no UID, only the user it was sent for.
+        streams.dispatch(EVENT_PACKAGES, EventStreams.userOf(-1, 10), null);
+        assertEquals(1, owner.events.size());
+        assertEquals(2, profile.events.size());
+        // An event of an unknown user goes to nobody.
+        streams.dispatch(EVENT_PACKAGES, EventStreams.userOf(-1, -1), null);
+        assertEquals(3, owner.events.size() + profile.events.size());
     }
 
     @Test
@@ -200,9 +205,9 @@ public class EventStreamsTest {
         streams.add(EVENT_PACKAGES, 10001, slow);
         streams.add(EVENT_PACKAGES, 10002, other);
         slow.full = true;
-        streams.dispatch(EVENT_PACKAGES, -1, null);
+        streams.dispatch(EVENT_PACKAGES, 0, null);
         slow.full = false;
-        streams.dispatch(EVENT_PACKAGES, -1, null);
+        streams.dispatch(EVENT_PACKAGES, 0, null);
         assertEquals(0, slow.events.size());
         assertEquals(2, other.events.size());
     }
