@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"يتيح لتطبيق Tsuyu إعادة التشغيل بدون Wi-Fi. (يجب أن يكون Tsuyu قد عمل مرة واحدة منذ بدء تشغيل الجهاز.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"يتم إغلاق منفذ TCP فورًا. يتطلب تفعيل وضع TCP مرة أخرى اتصالًا بشبكة Wi-Fi. هل تريد المتابعة؟"</string>
     <string name="settings_tcp_mode_closing_port">جارٍ إغلاق منفذ TCP…</string>
+    <string name="settings_loopback_start">بدء التشغيل عبر loopback</string>
+    <string name="settings_loopback_start_summary">يبدأ التشغيل عبر منفذ TCP المفتوح على هذا الجهاز، بدون Wi-Fi وبدون تغيير تصحيح أخطاء USB. يجب أن يكون وضع TCP قد فُتح مرة واحدة منذ بدء تشغيل الجهاز. وإلا يبدأ Tsuyu بالطريقة المعتادة</string>
+    <string name="loopback_start_port_closed">منفذ TCP مغلق، لذلك لا يمكن بدء التشغيل عبر loopback. يجب فتح وضع TCP مرة واحدة بعد بدء تشغيل الجهاز. سيبدأ Tsuyu بالطريقة المعتادة بدلًا من ذلك.</string>
     <string name="settings_restart_dialog_title">إعادة التشغيل مطلوبة</string>
     <string name="settings_restart_dialog_message">يحتاج Tsuyu إلى إعادة التشغيل لتطبيق هذا الإعداد.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>يلزم الاتصال بشبكة Wi-Fi. يستمر Tsuyu في العمل ويعيد التشغيل في الخلفية بمجرد الاتصال بشبكة Wi-Fi.</b>]]></string>

@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Låter Tsuyu startas om utan Wi-Fi. (Tsuyu måste ha körts en gång sedan enheten startades.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten stängs direkt. För att aktivera TCP-läget igen behövs Wi-Fi. Vill du fortsätta?"</string>
     <string name="settings_tcp_mode_closing_port">Stänger TCP-port …</string>
+    <string name="settings_loopback_start">Start via loopback</string>
+    <string name="settings_loopback_start_summary">Startar via den öppna TCP-porten på den här enheten, utan Wi-Fi och utan att ändra USB-felsökning. TCP-läget måste ha öppnats en gång sedan enheten startades. Annars startar Tsuyu på vanligt sätt</string>
+    <string name="loopback_start_port_closed">TCP-porten är stängd, så start via loopback är inte möjlig. TCP-läget måste öppnas en gång efter att enheten har startats. Tsuyu startar på vanligt sätt i stället.</string>
     <string name="settings_restart_dialog_title">Omstart krävs</string>
     <string name="settings_restart_dialog_message">Tsuyu måste startas om för att den här inställningen ska börja gälla.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi krävs. Tsuyu fortsätter köra och startas om i bakgrunden så fort Wi-Fi är anslutet.</b>]]></string>

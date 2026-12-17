@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Nuya\' b\'ey chi Tsuyu nikirisäx chik majun Wi-Fi. (Tsuyu k\'o chi xchakun jun mul chi rij xkirisäx ri samajib\'äl.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Ri puerto TCP nitz\'apïx chanin. Richin nayaka\' chik ri modo TCP nrajo\' Wi-Fi. ¿Nachäp chik?"</string>
     <string name="settings_tcp_mode_closing_port">Nitz\'apïx ri puerto TCP…</string>
+    <string name="settings_loopback_start">Tikirisäx pa loopback</string>
+    <string name="settings_loopback_start_summary">Nikirisäx pa ri puerto TCP jaqäl pa re samajib\'äl re\', majun Wi-Fi chuqa\' man nujäl ta ri depuración por USB. Ri modo TCP k\'o chi xjaq jun mul chi rij xkirisäx ri samajib\'äl. We man ke ri\', Tsuyu nikirisäx achi\'el jantape\'</string>
+    <string name="loopback_start_port_closed">Ri puerto TCP tz\'apäl, ruma ri\' man tikirel ta nikirisäx pa loopback. Ri modo TCP k\'o chi nijaq jun mul chi rij nikirisäx ri samajib\'äl. Tsuyu nikirisäx achi\'el jantape\'.</string>
     <string name="settings_restart_dialog_title">Nrajo\' k\'ak\'a\' kirisaj</string>
     <string name="settings_restart_dialog_message">Tsuyu nrajo\' nikirisäx chik richin nuwokisaj re konfiguración re\'.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Nrajo\' Wi-Fi. Tsuyu nichakun chik y nikirisäx chik pa ri k\'o chi rij toq k\'o Wi-Fi.</b>]]></string>

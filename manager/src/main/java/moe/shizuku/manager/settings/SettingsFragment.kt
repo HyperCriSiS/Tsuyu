@@ -307,6 +307,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         findPreference<Preference>(KEY_ANNOUNCE_STATE)!!.summary =
             context.getString(R.string.settings_announce_state_summary, ShizukuStateMachine.ACTION_STATE_CHANGED)
 
+        // Like TCP mode itself, which it builds on.
+        findPreference<Preference>(KEY_LOOPBACK_START)!!.isVisible = EnvironmentUtils.isTlsSupported()
+
         // Opening the TCP port at boot only makes sense where TCP mode can be chosen and is on.
         bootModePreference = findPreference(KEY_BOOT_MODE)!!
         bootModePreference.isVisible = EnvironmentUtils.isTlsSupported() && tcpModePreference.isChecked

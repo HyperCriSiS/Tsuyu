@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Tsuyu tətbiqinin Wi-Fi olmadan yenidən başlamasına imkan verir. (Cihaz açıldıqdan sonra Tsuyu ən azı bir dəfə işləmiş olmalıdır.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu dərhal bağlanır. TCP rejimini yenidən aktiv etmək üçün Wi-Fi lazımdır. Davam edilsin?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portu bağlanır…</string>
+    <string name="settings_loopback_start">Loopback ilə başlatma</string>
+    <string name="settings_loopback_start_summary">Bu cihazdakı açıq TCP portu üzərindən, Wi-Fi olmadan və USB sazlamasını dəyişmədən başlayır. Cihaz açıldıqdan sonra TCP rejimi bir dəfə açılmış olmalıdır. Əks halda Tsuyu adi qaydada başlayır</string>
+    <string name="loopback_start_port_closed">TCP portu bağlıdır, ona görə loopback ilə başlatma mümkün deyil. Cihaz açıldıqdan sonra TCP rejimi bir dəfə açılmalıdır. Əvəzində Tsuyu adi qaydada başlayır.</string>
     <string name="settings_restart_dialog_title">Yenidən başlatma tələb olunur</string>
     <string name="settings_restart_dialog_message">Bu ayarı tətbiq etmək üçün Tsuyu yenidən başlamalıdır.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi tələb olunur. Tsuyu işləməyə davam edir və Wi-Fi qoşulan kimi arxa planda yenidən başlayır.</b>]]></string>

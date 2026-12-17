@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Memungkinkan Tsuyu dimulai ulang tanpa Wi-Fi. (Tsuyu harus sudah berjalan sekali sejak perangkat dihidupkan.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP langsung ditutup. Mengaktifkan mode TCP lagi memerlukan Wi-Fi. Lanjutkan?"</string>
     <string name="settings_tcp_mode_closing_port">Menutup port TCP…</string>
+    <string name="settings_loopback_start">Mulai melalui loopback</string>
+    <string name="settings_loopback_start_summary">Dimulai melalui port TCP yang terbuka di perangkat ini, tanpa Wi-Fi dan tanpa mengubah proses debug USB. Mode TCP harus sudah dibuka sekali sejak perangkat dihidupkan. Jika tidak, Tsuyu dimulai dengan cara biasa</string>
+    <string name="loopback_start_port_closed">Port TCP tertutup, sehingga tidak dapat memulai melalui loopback. Mode TCP harus dibuka sekali setelah perangkat dihidupkan. Tsuyu dimulai dengan cara biasa.</string>
     <string name="settings_restart_dialog_title">Perlu mulai ulang</string>
     <string name="settings_restart_dialog_message">Tsuyu perlu dimulai ulang untuk menerapkan setelan ini.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi diperlukan. Tsuyu tetap berjalan dan dimulai ulang di latar belakang setelah Wi-Fi terhubung.</b>]]></string>

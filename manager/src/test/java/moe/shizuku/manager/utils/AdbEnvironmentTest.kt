@@ -91,6 +91,32 @@ class AdbEnvironmentTest {
     }
 
     @Test
+    fun aLoopbackStartUsesTheOpenPortWithoutWifi() {
+        val loopback = env.withoutWifi().copy(usbDebugging = false, tcpProperty = -1, loopback = true)
+        assertEquals(Step.TCP, loopback.startStep())
+        assertFalse(loopback.wifiRequired)
+    }
+
+    @Test
+    fun aLoopbackStartWithAClosedPortChangesNothing() {
+        val closed = env.copy(usbDebugging = false, wirelessDebugging = false, listeningPort = null, loopback = true)
+        // Not even USB debugging is switched on, also for a stale port and outside a trusted network.
+        assertEquals(Step.LOOPBACK_CLOSED, closed.startStep())
+        assertEquals(Step.LOOPBACK_CLOSED, closed.copy(tcpProperty = -1, trustedWifi = false).startStep())
+        // The normal start that takes over.
+        assertEquals(Step.ENABLE_ADB, closed.copy(loopback = false).startStep())
+    }
+
+    @Test
+    fun aLoopbackStartKeepsTheWirelessDebuggingThatCarriesAdbd() {
+        val loopback = env.copy(usbDebugging = false, loopback = true)
+        assertFalse(loopback.turnsWirelessOff(keep = false))
+        // With USB debugging on nothing depends on it, and a network that is not trusted always wins.
+        assertTrue(loopback.copy(usbDebugging = true).turnsWirelessOff(keep = false))
+        assertTrue(loopback.copy(trustedWifi = false).turnsWirelessOff(keep = false))
+    }
+
+    @Test
     fun wirelessDebuggingStaysOnOnlyWhereItIsKeptAndTrusted() {
         assertFalse(env.turnsWirelessOff(keep = true))
         assertTrue(env.turnsWirelessOff(keep = false))

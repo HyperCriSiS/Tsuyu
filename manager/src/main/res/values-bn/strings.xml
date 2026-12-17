@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Wi-Fi ছাড়াই Tsuyu আবার চালু হতে দেয়। (ডিভাইস চালু হওয়ার পর Tsuyu অন্তত একবার চলে থাকতে হবে।)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP পোর্ট সঙ্গে সঙ্গে বন্ধ হয়ে যাবে। TCP মোড আবার চালু করতে Wi-Fi লাগবে। চালিয়ে যাবেন?"</string>
     <string name="settings_tcp_mode_closing_port">TCP পোর্ট বন্ধ করা হচ্ছে…</string>
+    <string name="settings_loopback_start">লুপব্যাক দিয়ে চালু</string>
+    <string name="settings_loopback_start_summary">Wi-Fi ছাড়া এবং USB ডিবাগিং না বদলে এই ডিভাইসের খোলা TCP পোর্ট দিয়ে চালু হয়। ডিভাইস চালু হওয়ার পর TCP মোড অন্তত একবার খোলা হয়ে থাকতে হবে। নইলে Tsuyu স্বাভাবিক উপায়ে চালু হয়</string>
+    <string name="loopback_start_port_closed">TCP পোর্ট বন্ধ আছে, তাই লুপব্যাক দিয়ে চালু করা সম্ভব নয়। ডিভাইস চালু হওয়ার পর TCP মোড একবার খুলতে হবে। এর বদলে Tsuyu স্বাভাবিক উপায়ে চালু হচ্ছে।</string>
     <string name="settings_restart_dialog_title">আবার চালু করা প্রয়োজন</string>
     <string name="settings_restart_dialog_message">এই সেটিং কার্যকর করতে Tsuyu আবার চালু করতে হবে।</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi দরকার। Tsuyu চলতে থাকবে এবং Wi-Fi কানেক্ট হলে ব্যাকগ্রাউন্ডে আবার চালু হবে।</b>]]></string>

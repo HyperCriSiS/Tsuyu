@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"讓 Tsuyu 不需要 Wi-Fi 也能重新啟動。（裝置啟動後，Tsuyu 必須至少執行過一次。）"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 通訊埠會立即關閉。再次開啟 TCP 模式需要 Wi-Fi。要繼續嗎？"</string>
     <string name="settings_tcp_mode_closing_port">正在關閉 TCP 通訊埠…</string>
+    <string name="settings_loopback_start">透過 loopback 啟動</string>
+    <string name="settings_loopback_start_summary">透過這部裝置上已開啟的 TCP 通訊埠啟動，不需要 Wi-Fi，也不會變更 USB 偵錯。裝置啟動後，TCP 模式必須至少開啟過一次。否則 Tsuyu 會以一般方式啟動</string>
+    <string name="loopback_start_port_closed">TCP 通訊埠已關閉，因此無法透過 loopback 啟動。裝置啟動後需要開啟一次 TCP 模式。Tsuyu 會改以一般方式啟動。</string>
     <string name="settings_restart_dialog_title">需要重新啟動</string>
     <string name="settings_restart_dialog_message">Tsuyu 需要重新啟動才能套用這項設定。</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 Wi-Fi。Tsuyu 會繼續執行，並在連上 Wi-Fi 後於背景重新啟動。</b>]]></string>

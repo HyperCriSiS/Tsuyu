@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Tsuyu omogoča vnovičen zagon brez Wi-Fi. (Tsuyu mora biti od zagona naprave vsaj enkrat delovati.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Vrata TCP se takoj zaprejo. Za ponoven vklop načina TCP je potreben Wi-Fi. Nadaljujem?"</string>
     <string name="settings_tcp_mode_closing_port">Zapiranje vrat TCP …</string>
+    <string name="settings_loopback_start">Zagon prek loopbacka</string>
+    <string name="settings_loopback_start_summary">Zažene se prek odprtih vrat TCP v tej napravi, brez Wi-Fi in brez spreminjanja odpravljanja napak prek USB. Način TCP mora biti od zagona naprave vsaj enkrat odprt. Sicer se Tsuyu zažene na običajen način</string>
+    <string name="loopback_start_port_closed">Vrata TCP so zaprta, zato zagon prek loopbacka ni mogoč. Način TCP je treba po zagonu naprave enkrat odpreti. Tsuyu se namesto tega zažene na običajen način.</string>
     <string name="settings_restart_dialog_title">Potreben je vnovičen zagon</string>
     <string name="settings_restart_dialog_message">Da se ta nastavitev uveljavi, se mora Tsuyu znova zagnati.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Potreben je Wi-Fi. Tsuyu še naprej deluje in se v ozadju znova zažene, ko se poveže z Wi-Fi.</b>]]></string>

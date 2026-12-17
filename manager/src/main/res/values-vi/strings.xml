@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Cho phép Tsuyu khởi động lại mà không cần Wi-Fi. (Tsuyu phải đã chạy ít nhất một lần kể từ khi thiết bị khởi động.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Cổng TCP sẽ đóng ngay. Muốn bật lại chế độ TCP thì cần có Wi-Fi. Tiếp tục?"</string>
     <string name="settings_tcp_mode_closing_port">Đang đóng cổng TCP…</string>
+    <string name="settings_loopback_start">Khởi động qua loopback</string>
+    <string name="settings_loopback_start_summary">Khởi động qua cổng TCP đang mở trên thiết bị này, không cần Wi-Fi và không thay đổi gỡ lỗi USB. Chế độ TCP phải đã được mở ít nhất một lần kể từ khi thiết bị khởi động. Nếu không, Tsuyu khởi động theo cách thông thường</string>
+    <string name="loopback_start_port_closed">Cổng TCP đang đóng nên không thể khởi động qua loopback. Cần mở chế độ TCP một lần sau khi thiết bị khởi động. Thay vào đó, Tsuyu khởi động theo cách thông thường.</string>
     <string name="settings_restart_dialog_title">Cần khởi động lại</string>
     <string name="settings_restart_dialog_message">Tsuyu cần khởi động lại để áp dụng cài đặt này.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Cần có Wi-Fi. Tsuyu vẫn tiếp tục chạy và sẽ khởi động lại ở chế độ nền khi có kết nối Wi-Fi.</b>]]></string>

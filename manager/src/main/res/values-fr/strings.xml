@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Permet à Tsuyu de redémarrer sans Wi-Fi. (Tsuyu doit avoir été exécuté une fois depuis le démarrage de l\'appareil.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Le port TCP se ferme immédiatement. Réactiver le mode TCP nécessite le Wi-Fi. Continuer ?"</string>
     <string name="settings_tcp_mode_closing_port">Fermeture du port TCP…</string>
+    <string name="settings_loopback_start">Démarrage par loopback</string>
+    <string name="settings_loopback_start_summary">Démarre par le port TCP ouvert sur cet appareil, sans Wi-Fi et sans modifier le débogage USB. Le mode TCP doit avoir été ouvert une fois depuis le démarrage de l\'appareil. Sinon, Tsuyu démarre de la manière habituelle</string>
+    <string name="loopback_start_port_closed">Le port TCP est fermé, le démarrage par loopback est donc impossible. Le mode TCP doit être ouvert une fois après le démarrage de l\'appareil. Tsuyu démarre de la manière habituelle à la place.</string>
     <string name="settings_restart_dialog_title">Redémarrage nécessaire</string>
     <string name="settings_restart_dialog_message">Tsuyu doit redémarrer pour appliquer ce paramètre.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Le Wi-Fi est nécessaire. Tsuyu continue de fonctionner et redémarre en arrière-plan dès que le Wi-Fi est connecté.</b>]]></string>

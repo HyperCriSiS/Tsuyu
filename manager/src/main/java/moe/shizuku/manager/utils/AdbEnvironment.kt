@@ -15,6 +15,7 @@ import moe.shizuku.manager.ShizukuSettings
  * @param listeningPort the port that accepted a connection, null when none did or none was tried
  * @param root          starts go over root, so nothing here matters to the server
  * @param trustedWifi   wireless debugging may be on in the current network
+ * @param loopback      the setting: start over the TCP port alone and change no setting for it
  */
 data class AdbEnvironment(
     val usbDebugging: Boolean,
@@ -25,9 +26,10 @@ data class AdbEnvironment(
     val listeningPort: Int?,
     val root: Boolean,
     val trustedWifi: Boolean,
+    val loopback: Boolean = false,
 ) {
 
-    enum class Step { TCP, ENABLE_ADB, WIRELESS, WAIT_TRUSTED_WIFI }
+    enum class Step { TCP, LOOPBACK_CLOSED, ENABLE_ADB, WIRELESS, WAIT_TRUSTED_WIFI }
 
     /** Android runs adbd while one of the two is on. A server started over adb dies with it. */
     val adbdAlive get() = usbDebugging || wirelessDebugging
@@ -43,8 +45,8 @@ data class AdbEnvironment(
 
     val tcpPortPending get() = tcpProperty > 0 && tcpProperty != tcpSetting
 
-    /** Without a TCP port only wireless debugging is left, and that needs Wi-Fi. */
-    val wifiRequired get() = tcpProperty <= 0 || !tcpMode
+    /** Without a TCP port only wireless debugging is left, and that needs Wi-Fi. A loopback start tries the chosen port first. */
+    val wifiRequired get() = !tcpMode || (tcpProperty <= 0 && !loopback)
 
     /**
      * What a start in the background does next. It changes no setting while wireless debugging must stay
@@ -52,6 +54,8 @@ data class AdbEnvironment(
      */
     fun startStep(adbEnsured: Boolean = false): Step = when {
         tcpPort != null -> Step.TCP
+        // Nothing was changed, so the normal start can take over.
+        loopback -> Step.LOOPBACK_CLOSED
         !(tcpMode && tcpProperty > 0) && !trustedWifi -> Step.WAIT_TRUSTED_WIFI
         // adbd may only need to be switched on. Never while it answers: the write restarts it on some ROMs.
         listeningPort == null && !adbEnsured -> Step.ENABLE_ADB
@@ -59,8 +63,11 @@ data class AdbEnvironment(
         else -> Step.WIRELESS
     }
 
-    /** After a start: wireless debugging goes off again unless it is to stay on and may be on here. */
-    fun turnsWirelessOff(keep: Boolean) = !keep || !trustedWifi
+    /**
+     * After a start: wireless debugging goes off again unless it is to stay on and may be on here. A
+     * loopback start leaves USB debugging off, and then wireless debugging is all that keeps adbd alive.
+     */
+    fun turnsWirelessOff(keep: Boolean) = !trustedWifi || (!keep && !(loopback && !usbDebugging))
 
     /**
      * Wireless debugging is limited to trusted networks from now on: outside of one it goes off right away,
@@ -73,23 +80,24 @@ data class AdbEnvironment(
     fun stopsAdbServer(after: AdbEnvironment) = !root && adbdAlive && !after.adbdAlive
 
     companion object {
-        /** The state right now. [listeningPort] comes from a probe, see [probe]. */
-        fun read(context: Context, listeningPort: Int? = null) = AdbEnvironment(
+        /** The state right now, without the listening port, see [probe]. [loopback] false: the normal start, whatever the setting. */
+        fun read(context: Context, loopback: Boolean = true) = AdbEnvironment(
             usbDebugging = SettingsHelper.isAdbEnabled(context),
             wirelessDebugging = Settings.Global.getInt(context.contentResolver, "adb_wifi_enabled", 0) == 1,
             tcpMode = ShizukuSettings.getTcpMode(),
             tcpSetting = ShizukuSettings.getTcpPort(),
             tcpProperty = EnvironmentUtils.getAdbTcpPort(),
-            listeningPort = listeningPort,
+            listeningPort = null,
             root = ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT,
             trustedWifi = TrustedWifi.mayEnable(context),
+            loopback = loopback && ShizukuSettings.getLoopbackStart(),
         )
 
         /** [read] with the port adbd really listens on. [anyPort]: the chosen port counts even when adbd does not report it. */
-        suspend fun probe(context: Context, anyPort: Boolean = false): AdbEnvironment {
-            val env = read(context)
+        suspend fun probe(context: Context, anyPort: Boolean = false, loopback: Boolean = true): AdbEnvironment {
+            val env = read(context, loopback)
             return env.copy(
-                listeningPort = if (anyPort && env.tcpMode) findListeningAdbTcpPort(env.tcpSetting)
+                listeningPort = if ((anyPort || env.loopback) && env.tcpMode) findListeningAdbTcpPort(env.tcpSetting)
                 else env.tcpProperty.takeIf { it > 0 && isPortListening(it) }
             )
         }

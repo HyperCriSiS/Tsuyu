@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"ให้ Tsuyu เริ่มใหม่ได้โดยไม่ต้องใช้ Wi-Fi (Tsuyu ต้องเคยทำงานอย่างน้อยหนึ่งครั้งนับตั้งแต่เปิดอุปกรณ์)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"พอร์ต TCP จะปิดทันที การเปิดโหมด TCP อีกครั้งต้องใช้ Wi-Fi ดำเนินการต่อไหม"</string>
     <string name="settings_tcp_mode_closing_port">กำลังปิดพอร์ต TCP…</string>
+    <string name="settings_loopback_start">เริ่มผ่านลูปแบ็ก</string>
+    <string name="settings_loopback_start_summary">เริ่มผ่านพอร์ต TCP ที่เปิดอยู่ในอุปกรณ์นี้โดยไม่ต้องใช้ Wi-Fi และไม่เปลี่ยนการแก้ไขข้อบกพร่องผ่าน USB ต้องเคยเปิดโหมด TCP อย่างน้อยหนึ่งครั้งนับตั้งแต่เปิดอุปกรณ์ ไม่เช่นนั้น Tsuyu จะเริ่มด้วยวิธีปกติ</string>
+    <string name="loopback_start_port_closed">พอร์ต TCP ปิดอยู่ จึงเริ่มผ่านลูปแบ็กไม่ได้ ต้องเปิดโหมด TCP หนึ่งครั้งหลังจากเปิดอุปกรณ์ Tsuyu จะเริ่มด้วยวิธีปกติแทน</string>
     <string name="settings_restart_dialog_title">ต้องเริ่มใหม่</string>
     <string name="settings_restart_dialog_message">Tsuyu ต้องเริ่มใหม่เพื่อใช้การตั้งค่านี้</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>ต้องใช้ Wi-Fi Tsuyu จะทำงานต่อไปและเริ่มใหม่เบื้องหลังเมื่อเชื่อมต่อ Wi-Fi แล้ว</b>]]></string>

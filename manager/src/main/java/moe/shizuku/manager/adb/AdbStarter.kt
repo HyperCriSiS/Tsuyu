@@ -61,7 +61,11 @@ object AdbStarter {
                     }
                 }
                 if (prepareOnly) return@withContext
-                ActivityLog.startPath = (if (port == tcpPort || port == EnvironmentUtils.getAdbTcpPort()) "tcp" else "wireless") + ":$port"
+                ActivityLog.startPath = when {
+                    port != tcpPort && port != EnvironmentUtils.getAdbTcpPort() -> "wireless"
+                    ShizukuSettings.getLoopbackStart() -> "loopback"
+                    else -> "tcp"
+                } + ":$port"
         
                 log?.invoke("Connecting on port $activePort...")
 

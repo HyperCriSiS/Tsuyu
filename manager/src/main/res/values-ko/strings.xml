@@ -150,6 +150,9 @@
     <string name="settings_tcp_mode_summary">"Wi-Fi 없이도 Tsuyu를 다시 시작할 수 있어요. (기기를 켠 뒤 Tsuyu를 한 번은 실행해야 해요.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 포트가 바로 닫혀요. TCP 모드를 다시 켜려면 Wi-Fi가 필요해요. 계속할까요?"</string>
     <string name="settings_tcp_mode_closing_port">TCP 포트를 닫는 중…</string>
+    <string name="settings_loopback_start">루프백으로 시작</string>
+    <string name="settings_loopback_start_summary">Wi-Fi 없이, USB 디버깅을 바꾸지 않고 이 기기에 열려 있는 TCP 포트로 시작해요. 기기를 켠 뒤 TCP 모드를 한 번은 열어야 해요. 그렇지 않으면 Tsuyu가 평소 방식으로 시작돼요</string>
+    <string name="loopback_start_port_closed">TCP 포트가 닫혀 있어 루프백으로 시작할 수 없어요. 기기를 켠 뒤 TCP 모드를 한 번 열어야 해요. 대신 Tsuyu를 평소 방식으로 시작해요.</string>
     <string name="settings_restart_dialog_title">다시 시작 필요</string>
     <string name="settings_restart_dialog_message">이 설정을 적용하려면 Tsuyu를 다시 시작해야 해요.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi가 필요해요. Tsuyu는 계속 실행되고, Wi-Fi에 연결되면 백그라운드에서 다시 시작돼요.</b>]]></string>
