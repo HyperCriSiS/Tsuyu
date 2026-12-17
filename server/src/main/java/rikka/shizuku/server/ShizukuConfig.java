@@ -33,6 +33,10 @@ public class ShizukuConfig {
     @SerializedName("timed")
     public List<TimedEntry> timed;
 
+    /** "Block new requests" of the manager, kept so that it holds from the start of the server on. False in older files. */
+    @SerializedName("blockRequests")
+    public boolean blockRequests;
+
     public static class TimedEntry {
 
         @SerializedName("uid")

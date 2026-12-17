@@ -67,4 +67,22 @@ public class ShizukuConfigTest {
         assertFalse(entry.addPackages(null));
         assertEquals(Arrays.asList("com.example.one", "com.example.two"), entry.packages);
     }
+
+    @Test
+    public void blockedRequestsAreStoredAndOffInOlderFiles() {
+        assertFalse(parse("{\"version\":3,\"packages\":[]}").blockRequests);
+        ShizukuConfig config = new ShizukuConfig(new java.util.ArrayList<>());
+        config.blockRequests = true;
+        assertTrue(parse(new Gson().toJson(config)).blockRequests);
+    }
+
+    /** The server must know the setting before the manager sends it, which is after the first clients got their binder. */
+    @Test
+    public void serverReadsTheStoredBlockBeforeItSendsItsBinder() throws Exception {
+        String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+                "src/main/java/rikka/shizuku/server/ShizukuService.java")), java.nio.charset.StandardCharsets.UTF_8);
+        int read = source.indexOf("if (configManager.getBlockRequests()) {");
+        assertTrue(read >= 0 && read < source.indexOf("sendBinderToClient();"));
+        assertTrue(source.contains("configManager.setBlockRequests((usageOptions & ServerConstants.USAGE_OPTION_BLOCK_REQUESTS) != 0);"));
+    }
 }

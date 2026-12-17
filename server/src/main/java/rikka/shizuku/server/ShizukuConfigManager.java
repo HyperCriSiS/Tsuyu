@@ -321,6 +321,17 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         }
     }
 
+    public synchronized boolean getBlockRequests() {
+        return config.blockRequests;
+    }
+
+    public synchronized void setBlockRequests(boolean block) {
+        if (config.blockRequests != block) {
+            config.blockRequests = block;
+            writeNow();
+        }
+    }
+
     private void writeNow() {
         HandlerKt.getWorkerHandler().removeCallbacks(mWriteRunner);
         HandlerKt.getWorkerHandler().post(mWriteRunner);

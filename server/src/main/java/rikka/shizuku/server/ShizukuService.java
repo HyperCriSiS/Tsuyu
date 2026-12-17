@@ -154,6 +154,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         configManager = getConfigManager();
         clientManager = getClientManager();
+        // The other options arrive with the manager. This one must hold before the first request does.
+        if (configManager.getBlockRequests()) {
+            usageOptions = ServerConstants.USAGE_OPTION_BLOCK_REQUESTS;
+        }
 
         ApkChangedObservers.start(ai.sourceDir, () -> {
             managerApkChangedAt = SystemClock.elapsedRealtime();
@@ -622,6 +626,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             if (UserHandleCompat.getUserId(callingUid) == 0) {
                 usageOptions = data.readInt();
                 revokeUnusedDays = data.readInt();
+                configManager.setBlockRequests((usageOptions & ServerConstants.USAGE_OPTION_BLOCK_REQUESTS) != 0);
                 usageLog.setNamesRecorded((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0);
                 HandlerKt.getWorkerHandler().post(usageIndicatorReset);
                 HandlerKt.getWorkerHandler().post(revokeUnusedCheck);
