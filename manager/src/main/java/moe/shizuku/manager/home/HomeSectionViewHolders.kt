@@ -49,7 +49,8 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
             }
     }
 
-    enum class Mark { DONE, TODO, WARN, NONE }
+    // INFO: the given icon in gold, NONE: in gray.
+    enum class Mark { DONE, TODO, WARN, INFO, NONE }
 
     protected fun setHeader(title: Int, summary: String? = null) {
         binding.title.setText(title)
@@ -287,7 +288,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
                 ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.START_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE, ActivityLog.Event.PAIRING_FAILED,
                 ActivityLog.Event.UPDATE_FAILED -> Mark.WARN
-                else -> Mark.NONE
+                else -> Mark.INFO
             }
             // The app may use another language than the system, so format with the app's locale.
             val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
