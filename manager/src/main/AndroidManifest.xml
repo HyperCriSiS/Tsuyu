@@ -271,7 +271,8 @@
             android:name=".receiver.BootCompleteReceiver"
             android:enabled="false"
             android:exported="true">
-            <intent-filter>
+            <!-- Android hands BOOT_COMPLETED to apps one after another; a high priority puts this one near the front. -->
+            <intent-filter android:priority="999">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
