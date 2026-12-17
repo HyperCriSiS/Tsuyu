@@ -509,6 +509,9 @@
     <string name="backup_failed">پشتیبان ذخیره نشد</string>
     <string name="backup_none">هیچ پشتیبان معتبری پیدا نشد</string>
     <string name="backup_restore_settings">تنظیمات این دستگاه جایگزین می‌شود.</string>
+    <string name="backup_restore_turned_on">روشن می‌شود:</string>
+    <string name="backup_restore_turned_off">خاموش می‌شود:</string>
+    <string name="backup_restore_changed">تغییر می‌کند:</string>
     <string name="backup_restore_apps">این برنامه‌ها دوباره دسترسی می‌گیرند:</string>
     <string name="backup_restore_skipped">رد شد، چون برنامه نصب نیست یا با امضای دیگری امضا شده است:</string>
     <string name="settings_block_requests">مسدود کردن درخواست‌های جدید</string>

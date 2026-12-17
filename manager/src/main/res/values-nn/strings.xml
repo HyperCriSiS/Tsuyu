@@ -509,6 +509,9 @@
     <string name="backup_failed">Tryggingskopien kunne ikkje lagrast</string>
     <string name="backup_none">Fann ingen gyldig tryggingskopi</string>
     <string name="backup_restore_settings">Innstillingane på denne eininga blir erstatta.</string>
+    <string name="backup_restore_turned_on">Vert slått på:</string>
+    <string name="backup_restore_turned_off">Vert slått av:</string>
+    <string name="backup_restore_changed">Vert endra:</string>
     <string name="backup_restore_apps">Desse appane får tilgang igjen:</string>
     <string name="backup_restore_skipped">Hoppa over, fordi appen ikkje er installert eller er signert annleis:</string>
     <string name="settings_block_requests">Blokker nye førespurnader</string>

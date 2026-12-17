@@ -509,6 +509,9 @@
     <string name="backup_failed">No s\'ha pogut desar la còpia de seguretat</string>
     <string name="backup_none">No s\'ha trobat cap còpia de seguretat vàlida</string>
     <string name="backup_restore_settings">La configuració d\'aquest dispositiu se substitueix.</string>
+    <string name="backup_restore_turned_on">S\'activarà:</string>
+    <string name="backup_restore_turned_off">Es desactivarà:</string>
+    <string name="backup_restore_changed">Es canviarà:</string>
     <string name="backup_restore_apps">Aquestes aplicacions tornen a tenir accés:</string>
     <string name="backup_restore_skipped">S\'ha omès perquè l\'aplicació no està instal·lada o està signada de manera diferent:</string>
     <string name="settings_block_requests">Bloqueja les sol·licituds noves</string>

@@ -509,6 +509,9 @@
     <string name="backup_failed">بیک اپ محفوظ نہیں ہو سکا</string>
     <string name="backup_none">کوئی درست بیک اپ نہیں ملا</string>
     <string name="backup_restore_settings">اس آلے کی ترتیبات بدل دی جائیں گی۔</string>
+    <string name="backup_restore_turned_on">آن ہو جائے گا:</string>
+    <string name="backup_restore_turned_off">آف ہو جائے گا:</string>
+    <string name="backup_restore_changed">تبدیل ہو جائے گا:</string>
     <string name="backup_restore_apps">ان ایپس کو دوبارہ رسائی ملے گی:</string>
     <string name="backup_restore_skipped">چھوڑ دیا گیا، کیونکہ ایپ انسٹال نہیں ہے یا مختلف طریقے سے دستخط شدہ ہے:</string>
     <string name="settings_block_requests">نئی درخواستیں بلاک کریں</string>

@@ -509,6 +509,9 @@
     <string name="backup_failed">Sikkerhedskopien kunne ikke gemmes</string>
     <string name="backup_none">Ingen gyldig sikkerhedskopi fundet</string>
     <string name="backup_restore_settings">Indstillingerne på denne enhed erstattes.</string>
+    <string name="backup_restore_turned_on">Slås til:</string>
+    <string name="backup_restore_turned_off">Slås fra:</string>
+    <string name="backup_restore_changed">Ændres:</string>
     <string name="backup_restore_apps">Disse apps får adgang igen:</string>
     <string name="backup_restore_skipped">Sprunget over, fordi appen ikke er installeret eller er signeret anderledes:</string>
     <string name="settings_block_requests">Bloker nye anmodninger</string>

@@ -511,6 +511,9 @@
     <string name="backup_failed">Nie udało się zapisać kopii zapasowej</string>
     <string name="backup_none">Nie znaleziono prawidłowej kopii zapasowej</string>
     <string name="backup_restore_settings">Ustawienia tego urządzenia zostaną zastąpione.</string>
+    <string name="backup_restore_turned_on">Zostanie włączone:</string>
+    <string name="backup_restore_turned_off">Zostanie wyłączone:</string>
+    <string name="backup_restore_changed">Zostanie zmienione:</string>
     <string name="backup_restore_apps">Te aplikacje ponownie otrzymają dostęp:</string>
     <string name="backup_restore_skipped">Pominięto, ponieważ aplikacja nie jest zainstalowana lub jest inaczej podpisana:</string>
     <string name="settings_block_requests">Blokuj nowe żądania</string>

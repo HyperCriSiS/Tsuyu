@@ -508,6 +508,9 @@
     <string name="backup_failed">Cadangan tidak dapat disimpan</string>
     <string name="backup_none">Tidak ada cadangan yang valid</string>
     <string name="backup_restore_settings">Setelan perangkat ini akan diganti.</string>
+    <string name="backup_restore_turned_on">Akan diaktifkan:</string>
+    <string name="backup_restore_turned_off">Akan dinonaktifkan:</string>
+    <string name="backup_restore_changed">Akan diubah:</string>
     <string name="backup_restore_apps">Aplikasi ini mendapat akses lagi:</string>
     <string name="backup_restore_skipped">Dilewati, karena aplikasi tidak terpasang atau ditandatangani secara berbeda:</string>
     <string name="settings_block_requests">Blokir permintaan baru</string>

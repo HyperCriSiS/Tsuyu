@@ -510,6 +510,9 @@
     <string name="backup_failed">לא ניתן היה לשמור את הגיבוי</string>
     <string name="backup_none">לא נמצא גיבוי תקין</string>
     <string name="backup_restore_settings">ההגדרות של המכשיר הזה יוחלפו.</string>
+    <string name="backup_restore_turned_on">יופעל:</string>
+    <string name="backup_restore_turned_off">יכובה:</string>
+    <string name="backup_restore_changed">ישתנה:</string>
     <string name="backup_restore_apps">האפליקציות האלה יקבלו שוב גישה:</string>
     <string name="backup_restore_skipped">דילוג, כי האפליקציה לא מותקנת או חתומה בצורה אחרת:</string>
     <string name="settings_block_requests">חסימת בקשות חדשות</string>

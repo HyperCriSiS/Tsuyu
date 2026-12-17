@@ -509,6 +509,9 @@
     <string name="backup_failed">బ్యాకప్‌ను సేవ్ చేయడం సాధ్యపడలేదు</string>
     <string name="backup_none">చెల్లుబాటు అయ్యే బ్యాకప్ కనుగొనబడలేదు</string>
     <string name="backup_restore_settings">ఈ పరికరం సెట్టింగ్‌లు భర్తీ చేయబడతాయి.</string>
+    <string name="backup_restore_turned_on">ఆన్ అవుతుంది:</string>
+    <string name="backup_restore_turned_off">ఆఫ్ అవుతుంది:</string>
+    <string name="backup_restore_changed">మారుతుంది:</string>
     <string name="backup_restore_apps">ఈ యాప్‌లకు మళ్లీ యాక్సెస్ లభిస్తుంది:</string>
     <string name="backup_restore_skipped">యాప్ ఇన్‌స్టాల్ కాలేదు లేదా వేరే విధంగా సంతకం చేయబడింది కాబట్టి దాటవేయబడింది:</string>
     <string name="settings_block_requests">కొత్త అభ్యర్థనలను బ్లాక్ చేయి</string>

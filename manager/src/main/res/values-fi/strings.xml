@@ -509,6 +509,9 @@
     <string name="backup_failed">Varmuuskopiota ei voitu tallentaa</string>
     <string name="backup_none">Kelvollista varmuuskopiota ei löytynyt</string>
     <string name="backup_restore_settings">Tämän laitteen asetukset korvataan.</string>
+    <string name="backup_restore_turned_on">Otetaan käyttöön:</string>
+    <string name="backup_restore_turned_off">Poistetaan käytöstä:</string>
+    <string name="backup_restore_changed">Muutetaan:</string>
     <string name="backup_restore_apps">Nämä sovellukset saavat käyttöoikeuden takaisin:</string>
     <string name="backup_restore_skipped">Ohitettu, koska sovellusta ei ole asennettu tai se on allekirjoitettu eri tavalla:</string>
     <string name="settings_block_requests">Estä uudet pyynnöt</string>

@@ -510,6 +510,9 @@
     <string name="backup_failed">Não foi possível guardar a cópia de segurança</string>
     <string name="backup_none">Nenhuma cópia de segurança válida encontrada</string>
     <string name="backup_restore_settings">As definições deste dispositivo são substituídas.</string>
+    <string name="backup_restore_turned_on">Será ativado:</string>
+    <string name="backup_restore_turned_off">Será desativado:</string>
+    <string name="backup_restore_changed">Será alterado:</string>
     <string name="backup_restore_apps">Estas aplicações voltam a ter acesso:</string>
     <string name="backup_restore_skipped">Ignorada, porque a aplicação não está instalada ou tem outra assinatura:</string>
     <string name="settings_block_requests">Bloquear novos pedidos</string>

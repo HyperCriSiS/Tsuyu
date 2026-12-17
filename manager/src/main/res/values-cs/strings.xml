@@ -511,6 +511,9 @@
     <string name="backup_failed">Zálohu se nepodařilo uložit</string>
     <string name="backup_none">Nebyla nalezena žádná platná záloha</string>
     <string name="backup_restore_settings">Nastavení tohoto zařízení bude nahrazeno.</string>
+    <string name="backup_restore_turned_on">Zapne se:</string>
+    <string name="backup_restore_turned_off">Vypne se:</string>
+    <string name="backup_restore_changed">Změní se:</string>
     <string name="backup_restore_apps">Tyto aplikace znovu získají přístup:</string>
     <string name="backup_restore_skipped">Přeskočeno, protože aplikace není nainstalována nebo je podepsána jinak:</string>
     <string name="settings_block_requests">Blokovat nové žádosti</string>

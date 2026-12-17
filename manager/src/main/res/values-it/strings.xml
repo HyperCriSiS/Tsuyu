@@ -510,6 +510,9 @@
     <string name="backup_failed">Impossibile salvare il backup</string>
     <string name="backup_none">Nessun backup valido trovato</string>
     <string name="backup_restore_settings">Le impostazioni di questo dispositivo vengono sostituite.</string>
+    <string name="backup_restore_turned_on">Verrà attivato:</string>
+    <string name="backup_restore_turned_off">Verrà disattivato:</string>
+    <string name="backup_restore_changed">Verrà modificato:</string>
     <string name="backup_restore_apps">Queste app ottengono di nuovo l\'accesso:</string>
     <string name="backup_restore_skipped">Ignorata, perché l\'app non è installata o è firmata in modo diverso:</string>
     <string name="settings_block_requests">Blocca le nuove richieste</string>

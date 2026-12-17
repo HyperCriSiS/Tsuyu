@@ -513,6 +513,9 @@
     <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية</string>
     <string name="backup_none">لم يُعثر على نسخة احتياطية صالحة</string>
     <string name="backup_restore_settings">سيتم استبدال إعدادات هذا الجهاز.</string>
+    <string name="backup_restore_turned_on">سيتم تشغيل:</string>
+    <string name="backup_restore_turned_off">سيتم إيقاف:</string>
+    <string name="backup_restore_changed">سيتم تغيير:</string>
     <string name="backup_restore_apps">ستحصل هذه التطبيقات على الوصول من جديد:</string>
     <string name="backup_restore_skipped">تم التخطي لأن التطبيق غير مثبّت أو موقّع بشكل مختلف:</string>
     <string name="settings_block_requests">حظر الطلبات الجديدة</string>

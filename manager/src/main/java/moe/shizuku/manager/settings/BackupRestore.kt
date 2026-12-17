@@ -49,6 +49,18 @@ fun showRestore(activity: FragmentActivity) {
     }
 }
 
+private val SECURITY_TITLES = mapOf(
+    "confirm_grants" to R.string.settings_confirm_grants,
+    "block_requests" to R.string.settings_block_requests,
+    "access_log" to R.string.settings_access_log,
+    "revoke_unused" to R.string.settings_revoke_unused,
+    "trusted_wifi_only" to R.string.settings_trusted_wifi,
+    "trusted_networks" to R.string.settings_trusted_networks,
+    "tcp_mode" to R.string.settings_tcp_mode,
+    "keep_wireless_debugging" to R.string.settings_keep_wireless_debugging,
+    "auto_disable_usb_debugging" to R.string.settings_auto_disable_usb_debugging,
+)
+
 // Nothing is restored before the user has seen which apps get which access.
 private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) {
     activity.lifecycleScope.launch {
@@ -62,6 +74,22 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
         fun user(grant: Backup.Grant) = if (grant.userId == UserHandleCompat.myUserId()) "" else " [${grant.userId}]"
         val message = buildString {
             append(name).append("\n\n").append(activity.getString(R.string.backup_restore_settings))
+            // The file may have been changed by another app: what it does to the protection is spelled out.
+            val changes = Backup.securityChanges(plan.data.settings, ShizukuSettings.getPreferences().all)
+            fun list(header: Int, part: Map<String, Any>, value: (Any) -> String) {
+                if (part.isEmpty()) return
+                append("\n\n").append(activity.getString(header))
+                part.forEach { (key, new) -> append("\n• ").append(SECURITY_TITLES[key]?.let { activity.getString(it) } ?: key).append(value(new)) }
+            }
+            list(R.string.backup_restore_turned_on, changes.filterValues { it == true }) { "" }
+            list(R.string.backup_restore_turned_off, changes.filterValues { it == false }) { "" }
+            list(R.string.backup_restore_changed, changes.filterValues { it !is Boolean }) {
+                ": " + when (it) {
+                    0 -> activity.getString(R.string.off)
+                    is Int -> activity.getString(R.string.revoke_unused_after_days, it)
+                    else -> (it as Set<*>).joinToString()
+                }
+            }
             if (plan.restore.isNotEmpty()) {
                 append("\n\n").append(activity.getString(R.string.backup_restore_apps))
                 plan.restore.forEach { (grant, _) ->

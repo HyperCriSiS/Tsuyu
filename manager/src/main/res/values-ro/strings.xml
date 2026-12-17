@@ -510,6 +510,9 @@
     <string name="backup_failed">Copia de rezervă nu a putut fi salvată</string>
     <string name="backup_none">Nu s-a găsit nicio copie de rezervă validă</string>
     <string name="backup_restore_settings">Setările acestui dispozitiv vor fi înlocuite.</string>
+    <string name="backup_restore_turned_on">Se va activa:</string>
+    <string name="backup_restore_turned_off">Se va dezactiva:</string>
+    <string name="backup_restore_changed">Se va modifica:</string>
     <string name="backup_restore_apps">Aceste aplicații primesc din nou acces:</string>
     <string name="backup_restore_skipped">Omisă, deoarece aplicația nu este instalată sau este semnată diferit:</string>
     <string name="settings_block_requests">Blochează cererile noi</string>

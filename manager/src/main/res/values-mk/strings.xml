@@ -509,6 +509,9 @@
     <string name="backup_failed">Резервната копија не можеше да се зачува</string>
     <string name="backup_none">Не е пронајдена важечка резервна копија</string>
     <string name="backup_restore_settings">Поставките на овој уред се заменуваат.</string>
+    <string name="backup_restore_turned_on">Ќе се вклучи:</string>
+    <string name="backup_restore_turned_off">Ќе се исклучи:</string>
+    <string name="backup_restore_changed">Ќе се промени:</string>
     <string name="backup_restore_apps">Овие апликации повторно добиваат пристап:</string>
     <string name="backup_restore_skipped">Прескокнато, бидејќи апликацијата не е инсталирана или е поинаку потпишана:</string>
     <string name="settings_block_requests">Блокирај нови барања</string>

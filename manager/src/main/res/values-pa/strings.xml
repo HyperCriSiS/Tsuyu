@@ -509,6 +509,9 @@
     <string name="backup_failed">ਬੈਕਅੱਪ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
     <string name="backup_none">ਕੋਈ ਵੈਧ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ</string>
     <string name="backup_restore_settings">ਇਸ ਡਿਵਾਈਸ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਬਦਲ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।</string>
+    <string name="backup_restore_turned_on">ਚਾਲੂ ਹੋਵੇਗਾ:</string>
+    <string name="backup_restore_turned_off">ਬੰਦ ਹੋਵੇਗਾ:</string>
+    <string name="backup_restore_changed">ਬਦਲੇਗਾ:</string>
     <string name="backup_restore_apps">ਇਨ੍ਹਾਂ ਐਪਾਂ ਨੂੰ ਮੁੜ ਪਹੁੰਚ ਮਿਲੇਗੀ:</string>
     <string name="backup_restore_skipped">ਛੱਡਿਆ ਗਿਆ, ਕਿਉਂਕਿ ਐਪ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ ਜਾਂ ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਸਾਈਨ ਕੀਤੀ ਗਈ ਹੈ:</string>
     <string name="settings_block_requests">ਨਵੀਆਂ ਬੇਨਤੀਆਂ ਬਲੌਕ ਕਰੋ</string>

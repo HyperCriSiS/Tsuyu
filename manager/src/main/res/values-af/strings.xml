@@ -509,6 +509,9 @@
     <string name="backup_failed">Die rugsteun kon nie gestoor word nie</string>
     <string name="backup_none">Geen geldige rugsteun gevind nie</string>
     <string name="backup_restore_settings">Die instellings van hierdie toestel word vervang.</string>
+    <string name="backup_restore_turned_on">Word aangeskakel:</string>
+    <string name="backup_restore_turned_off">Word afgeskakel:</string>
+    <string name="backup_restore_changed">Word verander:</string>
     <string name="backup_restore_apps">Hierdie apps kry weer toegang:</string>
     <string name="backup_restore_skipped">Oorgeslaan, omdat die app nie geïnstalleer is nie of anders onderteken is:</string>
     <string name="settings_block_requests">Blokkeer nuwe versoeke</string>

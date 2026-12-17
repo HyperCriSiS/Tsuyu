@@ -508,6 +508,9 @@
     <string name="backup_failed">Sandaran tidak dapat disimpan</string>
     <string name="backup_none">Tiada sandaran yang sah ditemui</string>
     <string name="backup_restore_settings">Tetapan peranti ini akan diganti.</string>
+    <string name="backup_restore_turned_on">Akan dihidupkan:</string>
+    <string name="backup_restore_turned_off">Akan dimatikan:</string>
+    <string name="backup_restore_changed">Akan diubah:</string>
     <string name="backup_restore_apps">Apl ini mendapat akses semula:</string>
     <string name="backup_restore_skipped">Dilangkau, kerana apl tidak dipasang atau ditandatangani secara berbeza:</string>
     <string name="settings_block_requests">Sekat permintaan baharu</string>

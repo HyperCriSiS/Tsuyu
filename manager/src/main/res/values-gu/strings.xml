@@ -509,6 +509,9 @@
     <string name="backup_failed">બૅકઅપ સાચવી શકાયું નથી</string>
     <string name="backup_none">કોઈ માન્ય બૅકઅપ મળ્યું નથી</string>
     <string name="backup_restore_settings">આ ડિવાઇસના સેટિંગ બદલાઈ જશે.</string>
+    <string name="backup_restore_turned_on">ચાલુ થશે:</string>
+    <string name="backup_restore_turned_off">બંધ થશે:</string>
+    <string name="backup_restore_changed">બદલાશે:</string>
     <string name="backup_restore_apps">આ ઍપને ફરી ઍક્સેસ મળશે:</string>
     <string name="backup_restore_skipped">છોડી દીધું, કારણ કે ઍપ ઇન્સ્ટોલ નથી અથવા અલગ રીતે સાઇન કરેલી છે:</string>
     <string name="settings_block_requests">નવી વિનંતીઓ બ્લૉક કરો</string>

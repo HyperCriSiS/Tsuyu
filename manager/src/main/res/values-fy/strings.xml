@@ -509,6 +509,9 @@
     <string name="backup_failed">De reservekopy koe net bewarre wurde</string>
     <string name="backup_none">Gjin jildige reservekopy fûn</string>
     <string name="backup_restore_settings">De ynstellingen fan dit apparaat wurde ferfongen.</string>
+    <string name="backup_restore_turned_on">Wurdt ynskeakele:</string>
+    <string name="backup_restore_turned_off">Wurdt útskeakele:</string>
+    <string name="backup_restore_changed">Wurdt wizige:</string>
     <string name="backup_restore_apps">Dizze apps krije wer tagong:</string>
     <string name="backup_restore_skipped">Oerslein, omdat de app net ynstallearre is of oars ûndertekene is:</string>
     <string name="settings_block_requests">Nije fersiken blokkearje</string>

@@ -511,6 +511,9 @@
     <string name="backup_failed">Не вдалося зберегти резервну копію</string>
     <string name="backup_none">Дійсної резервної копії не знайдено</string>
     <string name="backup_restore_settings">Налаштування цього пристрою буде замінено.</string>
+    <string name="backup_restore_turned_on">Буде ввімкнено:</string>
+    <string name="backup_restore_turned_off">Буде вимкнено:</string>
+    <string name="backup_restore_changed">Буде змінено:</string>
     <string name="backup_restore_apps">Ці застосунки знову отримають доступ:</string>
     <string name="backup_restore_skipped">Пропущено, бо застосунок не встановлено або його підписано інакше:</string>
     <string name="settings_block_requests">Блокувати нові запити</string>

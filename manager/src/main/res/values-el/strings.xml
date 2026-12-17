@@ -509,6 +509,9 @@
     <string name="backup_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
     <string name="backup_none">Δεν βρέθηκε έγκυρο αντίγραφο ασφαλείας</string>
     <string name="backup_restore_settings">Οι ρυθμίσεις αυτής της συσκευής αντικαθίστανται.</string>
+    <string name="backup_restore_turned_on">Θα ενεργοποιηθεί:</string>
+    <string name="backup_restore_turned_off">Θα απενεργοποιηθεί:</string>
+    <string name="backup_restore_changed">Θα αλλάξει:</string>
     <string name="backup_restore_apps">Αυτές οι εφαρμογές αποκτούν ξανά πρόσβαση:</string>
     <string name="backup_restore_skipped">Παραλείφθηκε, επειδή η εφαρμογή δεν είναι εγκατεστημένη ή έχει άλλη υπογραφή:</string>
     <string name="settings_block_requests">Αποκλεισμός νέων αιτημάτων</string>

@@ -509,6 +509,9 @@
     <string name="backup_failed">De back-up kon niet worden opgeslagen</string>
     <string name="backup_none">Geen geldige back-up gevonden</string>
     <string name="backup_restore_settings">De instellingen van dit apparaat worden vervangen.</string>
+    <string name="backup_restore_turned_on">Wordt ingeschakeld:</string>
+    <string name="backup_restore_turned_off">Wordt uitgeschakeld:</string>
+    <string name="backup_restore_changed">Wordt gewijzigd:</string>
     <string name="backup_restore_apps">Deze apps krijgen weer toegang:</string>
     <string name="backup_restore_skipped">Overgeslagen, omdat de app niet is geïnstalleerd of anders is ondertekend:</string>
     <string name="settings_block_requests">Nieuwe verzoeken blokkeren</string>

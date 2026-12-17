@@ -510,6 +510,9 @@
     <string name="backup_failed">La sauvegarde n\'a pas pu être enregistrée</string>
     <string name="backup_none">Aucune sauvegarde valide trouvée</string>
     <string name="backup_restore_settings">Les paramètres de cet appareil sont remplacés.</string>
+    <string name="backup_restore_turned_on">Sera activé :</string>
+    <string name="backup_restore_turned_off">Sera désactivé :</string>
+    <string name="backup_restore_changed">Sera modifié :</string>
     <string name="backup_restore_apps">Ces applications retrouvent leur accès :</string>
     <string name="backup_restore_skipped">Ignorée, car l\'application n\'est pas installée ou est signée différemment :</string>
     <string name="settings_block_requests">Bloquer les nouvelles demandes</string>

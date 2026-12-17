@@ -508,6 +508,9 @@
     <string name="backup_failed">無法儲存備份</string>
     <string name="backup_none">找不到有效的備份</string>
     <string name="backup_restore_settings">此裝置的設定將被取代。</string>
+    <string name="backup_restore_turned_on">將開啟：</string>
+    <string name="backup_restore_turned_off">將關閉：</string>
+    <string name="backup_restore_changed">將變更：</string>
     <string name="backup_restore_apps">下列應用程式將重新取得存取權：</string>
     <string name="backup_restore_skipped">已略過，因為應用程式未安裝或簽署不同：</string>
     <string name="settings_block_requests">封鎖新要求</string>

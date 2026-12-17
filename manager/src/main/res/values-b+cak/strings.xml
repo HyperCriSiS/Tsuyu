@@ -509,6 +509,9 @@
     <string name="backup_failed">Man xtikïr ta xyak ri ruwachib\'äl</string>
     <string name="backup_none">Majun ütz ruwachib\'äl xilitäj</string>
     <string name="backup_restore_settings">Yejal ri runuk\'ulem re okisab\'äl re\'.</string>
+    <string name="backup_restore_turned_on">Xtiyak:</string>
+    <string name="backup_restore_turned_off">Xtichup:</string>
+    <string name="backup_restore_changed">Xtijalatäj:</string>
     <string name="backup_restore_apps">Re taq app re\' nik\'oje\' chik kib\'ey richin ye\'ok:</string>
     <string name="backup_restore_skipped">Xq\'ax, ruma ri app man yakon ta o jun wi rufirma:</string>
     <string name="settings_block_requests">Keq\'at ri k\'ak\'a\' taq tz\'onoj</string>

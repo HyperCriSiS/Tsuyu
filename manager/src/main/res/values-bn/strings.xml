@@ -509,6 +509,9 @@
     <string name="backup_failed">ব্যাকআপ সংরক্ষণ করা যায়নি</string>
     <string name="backup_none">কোনো বৈধ ব্যাকআপ পাওয়া যায়নি</string>
     <string name="backup_restore_settings">এই ডিভাইসের সেটিংস প্রতিস্থাপিত হবে।</string>
+    <string name="backup_restore_turned_on">চালু হবে:</string>
+    <string name="backup_restore_turned_off">বন্ধ হবে:</string>
+    <string name="backup_restore_changed">পরিবর্তন হবে:</string>
     <string name="backup_restore_apps">এই অ্যাপগুলো আবার অ্যাক্সেস পাবে:</string>
     <string name="backup_restore_skipped">বাদ দেওয়া হয়েছে, কারণ অ্যাপটি ইনস্টল করা নেই বা ভিন্নভাবে স্বাক্ষরিত:</string>
     <string name="settings_block_requests">নতুন অনুরোধ ব্লক করুন</string>

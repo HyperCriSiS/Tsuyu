@@ -509,6 +509,9 @@
     <string name="backup_failed">Kopja rezervë nuk mund të ruhej</string>
     <string name="backup_none">Nuk u gjet asnjë kopje rezervë e vlefshme</string>
     <string name="backup_restore_settings">Cilësimet e kësaj pajisjeje zëvendësohen.</string>
+    <string name="backup_restore_turned_on">Do të aktivizohet:</string>
+    <string name="backup_restore_turned_off">Do të çaktivizohet:</string>
+    <string name="backup_restore_changed">Do të ndryshohet:</string>
     <string name="backup_restore_apps">Këto aplikacione marrin sërish qasje:</string>
     <string name="backup_restore_skipped">U anashkalua, sepse aplikacioni nuk është i instaluar ose është nënshkruar ndryshe:</string>
     <string name="settings_block_requests">Blloko kërkesat e reja</string>

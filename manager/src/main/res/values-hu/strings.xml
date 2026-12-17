@@ -509,6 +509,9 @@
     <string name="backup_failed">A mentést nem sikerült elmenteni</string>
     <string name="backup_none">Nem található érvényes mentés</string>
     <string name="backup_restore_settings">Az eszköz beállításai lecserélődnek.</string>
+    <string name="backup_restore_turned_on">Bekapcsol:</string>
+    <string name="backup_restore_turned_off">Kikapcsol:</string>
+    <string name="backup_restore_changed">Megváltozik:</string>
     <string name="backup_restore_apps">Ezek az alkalmazások újra hozzáférést kapnak:</string>
     <string name="backup_restore_skipped">Kihagyva, mert az alkalmazás nincs telepítve, vagy más az aláírása:</string>
     <string name="settings_block_requests">Új kérések tiltása</string>

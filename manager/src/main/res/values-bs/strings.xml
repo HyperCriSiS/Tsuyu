@@ -510,6 +510,9 @@
     <string name="backup_failed">Sigurnosnu kopiju nije moguće sačuvati</string>
     <string name="backup_none">Nije pronađena važeća sigurnosna kopija</string>
     <string name="backup_restore_settings">Postavke ovog uređaja bit će zamijenjene.</string>
+    <string name="backup_restore_turned_on">Uključit će se:</string>
+    <string name="backup_restore_turned_off">Isključit će se:</string>
+    <string name="backup_restore_changed">Promijenit će se:</string>
     <string name="backup_restore_apps">Ove aplikacije ponovo dobijaju pristup:</string>
     <string name="backup_restore_skipped">Preskočeno jer aplikacija nije instalirana ili je drugačije potpisana:</string>
     <string name="settings_block_requests">Blokiraj nove zahtjeve</string>

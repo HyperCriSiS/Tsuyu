@@ -136,4 +136,36 @@ class BackupTest {
         assertEquals(listOf(name(4), name(3), name(2), name(1)), Backup.toDelete(names, 0))
         assertEquals(emptyList<String>(), Backup.toDelete(listOf(Backup.fileName(0)), 1))
     }
+
+    @Test
+    fun `a restore names the security settings it changes and no others`() {
+        val backup = mapOf<String, Any>(
+            "confirm_grants" to false, "block_requests" to false, "trusted_wifi_only" to true, "tcp_mode" to true,
+            "keep_wireless_debugging" to true, "revoke_unused" to 0, "trusted_networks" to setOf("home", "cafe"),
+            "black_night_theme" to true, "idle_stop" to 5,
+        )
+        val current = mapOf<String, Any>(
+            "confirm_grants" to true, "block_requests" to true, "trusted_wifi_only" to true, "tcp_mode" to false,
+            "revoke_unused" to 0, "trusted_networks" to setOf("home"), "black_night_theme" to false,
+        )
+        assertEquals(
+            mapOf("confirm_grants" to false, "block_requests" to false, "tcp_mode" to true,
+                "keep_wireless_debugging" to true, "trusted_networks" to setOf("home", "cafe")),
+            Backup.securityChanges(backup, current)
+        )
+    }
+
+    @Test
+    fun `a setting that was never changed counts with its default`() {
+        // TCP mode starts turned on, everything else off or empty.
+        assertEquals(emptyMap<String, Any>(), Backup.securityChanges(
+            mapOf("tcp_mode" to true, "confirm_grants" to false, "revoke_unused" to 0, "trusted_networks" to emptySet<String>()), emptyMap<String, Any>()))
+        assertEquals(mapOf("tcp_mode" to false, "confirm_grants" to true, "revoke_unused" to 30), Backup.securityChanges(
+            mapOf("tcp_mode" to false, "confirm_grants" to true, "revoke_unused" to 30), emptyMap<String, Any>()))
+    }
+
+    @Test
+    fun `every security setting is one a backup carries`() {
+        assertTrue(Backup.SECURITY.all(Backup::isSetting))
+    }
 }

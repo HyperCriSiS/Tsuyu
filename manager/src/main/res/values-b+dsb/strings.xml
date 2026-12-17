@@ -511,6 +511,9 @@
     <string name="backup_failed">Zawěsćenje njejo se dało składowaś</string>
     <string name="backup_none">Žedno płaśiwe zawěsćenje namakane</string>
     <string name="backup_restore_settings">Nastajenja toś togo rěda se wuměnjaju.</string>
+    <string name="backup_restore_turned_on">Zašaltujo se:</string>
+    <string name="backup_restore_turned_off">Wótšaltujo se:</string>
+    <string name="backup_restore_changed">Změnijo se:</string>
     <string name="backup_restore_apps">Toś te nałoženja dostanu zasej pśistup:</string>
     <string name="backup_restore_skipped">Pśeskócone, dokulaž nałoženje njejo instalěrowane abo jo hynac signěrowane:</string>
     <string name="settings_block_requests">Nowe napšašowanja blokěrowaś</string>

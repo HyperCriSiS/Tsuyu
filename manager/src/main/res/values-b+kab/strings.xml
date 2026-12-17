@@ -509,6 +509,9 @@
     <string name="backup_failed">Ur yezmir ara ad yettwasekles uḥraz</string>
     <string name="backup_none">Ulac aḥraz ameɣtu i yettwafen</string>
     <string name="backup_restore_settings">Iɣewwaren n yibenk-a ad ttwabeddlen.</string>
+    <string name="backup_restore_turned_on">Ad yettwarmed:</string>
+    <string name="backup_restore_turned_off">Ad yettwasens:</string>
+    <string name="backup_restore_changed">Ad yettwabeddel:</string>
     <string name="backup_restore_apps">Isnasen-a ad sɛun daɣen anekcum:</string>
     <string name="backup_restore_skipped">Yettwazgel, acku asnas ur yettwasbedd ara neɣ yettwazmel s wudem niḍen:</string>
     <string name="settings_block_requests">Sewḥel isutar imaynuten</string>

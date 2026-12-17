@@ -70,6 +70,26 @@ object Backup {
     private val STRINGS = setOf("tcp_port", "language")
     private val SETS = setOf("start_on_app_packages", "trusted_networks")
 
+    /** The settings that guard the access or open the device to the network. A restore names those it changes. */
+    internal val SECURITY = setOf(
+        "confirm_grants", "block_requests", "access_log", "revoke_unused", "trusted_wifi_only", "trusted_networks",
+        "tcp_mode", "keep_wireless_debugging", "auto_disable_usb_debugging",
+    )
+
+    // What counts while a setting was never changed. TCP mode is the only one that starts turned on.
+    private fun default(key: String, value: Any): Any = when (value) {
+        is Boolean -> key == "tcp_mode"
+        is Int -> 0
+        else -> emptySet<String>()
+    }
+
+    /**
+     * The [SECURITY] settings of a [backup] that differ from the [current] ones, with the values a restore
+     * gives them. A backup file can be changed by other apps, so the user must see these before confirming.
+     */
+    internal fun securityChanges(backup: Map<String, Any>, current: Map<String, *>): Map<String, Any> =
+        backup.filter { (key, value) -> key in SECURITY && value != (current[key] ?: default(key, value)) }
+
     data class Grant(val packageName: String, val userId: Int, val scopes: Int, val services: List<String>, val signers: List<String>)
 
     /** [settings] holds Boolean, Int, String and Set<String> values. */

@@ -511,6 +511,9 @@
     <string name="backup_failed">Zawěsćenje njeda so składować</string>
     <string name="backup_none">Žane płaćiwe zawěsćenje namakane</string>
     <string name="backup_restore_settings">Nastajenja tutoho grata so wuměnja.</string>
+    <string name="backup_restore_turned_on">Zapina so:</string>
+    <string name="backup_restore_turned_off">Wupina so:</string>
+    <string name="backup_restore_changed">Změni so:</string>
     <string name="backup_restore_apps">Tute nałožki dóstanu zaso přistup:</string>
     <string name="backup_restore_skipped">Přeskočene, dokelž nałožk instalowany njeje abo je hinak podpisany:</string>
     <string name="settings_block_requests">Nowe žadanja blokować</string>

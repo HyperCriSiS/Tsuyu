@@ -509,6 +509,9 @@
     <string name="backup_failed">Резервното копие не можа да бъде запазено</string>
     <string name="backup_none">Не е намерено валидно резервно копие</string>
     <string name="backup_restore_settings">Настройките на това устройство се заменят.</string>
+    <string name="backup_restore_turned_on">Ще се включи:</string>
+    <string name="backup_restore_turned_off">Ще се изключи:</string>
+    <string name="backup_restore_changed">Ще се промени:</string>
     <string name="backup_restore_apps">Тези приложения получават отново достъп:</string>
     <string name="backup_restore_skipped">Пропуснати, защото приложението не е инсталирано или е подписано по друг начин:</string>
     <string name="settings_block_requests">Блокиране на нови заявки</string>

@@ -508,6 +508,9 @@
     <string name="backup_failed">Không thể lưu bản sao lưu</string>
     <string name="backup_none">Không tìm thấy bản sao lưu hợp lệ</string>
     <string name="backup_restore_settings">Cài đặt của thiết bị này sẽ được thay thế.</string>
+    <string name="backup_restore_turned_on">Sẽ bật:</string>
+    <string name="backup_restore_turned_off">Sẽ tắt:</string>
+    <string name="backup_restore_changed">Sẽ thay đổi:</string>
     <string name="backup_restore_apps">Các ứng dụng này sẽ được cấp lại quyền truy cập:</string>
     <string name="backup_restore_skipped">Đã bỏ qua vì ứng dụng chưa được cài đặt hoặc được ký khác:</string>
     <string name="settings_block_requests">Chặn yêu cầu mới</string>

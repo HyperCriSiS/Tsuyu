@@ -510,6 +510,9 @@
     <string name="backup_failed">Nun se pudo guardar la copia de seguranza</string>
     <string name="backup_none">Nun s\'atopó nenguna copia de seguranza válida</string>
     <string name="backup_restore_settings">Los axustes d\'esti preséu van trocase.</string>
+    <string name="backup_restore_turned_on">Va activase:</string>
+    <string name="backup_restore_turned_off">Va desactivase:</string>
+    <string name="backup_restore_changed">Va camudase:</string>
     <string name="backup_restore_apps">Estes aplicaciones vuelven tener accesu:</string>
     <string name="backup_restore_skipped">Saltóse, porque l\'aplicación nun ta instalada o ta roblada d\'otra manera:</string>
     <string name="settings_block_requests">Bloquiar les solicitúes nueves</string>
