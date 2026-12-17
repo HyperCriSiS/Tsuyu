@@ -1,6 +1,7 @@
 package rikka.shizuku.server.ops;
 
 import android.content.pm.PackageManager;
+import android.content.pm.PermissionInfo;
 import android.system.Os;
 
 /** Enabling and suspending apps through the package manager. */
@@ -34,6 +35,14 @@ public final class PackageShim {
     public static final HiddenMethod UNWATCH = new HiddenMethod("package", PACKAGE_MANAGER,
             "unregisterPackageMonitorCallback", "IRemoteCallback");
 
+    /** Android 11 moved it to the permission manager. Takes the permission, the calling package and flags. */
+    public static final HiddenMethod PERMISSION_INFO = new HiddenMethod("permissionmgr", "android.permission.IPermissionManager",
+            "getPermissionInfo", "String,String,int");
+
+    /** Before Android 8 without the calling package. */
+    public static final HiddenMethod PERMISSION_INFO_LEGACY = new HiddenMethod("package", PACKAGE_MANAGER,
+            "getPermissionInfo", "String,String,int", "String,int");
+
     private PackageShim() {
     }
 
@@ -60,6 +69,23 @@ public final class PackageShim {
                 return new Object[]{packageNames, suspended, null, null, null, caller, userId};
             default:
                 return new Object[]{packageNames, suspended, userId};
+        }
+    }
+
+    /** Whether a protection level is that of a runtime permission, the kind the user grants in the settings. */
+    static boolean isRuntime(int protectionLevel) {
+        return (protectionLevel & PermissionInfo.PROTECTION_MASK_BASE) == PermissionInfo.PROTECTION_DANGEROUS;
+    }
+
+    /** False for signature, privileged and development permissions, and if that can't be told. */
+    public static boolean isRuntimePermission(String permission) {
+        try {
+            HiddenMethod method = PERMISSION_INFO.isSupported() ? PERMISSION_INFO : PERMISSION_INFO_LEGACY;
+            PermissionInfo info = (PermissionInfo) (method.variant() == 1
+                    ? method.call(permission, 0) : method.call(permission, "com.android.shell", 0));
+            return info != null && isRuntime(info.protectionLevel);
+        } catch (Throwable tr) {
+            return false;
         }
     }
 

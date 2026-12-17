@@ -1,7 +1,11 @@
 package rikka.shizuku.server.ops;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import android.content.pm.PermissionInfo;
 
 import org.junit.Test;
 
@@ -107,5 +111,19 @@ public class ShimsTest {
         assertNull(SettingsShim.accepted("global", "window_animation_scale", "fast"));
         assertNull(SettingsShim.accepted("global", "window_animation_scale", null));
         assertNull(SettingsShim.accepted(null, null, "1"));
+    }
+
+    @Test
+    public void onlyDangerousPermissionsCountAsRuntimePermissions() {
+        assertTrue(PackageShim.isRuntime(PermissionInfo.PROTECTION_DANGEROUS));
+        // The flags above the base level do not matter.
+        assertTrue(PackageShim.isRuntime(PermissionInfo.PROTECTION_DANGEROUS | PermissionInfo.PROTECTION_FLAG_INSTANT));
+        assertFalse(PackageShim.isRuntime(PermissionInfo.PROTECTION_NORMAL));
+        assertFalse(PackageShim.isRuntime(PermissionInfo.PROTECTION_SIGNATURE));
+        // WRITE_SECURE_SETTINGS: "pm grant" hands it out, a runtime permission it is not.
+        assertFalse(PackageShim.isRuntime(PermissionInfo.PROTECTION_SIGNATURE
+                | PermissionInfo.PROTECTION_FLAG_PRIVILEGED | PermissionInfo.PROTECTION_FLAG_DEVELOPMENT));
+        // PROTECTION_INTERNAL
+        assertFalse(PackageShim.isRuntime(4));
     }
 }

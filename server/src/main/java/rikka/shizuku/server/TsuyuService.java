@@ -199,9 +199,13 @@ final class TsuyuService extends ITsuyuService.Stub {
         });
     }
 
-    /** No app may hand out the permission that stands for a grant of Tsuyu. */
-    private static boolean validPermission(String packageName, String permission, int userId) {
-        return permission != null && !permission.equals(ServerConstants.PERMISSION) && target(packageName, userId) != null;
+    /**
+     * No app may hand out the permission that stands for a grant of Tsuyu. Only runtime permissions are
+     * meant: others, as WRITE_SECURE_SETTINGS, reach far beyond this scope and take the scope of the shell.
+     */
+    private boolean validPermission(String packageName, String permission, int userId) {
+        return permission != null && !permission.equals(ServerConstants.PERMISSION) && target(packageName, userId) != null
+                && ((service.callingScopes() & TsuyuConstants.SCOPE_SHELL) != 0 || PackageShim.isRuntimePermission(permission));
     }
 
     @Override
