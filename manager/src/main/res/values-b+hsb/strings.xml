@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> dowolić, zo by %2$s?]]></string>
     <string name="request_detail_source">Instalowane z: %1$s</string>
     <string name="request_detail_source_unknown">Njeznate žórło (dataja abo adb)</string>
+    <string name="request_detail_source_unavailable">Njesteji k dispoziciji</string>
     <string name="request_detail_installed">Instalowane: %1$s</string>
     <string name="request_detail_signature">Signatura: %1$s</string>
     <string name="grant_dialog_button_allow_always">Přeco dowolić</string>

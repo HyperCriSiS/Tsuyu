@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Permitir que <b>%1$s</b> possa %2$s?]]></string>
     <string name="request_detail_source">Instalado por: %1$s</string>
     <string name="request_detail_source_unknown">Fonte desconhecida (arquivo ou adb)</string>
+    <string name="request_detail_source_unavailable">Não disponível</string>
     <string name="request_detail_installed">Instalado: %1$s</string>
     <string name="request_detail_signature">Assinatura: %1$s</string>
     <string name="grant_dialog_button_allow_always">Permitir sempre</string>

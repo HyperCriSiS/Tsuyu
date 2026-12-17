@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Zezwolić aplikacji <b>%1$s</b> na: %2$s?]]></string>
     <string name="request_detail_source">Zainstalowano z: %1$s</string>
     <string name="request_detail_source_unknown">Nieznane źródło (plik lub adb)</string>
+    <string name="request_detail_source_unavailable">Niedostępne</string>
     <string name="request_detail_installed">Zainstalowano: %1$s</string>
     <string name="request_detail_signature">Podpis: %1$s</string>
     <string name="grant_dialog_button_allow_always">Zezwalaj zawsze</string>

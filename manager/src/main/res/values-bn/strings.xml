@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b>-কে %2$s অনুমতি দেবেন?]]></string>
     <string name="request_detail_source">যেখান থেকে ইনস্টল: %1$s</string>
     <string name="request_detail_source_unknown">অজানা উৎস (ফাইল বা adb)</string>
+    <string name="request_detail_source_unavailable">উপলব্ধ নয়</string>
     <string name="request_detail_installed">ইনস্টল হয়েছে: %1$s</string>
     <string name="request_detail_signature">স্বাক্ষর: %1$s</string>
     <string name="grant_dialog_button_allow_always">সবসময় অনুমতি দিন</string>

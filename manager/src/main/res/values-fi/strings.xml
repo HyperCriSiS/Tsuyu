@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Sallitaanko sovelluksen <b>%1$s</b> %2$s?]]></string>
     <string name="request_detail_source">Asennuslähde: %1$s</string>
     <string name="request_detail_source_unknown">Tuntematon lähde (tiedosto tai adb)</string>
+    <string name="request_detail_source_unavailable">Ei saatavilla</string>
     <string name="request_detail_installed">Asennettu: %1$s</string>
     <string name="request_detail_signature">Allekirjoitus: %1$s</string>
     <string name="grant_dialog_button_allow_always">Salli aina</string>

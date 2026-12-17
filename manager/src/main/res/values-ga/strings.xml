@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[An ligfidh tú do <b>%1$s</b> %2$s?]]></string>
     <string name="request_detail_source">Suiteáilte ó: %1$s</string>
     <string name="request_detail_source_unknown">Foinse anaithnid (comhad nó adb)</string>
+    <string name="request_detail_source_unavailable">Níl sé ar fáil</string>
     <string name="request_detail_installed">Suiteáilte: %1$s</string>
     <string name="request_detail_signature">Síniú: %1$s</string>
     <string name="grant_dialog_button_allow_always">Lig i gcónaí</string>

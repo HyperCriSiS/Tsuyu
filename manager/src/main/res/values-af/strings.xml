@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Laat <b>%1$s</b> toe om %2$s?]]></string>
     <string name="request_detail_source">Geïnstalleer vanaf: %1$s</string>
     <string name="request_detail_source_unknown">Onbekende bron (lêer of adb)</string>
+    <string name="request_detail_source_unavailable">Nie beskikbaar nie</string>
     <string name="request_detail_installed">Geïnstalleer: %1$s</string>
     <string name="request_detail_signature">Handtekening: %1$s</string>
     <string name="grant_dialog_button_allow_always">Laat altyd toe</string>

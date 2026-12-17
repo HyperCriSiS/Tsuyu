@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Дозволити <b>%1$s</b> %2$s?]]></string>
     <string name="request_detail_source">Джерело встановлення: %1$s</string>
     <string name="request_detail_source_unknown">Невідоме джерело (файл або adb)</string>
+    <string name="request_detail_source_unavailable">Недоступно</string>
     <string name="request_detail_installed">Встановлено: %1$s</string>
     <string name="request_detail_signature">Підпис: %1$s</string>
     <string name="grant_dialog_button_allow_always">Дозволити завжди</string>

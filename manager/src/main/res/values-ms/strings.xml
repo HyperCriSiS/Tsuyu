@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Benarkan <b>%1$s</b> untuk %2$s?]]></string>
     <string name="request_detail_source">Dipasang dari: %1$s</string>
     <string name="request_detail_source_unknown">Sumber tidak diketahui (fail atau adb)</string>
+    <string name="request_detail_source_unavailable">Tidak tersedia</string>
     <string name="request_detail_installed">Dipasang: %1$s</string>
     <string name="request_detail_signature">Tandatangan: %1$s</string>
     <string name="grant_dialog_button_allow_always">Benarkan sepanjang masa</string>

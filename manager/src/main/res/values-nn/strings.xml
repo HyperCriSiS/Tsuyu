@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Tillate at <b>%1$s</b> skal %2$s?]]></string>
     <string name="request_detail_source">Installert frå: %1$s</string>
     <string name="request_detail_source_unknown">Ukjend kjelde (fil eller adb)</string>
+    <string name="request_detail_source_unavailable">Ikkje tilgjengeleg</string>
     <string name="request_detail_installed">Installert: %1$s</string>
     <string name="request_detail_signature">Signatur: %1$s</string>
     <string name="grant_dialog_button_allow_always">Tillat heile tida</string>

@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[¿Nayaj b\'ey chi <b>%1$s</b> nitikïr nu%2$s?]]></string>
     <string name="request_detail_source">Xyak pa ruwi\': %1$s</string>
     <string name="request_detail_source_unknown">Man etaman ta ri akuchi\' petenäq (yakb\'äl o adb)</string>
+    <string name="request_detail_source_unavailable">Man k\'o ta</string>
     <string name="request_detail_installed">Xyak: %1$s</string>
     <string name="request_detail_signature">Juch\'uj: %1$s</string>
     <string name="grant_dialog_button_allow_always">Taya\' b\'ey junelïk</string>

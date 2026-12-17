@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Vil du tillade, at <b>%1$s</b> kan %2$s?]]></string>
     <string name="request_detail_source">Installeret fra: %1$s</string>
     <string name="request_detail_source_unknown">Ukendt kilde (fil eller adb)</string>
+    <string name="request_detail_source_unavailable">Ikke tilgængelig</string>
     <string name="request_detail_installed">Installeret: %1$s</string>
     <string name="request_detail_signature">Signatur: %1$s</string>
     <string name="grant_dialog_button_allow_always">Tillad altid</string>

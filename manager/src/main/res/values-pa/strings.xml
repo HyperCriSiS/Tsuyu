@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> ਨੂੰ %2$s ਦੀ ਇਜਾਜ਼ਤ ਦੇਣੀ ਹੈ?]]></string>
     <string name="request_detail_source">ਇੱਥੋਂ ਸਥਾਪਤ ਕੀਤੀ: %1$s</string>
     <string name="request_detail_source_unknown">ਅਣਪਛਾਤਾ ਸਰੋਤ (ਫ਼ਾਈਲ ਜਾਂ adb)</string>
+    <string name="request_detail_source_unavailable">ਉਪਲਬਧ ਨਹੀਂ</string>
     <string name="request_detail_installed">ਸਥਾਪਤ ਕੀਤੀ: %1$s</string>
     <string name="request_detail_signature">ਦਸਤਖ਼ਤ: %1$s</string>
     <string name="grant_dialog_button_allow_always">ਹਮੇਸ਼ਾ ਇਜਾਜ਼ਤ ਦਿਓ</string>

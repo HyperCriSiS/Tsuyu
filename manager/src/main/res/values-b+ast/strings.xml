@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[¿Permitir a <b>%1$s</b> %2$s?]]></string>
     <string name="request_detail_source">Instaláu dende: %1$s</string>
     <string name="request_detail_source_unknown">Fonte desconocida (ficheru o adb)</string>
+    <string name="request_detail_source_unavailable">Nun ta disponible</string>
     <string name="request_detail_installed">Instaláu: %1$s</string>
     <string name="request_detail_signature">Robla: %1$s</string>
     <string name="grant_dialog_button_allow_always">Permitir siempre</string>

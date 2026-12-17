@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Povolit aplikaci <b>%1$s</b> %2$s?]]></string>
     <string name="request_detail_source">Nainstalováno z: %1$s</string>
     <string name="request_detail_source_unknown">Neznámý zdroj (soubor nebo adb)</string>
+    <string name="request_detail_source_unavailable">Není k dispozici</string>
     <string name="request_detail_installed">Nainstalováno: %1$s</string>
     <string name="request_detail_signature">Podpis: %1$s</string>
     <string name="grant_dialog_button_allow_always">Povolit trvale</string>

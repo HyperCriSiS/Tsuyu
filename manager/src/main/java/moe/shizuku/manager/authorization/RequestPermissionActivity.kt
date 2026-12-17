@@ -72,10 +72,11 @@ private val WHITESPACE = Regex("[\\s\\p{Z}]+")
 private val NO_SOURCE = setOf("com.android.shell", "com.android.packageinstaller", "com.google.android.packageinstaller")
 
 /**
- * The store or app that installed [packageName], null for a file or adb. Asked through the server, since
- * the manager cannot see other apps. A file opened in the system installer counts the app that opened it.
+ * The store or app that installed [packageName], null for a file or adb, a failure if Android gave no
+ * answer. Asked through the server, since the manager cannot see other apps. A file opened in the system
+ * installer counts the app that opened it.
  */
-private fun installerOf(packageName: String, userId: Int): String? = runCatching {
+private fun installerOf(packageName: String, userId: Int): Result<String?> = runCatching {
     val pm = Class.forName("android.content.pm.IPackageManager\$Stub").getMethod("asInterface", IBinder::class.java)
         .invoke(null, ShizukuBinderWrapper(SystemServiceHelper.getSystemService("package")))!!
     val names = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -87,7 +88,7 @@ private fun installerOf(packageName: String, userId: Int): String? = runCatching
         listOf(pm.javaClass.getMethod("getInstallerPackageName", String::class.java).invoke(pm, packageName) as String?)
     }
     names.firstOrNull { it != null && it !in NO_SOURCE }
-}.getOrNull()
+}
 
 /** Makes an app label safe to show: it comes from the requesting app and may try to spoof the dialog. */
 internal fun sanitizeLabel(label: CharSequence): String {
@@ -309,11 +310,12 @@ class RequestPermissionActivity : AppActivity() {
         details.isVisible = true
         title.updatePadding(bottom = (8 * resources.displayMetrics.density).toInt())
 
-        val installer = installerOf(packageName, userId)
-        val source = installer?.let {
-            ShizukuSystemApis.getPackageInfo(it, 0, userId)?.applicationInfo?.let { ai -> sanitizeLabel(ai.loadLabel(packageManager)) }?.ifEmpty { null } ?: it
-        }
-        detailSource.text = getString(R.string.request_detail_source, source ?: getString(R.string.request_detail_source_unknown))
+        val source = installerOf(packageName, userId).fold({ installer ->
+            installer?.let {
+                ShizukuSystemApis.getPackageInfo(it, 0, userId)?.applicationInfo?.let { ai -> sanitizeLabel(ai.loadLabel(packageManager)) }?.ifEmpty { null } ?: it
+            } ?: getString(R.string.request_detail_source_unknown)
+        }, { getString(R.string.request_detail_source_unavailable) })
+        detailSource.text = getString(R.string.request_detail_source, source)
 
         val now = System.currentTimeMillis()
         detailInstalled.text = getString(R.string.request_detail_installed,

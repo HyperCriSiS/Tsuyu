@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> aplikazioari baimendu: %2$s?]]></string>
     <string name="request_detail_source">Hemendik instalatua: %1$s</string>
     <string name="request_detail_source_unknown">Iturburu ezezaguna (fitxategia edo adb)</string>
+    <string name="request_detail_source_unavailable">Ez dago erabilgarri</string>
     <string name="request_detail_installed">Instalatua: %1$s</string>
     <string name="request_detail_signature">Sinadura: %1$s</string>
     <string name="grant_dialog_button_allow_always">Baimendu beti</string>

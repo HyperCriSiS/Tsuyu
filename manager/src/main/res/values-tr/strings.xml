@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> uygulamasının %2$s için izin verilsin mi?]]></string>
     <string name="request_detail_source">Yükleme kaynağı: %1$s</string>
     <string name="request_detail_source_unknown">Bilinmeyen kaynak (dosya veya adb)</string>
+    <string name="request_detail_source_unavailable">Kullanılamıyor</string>
     <string name="request_detail_installed">Yüklendi: %1$s</string>
     <string name="request_detail_signature">İmza: %1$s</string>
     <string name="grant_dialog_button_allow_always">Her zaman izin ver</string>

@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[允许 <b>%1$s</b> %2$s？]]></string>
     <string name="request_detail_source">安装来源：%1$s</string>
     <string name="request_detail_source_unknown">未知来源（文件或 adb）</string>
+    <string name="request_detail_source_unavailable">无法获取</string>
     <string name="request_detail_installed">安装时间：%1$s</string>
     <string name="request_detail_signature">签名：%1$s</string>
     <string name="grant_dialog_button_allow_always">始终允许</string>

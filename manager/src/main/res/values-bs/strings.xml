@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Dozvoliti aplikaciji <b>%1$s</b> da %2$s?]]></string>
     <string name="request_detail_source">Instalirano iz: %1$s</string>
     <string name="request_detail_source_unknown">Nepoznat izvor (datoteka ili adb)</string>
+    <string name="request_detail_source_unavailable">Nije dostupno</string>
     <string name="request_detail_installed">Instalirano: %1$s</string>
     <string name="request_detail_signature">Potpis: %1$s</string>
     <string name="grant_dialog_button_allow_always">Dozvoli uvijek</string>

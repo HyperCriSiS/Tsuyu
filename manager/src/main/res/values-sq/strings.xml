@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Të lejohet <b>%1$s</b> të %2$s?]]></string>
     <string name="request_detail_source">Instaluar nga: %1$s</string>
     <string name="request_detail_source_unknown">Burim i panjohur (skedar ose adb)</string>
+    <string name="request_detail_source_unavailable">Nuk ofrohet</string>
     <string name="request_detail_installed">Instaluar: %1$s</string>
     <string name="request_detail_signature">Nënshkrimi: %1$s</string>
     <string name="grant_dialog_button_allow_always">Lejo gjithmonë</string>

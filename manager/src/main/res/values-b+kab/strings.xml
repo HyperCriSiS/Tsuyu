@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Sireg i <b>%1$s</b> ad: %2$s?]]></string>
     <string name="request_detail_source">Yebded seg: %1$s</string>
     <string name="request_detail_source_unknown">Aɣbalu arussin (afaylu neɣ adb)</string>
+    <string name="request_detail_source_unavailable">Ulac-it</string>
     <string name="request_detail_installed">Yebded: %1$s</string>
     <string name="request_detail_signature">Azmul: %1$s</string>
     <string name="grant_dialog_button_allow_always">Sireg yal tikkelt</string>

@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Permiți ca <b>%1$s</b> să %2$s?]]></string>
     <string name="request_detail_source">Instalată din: %1$s</string>
     <string name="request_detail_source_unknown">Sursă necunoscută (fișier sau adb)</string>
+    <string name="request_detail_source_unavailable">Indisponibil</string>
     <string name="request_detail_installed">Instalată: %1$s</string>
     <string name="request_detail_signature">Semnătură: %1$s</string>
     <string name="grant_dialog_button_allow_always">Permite întotdeauna</string>

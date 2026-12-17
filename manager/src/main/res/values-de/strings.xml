@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> %2$s erlauben?]]></string>
     <string name="request_detail_source">Installiert über: %1$s</string>
     <string name="request_detail_source_unknown">Unbekannte Quelle (Datei oder adb)</string>
+    <string name="request_detail_source_unavailable">Nicht ermittelbar</string>
     <string name="request_detail_installed">Installiert: %1$s</string>
     <string name="request_detail_signature">Signatur: %1$s</string>
     <string name="grant_dialog_button_allow_always">Immer erlauben</string>

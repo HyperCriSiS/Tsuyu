@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Да се разреши ли на <b>%1$s</b> да получи %2$s?]]></string>
     <string name="request_detail_source">Инсталирано от: %1$s</string>
     <string name="request_detail_source_unknown">Неизвестен източник (файл или adb)</string>
+    <string name="request_detail_source_unavailable">Не е налично</string>
     <string name="request_detail_installed">Инсталирано: %1$s</string>
     <string name="request_detail_signature">Подпис: %1$s</string>
     <string name="grant_dialog_button_allow_always">Разрешаване винаги</string>

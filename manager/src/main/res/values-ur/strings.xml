@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> کو %2$s کی اجازت دیں؟]]></string>
     <string name="request_detail_source">یہاں سے انسٹال: %1$s</string>
     <string name="request_detail_source_unknown">نامعلوم ذریعہ (فائل یا adb)</string>
+    <string name="request_detail_source_unavailable">دستیاب نہیں</string>
     <string name="request_detail_installed">انسٹال ہوئی: %1$s</string>
     <string name="request_detail_signature">دستخط: %1$s</string>
     <string name="grant_dialog_button_allow_always">ہمیشہ اجازت دیں</string>

@@ -288,6 +288,7 @@
     <string name="permission_warning_template"><![CDATA[Engedélyezi, hogy a(z) <b>%1$s</b> %2$s?]]></string>
     <string name="request_detail_source">Telepítés forrása: %1$s</string>
     <string name="request_detail_source_unknown">Ismeretlen forrás (fájl vagy adb)</string>
+    <string name="request_detail_source_unavailable">Nem érhető el</string>
     <string name="request_detail_installed">Telepítve: %1$s</string>
     <string name="request_detail_signature">Aláírás: %1$s</string>
     <string name="grant_dialog_button_allow_always">Mindig engedélyez</string>
