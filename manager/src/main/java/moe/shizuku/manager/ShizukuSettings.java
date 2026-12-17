@@ -37,6 +37,9 @@ public class ShizukuSettings {
         public static final String KEY_RESTART_AFTER_UPDATE = "restart_after_update";
         public static final String KEY_IDLE_STOP = "idle_stop";
         public static final String KEY_LIVENESS_PROBE = "liveness_probe";
+        public static final String KEY_LIVENESS_SCREEN_OFF = "liveness_screen_off";
+        public static final String KEY_LIVENESS_INTERVAL = "liveness_interval";
+        public static final String KEY_LIVENESS_INTERVAL_CUSTOM = "liveness_interval_custom";
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
         // Not "close_tcp_port": that was a plain flag, which says nothing about which port to close.
         public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port_at";
@@ -297,6 +300,20 @@ public class ShizukuSettings {
 
     public static boolean getLivenessProbe() {
         return getPreferences().getBoolean(Keys.KEY_LIVENESS_PROBE, false);
+    }
+
+    public static boolean getLivenessScreenOff() {
+        return getLivenessProbe() && getPreferences().getBoolean(Keys.KEY_LIVENESS_SCREEN_OFF, false);
+    }
+
+    // The value of the custom entry of the liveness interval list.
+    public static final int LIVENESS_CUSTOM = 0;
+
+    // Minutes between checks while the screen is off.
+    public static int getLivenessIntervalMinutes() {
+        int value = getPreferences().getInt(Keys.KEY_LIVENESS_INTERVAL, 30);
+        if (value == LIVENESS_CUSTOM) value = getPreferences().getInt(Keys.KEY_LIVENESS_INTERVAL_CUSTOM, 30);
+        return Math.max(15, Math.min(value, 24 * 60));
     }
 
     // Minutes without use after which the server stops itself, 0 for never.

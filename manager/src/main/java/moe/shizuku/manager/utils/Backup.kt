@@ -58,14 +58,14 @@ object Backup {
 
     // The settings a backup carries. Everything else in the file is state of this device.
     private val BOOLEANS = setOf(
-        "start_on_boot", "remind_after_boot", "restart_after_update", "watchdog", "liveness_probe", "start_on_app",
+        "start_on_boot", "remind_after_boot", "restart_after_update", "watchdog", "liveness_probe", "liveness_screen_off", "start_on_app",
         "tcp_mode", "keep_wireless_debugging", "trusted_wifi_only", "auto_disable_usb_debugging",
         "confirm_grants", "block_requests", "usage_indicator", "access_log", "black_night_theme", "use_system_color", "apps_while_stopped",
         "apps_search", "update_background", "update_auto_install", "activity_log", "announce_state", "legacy_pairing",
     )
     private val INTS = setOf(
         "boot_mode", "idle_stop", "revoke_unused", "night_mode", "update_mode", "update_interval", "update_interval_custom",
-        KEY_INTERVAL, KEY_INTERVAL_CUSTOM, KEY_KEEP,
+        KEY_INTERVAL, KEY_INTERVAL_CUSTOM, KEY_KEEP, "liveness_interval", "liveness_interval_custom",
     )
     private val STRINGS = setOf("tcp_port", "language")
     private val SETS = setOf("start_on_app_packages", "trusted_networks")
