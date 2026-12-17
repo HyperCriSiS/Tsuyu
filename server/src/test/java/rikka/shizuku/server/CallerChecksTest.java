@@ -48,4 +48,19 @@ public class CallerChecksTest {
             assertTrue(body, body.startsWith("service.enforceTsuyu(") || body.startsWith("if (stream == "));
         }
     }
+
+    /** A local binder would be called as the server itself, past the scopes and the manager check. */
+    @Test
+    public void transactRefusesABinderOfTheServerBeforeItTouchesIt() throws Exception {
+        String source = new String(Files.readAllBytes(Paths.get(
+                "../api/server-shared/src/main/java/rikka/shizuku/server/Service.java")), StandardCharsets.UTF_8);
+        String transactRemote = source.substring(source.indexOf("void transactRemote("), source.indexOf("public final int getVersion()"));
+        int refuse = transactRemote.indexOf("if (targetBinder instanceof Binder) {");
+        assertTrue(refuse >= 0);
+        assertTrue(transactRemote.substring(refuse).split("}")[0].contains("throw new SecurityException("));
+        assertTrue(refuse < transactRemote.indexOf("targetBinder.getInterfaceDescriptor()"));
+        assertTrue(refuse < transactRemote.indexOf("targetBinder.transact("));
+        // The only place where the server calls a binder an app chose with its own identity.
+        assertTrue(source.indexOf("clearCallingIdentity()") == source.lastIndexOf("clearCallingIdentity()"));
+    }
 }
