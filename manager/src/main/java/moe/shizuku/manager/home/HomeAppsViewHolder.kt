@@ -226,10 +226,14 @@ class HomeAppsViewHolder(
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
             var on = false
+            // Set while the code moves the switch, so only the user's tap or drag changes the access.
+            var showing = false
             fun show(state: AuthorizationManager.GrantState?) {
                 states[entry(pi)] = state
                 on = state?.on == true
+                showing = true
                 row.switchWidget.isChecked = on
+                showing = false
                 val until = state?.timedUntil ?: 0
                 // The app may use another language than the system, so format with the app's locale.
                 row.summary.text = if (until > 0) context.getString(R.string.home_apps_allowed_until,
@@ -242,7 +246,7 @@ class HomeAppsViewHolder(
                     maxOf(until - System.currentTimeMillis(), 1000L))
             }
             show(states[entry(pi)])
-            val toggle = View.OnClickListener {
+            val toggle = {
                 // What the row shows decides, not a new read: once a timed grant has run out, turning off
                 // the row that still shows "on" would otherwise grant for good.
                 val change = {
@@ -251,19 +255,20 @@ class HomeAppsViewHolder(
                     onChanged()
                 }
                 if (on) change() else {
-                    // The tap has moved the switch already. It goes on once the screen lock is passed.
-                    row.switchWidget.isChecked = false
+                    // A tap or drag has moved the switch already. It goes on once the screen lock is passed.
+                    show(states[entry(pi)])
                     context.confirmGrant(app.label, change)
                 }
             }
             // With the access log on, the row shows it. Otherwise a tap on an app with access opens
-            // its scopes, and on any other app it turns the access on. The switch always changes the access.
-            row.switchWidget.setOnClickListener(toggle)
+            // its scopes, and on any other app it turns the access on. The switch always changes the access,
+            // whether it is tapped or dragged.
+            row.switchWidget.setOnCheckedChangeListener { _, checked -> if (!showing && checked != on) toggle() }
             row.root.setOnClickListener {
                 when {
                     UsageInsight.isAccessLogEnabled() -> showAccessLog(context, app.label, ai.uid)
                     on -> showScopes(context, app.label, ai.uid, onChanged)
-                    else -> toggle.onClick(it)
+                    else -> toggle()
                 }
             }
             row.root.setOnLongClickListener {
