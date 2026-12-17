@@ -49,6 +49,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.*
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.confirmWithScreenLock
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.app.ThemeHelper
@@ -347,6 +348,16 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         // The prompt needs the device credential option of Android 11.
         findPreference<Preference>(KEY_CONFIRM_GRANTS)!!.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+        // Turning a protection off asks as a grant does. Otherwise whoever wants past it turns it off first.
+        for (key in listOf(KEY_CONFIRM_GRANTS, KEY_BLOCK_REQUESTS)) {
+            findPreference<TwoStatePreference>(key)!!.setOnPreferenceChangeListener { preference, newValue ->
+                if (newValue != false) return@setOnPreferenceChangeListener true
+                requireActivity().confirmWithScreenLock("${preference.title}: ${getString(R.string.off)}") {
+                    (preference as TwoStatePreference).isChecked = false
+                }
+                false
+            }
+        }
 
         findPreference<Preference>(KEY_ANNOUNCE_STATE)!!.summary =
             context.getString(R.string.settings_announce_state_summary, ShizukuStateMachine.ACTION_STATE_CHANGED)

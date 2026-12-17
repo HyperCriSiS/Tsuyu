@@ -1,7 +1,9 @@
 package moe.shizuku.manager.home
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import rikka.shizuku.TsuyuConstants
 
@@ -45,5 +47,30 @@ class ScopesDialogTest {
         assertEquals(0 to 9, scopeCount(0))
         assertEquals(9 to 9, scopeCount(-1))
         assertEquals(2 to 9, scopeCount(TsuyuConstants.SCOPE_SHELL or TsuyuConstants.SCOPE_SETTINGS))
+    }
+
+    @Test
+    fun `only a change that gives more counts as widening`() {
+        val binder = TsuyuConstants.SCOPE_BINDER
+        val shell = TsuyuConstants.SCOPE_SHELL
+        // A scope more, also when another one goes.
+        assertTrue(widensAccess(binder, emptyList(), binder or shell, emptyList()))
+        assertTrue(widensAccess(binder, emptyList(), shell, emptyList()))
+        // The same or less.
+        assertFalse(widensAccess(binder or shell, emptyList(), binder or shell, emptyList()))
+        assertFalse(widensAccess(binder or shell, emptyList(), binder, emptyList()))
+        assertFalse(widensAccess(binder, emptyList(), 0, emptyList()))
+    }
+
+    @Test
+    fun `a system service more or no limit at all counts as widening`() {
+        val binder = TsuyuConstants.SCOPE_BINDER
+        // No named service means all of them.
+        assertTrue(widensAccess(binder, listOf("a"), binder, emptyList()))
+        assertTrue(widensAccess(binder, listOf("a"), binder, listOf("a", "b")))
+        assertTrue(widensAccess(binder, listOf("a"), binder, listOf("b")))
+        assertFalse(widensAccess(binder, listOf("a", "b"), binder, listOf("a")))
+        assertFalse(widensAccess(binder, listOf("a", "b"), binder, listOf("b", "a")))
+        assertFalse(widensAccess(binder, emptyList(), binder, listOf("a")))
     }
 }

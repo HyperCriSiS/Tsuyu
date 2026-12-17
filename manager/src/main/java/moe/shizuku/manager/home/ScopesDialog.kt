@@ -19,6 +19,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.button.MaterialButton
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppAlertDialogBuilder
+import moe.shizuku.manager.authorization.confirmGrant
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
@@ -64,6 +65,13 @@ internal fun servicesToSave(checked: Collection<String>, listed: Collection<Stri
         else -> names
     }
 }
+
+/**
+ * Whether a change gives an app more than it has: a scope, or a system service it could not call. No named
+ * service means all of them. Giving more is a grant and is confirmed like one.
+ */
+internal fun widensAccess(scopes: Int, services: Collection<String>, newScopes: Int, newServices: Collection<String>) =
+    newScopes and scopes.inv() != 0 || (services.isNotEmpty() && (newServices.isEmpty() || !services.containsAll(newServices)))
 
 /** The interfaces named in the output of `service list`, sorted. */
 internal fun parseServiceList(output: String): List<String> =
@@ -226,10 +234,14 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> U
             return@setOnClickListener
         }
         val granted = SCOPES.filterIndexed { index, _ -> boxes[index].isChecked }.fold(0) { all, scope -> all or scope.first }
-        // The server refuses what it can't store, and it may have stopped meanwhile.
-        runCatching { UsageInsight.setScopes(uid, granted, chosen) }
-            .onSuccess { onSaved() }
-            .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
+        val save = {
+            // The server refuses what it can't store, and it may have stopped meanwhile.
+            runCatching { UsageInsight.setScopes(uid, granted, chosen) }
+                .onSuccess { onSaved() }
+                .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
+            Unit
+        }
+        if (widensAccess(scopes, services, granted, chosen)) context.confirmGrant(label.toString(), save) else save()
         dialog.dismiss()
     }
 }
