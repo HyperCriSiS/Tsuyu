@@ -286,6 +286,10 @@
     <string name="permission_label">nok pa Tsuyu</string>
     <string name="permission_description">Nuya\' b\'ey chi ri app nuwokisaj Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[¿Nayaj b\'ey chi <b>%1$s</b> nitikïr nu%2$s?]]></string>
+    <string name="request_detail_source">Xyak pa ruwi\': %1$s</string>
+    <string name="request_detail_source_unknown">Man etaman ta ri akuchi\' petenäq (yakb\'äl o adb)</string>
+    <string name="request_detail_installed">Xyak: %1$s</string>
+    <string name="request_detail_signature">Juch\'uj: %1$s</string>
     <string name="grant_dialog_button_allow_always">Taya\' b\'ey junelïk</string>
     <string name="grant_dialog_button_allow_five_minutes">Taya\' b\'ey 5 ch\'utiramaj</string>
     <string name="grant_dialog_button_allow_custom">Taya\' b\'ey jun q\'ij rub\'anon awi\'</string>

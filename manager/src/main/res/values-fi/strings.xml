@@ -286,6 +286,10 @@
     <string name="permission_label">käyttää Tsuyua</string>
     <string name="permission_description">Sallii sovelluksen käyttää Tsuyua.</string>
     <string name="permission_warning_template"><![CDATA[Sallitaanko sovelluksen <b>%1$s</b> %2$s?]]></string>
+    <string name="request_detail_source">Asennuslähde: %1$s</string>
+    <string name="request_detail_source_unknown">Tuntematon lähde (tiedosto tai adb)</string>
+    <string name="request_detail_installed">Asennettu: %1$s</string>
+    <string name="request_detail_signature">Allekirjoitus: %1$s</string>
     <string name="grant_dialog_button_allow_always">Salli aina</string>
     <string name="grant_dialog_button_allow_five_minutes">Salli 5 minuutiksi</string>
     <string name="grant_dialog_button_allow_custom">Salli omaksi ajaksi</string>

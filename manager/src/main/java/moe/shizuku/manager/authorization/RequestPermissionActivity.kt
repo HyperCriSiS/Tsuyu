@@ -4,8 +4,11 @@ import moe.shizuku.manager.utils.ActivityLog
 import android.app.Activity
 import android.app.Dialog
 import android.content.Context
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ContextWrapper
 import android.content.pm.ApplicationInfo
+import android.content.pm.InstallSourceInfo
 import android.content.pm.PackageManager
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
@@ -15,14 +18,20 @@ import android.icu.util.MeasureUnit
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.IBinder
 import android.text.InputType
 import android.text.TextUtils
+import android.text.format.DateUtils
 import androidx.core.text.BidiFormatter
 import android.text.method.LinkMovementMethod
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
+import com.google.android.material.color.MaterialColors
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
@@ -35,10 +44,14 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppActivity
 import moe.shizuku.manager.databinding.ConfirmationDialogBinding
 import moe.shizuku.manager.ktx.toHtml
+import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.Logger.LOGGER
+import moe.shizuku.manager.utils.ShizukuSystemApis
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
+import rikka.shizuku.ShizukuBinderWrapper
+import rikka.shizuku.SystemServiceHelper
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
 import rikka.shizuku.server.ServerConstants.REQUEST_PERMISSION_REPLY_CONFIG_ONLY
@@ -53,6 +66,27 @@ internal fun customGrantMinutes(text: String): Int? = text.trim().toIntOrNull()?
 private const val MAX_LABEL_LENGTH = 64
 private const val BIDI_CONTROLS = "\u061C\u200E\u200F\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2068\u2069"
 private val WHITESPACE = Regex("[\\s\\p{Z}]+")
+
+// Installers that say nothing about where the file came from.
+private val NO_SOURCE = setOf("com.android.shell", "com.android.packageinstaller", "com.google.android.packageinstaller")
+
+/**
+ * The store or app that installed [packageName], null for a file or adb. Asked through the server, since
+ * the manager cannot see other apps. A file opened in the system installer counts the app that opened it.
+ */
+private fun installerOf(packageName: String, userId: Int): String? = runCatching {
+    val pm = Class.forName("android.content.pm.IPackageManager\$Stub").getMethod("asInterface", IBinder::class.java)
+        .invoke(null, ShizukuBinderWrapper(SystemServiceHelper.getSystemService("package")))!!
+    val names = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        // Android 14 added the user to the call.
+        val method = pm.javaClass.methods.first { it.name == "getInstallSourceInfo" }
+        val info = (if (method.parameterCount == 2) method.invoke(pm, packageName, userId) else method.invoke(pm, packageName)) as InstallSourceInfo
+        listOf(info.installingPackageName, info.initiatingPackageName)
+    } else {
+        listOf(pm.javaClass.getMethod("getInstallerPackageName", String::class.java).invoke(pm, packageName) as String?)
+    }
+    names.firstOrNull { it != null && it !in NO_SOURCE }
+}.getOrNull()
 
 /** Makes an app label safe to show: it comes from the requesting app and may try to spoof the dialog. */
 internal fun sanitizeLabel(label: CharSequence): String {
@@ -229,11 +263,11 @@ class RequestPermissionActivity : AppActivity() {
                 pendingDeny?.invoke()
                 finish()
             },
-            onAllowAnyway = { showRequest(uid, pid, requestCode, label, configOnly = true) }
+            onAllowAnyway = { showRequest(uid, pid, requestCode, label, ai.packageName, configOnly = true) }
         )
         if (canGrant) {
             pendingDeny = null
-            showRequest(uid, pid, requestCode, label, configOnly = false)
+            showRequest(uid, pid, requestCode, label, ai.packageName, configOnly = false)
         }
     }
 
@@ -242,8 +276,46 @@ class RequestPermissionActivity : AppActivity() {
         super.onDestroy()
     }
 
+    /** Where the app came from, how new it is and who signed it, so that an impostor stands out. */
+    private fun ConfirmationDialogBinding.showDetails(packageName: String, userId: Int) {
+        val pi = Backup.packageInfo(packageName, userId) ?: return
+        details.isVisible = true
+        title.updatePadding(bottom = (8 * resources.displayMetrics.density).toInt())
+
+        val installer = installerOf(packageName, userId)
+        val source = installer?.let {
+            ShizukuSystemApis.getPackageInfo(it, 0, userId)?.applicationInfo?.let { ai -> sanitizeLabel(ai.loadLabel(packageManager)) }?.ifEmpty { null } ?: it
+        }
+        detailSource.text = getString(R.string.request_detail_source, source ?: getString(R.string.request_detail_source_unknown))
+
+        val now = System.currentTimeMillis()
+        detailInstalled.text = getString(R.string.request_detail_installed,
+            DateUtils.getRelativeTimeSpanString(pi.firstInstallTime, now, DateUtils.MINUTE_IN_MILLIS))
+        if (now - pi.firstInstallTime < DateUtils.DAY_IN_MILLIS) {
+            val size = (18 * resources.displayMetrics.density).toInt()
+            val warning = ContextCompat.getDrawable(this@RequestPermissionActivity, R.drawable.ic_warning_24)!!.mutate().apply {
+                setTint(MaterialColors.getColor(detailInstalled, R.attr.goldColor))
+                setBounds(0, 0, size, size)
+            }
+            detailInstalled.setCompoundDrawablesRelative(warning, null, null, null)
+            detailInstalled.setTextColor(MaterialColors.getColor(detailInstalled, android.R.attr.textColorPrimary))
+        }
+
+        val fingerprint = Backup.signers(pi).firstOrNull()?.uppercase()?.chunked(2)?.joinToString(":")
+        if (fingerprint == null) {
+            detailSignature.isVisible = false
+            return
+        }
+        detailSignature.text = getString(R.string.request_detail_signature, fingerprint.take(11) + "\u2026")
+        detailSignature.setOnClickListener {
+            getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("SHA-256", fingerprint))
+            Toast.makeText(this@RequestPermissionActivity, R.string.toast_copied_to_clipboard, Toast.LENGTH_SHORT).show()
+        }
+        detailSignature.setOnLongClickListener { it.performClick() }
+    }
+
     /** [configOnly]: "Allow all the time" is stored without the runtime permission. The limited grants never use it. */
-    private fun showRequest(uid: Int, pid: Int, requestCode: Int, label: String, configOnly: Boolean) {
+    private fun showRequest(uid: Int, pid: Int, requestCode: Int, label: String, packageName: String, configOnly: Boolean) {
         // The log gets the answer only if it reached the server: a dead service has granted nothing.
         fun answer(event: ActivityLog.Event, detail: String, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false) {
             if (setResult(uid, pid, requestCode, allowed, onetime, expiresIn, configOnly)) {
@@ -293,6 +365,7 @@ class RequestPermissionActivity : AppActivity() {
             }
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
                     TextUtils.htmlEncode(BidiFormatter.getInstance().unicodeWrap(label)), getString(R.string.permission_group_description)))
+            showDetails(packageName, uid / 100000)
         }
 
         dialog = AppAlertDialogBuilder(this)

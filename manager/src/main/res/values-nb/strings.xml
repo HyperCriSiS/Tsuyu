@@ -286,6 +286,10 @@
     <string name="permission_label">få tilgang til Tsuyu</string>
     <string name="permission_description">Lar appen bruke Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Tillate at <b>%1$s</b> skal %2$s?]]></string>
+    <string name="request_detail_source">Installert fra: %1$s</string>
+    <string name="request_detail_source_unknown">Ukjent kilde (fil eller adb)</string>
+    <string name="request_detail_installed">Installert: %1$s</string>
+    <string name="request_detail_signature">Signatur: %1$s</string>
     <string name="grant_dialog_button_allow_always">Tillat hele tiden</string>
     <string name="grant_dialog_button_allow_five_minutes">Tillat i 5 minutter</string>
     <string name="grant_dialog_button_allow_custom">Tillat i egendefinert tid</string>

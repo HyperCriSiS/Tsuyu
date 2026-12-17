@@ -286,6 +286,10 @@
     <string name="permission_label">גישה ל-Tsuyu</string>
     <string name="permission_description">מאפשר לאפליקציה להשתמש ב-Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[לאפשר ל-<b>%1$s</b> %2$s?]]></string>
+    <string name="request_detail_source">הותקנה מ: %1$s</string>
+    <string name="request_detail_source_unknown">מקור לא ידוע (קובץ או adb)</string>
+    <string name="request_detail_installed">הותקנה: %1$s</string>
+    <string name="request_detail_signature">חתימה: %1$s</string>
     <string name="grant_dialog_button_allow_always">אפשר תמיד</string>
     <string name="grant_dialog_button_allow_five_minutes">אפשר ל-5 דקות</string>
     <string name="grant_dialog_button_allow_custom">אפשר לזמן מותאם אישית</string>

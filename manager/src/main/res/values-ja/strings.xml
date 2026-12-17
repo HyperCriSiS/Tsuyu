@@ -286,6 +286,10 @@
     <string name="permission_label">Tsuyu にアクセス</string>
     <string name="permission_description">アプリによる Tsuyu の使用を許可します。</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> に %2$s を許可しますか？]]></string>
+    <string name="request_detail_source">インストール元: %1$s</string>
+    <string name="request_detail_source_unknown">不明な提供元（ファイルまたは adb）</string>
+    <string name="request_detail_installed">インストール: %1$s</string>
+    <string name="request_detail_signature">署名: %1$s</string>
     <string name="grant_dialog_button_allow_always">常に許可</string>
     <string name="grant_dialog_button_allow_five_minutes">5 分間だけ許可</string>
     <string name="grant_dialog_button_allow_custom">時間を指定して許可</string>

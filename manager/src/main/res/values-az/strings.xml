@@ -286,6 +286,10 @@
     <string name="permission_label">Tsuyu tətbiqinə giriş</string>
     <string name="permission_description">Tətbiqə Tsuyu istifadə etməyə icazə verin.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> tətbiqinə bu əməliyyata icazə verilsin: %2$s?]]></string>
+    <string name="request_detail_source">Quraşdırma mənbəyi: %1$s</string>
+    <string name="request_detail_source_unknown">Naməlum mənbə (fayl və ya adb)</string>
+    <string name="request_detail_installed">Quraşdırılıb: %1$s</string>
+    <string name="request_detail_signature">İmza: %1$s</string>
     <string name="grant_dialog_button_allow_always">Həmişə icazə ver</string>
     <string name="grant_dialog_button_allow_five_minutes">5 dəqiqəlik icazə ver</string>
     <string name="grant_dialog_button_allow_custom">Fərdi müddətə icazə ver</string>

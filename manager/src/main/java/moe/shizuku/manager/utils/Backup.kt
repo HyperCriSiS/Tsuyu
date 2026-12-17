@@ -226,7 +226,7 @@ object Backup {
     }
 
     @Suppress("DEPRECATION")
-    private fun packageInfo(packageName: String, userId: Int): PackageInfo? {
+    internal fun packageInfo(packageName: String, userId: Int): PackageInfo? {
         val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
         return ShizukuSystemApis.getPackageInfo(packageName, flags.toLong(), userId)
     }

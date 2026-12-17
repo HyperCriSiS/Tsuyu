@@ -286,6 +286,10 @@
     <string name="permission_label">Tsuyu-д хандах</string>
     <string name="permission_description">Аппад Tsuyu-г ашиглахыг зөвшөөрнө.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b>-д %2$s зөвшөөрөх үү?]]></string>
+    <string name="request_detail_source">Суулгасан эх сурвалж: %1$s</string>
+    <string name="request_detail_source_unknown">Тодорхойгүй эх сурвалж (файл эсвэл adb)</string>
+    <string name="request_detail_installed">Суулгасан: %1$s</string>
+    <string name="request_detail_signature">Гарын үсэг: %1$s</string>
     <string name="grant_dialog_button_allow_always">Үргэлж зөвшөөрөх</string>
     <string name="grant_dialog_button_allow_five_minutes">5 минутын турш зөвшөөрөх</string>
     <string name="grant_dialog_button_allow_custom">Тохируулсан хугацаанд зөвшөөрөх</string>

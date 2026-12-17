@@ -286,6 +286,10 @@
     <string name="permission_label">truy cập Tsuyu</string>
     <string name="permission_description">Cho phép ứng dụng dùng Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Cho phép <b>%1$s</b> %2$s?]]></string>
+    <string name="request_detail_source">Cài đặt từ: %1$s</string>
+    <string name="request_detail_source_unknown">Nguồn không xác định (tệp hoặc adb)</string>
+    <string name="request_detail_installed">Đã cài đặt: %1$s</string>
+    <string name="request_detail_signature">Chữ ký: %1$s</string>
     <string name="grant_dialog_button_allow_always">Luôn cho phép</string>
     <string name="grant_dialog_button_allow_five_minutes">Cho phép trong 5 phút</string>
     <string name="grant_dialog_button_allow_custom">Cho phép trong thời gian tùy chỉnh</string>

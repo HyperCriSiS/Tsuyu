@@ -286,6 +286,10 @@
     <string name="permission_label">dostop do Tsuyu</string>
     <string name="permission_description">Aplikaciji dovoli uporabo Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Aplikaciji <b>%1$s</b> dovolite: %2$s?]]></string>
+    <string name="request_detail_source">Nameščeno iz: %1$s</string>
+    <string name="request_detail_source_unknown">Neznan vir (datoteka ali adb)</string>
+    <string name="request_detail_installed">Nameščeno: %1$s</string>
+    <string name="request_detail_signature">Podpis: %1$s</string>
     <string name="grant_dialog_button_allow_always">Vedno dovoli</string>
     <string name="grant_dialog_button_allow_five_minutes">Dovoli za 5 minut</string>
     <string name="grant_dialog_button_allow_custom">Dovoli za čas po meri</string>

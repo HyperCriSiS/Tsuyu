@@ -286,6 +286,10 @@
     <string name="permission_label">na Tsuyu pśistup měś</string>
     <string name="permission_description">Dowólujo aplikaciji, Tsuyu wužywaś.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> dowóliś, aby %2$s?]]></string>
+    <string name="request_detail_source">Instalěrowane z: %1$s</string>
+    <string name="request_detail_source_unknown">Njeznate žrědło (dataja abo adb)</string>
+    <string name="request_detail_installed">Instalěrowane: %1$s</string>
+    <string name="request_detail_signature">Signatura: %1$s</string>
     <string name="grant_dialog_button_allow_always">Pśecej dowóliś</string>
     <string name="grant_dialog_button_allow_five_minutes">Na 5 minutow dowóliś</string>
     <string name="grant_dialog_button_allow_custom">Na swójski cas dowóliś</string>

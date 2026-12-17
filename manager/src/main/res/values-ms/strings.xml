@@ -286,6 +286,10 @@
     <string name="permission_label">mengakses Tsuyu</string>
     <string name="permission_description">Benarkan apl menggunakan Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Benarkan <b>%1$s</b> untuk %2$s?]]></string>
+    <string name="request_detail_source">Dipasang dari: %1$s</string>
+    <string name="request_detail_source_unknown">Sumber tidak diketahui (fail atau adb)</string>
+    <string name="request_detail_installed">Dipasang: %1$s</string>
+    <string name="request_detail_signature">Tandatangan: %1$s</string>
     <string name="grant_dialog_button_allow_always">Benarkan sepanjang masa</string>
     <string name="grant_dialog_button_allow_five_minutes">Benarkan selama 5 minit</string>
     <string name="grant_dialog_button_allow_custom">Benarkan selama masa tersuai</string>

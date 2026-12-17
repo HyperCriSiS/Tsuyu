@@ -286,6 +286,10 @@
     <string name="permission_label">rochtain a fháil ar Tsuyu</string>
     <string name="permission_description">Lig don aip Tsuyu a úsáid.</string>
     <string name="permission_warning_template"><![CDATA[An ligfidh tú do <b>%1$s</b> %2$s?]]></string>
+    <string name="request_detail_source">Suiteáilte ó: %1$s</string>
+    <string name="request_detail_source_unknown">Foinse anaithnid (comhad nó adb)</string>
+    <string name="request_detail_installed">Suiteáilte: %1$s</string>
+    <string name="request_detail_signature">Síniú: %1$s</string>
     <string name="grant_dialog_button_allow_always">Lig i gcónaí</string>
     <string name="grant_dialog_button_allow_five_minutes">Lig ar feadh 5 nóiméad</string>
     <string name="grant_dialog_button_allow_custom">Lig ar feadh tréimhse shaincheaptha</string>

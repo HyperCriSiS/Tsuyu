@@ -286,6 +286,10 @@
     <string name="permission_label">tagong krije ta Tsuyu</string>
     <string name="permission_description">Lit de app Tsuyu brûke.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> tastean om %2$s?]]></string>
+    <string name="request_detail_source">Ynstallearre fan: %1$s</string>
+    <string name="request_detail_source_unknown">Unbekende boarne (bestân of adb)</string>
+    <string name="request_detail_installed">Ynstallearre: %1$s</string>
+    <string name="request_detail_signature">Hantekening: %1$s</string>
     <string name="grant_dialog_button_allow_always">Altyd tastean</string>
     <string name="grant_dialog_button_allow_five_minutes">5 minuten tastean</string>
     <string name="grant_dialog_button_allow_custom">Oanpaste tiid tastean</string>

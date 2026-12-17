@@ -286,6 +286,10 @@
     <string name="permission_label">Tsuyu-ზე წვდომა</string>
     <string name="permission_description">აპს აძლევს Tsuyu-ს გამოყენების უფლებას.</string>
     <string name="permission_warning_template"><![CDATA[დაუშვათ <b>%1$s</b>-ს: %2$s?]]></string>
+    <string name="request_detail_source">დაინსტალირდა წყაროდან: %1$s</string>
+    <string name="request_detail_source_unknown">უცნობი წყარო (ფაილი ან adb)</string>
+    <string name="request_detail_installed">დაინსტალირდა: %1$s</string>
+    <string name="request_detail_signature">ხელმოწერა: %1$s</string>
     <string name="grant_dialog_button_allow_always">ყოველთვის დაშვება</string>
     <string name="grant_dialog_button_allow_five_minutes">5 წუთით დაშვება</string>
     <string name="grant_dialog_button_allow_custom">საკუთარი დროით დაშვება</string>

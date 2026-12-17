@@ -286,6 +286,10 @@
     <string name="permission_label">Tsuyu অ্যাক্সেস করা</string>
     <string name="permission_description">অ্যাপটিকে Tsuyu ব্যবহারের অনুমতি দিন।</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b>-কে %2$s অনুমতি দেবেন?]]></string>
+    <string name="request_detail_source">যেখান থেকে ইনস্টল: %1$s</string>
+    <string name="request_detail_source_unknown">অজানা উৎস (ফাইল বা adb)</string>
+    <string name="request_detail_installed">ইনস্টল হয়েছে: %1$s</string>
+    <string name="request_detail_signature">স্বাক্ষর: %1$s</string>
     <string name="grant_dialog_button_allow_always">সবসময় অনুমতি দিন</string>
     <string name="grant_dialog_button_allow_five_minutes">৫ মিনিটের জন্য অনুমতি দিন</string>
     <string name="grant_dialog_button_allow_custom">কাস্টম সময়ের জন্য অনুমতি দিন</string>

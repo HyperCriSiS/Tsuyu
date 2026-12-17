@@ -286,6 +286,10 @@
     <string name="permission_label">الوصول إلى Tsuyu</string>
     <string name="permission_description">السماح للتطبيق باستخدام Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[هل تريد السماح لتطبيق <b>%1$s</b> بـ%2$s؟]]></string>
+    <string name="request_detail_source">مثبّت من: %1$s</string>
+    <string name="request_detail_source_unknown">مصدر غير معروف (ملف أو adb)</string>
+    <string name="request_detail_installed">تاريخ التثبيت: %1$s</string>
+    <string name="request_detail_signature">التوقيع: %1$s</string>
     <string name="grant_dialog_button_allow_always">السماح دائمًا</string>
     <string name="grant_dialog_button_allow_five_minutes">السماح لمدة 5 دقائق</string>
     <string name="grant_dialog_button_allow_custom">السماح لمدة مخصّصة</string>

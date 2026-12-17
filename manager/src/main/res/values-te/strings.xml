@@ -286,6 +286,10 @@
     <string name="permission_label">Tsuyuను యాక్సెస్ చేయడానికి</string>
     <string name="permission_description">Tsuyuను ఉపయోగించడానికి యాప్‌ను అనుమతించండి.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b>ను %2$s అనుమతించాలా?]]></string>
+    <string name="request_detail_source">ఇక్కడి నుండి ఇన్‌స్టాల్ చేయబడింది: %1$s</string>
+    <string name="request_detail_source_unknown">తెలియని మూలం (ఫైల్ లేదా adb)</string>
+    <string name="request_detail_installed">ఇన్‌స్టాల్ చేయబడింది: %1$s</string>
+    <string name="request_detail_signature">సంతకం: %1$s</string>
     <string name="grant_dialog_button_allow_always">ఎల్లప్పుడూ అనుమతించు</string>
     <string name="grant_dialog_button_allow_five_minutes">5 నిమిషాల పాటు అనుమతించు</string>
     <string name="grant_dialog_button_allow_custom">అనుకూల సమయం పాటు అనుమతించు</string>

@@ -286,6 +286,10 @@
     <string name="permission_label">存取 Tsuyu</string>
     <string name="permission_description">允許這個應用程式使用 Tsuyu。</string>
     <string name="permission_warning_template"><![CDATA[要允許 <b>%1$s</b> %2$s 嗎？]]></string>
+    <string name="request_detail_source">安裝來源：%1$s</string>
+    <string name="request_detail_source_unknown">不明來源（檔案或 adb）</string>
+    <string name="request_detail_installed">安裝時間：%1$s</string>
+    <string name="request_detail_signature">簽章：%1$s</string>
     <string name="grant_dialog_button_allow_always">一律允許</string>
     <string name="grant_dialog_button_allow_five_minutes">允許 5 分鐘</string>
     <string name="grant_dialog_button_allow_custom">允許自訂時間長度</string>

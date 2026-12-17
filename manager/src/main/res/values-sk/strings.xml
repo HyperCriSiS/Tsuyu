@@ -286,6 +286,10 @@
     <string name="permission_label">prístup k Tsuyu</string>
     <string name="permission_description">Umožní aplikácii používať Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Povoliť aplikácii <b>%1$s</b> %2$s?]]></string>
+    <string name="request_detail_source">Nainštalované z: %1$s</string>
+    <string name="request_detail_source_unknown">Neznámy zdroj (súbor alebo adb)</string>
+    <string name="request_detail_installed">Nainštalované: %1$s</string>
+    <string name="request_detail_signature">Podpis: %1$s</string>
     <string name="grant_dialog_button_allow_always">Povoliť vždy</string>
     <string name="grant_dialog_button_allow_five_minutes">Povoliť na 5 minút</string>
     <string name="grant_dialog_button_allow_custom">Povoliť na vlastný čas</string>

@@ -286,6 +286,10 @@
     <string name="permission_label">mengakses Tsuyu</string>
     <string name="permission_description">Mengizinkan aplikasi memakai Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Izinkan <b>%1$s</b> untuk %2$s?]]></string>
+    <string name="request_detail_source">Dipasang dari: %1$s</string>
+    <string name="request_detail_source_unknown">Sumber tidak dikenal (file atau adb)</string>
+    <string name="request_detail_installed">Dipasang: %1$s</string>
+    <string name="request_detail_signature">Tanda tangan: %1$s</string>
     <string name="grant_dialog_button_allow_always">Izinkan setiap saat</string>
     <string name="grant_dialog_button_allow_five_minutes">Izinkan selama 5 menit</string>
     <string name="grant_dialog_button_allow_custom">Izinkan selama waktu kustom</string>

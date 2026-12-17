@@ -286,6 +286,10 @@
     <string name="permission_label">получать доступ к Tsuyu</string>
     <string name="permission_description">Разрешает приложению использовать Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Разрешить приложению <b>%1$s</b> %2$s?]]></string>
+    <string name="request_detail_source">Источник установки: %1$s</string>
+    <string name="request_detail_source_unknown">Неизвестный источник (файл или adb)</string>
+    <string name="request_detail_installed">Установлено: %1$s</string>
+    <string name="request_detail_signature">Подпись: %1$s</string>
     <string name="grant_dialog_button_allow_always">Разрешить всегда</string>
     <string name="grant_dialog_button_allow_five_minutes">Разрешить на 5 минут</string>
     <string name="grant_dialog_button_allow_custom">Разрешить на своё время</string>

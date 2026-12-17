@@ -286,6 +286,10 @@
     <string name="permission_label">пристапува до Tsuyu</string>
     <string name="permission_description">Дозволува апликацијата да го користи Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Да се дозволи на <b>%1$s</b> да %2$s?]]></string>
+    <string name="request_detail_source">Инсталирано од: %1$s</string>
+    <string name="request_detail_source_unknown">Непознат извор (датотека или adb)</string>
+    <string name="request_detail_installed">Инсталирано: %1$s</string>
+    <string name="request_detail_signature">Потпис: %1$s</string>
     <string name="grant_dialog_button_allow_always">Дозволи секогаш</string>
     <string name="grant_dialog_button_allow_five_minutes">Дозволи 5 минути</string>
     <string name="grant_dialog_button_allow_custom">Дозволи прилагодено време</string>

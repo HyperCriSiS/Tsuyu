@@ -286,6 +286,10 @@
     <string name="permission_label">Zugriff auf Tsuyu</string>
     <string name="permission_description">Erlaubt der App, Tsuyu zu nutzen.</string>
     <string name="permission_warning_template"><![CDATA[<b>%1$s</b> %2$s erlauben?]]></string>
+    <string name="request_detail_source">Installiert über: %1$s</string>
+    <string name="request_detail_source_unknown">Unbekannte Quelle (Datei oder adb)</string>
+    <string name="request_detail_installed">Installiert: %1$s</string>
+    <string name="request_detail_signature">Signatur: %1$s</string>
     <string name="grant_dialog_button_allow_always">Immer erlauben</string>
     <string name="grant_dialog_button_allow_five_minutes">5 Minuten erlauben</string>
     <string name="grant_dialog_button_allow_custom">Eigene Dauer erlauben</string>

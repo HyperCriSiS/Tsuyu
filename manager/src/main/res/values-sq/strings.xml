@@ -286,6 +286,10 @@
     <string name="permission_label">përdorë Tsuyu</string>
     <string name="permission_description">Lejon aplikacionin të përdorë Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Të lejohet <b>%1$s</b> të %2$s?]]></string>
+    <string name="request_detail_source">Instaluar nga: %1$s</string>
+    <string name="request_detail_source_unknown">Burim i panjohur (skedar ose adb)</string>
+    <string name="request_detail_installed">Instaluar: %1$s</string>
+    <string name="request_detail_signature">Nënshkrimi: %1$s</string>
     <string name="grant_dialog_button_allow_always">Lejo gjithmonë</string>
     <string name="grant_dialog_button_allow_five_minutes">Lejo për 5 minuta</string>
     <string name="grant_dialog_button_allow_custom">Lejo për një kohë të personalizuar</string>

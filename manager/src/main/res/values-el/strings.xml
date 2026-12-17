@@ -286,6 +286,10 @@
     <string name="permission_label">πρόσβαση στο Tsuyu</string>
     <string name="permission_description">Επιτρέπει στην εφαρμογή να χρησιμοποιεί το Tsuyu.</string>
     <string name="permission_warning_template"><![CDATA[Να επιτρέπεται στην εφαρμογή <b>%1$s</b>: %2$s;]]></string>
+    <string name="request_detail_source">Εγκατάσταση από: %1$s</string>
+    <string name="request_detail_source_unknown">Άγνωστη πηγή (αρχείο ή adb)</string>
+    <string name="request_detail_installed">Εγκαταστάθηκε: %1$s</string>
+    <string name="request_detail_signature">Υπογραφή: %1$s</string>
     <string name="grant_dialog_button_allow_always">Να επιτρέπεται πάντα</string>
     <string name="grant_dialog_button_allow_five_minutes">Να επιτρέπεται για 5 λεπτά</string>
     <string name="grant_dialog_button_allow_custom">Να επιτρέπεται για προσαρμοσμένο χρόνο</string>

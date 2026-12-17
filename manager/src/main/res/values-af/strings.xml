@@ -286,6 +286,10 @@
     <string name="permission_label">toegang tot Tsuyu kry</string>
     <string name="permission_description">Laat die program toe om Tsuyu te gebruik.</string>
     <string name="permission_warning_template"><![CDATA[Laat <b>%1$s</b> toe om %2$s?]]></string>
+    <string name="request_detail_source">Geïnstalleer vanaf: %1$s</string>
+    <string name="request_detail_source_unknown">Onbekende bron (lêer of adb)</string>
+    <string name="request_detail_installed">Geïnstalleer: %1$s</string>
+    <string name="request_detail_signature">Handtekening: %1$s</string>
     <string name="grant_dialog_button_allow_always">Laat altyd toe</string>
     <string name="grant_dialog_button_allow_five_minutes">Laat vir 5 minute toe</string>
     <string name="grant_dialog_button_allow_custom">Laat vir eie tyd toe</string>
