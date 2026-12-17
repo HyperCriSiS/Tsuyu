@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Pidä langaton vianetsintä käytössä</string>
     <string name="settings_boot_mode_summary">%s. Jos vain TCP-portti avataan, USB-vianetsintä jää päälle ja portti auki, kun Tsuyu ei ole käynnissä</string>
     <string name="settings_trusted_wifi_background_note">Luotetusta verkosta poistuminen huomataan vain, kun Tsuyu on käynnissä taustalla, esimerkiksi Watchdog päällä</string>
+    <string name="settings_wireless_off_stops_service">Langaton vianetsintä poistetaan käytöstä tässä verkossa. USB-vianetsintä ei ole käytössä, joten Tsuyu pysähtyy. Jatketaanko?</string>
     <string name="settings_trusted_wifi">Langaton vianetsintä vain luotetussa Wi-Fi-verkossa</string>
     <string name="settings_trusted_wifi_short">Vain luotetuissa verkoissa. Vaatii pääsyn sijaintiin</string>
     <string name="settings_trusted_wifi_summary">Automaattiset käynnistykset ottavat langattoman vianetsinnän käyttöön vain, kun laite on yhteydessä luotettuun verkkoon. Se poistetaan käytöstä, kun laite poistuu verkosta. Tsuyu tarvitsee sijaintiluvan koko ajan verkon nimen lukemiseen</string>

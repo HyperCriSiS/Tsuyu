@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Kablosuz hata ayıklamayı açık tut</string>
     <string name="settings_boot_mode_summary">%s. Yalnızca TCP portunu açmak, Tsuyu çalışmıyorken USB hata ayıklamayı ve portu açık bırakır</string>
     <string name="settings_trusted_wifi_background_note">Güvenilir ağdan ayrılma yalnızca Tsuyu arka planda çalışırken fark edilir, örneğin Watchdog açıkken</string>
+    <string name="settings_wireless_off_stops_service">Kablosuz hata ayıklama bu ağda kapatılacak. USB hata ayıklama kapalı olduğundan Tsuyu duracak. Devam edilsin mi?</string>
     <string name="settings_trusted_wifi">Yalnızca güvenilir Wi-Fi ağında kablosuz hata ayıklama</string>
     <string name="settings_trusted_wifi_short">Yalnızca güvenilir ağlarda. Konum erişimi gerekir</string>
     <string name="settings_trusted_wifi_summary">Otomatik başlatmalar kablosuz hata ayıklamayı yalnızca cihaz güvenilir bir ağa bağlıyken açar. Cihaz bu ağdan ayrıldığında kapatılır. Tsuyu, ağ adını okumak için her zaman konum erişimine ihtiyaç duyar</string>

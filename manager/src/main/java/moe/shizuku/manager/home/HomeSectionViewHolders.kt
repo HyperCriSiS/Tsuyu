@@ -26,6 +26,7 @@ import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeRowBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
 import moe.shizuku.manager.utils.ActivityLog
+import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.DeathCause
@@ -135,7 +136,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
         } else {
             addRow(Mark.NONE, context.getString(R.string.development_settings),
                 button = R.string.button_open, onClick = openDeveloperSettings)
-            if (StartActions.isWirelessSupported() && EnvironmentUtils.isWifiRequired()) {
+            if (StartActions.isWirelessSupported() && AdbEnvironment.read(context).wifiRequired) {
                 if (isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
                 else addRow(Mark.WARN, context.getString(R.string.home_check_no_wifi), context.getString(R.string.home_check_no_wifi_summary))
             }

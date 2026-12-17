@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Pusti brezžično odpravljanje napak vklopljeno</string>
     <string name="settings_boot_mode_summary">%s. Odprtje samo vrat TCP pušča odpravljanje napak prek USB vklopljeno in vrata odprta, dokler Tsuyu ne deluje</string>
     <string name="settings_trusted_wifi_background_note">Zapustitev zaupanja vredne mreže se zazna le, ko Tsuyu deluje v ozadju, na primer z vklopljenim Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Brezžično odpravljanje napak bo v tem omrežju izklopljeno. Odpravljanje napak prek USB je izklopljeno, zato se bo Tsuyu ustavil. Nadaljujem?</string>
     <string name="settings_trusted_wifi">Brezžično odpravljanje napak samo v zaupanja vrednem omrežju Wi-Fi</string>
     <string name="settings_trusted_wifi_short">Samo v zaupanja vrednih omrežjih. Zahteva dostop do lokacije</string>
     <string name="settings_trusted_wifi_summary">Samodejni zagoni vklopijo brezžično odpravljanje napak le, dokler je naprava povezana z zaupanja vrednim omrežjem. Ko naprava zapusti to omrežje, se izklopi. Tsuyu potrebuje stalen dostop do lokacije za branje imena omrežja</string>

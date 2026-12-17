@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Eǧǧ asefsad war ttawil yermed</string>
     <string name="settings_boot_mode_summary">%s. Ldi kan n Port TCP ad yeǧǧ asefsad USB yermed u Port yeldi mi ur teddu ara Tsuyu</string>
     <string name="settings_trusted_wifi_background_note">Tuffɣa seg uzeṭṭa yettwattkalen ad tettwafhem kan mi teddu Tsuyu deg ugilal, amedya s Watchdog yermed</string>
+    <string name="settings_wireless_off_stops_service">Asefsad war ttawil ad yettwasens deg uẓeṭṭa-a. Asefsad USB yensa, ihi Tsuyu ad yeḥbes. Kemmel?</string>
     <string name="settings_trusted_wifi">Asefsad war ttawil deg Wi-Fi yettwattkal kan</string>
     <string name="settings_trusted_wifi_short">Deg yizeṭṭa yettwattkalen kan. Yesra anekcum ɣer wadig</string>
     <string name="settings_trusted_wifi_summary">Tshil tawurmant tessenker asefsad war ttawil kan mi ibedd ibenk yeqqen ɣer uzeṭṭa yettwattkal. Ittwakkes mi yeffeɣ ibenk seg uzeṭṭa-nni. Tsuyu yesra anekcum ɣer wadig yal tikkelt akken ad d-iɣer isem n uzeṭṭa</string>

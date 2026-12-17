@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Simsiz sazlamanı aktiv saxla</string>
     <string name="settings_boot_mode_summary">%s. Yalnız TCP portunu açmaq Tsuyu işləmədiyi zaman USB sazlamasını və portu açıq saxlayır</string>
     <string name="settings_trusted_wifi_background_note">Etibarlı şəbəkədən çıxmaq yalnız Tsuyu arxa planda işlədikdə, məsələn Watchdog aktiv olduqda aşkarlanır</string>
+    <string name="settings_wireless_off_stops_service">Simsiz sazlama bu şəbəkədə söndürüləcək. USB sazlaması sönülüdür, ona görə Tsuyu dayanacaq. Davam edilsin?</string>
     <string name="settings_trusted_wifi">Simsiz sazlama yalnız etibarlı Wi-Fi-da</string>
     <string name="settings_trusted_wifi_short">Yalnız etibarlı şəbəkələrdə. Məkana çıxış tələb olunur</string>
     <string name="settings_trusted_wifi_summary">Avtomatik başlatma simsiz sazlamanı yalnız cihaz etibarlı şəbəkəyə qoşulu olduqda aktiv edir. Cihaz həmin şəbəkədən ayrıldıqda söndürülür. Tsuyu şəbəkə adını oxumaq üçün həmişə məkana çıxış tələb edir</string>

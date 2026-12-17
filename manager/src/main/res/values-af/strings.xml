@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Hou draadlose ontfouting aan</string>
     <string name="settings_boot_mode_summary">%s. Net die TCP-poort oopmaak laat USB-ontfouting aan en die poort oop terwyl Tsuyu nie loop nie</string>
     <string name="settings_trusted_wifi_background_note">Om \'n vertroude netwerk te verlaat word net opgemerk terwyl Tsuyu in die agtergrond loop, byvoorbeeld met die watchdog aan</string>
+    <string name="settings_wireless_off_stops_service">Draadlose ontfouting sal op hierdie netwerk afgeskakel word. USB-ontfouting is af, dus sal Tsuyu stop. Gaan voort?</string>
     <string name="settings_trusted_wifi">Draadlose ontfouting net op vertroude Wi-Fi</string>
     <string name="settings_trusted_wifi_short">Slegs op vertroude netwerke. Benodig liggingtoegang</string>
     <string name="settings_trusted_wifi_summary">Outomatiese begin skakel draadlose ontfouting net aan terwyl die toestel aan \'n vertroude netwerk gekoppel is. Dit word afgeskakel wanneer die toestel daardie netwerk verlaat. Tsuyu benodig te alle tye toegang tot ligging om die netwerknaam te lees</string>

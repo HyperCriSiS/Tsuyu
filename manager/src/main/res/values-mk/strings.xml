@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Држи го безжичното отстранување грешки вклучено</string>
     <string name="settings_boot_mode_summary">%s. Ако се отвори само TCP-портата, отстранувањето грешки преку USB останува вклучено, а портата отворена додека Tsuyu не работи</string>
     <string name="settings_trusted_wifi_background_note">Напуштањето на доверлива мрежа се забележува само додека Tsuyu работи во заднина, на пример со вклучен Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Безжичното отстранување грешки ќе се исклучи на оваа мрежа. Отстранувањето грешки преку USB е исклучено, па Tsuyu ќе запре. Да продолжи?</string>
     <string name="settings_trusted_wifi">Безжично отстранување грешки само на доверлива Wi-Fi мрежа</string>
     <string name="settings_trusted_wifi_short">Само на доверливи мрежи. Потребен е пристап до локацијата</string>
     <string name="settings_trusted_wifi_summary">Автоматските стартувања го вклучуваат безжичното отстранување грешки само додека уредот е поврзан со доверлива мрежа. Се исклучува кога уредот ќе ја напушти таа мрежа. На Tsuyu постојано му е потребен пристап до локацијата за да го прочита името на мрежата</string>

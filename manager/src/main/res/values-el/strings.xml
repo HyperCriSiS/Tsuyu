@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Διατήρηση ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="settings_boot_mode_summary">%s. Το άνοιγμα μόνο του TCP port αφήνει ενεργό τον εντοπισμό σφαλμάτων USB και το port ανοιχτό όσο το Tsuyu δεν εκτελείται</string>
     <string name="settings_trusted_wifi_background_note">Η αποχώρηση από αξιόπιστο δίκτυο εντοπίζεται μόνο όσο το Tsuyu εκτελείται στο παρασκήνιο, για παράδειγμα με ενεργό Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Ο ασύρματος εντοπισμός σφαλμάτων θα απενεργοποιηθεί σε αυτό το δίκτυο. Ο εντοπισμός σφαλμάτων USB είναι απενεργοποιημένος, οπότε το Tsuyu θα σταματήσει. Συνέχεια;</string>
     <string name="settings_trusted_wifi">Ασύρματος εντοπισμός σφαλμάτων μόνο σε αξιόπιστο Wi-Fi</string>
     <string name="settings_trusted_wifi_short">Μόνο σε αξιόπιστα δίκτυα. Απαιτείται πρόσβαση τοποθεσίας</string>
     <string name="settings_trusted_wifi_summary">Οι αυτόματες εκκινήσεις ενεργοποιούν τον ασύρματο εντοπισμό σφαλμάτων μόνο όσο η συσκευή είναι συνδεδεμένη σε αξιόπιστο δίκτυο. Απενεργοποιείται όταν η συσκευή φεύγει από αυτό το δίκτυο. Το Tsuyu χρειάζεται πρόσβαση τοποθεσίας συνεχώς για να διαβάζει το όνομα του δικτύου</string>

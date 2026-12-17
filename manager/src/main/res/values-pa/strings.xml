@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਰੱਖੋ</string>
     <string name="settings_boot_mode_summary">%s. ਸਿਰਫ਼ TCP ਪੋਰਟ ਖੋਲ੍ਹਣ ਨਾਲ Tsuyu ਦੇ ਨਾ ਚੱਲਣ ਦੌਰਾਨ ਵੀ USB ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਅਤੇ ਪੋਰਟ ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ</string>
     <string name="settings_trusted_wifi_background_note">ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਛੱਡਣ ਦਾ ਪਤਾ ਸਿਰਫ਼ ਉਦੋਂ ਲੱਗਦਾ ਹੈ ਜਦੋਂ Tsuyu ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਜਿਵੇਂ ਕਿ Watchdog ਚਾਲੂ ਹੋਣ ਵੇਲੇ</string>
+    <string name="settings_wireless_off_stops_service">ਇਸ ਨੈੱਟਵਰਕ ਉੱਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰ ਦਿੱਤੀ ਜਾਵੇਗੀ। USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਹੈ, ਇਸ ਲਈ Tsuyu ਬੰਦ ਹੋ ਜਾਵੇਗਾ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?</string>
     <string name="settings_trusted_wifi">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ Wi-Fi ਉੱਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ</string>
     <string name="settings_trusted_wifi_short">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕਾਂ ਉੱਤੇ। ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਲੋੜੀਂਦੀ ਹੈ</string>
     <string name="settings_trusted_wifi_summary">ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਹੋਣ ਸਮੇਂ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਸਿਰਫ਼ ਉਦੋਂ ਚਾਲੂ ਹੁੰਦੀ ਹੈ ਜਦੋਂ ਡੀਵਾਈਸ ਕਿਸੇ ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਨਾਲ ਕਨੈਕਟ ਹੋਵੇ। ਡੀਵਾਈਸ ਦੇ ਉਸ ਨੈੱਟਵਰਕ ਤੋਂ ਬਾਹਰ ਜਾਣ ਉੱਤੇ ਇਹ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ। ਨੈੱਟਵਰਕ ਦਾ ਨਾਮ ਪੜ੍ਹਨ ਲਈ Tsuyu ਨੂੰ ਹਰ ਸਮੇਂ ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ</string>

@@ -44,9 +44,8 @@ import moe.shizuku.manager.receiver.ShizukuReceiverStarter.WorkerState
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.updateNotification
 import moe.shizuku.manager.settings.BugReportDialogActivity
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.BootLog
-import moe.shizuku.manager.utils.EnvironmentUtils
-import moe.shizuku.manager.utils.findListeningAdbTcpPort
 import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -95,26 +94,25 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val cr = applicationContext.contentResolver
 
             // Probe before enabling ADB: a redundant adb_enabled write restarts adbd on some ROMs.
-            val liveUpdatePort = if (preferTcp && ShizukuSettings.getTcpMode()) findListeningAdbTcpPort() else null
-            val propertyPort = liveUpdatePort ?: EnvironmentUtils.getAdbTcpPort()
+            var env = AdbEnvironment.probe(applicationContext, anyPort = preferTcp)
+            var step = env.startStep()
+            if (step == AdbEnvironment.Step.ENABLE_ADB) {
+                SettingsHelper.putGlobal(applicationContext, Settings.Global.ADB_ENABLED, 1)
+                // adbd needs a moment after being enabled. A port that stays closed is a stale property
+                // left over from before a reboot.
+                env = env.copy(
+                    listeningPort = env.tcpProperty.takeIf { it > 0 && isPortListening(it, waitMs = 5_000) },
+                    trustedWifi = TrustedWifi.mayEnable(applicationContext),
+                )
+                step = env.startStep(adbEnsured = true)
+            }
             // Without a TCP port to use, only wireless debugging is left: change no setting while it must stay off.
-            if ((propertyPort <= 0 || !ShizukuSettings.getTcpMode()) && !TrustedWifi.mayEnable(applicationContext)) {
-                return waitForTrustedWifi(prepareOnly, force, preferTcp)
-            }
-            val listening = liveUpdatePort != null || (propertyPort > 0 && isPortListening(propertyPort))
-            if (!listening) SettingsHelper.putGlobal(applicationContext, Settings.Global.ADB_ENABLED, 1)
-
-            // adbd needs a moment after being enabled. A port that stays closed is a stale property
-            // left over from before a reboot.
-            val tcpPort = propertyPort.takeIf { listening || (it > 0 && isPortListening(it, waitMs = 5_000)) } ?: -1
-            if (tcpPort > 0 && !ShizukuSettings.getTcpMode() && ShizukuSettings.getCloseTcpPort()) {
-                AdbStarter.stopTcp(applicationContext, tcpPort)
+            if (step == AdbEnvironment.Step.WAIT_TRUSTED_WIFI) return waitForTrustedWifi(prepareOnly, force, preferTcp)
+            env.listeningPort?.let {
+                if (!env.tcpMode && ShizukuSettings.getCloseTcpPort()) AdbStarter.stopTcp(applicationContext, it)
             }
 
-            val openPort = tcpPort.takeIf { it > 0 && ShizukuSettings.getTcpMode() }
-            if (openPort == null && !TrustedWifi.mayEnable(applicationContext)) return waitForTrustedWifi(prepareOnly, force, preferTcp)
-
-            val port = openPort ?: callbackFlow {
+            val port = env.tcpPort ?: callbackFlow {
                 val wifiWasOn = Settings.Global.getInt(cr, "adb_wifi_enabled", 0) == 1
                 val found = AtomicBoolean(false)
                 fun newMdns() = AdbMdns(applicationContext, AdbMdns.TLS_CONNECT) { p ->
@@ -335,7 +333,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             preferTcp: Boolean = false,
         ) {
             val cb = Constraints.Builder()
-            if (EnvironmentUtils.isWifiRequired() && !(preferTcp && ShizukuSettings.getTcpMode())) {
+            if (AdbEnvironment.read(context).wifiRequired && !(preferTcp && ShizukuSettings.getTcpMode())) {
                 // Any Wi-Fi works for wireless debugging, including metered hotspots and networks without internet.
                 val wifi = NetworkRequest.Builder()
                     .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)

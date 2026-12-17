@@ -62,6 +62,7 @@ import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.worker.UpdateCheckWorker
 import android.widget.EditText
+import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -240,8 +241,12 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
 
         // Wireless debugging only exists where Shizuku can start over TLS.
-        findPreference<Preference>(ShizukuSettings.Keys.KEY_KEEP_WIRELESS_DEBUGGING)!!.isVisible =
-            EnvironmentUtils.isTlsSupported()
+        findPreference<TwoStatePreference>(KEY_KEEP_WIRELESS_DEBUGGING)!!.apply {
+            isVisible = EnvironmentUtils.isTlsSupported()
+            setOnPreferenceChangeListener { _, newValue ->
+                newValue != true || !warnStop(this, ShizukuSettings.getTrustedWifiOnly(), true)
+            }
+        }
 
         findPreference<Preference>(KEY_START_ON_APP)!!.setOnPreferenceChangeListener { _, newValue ->
             if (newValue == true && !StartOnApp.hasUsageAccess(context) && !StartOnApp.allowUsageAccess(context)) {
@@ -260,17 +265,23 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             true
         }
 
-        findPreference<Preference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
+        findPreference<TwoStatePreference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
             isVisible = EnvironmentUtils.isTlsSupported()
-            setOnPreferenceChangeListener { _, newValue ->
-                // Explains why before Android asks for the location permission.
-                if (newValue == true) AppAlertDialogBuilder(context)
+            // Explains why before Android asks for the location permission.
+            val explain = {
+                AppAlertDialogBuilder(context)
                     .setTitle(R.string.settings_trusted_wifi)
                     .setMessage(context.getString(R.string.settings_trusted_wifi_summary) + "\n\n" +
                         context.getString(R.string.settings_trusted_wifi_background_note))
                     .setPositiveButton(android.R.string.ok, null)
                     .setOnDismissListener { if (isAdded) requestLocation() }
                     .show()
+            }
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue == true && warnStop(this, true, ShizukuSettings.getKeepWirelessDebugging()) { explain() }) {
+                    return@setOnPreferenceChangeListener false
+                }
+                if (newValue == true) explain()
                 true
             }
         }
@@ -594,18 +605,37 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     }
 
     private fun needsRestart(setting: String, newValue: Any? = null): Boolean {
-        val currentPort = EnvironmentUtils.getAdbTcpPort()
+        val env = AdbEnvironment.read(requireContext())
         return when (setting) {
-            KEY_TCP_MODE -> {
-                val newMode = newValue as? Boolean ?: ShizukuSettings.getTcpMode()
-                (currentPort > 0) != newMode
-            }
-            KEY_TCP_PORT -> {
-                val newPort = newValue as? Int ?: ShizukuSettings.getTcpPort()
-                (currentPort > 0) && (currentPort != newPort)
-            }
+            KEY_TCP_MODE -> env.copy(tcpMode = newValue as? Boolean ?: env.tcpMode).tcpModePending
+            KEY_TCP_PORT -> env.copy(tcpSetting = newValue as? Int ?: env.tcpSetting).tcpPortPending
             else -> false
         }
+    }
+
+    /**
+     * Switching [preference] on can turn wireless debugging off right now. When nothing else keeps adbd
+     * alive, a server started over adb stops with it: warns first and returns true. A yes stops the server
+     * on purpose, so the watchdog does not bring it back against that choice, and then applies the change.
+     */
+    private fun warnStop(preference: TwoStatePreference, trustedOnly: Boolean, keepWireless: Boolean, then: () -> Unit = {}): Boolean {
+        val context = requireContext()
+        if (!ShizukuStateMachine.isRunning()) return false
+        val env = AdbEnvironment.read(context)
+        val trusted = !trustedOnly ||
+            TrustedWifi.mayEnable(true, TrustedWifi.currentSsid(context), ShizukuSettings.getTrustedNetworks())
+        if (!env.stopsAdbServer(env.limitedToTrustedWifi(trusted, keepWireless))) return false
+        AppAlertDialogBuilder(context)
+            .setTitle(android.R.string.dialog_alert_title)
+            .setMessage(R.string.settings_wireless_off_stops_service)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                ShizukuStateMachine.stopByUser()
+                preference.isChecked = true
+                then()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+        return true
     }
 
     private fun maybeGetRestartIcon(setting: String): Drawable? {

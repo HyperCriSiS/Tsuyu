@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">روشن نگه داشتن اشکال‌زدایی بی‌سیم</string>
     <string name="settings_boot_mode_summary">%s. باز کردن فقط TCP port باعث می‌شود اشکال‌زدایی USB روشن و port باز بماند، در حالی که Tsuyu اجرا نمی‌شود</string>
     <string name="settings_trusted_wifi_background_note">خروج از شبکه مطمئن فقط زمانی تشخیص داده می‌شود که Tsuyu در پس‌زمینه اجرا شود، مثلاً با روشن بودن Watchdog</string>
+    <string name="settings_wireless_off_stops_service">اشکال‌زدایی بی‌سیم در این شبکه خاموش می‌شود. اشکال‌زدایی USB خاموش است، بنابراین Tsuyu متوقف می‌شود. ادامه می‌دهید؟</string>
     <string name="settings_trusted_wifi">اشکال‌زدایی بی‌سیم فقط در Wi-Fi مطمئن</string>
     <string name="settings_trusted_wifi_short">فقط در شبکه‌های مطمئن. به دسترسی مکان نیاز دارد</string>
     <string name="settings_trusted_wifi_summary">شروع‌های خودکار اشکال‌زدایی بی‌سیم را فقط تا زمانی روشن می‌کنند که دستگاه به یک شبکه مطمئن متصل است. با خروج دستگاه از آن شبکه خاموش می‌شود. Tsuyu برای خواندن نام شبکه همیشه به دسترسی به مکان نیاز دارد</string>

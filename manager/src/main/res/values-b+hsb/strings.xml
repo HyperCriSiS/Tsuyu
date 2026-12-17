@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Bjezdrótne debugowanje zapinjene wostajić</string>
     <string name="settings_boot_mode_summary">%s. Jenož port TCP wočinić wostaja USB-debugowanje zapnjene a port wotewrjeny, mjeztym zo Tsuyu njeběži</string>
     <string name="settings_trusted_wifi_background_note">Wopušćenje dowěriweje syće so jenož zawaža, mjeztym zo Tsuyu w pozadku běži, na přikład ze zapnjenym Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Bjezdrótne debugowanje so w tutej syći wupina. USB-debugowanje je wupinjene, tohodla so Tsuyu zastaji. Pokročować?</string>
     <string name="settings_trusted_wifi">Bjezdrótne debugowanje jenož na dowěrliwym WLAN</string>
     <string name="settings_trusted_wifi_short">Jenož w dowěrliwych syćach. Trjeba přistup k městnu</string>
     <string name="settings_trusted_wifi_summary">Awtomatiske startowanja bjezdrótne debugowanje jenož zapinaja, mjeztym zo grat z dowěrliwej syću zwjazany je. Wupina so, hdyž grat tutu syć wopušći. Tsuyu přeco přistup k městnu trjeba, zo by mjeno syće čitał</string>

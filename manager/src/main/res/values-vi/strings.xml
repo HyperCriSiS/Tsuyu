@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Giữ bật gỡ lỗi không dây</string>
     <string name="settings_boot_mode_summary">%s. Chỉ mở cổng TCP sẽ để gỡ lỗi USB vẫn bật và cổng vẫn mở khi Tsuyu không chạy</string>
     <string name="settings_trusted_wifi_background_note">Việc rời khỏi mạng tin cậy chỉ được phát hiện khi Tsuyu chạy nền, ví dụ khi bật Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Gỡ lỗi không dây sẽ bị tắt trên mạng này. Gỡ lỗi USB đang tắt nên Tsuyu sẽ dừng. Tiếp tục?</string>
     <string name="settings_trusted_wifi">Gỡ lỗi không dây chỉ trên Wi-Fi tin cậy</string>
     <string name="settings_trusted_wifi_short">Chỉ trên mạng tin cậy. Cần quyền truy cập vị trí</string>
     <string name="settings_trusted_wifi_summary">Khởi động tự động chỉ bật gỡ lỗi không dây khi thiết bị được kết nối với mạng tin cậy. Tính năng này sẽ tắt khi thiết bị rời khỏi mạng đó. Tsuyu cần quyền truy cập vị trí mọi lúc để đọc tên mạng</string>

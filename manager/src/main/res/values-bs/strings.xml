@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Ostavi bežično otklanjanje grešaka uključenim</string>
     <string name="settings_boot_mode_summary">%s. Otvaranje samo TCP porta ostavlja USB otklanjanje grešaka uključenim i port otvorenim dok Tsuyu nije pokrenut</string>
     <string name="settings_trusted_wifi_background_note">Napuštanje pouzdane mreže se primijeti samo dok Tsuyu radi u pozadini, na primjer uz uključen Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Bežično otklanjanje grešaka će se isključiti na ovoj mreži. USB otklanjanje grešaka je isključeno, pa će se Tsuyu zaustaviti. Nastaviti?</string>
     <string name="settings_trusted_wifi">Bežično otklanjanje grešaka samo na pouzdanoj Wi-Fi mreži</string>
     <string name="settings_trusted_wifi_short">Samo na pouzdanim mrežama. Potreban je pristup lokaciji</string>
     <string name="settings_trusted_wifi_summary">Automatska pokretanja uključuju bežično otklanjanje grešaka samo dok je uređaj povezan s pouzdanom mrežom. Isključuje se kada uređaj napusti tu mrežu. Tsuyu stalno treba pristup lokaciji da bi pročitao naziv mreže</string>

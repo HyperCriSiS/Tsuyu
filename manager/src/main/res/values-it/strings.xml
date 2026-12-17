@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Mantieni attivo il debug wireless</string>
     <string name="settings_boot_mode_summary">%s. Aprire solo la porta TCP lascia attivo il debug USB e la porta aperta mentre Tsuyu non è in esecuzione</string>
     <string name="settings_trusted_wifi_background_note">L\'uscita da una rete attendibile viene rilevata solo mentre Tsuyu è in esecuzione in background, ad esempio con il Watchdog attivo</string>
+    <string name="settings_wireless_off_stops_service">Il debug wireless verrà disattivato su questa rete. Il debug USB è disattivato, quindi Tsuyu si arresterà. Continuare?</string>
     <string name="settings_trusted_wifi">Debug wireless solo su Wi-Fi attendibile</string>
     <string name="settings_trusted_wifi_short">Solo sulle reti attendibili. Richiede l\'accesso alla posizione</string>
     <string name="settings_trusted_wifi_summary">Gli avvii automatici attivano il debug wireless solo mentre il dispositivo è connesso a una rete attendibile. Viene disattivato quando il dispositivo lascia quella rete. Tsuyu richiede l\'accesso alla posizione sempre per leggere il nome della rete</string>

@@ -159,6 +159,7 @@
     <string name="settings_keep_wireless_debugging">Не отключать отладку по Wi-Fi</string>
     <string name="settings_boot_mode_summary">%s. Если открыть только порт TCP, отладка по USB остаётся включённой, а порт открытым, пока Tsuyu не запущен</string>
     <string name="settings_trusted_wifi_background_note">Выход из доверенной сети замечается, только пока Tsuyu работает в фоне, например при включённом Watchdog</string>
+    <string name="settings_wireless_off_stops_service">Отладка по Wi-Fi будет отключена в этой сети. Отладка по USB отключена, поэтому Tsuyu остановится. Продолжить?</string>
     <string name="settings_trusted_wifi">Беспроводная отладка только в доверенной сети Wi-Fi</string>
     <string name="settings_trusted_wifi_short">Только в доверенных сетях. Требуется доступ к местоположению</string>
     <string name="settings_trusted_wifi_summary">Автоматический запуск включает беспроводную отладку, только пока устройство подключено к доверенной сети. Когда устройство покидает эту сеть, отладка отключается. Для чтения названия сети Tsuyu требуется постоянный доступ к местоположению</string>
