@@ -1,0 +1,166 @@
+package moe.shizuku.manager.settings
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import androidx.core.net.toUri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.widget.Toast
+import androidx.core.app.NotificationManagerCompat
+import androidx.fragment.app.Fragment
+import androidx.preference.Preference
+import androidx.preference.PreferenceFragmentCompat
+import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.app.AppBarFragmentActivity
+import moe.shizuku.manager.home.StartActions
+import moe.shizuku.manager.utils.AdbEnvironment
+import moe.shizuku.manager.utils.Diagnostics
+import moe.shizuku.manager.utils.Diagnostics.Id
+import moe.shizuku.manager.utils.Diagnostics.Status
+import moe.shizuku.manager.utils.Diagnostics.Transport
+import moe.shizuku.manager.utils.Diagnostics.Vendor
+import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.SettingsHelper
+import moe.shizuku.manager.utils.SettingsPage
+import moe.shizuku.manager.utils.ShizukuStateMachine
+import rikka.shizuku.Shizuku
+
+class DiagnosticsActivity : AppBarFragmentActivity() {
+
+    override fun createFragment(): Fragment = DiagnosticsFragment()
+}
+
+class DiagnosticsFragment : PreferenceFragmentCompat() {
+
+    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+        preferenceScreen = preferenceManager.createPreferenceScreen(requireContext())
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refresh()
+    }
+
+    private fun refresh() {
+        val context = requireContext()
+        val screen = preferenceScreen.apply { removeAll() }
+        val rows = mutableListOf<Pair<Status, String>>()
+        val input = read(context)
+        for (check in Diagnostics.evaluate(input)) {
+            val title = title(context, check.id, input)
+            rows += check.status to title
+            screen.addPreference(Preference(context).apply {
+                isIconSpaceReserved = true
+                setIcon(if (check.status == Status.OK) R.drawable.ic_check_circle_24 else R.drawable.ic_warning_24)
+                this.title = title
+                if (check.status != Status.OK) hint(check.id)?.let { setSummary(it) }
+                val action = action(check.id)
+                if (check.status != Status.OK && action != null) setOnPreferenceClickListener { action(context); true }
+            })
+        }
+        Diagnostics.vendor(Build.MANUFACTURER)?.let { vendor ->
+            screen.addPreference(Preference(context).apply {
+                isIconSpaceReserved = true
+                setTitle(R.string.diagnostics_device)
+                setSummary(vendorHint(vendor))
+            })
+        }
+        val header = listOf("Tsuyu ${context.packageManager.getPackageInfo(context.packageName, 0).versionName}",
+            "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER}")
+        screen.addPreference(Preference(context).apply {
+            isIconSpaceReserved = true
+            setTitle(R.string.diagnostics_copy_report)
+            setOnPreferenceClickListener {
+                context.getSystemService(ClipboardManager::class.java)
+                    .setPrimaryClip(ClipData.newPlainText("Tsuyu", Diagnostics.report(header, rows)))
+                Toast.makeText(context, R.string.diagnostics_report_copied, Toast.LENGTH_SHORT).show()
+                true
+            }
+        })
+    }
+
+    private fun read(context: Context): Diagnostics.Input {
+        val running = ShizukuStateMachine.isRunning()
+        val env = AdbEnvironment.read(context).let {
+            if (running) it.copy(root = runCatching { Shizuku.getUid() == 0 }.getOrDefault(it.root)) else it
+        }
+        val cm = context.getSystemService(ConnectivityManager::class.java)
+        val bootSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.isRooted()
+        return Diagnostics.Input(
+            developerOptions = Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
+            env = env,
+            wirelessSupported = StartActions.isWirelessSupported(),
+            onWifi = cm?.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true,
+            batteryExempt = SettingsHelper.isIgnoringBatteryOptimizations(context),
+            notifications = NotificationManagerCompat.from(context).areNotificationsEnabled(),
+            localNetwork = EnvironmentUtils.localNetworkPermission()
+                ?.takeIf { Build.VERSION.SDK_INT >= 37 && StartActions.isWirelessSupported() }
+                ?.let { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED },
+            startOnBoot = ShizukuSettings.getStartOnBoot(context).takeIf { bootSupported },
+            transport = if (running) Diagnostics.transport(env) else null,
+        )
+    }
+
+    private fun title(context: Context, id: Id, input: Diagnostics.Input): String = when (id) {
+        Id.DEVELOPER_OPTIONS -> context.getString(R.string.development_settings)
+        Id.USB_DEBUGGING -> context.getString(R.string.diagnostics_usb_debugging)
+        Id.WIRELESS_DEBUGGING -> context.getString(R.string.diagnostics_wireless_debugging)
+        Id.WIFI -> context.getString(if (input.onWifi) R.string.home_check_wifi else R.string.home_check_no_wifi)
+        Id.BATTERY -> context.getString(R.string.diagnostics_battery)
+        Id.NOTIFICATIONS -> context.getString(R.string.diagnostics_notifications)
+        Id.LOCAL_NETWORK -> context.getString(R.string.diagnostics_local_network)
+        Id.START_ON_BOOT -> context.getString(
+            if (ShizukuSettings.getStartOnBoot(context)) R.string.settings_start_on_boot else R.string.diagnostics_start_on_boot_off)
+        Id.SERVICE -> input.transport?.let {
+            context.getString(R.string.diagnostics_service_running, context.getString(when (it) {
+                Transport.ROOT -> R.string.diagnostics_transport_root
+                Transport.TCP -> R.string.diagnostics_transport_tcp
+                Transport.WIRELESS -> R.string.diagnostics_wireless_debugging
+                Transport.USB -> R.string.diagnostics_usb_debugging
+            }))
+        } ?: context.getString(R.string.home_status_service_not_running, context.getString(R.string.app_name))
+    }
+
+    private fun hint(id: Id): Int? = when (id) {
+        Id.DEVELOPER_OPTIONS -> R.string.diagnostics_hint_developer
+        Id.USB_DEBUGGING -> R.string.diagnostics_hint_usb
+        Id.WIRELESS_DEBUGGING -> R.string.diagnostics_hint_wireless
+        Id.WIFI -> R.string.home_check_no_wifi_summary
+        Id.BATTERY -> R.string.diagnostics_hint_battery
+        Id.NOTIFICATIONS -> R.string.diagnostics_hint_notifications
+        Id.LOCAL_NETWORK -> R.string.home_check_local_network_summary
+        Id.START_ON_BOOT -> R.string.diagnostics_hint_boot
+        Id.SERVICE -> R.string.diagnostics_hint_service
+    }
+
+    private fun action(id: Id): ((Context) -> Unit)? = when (id) {
+        Id.DEVELOPER_OPTIONS -> { c ->
+            runCatching { c.startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)) }
+                .onFailure { SettingsPage.DeviceInfo.launch(c) }
+        }
+        Id.USB_DEBUGGING -> SettingsPage.Developer.HighlightUsbDebugging::launch
+        Id.WIRELESS_DEBUGGING -> SettingsPage.Developer.WirelessDebugging::launch
+        Id.WIFI -> SettingsPage.InternetPanel::launch
+        Id.BATTERY, Id.START_ON_BOOT -> { c -> runCatching { SettingsHelper.requestIgnoreBatteryOptimizations(c) } }
+        Id.NOTIFICATIONS -> SettingsPage.Notifications.NotificationSettings::launch
+        Id.LOCAL_NETWORK -> { c ->
+            c.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${c.packageName}".toUri()))
+        }
+        Id.SERVICE -> null
+    }
+
+    private fun vendorHint(vendor: Vendor): Int = when (vendor) {
+        Vendor.XIAOMI -> R.string.diagnostics_vendor_xiaomi
+        Vendor.SAMSUNG -> R.string.diagnostics_vendor_samsung
+        Vendor.HUAWEI -> R.string.diagnostics_vendor_huawei
+        Vendor.OPPO -> R.string.diagnostics_vendor_oppo
+        Vendor.VIVO -> R.string.diagnostics_vendor_vivo
+    }
+}

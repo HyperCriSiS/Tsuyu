@@ -240,6 +240,11 @@
             android:title="@string/settings_help" />
 
         <Preference
+            android:key="diagnostics"
+            android:summary="@string/diagnostics_summary"
+            android:title="@string/diagnostics_title" />
+
+        <Preference
             android:key="report_bug"
             android:title="@string/settings_report_bug" />
 

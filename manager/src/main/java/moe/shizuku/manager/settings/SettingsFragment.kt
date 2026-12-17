@@ -451,6 +451,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             true
         }
 
+        findPreference<Preference>("diagnostics")!!.setOnPreferenceClickListener {
+            startActivity(Intent(context, DiagnosticsActivity::class.java))
+            true
+        }
+
         reportBugPreference.setOnPreferenceClickListener {
             BugReportDialog().show(parentFragmentManager, "BugReportDialog")
             true

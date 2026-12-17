@@ -151,6 +151,10 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".settings.DiagnosticsActivity"
+            android:exported="false"
+            android:label="@string/diagnostics_title" />
+        <activity
             android:name=".starter.StarterActivity"
             android:label="@string/wadb_notification_title" />
         <activity
