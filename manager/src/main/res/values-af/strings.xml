@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Herbegin Tsuyu outomaties as dit omval</string>
     <string name="settings_restart_after_update">Herbegin diens ná opdaterings</string>
     <string name="settings_restart_after_update_summary">Herbegin Tsuyu ná \'n programopdatering as dit geloop het</string>
-    <string name="settings_keep_adb_authorization">Behou ADB-magtigings</string>
+    <string name="settings_keep_adb_authorization">Deaktiveer uitteltyd vir ADB-magtiging</string>
     <string name="settings_keep_adb_authorization_summary">Android vergeet gemagtigde rekenaars en programme wat 7 dae lank nie gekoppel het nie. Skakel aan om hulle te behou. Geld vir die hele toestel</string>
     <string name="settings_liveness_probe">Kontroleer of Tsuyu reageer</string>
     <string name="settings_liveness_probe_summary">Herbegin Tsuyu wanneer dit ophou reageer. Kyk elke paar minute terwyl die skerm aan is</string>

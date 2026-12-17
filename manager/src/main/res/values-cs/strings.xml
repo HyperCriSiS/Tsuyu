@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Automaticky restartovat Tsuyu po pádu</string>
     <string name="settings_restart_after_update">Restartovat službu po aktualizacích</string>
     <string name="settings_restart_after_update_summary">Restartovat Tsuyu po aktualizaci aplikace, pokud běžel</string>
-    <string name="settings_keep_adb_authorization">Zachovat autorizace ADB</string>
+    <string name="settings_keep_adb_authorization">Vypnout časový limit autorizací adb</string>
     <string name="settings_keep_adb_authorization_summary">Android zapomíná autorizované počítače a aplikace, které se 7 dní nepřipojily. Zapnutím je zachováte. Platí pro celé zařízení</string>
     <string name="settings_liveness_probe">Kontrolovat, zda Tsuyu odpovídá</string>
     <string name="settings_liveness_probe_summary">Restartovat Tsuyu, když přestane odpovídat. Kontroluje každých několik minut, dokud je obrazovka zapnutá</string>

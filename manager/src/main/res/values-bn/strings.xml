@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Tsuyu ক্র্যাশ করলে নিজে থেকে আবার চালু করুন</string>
     <string name="settings_restart_after_update">আপডেটের পরে পরিষেবা আবার চালু করুন</string>
     <string name="settings_restart_after_update_summary">Tsuyu চালু থাকলে অ্যাপ আপডেটের পরে আবার চালু করুন</string>
-    <string name="settings_keep_adb_authorization">ADB অনুমোদন রেখে দিন</string>
+    <string name="settings_keep_adb_authorization">adb অনুমোদন টাইম-আউট বন্ধ করুন</string>
     <string name="settings_keep_adb_authorization_summary">৭ দিন সংযোগ না করা অনুমোদিত কম্পিউটার ও অ্যাপ Android ভুলে যায়। সেগুলো রাখতে এটি চালু করুন। পুরো ডিভাইসে প্রযোজ্য</string>
     <string name="settings_liveness_probe">Tsuyu সাড়া দিচ্ছে কি না পরীক্ষা করুন</string>
     <string name="settings_liveness_probe_summary">Tsuyu সাড়া দেওয়া বন্ধ করলে আবার চালু করুন। স্ক্রিন চালু থাকা অবস্থায় কয়েক মিনিট পরপর যাচাই করে</string>

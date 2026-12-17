@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Автоматически перезапускать Tsuyu после сбоя</string>
     <string name="settings_restart_after_update">Перезапускать службу после обновлений</string>
     <string name="settings_restart_after_update_summary">Перезапускать Tsuyu после обновления приложения, если он был запущен</string>
-    <string name="settings_keep_adb_authorization">Сохранять авторизации ADB</string>
+    <string name="settings_keep_adb_authorization">Отключить автоматический отзыв авторизации adb</string>
     <string name="settings_keep_adb_authorization_summary">Android забывает авторизованные компьютеры и приложения, которые не подключались 7 дней. Включите, чтобы сохранить их. Действует для всего устройства</string>
     <string name="settings_liveness_probe">Проверять, отвечает ли Tsuyu</string>
     <string name="settings_liveness_probe_summary">Перезапускать Tsuyu, когда он перестаёт отвечать. Проверяет каждые несколько минут, пока экран включён</string>

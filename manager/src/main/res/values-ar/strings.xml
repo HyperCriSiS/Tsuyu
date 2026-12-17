@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">إعادة تشغيل Tsuyu تلقائيًا عند تعطّله</string>
     <string name="settings_restart_after_update">إعادة تشغيل الخدمة بعد التحديثات</string>
     <string name="settings_restart_after_update_summary">إعادة تشغيل Tsuyu بعد تحديث التطبيق إذا كان يعمل</string>
-    <string name="settings_keep_adb_authorization">الاحتفاظ بتصاريح ADB</string>
+    <string name="settings_keep_adb_authorization">‏إيقاف مهلة تفويض أداة Adb</string>
     <string name="settings_keep_adb_authorization_summary">ينسى Android أجهزة الكمبيوتر والتطبيقات المصرّح لها التي لم تتصل لمدة 7 أيام. فعّل هذا الخيار للاحتفاظ بها. يسري على الجهاز كله</string>
     <string name="settings_liveness_probe">التحقق من استجابة Tsuyu</string>
     <string name="settings_liveness_probe_summary">إعادة تشغيل Tsuyu عند توقفه عن الاستجابة. يتحقق كل بضع دقائق أثناء تشغيل الشاشة</string>

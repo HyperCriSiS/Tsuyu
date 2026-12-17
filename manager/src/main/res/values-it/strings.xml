@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Riavvia Tsuyu automaticamente in caso di arresto anomalo</string>
     <string name="settings_restart_after_update">Riavvia il servizio dopo gli aggiornamenti</string>
     <string name="settings_restart_after_update_summary">Riavvia Tsuyu dopo un aggiornamento dell\'app se era in esecuzione</string>
-    <string name="settings_keep_adb_authorization">Mantieni le autorizzazioni ADB</string>
+    <string name="settings_keep_adb_authorization">Disattiva timeout autorizzazione ADB</string>
     <string name="settings_keep_adb_authorization_summary">Android dimentica i computer e le app autorizzati che non si connettono da 7 giorni. Attiva per mantenerli. Vale per tutto il dispositivo</string>
     <string name="settings_liveness_probe">Controlla che Tsuyu risponda</string>
     <string name="settings_liveness_probe_summary">Riavvia Tsuyu quando smette di rispondere. Controlla ogni pochi minuti mentre lo schermo è acceso</string>

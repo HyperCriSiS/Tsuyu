@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Tsuyu гэнэт зогсвол автоматаар дахин эхлүүлэх</string>
     <string name="settings_restart_after_update">Шинэчлэлтийн дараа үйлчилгээг дахин эхлүүлэх</string>
     <string name="settings_restart_after_update_summary">Tsuyu ажиллаж байсан бол апп шинэчлэгдсэний дараа дахин эхлүүлэх</string>
-    <string name="settings_keep_adb_authorization">ADB зөвшөөрлүүдийг хадгалах</string>
+    <string name="settings_keep_adb_authorization">ADB-н зөвшөөрлийн хугацааг идэвхгүй болгох</string>
     <string name="settings_keep_adb_authorization_summary">Android 7 хоног холбогдоогүй зөвшөөрөгдсөн компьютер, аппуудыг мартдаг. Тэдгээрийг хадгалахын тулд асаана уу. Төхөөрөмжид бүхэлд нь үйлчилнэ</string>
     <string name="settings_liveness_probe">Tsuyu хариу өгч байгаа эсэхийг шалгах</string>
     <string name="settings_liveness_probe_summary">Tsuyu хариу өгөхөө болих үед дахин эхлүүлэх. Дэлгэц асаалттай үед хэдэн минут тутам шалгана</string>

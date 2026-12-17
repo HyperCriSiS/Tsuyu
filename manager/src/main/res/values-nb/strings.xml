@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Start Tsuyu på nytt automatisk hvis den krasjer</string>
     <string name="settings_restart_after_update">Start tjenesten på nytt etter oppdateringer</string>
     <string name="settings_restart_after_update_summary">Start Tsuyu på nytt etter en appoppdatering hvis den kjørte</string>
-    <string name="settings_keep_adb_authorization">Behold ADB-autorisasjoner</string>
+    <string name="settings_keep_adb_authorization">Slå av tidsavbrudd for adb-autorisasjon</string>
     <string name="settings_keep_adb_authorization_summary">Android glemmer autoriserte datamaskiner og apper som ikke har koblet til på 7 dager. Slå på for å beholde dem. Gjelder for hele enheten</string>
     <string name="settings_liveness_probe">Kontroller at Tsuyu svarer</string>
     <string name="settings_liveness_probe_summary">Start Tsuyu på nytt når den slutter å svare. Sjekker med noen minutters mellomrom mens skjermen er på</string>

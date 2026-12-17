@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Automatski ponovo pokreni Tsuyu ako se sruši</string>
     <string name="settings_restart_after_update">Ponovo pokreni uslugu nakon ažuriranja</string>
     <string name="settings_restart_after_update_summary">Ponovo pokreni Tsuyu nakon ažuriranja aplikacije ako je bio pokrenut</string>
-    <string name="settings_keep_adb_authorization">Zadrži ADB autorizacije</string>
+    <string name="settings_keep_adb_authorization">Onemogući istek vremena za ADB ovlaštenje</string>
     <string name="settings_keep_adb_authorization_summary">Android zaboravlja autorizovane računare i aplikacije koji se nisu povezali 7 dana. Uključite da ih zadržite. Vrijedi za cijeli uređaj</string>
     <string name="settings_liveness_probe">Provjeravaj da li Tsuyu odgovara</string>
     <string name="settings_liveness_probe_summary">Ponovo pokreni Tsuyu kada prestane odgovarati. Provjerava svakih nekoliko minuta dok je ekran uključen</string>

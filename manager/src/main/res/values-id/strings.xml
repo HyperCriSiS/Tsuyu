@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Mulai ulang Tsuyu otomatis jika mengalami crash</string>
     <string name="settings_restart_after_update">Mulai ulang layanan setelah pembaruan</string>
     <string name="settings_restart_after_update_summary">Mulai ulang Tsuyu setelah pembaruan aplikasi jika sedang berjalan</string>
-    <string name="settings_keep_adb_authorization">Pertahankan otorisasi ADB</string>
+    <string name="settings_keep_adb_authorization">Nonaktifkan waktu tunggu otorisasi adb</string>
     <string name="settings_keep_adb_authorization_summary">Android melupakan komputer dan aplikasi terotorisasi yang tidak terhubung selama 7 hari. Aktifkan untuk mempertahankannya. Berlaku untuk seluruh perangkat</string>
     <string name="settings_liveness_probe">Periksa apakah Tsuyu merespons</string>
     <string name="settings_liveness_probe_summary">Mulai ulang Tsuyu saat berhenti merespons. Memeriksa setiap beberapa menit selama layar menyala</string>

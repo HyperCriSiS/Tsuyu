@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Berrabiarazi Tsuyu automatikoki huts egiten badu</string>
     <string name="settings_restart_after_update">Berrabiarazi zerbitzua eguneratzeen ondoren</string>
     <string name="settings_restart_after_update_summary">Berrabiarazi Tsuyu aplikazioa eguneratu ondoren, martxan bazegoen</string>
-    <string name="settings_keep_adb_authorization">Mantendu ADB baimenak</string>
+    <string name="settings_keep_adb_authorization">Desgaitu ADB baimenaren denbora-muga</string>
     <string name="settings_keep_adb_authorization_summary">Androidek ahaztu egiten ditu 7 egunez konektatu ez diren ordenagailu eta aplikazio baimenduak. Aktibatu horiek mantentzeko. Gailu osoari aplikatzen zaio</string>
     <string name="settings_liveness_probe">Egiaztatu Tsuyuk erantzuten duela</string>
     <string name="settings_liveness_probe_summary">Berrabiarazi Tsuyu erantzuteari uzten dionean. Minutu gutxitan behin egiaztatzen du pantaila piztuta dagoen bitartean</string>

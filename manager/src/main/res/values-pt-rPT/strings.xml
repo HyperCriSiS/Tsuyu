@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Reiniciar o Tsuyu automaticamente se ele falhar</string>
     <string name="settings_restart_after_update">Reiniciar o serviço após atualizações</string>
     <string name="settings_restart_after_update_summary">Reiniciar o Tsuyu após uma atualização da app se estava em execução</string>
-    <string name="settings_keep_adb_authorization">Manter as autorizações do ADB</string>
+    <string name="settings_keep_adb_authorization">Desativar limite de tempo da autorização do adb</string>
     <string name="settings_keep_adb_authorization_summary">O Android esquece os computadores e as apps autorizados que não se ligam há 7 dias. Ative para os manter. Aplica-se a todo o dispositivo</string>
     <string name="settings_liveness_probe">Verificar se o Tsuyu responde</string>
     <string name="settings_liveness_probe_summary">Reiniciar o Tsuyu quando deixar de responder. Verifica a cada poucos minutos enquanto o ecrã está ligado</string>

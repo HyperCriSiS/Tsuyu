@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Αυτόματη επανεκκίνηση του Tsuyu σε περίπτωση κατάρρευσης</string>
     <string name="settings_restart_after_update">Επανεκκίνηση υπηρεσίας μετά από ενημερώσεις</string>
     <string name="settings_restart_after_update_summary">Επανεκκίνηση του Tsuyu μετά από ενημέρωση της εφαρμογής, αν εκτελούνταν</string>
-    <string name="settings_keep_adb_authorization">Διατήρηση εξουσιοδοτήσεων ADB</string>
+    <string name="settings_keep_adb_authorization">Απενεργοποίηση χρονικού ορίου εξουσιοδότησης adb</string>
     <string name="settings_keep_adb_authorization_summary">Το Android ξεχνά τους εξουσιοδοτημένους υπολογιστές και εφαρμογές που δεν έχουν συνδεθεί για 7 ημέρες. Ενεργοποιήστε για να διατηρηθούν. Ισχύει για ολόκληρη τη συσκευή</string>
     <string name="settings_liveness_probe">Έλεγχος ότι το Tsuyu αποκρίνεται</string>
     <string name="settings_liveness_probe_summary">Επανεκκίνηση του Tsuyu όταν σταματήσει να αποκρίνεται. Ελέγχει κάθε λίγα λεπτά όσο η οθόνη είναι ανοιχτή</string>

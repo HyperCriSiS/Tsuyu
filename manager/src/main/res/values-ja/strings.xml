@@ -132,7 +132,7 @@
     <string name="settings_watchdog_summary">Tsuyu がクラッシュしたとき、自動的に再起動します</string>
     <string name="settings_restart_after_update">アップデート後にサービスを再起動</string>
     <string name="settings_restart_after_update_summary">Tsuyu が実行中だった場合、アプリのアップデート後に再起動します</string>
-    <string name="settings_keep_adb_authorization">ADB の認証を保持する</string>
+    <string name="settings_keep_adb_authorization">adb 承認無効のタイムアウト</string>
     <string name="settings_keep_adb_authorization_summary">Android は 7 日間接続のない認証済みのパソコンやアプリを忘れます。オンにすると保持されます。デバイス全体に適用されます</string>
     <string name="settings_liveness_probe">Tsuyu の応答を確認</string>
     <string name="settings_liveness_probe_summary">Tsuyu が応答しなくなったとき、再起動します。画面がオンの間、数分ごとに確認します</string>
