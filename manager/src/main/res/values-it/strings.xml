@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Mostra ricerca app</string>
     <string name="settings_apps_search_summary">Mostra un campo di ricerca sopra l\'elenco delle app</string>
     <string name="home_apps_allowed">Consentite</string>
+    <string name="home_apps_allowed_all">Consentite · tutti i permessi</string>
+    <string name="home_apps_allowed_scopes">Consentite · %1$d permessi su %2$d</string>
+    <string name="home_apps_scopes_hint">Tocca un\'app per limitarne i permessi</string>
     <string name="home_apps_allowed_until">Consentite fino alle %1$s</string>
     <string name="home_apps_wants_access">Richiedono l\'accesso</string>
     <string name="home_apps_denied">Negate</string>

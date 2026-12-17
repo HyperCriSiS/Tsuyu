@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Näytä sovellushaku</string>
     <string name="settings_apps_search_summary">Näytä hakukenttä sovellusluettelon yläpuolella</string>
     <string name="home_apps_allowed">Sallitut</string>
+    <string name="home_apps_allowed_all">Sallitut · kaikki oikeudet</string>
+    <string name="home_apps_allowed_scopes">Sallitut · %1$d/%2$d oikeutta</string>
+    <string name="home_apps_scopes_hint">Rajoita sovelluksen oikeuksia napauttamalla sitä</string>
     <string name="home_apps_allowed_until">Sallitut %1$s asti</string>
     <string name="home_apps_wants_access">Pyytää käyttöoikeutta</string>
     <string name="home_apps_denied">Estetyt</string>

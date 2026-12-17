@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Appsykjen toane</string>
     <string name="settings_apps_search_summary">In sykfjild boppe de applist toane</string>
     <string name="home_apps_allowed">Tastien</string>
+    <string name="home_apps_allowed_all">Tastien · alle rjochten</string>
+    <string name="home_apps_allowed_scopes">Tastien · %1$d fan %2$d rjochten</string>
+    <string name="home_apps_scopes_hint">Tik op in app om de rjochten derfan te beheinen</string>
     <string name="home_apps_allowed_until">Tastien oant %1$s</string>
     <string name="home_apps_wants_access">Wol tagong</string>
     <string name="home_apps_denied">Wegere</string>

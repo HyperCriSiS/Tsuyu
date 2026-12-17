@@ -382,6 +382,9 @@
     <string name="settings_apps_search">App-zoeken tonen</string>
     <string name="settings_apps_search_summary">Een zoekveld boven de app-lijst tonen</string>
     <string name="home_apps_allowed">Toegestaan</string>
+    <string name="home_apps_allowed_all">Toegestaan · alle rechten</string>
+    <string name="home_apps_allowed_scopes">Toegestaan · %1$d van %2$d rechten</string>
+    <string name="home_apps_scopes_hint">Tik op een app om de rechten ervan te beperken</string>
     <string name="home_apps_allowed_until">Toegestaan tot %1$s</string>
     <string name="home_apps_wants_access">Wil toegang</string>
     <string name="home_apps_denied">Geweigerd</string>

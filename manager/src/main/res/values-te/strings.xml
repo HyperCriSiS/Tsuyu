@@ -382,6 +382,9 @@
     <string name="settings_apps_search">యాప్ శోధనను చూపించు</string>
     <string name="settings_apps_search_summary">యాప్ జాబితా పైన శోధన ఫీల్డ్‌ను చూపించు</string>
     <string name="home_apps_allowed">అనుమతించినవి</string>
+    <string name="home_apps_allowed_all">అనుమతించినవి · అన్ని అనుమతులు</string>
+    <string name="home_apps_allowed_scopes">అనుమతించినవి · %2$d లో %1$d అనుమతులు</string>
+    <string name="home_apps_scopes_hint">యాప్ అనుమతులను పరిమితం చేయడానికి దానిపై నొక్కండి</string>
     <string name="home_apps_allowed_until">%1$s వరకు అనుమతించినవి</string>
     <string name="home_apps_wants_access">యాక్సెస్ కోరుతున్నవి</string>
     <string name="home_apps_denied">తిరస్కరించినవి</string>

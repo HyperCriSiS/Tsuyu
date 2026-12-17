@@ -2,6 +2,7 @@ package moe.shizuku.manager.home
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import rikka.shizuku.TsuyuConstants
 
 class ScopesDialogTest {
 
@@ -26,5 +27,12 @@ class ScopesDialogTest {
             listOf("android.app.IActivityManager", "android.content.pm.IPackageManager"),
             parseServiceList("Found 4 services:\n0\tpackage: [android.content.pm.IPackageManager]\n1\tactivity: [android.app.IActivityManager]\n2\tgpu: []\n3\tpackage_native: [android.content.pm.IPackageManager]\n")
         )
+    }
+
+    @Test
+    fun scopeCountOnlyCountsKnownScopes() {
+        assertEquals(0 to 9, scopeCount(0))
+        assertEquals(9 to 9, scopeCount(-1))
+        assertEquals(2 to 9, scopeCount(TsuyuConstants.SCOPE_SHELL or TsuyuConstants.SCOPE_SETTINGS))
     }
 }

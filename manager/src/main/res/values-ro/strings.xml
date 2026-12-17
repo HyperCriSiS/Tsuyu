@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Afișează căutarea aplicațiilor</string>
     <string name="settings_apps_search_summary">Afișează un câmp de căutare deasupra listei de aplicații</string>
     <string name="home_apps_allowed">Permisă</string>
+    <string name="home_apps_allowed_all">Permisă · toate permisiunile</string>
+    <string name="home_apps_allowed_scopes">Permisă · %1$d din %2$d permisiuni</string>
+    <string name="home_apps_scopes_hint">Atinge o aplicație pentru a-i limita permisiunile</string>
     <string name="home_apps_allowed_until">Permisă până la %1$s</string>
     <string name="home_apps_wants_access">Solicită acces</string>
     <string name="home_apps_denied">Refuzată</string>

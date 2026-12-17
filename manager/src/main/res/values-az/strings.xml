@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Tətbiq axtarışını göstər</string>
     <string name="settings_apps_search_summary">Tətbiq siyahısının üstündə axtarış sahəsi göstər</string>
     <string name="home_apps_allowed">İcazəli</string>
+    <string name="home_apps_allowed_all">İcazəli · bütün icazələr</string>
+    <string name="home_apps_allowed_scopes">İcazəli · %2$d icazədən %1$d</string>
+    <string name="home_apps_scopes_hint">Tətbiqin icazələrini məhdudlaşdırmaq üçün ona toxunun</string>
     <string name="home_apps_allowed_until">%1$s vaxtınadək icazəli</string>
     <string name="home_apps_wants_access">Giriş istəyir</string>
     <string name="home_apps_denied">Rədd edildi</string>

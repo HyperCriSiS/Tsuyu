@@ -382,6 +382,9 @@
     <string name="settings_apps_search">แสดงการค้นหาแอป</string>
     <string name="settings_apps_search_summary">แสดงช่องค้นหาเหนือรายการแอป</string>
     <string name="home_apps_allowed">อนุญาตแล้ว</string>
+    <string name="home_apps_allowed_all">อนุญาตแล้ว · สิทธิ์ทั้งหมด</string>
+    <string name="home_apps_allowed_scopes">อนุญาตแล้ว · %1$d จาก %2$d สิทธิ์</string>
+    <string name="home_apps_scopes_hint">แตะแอปเพื่อจำกัดสิทธิ์ของแอป</string>
     <string name="home_apps_allowed_until">อนุญาตถึง %1$s</string>
     <string name="home_apps_wants_access">ขอเข้าถึง</string>
     <string name="home_apps_denied">ปฏิเสธแล้ว</string>

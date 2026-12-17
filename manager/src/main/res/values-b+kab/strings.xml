@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Sken anadi n yisnasen</string>
     <string name="settings_apps_search_summary">Sken urti n unadi nnig tebdart n yisnasen</string>
     <string name="home_apps_allowed">Yettwasireg</string>
+    <string name="home_apps_allowed_all">Yettwasireg · akk tisirag</string>
+    <string name="home_apps_allowed_scopes">Yettwasireg · %1$d seg %2$d tisirag</string>
+    <string name="home_apps_scopes_hint">Sit ɣef usnas akken ad tesɛeddeḍ tisirag-is</string>
     <string name="home_apps_allowed_until">Yettwasireg alamma d %1$s</string>
     <string name="home_apps_wants_access">Yebɣa anekcum</string>
     <string name="home_apps_denied">Yettwagi</string>

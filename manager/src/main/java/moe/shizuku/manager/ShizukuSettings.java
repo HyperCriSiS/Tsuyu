@@ -150,6 +150,13 @@ public class ShizukuSettings {
         return getPreferences().getBoolean(Keys.KEY_KEEP_WIRELESS_DEBUGGING, false);
     }
 
+    /** True only the first time: the home list then tells once that a tap on an app limits its access. */
+    public static boolean takeScopesHint() {
+        if (getPreferences().getBoolean("scopes_hint_shown", false)) return false;
+        getPreferences().edit().putBoolean("scopes_hint_shown", true).apply();
+        return true;
+    }
+
     public static boolean getAppsSearch() {
         return getPreferences().getBoolean(Keys.KEY_APPS_SEARCH, false);
     }

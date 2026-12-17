@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Pokaż wyszukiwanie aplikacji</string>
     <string name="settings_apps_search_summary">Pokaż pole wyszukiwania nad listą aplikacji</string>
     <string name="home_apps_allowed">Dozwolone</string>
+    <string name="home_apps_allowed_all">Dozwolone · wszystkie uprawnienia</string>
+    <string name="home_apps_allowed_scopes">Dozwolone · %1$d z %2$d uprawnień</string>
+    <string name="home_apps_scopes_hint">Dotknij aplikacji, aby ograniczyć jej uprawnienia</string>
     <string name="home_apps_allowed_until">Dozwolone do %1$s</string>
     <string name="home_apps_wants_access">Żąda dostępu</string>
     <string name="home_apps_denied">Odmówiono</string>

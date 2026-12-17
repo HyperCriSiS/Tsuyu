@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Shfaq kërkimin e aplikacioneve</string>
     <string name="settings_apps_search_summary">Shfaq një fushë kërkimi mbi listën e aplikacioneve</string>
     <string name="home_apps_allowed">Të lejuara</string>
+    <string name="home_apps_allowed_all">Të lejuara · të gjitha lejet</string>
+    <string name="home_apps_allowed_scopes">Të lejuara · %1$d nga %2$d leje</string>
+    <string name="home_apps_scopes_hint">Prek një aplikacion për të kufizuar lejet e tij</string>
     <string name="home_apps_allowed_until">Të lejuara deri në %1$s</string>
     <string name="home_apps_wants_access">Kërkon qasje</string>
     <string name="home_apps_denied">Të refuzuara</string>

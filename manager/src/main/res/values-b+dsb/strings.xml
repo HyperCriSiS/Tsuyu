@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Pytanje nałoženjow pokazaś</string>
     <string name="settings_apps_search_summary">Pytańske pólo nad lisćinu nałoženjow pokazaś</string>
     <string name="home_apps_allowed">Dowólone</string>
+    <string name="home_apps_allowed_all">Dowólone · wšykne pšawa</string>
+    <string name="home_apps_allowed_scopes">Dowólone · %1$d z %2$d pšawow</string>
+    <string name="home_apps_scopes_hint">Tusni na nałoženje, aby jogo pšawa wobgranicował</string>
     <string name="home_apps_allowed_until">Dowólone až do %1$s</string>
     <string name="home_apps_wants_access">Žada sebje pśistup</string>
     <string name="home_apps_denied">Wótpokazane</string>

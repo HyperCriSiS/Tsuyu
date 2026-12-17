@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Erakutsi aplikazioen bilaketa</string>
     <string name="settings_apps_search_summary">Erakutsi bilaketa-eremu bat aplikazioen zerrendaren gainean</string>
     <string name="home_apps_allowed">Baimenduta</string>
+    <string name="home_apps_allowed_all">Baimenduta · baimen guztiak</string>
+    <string name="home_apps_allowed_scopes">Baimenduta · %2$d baimenetatik %1$d</string>
+    <string name="home_apps_scopes_hint">Sakatu aplikazio bat haren baimenak mugatzeko</string>
     <string name="home_apps_allowed_until">%1$s arte baimenduta</string>
     <string name="home_apps_wants_access">Sarbidea eskatzen du</string>
     <string name="home_apps_denied">Ukatuta</string>

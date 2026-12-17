@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Prikaži pretragu aplikacija</string>
     <string name="settings_apps_search_summary">Prikaži polje za pretragu iznad liste aplikacija</string>
     <string name="home_apps_allowed">Dozvoljeno</string>
+    <string name="home_apps_allowed_all">Dozvoljeno · sva prava</string>
+    <string name="home_apps_allowed_scopes">Dozvoljeno · %1$d od %2$d prava</string>
+    <string name="home_apps_scopes_hint">Dodirnite aplikaciju da ograničite njena prava</string>
     <string name="home_apps_allowed_until">Dozvoljeno do %1$s</string>
     <string name="home_apps_wants_access">Traži pristup</string>
     <string name="home_apps_denied">Odbijeno</string>

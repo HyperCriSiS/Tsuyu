@@ -39,6 +39,16 @@ private const val MAX_SERVICE_LENGTH = 200
 // A line of `service list`: "12\tpackage: [android.content.pm.IPackageManager]".
 private val SERVICE_LINE = Regex("""^\d+\s+\S+: \[(.+)]$""")
 
+/** How many of the scopes in [scopes] are allowed, and how many there are. */
+internal fun scopeCount(scopes: Int) = SCOPES.count { scopes and it.first != 0 } to SCOPES.size
+
+/** What the home list shows for an app with access: all of it, or how many scopes are left. */
+fun scopesSummary(context: Context, scopes: Int, services: List<String>): String {
+    val (allowed, total) = scopeCount(scopes)
+    return if (allowed == total && services.isEmpty()) context.getString(R.string.home_apps_allowed_all)
+    else context.getString(R.string.home_apps_allowed_scopes, allowed, total)
+}
+
 /** The interfaces of system services typed into the dialog, one per line. */
 internal fun parseServices(text: String): List<String> =
     text.lines().map { it.trim() }.filter { it.isNotEmpty() && it.length <= MAX_SERVICE_LENGTH }.distinct().take(MAX_SERVICES)
@@ -54,7 +64,7 @@ private fun readServices(): List<String> {
 }
 
 /** Lets the user take parts of its access from an app. Shows nothing if the service does not answer. */
-fun showScopes(context: Context, label: CharSequence, uid: Int) {
+fun showScopes(context: Context, label: CharSequence, uid: Int, onSaved: () -> Unit = {}) {
     val (scopes, services) = runCatching { UsageInsight.scopes(uid) }.getOrNull() ?: return
     val pad = (24 * context.resources.displayMetrics.density).toInt()
     val boxes = SCOPES.map { (scope, name) -> CheckBox(context).apply { setText(name); isChecked = scopes and scope != 0 } }
@@ -94,8 +104,7 @@ fun showScopes(context: Context, label: CharSequence, uid: Int) {
         val count = chosen().size
         summary.text = if (count == 0) context.getString(R.string.scope_services_all) else context.getString(R.string.scope_services_count, count)
         summary.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0,
-            if (details.isVisible) com.google.android.material.R.drawable.mtrl_ic_arrow_drop_up
-            else com.google.android.material.R.drawable.mtrl_ic_arrow_drop_down, 0)
+            if (details.isVisible) R.drawable.ic_arrow_drop_up_24 else R.drawable.ic_arrow_drop_down_24, 0)
     }
     summary.setOnClickListener { details.isVisible = !details.isVisible; update() }
     input.doAfterTextChanged { update() }
@@ -151,6 +160,7 @@ fun showScopes(context: Context, label: CharSequence, uid: Int) {
             val granted = SCOPES.filterIndexed { index, _ -> boxes[index].isChecked }.fold(0) { all, scope -> all or scope.first }
             // The server refuses what it can't store, and it may have stopped meanwhile.
             runCatching { UsageInsight.setScopes(uid, granted, chosen()) }
+                .onSuccess { onSaved() }
                 .onFailure { Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show() }
         }
         .setNegativeButton(android.R.string.cancel, null)

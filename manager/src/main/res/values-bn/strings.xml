@@ -382,6 +382,9 @@
     <string name="settings_apps_search">অ্যাপ সার্চ দেখান</string>
     <string name="settings_apps_search_summary">অ্যাপ তালিকার উপরে একটি সার্চ ফিল্ড দেখান</string>
     <string name="home_apps_allowed">অনুমোদিত</string>
+    <string name="home_apps_allowed_all">অনুমোদিত · সব অনুমতি</string>
+    <string name="home_apps_allowed_scopes">অনুমোদিত · %2$d টির মধ্যে %1$d টি অনুমতি</string>
+    <string name="home_apps_scopes_hint">কোনো অ্যাপের অনুমতি সীমিত করতে সেটিতে ট্যাপ করুন</string>
     <string name="home_apps_allowed_until">%1$s পর্যন্ত অনুমোদিত</string>
     <string name="home_apps_wants_access">অ্যাক্সেস চায়</string>
     <string name="home_apps_denied">প্রত্যাখ্যাত</string>

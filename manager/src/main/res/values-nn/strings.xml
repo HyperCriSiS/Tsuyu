@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Vis appsøk</string>
     <string name="settings_apps_search_summary">Vis eit søkjefelt over applista</string>
     <string name="home_apps_allowed">Tillate</string>
+    <string name="home_apps_allowed_all">Tillate · alle rettar</string>
+    <string name="home_apps_allowed_scopes">Tillate · %1$d av %2$d rettar</string>
+    <string name="home_apps_scopes_hint">Trykk på ein app for å avgrensa rettane hennar</string>
     <string name="home_apps_allowed_until">Tillate til %1$s</string>
     <string name="home_apps_wants_access">Ber om tilgang</string>
     <string name="home_apps_denied">Avslått</string>

@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Zobraziť vyhľadávanie aplikácií</string>
     <string name="settings_apps_search_summary">Zobraziť vyhľadávacie pole nad zoznamom aplikácií</string>
     <string name="home_apps_allowed">Povolené</string>
+    <string name="home_apps_allowed_all">Povolené · všetky oprávnenia</string>
+    <string name="home_apps_allowed_scopes">Povolené · %1$d z %2$d oprávnení</string>
+    <string name="home_apps_scopes_hint">Klepnutím na aplikáciu obmedzíte jej oprávnenia</string>
     <string name="home_apps_allowed_until">Povolené do %1$s</string>
     <string name="home_apps_wants_access">Žiada o prístup</string>
     <string name="home_apps_denied">Zamietnuté</string>

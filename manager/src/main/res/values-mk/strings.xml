@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Прикажи пребарување апликации</string>
     <string name="settings_apps_search_summary">Прикажи поле за пребарување над списокот со апликации</string>
     <string name="home_apps_allowed">Дозволени</string>
+    <string name="home_apps_allowed_all">Дозволени · сите права</string>
+    <string name="home_apps_allowed_scopes">Дозволени · %1$d од %2$d права</string>
+    <string name="home_apps_scopes_hint">Допрете апликација за да ги ограничите нејзините права</string>
     <string name="home_apps_allowed_until">Дозволени до %1$s</string>
     <string name="home_apps_wants_access">Бара пристап</string>
     <string name="home_apps_denied">Одбиени</string>

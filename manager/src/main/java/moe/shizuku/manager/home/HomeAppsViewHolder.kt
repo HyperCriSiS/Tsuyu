@@ -8,8 +8,10 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.core.view.isVisible
+import com.google.android.material.snackbar.Snackbar
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.databinding.HomeAppRowBinding
@@ -73,6 +75,10 @@ class HomeAppsViewHolder(
     /** What the rows show, by [entry]. The buttons act on this and not on a new read. */
     private val states = HashMap<String, AuthorizationManager.GrantState?>()
 
+    /** The scopes of the apps with access, by UID, read off the main thread after each bind. */
+    private val scopes = HashMap<Int, Pair<Int, List<String>>>()
+    private var scopesRead = 0
+
     private var actionLabel = R.string.home_apps_allow_all
     private var action2Label = R.string.home_apps_pause_all
 
@@ -120,6 +126,11 @@ class HomeAppsViewHolder(
         entries = distinctLabels(apps.map { label(it) to it.packageName })
             .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i])) }
         val count = entries.count { it.second.granted }
+        // Once ever, as soon as an app has access: a snackbar needs the row to be on screen.
+        if (count > 0) itemView.post {
+            if (itemView.isAttachedToWindow && ShizukuSettings.takeScopesHint())
+                SnackbarHelper.show(context, itemView, context.getString(R.string.home_apps_scopes_hint), Snackbar.LENGTH_LONG)
+        }
         binding.summary.isVisible = true
         val pausedApps = paused
         binding.summary.text = when {
@@ -172,6 +183,19 @@ class HomeAppsViewHolder(
         }
 
         bindRows()
+
+        // One call per app: the rows show "Allowed" until the scopes are known.
+        scopes.clear()
+        val read = ++scopesRead
+        val uids = entries.filter { it.second.granted }.map { it.first.applicationInfo!!.uid }
+        Thread {
+            val found = uids.mapNotNull { uid -> runCatching { UsageInsight.scopes(uid) }.getOrNull()?.let { uid to it } }
+            itemView.post {
+                if (read != scopesRead || found.isEmpty()) return@post
+                scopes.putAll(found)
+                bindRows()
+            }
+        }.start()
     }
 
     private fun bindRows() {
@@ -200,11 +224,9 @@ class HomeAppsViewHolder(
                 // The app may use another language than the system, so format with the app's locale.
                 row.summary.text = if (until > 0) context.getString(R.string.home_apps_allowed_until,
                     java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, locale).format(until))
-                else context.getString(when {
-                    on -> R.string.home_apps_allowed
-                    state?.denied == true -> R.string.home_apps_denied
-                    else -> R.string.home_apps_wants_access
-                })
+                else if (on) scopes[ai.uid]?.let { scopesSummary(context, it.first, it.second) }
+                    ?: context.getString(R.string.home_apps_allowed)
+                else context.getString(if (state?.denied == true) R.string.home_apps_denied else R.string.home_apps_wants_access)
                 // The row must not stay on once the time is over.
                 if (until > 0) row.root.postDelayed({ if (row.root.isAttachedToWindow) show(state(pi)) },
                     maxOf(until - System.currentTimeMillis(), 1000L))
@@ -217,13 +239,18 @@ class HomeAppsViewHolder(
                 show(state(pi))
                 onChanged()
             }
-            // With the access log on, the row shows it and only the switch changes the access.
-            if (UsageInsight.isAccessLogEnabled()) {
-                row.switchWidget.setOnClickListener(toggle)
-                row.root.setOnClickListener { showAccessLog(context, app.label, ai.uid) }
-            } else row.root.setOnClickListener(toggle)
+            // With the access log on, the row shows it. Otherwise a tap on an app with access opens
+            // its scopes, and on any other app it turns the access on. The switch always changes the access.
+            row.switchWidget.setOnClickListener(toggle)
+            row.root.setOnClickListener {
+                when {
+                    UsageInsight.isAccessLogEnabled() -> showAccessLog(context, app.label, ai.uid)
+                    on -> showScopes(context, app.label, ai.uid, onChanged)
+                    else -> toggle.onClick(it)
+                }
+            }
             row.root.setOnLongClickListener {
-                showScopes(context, app.label, ai.uid)
+                showScopes(context, app.label, ai.uid, onChanged)
                 true
             }
             row.root.tag = entry(pi)

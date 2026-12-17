@@ -455,6 +455,9 @@
     <string name="settings_apps_search">Show app search</string>
     <string name="settings_apps_search_summary">Show a search field above the app list</string>
     <string name="home_apps_allowed">Allowed</string>
+    <string name="home_apps_allowed_all">Allowed · all permissions</string>
+    <string name="home_apps_allowed_scopes">Allowed · %1$d of %2$d permissions</string>
+    <string name="home_apps_scopes_hint">Tap an app to limit its permissions</string>
     <string name="home_apps_allowed_until">Allowed until %1$s</string>
     <string name="home_apps_wants_access">Wants access</string>
     <string name="home_apps_denied">Denied</string>

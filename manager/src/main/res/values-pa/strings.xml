@@ -382,6 +382,9 @@
     <string name="settings_apps_search">ਐਪ ਖੋਜ ਦਿਖਾਓ</string>
     <string name="settings_apps_search_summary">ਐਪ ਸੂਚੀ ਦੇ ਉੱਪਰ ਖੋਜ ਖੇਤਰ ਦਿਖਾਓ</string>
     <string name="home_apps_allowed">ਇਜਾਜ਼ਤ ਹੈ</string>
+    <string name="home_apps_allowed_all">ਇਜਾਜ਼ਤ ਹੈ · ਸਾਰੀਆਂ ਇਜਾਜ਼ਤਾਂ</string>
+    <string name="home_apps_allowed_scopes">ਇਜਾਜ਼ਤ ਹੈ · %2$d ਵਿੱਚੋਂ %1$d ਇਜਾਜ਼ਤਾਂ</string>
+    <string name="home_apps_scopes_hint">ਕਿਸੇ ਐਪ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਸੀਮਤ ਕਰਨ ਲਈ ਉਸ \'ਤੇ ਟੈਪ ਕਰੋ</string>
     <string name="home_apps_allowed_until">%1$s ਤੱਕ ਇਜਾਜ਼ਤ ਹੈ</string>
     <string name="home_apps_wants_access">ਪਹੁੰਚ ਮੰਗ ਰਹੀ ਹੈ</string>
     <string name="home_apps_denied">ਰੱਦ ਕੀਤਾ</string>

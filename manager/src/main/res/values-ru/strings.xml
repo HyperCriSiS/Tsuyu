@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Показывать поиск приложений</string>
     <string name="settings_apps_search_summary">Показывать поле поиска над списком приложений</string>
     <string name="home_apps_allowed">Разрешено</string>
+    <string name="home_apps_allowed_all">Разрешено · все права</string>
+    <string name="home_apps_allowed_scopes">Разрешено · %1$d из %2$d прав</string>
+    <string name="home_apps_scopes_hint">Нажмите на приложение, чтобы ограничить его права</string>
     <string name="home_apps_allowed_until">Разрешено до %1$s</string>
     <string name="home_apps_wants_access">Запрашивает доступ</string>
     <string name="home_apps_denied">Запрещено</string>

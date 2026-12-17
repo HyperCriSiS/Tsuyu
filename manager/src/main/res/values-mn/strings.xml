@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Апп хайлт харуулах</string>
     <string name="settings_apps_search_summary">Аппын жагсаалтын дээр хайлтын талбар харуулах</string>
     <string name="home_apps_allowed">Зөвшөөрсөн</string>
+    <string name="home_apps_allowed_all">Зөвшөөрсөн · бүх эрх</string>
+    <string name="home_apps_allowed_scopes">Зөвшөөрсөн · %2$d эрхээс %1$d</string>
+    <string name="home_apps_scopes_hint">Аппын эрхийг хязгаарлахын тулд түүн дээр товшино уу</string>
     <string name="home_apps_allowed_until">%1$s хүртэл зөвшөөрсөн</string>
     <string name="home_apps_wants_access">Хандалт хүсэж байна</string>
     <string name="home_apps_denied">Татгалзсан</string>

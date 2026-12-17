@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Taispeáin cuardach aipeanna</string>
     <string name="settings_apps_search_summary">Taispeáin réimse cuardaigh os cionn liosta na n-aipeanna</string>
     <string name="home_apps_allowed">Ceadaithe</string>
+    <string name="home_apps_allowed_all">Ceadaithe · gach cead</string>
+    <string name="home_apps_allowed_scopes">Ceadaithe · %1$d as %2$d cead</string>
+    <string name="home_apps_scopes_hint">Tapáil aip chun a ceadanna a theorannú</string>
     <string name="home_apps_allowed_until">Ceadaithe go dtí %1$s</string>
     <string name="home_apps_wants_access">Ag iarraidh rochtana</string>
     <string name="home_apps_denied">Diúltaithe</string>

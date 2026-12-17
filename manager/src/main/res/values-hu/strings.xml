@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Alkalmazáskeresés megjelenítése</string>
     <string name="settings_apps_search_summary">Keresőmező megjelenítése az alkalmazáslista felett</string>
     <string name="home_apps_allowed">Engedélyezve</string>
+    <string name="home_apps_allowed_all">Engedélyezve · minden jogosultság</string>
+    <string name="home_apps_allowed_scopes">Engedélyezve · %2$d jogosultságból %1$d</string>
+    <string name="home_apps_scopes_hint">Koppints egy alkalmazásra a jogosultságai korlátozásához</string>
     <string name="home_apps_allowed_until">Engedélyezve eddig: %1$s</string>
     <string name="home_apps_wants_access">Hozzáférést kér</string>
     <string name="home_apps_denied">Tiltva</string>

@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Tunjukkan carian apl</string>
     <string name="settings_apps_search_summary">Tunjukkan medan carian di atas senarai apl</string>
     <string name="home_apps_allowed">Dibenarkan</string>
+    <string name="home_apps_allowed_all">Dibenarkan · semua kebenaran</string>
+    <string name="home_apps_allowed_scopes">Dibenarkan · %1$d daripada %2$d kebenaran</string>
+    <string name="home_apps_scopes_hint">Ketik apl untuk mengehadkan kebenarannya</string>
     <string name="home_apps_allowed_until">Dibenarkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>
     <string name="home_apps_denied">Ditolak</string>

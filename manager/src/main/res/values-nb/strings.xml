@@ -382,6 +382,9 @@
     <string name="settings_apps_search">Vis appsøk</string>
     <string name="settings_apps_search_summary">Vis et søkefelt over applisten</string>
     <string name="home_apps_allowed">Tillatt</string>
+    <string name="home_apps_allowed_all">Tillatt · alle rettigheter</string>
+    <string name="home_apps_allowed_scopes">Tillatt · %1$d av %2$d rettigheter</string>
+    <string name="home_apps_scopes_hint">Trykk på en app for å begrense rettighetene dens</string>
     <string name="home_apps_allowed_until">Tillatt til %1$s</string>
     <string name="home_apps_wants_access">Ber om tilgang</string>
     <string name="home_apps_denied">Avslått</string>
