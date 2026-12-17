@@ -341,7 +341,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             preferTcp: Boolean = false, startId: String = ActivityLog.startId,
         ) {
             val cb = Constraints.Builder()
-            if (AdbEnvironment.read(context).wifiRequired && !(preferTcp && ShizukuSettings.getTcpMode())) {
+            if (AdbEnvironment.readForWifi(context).wifiRequired && !(preferTcp && ShizukuSettings.getTcpMode())) {
                 // Any Wi-Fi works for wireless debugging, including metered hotspots and networks without internet.
                 val wifi = NetworkRequest.Builder()
                     .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)

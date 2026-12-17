@@ -137,7 +137,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
         } else {
             addRow(Mark.NONE, context.getString(R.string.development_settings),
                 button = R.string.button_open, onClick = openDeveloperSettings)
-            if (StartActions.isWirelessSupported() && AdbEnvironment.read(context).wifiRequired) {
+            if (StartActions.isWirelessSupported() && AdbEnvironment.readForWifi(context).wifiRequired) {
                 if (isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
                 else addRow(Mark.WARN, context.getString(R.string.home_check_no_wifi), context.getString(R.string.home_check_no_wifi_summary))
             }

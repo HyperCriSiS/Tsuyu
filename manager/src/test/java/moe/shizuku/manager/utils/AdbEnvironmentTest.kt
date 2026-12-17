@@ -104,4 +104,13 @@ class AdbEnvironmentTest {
         assertTrue(env.turnsWirelessOff(keep = false))
         assertTrue(env.copy(trustedWifi = false).turnsWirelessOff(keep = true))
     }
+
+    @Test
+    fun anUnreportedTcpPortThatAnswersNeedsNoWifi() {
+        val unreported = env.copy(tcpProperty = -1).withoutWifi()
+        assertEquals(Step.TCP, unreported.startStep())
+        assertFalse(unreported.wifiRequired)
+        // Closed, only wireless debugging is left.
+        assertTrue(unreported.copy(listeningPort = null).wifiRequired)
+    }
 }

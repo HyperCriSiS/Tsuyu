@@ -2,6 +2,7 @@ package moe.shizuku.manager.utils
 
 import android.content.Context
 import android.provider.Settings
+import kotlinx.coroutines.runBlocking
 import moe.shizuku.manager.ShizukuSettings
 
 /**
@@ -43,8 +44,11 @@ data class AdbEnvironment(
 
     val tcpPortPending get() = tcpProperty > 0 && tcpProperty != tcpSetting
 
-    /** Without a TCP port only wireless debugging is left, and that needs Wi-Fi. */
-    val wifiRequired get() = !tcpMode || tcpProperty <= 0
+    /**
+     * Without a TCP port only wireless debugging is left, and that needs Wi-Fi. As in [startStep], a port that
+     * adbd does not report counts once it answers.
+     */
+    val wifiRequired get() = !tcpMode || (tcpProperty <= 0 && listeningPort == null)
 
     /**
      * What a start in the background does next. It changes no setting while wireless debugging must stay
@@ -84,6 +88,15 @@ data class AdbEnvironment(
             root = ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT,
             trustedWifi = TrustedWifi.mayEnable(context),
         )
+
+        /**
+         * [read], with the port probed where it decides whether Wi-Fi is needed: TCP mode without a reported
+         * port. Blocks for a connect to this device only, which answers at once.
+         */
+        fun readForWifi(context: Context): AdbEnvironment {
+            val env = read(context)
+            return if (env.tcpMode && env.tcpProperty <= 0) runBlocking { probe(context) } else env
+        }
 
         /** [read] with the port adbd really listens on. In TCP mode the chosen port counts even when adbd does not report it. */
         suspend fun probe(context: Context): AdbEnvironment {

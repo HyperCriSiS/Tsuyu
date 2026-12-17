@@ -104,7 +104,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
 
     private fun read(context: Context): Diagnostics.Input {
         val running = ShizukuStateMachine.isRunning()
-        val env = AdbEnvironment.read(context).let {
+        val env = AdbEnvironment.readForWifi(context).let {
             if (running) it.copy(root = runCatching { Shizuku.getUid() == 0 }.getOrDefault(it.root)) else it
         }
         val cm = context.getSystemService(ConnectivityManager::class.java)
