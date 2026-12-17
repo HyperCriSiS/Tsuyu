@@ -609,6 +609,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         expireTimedGrant(callingUid);
         if (code == ServerConstants.BINDER_TRANSACTION_getApplications) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            // The list names apps of every user, which an app without access must not learn.
+            enforceManagerPermission("getApplications");
             int userId = data.readInt();
             ParcelableListSlice<PackageInfo> result = getApplications(userId);
             reply.writeNoException();
@@ -670,7 +672,13 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         } else if (code == ServerConstants.BINDER_TRANSACTION_setScopes) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setScopes");
-            setScopes(data.readInt(), data.readInt(), data.createStringArrayList());
+            int uid = data.readInt();
+            int scopes = data.readInt();
+            List<String> services = data.createStringArrayList();
+            if (!Scopes.validServices(services)) {
+                throw new IllegalArgumentException("Too many system services");
+            }
+            setScopes(uid, scopes, services);
             reply.writeNoException();
             return true;
         }
@@ -679,6 +687,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         IBinder target = null;
         if (used != null) {
             boolean transact = code == ShizukuApiConstants.BINDER_TRANSACTION_transact;
+            // Before anything is read from the call: asking a binder of the caller for its descriptor is a
+            // call into its process, which only an allowed app may cause.
+            enforceCallingPermission(transact ? "transact" : used);
             ShizukuConfig.PackageEntry entry = configManager.peek(callingUid);
             enforceScope(entry, Scopes.ofUse(used), transact ? "transact" : used);
             // The user named the system services the app may call.

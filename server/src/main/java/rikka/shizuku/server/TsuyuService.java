@@ -32,6 +32,9 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     private static final Logger LOGGER = new Logger("TsuyuService");
 
+    /** How many packages one call may name. */
+    static final int MAX_PACKAGES = 256;
+
     private final ShizukuService service;
     final EventStreams events;
 
@@ -157,7 +160,8 @@ final class TsuyuService extends ITsuyuService.Stub {
     @Override
     public int setPackagesSuspended(String[] packageNames, boolean suspended, int userId, int flags) {
         service.enforceTsuyu("setPackagesSuspended", TsuyuConstants.SCOPE_PACKAGES);
-        boolean valid = packageNames != null && packageNames.length > 0;
+        // Every name costs a call to the system.
+        boolean valid = packageNames != null && packageNames.length > 0 && packageNames.length <= MAX_PACKAGES;
         for (int i = 0; valid && i < packageNames.length; i++) {
             valid = target(packageNames[i], userId) != null;
         }

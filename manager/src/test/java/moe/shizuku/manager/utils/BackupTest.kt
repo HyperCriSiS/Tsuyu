@@ -46,6 +46,29 @@ class BackupTest {
     }
 
     @Test
+    fun noKeyTokenOrLogGetsIntoABackup() {
+        val secrets = mapOf(
+            "adbkey" to "c2VjcmV0LWtleQ==", "auth_token" to "secret-token", "automation_pin_com.example.app" to "ab".repeat(32),
+            "activity_log_entries" to "1\tPAIRED\tsecret-log", "boot_log" to "secret-boot", "mode" to 0,
+        )
+        secrets.keys.forEach { assertFalse(it, Backup.isSetting(it)) }
+        assertEquals(emptyMap<String, Any>(), Backup.settings(secrets))
+        val text = Backup.encode(Backup.Data("1.0", 0, Backup.settings(secrets + ("watchdog" to true)), listOf(grant)))
+        assertFalse(text.contains("secret"))
+        assertFalse(text.contains("c2VjcmV0"))
+        // What a backup file offers for these keys is not restored either.
+        assertEquals(emptyMap<String, Any>(), Backup.decode(file(settings = """{"adbkey":"x","auth_token":"y","mode":0}"""))!!.settings)
+    }
+
+    @Test
+    fun theBackupOfAndroidCarriesNoFileWithAToken() {
+        for (name in listOf("backup_descriptor.xml", "data_extraction_rules.xml")) {
+            val paths = Regex("""path="([^"]+)"""").findAll(File("src/main/res/xml/$name").readText()).map { it.groupValues[1] }.toSet()
+            assertEquals(name, setOf("settings.xml", "backup_pointer.xml"), paths)
+        }
+    }
+
+    @Test
     fun everySettingOfTheSettingsScreenIsBackedUp() {
         val notStored = setOf(
             "empty", "translation_contributors", "help", "diagnostics", "report_bug", "keep_adb_authorization",

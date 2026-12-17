@@ -101,6 +101,17 @@ public class ScopesTest {
     }
 
     @Test
+    public void namedServicesAreLimitedInCountAndLength() {
+        assertTrue(Scopes.validServices(null));
+        assertTrue(Scopes.validServices(Collections.emptyList()));
+        assertTrue(Scopes.validServices(Collections.nCopies(Scopes.MAX_SERVICES, "android.content.pm.IPackageManager")));
+        assertFalse(Scopes.validServices(Collections.nCopies(Scopes.MAX_SERVICES + 1, "a")));
+        assertFalse(Scopes.validServices(Collections.singletonList(null)));
+        assertTrue(Scopes.validServices(Collections.singletonList(String.join("", Collections.nCopies(Scopes.MAX_SERVICE_LENGTH, "a")))));
+        assertFalse(Scopes.validServices(Collections.singletonList(String.join("", Collections.nCopies(Scopes.MAX_SERVICE_LENGTH + 1, "a")))));
+    }
+
+    @Test
     public void olderConfigHasNoLimitsAndNewOneKeepsThem() {
         ShizukuConfig old = ShizukuConfig.parse(new StringReader(
                 "{\"version\":3,\"packages\":[{\"uid\":10123,\"flags\":2,\"packages\":[\"com.example.app\"]}]}"));

@@ -1,0 +1,51 @@
+package rikka.shizuku.server;
+
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+/** The order of the checks in the source of the server: the caller is checked before its call is read. */
+public class CallerChecksTest {
+
+    private static String source(String name) throws Exception {
+        return new String(Files.readAllBytes(Paths.get("src/main/java/rikka/shizuku/server/" + name)), StandardCharsets.UTF_8);
+    }
+
+    @Test
+    public void everyManagerTransactionChecksTheCallerBeforeItReadsTheCall() throws Exception {
+        String[] branches = source("ShizukuService.java").split("code == ServerConstants\\.BINDER_TRANSACTION_");
+        assertTrue(branches.length > 8);
+        for (int i = 1; i < branches.length; i++) {
+            String branch = branches[i].split("return true;")[0];
+            int check = branch.indexOf("enforceManagerPermission(");
+            int read = branch.indexOf("data.read");
+            int create = branch.indexOf("data.create");
+            assertTrue(branch, check >= 0);
+            assertTrue(branch, read < 0 || check < read);
+            assertTrue(branch, create < 0 || check < create);
+        }
+    }
+
+    @Test
+    public void theBinderOfACallerIsOnlyReadAfterItsPermissionWasChecked() throws Exception {
+        String source = source("ShizukuService.java");
+        String onTransact = source.substring(source.indexOf("public boolean onTransact("));
+        int check = onTransact.indexOf("enforceCallingPermission(");
+        assertTrue(check >= 0 && check < onTransact.indexOf("peekTarget(data)"));
+    }
+
+    @Test
+    public void everyCallOfTheTsuyuServiceChecksTheCallerFirst() throws Exception {
+        String[] methods = source("TsuyuService.java").split("@Override");
+        assertTrue(methods.length > 10);
+        for (int i = 1; i < methods.length; i++) {
+            String body = methods[i].substring(methods[i].indexOf('{') + 1).trim();
+            // addEventListener picks the scope by the stream first.
+            assertTrue(body, body.startsWith("service.enforceTsuyu(") || body.startsWith("if (stream == "));
+        }
+    }
+}

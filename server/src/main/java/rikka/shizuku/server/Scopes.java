@@ -31,6 +31,26 @@ public final class Scopes {
         return allowed == null || allowed.isEmpty() || allowed.contains(descriptor);
     }
 
+    /** As many names as the manager lets the user choose. */
+    static final int MAX_SERVICES = 32;
+    static final int MAX_SERVICE_LENGTH = 200;
+
+    /** Whether the named system services are few and short enough to store. Null and empty mean all services. */
+    static boolean validServices(@Nullable List<String> services) {
+        if (services == null) {
+            return true;
+        }
+        if (services.size() > MAX_SERVICES) {
+            return false;
+        }
+        for (String service : services) {
+            if (service == null || service.length() > MAX_SERVICE_LENGTH) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** Whether a change of the scopes takes something away, so that what runs with the old ones has to end. */
     static boolean reduces(@Nullable Integer before, @Nullable Integer after) {
         return after != null && ((before == null ? ALL : before) & ~after) != 0;
