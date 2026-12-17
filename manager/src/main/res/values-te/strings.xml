@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Wi-Fi లేకుండా Tsuyu మళ్లీ ప్రారంభం కావడానికి వీలు కల్పిస్తుంది. (పరికరం ప్రారంభమైనప్పటి నుండి Tsuyu ఒకసారి రన్ అయి ఉండాలి.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP పోర్ట్ వెంటనే మూసివేయబడుతుంది. TCP మోడ్‌ను మళ్లీ ఆన్ చేయడానికి Wi-Fi అవసరం. కొనసాగించాలా?"</string>
     <string name="settings_tcp_mode_closing_port">TCP పోర్ట్‌ను మూసివేస్తోంది…</string>
-    <string name="settings_loopback_start">లూప్‌బ్యాక్ ద్వారా ప్రారంభించు</string>
-    <string name="settings_loopback_start_summary">Wi-Fi లేకుండా, USB డీబగ్గింగ్‌ను మార్చకుండా ఈ పరికరంలో తెరిచి ఉన్న TCP పోర్ట్ ద్వారా ప్రారంభమవుతుంది. పరికరం ప్రారంభమైనప్పటి నుండి TCP మోడ్ ఒకసారి తెరవబడి ఉండాలి. లేకపోతే Tsuyu సాధారణ పద్ధతిలో ప్రారంభమవుతుంది</string>
-    <string name="loopback_start_port_closed">TCP పోర్ట్ మూసి ఉంది, కాబట్టి లూప్‌బ్యాక్ ద్వారా ప్రారంభించడం సాధ్యం కాదు. పరికరం ప్రారంభమైన తర్వాత TCP మోడ్‌ను ఒకసారి తెరవాలి. బదులుగా Tsuyu సాధారణ పద్ధతిలో ప్రారంభమవుతుంది.</string>
     <string name="settings_restart_dialog_title">మళ్లీ ప్రారంభించడం అవసరం</string>
     <string name="settings_restart_dialog_message">ఈ సెట్టింగ్ వర్తించడానికి Tsuyu మళ్లీ ప్రారంభం కావాలి.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi అవసరం. Tsuyu రన్ అవుతూనే ఉంటుంది, Wi-Fi కనెక్ట్ అయిన వెంటనే బ్యాక్‌గ్రౌండ్‌లో మళ్లీ ప్రారంభమవుతుంది.</b>]]></string>

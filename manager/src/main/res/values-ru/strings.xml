@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Позволяет перезапускать Tsuyu без Wi-Fi. (Tsuyu должен был запускаться хотя бы раз после включения устройства.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Порт TCP будет закрыт сразу. Чтобы снова включить режим TCP, нужен Wi-Fi. Продолжить?"</string>
     <string name="settings_tcp_mode_closing_port">Закрытие порта TCP…</string>
-    <string name="settings_loopback_start">Запуск через loopback</string>
-    <string name="settings_loopback_start_summary">Запуск через открытый порт TCP на этом устройстве, без Wi-Fi и без изменения отладки по USB. Режим TCP должен быть открыт хотя бы раз после включения устройства. Иначе Tsuyu запускается обычным способом</string>
-    <string name="loopback_start_port_closed">Порт TCP закрыт, поэтому запуск через loopback невозможен. Режим TCP нужно открыть один раз после включения устройства. Вместо этого Tsuyu запускается обычным способом.</string>
     <string name="settings_restart_dialog_title">Нужен перезапуск</string>
     <string name="settings_restart_dialog_message">Чтобы применить эту настройку, Tsuyu нужно перезапустить.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Нужен Wi-Fi. Tsuyu продолжает работать и перезапустится в фоне после подключения к Wi-Fi.</b>]]></string>

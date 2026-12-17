@@ -50,7 +50,6 @@ object ShizukuReceiverStarter {
         AWAITING_TRUSTED_WIFI,
         AWAITING_WIFI_NAME,
         AWAITING_RETRY,
-        LOOPBACK_CLOSED,
         RUNNING,
         STOPPED
     }
@@ -170,7 +169,6 @@ object ShizukuReceiverStarter {
             WorkerState.AWAITING_TRUSTED_WIFI -> R.string.wadb_notification_trusted_wifi_required
             WorkerState.AWAITING_WIFI_NAME -> R.string.settings_trusted_networks_unknown
             WorkerState.AWAITING_RETRY -> R.string.wadb_notification_retry
-            WorkerState.LOOPBACK_CLOSED -> R.string.loopback_start_port_closed
             else -> null
         }
         val msg = if (msgId != null) context.getString(msgId) else null

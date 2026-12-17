@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Wi-Fi なしで Tsuyu を再起動できるようにします。(デバイスの起動後に、Tsuyu を一度実行しておく必要があります。)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP ポートはすぐに閉じられます。TCP モードをもう一度オンにするには Wi-Fi が必要です。続行しますか？"</string>
     <string name="settings_tcp_mode_closing_port">TCP ポートを閉じています…</string>
-    <string name="settings_loopback_start">ループバックで起動</string>
-    <string name="settings_loopback_start_summary">Wi-Fi を使わず、USB デバッグも変更せずに、このデバイスで開いている TCP ポートから起動します。デバイスの起動後に、TCP モードを一度開いておく必要があります。開いていない場合、Tsuyu は通常の方法で起動します</string>
-    <string name="loopback_start_port_closed">TCP ポートが閉じているため、ループバックで起動できません。デバイスの起動後に TCP モードを一度開く必要があります。代わりに通常の方法で Tsuyu を起動します。</string>
     <string name="settings_restart_dialog_title">再起動が必要です</string>
     <string name="settings_restart_dialog_message">この設定を反映するには、Tsuyu の再起動が必要です。</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi が必要です。Tsuyu は実行されたままで、Wi-Fi に接続されるとバックグラウンドで再起動します。</b>]]></string>

@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Yettaǧǧa Tsuyu ad yales aseddu war Wi-Fi. (Tsuyu ilaq ad yeddu yiwet n tikkelt seld ma yebda yibenk.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ad yettwakkes din-neɣ. Akken ad tarmeḍ askar TCP daɣen yesra Wi-Fi. Kemmel?"</string>
     <string name="settings_tcp_mode_closing_port">Asxelles n port TCP…</string>
-    <string name="settings_loopback_start">Aseddu s loopback</string>
-    <string name="settings_loopback_start_summary">Yeddu s port TCP yeldin deg yibenk-a, war Wi-Fi yerna war abeddel n usefsad USB. Askar TCP ilaq ad yettwaldi yiwet n tikkelt seld ma yebda yibenk. Ma ulac, Tsuyu ad yeddu s wudem amagnu</string>
-    <string name="loopback_start_port_closed">Port TCP yemdel, ihi ur yezmir ara ad yeddu s loopback. Askar TCP ilaq ad yettwaldi yiwet n tikkelt seld ma yebda yibenk. Tsuyu ad yeddu s wudem amagnu.</string>
     <string name="settings_restart_dialog_title">Yettwasra uwennez</string>
     <string name="settings_restart_dialog_message">Tsuyu yesra ad yales aseddu akken ad yesnes aɣewwar-a.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi yettwasra. Tsuyu yettkemmil ad iddu syen ad yales aseddu deg ugilal imi ara yeqqen Wi-Fi.</b>]]></string>

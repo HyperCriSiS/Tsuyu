@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Tsuyu-ს საშუალებას აძლევს, Wi-Fi-ის გარეშე გადაიტვირთოს. (მოწყობილობის ჩართვის შემდეგ Tsuyu ერთხელ მაინც უნდა ყოფილიყო გაშვებული.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP პორტი დაუყოვნებლივ დაიხურება. TCP რეჟიმის ხელახლა ჩასართავად Wi-Fi გჭირდებათ. გაგრძელდეს?"</string>
     <string name="settings_tcp_mode_closing_port">მიმდინარეობს TCP პორტის დახურვა…</string>
-    <string name="settings_loopback_start">გაშვება loopback-ით</string>
-    <string name="settings_loopback_start_summary">ეშვება ამ მოწყობილობის ღია TCP პორტით, Wi-Fi-ის გარეშე და USB გამართვის შეუცვლელად. მოწყობილობის ჩართვის შემდეგ TCP რეჟიმი ერთხელ მაინც უნდა გახსნილიყო. სხვა შემთხვევაში Tsuyu ჩვეულებრივი გზით ეშვება</string>
-    <string name="loopback_start_port_closed">TCP პორტი დახურულია, ამიტომ loopback-ით გაშვება შეუძლებელია. მოწყობილობის ჩართვის შემდეგ TCP რეჟიმი ერთხელ უნდა გაიხსნას. ამის ნაცვლად Tsuyu ჩვეულებრივი გზით ეშვება.</string>
     <string name="settings_restart_dialog_title">საჭიროა გადატვირთვა</string>
     <string name="settings_restart_dialog_message">ამ პარამეტრის გასააქტიურებლად Tsuyu უნდა გადაიტვირთოს.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>საჭიროა Wi-Fi. Tsuyu გაშვებული რჩება და ფონურად გადაიტვირთება, როგორც კი Wi-Fi დაუკავშირდება.</b>]]></string>

@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Tsuyu-г Wi-Fi-гүйгээр дахин эхлүүлэх боломж олгоно. (Төхөөрөмж асснаас хойш Tsuyu нэг удаа ажилласан байх ёстой.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP порт нэн даруй хаагдана. TCP горимыг дахин асаахад Wi-Fi хэрэгтэй. Үргэлжлүүлэх үү?"</string>
     <string name="settings_tcp_mode_closing_port">TCP портыг хааж байна…</string>
-    <string name="settings_loopback_start">Loopback-аар эхлүүлэх</string>
-    <string name="settings_loopback_start_summary">Энэ төхөөрөмжийн нээлттэй TCP портоор, Wi-Fi-гүйгээр, USB дебагийг өөрчлөхгүйгээр эхэлнэ. Төхөөрөмж асснаас хойш TCP горимыг нэг удаа нээсэн байх ёстой. Үгүй бол Tsuyu ердийн аргаар эхэлнэ</string>
-    <string name="loopback_start_port_closed">TCP порт хаалттай тул loopback-аар эхлүүлэх боломжгүй. Төхөөрөмж ассаны дараа TCP горимыг нэг удаа нээх ёстой. Оронд нь Tsuyu ердийн аргаар эхэлнэ.</string>
     <string name="settings_restart_dialog_title">Дахин эхлүүлэх шаардлагатай</string>
     <string name="settings_restart_dialog_message">Энэ тохиргоог хэрэгжүүлэхийн тулд Tsuyu дахин эхлэх ёстой.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi шаардлагатай. Tsuyu ажиллаж байх бөгөөд Wi-Fi холбогдмогц дэвсгэр дээр дахин эхэлнэ.</b>]]></string>

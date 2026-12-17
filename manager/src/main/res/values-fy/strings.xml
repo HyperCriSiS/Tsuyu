@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Lit Tsuyu sûnder wifi opnij starte. (Tsuyu moat sûnt it opstarten fan it apparaat ien kear rûn hawwe.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"De TCP-port slút daliks. Foar it wer ynskeakeljen fan TCP-modus is wifi nedich. Trochgean?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-port slute…</string>
-    <string name="settings_loopback_start">Starte fia loopback</string>
-    <string name="settings_loopback_start_summary">Start fia de iepen TCP-port op dit apparaat, sûnder wifi en sûnder USB-debugging te wizigjen. TCP-modus moat sûnt it opstarten fan it apparaat ien kear iepene wêze. Oars start Tsuyu op de gewoane manier</string>
-    <string name="loopback_start_port_closed">De TCP-port is ticht, dus starte fia loopback is net mooglik. TCP-modus moat nei it opstarten fan it apparaat ien kear iepene wurde. Tsuyu start yn stee dêrfan op de gewoane manier.</string>
     <string name="settings_restart_dialog_title">Opnij starte nedich</string>
     <string name="settings_restart_dialog_message">Tsuyu moat opnij starte om dizze ynstelling ta te passen.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wifi is nedich. Tsuyu bliuwt rinnen en start op de eftergrûn opnij sadree\'t der wifi ferbining is.</b>]]></string>

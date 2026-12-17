@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Dowola Tsuyu bjez WLAN znowa startować. (Tsuyu dyrbi so wot startowanja grata jónu běžało měć.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP so hnydom začinja. Zo byšće modus TCP znowa zapinył, trjebaće WLAN. Pokročować?"</string>
     <string name="settings_tcp_mode_closing_port">Port TCP so začinja…</string>
-    <string name="settings_loopback_start">Start přez loopback</string>
-    <string name="settings_loopback_start_summary">Startuje přez wotewrjeny port TCP na tutym graće, bjez WLAN a bjez změny USB-debugowanja. Modus TCP dyrbi so wot startowanja grata jónu wočinić. Hewak Tsuyu kaž přeco startuje</string>
-    <string name="loopback_start_port_closed">Port TCP je začinjeny, tohodla start přez loopback móžny njeje. Modus TCP dyrbi so po startowanju grata jónu wočinić. Tsuyu město toho kaž přeco startuje.</string>
     <string name="settings_restart_dialog_title">Znowastartowanje trěbne</string>
     <string name="settings_restart_dialog_message">Tsuyu dyrbi so znowa startować, zo by so nastajenje nałožiło.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>WLAN je trěbny. Tsuyu dale běži a startuje so w pozadku znowa, bórze hdyž je WLAN zwjazany.</b>]]></string>

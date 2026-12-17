@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Omogućava ponovno pokretanje aplikacije Tsuyu bez Wi-Fi mreže. (Tsuyu mora biti pokrenut barem jednom od podizanja uređaja.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port se odmah zatvara. Za ponovno uključivanje TCP načina rada potreban je Wi-Fi. Nastaviti?"</string>
     <string name="settings_tcp_mode_closing_port">Zatvaranje TCP porta…</string>
-    <string name="settings_loopback_start">Pokretanje preko loopbacka</string>
-    <string name="settings_loopback_start_summary">Pokreće se preko otvorenog TCP porta na ovom uređaju, bez Wi-Fi mreže i bez promjene USB otklanjanja grešaka. TCP način rada mora biti otvoren barem jednom od podizanja uređaja. U suprotnom se Tsuyu pokreće na uobičajen način</string>
-    <string name="loopback_start_port_closed">TCP port je zatvoren, pa pokretanje preko loopbacka nije moguće. TCP način rada mora se otvoriti jednom nakon podizanja uređaja. Tsuyu se umjesto toga pokreće na uobičajen način.</string>
     <string name="settings_restart_dialog_title">Potrebno je ponovno pokretanje</string>
     <string name="settings_restart_dialog_message">Tsuyu se mora ponovo pokrenuti da bi primijenio ovu postavku.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Potreban je Wi-Fi. Tsuyu nastavlja raditi i ponovo se pokreće u pozadini čim se poveže Wi-Fi.</b>]]></string>

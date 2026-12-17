@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Zmóžnijo Tsuyu bźez Wi-Fi znowa zachopiś. (Tsuyu musy wót startowanja rěda jaden raz běžaś.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-port se pónamakajucy zacynijo. Aby se TCP-modus zasej zašaltował, jo Wi-Fi trěbne. Pókšacowaś?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-port se zacynijo…</string>
-    <string name="settings_loopback_start">Start pśez loopback</string>
-    <string name="settings_loopback_start_summary">Startujo pśez wótwórjony TCP-port na toś tom rěźe, bźez Wi-Fi a bźez změny USB-debugowanja. TCP-modus musy se wót startowanja rěda jaden raz wótwóriś. Howac Tsuyu ako pśecej startujo</string>
-    <string name="loopback_start_port_closed">TCP-port jo zacynjony, togodla start pśez loopback móžny njejo. TCP-modus musy se pó startowanju rěda jaden raz wótwóriś. Tsuyu město togo ako pśecej startujo.</string>
     <string name="settings_restart_dialog_title">Znowazachopjeńk jo trěbny</string>
     <string name="settings_restart_dialog_message">Tsuyu musy se znowa zachopiś, aby se toś to nastajenje wužywało.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi jo trěbne. Tsuyu dalej běžy a se we pozadku znowa zachopijo, gaž jo Wi-Fi zwězane.</b>]]></string>

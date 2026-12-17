@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Permite Tsuyu să repornească fără Wi-Fi. (Tsuyu trebuie să fi rulat o dată de la pornirea dispozitivului.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Portul TCP se închide imediat. Reactivarea modului TCP necesită Wi-Fi. Continui?"</string>
     <string name="settings_tcp_mode_closing_port">Se închide portul TCP…</string>
-    <string name="settings_loopback_start">Pornire prin loopback</string>
-    <string name="settings_loopback_start_summary">Pornește prin portul TCP deschis de pe acest dispozitiv, fără Wi-Fi și fără a modifica depanarea USB. Modul TCP trebuie să fi fost deschis o dată de la pornirea dispozitivului. Altfel, Tsuyu pornește în modul obișnuit</string>
-    <string name="loopback_start_port_closed">Portul TCP este închis, așa că pornirea prin loopback nu este posibilă. Modul TCP trebuie deschis o dată după pornirea dispozitivului. Tsuyu pornește în schimb în modul obișnuit.</string>
     <string name="settings_restart_dialog_title">Este necesară repornirea</string>
     <string name="settings_restart_dialog_message">Tsuyu trebuie să repornească pentru a aplica această setare.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Este necesar Wi-Fi. Tsuyu continuă să ruleze și repornește în fundal după conectarea la Wi-Fi.</b>]]></string>

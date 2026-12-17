@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Tsuyu ਨੂੰ Wi-Fi ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਸ਼ੁਰੂ ਹੋਣ ਦਿੰਦਾ ਹੈ। (ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ Tsuyu ਇੱਕ ਵਾਰ ਚੱਲਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP ਪੋਰਟ ਤੁਰੰਤ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ। TCP ਮੋਡ ਨੂੰ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰਨ ਲਈ Wi-Fi ਦੀ ਲੋੜ ਹੈ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?"</string>
     <string name="settings_tcp_mode_closing_port">TCP ਪੋਰਟ ਬੰਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
-    <string name="settings_loopback_start">ਲੂਪਬੈਕ ਰਾਹੀਂ ਸ਼ੁਰੂ ਕਰੋ</string>
-    <string name="settings_loopback_start_summary">Wi-Fi ਤੋਂ ਬਿਨਾਂ ਅਤੇ USB ਡੀਬੱਗਿੰਗ ਬਦਲੇ ਬਿਨਾਂ ਇਸ ਡੀਵਾਈਸ ਦੇ ਖੁੱਲ੍ਹੇ TCP ਪੋਰਟ ਰਾਹੀਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ TCP ਮੋਡ ਇੱਕ ਵਾਰ ਖੋਲ੍ਹਿਆ ਗਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਨਹੀਂ ਤਾਂ Tsuyu ਆਮ ਤਰੀਕੇ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ</string>
-    <string name="loopback_start_port_closed">TCP ਪੋਰਟ ਬੰਦ ਹੈ, ਇਸ ਲਈ ਲੂਪਬੈਕ ਰਾਹੀਂ ਸ਼ੁਰੂ ਕਰਨਾ ਸੰਭਵ ਨਹੀਂ ਹੈ। ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ TCP ਮੋਡ ਇੱਕ ਵਾਰ ਖੋਲ੍ਹਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਇਸਦੀ ਬਜਾਏ Tsuyu ਆਮ ਤਰੀਕੇ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।</string>
     <string name="settings_restart_dialog_title">ਮੁੜ-ਸ਼ੁਰੂ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੈ</string>
     <string name="settings_restart_dialog_message">ਇਹ ਸੈਟਿੰਗ ਲਾਗੂ ਕਰਨ ਲਈ Tsuyu ਨੂੰ ਮੁੜ-ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਲੋੜ ਹੈ।</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi ਲੋੜੀਂਦਾ ਹੈ। Tsuyu ਚੱਲਦਾ ਰਹਿੰਦਾ ਹੈ ਅਤੇ Wi-Fi ਕਨੈਕਟ ਹੋਣ ਤੋਂ ਬਾਅਦ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਮੁੜ-ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।</b>]]></string>

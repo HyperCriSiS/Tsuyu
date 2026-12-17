@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"让 Tsuyu 无需 WLAN 即可重新启动。（设备启动后，Tsuyu 必须至少运行过一次。）"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 端口会立即关闭。再次开启 TCP 模式需要 WLAN。要继续吗？"</string>
     <string name="settings_tcp_mode_closing_port">正在关闭 TCP 端口…</string>
-    <string name="settings_loopback_start">通过环回启动</string>
-    <string name="settings_loopback_start_summary">通过此设备上已打开的 TCP 端口启动，无需 WLAN，也不更改 USB 调试。设备启动后，TCP 模式必须至少开启过一次。否则 Tsuyu 会按常规方式启动</string>
-    <string name="loopback_start_port_closed">TCP 端口已关闭，因此无法通过环回启动。设备启动后需要开启一次 TCP 模式。Tsuyu 将改为按常规方式启动。</string>
     <string name="settings_restart_dialog_title">需要重新启动</string>
     <string name="settings_restart_dialog_message">Tsuyu 需要重新启动才能应用此设置。</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 WLAN。Tsuyu 会继续运行，并在连上 WLAN 后于后台重新启动。</b>]]></string>

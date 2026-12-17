@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Permet que Tsuyu es reiniciï sense Wi-Fi. (Tsuyu s\'ha d\'haver executat una vegada des que ha arrencat el dispositiu.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"El port TCP es tanca immediatament. Per tornar a activar el mode TCP cal Wi-Fi. Vols continuar?"</string>
     <string name="settings_tcp_mode_closing_port">S\'està tancant el port TCP…</string>
-    <string name="settings_loopback_start">Inici per loopback</string>
-    <string name="settings_loopback_start_summary">S\'inicia pel port TCP obert d\'aquest dispositiu, sense Wi-Fi i sense canviar la depuració per USB. El mode TCP s\'ha d\'haver obert una vegada des que ha arrencat el dispositiu. Si no, Tsuyu s\'inicia de la manera habitual</string>
-    <string name="loopback_start_port_closed">El port TCP està tancat, de manera que no es pot iniciar per loopback. El mode TCP s\'ha d\'obrir una vegada després d\'arrencar el dispositiu. Tsuyu s\'inicia de la manera habitual.</string>
     <string name="settings_restart_dialog_title">Cal reiniciar</string>
     <string name="settings_restart_dialog_message">Tsuyu s\'ha de reiniciar per aplicar aquesta configuració.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Cal Wi-Fi. Tsuyu continua executant-se i es reinicia en segon pla quan hi hagi connexió Wi-Fi.</b>]]></string>

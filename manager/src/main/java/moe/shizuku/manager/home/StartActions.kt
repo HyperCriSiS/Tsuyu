@@ -77,13 +77,7 @@ object StartActions {
             val adbWasEnabled = SettingsHelper.isAdbEnabled(context)
             val tcpPort = manualAdbPort(
                 tcpMode = tcpMode,
-                findListener = {
-                    findListeningAdbTcpPort().also {
-                        if (it == null && ShizukuSettings.getLoopbackStart()) {
-                            Toast.makeText(context, R.string.loopback_start_port_closed, Toast.LENGTH_LONG).show()
-                        }
-                    }
-                },
+                findListener = { findListeningAdbTcpPort() },
                 ensureEnabled = {
                     SettingsHelper.enableAdb(context)
                     SettingsHelper.isAdbEnabled(context)

@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Umožní restartovat Tsuyu bez Wi-Fi. (Tsuyu musí být od spuštění zařízení alespoň jednou spuštěn.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP se okamžitě zavře. Pro opětovné zapnutí režimu TCP je nutné Wi-Fi. Pokračovat?"</string>
     <string name="settings_tcp_mode_closing_port">Zavírání portu TCP…</string>
-    <string name="settings_loopback_start">Spuštění přes loopback</string>
-    <string name="settings_loopback_start_summary">Spustí se přes otevřený port TCP na tomto zařízení, bez Wi-Fi a beze změny ladění přes USB. Režim TCP musí být od spuštění zařízení alespoň jednou otevřen. Jinak se Tsuyu spustí obvyklým způsobem</string>
-    <string name="loopback_start_port_closed">Port TCP je zavřený, takže spuštění přes loopback není možné. Režim TCP je třeba po spuštění zařízení jednou otevřít. Tsuyu se místo toho spustí obvyklým způsobem.</string>
     <string name="settings_restart_dialog_title">Je nutný restart</string>
     <string name="settings_restart_dialog_message">Aby se toto nastavení projevilo, musí se Tsuyu restartovat.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Je nutné Wi-Fi. Tsuyu zůstane spuštěn a po připojení k Wi-Fi se na pozadí restartuje.</b>]]></string>

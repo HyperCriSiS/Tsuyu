@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Tsuyu kann ohne WLAN neu starten. (Tsuyu muss seit dem letzten Neustart des Geräts einmal gelaufen sein.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Der TCP-Port wird sofort geschlossen. Zum Wiedereinschalten des TCP-Modus ist WLAN nötig. Fortfahren?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-Port wird geschlossen …</string>
-    <string name="settings_loopback_start">Start über Loopback</string>
-    <string name="settings_loopback_start_summary">Startet über den offenen TCP-Port auf diesem Gerät, ohne WLAN und ohne USB-Debugging zu ändern. Der TCP-Modus muss seit dem letzten Neustart des Geräts einmal geöffnet worden sein. Sonst startet Tsuyu auf dem üblichen Weg</string>
-    <string name="loopback_start_port_closed">Der TCP-Port ist geschlossen, daher ist ein Start über Loopback nicht möglich. Der TCP-Modus muss nach dem Neustart des Geräts einmal geöffnet werden. Tsuyu startet stattdessen auf dem üblichen Weg.</string>
     <string name="settings_restart_dialog_title">Neustart nötig</string>
     <string name="settings_restart_dialog_message">Tsuyu muss neu starten, damit die Einstellung wirkt.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>WLAN ist nötig. Tsuyu läuft weiter und startet im Hintergrund neu, sobald WLAN verbunden ist.</b>]]></string>

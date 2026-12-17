@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Tsuyu Wi-Fi gabe berrabiarazteko aukera ematen du. (Tsuyu behin exekutatu behar da gailua piztu zenetik.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portua berehala ixten da. TCP modua berriro aktibatzeko Wi-Fi behar da. Jarraitu?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portua ixten…</string>
-    <string name="settings_loopback_start">Loopback bidezko abiaraztea</string>
-    <string name="settings_loopback_start_summary">Gailu honetako TCP portu irekiaren bidez abiarazten da, Wi-Fi gabe eta USB bidezko arazketa aldatu gabe. TCP modua behin ireki behar da gailua piztu zenetik. Bestela, Tsuyu ohiko moduan abiarazten da</string>
-    <string name="loopback_start_port_closed">TCP portua itxita dago, beraz ezin da loopback bidez abiarazi. TCP modua behin ireki behar da gailua piztu ondoren. Tsuyu ohiko moduan abiaraziko da.</string>
     <string name="settings_restart_dialog_title">Berrabiaraztea behar da</string>
     <string name="settings_restart_dialog_message">Tsuyu berrabiarazi behar da ezarpen hau aplikatzeko.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi behar da. Tsuyu martxan jarraitzen du eta atzeko planoan berrabiarazten da Wi-Fira konektatzean.</b>]]></string>

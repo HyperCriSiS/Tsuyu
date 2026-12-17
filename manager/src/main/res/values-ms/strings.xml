@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Membolehkan Tsuyu dimulakan semula tanpa Wi-Fi. (Tsuyu mesti telah berjalan sekali sejak peranti dihidupkan.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ditutup serta-merta. Menghidupkan semula mod TCP memerlukan Wi-Fi. Teruskan?"</string>
     <string name="settings_tcp_mode_closing_port">Menutup port TCP…</string>
-    <string name="settings_loopback_start">Mula melalui loopback</string>
-    <string name="settings_loopback_start_summary">Bermula melalui port TCP yang terbuka pada peranti ini, tanpa Wi-Fi dan tanpa mengubah penyahpepijatan USB. Mod TCP mesti telah dibuka sekali sejak peranti dihidupkan. Jika tidak, Tsuyu bermula dengan cara biasa</string>
-    <string name="loopback_start_port_closed">Port TCP ditutup, jadi permulaan melalui loopback tidak dapat dilakukan. Mod TCP mesti dibuka sekali selepas peranti dihidupkan. Sebaliknya, Tsuyu bermula dengan cara biasa.</string>
     <string name="settings_restart_dialog_title">Mula semula diperlukan</string>
     <string name="settings_restart_dialog_message">Tsuyu perlu dimulakan semula untuk menggunakan tetapan ini.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi diperlukan. Tsuyu terus berjalan dan dimulakan semula di latar belakang sebaik sahaja Wi-Fi disambungkan.</b>]]></string>

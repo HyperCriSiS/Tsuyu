@@ -98,12 +98,6 @@
             android:inputType="number" />
 
         <SwitchPreferenceCompat
-            android:dependency="tcp_mode"
-            android:key="loopback_start"
-            android:title="@string/settings_loopback_start"
-            android:summary="@string/settings_loopback_start_summary" />
-
-        <SwitchPreferenceCompat
             android:key="keep_wireless_debugging"
             android:title="@string/settings_keep_wireless_debugging"
             android:summary="@string/settings_keep_wireless_debugging_summary" />

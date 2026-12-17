@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Ligeann sé do Tsuyu atosú gan Wi-Fi. (Caithfidh Tsuyu a bheith ag rith uair amháin ó thosaigh an gléas.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Dúntar an port TCP láithreach. Teastaíonn Wi-Fi chun mód TCP a chasadh air arís. Lean ar aghaidh?"</string>
     <string name="settings_tcp_mode_closing_port">Ag dúnadh phort TCP…</string>
-    <string name="settings_loopback_start">Tosú trí loopback</string>
-    <string name="settings_loopback_start_summary">Tosaíonn sé tríd an bport TCP oscailte ar an ngléas seo, gan Wi-Fi agus gan dífhabhtú USB a athrú. Caithfidh mód TCP a bheith oscailte uair amháin ó thosaigh an gléas. Seachas sin, tosaíonn Tsuyu ar an ngnáthbhealach</string>
-    <string name="loopback_start_port_closed">Tá an port TCP dúnta, mar sin ní féidir tosú trí loopback. Caithfear mód TCP a oscailt uair amháin tar éis don ghléas tosú. Tosaíonn Tsuyu ar an ngnáthbhealach ina ionad.</string>
     <string name="settings_restart_dialog_title">Atosú de dhíth</string>
     <string name="settings_restart_dialog_message">Caithfidh Tsuyu atosú chun an socrú seo a chur i bhfeidhm.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Tá Wi-Fi de dhíth. Leanann Tsuyu ar aghaidh ag rith agus atosaíonn sé sa chúlra nuair a cheanglaítear le Wi-Fi.</b>]]></string>

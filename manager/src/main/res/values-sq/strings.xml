@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Porta TCP mbyllet menjëherë. Për ta aktivizuar përsëri modalitetin TCP nevojitet Wi-Fi. Të vazhdohet?"</string>
     <string name="settings_tcp_mode_closing_port">Po mbyllet porta TCP…</string>
-    <string name="settings_loopback_start">Nisje përmes loopback</string>
-    <string name="settings_loopback_start_summary">Niset përmes portës TCP të hapur në këtë pajisje, pa Wi-Fi dhe pa ndryshuar korrigjimin e USB-së. Modaliteti TCP duhet të jetë hapur një herë qysh nga nisja e pajisjes. Përndryshe Tsuyu niset në mënyrën e zakonshme</string>
-    <string name="loopback_start_port_closed">Porta TCP është e mbyllur, ndaj nisja përmes loopback nuk është e mundur. Modaliteti TCP duhet të hapet një herë pas nisjes së pajisjes. Në vend të kësaj, Tsuyu niset në mënyrën e zakonshme.</string>
     <string name="settings_restart_dialog_title">Nevojitet rinisje</string>
     <string name="settings_restart_dialog_message">Tsuyu duhet të riniset për të zbatuar këtë cilësim.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Nevojitet Wi-Fi. Tsuyu vazhdon të ekzekutohet dhe riniset në sfond sapo të lidhet Wi-Fi.</b>]]></string>

@@ -150,9 +150,6 @@
     <string name="settings_tcp_mode_summary">"Sallii Tsuyun uudelleenkäynnistyksen ilman Wi-Fiä. (Tsuyun on pitänyt olla käynnissä kerran laitteen käynnistymisen jälkeen.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan heti. TCP-tilan ottaminen uudelleen käyttöön vaatii Wi-Fin. Jatketaanko?"</string>
     <string name="settings_tcp_mode_closing_port">Suljetaan TCP-porttia…</string>
-    <string name="settings_loopback_start">Käynnistys loopbackin kautta</string>
-    <string name="settings_loopback_start_summary">Käynnistyy tämän laitteen avoimen TCP-portin kautta ilman Wi-Fiä ja muuttamatta USB-vianetsintää. TCP-tilan on pitänyt olla avattuna kerran laitteen käynnistymisen jälkeen. Muuten Tsuyu käynnistyy tavalliseen tapaan</string>
-    <string name="loopback_start_port_closed">TCP-portti on suljettu, joten käynnistys loopbackin kautta ei ole mahdollinen. TCP-tila on avattava kerran laitteen käynnistymisen jälkeen. Tsuyu käynnistyy sen sijaan tavalliseen tapaan.</string>
     <string name="settings_restart_dialog_title">Uudelleenkäynnistys vaaditaan</string>
     <string name="settings_restart_dialog_message">Tsuyu on käynnistettävä uudelleen tämän asetuksen käyttöönottamiseksi.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi vaaditaan. Tsuyu pysyy käynnissä ja käynnistyy uudelleen taustalla, kun Wi-Fi-yhteys on muodostettu.</b>]]></string>
