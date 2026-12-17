@@ -1,16 +1,34 @@
 package rikka.shizuku.server;
 
+import static rikka.shizuku.TsuyuConstants.FLAG_DRY_RUN;
+import static rikka.shizuku.TsuyuConstants.RESULT_FAILED;
+import static rikka.shizuku.TsuyuConstants.RESULT_INVALID;
+import static rikka.shizuku.TsuyuConstants.RESULT_OK;
+import static rikka.shizuku.TsuyuConstants.RESULT_PARTIAL;
+import static rikka.shizuku.TsuyuConstants.RESULT_UNSUPPORTED;
+
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.system.Os;
 
 import java.util.ArrayList;
 
 import moe.shizuku.server.BuildConfig;
 import moe.shizuku.server.ITsuyuService;
+import rikka.hidden.compat.ActivityManagerApis;
 import rikka.shizuku.TsuyuConstants;
+import rikka.shizuku.server.ops.AppOpsShim;
+import rikka.shizuku.server.ops.PackageShim;
+import rikka.shizuku.server.ops.SettingsShim;
+import rikka.shizuku.server.util.Android17Compat;
+import rikka.shizuku.server.util.Logger;
 
 /** The Tsuyu extension of the Shizuku API. One binder for all apps, so every call checks its caller. */
 final class TsuyuService extends ITsuyuService.Stub {
+
+    private static final Logger LOGGER = new Logger("TsuyuService");
 
     private final ShizukuService service;
 
@@ -18,15 +36,169 @@ final class TsuyuService extends ITsuyuService.Stub {
         this.service = service;
     }
 
+    /** Whether the server holds the permission, as root always. False also if that can't be told. */
+    private static boolean has(String permission) {
+        try {
+            return Os.getuid() == 0 || Android17Compat.checkPermission(permission, Os.getuid()) == PackageManager.PERMISSION_GRANTED;
+        } catch (Throwable tr) {
+            return false;
+        }
+    }
+
     @Override
     public Bundle getCapabilities() {
         service.enforceTsuyu("getCapabilities");
+        ArrayList<String> ops = new ArrayList<>();
+        if (PackageShim.SET_ENABLED.isSupported() && has("android.permission.CHANGE_COMPONENT_ENABLED_STATE")) {
+            ops.add("setAppEnabled");
+        }
+        if (PackageShim.SET_SUSPENDED.isSupported()
+                && has(Build.VERSION.SDK_INT >= 28 ? "android.permission.SUSPEND_APPS" : "android.permission.MANAGE_USERS")) {
+            ops.add("setPackagesSuspended");
+        }
+        if (has("android.permission.FORCE_STOP_PACKAGES")) {
+            ops.add("forceStop");
+        }
+        if (AppOpsShim.SET_MODE.isSupported()
+                && has(Build.VERSION.SDK_INT >= 28 ? "android.permission.MANAGE_APP_OPS_MODES" : "android.permission.UPDATE_APP_OPS_STATS")) {
+            ops.add("setAppOpMode");
+        }
+        if (has("android.permission.GRANT_RUNTIME_PERMISSIONS")) {
+            ops.add("grantRuntimePermission");
+        }
+        if (has("android.permission.REVOKE_RUNTIME_PERMISSIONS")) {
+            ops.add("revokeRuntimePermission");
+        }
+        if (has("android.permission.WRITE_SECURE_SETTINGS")) {
+            ops.add("putSetting");
+        }
         Bundle res = new Bundle();
         res.putInt(TsuyuConstants.CAPABILITY_API_VERSION, TsuyuConstants.API_VERSION);
         res.putInt(TsuyuConstants.CAPABILITY_SDK, Build.VERSION.SDK_INT);
         res.putInt(TsuyuConstants.CAPABILITY_SERVER_BUILD, BuildConfig.MANAGER_VERSION_CODE);
-        res.putStringArrayList(TsuyuConstants.CAPABILITY_OPS, new ArrayList<>());
+        res.putStringArrayList(TsuyuConstants.CAPABILITY_OPS, ops);
         res.putIntArray(TsuyuConstants.CAPABILITY_EVENTS, new int[0]);
         return res;
+    }
+
+    private interface Op {
+
+        /** @return a RESULT value */
+        int run() throws Exception;
+    }
+
+    /**
+     * The part all operations share, after the caller was checked.
+     *
+     * @param valid     whether the arguments are accepted
+     * @param supported whether this Android version has a known way to do it
+     */
+    private static int run(String name, int flags, boolean valid, boolean supported, Op op) {
+        if (!valid) {
+            return RESULT_INVALID;
+        }
+        if (!supported) {
+            return RESULT_UNSUPPORTED;
+        }
+        if ((flags & FLAG_DRY_RUN) != 0) {
+            return RESULT_OK;
+        }
+        try {
+            return op.run();
+        } catch (Throwable tr) {
+            LOGGER.w(tr, name);
+            return RESULT_FAILED;
+        }
+    }
+
+    /** The app an operation is for, null if it is not installed for the user or is Tsuyu itself. */
+    private static ApplicationInfo target(String packageName, int userId) {
+        if (packageName == null || packageName.equals(ShizukuService.MANAGER_APPLICATION_ID)) {
+            return null;
+        }
+        return Android17Compat.getApplicationInfo(packageName, 0, userId);
+    }
+
+    @Override
+    public int setAppEnabled(String packageName, boolean enabled, int userId, int flags) {
+        service.enforceTsuyu("setAppEnabled");
+        return run("setAppEnabled", flags, target(packageName, userId) != null, PackageShim.SET_ENABLED.isSupported(), () -> {
+            PackageShim.setEnabled(packageName, enabled, userId);
+            return RESULT_OK;
+        });
+    }
+
+    @Override
+    public int setPackagesSuspended(String[] packageNames, boolean suspended, int userId, int flags) {
+        service.enforceTsuyu("setPackagesSuspended");
+        boolean valid = packageNames != null && packageNames.length > 0;
+        for (int i = 0; valid && i < packageNames.length; i++) {
+            valid = target(packageNames[i], userId) != null;
+        }
+        return run("setPackagesSuspended", flags, valid, PackageShim.SET_SUSPENDED.isSupported(), () -> {
+            int refused = PackageShim.setSuspended(packageNames, suspended, userId).length;
+            return refused == 0 ? RESULT_OK : refused < packageNames.length ? RESULT_PARTIAL : RESULT_FAILED;
+        });
+    }
+
+    @Override
+    public int forceStop(String packageName, int userId, int flags) {
+        service.enforceTsuyu("forceStop");
+        return run("forceStop", flags, target(packageName, userId) != null, true, () -> {
+            ActivityManagerApis.forceStopPackage(packageName, userId);
+            return RESULT_OK;
+        });
+    }
+
+    @Override
+    public int setAppOpMode(String op, String packageName, int userId, int mode, int flags) {
+        service.enforceTsuyu("setAppOpMode");
+        ApplicationInfo ai = target(packageName, userId);
+        int code = -1;
+        try {
+            code = op == null ? -1 : AppOpsShim.code(op);
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "setAppOpMode");
+        }
+        // MODE_FOREGROUND came with Android 10.
+        boolean valid = ai != null && code >= 0 && mode >= 0 && mode <= (Build.VERSION.SDK_INT >= 29 ? 4 : 3);
+        int opCode = code;
+        return run("setAppOpMode", flags, valid, AppOpsShim.SET_MODE.isSupported(), () -> {
+            AppOpsShim.setMode(opCode, ai.uid, packageName, mode);
+            return RESULT_OK;
+        });
+    }
+
+    /** No app may hand out the permission that stands for a grant of Tsuyu. */
+    private static boolean validPermission(String packageName, String permission, int userId) {
+        return permission != null && !permission.equals(ServerConstants.PERMISSION) && target(packageName, userId) != null;
+    }
+
+    @Override
+    public int grantRuntimePermission(String packageName, String permission, int userId, int flags) {
+        service.enforceTsuyu("grantRuntimePermission");
+        return run("grantRuntimePermission", flags, validPermission(packageName, permission, userId), true, () -> {
+            Android17Compat.grantRuntimePermission(packageName, permission, userId);
+            return RESULT_OK;
+        });
+    }
+
+    @Override
+    public int revokeRuntimePermission(String packageName, String permission, int userId, int flags) {
+        service.enforceTsuyu("revokeRuntimePermission");
+        return run("revokeRuntimePermission", flags, validPermission(packageName, permission, userId), true, () -> {
+            Android17Compat.revokeRuntimePermission(packageName, permission, userId);
+            return RESULT_OK;
+        });
+    }
+
+    @Override
+    public int putSetting(String namespace, String key, String value, int userId, int flags) {
+        service.enforceTsuyu("putSetting");
+        String accepted = SettingsShim.accepted(namespace, key, value);
+        return run("putSetting", flags, accepted != null, true, () -> {
+            SettingsShim.putGlobal(key, accepted, userId);
+            return RESULT_OK;
+        });
     }
 }
