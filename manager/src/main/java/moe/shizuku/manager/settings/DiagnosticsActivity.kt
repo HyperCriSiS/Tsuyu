@@ -16,6 +16,10 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.core.app.NotificationManagerCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -54,11 +58,13 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
 
     override fun onResume() {
         super.onResume()
-        refresh()
+        // The environment may probe a port, which must not block the main thread.
+        val context = requireContext()
+        lifecycleScope.launch { refresh(withContext(Dispatchers.IO) { AdbEnvironment.readForWifi(context) }) }
     }
 
-    private fun refresh() {
-        val context = requireContext()
+    private fun refresh(adb: AdbEnvironment) {
+        val context = context ?: return
         preferenceScreen.removeAll()
         // Same structure as the settings screen, so the theme styles the rows as cards.
         preferenceScreen.addPreference(Preference(context, null, 0, R.style.Preference_Rikka_Material3_Empty))
@@ -67,7 +73,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             it.setTitle(R.string.tab_status)
         }
         val rows = mutableListOf<Pair<Status, String>>()
-        val input = read(context)
+        val input = read(context, adb)
         for (check in Diagnostics.evaluate(input)) {
             val title = title(context, check.id, input)
             rows += check.status to title
@@ -102,9 +108,9 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         })
     }
 
-    private fun read(context: Context): Diagnostics.Input {
+    private fun read(context: Context, adb: AdbEnvironment): Diagnostics.Input {
         val running = ShizukuStateMachine.isRunning()
-        val env = AdbEnvironment.readForWifi(context).let {
+        val env = adb.let {
             if (running) it.copy(root = runCatching { Shizuku.getUid() == 0 }.getOrDefault(it.root)) else it
         }
         val cm = context.getSystemService(ConnectivityManager::class.java)

@@ -19,6 +19,8 @@ import com.google.android.material.chip.ChipDrawable
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -95,10 +97,14 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
 }
 
 /** First run: the steps to pair. Later, while stopped: what may keep Tsuyu from starting. */
-class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSectionViewHolder(binding, root) {
+class ChecklistViewHolder(binding: HomeSectionBinding, root: View, private val scope: CoroutineScope) : HomeSectionViewHolder(binding, root) {
+
+    // The TCP port that answered the last probe. The probe runs off the main thread and binds again.
+    private var listeningPort: Int? = null
+    private var probe: Job? = null
 
     companion object {
-        val CREATOR = creator(::ChecklistViewHolder)
+        fun creator(scope: CoroutineScope) = creator { b, r -> ChecklistViewHolder(b, r, scope) }
 
         fun isSetupNeeded(): Boolean =
             ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.UNKNOWN &&
@@ -137,7 +143,18 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
         } else {
             addRow(Mark.NONE, context.getString(R.string.development_settings),
                 button = R.string.button_open, onClick = openDeveloperSettings)
-            if (StartActions.isWirelessSupported() && AdbEnvironment.readForWifi(context).wifiRequired) {
+            val env = AdbEnvironment.read(context).copy(listeningPort = listeningPort)
+            if (env.tcpMode && env.tcpProperty <= 0) {
+                probe?.cancel()
+                probe = scope.launch {
+                    val port = AdbEnvironment.probe(context).listeningPort
+                    if (port != listeningPort) {
+                        listeningPort = port
+                        onBind()
+                    }
+                }
+            }
+            if (StartActions.isWirelessSupported() && env.wifiRequired) {
                 if (isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
                 else addRow(Mark.WARN, context.getString(R.string.home_check_no_wifi), context.getString(R.string.home_check_no_wifi_summary))
             }

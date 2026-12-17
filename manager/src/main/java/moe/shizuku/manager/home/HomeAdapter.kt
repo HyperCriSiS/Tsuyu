@@ -19,6 +19,7 @@ class HomeAdapter(
 
     private val statusCreator = ServerStatusViewHolder.creator(scope)
     private val otherWaysCreator = OtherWaysViewHolder.creator(scope)
+    private val checklistCreator = ChecklistViewHolder.creator(scope)
     private val appsCreator = HomeAppsViewHolder.creator({ appsModel.load(true) }, onBulkAction)
 
     var page = R.id.tab_status
@@ -70,7 +71,7 @@ class HomeAdapter(
                 addItem(AdbPermissionLimitedViewHolder.CREATOR, status, ID_ADB_PERMISSION_LIMITED)
             }
             if (!running && UserHandleCompat.myUserId() == 0) {
-                addItem(ChecklistViewHolder.CREATOR, null, ID_CHECKLIST)
+                addItem(checklistCreator, null, ID_CHECKLIST)
                 // Without root or Wireless debugging, the start button already shows the adb command.
                 if (StartActions.isWirelessSupported() || EnvironmentUtils.isRooted()) {
                     addItem(otherWaysCreator, null, ID_OTHER_WAYS)
