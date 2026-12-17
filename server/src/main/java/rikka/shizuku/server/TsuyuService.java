@@ -150,7 +150,7 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     @Override
     public int setAppEnabled(String packageName, boolean enabled, int userId, int flags) {
-        service.enforceTsuyu("setAppEnabled", TsuyuConstants.SCOPE_PACKAGES);
+        service.enforceTsuyu("setAppEnabled", TsuyuConstants.SCOPE_PACKAGES, userId);
         return run("setAppEnabled", flags, target(packageName, userId) != null, () -> {
             PackageShim.setEnabled(packageName, enabled, userId);
             return RESULT_OK;
@@ -159,7 +159,7 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     @Override
     public int setPackagesSuspended(String[] packageNames, boolean suspended, int userId, int flags) {
-        service.enforceTsuyu("setPackagesSuspended", TsuyuConstants.SCOPE_PACKAGES);
+        service.enforceTsuyu("setPackagesSuspended", TsuyuConstants.SCOPE_PACKAGES, userId);
         // Every name costs a call to the system.
         boolean valid = packageNames != null && packageNames.length > 0 && packageNames.length <= MAX_PACKAGES;
         for (int i = 0; valid && i < packageNames.length; i++) {
@@ -173,7 +173,7 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     @Override
     public int forceStop(String packageName, int userId, int flags) {
-        service.enforceTsuyu("forceStop", TsuyuConstants.SCOPE_PACKAGES);
+        service.enforceTsuyu("forceStop", TsuyuConstants.SCOPE_PACKAGES, userId);
         return run("forceStop", flags, target(packageName, userId) != null, () -> {
             ActivityManagerApis.forceStopPackage(packageName, userId);
             return RESULT_OK;
@@ -182,7 +182,7 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     @Override
     public int setAppOpMode(String op, String packageName, int userId, int mode, int flags) {
-        service.enforceTsuyu("setAppOpMode", TsuyuConstants.SCOPE_APP_OPS);
+        service.enforceTsuyu("setAppOpMode", TsuyuConstants.SCOPE_APP_OPS, userId);
         ApplicationInfo ai = target(packageName, userId);
         int code = -1;
         try {
@@ -206,7 +206,7 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     @Override
     public int grantRuntimePermission(String packageName, String permission, int userId, int flags) {
-        service.enforceTsuyu("grantRuntimePermission", TsuyuConstants.SCOPE_PERMISSIONS);
+        service.enforceTsuyu("grantRuntimePermission", TsuyuConstants.SCOPE_PERMISSIONS, userId);
         return run("grantRuntimePermission", flags, validPermission(packageName, permission, userId), () -> {
             Android17Compat.grantRuntimePermission(packageName, permission, userId);
             return RESULT_OK;
@@ -215,7 +215,7 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     @Override
     public int revokeRuntimePermission(String packageName, String permission, int userId, int flags) {
-        service.enforceTsuyu("revokeRuntimePermission", TsuyuConstants.SCOPE_PERMISSIONS);
+        service.enforceTsuyu("revokeRuntimePermission", TsuyuConstants.SCOPE_PERMISSIONS, userId);
         return run("revokeRuntimePermission", flags, validPermission(packageName, permission, userId), () -> {
             Android17Compat.revokeRuntimePermission(packageName, permission, userId);
             return RESULT_OK;
@@ -224,7 +224,7 @@ final class TsuyuService extends ITsuyuService.Stub {
 
     @Override
     public int putSetting(String namespace, String key, String value, int userId, int flags) {
-        service.enforceTsuyu("putSetting", TsuyuConstants.SCOPE_SETTINGS);
+        service.enforceTsuyu("putSetting", TsuyuConstants.SCOPE_SETTINGS, userId);
         String accepted = SettingsShim.accepted(namespace, key, value);
         return run("putSetting", flags, accepted != null, () -> {
             SettingsShim.putGlobal(key, accepted, userId);

@@ -6,6 +6,7 @@ import java.util.List;
 
 import rikka.shizuku.ShizukuApiConstants;
 import rikka.shizuku.TsuyuConstants;
+import rikka.shizuku.server.util.UserHandleCompat;
 
 /**
  * The parts of its access the user left to an allowed app, as SCOPE values of {@link TsuyuConstants}. An
@@ -29,6 +30,11 @@ public final class Scopes {
      */
     public static boolean allowsService(@Nullable List<String> allowed, @Nullable String descriptor) {
         return allowed == null || allowed.isEmpty() || allowed.contains(descriptor);
+    }
+
+    /** Whether the user is the one the calling app runs in. */
+    static boolean ownUser(int callingUid, int userId) {
+        return UserHandleCompat.getUserId(callingUid) == userId;
     }
 
     /** As many names as the manager lets the user choose. */

@@ -123,4 +123,15 @@ public class ScopesTest {
         assertEquals(Integer.valueOf(SCOPE_BINDER | SCOPE_PACKAGES), limited.packages.get(0).scopes);
         assertEquals(Collections.singletonList("android.content.pm.IPackageManager"), limited.packages.get(0).services);
     }
+
+    @Test
+    public void appReachesOnlyTheUserItRunsIn() {
+        assertTrue(Scopes.ownUser(10123, 0));
+        assertFalse(Scopes.ownUser(10123, 10));
+        assertTrue(Scopes.ownUser(1010123, 10));
+        assertFalse(Scopes.ownUser(1010123, 0));
+        // "All users" and "the current user" are no user of an app.
+        assertFalse(Scopes.ownUser(10123, -1));
+        assertFalse(Scopes.ownUser(1010123, -2));
+    }
 }

@@ -63,4 +63,20 @@ public class CallerChecksTest {
         // The only place where the server calls a binder an app chose with its own identity.
         assertTrue(source.indexOf("clearCallingIdentity()") == source.lastIndexOf("clearCallingIdentity()"));
     }
+
+    /** Profiles stay apart: every operation on a user hands that user to the check of the caller. */
+    @Test
+    public void everyOperationOnAUserChecksThatItIsTheUserOfTheCaller() throws Exception {
+        String[] methods = source("TsuyuService.java").split("@Override");
+        int checked = 0;
+        for (int i = 1; i < methods.length; i++) {
+            String signature = methods[i].substring(0, methods[i].indexOf('{'));
+            if (signature.contains("int userId")) {
+                String check = methods[i].substring(methods[i].indexOf('{') + 1).trim().split(";")[0];
+                assertTrue(check, check.startsWith("service.enforceTsuyu(") && check.endsWith(", userId)"));
+                checked++;
+            }
+        }
+        assertTrue(checked >= 7);
+    }
 }

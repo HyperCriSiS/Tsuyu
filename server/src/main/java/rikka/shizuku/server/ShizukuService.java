@@ -772,6 +772,16 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
+    /** For an operation on a user: an app reaches only its own, so that profiles stay apart. */
+    void enforceTsuyu(String name, int scope, int userId) {
+        enforceTsuyu(name, scope);
+        int callingUid = Binder.getCallingUid();
+        if (isApp(callingUid) && !Scopes.ownUser(callingUid, userId)) {
+            LOGGER.w("uid %d may not use %s for user %d", callingUid, name, userId);
+            throw new SecurityException("An app can only act on its own user");
+        }
+    }
+
     /**
      * Whether the app of the UID may get the events of the stream right now, by what the server holds: its
      * scopes, its grant and a timed grant that may be over without the server having taken it back yet.
