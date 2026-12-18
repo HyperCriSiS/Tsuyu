@@ -1,7 +1,0 @@
-- Limit per app what an allowed app may use, with its source and signature in view.
-- Timed grants survive a server restart; new 5 minute and custom durations.
-- Optional screen lock for grants and a setting that blocks new requests.
-- Backup and restore of settings and grants.
-- Diagnostics screen and an optional check while the screen is off.
-- Allowed apps can ask what the server supports and follow package and app op changes.
-- Fixes for pairing, TCP mode and update restarts.

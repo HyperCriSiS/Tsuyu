@@ -1,7 +1,0 @@
-- Pro App festlegen, was eine erlaubte App darf, mit Quelle und Signatur.
-- Zeitliche Freigaben überstehen Server-Neustarts, neu: 5 Minuten und eigene Dauer.
-- Optional Displaysperre bei Freigaben, neue Anfragen sperrbar.
-- Einstellungen und Freigaben sichern und wiederherstellen.
-- Diagnose und optionale Prüfung bei ausgeschaltetem Bildschirm.
-- Erlaubte Apps sehen, was der Server kann, und erfahren von Paket- und App-Op-Änderungen.
-- Korrekturen beim Koppeln, im TCP-Modus und nach Updates.
