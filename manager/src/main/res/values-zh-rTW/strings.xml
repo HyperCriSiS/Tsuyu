@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[輕觸即可管理已允許的應用程式]]></string>
     <string name="home_app_management_empty">要求或宣告 Shizuku 權限的應用程式會顯示在這裡。</string>
     <string name="home_automation_title">用自動化應用程式控制 Tsuyu</string>
-    <string name="home_automation_description">Tasker、MacroDroid 等應用程式可以透過 Intent 自動啟動和停止 Tsuyu。</string>
+    <string name="home_automation_description">Tasker、MacroDroid 等應用程式可以透過 Intent 自動啟動和停止 Tsuyu，並查詢其狀態。</string>
     <string name="home_automation_description_device_restriction">若要在這部裝置上使用啟動 Intent，請先在電腦上執行 %1$s，開啟透過 TCP 的 ADB。</string>
     <string name="home_automation_button_view_intents">查看 Intent</string>
     <string name="home_automation_bottom_sheet_intents">Intent</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">重新開機後提醒我啟動</string>
     <string name="settings_remind_after_boot_summary_boot">「開機時啟動」會自行回報問題</string>
     <string name="notification_service_start_open_app">開啟 Tsuyu 以啟動</string>
-    <string name="home_automation_allow_intents">允許啟動和停止 Intent</string>
+    <string name="home_automation_allow_intents">允許啟動、停止和狀態 Intent</string>
     <string name="settings_tcp_mode">TCP 模式</string>
     <string name="settings_tcp_mode_summary">"讓 Tsuyu 不需要 Wi-Fi 也能重新啟動。（裝置啟動後，Tsuyu 必須至少執行過一次。）TCP 模式開啟期間，ADB 連接埠會在網路上保持開啟。"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 通訊埠會立即關閉。再次開啟 TCP 模式需要 Wi-Fi。要繼續嗎？"</string>

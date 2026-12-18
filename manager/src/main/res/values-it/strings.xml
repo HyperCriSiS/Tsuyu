@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Tocca per gestire le app consentite]]></string>
     <string name="home_app_management_empty">Qui compaiono le app che richiedono o dichiarano l\'autorizzazione Shizuku.</string>
     <string name="home_automation_title">Controlla Tsuyu con le app di automazione</string>
-    <string name="home_automation_description">App come Tasker e MacroDroid possono avviare e arrestare Tsuyu automaticamente con gli intent.</string>
+    <string name="home_automation_description">App come Tasker e MacroDroid possono avviare e arrestare Tsuyu e verificarne lo stato automaticamente con gli intent.</string>
     <string name="home_automation_description_device_restriction">Per usare l\'intent di avvio su questo dispositivo, attiva prima ADB su TCP eseguendo %1$s da un computer.</string>
     <string name="home_automation_button_view_intents">Mostra intent</string>
     <string name="home_automation_bottom_sheet_intents">Intent</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Ricordami di avviare dopo il riavvio</string>
     <string name="settings_remind_after_boot_summary_boot">«Avvia all\'accensione» segnala da sé i problemi</string>
     <string name="notification_service_start_open_app">Apri Tsuyu per avviarlo</string>
-    <string name="home_automation_allow_intents">Consenti gli intent di avvio e arresto</string>
+    <string name="home_automation_allow_intents">Consenti gli intent di avvio, arresto e stato</string>
     <string name="settings_tcp_mode">Modalità TCP</string>
     <string name="settings_tcp_mode_summary">"Permette a Tsuyu di riavviarsi senza Wi-Fi. (Tsuyu deve essere stato eseguito almeno una volta dall\'accensione del dispositivo.) La porta ADB resta aperta sulla rete finché la modalità TCP è attiva."</string>
     <string name="settings_tcp_mode_dialog_close_port">"La porta TCP si chiude subito. Per riattivare la modalità TCP serve il Wi-Fi. Continuare?"</string>

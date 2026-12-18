@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Ketuk untuk mengelola aplikasi yang diizinkan]]></string>
     <string name="home_app_management_empty">Aplikasi yang meminta atau mendeklarasikan izin Shizuku muncul di sini.</string>
     <string name="home_automation_title">Kendalikan Tsuyu dengan aplikasi otomatisasi</string>
-    <string name="home_automation_description">Aplikasi seperti Tasker dan MacroDroid dapat memulai dan menghentikan Tsuyu secara otomatis dengan intent.</string>
+    <string name="home_automation_description">Aplikasi seperti Tasker dan MacroDroid dapat memulai dan menghentikan Tsuyu serta memeriksa statusnya secara otomatis dengan intent.</string>
     <string name="home_automation_description_device_restriction">Untuk memakai intent mulai di perangkat ini, aktifkan dulu ADB melalui TCP dengan menjalankan %1$s dari komputer.</string>
     <string name="home_automation_button_view_intents">Lihat intent</string>
     <string name="home_automation_bottom_sheet_intents">Intent</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Ingatkan saya untuk memulai setelah perangkat dimulai ulang</string>
     <string name="settings_remind_after_boot_summary_boot">“Mulai saat perangkat dihidupkan” melaporkan masalah sendiri</string>
     <string name="notification_service_start_open_app">Buka Tsuyu untuk memulainya</string>
-    <string name="home_automation_allow_intents">Izinkan intent mulai dan berhenti</string>
+    <string name="home_automation_allow_intents">Izinkan intent mulai, berhenti, dan status</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Memungkinkan Tsuyu dimulai ulang tanpa Wi-Fi. (Tsuyu harus sudah berjalan sekali sejak perangkat dihidupkan.) Port ADB tetap terbuka di jaringan selama mode TCP aktif."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP langsung ditutup. Mengaktifkan mode TCP lagi memerlukan Wi-Fi. Lanjutkan?"</string>

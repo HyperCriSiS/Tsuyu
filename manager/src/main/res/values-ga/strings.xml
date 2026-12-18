@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Tapáil chun aipeanna ceadaithe a bhainistiú]]></string>
     <string name="home_app_management_empty">Taispeántar anseo aipeanna a iarrann nó a dhearbhaíonn an cead Shizuku.</string>
     <string name="home_automation_title">Rialaigh Tsuyu le haipeanna uathoibrithe</string>
-    <string name="home_automation_description">Is féidir le haipeanna mar Tasker agus MacroDroid Tsuyu a thosú agus a stopadh go huathoibríoch le intinní.</string>
+    <string name="home_automation_description">Is féidir le haipeanna mar Tasker agus MacroDroid Tsuyu a thosú agus a stopadh agus a stádas a sheiceáil go huathoibríoch le intinní.</string>
     <string name="home_automation_description_device_restriction">Chun an intinn tosaithe a úsáid ar an ngléas seo, cas ADB thar TCP air ar dtús trí %1$s a rith ó ríomhaire.</string>
     <string name="home_automation_button_view_intents">Taispeáin intinní</string>
     <string name="home_automation_bottom_sheet_intents">Intinní</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Cuir i gcuimhne dom tosú tar éis atosaithe</string>
     <string name="settings_remind_after_boot_summary_boot">Tuairiscíonn “Tosaigh ag an tosú” fadhbanna é féin</string>
     <string name="notification_service_start_open_app">Oscail Tsuyu chun é a thosú</string>
-    <string name="home_automation_allow_intents">Ceadaigh intinní tosaithe agus stoptha</string>
+    <string name="home_automation_allow_intents">Ceadaigh intinní tosaithe, stoptha agus stádais</string>
     <string name="settings_tcp_mode">Mód TCP</string>
     <string name="settings_tcp_mode_summary">"Ligeann sé do Tsuyu atosú gan Wi-Fi. (Caithfidh Tsuyu a bheith ag rith uair amháin ó thosaigh an gléas.) Fanann an port ADB oscailte ar an líonra fad atá mód TCP air."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Dúntar an port TCP láithreach. Teastaíonn Wi-Fi chun mód TCP a chasadh air arís. Lean ar aghaidh?"</string>

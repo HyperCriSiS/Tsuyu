@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Dotknij, aby zarządzać dozwolonymi aplikacjami]]></string>
     <string name="home_app_management_empty">Tutaj pojawią się aplikacje, które żądają uprawnienia Shizuku lub je deklarują.</string>
     <string name="home_automation_title">Steruj Tsuyu za pomocą aplikacji do automatyzacji</string>
-    <string name="home_automation_description">Aplikacje takie jak Tasker i MacroDroid mogą automatycznie uruchamiać i zatrzymywać Tsuyu za pomocą intencji.</string>
+    <string name="home_automation_description">Aplikacje takie jak Tasker i MacroDroid mogą automatycznie uruchamiać i zatrzymywać Tsuyu oraz sprawdzać jego stan za pomocą intencji.</string>
     <string name="home_automation_description_device_restriction">Aby używać intencji uruchamiania na tym urządzeniu, najpierw włącz ADB przez TCP, wykonując %1$s z komputera.</string>
     <string name="home_automation_button_view_intents">Pokaż intencje</string>
     <string name="home_automation_bottom_sheet_intents">Intencje</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Przypominaj o uruchomieniu po restarcie urządzenia</string>
     <string name="settings_remind_after_boot_summary_boot">„Uruchamiaj przy starcie systemu” samo zgłasza problemy</string>
     <string name="notification_service_start_open_app">Otwórz Tsuyu, aby go uruchomić</string>
-    <string name="home_automation_allow_intents">Zezwalaj na intencje uruchamiania i zatrzymywania</string>
+    <string name="home_automation_allow_intents">Zezwalaj na intencje uruchamiania, zatrzymywania i stanu</string>
     <string name="settings_tcp_mode">Tryb TCP</string>
     <string name="settings_tcp_mode_summary">"Pozwala uruchomić Tsuyu ponownie bez Wi-Fi. (Tsuyu musi działać co najmniej raz od startu urządzenia.) Dopóki tryb TCP jest włączony, port ADB pozostaje otwarty w sieci."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP zostanie natychmiast zamknięty. Ponowne włączenie trybu TCP wymaga Wi-Fi. Kontynuować?"</string>

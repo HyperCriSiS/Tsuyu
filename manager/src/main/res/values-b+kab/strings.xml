@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Sit akken ad tseqdceḍ isnasen yettwasirgen]]></string>
     <string name="home_app_management_empty">Isnasen i yeṭṭalben neɣ i d-yettasfen turagt n Shizuku ad d-banen dagi.</string>
     <string name="home_automation_title">Ṭṭef Tsuyu s yisnasen n usnerni awurman</string>
-    <string name="home_automation_description">Isnasen am Tasker d MacroDroid zemren ad bdun neɣ ad ḥebsen Tsuyu s wudem awurman s yintent.</string>
+    <string name="home_automation_description">Isnasen am Tasker d MacroDroid zemren ad bdun neɣ ad ḥebsen Tsuyu, d ad ssenqden addad-is, s wudem awurman s yintent.</string>
     <string name="home_automation_description_device_restriction">I useqdec n yintent n tebdart ɣef yibenk-a, rmed qbel ADB ɣef TCP s tselkant n %1$s seg uselkim.</string>
     <string name="home_automation_button_view_intents">Sken intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Smekti-yi-d ad bduɣ deffir wallus n usenker</string>
     <string name="settings_remind_after_boot_summary_boot">«Bdu deg uselkem» yettbeggin-d uguren s yiman-is</string>
     <string name="notification_service_start_open_app">Ldi Tsuyu akken ad t-tsenkreḍ</string>
-    <string name="home_automation_allow_intents">Sireg intents n usenker d uḥbas</string>
+    <string name="home_automation_allow_intents">Sireg intents n usenker, uḥbas d waddad</string>
     <string name="settings_tcp_mode">Askar TCP</string>
     <string name="settings_tcp_mode_summary">"Yettaǧǧa Tsuyu ad yales aseddu war Wi-Fi. (Tsuyu ilaq ad yeddu yiwet n tikkelt seld ma yebda yibenk.) Tawwurt ADB ad teqqim teldi deg uẓeḍṭa ma yermed uskar TCP."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ad yettwakkes din-neɣ. Akken ad tarmeḍ askar TCP daɣen yesra Wi-Fi. Kemmel?"</string>

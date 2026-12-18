@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Dodirnite za upravljanje dozvoljenim aplikacijama]]></string>
     <string name="home_app_management_empty">Ovdje se prikazuju aplikacije koje traže ili navode Shizuku dozvolu.</string>
     <string name="home_automation_title">Upravljanje aplikacijom Tsuyu putem aplikacija za automatizaciju</string>
-    <string name="home_automation_description">Aplikacije kao što su Tasker i MacroDroid mogu automatski pokretati i zaustavljati Tsuyu pomoću intenta.</string>
+    <string name="home_automation_description">Aplikacije kao što su Tasker i MacroDroid mogu automatski pokretati i zaustavljati Tsuyu i provjeravati njegov status pomoću intenta.</string>
     <string name="home_automation_description_device_restriction">Da biste na ovom uređaju koristili intent za pokretanje, prvo uključite ADB preko TCP-a pokretanjem %1$s s računara.</string>
     <string name="home_automation_button_view_intents">Prikaži intente</string>
     <string name="home_automation_bottom_sheet_intents">Intenti</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Podsjeti me na pokretanje nakon ponovnog pokretanja uređaja</string>
     <string name="settings_remind_after_boot_summary_boot">„Pokreni pri podizanju sistema“ samo prijavljuje probleme</string>
     <string name="notification_service_start_open_app">Otvorite Tsuyu da ga pokrenete</string>
-    <string name="home_automation_allow_intents">Dozvoli intente za pokretanje i zaustavljanje</string>
+    <string name="home_automation_allow_intents">Dozvoli intente za pokretanje, zaustavljanje i status</string>
     <string name="settings_tcp_mode">TCP način rada</string>
     <string name="settings_tcp_mode_summary">"Omogućava ponovno pokretanje aplikacije Tsuyu bez Wi-Fi mreže. (Tsuyu mora biti pokrenut barem jednom od podizanja uređaja.) Dok je TCP način uključen, ADB port ostaje otvoren na mreži."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port se odmah zatvara. Za ponovno uključivanje TCP načina rada potreban je Wi-Fi. Nastaviti?"</string>

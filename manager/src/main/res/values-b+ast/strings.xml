@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Toca pa xestionar les aplicaciones permitíes]]></string>
     <string name="home_app_management_empty">Equí apaecen les aplicaciones que piden o declaren el permisu de Shizuku.</string>
     <string name="home_automation_title">Controla Tsuyu con aplicaciones d\'automatización</string>
-    <string name="home_automation_description">Aplicaciones como Tasker y MacroDroid puen aniciar y parar Tsuyu automáticamente con intents.</string>
+    <string name="home_automation_description">Aplicaciones como Tasker y MacroDroid puen aniciar y parar Tsuyu y comprobar el so estáu automáticamente con intents.</string>
     <string name="home_automation_description_device_restriction">Pa usar l\'intent d\'aniciu nesti preséu, activa primero ADB per TCP executando %1$s dende un ordenador.</string>
     <string name="home_automation_button_view_intents">Ver los intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Recordame aniciar tres reaniciar el preséu</string>
     <string name="settings_remind_after_boot_summary_boot">«Aniciar al arrancar» yá avisa de los problemes</string>
     <string name="notification_service_start_open_app">Abri Tsuyu p\'anicialu</string>
-    <string name="home_automation_allow_intents">Permitir los intents d\'aniciu y parada</string>
+    <string name="home_automation_allow_intents">Permitir los intents d\'aniciu, parada y estáu</string>
     <string name="settings_tcp_mode">Mou TCP</string>
     <string name="settings_tcp_mode_summary">"Dexa que Tsuyu se reanicie ensin Wi-Fi. (Tsuyu tien d\'haber funcionáu una vegada dende qu\'arrancó el preséu.) El puertu ADB sigue abiertu na rede mentanto\'l mou TCP tea activu."</string>
     <string name="settings_tcp_mode_dialog_close_port">"El puertu TCP zárrase ensiguida. Pa volver activar el mou TCP fai falta Wi-Fi. ¿Siguir?"</string>

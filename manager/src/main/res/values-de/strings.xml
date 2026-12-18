@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Tippen, um freigegebene Apps zu verwalten]]></string>
     <string name="home_app_management_empty">Hier erscheinen Apps, die die Shizuku-Berechtigung anfragen oder angeben.</string>
     <string name="home_automation_title">Tsuyu mit Automatisierungs-Apps steuern</string>
-    <string name="home_automation_description">Apps wie Tasker und MacroDroid können Tsuyu per Intent automatisch starten und stoppen.</string>
+    <string name="home_automation_description">Apps wie Tasker und MacroDroid können Tsuyu per Intent automatisch starten, stoppen und dessen Status abfragen.</string>
     <string name="home_automation_description_device_restriction">Damit der Start-Intent auf diesem Gerät funktioniert, muss zuerst ADB über TCP eingeschaltet werden, mit %1$s von einem Computer aus.</string>
     <string name="home_automation_button_view_intents">Intents anzeigen</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Nach einem Neustart ans Starten erinnern</string>
     <string name="settings_remind_after_boot_summary_boot">„Beim Booten starten“ meldet Probleme selbst</string>
     <string name="notification_service_start_open_app">Tsuyu öffnen, um es zu starten</string>
-    <string name="home_automation_allow_intents">Intents zum Starten und Stoppen erlauben</string>
+    <string name="home_automation_allow_intents">Intents zum Starten, Stoppen und Abfragen des Status erlauben</string>
     <string name="settings_tcp_mode">TCP-Modus</string>
     <string name="settings_tcp_mode_summary">"Tsuyu kann ohne WLAN neu starten. (Tsuyu muss seit dem letzten Neustart des Geräts einmal gelaufen sein.) Solange der TCP-Modus an ist, bleibt der ADB-Port im Netzwerk offen."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Der TCP-Port wird sofort geschlossen. Zum Wiedereinschalten des TCP-Modus ist WLAN nötig. Fortfahren?"</string>

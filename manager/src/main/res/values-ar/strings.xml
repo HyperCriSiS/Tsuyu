@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[المس لإدارة التطبيقات المسموح بها]]></string>
     <string name="home_app_management_empty">تظهر هنا التطبيقات التي تطلب إذن Shizuku أو تصرّح به.</string>
     <string name="home_automation_title">التحكم في Tsuyu باستخدام تطبيقات الأتمتة</string>
-    <string name="home_automation_description">يمكن لتطبيقات مثل Tasker وMacroDroid تشغيل Tsuyu وإيقافه تلقائيًا باستخدام Intents.</string>
+    <string name="home_automation_description">يمكن لتطبيقات مثل Tasker وMacroDroid تشغيل Tsuyu وإيقافه والتحقق من حالته تلقائيًا باستخدام Intents.</string>
     <string name="home_automation_description_device_restriction">لاستخدام Intent التشغيل على هذا الجهاز، فعّل أولًا ADB عبر TCP بتنفيذ %1$s من جهاز كمبيوتر.</string>
     <string name="home_automation_button_view_intents">عرض Intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">تذكيري بالتشغيل بعد إعادة تشغيل الجهاز</string>
     <string name="settings_remind_after_boot_summary_boot">«التشغيل عند بدء النظام» يبلّغ عن المشكلات بنفسه</string>
     <string name="notification_service_start_open_app">افتح Tsuyu لتشغيله</string>
-    <string name="home_automation_allow_intents">السماح بـ Intents التشغيل والإيقاف</string>
+    <string name="home_automation_allow_intents">السماح بـ Intents التشغيل والإيقاف والحالة</string>
     <string name="settings_tcp_mode">وضع TCP</string>
     <string name="settings_tcp_mode_summary">"يتيح لتطبيق Tsuyu إعادة التشغيل بدون Wi-Fi. (يجب أن يكون Tsuyu قد عمل مرة واحدة منذ بدء تشغيل الجهاز.) يبقى منفذ ADB مفتوحًا على الشبكة طالما وضع TCP مفعّل."</string>
     <string name="settings_tcp_mode_dialog_close_port">"يتم إغلاق منفذ TCP فورًا. يتطلب تفعيل وضع TCP مرة أخرى اتصالًا بشبكة Wi-Fi. هل تريد المتابعة؟"</string>

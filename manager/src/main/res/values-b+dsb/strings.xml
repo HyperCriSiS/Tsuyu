@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Tyknuś, aby se dowólone aplikacije zastojali]]></string>
     <string name="home_app_management_empty">How se aplikacije pokazuju, kótarež wó dowólnosć Shizuku pšosyju abo ju datuju.</string>
     <string name="home_automation_title">Tsuyu z aplikacijami za awtomatizaciju wóźiś</string>
-    <string name="home_automation_description">Aplikacije ako Tasker a MacroDroid mógu Tsuyu z Intentami awtomatiski zachopiś a zastajiś.</string>
+    <string name="home_automation_description">Aplikacije ako Tasker a MacroDroid mógu Tsuyu z Intentami awtomatiski zachopiś, zastajiś a jogo status kontrolěrowaś.</string>
     <string name="home_automation_description_device_restriction">Aby wužywał startowy Intent na toś tom rěźe, zašaltujśo nejpjerwjej ADB pśez TCP, z tym až wuwjedźośo %1$s z licadła.</string>
     <string name="home_automation_button_view_intents">Intenty pokazaś</string>
     <string name="home_automation_bottom_sheet_intents">Intenty</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Pó nowem startowanju na zachopjenje dopomnjeś</string>
     <string name="settings_remind_after_boot_summary_boot">„Pśi startowanju systema zachopiś“ problemy sam k wěsći dawa</string>
     <string name="notification_service_start_open_app">Wócyńśo Tsuyu, aby jen startował</string>
-    <string name="home_automation_allow_intents">Intenty za zachopjenje a zastajenje dowóliś</string>
+    <string name="home_automation_allow_intents">Intenty za zachopjenje, zastajenje a status dowóliś</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Zmóžnijo Tsuyu bźez Wi-Fi znowa zachopiś. (Tsuyu musy wót startowanja rěda jaden raz běžaś.) ADB-port wóstanjo w seśi wócynjony, tak dłujko ako TCP-modus jo zašaltowany."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-port se pónamakajucy zacynijo. Aby se TCP-modus zasej zašaltował, jo Wi-Fi trěbne. Pókšacowaś?"</string>

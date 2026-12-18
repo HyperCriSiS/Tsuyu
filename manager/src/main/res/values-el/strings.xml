@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Πατήστε για διαχείριση των επιτρεπόμενων εφαρμογών]]></string>
     <string name="home_app_management_empty">Εδώ εμφανίζονται οι εφαρμογές που ζητούν ή δηλώνουν την άδεια Shizuku.</string>
     <string name="home_automation_title">Έλεγχος του Tsuyu με εφαρμογές αυτοματισμού</string>
-    <string name="home_automation_description">Εφαρμογές όπως το Tasker και το MacroDroid μπορούν να ξεκινούν και να σταματούν το Tsuyu αυτόματα με intents.</string>
+    <string name="home_automation_description">Εφαρμογές όπως το Tasker και το MacroDroid μπορούν να ξεκινούν και να σταματούν το Tsuyu και να ελέγχουν την κατάστασή του αυτόματα με intents.</string>
     <string name="home_automation_description_device_restriction">Για να χρησιμοποιήσετε το intent έναρξης σε αυτή τη συσκευή, ενεργοποιήστε πρώτα το ADB μέσω TCP εκτελώντας %1$s από υπολογιστή.</string>
     <string name="home_automation_button_view_intents">Προβολή intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Υπενθύμιση έναρξης μετά από επανεκκίνηση</string>
     <string name="settings_remind_after_boot_summary_boot">Η «Έναρξη κατά την εκκίνηση» αναφέρει η ίδια τα προβλήματα</string>
     <string name="notification_service_start_open_app">Ανοίξτε το Tsuyu για να το εκκινήσετε</string>
-    <string name="home_automation_allow_intents">Να επιτρέπονται τα intents έναρξης και διακοπής</string>
+    <string name="home_automation_allow_intents">Να επιτρέπονται τα intents έναρξης, διακοπής και κατάστασης</string>
     <string name="settings_tcp_mode">Λειτουργία TCP</string>
     <string name="settings_tcp_mode_summary">"Επιτρέπει στο Tsuyu να επανεκκινεί χωρίς Wi-Fi. (Το Tsuyu πρέπει να έχει εκτελεστεί μία φορά από την εκκίνηση της συσκευής.) Όσο η λειτουργία TCP είναι ενεργή, η θύρα ADB μένει ανοιχτή στο δίκτυο."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Το TCP port κλείνει αμέσως. Για να ενεργοποιήσετε ξανά τη λειτουργία TCP χρειάζεται Wi-Fi. Συνέχεια;"</string>

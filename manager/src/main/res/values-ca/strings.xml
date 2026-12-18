@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Toca per gestionar les aplicacions permeses]]></string>
     <string name="home_app_management_empty">Aquí apareixen les aplicacions que sol·liciten o declaren el permís de Shizuku.</string>
     <string name="home_automation_title">Controla Tsuyu amb aplicacions d\'automatització</string>
-    <string name="home_automation_description">Aplicacions com Tasker i MacroDroid poden iniciar i aturar Tsuyu automàticament amb intents.</string>
+    <string name="home_automation_description">Aplicacions com Tasker i MacroDroid poden iniciar i aturar Tsuyu i comprovar-ne l\'estat automàticament amb intents.</string>
     <string name="home_automation_description_device_restriction">Per fer servir l\'intent d\'inici en aquest dispositiu, activa primer ADB per TCP executant %1$s des d\'un ordinador.</string>
     <string name="home_automation_button_view_intents">Mostra els intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Recorda\'m que l\'iniciï després de reiniciar</string>
     <string name="settings_remind_after_boot_summary_boot">«Inicia en arrencar» ja informa dels problemes</string>
     <string name="notification_service_start_open_app">Obre Tsuyu per iniciar-lo</string>
-    <string name="home_automation_allow_intents">Permet els intents d\'inici i aturada</string>
+    <string name="home_automation_allow_intents">Permet els intents d\'inici, aturada i estat</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Permet que Tsuyu es reiniciï sense Wi-Fi. (Tsuyu s\'ha d\'haver executat una vegada des que ha arrencat el dispositiu.) El port ADB continua obert a la xarxa mentre el mode TCP està activat."</string>
     <string name="settings_tcp_mode_dialog_close_port">"El port TCP es tanca immediatament. Per tornar a activar el mode TCP cal Wi-Fi. Vols continuar?"</string>

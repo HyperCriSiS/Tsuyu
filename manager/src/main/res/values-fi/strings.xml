@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Napauta hallitaksesi sallittuja sovelluksia]]></string>
     <string name="home_app_management_empty">Tähän tulevat sovellukset, jotka pyytävät tai ilmoittavat Shizuku-lupaa.</string>
     <string name="home_automation_title">Ohjaa Tsuyua automaatiosovelluksilla</string>
-    <string name="home_automation_description">Sovellukset kuten Tasker ja MacroDroid voivat käynnistää ja pysäyttää Tsuyun automaattisesti intenteillä.</string>
+    <string name="home_automation_description">Sovellukset kuten Tasker ja MacroDroid voivat käynnistää ja pysäyttää Tsuyun sekä tarkistaa sen tilan automaattisesti intenteillä.</string>
     <string name="home_automation_description_device_restriction">Jotta käynnistysintentiä voi käyttää tällä laitteella, ota ensin käyttöön ADB TCP:n yli suorittamalla %1$s tietokoneelta.</string>
     <string name="home_automation_button_view_intents">Näytä intentit</string>
     <string name="home_automation_bottom_sheet_intents">Intentit</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Muistuta käynnistämisestä laitteen uudelleenkäynnistyksen jälkeen</string>
     <string name="settings_remind_after_boot_summary_boot">”Käynnistä laitteen käynnistyessä” ilmoittaa ongelmista itse</string>
     <string name="notification_service_start_open_app">Käynnistä Tsuyu avaamalla sovellus</string>
-    <string name="home_automation_allow_intents">Salli käynnistys- ja pysäytysintentit</string>
+    <string name="home_automation_allow_intents">Salli käynnistys-, pysäytys- ja tilaintentit</string>
     <string name="settings_tcp_mode">TCP-tila</string>
     <string name="settings_tcp_mode_summary">"Sallii Tsuyun uudelleenkäynnistyksen ilman Wi-Fiä. (Tsuyun on pitänyt olla käynnissä kerran laitteen käynnistymisen jälkeen.) ADB-portti pysyy avoimena verkossa niin kauan kuin TCP-tila on päällä."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan heti. TCP-tilan ottaminen uudelleen käyttöön vaatii Wi-Fin. Jatketaanko?"</string>

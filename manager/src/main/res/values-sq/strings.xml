@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Trokitni për të menaxhuar aplikacionet e lejuara]]></string>
     <string name="home_app_management_empty">Këtu shfaqen aplikacionet që kërkojnë ose deklarojnë lejen e Shizuku.</string>
     <string name="home_automation_title">Kontrolloni Tsuyu me aplikacione automatizimi</string>
-    <string name="home_automation_description">Aplikacione si Tasker dhe MacroDroid mund ta nisin dhe ta ndalojnë Tsuyu automatikisht me intente.</string>
+    <string name="home_automation_description">Aplikacione si Tasker dhe MacroDroid mund ta nisin dhe ta ndalojnë Tsuyu dhe të kontrollojnë gjendjen e tij automatikisht me intente.</string>
     <string name="home_automation_description_device_restriction">Për të përdorur intentin e nisjes në këtë pajisje, aktivizoni fillimisht ADB mbi TCP duke ekzekutuar %1$s nga një kompjuter.</string>
     <string name="home_automation_button_view_intents">Shiko intentet</string>
     <string name="home_automation_bottom_sheet_intents">Intentet</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Më kujto ta nis pas rindezjes</string>
     <string name="settings_remind_after_boot_summary_boot">“Nise gjatë ndezjes” i raporton vetë problemet</string>
     <string name="notification_service_start_open_app">Hap Tsuyu për ta nisur</string>
-    <string name="home_automation_allow_intents">Lejo intentet e nisjes dhe ndalimit</string>
+    <string name="home_automation_allow_intents">Lejo intentet e nisjes, ndalimit dhe gjendjes</string>
     <string name="settings_tcp_mode">Modaliteti TCP</string>
     <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.) Porta ADB mbetet e hapur në rrjet sa kohë modaliteti TCP është aktiv."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Porta TCP mbyllet menjëherë. Për ta aktivizuar përsëri modalitetin TCP nevojitet Wi-Fi. Të vazhdohet?"</string>

@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Зөвшөөрөгдсөн аппуудыг удирдахын тулд товшино уу]]></string>
     <string name="home_app_management_empty">Shizuku-ийн зөвшөөрлийг хүсдэг эсвэл зарладаг аппууд энд харагдана.</string>
     <string name="home_automation_title">Tsuyu-г автоматжуулалтын аппуудаар удирдах</string>
-    <string name="home_automation_description">Tasker, MacroDroid зэрэг аппууд intent ашиглан Tsuyu-г автоматаар эхлүүлж, зогсоож чадна.</string>
+    <string name="home_automation_description">Tasker, MacroDroid зэрэг аппууд intent ашиглан Tsuyu-г автоматаар эхлүүлж, зогсоож, төлвийг нь шалгаж чадна.</string>
     <string name="home_automation_description_device_restriction">Энэ төхөөрөмж дээр эхлүүлэх intent-ийг ашиглахын тулд эхлээд компьютероос %1$s ажиллуулж TCP дээрх ADB-г асаана уу.</string>
     <string name="home_automation_button_view_intents">Intent харах</string>
     <string name="home_automation_bottom_sheet_intents">Intent</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Дахин ассаны дараа эхлүүлэхийг сануулах</string>
     <string name="settings_remind_after_boot_summary_boot">“Асахад эхлүүлэх” асуудлыг өөрөө мэдэгддэг</string>
     <string name="notification_service_start_open_app">Эхлүүлэхийн тулд Tsuyu-г нээнэ үү</string>
-    <string name="home_automation_allow_intents">Эхлүүлэх, зогсоох intent-ийг зөвшөөрөх</string>
+    <string name="home_automation_allow_intents">Эхлүүлэх, зогсоох, төлөв шалгах intent-ийг зөвшөөрөх</string>
     <string name="settings_tcp_mode">TCP горим</string>
     <string name="settings_tcp_mode_summary">"Tsuyu-г Wi-Fi-гүйгээр дахин эхлүүлэх боломж олгоно. (Төхөөрөмж асснаас хойш Tsuyu нэг удаа ажилласан байх ёстой.) TCP горим асаалттай байх хугацаанд ADB порт сүлжээнд нээлттэй үлдэнэ."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP порт нэн даруй хаагдана. TCP горимыг дахин асаахад Wi-Fi хэрэгтэй. Үргэлжлүүлэх үү?"</string>

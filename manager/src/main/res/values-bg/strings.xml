@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Докоснете, за да управлявате разрешените приложения]]></string>
     <string name="home_app_management_empty">Тук се показват приложенията, които искат или декларират разрешението на Shizuku.</string>
     <string name="home_automation_title">Управление на Tsuyu с приложения за автоматизация</string>
-    <string name="home_automation_description">Приложения като Tasker и MacroDroid могат да стартират и спират Tsuyu автоматично чрез Intent.</string>
+    <string name="home_automation_description">Приложения като Tasker и MacroDroid могат да стартират и спират Tsuyu и да проверяват състоянието му автоматично чрез Intent.</string>
     <string name="home_automation_description_device_restriction">За да използвате Intent за стартиране на това устройство, първо включете ADB през TCP, като изпълните %1$s от компютър.</string>
     <string name="home_automation_button_view_intents">Покажи Intent</string>
     <string name="home_automation_bottom_sheet_intents">Intent</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Напомняне за стартиране след рестартиране</string>
     <string name="settings_remind_after_boot_summary_boot">„Стартиране при включване“ само съобщава за проблеми</string>
     <string name="notification_service_start_open_app">Отворете Tsuyu, за да го стартирате</string>
-    <string name="home_automation_allow_intents">Разрешаване на Intent за стартиране и спиране</string>
+    <string name="home_automation_allow_intents">Разрешаване на Intent за стартиране, спиране и състояние</string>
     <string name="settings_tcp_mode">TCP режим</string>
     <string name="settings_tcp_mode_summary">"Позволява на Tsuyu да се рестартира без Wi-Fi. (Tsuyu трябва да е работило поне веднъж, откакто устройството е стартирало.) Докато TCP режимът е включен, ADB портът остава отворен в мрежата."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP портът се затваря веднага. За да включите TCP режима отново, е нужен Wi-Fi. Продължаване?"</string>

@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Tik om toegelate programme te bestuur]]></string>
     <string name="home_app_management_empty">Programme wat die Shizuku-toestemming versoek of verklaar, verskyn hier.</string>
     <string name="home_automation_title">Beheer Tsuyu met outomatiseringsprogramme</string>
-    <string name="home_automation_description">Programme soos Tasker en MacroDroid kan Tsuyu outomaties met intents begin en stop.</string>
+    <string name="home_automation_description">Programme soos Tasker en MacroDroid kan Tsuyu outomaties met intents begin en stop en sy status nagaan.</string>
     <string name="home_automation_description_device_restriction">Om die begin-intent op hierdie toestel te gebruik, skakel eers ADB oor TCP aan deur %1$s vanaf \'n rekenaar uit te voer.</string>
     <string name="home_automation_button_view_intents">Wys intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Herinner my om ná herbegin te begin</string>
     <string name="settings_remind_after_boot_summary_boot">“Begin by selflaai” meld self probleme</string>
     <string name="notification_service_start_open_app">Maak Tsuyu oop om dit te begin</string>
-    <string name="home_automation_allow_intents">Laat begin- en stop-intents toe</string>
+    <string name="home_automation_allow_intents">Laat begin-, stop- en status-intents toe</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Laat Tsuyu sonder Wi-Fi herbegin. (Tsuyu moes sedert die toestel begin het een keer geloop het.) Die ADB-poort bly op die netwerk oop terwyl TCP-modus aan is."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Die TCP-poort word dadelik gesluit. Om TCP-modus weer aan te skakel, is Wi-Fi nodig. Gaan voort?"</string>

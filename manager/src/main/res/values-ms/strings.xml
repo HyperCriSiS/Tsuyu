@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Ketik untuk mengurus apl yang dibenarkan]]></string>
     <string name="home_app_management_empty">Apl yang meminta atau mengisytiharkan kebenaran Shizuku dipaparkan di sini.</string>
     <string name="home_automation_title">Kawal Tsuyu dengan apl automasi</string>
-    <string name="home_automation_description">Apl seperti Tasker dan MacroDroid boleh memulakan dan menghentikan Tsuyu secara automatik dengan intent.</string>
+    <string name="home_automation_description">Apl seperti Tasker dan MacroDroid boleh memulakan dan menghentikan Tsuyu serta menyemak statusnya secara automatik dengan intent.</string>
     <string name="home_automation_description_device_restriction">Untuk menggunakan intent mula pada peranti ini, hidupkan dahulu ADB melalui TCP dengan menjalankan %1$s dari komputer.</string>
     <string name="home_automation_button_view_intents">Lihat intent</string>
     <string name="home_automation_bottom_sheet_intents">Intent</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Ingatkan saya untuk mula selepas but semula</string>
     <string name="settings_remind_after_boot_summary_boot">“Mula semasa but” melaporkan masalah sendiri</string>
     <string name="notification_service_start_open_app">Buka Tsuyu untuk memulakannya</string>
-    <string name="home_automation_allow_intents">Benarkan intent mula dan henti</string>
+    <string name="home_automation_allow_intents">Benarkan intent mula, henti dan status</string>
     <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Membolehkan Tsuyu dimulakan semula tanpa Wi-Fi. (Tsuyu mesti telah berjalan sekali sejak peranti dihidupkan.) Port ADB kekal terbuka pada rangkaian selagi mod TCP hidup."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ditutup serta-merta. Menghidupkan semula mod TCP memerlukan Wi-Fi. Teruskan?"</string>

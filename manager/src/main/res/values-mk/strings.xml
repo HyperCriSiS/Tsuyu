@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Допрете за управување со дозволените апликации]]></string>
     <string name="home_app_management_empty">Овде се прикажуваат апликациите што ја бараат или ја наведуваат дозволата на Shizuku.</string>
     <string name="home_automation_title">Управувајте со Tsuyu преку апликации за автоматизација</string>
-    <string name="home_automation_description">Апликации како Tasker и MacroDroid можат автоматски да го стартуваат и запираат Tsuyu со intents.</string>
+    <string name="home_automation_description">Апликации како Tasker и MacroDroid можат автоматски да го стартуваат и запираат Tsuyu и да го проверуваат неговиот статус со intents.</string>
     <string name="home_automation_description_device_restriction">За да го користите intent-от за стартување на овој уред, прво вклучете ADB преку TCP со извршување на %1$s од компјутер.</string>
     <string name="home_automation_button_view_intents">Прикажи intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Потсети ме да стартувам по рестартирање</string>
     <string name="settings_remind_after_boot_summary_boot">„Стартувај при вклучување“ сам пријавува проблеми</string>
     <string name="notification_service_start_open_app">Отворете го Tsuyu за да го стартувате</string>
-    <string name="home_automation_allow_intents">Дозволи intents за стартување и запирање</string>
+    <string name="home_automation_allow_intents">Дозволи intents за стартување, запирање и статус</string>
     <string name="settings_tcp_mode">TCP-режим</string>
     <string name="settings_tcp_mode_summary">"Овозможува Tsuyu да се рестартира без Wi-Fi. (Tsuyu мора да работел еднаш откако е вклучен уредот.) Додека TCP режимот е вклучен, ADB портата останува отворена на мрежата."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-портата веднаш се затвора. За повторно вклучување на TCP-режимот е потребен Wi-Fi. Да продолжи?"</string>
