@@ -14,7 +14,15 @@ import rikka.shizuku.server.util.UserHandleCompat;
  */
 public final class Scopes {
 
-    public static final int ALL = (TsuyuConstants.SCOPE_EVENT_APP_OPS << 1) - 1;
+    public static final int ALL = (TsuyuConstants.SCOPE_APP_DATA << 1) - 1;
+
+    /** All scopes of API 1. A backup from then holds it for an app that was not limited. */
+    static final int ALL_API_1 = (TsuyuConstants.SCOPE_EVENT_APP_OPS << 1) - 1;
+
+    /** The scopes of a backup as they are meant now: an app that was not limited stays so. */
+    public static int fromBackup(int scopes) {
+        return scopes == ALL_API_1 ? ALL : scopes;
+    }
 
     private Scopes() {
     }

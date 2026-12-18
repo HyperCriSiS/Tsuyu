@@ -477,7 +477,9 @@
     <string name="scopes_title">Разрешённый доступ</string>
     <string name="scopes_note">Приложение, которому доступны команды оболочки или пользовательские службы, может делать и всё остальное.</string>
     <string name="scope_binder">Системные службы</string>
-    <string name="scope_packages">Заморозка, приостановка и остановка приложений</string>
+    <string name="scope_packages">Заморозка, скрытие, приостановка и остановка приложений или их компонентов</string>
+    <string name="scope_install">Установка и удаление приложений</string>
+    <string name="scope_app_data">Очистка данных и кеша приложений</string>
     <string name="scope_app_ops">Изменение операций приложений</string>
     <string name="scope_permissions">Выдача и отзыв разрешений</string>
     <string name="scope_settings">Изменение настроек</string>

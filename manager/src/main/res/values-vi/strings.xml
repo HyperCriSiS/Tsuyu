@@ -474,7 +474,9 @@
     <string name="scopes_title">Quyền truy cập được phép</string>
     <string name="scopes_note">Ứng dụng được dùng lệnh shell hoặc dịch vụ người dùng cũng có thể làm mọi việc khác.</string>
     <string name="scope_binder">Dịch vụ hệ thống</string>
-    <string name="scope_packages">Đóng băng, tạm ngưng và dừng ứng dụng</string>
+    <string name="scope_packages">Đóng băng, ẩn, tạm ngưng và dừng ứng dụng hoặc các thành phần của ứng dụng</string>
+    <string name="scope_install">Cài đặt và gỡ cài đặt ứng dụng</string>
+    <string name="scope_app_data">Xóa dữ liệu và bộ nhớ đệm của ứng dụng</string>
     <string name="scope_app_ops">Thay đổi thao tác ứng dụng</string>
     <string name="scope_permissions">Cấp và thu hồi quyền</string>
     <string name="scope_settings">Thay đổi cài đặt</string>

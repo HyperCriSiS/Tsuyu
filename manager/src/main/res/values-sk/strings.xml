@@ -477,7 +477,9 @@
     <string name="scopes_title">Povolený prístup</string>
     <string name="scopes_note">Aplikácia, ktorá smie používať príkazy shellu alebo používateľské služby, môže robiť aj všetko ostatné.</string>
     <string name="scope_binder">Systémové služby</string>
-    <string name="scope_packages">Zmraziť, pozastaviť a zastaviť aplikácie</string>
+    <string name="scope_packages">Zmraziť, skryť, pozastaviť a zastaviť aplikácie alebo ich časti</string>
+    <string name="scope_install">Inštalovať a odinštalovať aplikácie</string>
+    <string name="scope_app_data">Vymazať údaje a vyrovnávaciu pamäť aplikácií</string>
     <string name="scope_app_ops">Meniť operácie aplikácií</string>
     <string name="scope_permissions">Udeľovať a odoberať povolenia</string>
     <string name="scope_settings">Meniť nastavenia</string>

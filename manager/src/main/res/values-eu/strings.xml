@@ -475,7 +475,9 @@
     <string name="scopes_title">Baimendutako sarbidea</string>
     <string name="scopes_note">Shell komandoak edo erabiltzaile-zerbitzuak erabil ditzakeen aplikazio batek gainerako guztia ere egin dezake.</string>
     <string name="scope_binder">Sistema-zerbitzuak</string>
-    <string name="scope_packages">Aplikazioak izoztu, eten eta gelditu</string>
+    <string name="scope_packages">Aplikazioak edo haien atalak izoztu, ezkutatu, eten eta gelditu</string>
+    <string name="scope_install">Aplikazioak instalatu eta desinstalatu</string>
+    <string name="scope_app_data">Aplikazioen datuak eta cachea garbitu</string>
     <string name="scope_app_ops">Aplikazioen eragiketak aldatu</string>
     <string name="scope_permissions">Baimenak eman eta kendu</string>
     <string name="scope_settings">Ezarpenak aldatu</string>

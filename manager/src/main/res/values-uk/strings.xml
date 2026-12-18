@@ -477,7 +477,9 @@
     <string name="scopes_title">Дозволений доступ</string>
     <string name="scopes_note">Застосунок, якому доступні команди оболонки або служби користувача, може робити й усе інше.</string>
     <string name="scope_binder">Системні служби</string>
-    <string name="scope_packages">Заморожування, призупинення та зупинка застосунків</string>
+    <string name="scope_packages">Заморожування, приховування, призупинення та зупинка застосунків або їхніх частин</string>
+    <string name="scope_install">Установлення та видалення застосунків</string>
+    <string name="scope_app_data">Очищення даних і кешу застосунків</string>
     <string name="scope_app_ops">Зміна операцій застосунків</string>
     <string name="scope_permissions">Надання та відкликання дозволів</string>
     <string name="scope_settings">Зміна налаштувань</string>

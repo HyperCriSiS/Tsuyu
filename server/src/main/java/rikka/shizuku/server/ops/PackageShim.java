@@ -1,5 +1,6 @@
 package rikka.shizuku.server.ops;
 
+import android.content.ComponentName;
 import android.content.pm.PackageManager;
 import android.content.pm.PermissionInfo;
 import android.system.Os;
@@ -28,6 +29,46 @@ public final class PackageShim {
     public static final HiddenMethod SET_SUSPENDED = new HiddenMethod("package", PACKAGE_MANAGER,
             "setPackagesSuspendedAsUser", SUSPEND_SIGNATURES);
 
+    public static final HiddenMethod SET_HIDDEN = new HiddenMethod("package", PACKAGE_MANAGER,
+            "setApplicationHiddenSettingAsUser", "String,boolean,int");
+
+    static final HiddenMethod GET_HIDDEN = new HiddenMethod("package", PACKAGE_MANAGER,
+            "getApplicationHiddenSettingAsUser", "String,int");
+
+    /** Android 13 added the calling package. */
+    public static final HiddenMethod SET_COMPONENT = new HiddenMethod("package", PACKAGE_MANAGER,
+            "setComponentEnabledSetting", "ComponentName,int,int,int,String", "ComponentName,int,int,int");
+
+    // The kinds of components, each looked up with the flags as long since Android 13, before as int.
+    static final HiddenMethod ACTIVITY_INFO = new HiddenMethod("package", PACKAGE_MANAGER,
+            "getActivityInfo", "ComponentName,long,int", "ComponentName,int,int");
+    static final HiddenMethod RECEIVER_INFO = new HiddenMethod("package", PACKAGE_MANAGER,
+            "getReceiverInfo", "ComponentName,long,int", "ComponentName,int,int");
+    static final HiddenMethod SERVICE_INFO = new HiddenMethod("package", PACKAGE_MANAGER,
+            "getServiceInfo", "ComponentName,long,int", "ComponentName,int,int");
+    static final HiddenMethod PROVIDER_INFO = new HiddenMethod("package", PACKAGE_MANAGER,
+            "getProviderInfo", "ComponentName,long,int", "ComponentName,int,int");
+
+    /** Takes an android.content.pm.IPackageDataObserver. */
+    public static final HiddenMethod DELETE_CACHE = new HiddenMethod("package", PACKAGE_MANAGER,
+            "deleteApplicationCacheFilesAsUser", "String,int,IPackageDataObserver");
+
+    /** Android 8 added keepState. Kills the app as "pm clear" does. */
+    public static final HiddenMethod CLEAR_DATA = new HiddenMethod("activity", "android.app.IActivityManager",
+            "clearApplicationUserData", "String,boolean,IPackageDataObserver,int", "String,IPackageDataObserver,int");
+
+    static final String[] INSTALL_EXISTING_SIGNATURES = {
+            // Android 10: restricted permissions to allow
+            "String,int,int,int,List",
+            // Android 8: install flags and reason
+            "String,int,int,int",
+            // Android 7
+            "String,int",
+    };
+
+    public static final HiddenMethod INSTALL_EXISTING = new HiddenMethod("package", PACKAGE_MANAGER,
+            "installExistingPackageAsUser", INSTALL_EXISTING_SIGNATURES);
+
     /** Android 14. Takes an android.os.IRemoteCallback and the user, -1 for all. */
     public static final HiddenMethod WATCH = new HiddenMethod("package", PACKAGE_MANAGER,
             "registerPackageMonitorCallback", "IRemoteCallback,int");
@@ -47,7 +88,7 @@ public final class PackageShim {
     }
 
     /** The names the system knows the shell and root by. */
-    private static String caller() {
+    static String caller() {
         return Os.getuid() == 0 ? "root" : "com.android.shell";
     }
 
@@ -87,6 +128,75 @@ public final class PackageShim {
         } catch (Throwable tr) {
             return false;
         }
+    }
+
+    /** PackageManager.MATCH_DISABLED_COMPONENTS and both kinds of direct boot, so that every component is found. */
+    static final int ANY_COMPONENT = 0x200 | 0x40000 | 0x80000;
+
+    /** Whether the app has an activity, receiver, service or provider of that name. */
+    public static boolean hasComponent(ComponentName component, int userId) {
+        for (HiddenMethod method : new HiddenMethod[]{ACTIVITY_INFO, RECEIVER_INFO, SERVICE_INFO, PROVIDER_INFO}) {
+            try {
+                Object flags = method.variant() == 0 ? (Object) (long) ANY_COMPONENT : (Object) ANY_COMPONENT;
+                if (method.isSupported() && method.call(component, flags, userId) != null) {
+                    return true;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return false;
+    }
+
+    /** As "pm enable" and "pm disable" with a component. The state is a COMPONENT_ENABLED_STATE value. */
+    public static void setComponentEnabled(ComponentName component, int state, int userId) throws Exception {
+        if (SET_COMPONENT.variant() == 0) {
+            SET_COMPONENT.call(component, state, 0, userId, "shell:" + Os.getuid());
+        } else {
+            SET_COMPONENT.call(component, state, 0, userId);
+        }
+    }
+
+    /** As "pm hide" and "pm unhide". False if the app is not in that state afterwards. */
+    public static boolean setHidden(String packageName, boolean hidden, int userId) throws Exception {
+        // The system answers false also when the app already was in that state.
+        return (Boolean) SET_HIDDEN.call(packageName, hidden, userId)
+                || (GET_HIDDEN.isSupported() && (Boolean) GET_HIDDEN.call(packageName, userId) == hidden);
+    }
+
+    /** As "pm clear". Waits for the system. */
+    public static boolean clearData(String packageName, int userId) throws Exception {
+        SystemReply reply = new SystemReply(SystemReply.DATA_OBSERVER);
+        boolean started = (Boolean) (CLEAR_DATA.variant() == 0
+                ? CLEAR_DATA.call(packageName, false, reply.asInterface(), userId)
+                : CLEAR_DATA.call(packageName, reply.asInterface(), userId));
+        return started && reply.await(60) == 0;
+    }
+
+    /** As "pm clear --cache-only". Waits for the system. */
+    public static boolean clearCache(String packageName, int userId) throws Exception {
+        SystemReply reply = new SystemReply(SystemReply.DATA_OBSERVER);
+        DELETE_CACHE.call(packageName, userId, reply.asInterface());
+        return reply.await(60) == 0;
+    }
+
+    /** PackageManager.INSTALL_SUCCEEDED */
+    static final int INSTALL_SUCCEEDED = 1;
+
+    /** The arguments of installExistingPackageAsUser for a signature of {@link #INSTALL_EXISTING_SIGNATURES}. */
+    static Object[] installExistingArgs(int variant, String packageName, int userId) {
+        switch (variant) {
+            case 0:
+                return new Object[]{packageName, userId, 0, 0, null};
+            case 1:
+                return new Object[]{packageName, userId, 0, 0};
+            default:
+                return new Object[]{packageName, userId};
+        }
+    }
+
+    /** As "pm install-existing". */
+    public static boolean installExisting(String packageName, int userId) throws Exception {
+        return (Integer) INSTALL_EXISTING.call(installExistingArgs(INSTALL_EXISTING.variant(), packageName, userId)) == INSTALL_SUCCEEDED;
     }
 
     /** @return the packages the system refused */

@@ -21,7 +21,8 @@ public final class HiddenMethod {
     private int variant = -2;
 
     /**
-     * @param service    the name the service is registered with
+     * @param service    the name the service is registered with, null for an interface the server
+     *                   gets from another call, see {@link #callOn}
      * @param type       the class name of its interface
      * @param signatures the simple names of the parameter types, separated by commas
      */
@@ -86,10 +87,14 @@ public final class HiddenMethod {
      * @throws UnsupportedOperationException if this Android version has none of the signatures
      */
     public Object call(Object... args) throws Exception {
+        return callOn(asInterface(type, ServiceManager.getService(service)), args);
+    }
+
+    /** As {@link #call}, on an object of the interface the server already holds. */
+    public Object callOn(Object target, Object... args) throws Exception {
         if (!isSupported()) {
             throw new UnsupportedOperationException(name);
         }
-        Object target = asInterface(type, ServiceManager.getService(service));
         try {
             return method.invoke(target, args);
         } catch (InvocationTargetException e) {

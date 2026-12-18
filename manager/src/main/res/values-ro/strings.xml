@@ -476,7 +476,9 @@
     <string name="scopes_title">Acces permis</string>
     <string name="scopes_note">O aplicație care poate folosi comenzi shell sau servicii de utilizator poate face și orice altceva.</string>
     <string name="scope_binder">Servicii de sistem</string>
-    <string name="scope_packages">Înghețarea, suspendarea și oprirea aplicațiilor</string>
+    <string name="scope_packages">Înghețarea, ascunderea, suspendarea și oprirea aplicațiilor sau a componentelor lor</string>
+    <string name="scope_install">Instalarea și dezinstalarea aplicațiilor</string>
+    <string name="scope_app_data">Ștergerea datelor și a memoriei cache a aplicațiilor</string>
     <string name="scope_app_ops">Modificarea operațiunilor aplicațiilor</string>
     <string name="scope_permissions">Acordarea și revocarea permisiunilor</string>
     <string name="scope_settings">Modificarea setărilor</string>

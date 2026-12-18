@@ -475,7 +475,9 @@
     <string name="scopes_title">Toegestane toegang</string>
     <string name="scopes_note">Een app die shell-opdrachten of gebruikersservices mag gebruiken, kan ook al het andere.</string>
     <string name="scope_binder">Systeemservices</string>
-    <string name="scope_packages">Apps bevriezen, opschorten en stoppen</string>
+    <string name="scope_packages">Apps of onderdelen ervan bevriezen, verbergen, opschorten en stoppen</string>
+    <string name="scope_install">Apps installeren en verwijderen</string>
+    <string name="scope_app_data">App-gegevens en cache wissen</string>
     <string name="scope_app_ops">App-bewerkingen wijzigen</string>
     <string name="scope_permissions">Rechten verlenen en intrekken</string>
     <string name="scope_settings">Instellingen wijzigen</string>

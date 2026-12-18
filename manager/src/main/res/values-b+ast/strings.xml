@@ -476,7 +476,9 @@
     <string name="scopes_title">Accesu permitíu</string>
     <string name="scopes_note">Una aplicación que pue usar comandos de shell o servicios d\'usuariu pue facer tamién tolo demás.</string>
     <string name="scope_binder">Servicios del sistema</string>
-    <string name="scope_packages">Conxelar, suspender y parar aplicaciones</string>
+    <string name="scope_packages">Conxelar, anubrir, suspender y parar aplicaciones o les sos partes</string>
+    <string name="scope_install">Instalar y desinstalar aplicaciones</string>
+    <string name="scope_app_data">Borrar los datos y la caché de les aplicaciones</string>
     <string name="scope_app_ops">Camudar operaciones d\'aplicaciones</string>
     <string name="scope_permissions">Conceder y revocar permisos</string>
     <string name="scope_settings">Camudar axustes</string>

@@ -477,7 +477,9 @@
     <string name="scopes_title">Dowólony pśistup</string>
     <string name="scopes_note">Nałoženje, kótarež smějo shell-pśikaze abo wužywarske słužby wužywaś, móžo teke wšo druge cyniś.</string>
     <string name="scope_binder">Systemowe słužby</string>
-    <string name="scope_packages">Nałoženja zamarznuś, pśetergnuś a zastajiś</string>
+    <string name="scope_packages">Nałoženja abo jich źěle zamarznuś, schowaś, pśetergnuś a zastajiś</string>
+    <string name="scope_install">Nałoženja instalěrowaś a deinstalěrowaś</string>
+    <string name="scope_app_data">Daty a cache nałoženjow lašowaś</string>
     <string name="scope_app_ops">Operacije nałoženjow změniś</string>
     <string name="scope_permissions">Pšawa dowóliś a zajmjeś</string>
     <string name="scope_settings">Nastajenja změniś</string>

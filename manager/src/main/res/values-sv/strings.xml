@@ -475,7 +475,9 @@
     <string name="scopes_title">Tillåten åtkomst</string>
     <string name="scopes_note">En app som får använda skalkommandon eller användartjänster kan också göra allt annat.</string>
     <string name="scope_binder">Systemtjänster</string>
-    <string name="scope_packages">Frys, pausa och stoppa appar</string>
+    <string name="scope_packages">Frys, dölj, pausa och stoppa appar eller delar av dem</string>
+    <string name="scope_install">Installera och avinstallera appar</string>
+    <string name="scope_app_data">Rensa appdata och cache</string>
     <string name="scope_app_ops">Ändra appåtgärder</string>
     <string name="scope_permissions">Bevilja och återkalla behörigheter</string>
     <string name="scope_settings">Ändra inställningar</string>

@@ -475,7 +475,9 @@
     <string name="scopes_title">Tillatt tilgang</string>
     <string name="scopes_note">En app som kan bruke skallkommandoer eller brukertjenester, kan også gjøre alt det andre.</string>
     <string name="scope_binder">Systemtjenester</string>
-    <string name="scope_packages">Frys, suspender og stopp apper</string>
+    <string name="scope_packages">Frys, skjul, suspender og stopp apper eller deler av dem</string>
+    <string name="scope_install">Installer og avinstaller apper</string>
+    <string name="scope_app_data">Tøm appdata og hurtigbuffer</string>
     <string name="scope_app_ops">Endre apphandlinger</string>
     <string name="scope_permissions">Gi og trekk tilbake tillatelser</string>
     <string name="scope_settings">Endre innstillinger</string>

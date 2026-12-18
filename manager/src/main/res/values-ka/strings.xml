@@ -475,7 +475,9 @@
     <string name="scopes_title">დაშვებული წვდომა</string>
     <string name="scopes_note">აპს, რომელსაც shell-ის ბრძანებების ან მომხმარებლის სერვისების გამოყენება შეუძლია, სხვა ყველაფრის გაკეთებაც შეუძლია.</string>
     <string name="scope_binder">სისტემური სერვისები</string>
-    <string name="scope_packages">აპების გაყინვა, შეჩერება და გათიშვა</string>
+    <string name="scope_packages">აპების ან მათი ნაწილების გაყინვა, დამალვა, შეჩერება და გათიშვა</string>
+    <string name="scope_install">აპების ინსტალაცია და წაშლა</string>
+    <string name="scope_app_data">აპების მონაცემებისა და ქეშის გასუფთავება</string>
     <string name="scope_app_ops">აპების ოპერაციების შეცვლა</string>
     <string name="scope_permissions">ნებართვების მინიჭება და გაუქმება</string>
     <string name="scope_settings">პარამეტრების შეცვლა</string>

@@ -476,7 +476,9 @@
     <string name="scopes_title">Acceso permitido</string>
     <string name="scopes_note">Una app que puede usar comandos de shell o servicios de usuario también puede hacer todo lo demás.</string>
     <string name="scope_binder">Servicios del sistema</string>
-    <string name="scope_packages">Congelar, suspender y detener apps</string>
+    <string name="scope_packages">Congelar, ocultar, suspender y detener apps o sus partes</string>
+    <string name="scope_install">Instalar y desinstalar apps</string>
+    <string name="scope_app_data">Borrar los datos y la caché de las apps</string>
     <string name="scope_app_ops">Cambiar operaciones de apps</string>
     <string name="scope_permissions">Conceder y revocar permisos</string>
     <string name="scope_settings">Cambiar ajustes</string>

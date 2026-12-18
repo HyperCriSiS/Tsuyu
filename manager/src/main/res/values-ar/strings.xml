@@ -479,7 +479,9 @@
     <string name="scopes_title">الوصول المسموح به</string>
     <string name="scopes_note">التطبيق الذي يُسمح له بأوامر الصدفة أو خدمات المستخدم يستطيع فعل كل شيء آخر أيضًا.</string>
     <string name="scope_binder">خدمات النظام</string>
-    <string name="scope_packages">تجميد التطبيقات وتعليقها وإيقافها</string>
+    <string name="scope_packages">تجميد التطبيقات أو أجزائها وإخفاؤها وتعليقها وإيقافها</string>
+    <string name="scope_install">تثبيت التطبيقات وإلغاء تثبيتها</string>
+    <string name="scope_app_data">مسح بيانات التطبيقات وذاكرة التخزين المؤقت</string>
     <string name="scope_app_ops">تغيير عمليات التطبيقات</string>
     <string name="scope_permissions">منح الأذونات وإلغاؤها</string>
     <string name="scope_settings">تغيير الإعدادات</string>

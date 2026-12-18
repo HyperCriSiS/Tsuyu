@@ -476,7 +476,9 @@
     <string name="scopes_title">גישה מותרת</string>
     <string name="scopes_note">אפליקציה שמותר לה להשתמש בפקודות מעטפת או בשירותי משתמש יכולה לעשות גם את כל השאר.</string>
     <string name="scope_binder">שירותי מערכת</string>
-    <string name="scope_packages">הקפאה, השהיה ועצירה של אפליקציות</string>
+    <string name="scope_packages">הקפאה, הסתרה, השהיה ועצירה של אפליקציות או של חלקים מהן</string>
+    <string name="scope_install">התקנה והסרה של אפליקציות</string>
+    <string name="scope_app_data">מחיקת נתוני אפליקציות והמטמון</string>
     <string name="scope_app_ops">שינוי פעולות של אפליקציות</string>
     <string name="scope_permissions">הענקה וביטול של הרשאות</string>
     <string name="scope_settings">שינוי הגדרות</string>

@@ -32,7 +32,7 @@ import java.util.regex.Pattern;
  */
 public class HiddenApiTableTest {
 
-    private static final Class<?>[] SHIMS = {AppOpsShim.class, PackageShim.class};
+    private static final Class<?>[] SHIMS = {AppOpsShim.class, InstallShim.class, PackageShim.class};
 
     /** Class name, method name and the simple names of its parameter types, separated by commas. */
     static final String[][] OTHER = {
@@ -67,8 +67,18 @@ public class HiddenApiTableTest {
             "android.app.AppOpsManager.opToName",
             "android.app.AppOpsManager.strDebugOpToOp",
             "android.app.AppOpsManager.strOpToOp",
+            "android.app.IActivityManager.clearApplicationUserData",
+            "android.content.pm.IPackageInstaller.createSession",
+            "android.content.pm.IPackageInstaller.uninstall",
+            "android.content.pm.IPackageManager.deleteApplicationCacheFilesAsUser",
+            "android.content.pm.IPackageManager.getActivityInfo",
+            "android.content.pm.IPackageManager.getProviderInfo",
+            "android.content.pm.IPackageManager.getReceiverInfo",
+            "android.content.pm.IPackageManager.getServiceInfo",
             "android.content.pm.IPackageManager.registerPackageMonitorCallback",
             "android.content.pm.IPackageManager.setApplicationEnabledSetting",
+            "android.content.pm.IPackageManager.setApplicationHiddenSettingAsUser",
+            "android.content.pm.IPackageManager.setComponentEnabledSetting",
             "android.content.pm.IPackageManager.setPackagesSuspendedAsUser",
             "android.content.pm.IPackageManager.unregisterPackageMonitorCallback",
             "android.content.pm.PackageManager.getInstalledPackagesAsUser",

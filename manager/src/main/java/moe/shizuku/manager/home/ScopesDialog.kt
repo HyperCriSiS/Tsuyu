@@ -39,6 +39,8 @@ private val SCOPES = listOf(
     TsuyuConstants.SCOPE_SHELL to R.string.access_log_shell,
     TsuyuConstants.SCOPE_USER_SERVICE to R.string.access_log_user_service,
     TsuyuConstants.SCOPE_PACKAGES to R.string.scope_packages,
+    TsuyuConstants.SCOPE_INSTALL to R.string.scope_install,
+    TsuyuConstants.SCOPE_APP_DATA to R.string.scope_app_data,
     TsuyuConstants.SCOPE_APP_OPS to R.string.scope_app_ops,
     TsuyuConstants.SCOPE_PERMISSIONS to R.string.scope_permissions,
     TsuyuConstants.SCOPE_SETTINGS to R.string.scope_settings,

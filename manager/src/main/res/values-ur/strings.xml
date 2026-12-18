@@ -475,7 +475,9 @@
     <string name="scopes_title">اجازت یافتہ رسائی</string>
     <string name="scopes_note">جو ایپ شیل کمانڈز یا یوزر سروسز استعمال کر سکتی ہے، وہ باقی سب کچھ بھی کر سکتی ہے۔</string>
     <string name="scope_binder">سسٹم سروسز</string>
-    <string name="scope_packages">ایپس کو منجمد، معطل اور بند کریں</string>
+    <string name="scope_packages">ایپس یا ان کے حصوں کو منجمد، چھپائیں، معطل اور بند کریں</string>
+    <string name="scope_install">ایپس انسٹال اور ان انسٹال کریں</string>
+    <string name="scope_app_data">ایپ ڈیٹا اور کیش صاف کریں</string>
     <string name="scope_app_ops">ایپ آپریشنز تبدیل کریں</string>
     <string name="scope_permissions">اجازتیں دیں اور واپس لیں</string>
     <string name="scope_settings">ترتیبات تبدیل کریں</string>

@@ -548,7 +548,9 @@
     <string name="scopes_title">Allowed access</string>
     <string name="scopes_note">An app that may run shell commands or user services can do everything else too.</string>
     <string name="scope_binder">System services</string>
-    <string name="scope_packages">Freeze, suspend and stop apps</string>
+    <string name="scope_packages">Freeze, hide, suspend and stop apps or their parts</string>
+    <string name="scope_install">Install and uninstall apps</string>
+    <string name="scope_app_data">Clear app data and cache</string>
     <string name="scope_app_ops">Change app operations</string>
     <string name="scope_permissions">Grant and revoke permissions</string>
     <string name="scope_settings">Change settings</string>

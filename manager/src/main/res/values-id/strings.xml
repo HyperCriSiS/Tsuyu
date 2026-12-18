@@ -474,7 +474,9 @@
     <string name="scopes_title">Akses yang diizinkan</string>
     <string name="scopes_note">Aplikasi yang boleh memakai perintah shell atau layanan pengguna juga dapat melakukan semua hal lainnya.</string>
     <string name="scope_binder">Layanan sistem</string>
-    <string name="scope_packages">Bekukan, tangguhkan, dan hentikan aplikasi</string>
+    <string name="scope_packages">Bekukan, sembunyikan, tangguhkan, dan hentikan aplikasi atau bagiannya</string>
+    <string name="scope_install">Pasang dan copot aplikasi</string>
+    <string name="scope_app_data">Hapus data dan cache aplikasi</string>
     <string name="scope_app_ops">Ubah operasi aplikasi</string>
     <string name="scope_permissions">Beri dan cabut izin</string>
     <string name="scope_settings">Ubah setelan</string>

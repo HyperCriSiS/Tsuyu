@@ -476,7 +476,9 @@
     <string name="scopes_title">Accès autorisé</string>
     <string name="scopes_note">Une application qui peut utiliser des commandes shell ou des services utilisateur peut aussi faire tout le reste.</string>
     <string name="scope_binder">Services système</string>
-    <string name="scope_packages">Geler, suspendre et arrêter des applications</string>
+    <string name="scope_packages">Geler, masquer, suspendre et arrêter des applications ou leurs composants</string>
+    <string name="scope_install">Installer et désinstaller des applications</string>
+    <string name="scope_app_data">Effacer les données et le cache des applications</string>
     <string name="scope_app_ops">Modifier les opérations des applications</string>
     <string name="scope_permissions">Accorder et retirer des autorisations</string>
     <string name="scope_settings">Modifier les paramètres</string>

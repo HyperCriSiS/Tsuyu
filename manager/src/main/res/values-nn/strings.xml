@@ -475,7 +475,9 @@
     <string name="scopes_title">Tillaten tilgang</string>
     <string name="scopes_note">Ein app som kan bruke skalkommandoar eller brukartenester, kan òg gjere alt det andre.</string>
     <string name="scope_binder">Systemtenester</string>
-    <string name="scope_packages">Frys, suspender og stopp appar</string>
+    <string name="scope_packages">Frys, skjul, suspender og stopp appar eller delar av dei</string>
+    <string name="scope_install">Installer og avinstaller appar</string>
+    <string name="scope_app_data">Tøm appdata og hurtigbuffer</string>
     <string name="scope_app_ops">Endre apphandlingar</string>
     <string name="scope_permissions">Gi og trekk tilbake løyve</string>
     <string name="scope_settings">Endre innstillingar</string>

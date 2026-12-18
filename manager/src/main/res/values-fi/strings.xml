@@ -475,7 +475,9 @@
     <string name="scopes_title">Sallittu käyttö</string>
     <string name="scopes_note">Sovellus, joka saa käyttää komentotulkin komentoja tai käyttäjäpalveluja, voi tehdä myös kaiken muun.</string>
     <string name="scope_binder">Järjestelmäpalvelut</string>
-    <string name="scope_packages">Sovellusten jäädytys, keskeytys ja pysäytys</string>
+    <string name="scope_packages">Sovellusten tai niiden osien jäädytys, piilotus, keskeytys ja pysäytys</string>
+    <string name="scope_install">Sovellusten asennus ja poisto</string>
+    <string name="scope_app_data">Sovellustietojen ja välimuistin tyhjennys</string>
     <string name="scope_app_ops">Sovellustoimintojen muuttaminen</string>
     <string name="scope_permissions">Lupien myöntäminen ja peruminen</string>
     <string name="scope_settings">Asetusten muuttaminen</string>
