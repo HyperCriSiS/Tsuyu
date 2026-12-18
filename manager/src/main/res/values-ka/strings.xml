@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">საჭიროა Android 11 ან უფრო ახალი, ან root</string>
     <string name="settings_start_on_boot_bug">Android 11-სა და 12-ში არსებული შეცდომის გამო, უსადენო გამართვა ივიწყებს, რომელი ქსელები დაუშვით.\n\nყოველი გადატვირთვის შემდეგ შეეხეთ „დაშვებას“, როცა Android იკითხავს, დაუშვას თუ არა გამართვა ამ ქსელში.</string>
     <string name="settings_use_system_color">სისტემის ფერების გამოყენება</string>
+    <string name="settings_gold_style">ოქროსფერი სტილი</string>
+    <string name="settings_gold_style_balanced">დაბალანსებული</string>
+    <string name="settings_gold_style_rich">მდიდრული</string>
+    <string name="settings_gold_style_quiet">მშვიდი</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu-ს ავტომატურად გადატვირთვა გაუმართაობისას</string>
     <string name="settings_restart_after_update">სერვისის გადატვირთვა განახლებების შემდეგ</string>

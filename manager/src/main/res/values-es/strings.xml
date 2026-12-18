@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Requiere Android 11 o posterior, o root</string>
     <string name="settings_start_on_boot_bug">Por un error de Android 11 y 12, la depuración inalámbrica olvida las redes que has permitido.\n\nTras cada reinicio, toca \"Permitir\" cuando Android pregunte si se permite la depuración en esta red.</string>
     <string name="settings_use_system_color">Usar los colores del sistema</string>
+    <string name="settings_gold_style">Estilo dorado</string>
+    <string name="settings_gold_style_balanced">Equilibrado</string>
+    <string name="settings_gold_style_rich">Intenso</string>
+    <string name="settings_gold_style_quiet">Discreto</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Reiniciar Tsuyu automáticamente si falla</string>
     <string name="settings_restart_after_update">Reiniciar el servicio tras las actualizaciones</string>

@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 veya üzeri ya da root gerekir</string>
     <string name="settings_start_on_boot_bug">Android 11 ve 12\'deki bir hata nedeniyle Kablosuz hata ayıklama, izin verdiğiniz ağları unutur.\n\nHer yeniden başlatmadan sonra Android bu ağda hata ayıklamaya izin verip vermeyeceğinizi sorduğunda “İzin ver”e dokunun.</string>
     <string name="settings_use_system_color">Sistem renklerini kullan</string>
+    <string name="settings_gold_style">Altın stili</string>
+    <string name="settings_gold_style_balanced">Dengeli</string>
+    <string name="settings_gold_style_rich">Zengin</string>
+    <string name="settings_gold_style_quiet">Sade</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu çökerse otomatik olarak yeniden başlat</string>
     <string name="settings_restart_after_update">Güncellemelerden sonra hizmeti yeniden başlat</string>

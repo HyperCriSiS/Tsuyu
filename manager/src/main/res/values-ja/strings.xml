@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 以降、または root が必要です</string>
     <string name="settings_start_on_boot_bug">Android 11 と 12 の不具合により、ワイヤレス デバッグは許可したネットワークを記憶しません。\n\n再起動のたびに、このネットワークでのデバッグを許可するか Android から確認されたら、「許可」をタップしてください。</string>
     <string name="settings_use_system_color">システムの色を使用</string>
+    <string name="settings_gold_style">ゴールドのスタイル</string>
+    <string name="settings_gold_style_balanced">バランス</string>
+    <string name="settings_gold_style_rich">リッチ</string>
+    <string name="settings_gold_style_quiet">控えめ</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu がクラッシュしたとき、自動的に再起動します</string>
     <string name="settings_restart_after_update">アップデート後にサービスを再起動</string>

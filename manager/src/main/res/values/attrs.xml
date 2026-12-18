@@ -10,4 +10,17 @@
     <attr name="switchTrackColor" format="color" />
     <attr name="switchThumbColor" format="color" />
     <attr name="statusCardColor" format="color" />
+    <attr name="statusCardStrokeColor" format="color" />
+    <attr name="secondaryButtonStrokeColor" format="color" />
+    <attr name="navBackgroundColor" format="color" />
+    <!-- Gold style: the running badge and the selected tab -->
+    <attr name="goldAccentFillStartColor" format="color" />
+    <attr name="goldAccentFillEndColor" format="color" />
+    <attr name="goldAccentStrokeColor" format="color" />
+    <attr name="goldAccentInkColor" format="color" />
+    <!-- Gold style: switches that are on -->
+    <attr name="switchCheckedTrackStartColor" format="color" />
+    <attr name="switchCheckedTrackEndColor" format="color" />
+    <attr name="switchCheckedThumbStartColor" format="color" />
+    <attr name="switchCheckedThumbEndColor" format="color" />
 </resources>

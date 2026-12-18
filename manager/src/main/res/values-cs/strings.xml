@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Vyžaduje Android 11 nebo novější, nebo root</string>
     <string name="settings_start_on_boot_bug">Kvůli chybě v Androidu 11 a 12 si bezdrátové ladění nepamatuje povolené sítě.\n\nPo každém restartu klepněte na „Povolit“, když se Android zeptá, zda povolit ladění v této síti.</string>
     <string name="settings_use_system_color">Používat barvy systému</string>
+    <string name="settings_gold_style">Zlatý styl</string>
+    <string name="settings_gold_style_balanced">Vyvážený</string>
+    <string name="settings_gold_style_rich">Sytý</string>
+    <string name="settings_gold_style_quiet">Decentní</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Automaticky restartovat Tsuyu po pádu</string>
     <string name="settings_restart_after_update">Restartovat službu po aktualizacích</string>

@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Wymaga Androida 11 lub nowszego albo roota</string>
     <string name="settings_start_on_boot_bug">Z powodu błędu w Androidzie 11 i 12 debugowanie bezprzewodowe zapomina dozwolone sieci.\n\nPo każdym ponownym uruchomieniu dotknij „Zezwalaj”, gdy Android zapyta, czy zezwolić na debugowanie w tej sieci.</string>
     <string name="settings_use_system_color">Używaj kolorów systemu</string>
+    <string name="settings_gold_style">Złoty styl</string>
+    <string name="settings_gold_style_balanced">Zrównoważony</string>
+    <string name="settings_gold_style_rich">Nasycony</string>
+    <string name="settings_gold_style_quiet">Stonowany</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Automatycznie uruchamiaj Tsuyu ponownie po awarii</string>
     <string name="settings_restart_after_update">Uruchamiaj usługę ponownie po aktualizacjach</string>

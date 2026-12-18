@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Requereix Android 11 o posterior, o root</string>
     <string name="settings_start_on_boot_bug">A causa d\'un error d\'Android 11 i 12, la depuració sense fil oblida quines xarxes has permès.\n\nDesprés de cada reinici, toca «Permet» quan Android et pregunti si vols permetre la depuració en aquesta xarxa.</string>
     <string name="settings_use_system_color">Utilitza els colors del sistema</string>
+    <string name="settings_gold_style">Estil daurat</string>
+    <string name="settings_gold_style_balanced">Equilibrat</string>
+    <string name="settings_gold_style_rich">Intens</string>
+    <string name="settings_gold_style_quiet">Discret</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Reinicia Tsuyu automàticament si falla</string>
     <string name="settings_restart_after_update">Reinicia el servei després de les actualitzacions</string>

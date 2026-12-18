@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 বা তার পরের ভার্সন, অথবা root দরকার</string>
     <string name="settings_start_on_boot_bug">Android 11 ও 12-এর একটি বাগের কারণে ওয়্যারলেস ডিবাগিং আপনার অনুমোদিত নেটওয়ার্কগুলো মনে রাখে না।\n\nপ্রতিবার রিবুটের পর Android এই নেটওয়ার্কে ডিবাগিং অনুমোদন করবেন কিনা জিজ্ঞেস করলে \"অনুমতি দিন\"-এ ট্যাপ করুন।</string>
     <string name="settings_use_system_color">সিস্টেমের রং ব্যবহার করুন</string>
+    <string name="settings_gold_style">সোনালি স্টাইল</string>
+    <string name="settings_gold_style_balanced">ভারসাম্যপূর্ণ</string>
+    <string name="settings_gold_style_rich">সমৃদ্ধ</string>
+    <string name="settings_gold_style_quiet">শান্ত</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu ক্র্যাশ করলে নিজে থেকে আবার চালু করুন</string>
     <string name="settings_restart_after_update">আপডেটের পরে পরিষেবা আবার চালু করুন</string>

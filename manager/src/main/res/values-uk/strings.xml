@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Потрібен Android 11 або новіший чи root</string>
     <string name="settings_start_on_boot_bug">Через помилку в Android 11 і 12 бездротове налагодження забуває, які мережі ви дозволили.\n\nПісля кожного перезавантаження торкайтеся «Дозволити», коли Android запитує, чи дозволити налагодження в цій мережі.</string>
     <string name="settings_use_system_color">Використовувати системні кольори</string>
+    <string name="settings_gold_style">Золотий стиль</string>
+    <string name="settings_gold_style_balanced">Збалансований</string>
+    <string name="settings_gold_style_rich">Насичений</string>
+    <string name="settings_gold_style_quiet">Стриманий</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Автоматично перезапускати Tsuyu після збою</string>
     <string name="settings_restart_after_update">Перезапускати службу після оновлень</string>

@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 və ya daha yeni versiya, yaxud root tələb edir</string>
     <string name="settings_start_on_boot_bug">Android 11 və 12-dəki xəta səbəbindən simsiz sazlama icazə verdiyiniz şəbəkələri xatırlamır.\n\nHər yenidən yükləmədən sonra Android bu şəbəkədə sazlamaya icazə verib-verməməyi soruşanda \"İcazə ver\" seçiminə toxunun.</string>
     <string name="settings_use_system_color">Sistem rənglərindən istifadə et</string>
+    <string name="settings_gold_style">Qızılı üslub</string>
+    <string name="settings_gold_style_balanced">Balanslı</string>
+    <string name="settings_gold_style_rich">Zəngin</string>
+    <string name="settings_gold_style_quiet">Sakit</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu çökəndə avtomatik yenidən başlat</string>
     <string name="settings_restart_after_update">Yeniləmələrdən sonra xidməti yenidən başlat</string>

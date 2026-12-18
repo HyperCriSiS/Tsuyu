@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Memerlukan Android 11 atau lebih baharu, atau root</string>
     <string name="settings_start_on_boot_bug">Disebabkan pepijat dalam Android 11 dan 12, Penyahpepijatan wayarles terlupa rangkaian yang anda benarkan.\n\nSelepas setiap mula semula, ketik \"Benarkan\" apabila Android bertanya sama ada untuk membenarkan penyahpepijatan pada rangkaian ini.</string>
     <string name="settings_use_system_color">Guna warna sistem</string>
+    <string name="settings_gold_style">Gaya emas</string>
+    <string name="settings_gold_style_balanced">Seimbang</string>
+    <string name="settings_gold_style_rich">Pekat</string>
+    <string name="settings_gold_style_quiet">Tenang</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Mulakan semula Tsuyu secara automatik jika ia ranap</string>
     <string name="settings_restart_after_update">Mulakan semula perkhidmatan selepas kemas kini</string>

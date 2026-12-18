@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 లేదా ఆపై వెర్షన్, లేదా root అవసరం</string>
     <string name="settings_start_on_boot_bug">Android 11, 12లోని ఒక బగ్ వల్ల, మీరు అనుమతించిన నెట్‌వర్క్‌లను వైర్‌లెస్ డీబగ్గింగ్ మర్చిపోతుంది.\n\nప్రతి రీబూట్ తర్వాత, ఈ నెట్‌వర్క్‌లో డీబగ్గింగ్‌ను అనుమతించాలా అని Android అడిగినప్పుడు “అనుమతించు” నొక్కండి.</string>
     <string name="settings_use_system_color">సిస్టమ్ రంగులను ఉపయోగించు</string>
+    <string name="settings_gold_style">బంగారు శైలి</string>
+    <string name="settings_gold_style_balanced">సమతుల్యం</string>
+    <string name="settings_gold_style_rich">గాఢం</string>
+    <string name="settings_gold_style_quiet">నిశ్శబ్దం</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu క్రాష్ అయితే ఆటోమేటిక్‌గా మళ్లీ ప్రారంభించు</string>
     <string name="settings_restart_after_update">అప్‌డేట్‌ల తర్వాత సేవను మళ్లీ ప్రారంభించు</string>

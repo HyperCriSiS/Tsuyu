@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 કે નવું વર્ઝન, અથવા root જરૂરી છે</string>
     <string name="settings_start_on_boot_bug">Android 11 અને 12 ની ભૂલને કારણે વાયરલેસ ડિબગીંગ તમે મંજૂર કરેલા નેટવર્ક ભૂલી જાય છે.\n\nદર વખતે રીબૂટ પછી, જ્યારે Android આ નેટવર્ક પર ડિબગીંગની મંજૂરી પૂછે ત્યારે “મંજૂરી આપો” પર ટૅપ કરો.</string>
     <string name="settings_use_system_color">સિસ્ટમના રંગો વાપરો</string>
+    <string name="settings_gold_style">સોનેરી શૈલી</string>
+    <string name="settings_gold_style_balanced">સંતુલિત</string>
+    <string name="settings_gold_style_rich">સમૃદ્ધ</string>
+    <string name="settings_gold_style_quiet">શાંત</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu ક્રૅશ થાય તો આપમેળે ફરી શરૂ કરો</string>
     <string name="settings_restart_after_update">અપડેટ પછી સેવા ફરી શરૂ કરો</string>

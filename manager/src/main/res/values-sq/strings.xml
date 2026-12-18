@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Kërkon Android 11 ose më të ri, ose root</string>
     <string name="settings_start_on_boot_bug">Për shkak të një gabimi në Android 11 dhe 12, korrigjimi me valë harron cilat rrjete i keni lejuar.\n\nPas çdo rinisjeje, trokitni te „Lejo“ kur Android pyet nëse duhet të lejohet korrigjimi në këtë rrjet.</string>
     <string name="settings_use_system_color">Përdor ngjyrat e sistemit</string>
+    <string name="settings_gold_style">Stili i artë</string>
+    <string name="settings_gold_style_balanced">I balancuar</string>
+    <string name="settings_gold_style_rich">I pasur</string>
+    <string name="settings_gold_style_quiet">I qetë</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Rinise automatikisht Tsuyu nëse ndërpritet</string>
     <string name="settings_restart_after_update">Rinise shërbimin pas përditësimeve</string>

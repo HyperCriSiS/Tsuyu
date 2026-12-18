@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Απαιτεί Android 11 ή νεότερο, ή root</string>
     <string name="settings_start_on_boot_bug">Λόγω ενός σφάλματος στο Android 11 και 12, ο ασύρματος εντοπισμός σφαλμάτων ξεχνά ποια δίκτυα έχετε επιτρέψει.\n\nΜετά από κάθε επανεκκίνηση, πατήστε «Να επιτρέπεται» όταν το Android ρωτά αν να επιτρέπεται ο εντοπισμός σφαλμάτων σε αυτό το δίκτυο.</string>
     <string name="settings_use_system_color">Χρήση χρωμάτων συστήματος</string>
+    <string name="settings_gold_style">Χρυσό στυλ</string>
+    <string name="settings_gold_style_balanced">Ισορροπημένο</string>
+    <string name="settings_gold_style_rich">Πλούσιο</string>
+    <string name="settings_gold_style_quiet">Διακριτικό</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Αυτόματη επανεκκίνηση του Tsuyu σε περίπτωση κατάρρευσης</string>
     <string name="settings_restart_after_update">Επανεκκίνηση υπηρεσίας μετά από ενημερώσεις</string>

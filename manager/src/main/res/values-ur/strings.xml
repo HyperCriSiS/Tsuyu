@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 یا نیا ورژن، یا root درکار ہے</string>
     <string name="settings_start_on_boot_bug">Android 11 اور 12 میں ایک خرابی کی وجہ سے وائرلیس ڈیبگنگ بھول جاتی ہے کہ آپ نے کن نیٹ ورکس کی اجازت دی تھی۔\n\nہر ری بوٹ کے بعد جب Android پوچھے کہ اس نیٹ ورک پر ڈیبگنگ کی اجازت دینی ہے یا نہیں تو “اجازت دیں” پر ٹیپ کریں۔</string>
     <string name="settings_use_system_color">سسٹم کے رنگ استعمال کریں</string>
+    <string name="settings_gold_style">سنہری انداز</string>
+    <string name="settings_gold_style_balanced">متوازن</string>
+    <string name="settings_gold_style_rich">گہرا</string>
+    <string name="settings_gold_style_quiet">سادہ</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">کریش ہونے پر Tsuyu کو خود بخود دوبارہ شروع کریں</string>
     <string name="settings_restart_after_update">اپ ڈیٹس کے بعد سروس دوبارہ شروع کریں</string>

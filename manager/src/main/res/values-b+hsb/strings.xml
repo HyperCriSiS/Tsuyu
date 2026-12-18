@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Trjeba Android 11 abo nowši, abo root</string>
     <string name="settings_start_on_boot_bug">Přez zmylk w Android 11 a 12 bjezdrótne debugowanje na dowolene syće zabywa.\n\nPo kóždym znowastartowanju tłóčće na „Dowolić“, hdyž so Android praša, hač ma so debugowanje na tutej syći dowolić.</string>
     <string name="settings_use_system_color">Systemowe barby wužiwać</string>
+    <string name="settings_gold_style">Złoty stil</string>
+    <string name="settings_gold_style_balanced">Wurunany</string>
+    <string name="settings_gold_style_rich">Bohaty</string>
+    <string name="settings_gold_style_quiet">Ćichi</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu po spadnjenju awtomatisce znowa startować</string>
     <string name="settings_restart_after_update">Słužbu po aktualizacijach znowa startować</string>

@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">ต้องใช้ Android 11 ขึ้นไป หรือ root</string>
     <string name="settings_start_on_boot_bug">เนื่องจากข้อบกพร่องใน Android 11 และ 12 การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายจะจำเครือข่ายที่คุณอนุญาตไม่ได้\n\nหลังรีบูตทุกครั้ง ให้แตะ “อนุญาต” เมื่อ Android ถามว่าจะอนุญาตการแก้ไขข้อบกพร่องในเครือข่ายนี้หรือไม่</string>
     <string name="settings_use_system_color">ใช้สีของระบบ</string>
+    <string name="settings_gold_style">สไตล์สีทอง</string>
+    <string name="settings_gold_style_balanced">สมดุล</string>
+    <string name="settings_gold_style_rich">เข้ม</string>
+    <string name="settings_gold_style_quiet">เรียบ</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">เริ่ม Tsuyu ใหม่โดยอัตโนมัติหากหยุดทำงาน</string>
     <string name="settings_restart_after_update">เริ่มบริการใหม่หลังการอัปเดต</string>

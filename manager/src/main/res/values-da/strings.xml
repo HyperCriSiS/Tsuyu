@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Kræver Android 11 eller nyere, eller root</string>
     <string name="settings_start_on_boot_bug">På grund af en fejl i Android 11 og 12 glemmer trådløs fejlretning, hvilke netværk du har tilladt.\n\nEfter hver genstart skal du trykke på “Tillad”, når Android spørger, om fejlretning skal tillades på dette netværk.</string>
     <string name="settings_use_system_color">Brug systemfarver</string>
+    <string name="settings_gold_style">Guldstil</string>
+    <string name="settings_gold_style_balanced">Afbalanceret</string>
+    <string name="settings_gold_style_rich">Fyldig</string>
+    <string name="settings_gold_style_quiet">Diskret</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Genstart automatisk Tsuyu, hvis den går ned</string>
     <string name="settings_restart_after_update">Genstart tjenesten efter opdateringer</string>

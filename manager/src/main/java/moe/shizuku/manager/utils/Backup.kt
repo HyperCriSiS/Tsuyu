@@ -67,7 +67,7 @@ object Backup {
         "boot_mode", "idle_stop", "revoke_unused", "night_mode", "update_mode", "update_interval", "update_interval_custom",
         KEY_INTERVAL, KEY_INTERVAL_CUSTOM, KEY_KEEP, "liveness_interval", "liveness_interval_custom",
     )
-    private val STRINGS = setOf("tcp_port", "language")
+    private val STRINGS = setOf("tcp_port", "language", "gold_style")
     private val SETS = setOf("start_on_app_packages", "trusted_networks")
 
     /** The settings that guard the access or open the device to the network. A restore names those it changes. */

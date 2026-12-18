@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Requier Android 11 o postreru, o root</string>
     <string name="settings_start_on_boot_bug">Por un fallu d\'Android 11 y 12, la depuración inalámbrica escaez qué redes permitisti.\n\nTres cada reaniciu, toca \"Permitir\" cuando Android pregunte si se permite la depuración nesta rede.</string>
     <string name="settings_use_system_color">Usar los colores del sistema</string>
+    <string name="settings_gold_style">Estilu doráu</string>
+    <string name="settings_gold_style_balanced">Equilibráu</string>
+    <string name="settings_gold_style_rich">Ricu</string>
+    <string name="settings_gold_style_quiet">Tranquilu</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Reaniciar Tsuyu automáticamente si falla</string>
     <string name="settings_restart_after_update">Reaniciar el serviciu tres los anovamientos</string>

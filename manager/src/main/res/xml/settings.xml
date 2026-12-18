@@ -197,6 +197,14 @@
             android:key="use_system_color"
             android:title="@string/settings_use_system_color" />
 
+        <rikka.preference.SimpleMenuPreference
+            android:defaultValue="balanced"
+            android:entries="@array/gold_style"
+            android:entryValues="@array/gold_style_value"
+            android:key="gold_style"
+            android:summary="%s"
+            android:title="@string/settings_gold_style" />
+
         <SwitchPreferenceCompat
             android:defaultValue="true"
             android:key="apps_while_stopped"

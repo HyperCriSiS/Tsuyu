@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 ਜਾਂ ਨਵਾਂ, ਜਾਂ root ਲੋੜੀਂਦਾ ਹੈ</string>
     <string name="settings_start_on_boot_bug">Android 11 ਅਤੇ 12 ਵਿੱਚ ਇੱਕ ਬੱਗ ਕਾਰਨ, ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਤੁਹਾਡੇ ਵੱਲੋਂ ਇਜਾਜ਼ਤ ਦਿੱਤੇ ਨੈੱਟਵਰਕ ਭੁੱਲ ਜਾਂਦੀ ਹੈ।\n\nਹਰ ਰੀਬੂਟ ਤੋਂ ਬਾਅਦ, ਜਦੋਂ Android ਪੁੱਛੇ ਕਿ ਇਸ ਨੈੱਟਵਰਕ ਉੱਤੇ ਡੀਬੱਗਿੰਗ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣੀ ਹੈ ਜਾਂ ਨਹੀਂ, ਤਾਂ “ਇਜਾਜ਼ਤ ਦਿਓ” ਉੱਤੇ ਟੈਪ ਕਰੋ।</string>
     <string name="settings_use_system_color">ਸਿਸਟਮ ਰੰਗ ਵਰਤੋ</string>
+    <string name="settings_gold_style">ਸੁਨਹਿਰੀ ਸ਼ੈਲੀ</string>
+    <string name="settings_gold_style_balanced">ਸੰਤੁਲਿਤ</string>
+    <string name="settings_gold_style_rich">ਭਰਪੂਰ</string>
+    <string name="settings_gold_style_quiet">ਸ਼ਾਂਤ</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu ਕਰੈਸ਼ ਹੋਣ ਉੱਤੇ ਇਸਨੂੰ ਆਪਣੇ-ਆਪ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="settings_restart_after_update">ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਸੇਵਾ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>

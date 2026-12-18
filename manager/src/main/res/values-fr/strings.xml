@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Nécessite Android 11 ou version ultérieure, ou root</string>
     <string name="settings_start_on_boot_bug">À cause d\'un bug dans Android 11 et 12, le débogage sans fil oublie les réseaux que vous avez autorisés.\n\nAprès chaque redémarrage, appuyez sur « Autoriser » quand Android demande s\'il faut autoriser le débogage sur ce réseau.</string>
     <string name="settings_use_system_color">Utiliser les couleurs du système</string>
+    <string name="settings_gold_style">Style doré</string>
+    <string name="settings_gold_style_balanced">Équilibré</string>
+    <string name="settings_gold_style_rich">Intense</string>
+    <string name="settings_gold_style_quiet">Discret</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Redémarrer automatiquement Tsuyu en cas de plantage</string>
     <string name="settings_restart_after_update">Redémarrer le service après les mises à jour</string>

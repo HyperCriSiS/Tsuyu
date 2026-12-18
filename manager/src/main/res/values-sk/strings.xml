@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Vyžaduje Android 11 alebo novší, alebo root</string>
     <string name="settings_start_on_boot_bug">Kvôli chybe v Androide 11 a 12 si bezdrôtové ladenie nepamätá povolené siete.\n\nPo každom reštarte ťuknite na „Povoliť“, keď sa Android opýta, či povoliť ladenie v tejto sieti.</string>
     <string name="settings_use_system_color">Používať farby systému</string>
+    <string name="settings_gold_style">Zlatý štýl</string>
+    <string name="settings_gold_style_balanced">Vyvážený</string>
+    <string name="settings_gold_style_rich">Sýty</string>
+    <string name="settings_gold_style_quiet">Decentný</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Automaticky znova spustiť Tsuyu po páde</string>
     <string name="settings_restart_after_update">Znova spustiť službu po aktualizáciách</string>

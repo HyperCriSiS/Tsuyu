@@ -1,9 +1,11 @@
 package moe.shizuku.manager.home
 
+import android.content.res.ColorStateList
 import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
@@ -58,6 +60,10 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         fun color(attr: Int) = MaterialColors.getColor(itemView, attr)
         val card = itemView as MaterialCardView
         card.setCardBackgroundColor(color(if (running) R.attr.statusCardColor else com.google.android.material.R.attr.colorSurfaceContainerLow))
+        card.setStrokeColor(
+            if (running) ColorStateList.valueOf(color(R.attr.statusCardStrokeColor))
+            else AppCompatResources.getColorStateList(context, R.color.card_stroke_color)
+        )
 
         binding.title.text = context.getString(
             if (running) R.string.home_status_service_is_running else R.string.home_status_service_not_running,

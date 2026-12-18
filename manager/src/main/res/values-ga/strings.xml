@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Teastaíonn Android 11 nó níos nuaí, nó root</string>
     <string name="settings_start_on_boot_bug">Mar gheall ar fhabht in Android 11 agus 12, déanann dífhabhtú gan sreang dearmad ar na líonraí a cheadaigh tú.\n\nTar éis gach atosaithe, tapáil “Lig” nuair a fhiafraíonn Android an ligfear dífhabhtú ar an líonra seo.</string>
     <string name="settings_use_system_color">Úsáid dathanna an chórais</string>
+    <string name="settings_gold_style">Stíl órga</string>
+    <string name="settings_gold_style_balanced">Cothromaithe</string>
+    <string name="settings_gold_style_rich">Saibhir</string>
+    <string name="settings_gold_style_quiet">Ciúin</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Atosaigh Tsuyu go huathoibríoch má thuairteann sé</string>
     <string name="settings_restart_after_update">Atosaigh an tseirbhís tar éis nuashonruithe</string>

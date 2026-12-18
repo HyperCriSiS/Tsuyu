@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Richiede Android 11 o successivo, oppure root</string>
     <string name="settings_start_on_boot_bug">A causa di un bug in Android 11 e 12, il debug wireless dimentica le reti che hai consentito.\n\nDopo ogni riavvio, tocca \"Consenti\" quando Android chiede se consentire il debug su questa rete.</string>
     <string name="settings_use_system_color">Usa i colori di sistema</string>
+    <string name="settings_gold_style">Stile dorato</string>
+    <string name="settings_gold_style_balanced">Bilanciato</string>
+    <string name="settings_gold_style_rich">Intenso</string>
+    <string name="settings_gold_style_quiet">Discreto</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Riavvia Tsuyu automaticamente in caso di arresto anomalo</string>
     <string name="settings_restart_after_update">Riavvia il servizio dopo gli aggiornamenti</string>

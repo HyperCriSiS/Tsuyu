@@ -57,10 +57,10 @@
         <item name="cornerSize">10dp</item>
     </style>
 
-    <!-- Rectangular switch: 8dp track, 6dp square thumb, gold gradient when on -->
+    <!-- Rectangular switch: 8dp track, 6dp square thumb, gold by the gold style when on -->
     <style name="Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
         <item name="android:thumb">@drawable/switch_thumb</item>
-        <item name="thumbTint">@color/switch_thumb_color</item>
+        <item name="thumbTint">@null</item>
         <item name="track">@drawable/switch_track</item>
         <item name="trackTint">@null</item>
         <item name="trackDecoration">@null</item>

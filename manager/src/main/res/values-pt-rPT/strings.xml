@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Requer Android 11 ou mais recente, ou root</string>
     <string name="settings_start_on_boot_bug">Por causa de um erro no Android 11 e 12, a depuração sem fios esquece as redes permitidas.\n\nApós cada reinício, toque em “Permitir” quando o Android perguntar se deseja permitir a depuração nesta rede.</string>
     <string name="settings_use_system_color">Usar cores do sistema</string>
+    <string name="settings_gold_style">Estilo dourado</string>
+    <string name="settings_gold_style_balanced">Equilibrado</string>
+    <string name="settings_gold_style_rich">Intenso</string>
+    <string name="settings_gold_style_quiet">Discreto</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Reiniciar o Tsuyu automaticamente se ele falhar</string>
     <string name="settings_restart_after_update">Reiniciar o serviço após atualizações</string>

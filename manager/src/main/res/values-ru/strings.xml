@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Нужен Android 11 или новее либо root</string>
     <string name="settings_start_on_boot_bug">Из-за ошибки в Android 11 и 12 отладка по Wi-Fi забывает разрешённые сети.\n\nПосле каждой перезагрузки нажимайте «Разрешить», когда Android спросит, разрешить ли отладку в этой сети.</string>
     <string name="settings_use_system_color">Системные цвета</string>
+    <string name="settings_gold_style">Золотой стиль</string>
+    <string name="settings_gold_style_balanced">Сбалансированный</string>
+    <string name="settings_gold_style_rich">Насыщенный</string>
+    <string name="settings_gold_style_quiet">Сдержанный</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Автоматически перезапускать Tsuyu после сбоя</string>
     <string name="settings_restart_after_update">Перезапускать службу после обновлений</string>

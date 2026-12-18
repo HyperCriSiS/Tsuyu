@@ -13,6 +13,18 @@
         <item>-1</item>
     </integer-array>
 
+    <string-array name="gold_style">
+        <item>@string/settings_gold_style_balanced</item>
+        <item>@string/settings_gold_style_rich</item>
+        <item>@string/settings_gold_style_quiet</item>
+    </string-array>
+
+    <string-array name="gold_style_value" translatable="false">
+        <item>balanced</item>
+        <item>rich</item>
+        <item>quiet</item>
+    </string-array>
+
     <string-array name="boot_mode">
         <item>@string/settings_boot_mode_start</item>
         <item>@string/settings_boot_mode_prepare</item>

@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Бара Android 11 или понов, или root</string>
     <string name="settings_start_on_boot_bug">Поради грешка во Android 11 и 12, безжичното отстранување грешки заборава кои мрежи сте ги дозволиле.\n\nПо секое рестартирање, допрете „Дозволи“ кога Android ќе праша дали да дозволи отстранување грешки на оваа мрежа.</string>
     <string name="settings_use_system_color">Користи системски бои</string>
+    <string name="settings_gold_style">Златен стил</string>
+    <string name="settings_gold_style_balanced">Избалансиран</string>
+    <string name="settings_gold_style_rich">Богат</string>
+    <string name="settings_gold_style_quiet">Ненаметлив</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Автоматски рестартирај го Tsuyu ако падне</string>
     <string name="settings_restart_after_update">Рестартирај ја услугата по ажурирања</string>

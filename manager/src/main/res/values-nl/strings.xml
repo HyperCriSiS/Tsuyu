@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Vereist Android 11 of nieuwer, of root</string>
     <string name="settings_start_on_boot_bug">Door een bug in Android 11 en 12 vergeet draadloze foutopsporing welke netwerken je hebt toegestaan.\n\nTik na elke herstart op \"Toestaan\" als Android vraagt of foutopsporing op dit netwerk is toegestaan.</string>
     <string name="settings_use_system_color">Systeemkleuren gebruiken</string>
+    <string name="settings_gold_style">Goudstijl</string>
+    <string name="settings_gold_style_balanced">Gebalanceerd</string>
+    <string name="settings_gold_style_rich">Vol</string>
+    <string name="settings_gold_style_quiet">Ingetogen</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu automatisch opnieuw starten na een crash</string>
     <string name="settings_restart_after_update">Service opnieuw starten na updates</string>

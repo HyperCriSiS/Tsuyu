@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Krev Android 11 eller nyare, eller root</string>
     <string name="settings_start_on_boot_bug">På grunn av ein feil i Android 11 og 12 gløymer trådlaus feilsøking kva nettverk du har tillate.\n\nEtter kvar omstart trykkjer du «Tillat» når Android spør om feilsøking skal tillatast på dette nettverket.</string>
     <string name="settings_use_system_color">Bruk systemfargar</string>
+    <string name="settings_gold_style">Gullstil</string>
+    <string name="settings_gold_style_balanced">Balansert</string>
+    <string name="settings_gold_style_rich">Fyldig</string>
+    <string name="settings_gold_style_quiet">Diskret</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Start Tsuyu på nytt automatisk viss han krasjar</string>
     <string name="settings_restart_after_update">Start tenesta på nytt etter oppdateringar</string>

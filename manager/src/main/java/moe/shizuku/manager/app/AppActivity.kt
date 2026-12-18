@@ -18,6 +18,8 @@ abstract class AppActivity : MaterialActivity() {
     }
 
     override fun onApplyUserThemeResource(theme: Theme, isDecorView: Boolean) {
+        ThemeHelper.getGoldStyleRes().takeIf { it != 0 }?.let { theme.applyStyle(it, true) }
+
         if (ThemeHelper.isUsingSystemColor()) {
             if (resources.configuration.isNight())
                 theme.applyStyle(R.style.ThemeOverlay_DynamicColors_Dark, true)

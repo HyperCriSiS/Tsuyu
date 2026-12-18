@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Nrajo\' Android 11 o k\'ak\'a\' chik, o root</string>
     <string name="settings_start_on_boot_bug">Rma jun sachoj pa Android 11 y 12, ri depuración inalámbrica nikiyäl ri ch\'akulaj chi xaya\' b\'ey.\n\nChi rij kijujun mul nikirisäx ri samajib\'äl, tapitzij «Permitir» toq Android nitz\'onoj we nixya\' b\'ey ri depuración pa re ch\'akulaj re\'.</string>
     <string name="settings_use_system_color">Tawokisaj ri b\'onil del sistema</string>
+    <string name="settings_gold_style">Rub\'anikil q\'anapwäq</string>
+    <string name="settings_gold_style_balanced">Junamän</string>
+    <string name="settings_gold_style_rich">K\'ïy</string>
+    <string name="settings_gold_style_quiet">Ch\'uch\'uj</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Takirisaj chik Tsuyu rakän we nik\'ayew</string>
     <string name="settings_restart_after_update">Takirisaj chik ri samaj chi rij ri k\'ak\'arisanïk</string>

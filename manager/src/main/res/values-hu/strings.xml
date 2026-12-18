@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 vagy újabb, illetve root szükséges</string>
     <string name="settings_start_on_boot_bug">Az Android 11 és 12 egyik hibája miatt a vezeték nélküli hibakeresés elfelejti az engedélyezett hálózatokat.\n\nMinden újraindítás után koppintson az „Engedélyezés” gombra, amikor az Android megkérdezi, engedélyezi-e a hibakeresést ezen a hálózaton.</string>
     <string name="settings_use_system_color">Rendszerszínek használata</string>
+    <string name="settings_gold_style">Arany stílus</string>
+    <string name="settings_gold_style_balanced">Kiegyensúlyozott</string>
+    <string name="settings_gold_style_rich">Telt</string>
+    <string name="settings_gold_style_quiet">Visszafogott</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">A Tsuyu automatikus újraindítása összeomlás után</string>
     <string name="settings_restart_after_update">Szolgáltatás újraindítása frissítések után</string>

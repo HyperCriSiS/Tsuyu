@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 이상 또는 root 필요</string>
     <string name="settings_start_on_boot_bug">Android 11과 12의 버그 때문에 무선 디버깅이 허용한 네트워크를 기억하지 못해요.\n\n재부팅할 때마다 Android가 이 네트워크에서 디버깅을 허용할지 물으면 \"허용\"을 누르세요.</string>
     <string name="settings_use_system_color">시스템 색상 사용</string>
+    <string name="settings_gold_style">골드 스타일</string>
+    <string name="settings_gold_style_balanced">균형</string>
+    <string name="settings_gold_style_rich">풍부하게</string>
+    <string name="settings_gold_style_quiet">차분하게</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu가 비정상 종료되면 자동으로 다시 시작</string>
     <string name="settings_restart_after_update">업데이트 후 서비스 다시 시작</string>

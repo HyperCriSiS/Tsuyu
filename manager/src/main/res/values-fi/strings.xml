@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Vaatii Android 11:n tai uudemman tai rootin</string>
     <string name="settings_start_on_boot_bug">Android 11:n ja 12:n virheen vuoksi langaton vianetsintä unohtaa sallimasi verkot.\n\nNapauta jokaisen uudelleenkäynnistyksen jälkeen \"Salli\", kun Android kysyy, sallitaanko vianetsintä tässä verkossa.</string>
     <string name="settings_use_system_color">Käytä järjestelmän värejä</string>
+    <string name="settings_gold_style">Kultatyyli</string>
+    <string name="settings_gold_style_balanced">Tasapainoinen</string>
+    <string name="settings_gold_style_rich">Täyteläinen</string>
+    <string name="settings_gold_style_quiet">Hillitty</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Käynnistä Tsuyu automaattisesti uudelleen, jos se kaatuu</string>
     <string name="settings_restart_after_update">Käynnistä palvelu uudelleen päivitysten jälkeen</string>

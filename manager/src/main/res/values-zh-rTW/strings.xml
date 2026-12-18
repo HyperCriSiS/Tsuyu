@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">需要 Android 11 以上版本，或 root</string>
     <string name="settings_start_on_boot_bug">由於 Android 11 和 12 的一個錯誤，無線偵錯會忘記你允許過的網路。\n\n每次重新開機後，當 Android 詢問是否允許在這個網路上偵錯時，請輕觸「允許」。</string>
     <string name="settings_use_system_color">使用系統顏色</string>
+    <string name="settings_gold_style">金色樣式</string>
+    <string name="settings_gold_style_balanced">均衡</string>
+    <string name="settings_gold_style_rich">濃郁</string>
+    <string name="settings_gold_style_quiet">低調</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu 當機後自動重新啟動</string>
     <string name="settings_restart_after_update">更新後重新啟動服務</string>

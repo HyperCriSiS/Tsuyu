@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 болон түүнээс дээш хувилбар, эсвэл root шаардлагатай</string>
     <string name="settings_start_on_boot_bug">Android 11 болон 12-ын алдаанаас болж утасгүй дебаг таны зөвшөөрсөн сүлжээнүүдийг мартдаг.\n\nДахин асаах бүрд Android энэ сүлжээнд дебаг зөвшөөрөх эсэхийг асуухад \"Зөвшөөрөх\"-ийг товшино уу.</string>
     <string name="settings_use_system_color">Системийн өнгө ашиглах</string>
+    <string name="settings_gold_style">Алтлаг загвар</string>
+    <string name="settings_gold_style_balanced">Тэнцвэртэй</string>
+    <string name="settings_gold_style_rich">Баялаг</string>
+    <string name="settings_gold_style_quiet">Даруу</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu гэнэт зогсвол автоматаар дахин эхлүүлэх</string>
     <string name="settings_restart_after_update">Шинэчлэлтийн дараа үйлчилгээг дахин эхлүүлэх</string>

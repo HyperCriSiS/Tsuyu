@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">דורש Android 11 ומעלה, או root</string>
     <string name="settings_start_on_boot_bug">בגלל באג ב-Android 11 ו-12, ניפוי באגים אלחוטי שוכח אילו רשתות אישרת.\n\nאחרי כל הפעלה מחדש, יש להקיש \"אפשר\" כש-Android שואלת אם לאפשר ניפוי באגים ברשת הזו.</string>
     <string name="settings_use_system_color">שימוש בצבעי המערכת</string>
+    <string name="settings_gold_style">סגנון זהב</string>
+    <string name="settings_gold_style_balanced">מאוזן</string>
+    <string name="settings_gold_style_rich">עשיר</string>
+    <string name="settings_gold_style_quiet">שקט</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">הפעלה מחדש אוטומטית של Tsuyu אם הוא קורס</string>
     <string name="settings_restart_after_update">הפעלה מחדש של השירות לאחר עדכונים</string>

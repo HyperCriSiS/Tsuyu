@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Erfordert Android 11 oder neuer oder Root</string>
     <string name="settings_start_on_boot_bug">Wegen eines Fehlers in Android 11 und 12 merkt sich das Debugging über WLAN keine freigegebenen Netzwerke.\n\nNach jedem Neustart muss das Netzwerk deshalb erneut mit „Zulassen“ bestätigt werden.</string>
     <string name="settings_use_system_color">Systemfarben verwenden</string>
+    <string name="settings_gold_style">Goldstil</string>
+    <string name="settings_gold_style_balanced">Ausgewogen</string>
+    <string name="settings_gold_style_rich">Satt</string>
+    <string name="settings_gold_style_quiet">Dezent</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Tsuyu nach einem Absturz automatisch neu starten</string>
     <string name="settings_restart_after_update">Dienst nach Updates neu starten</string>

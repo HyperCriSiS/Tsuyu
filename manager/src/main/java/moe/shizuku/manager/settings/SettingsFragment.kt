@@ -473,6 +473,15 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             } else isVisible = false
         }
 
+        // System colors replace the gold, so the gold style has nothing to change then.
+        findPreference<Preference>(KEY_GOLD_STYLE)!!.apply {
+            isEnabled = !ThemeHelper.isUsingSystemColor()
+            setOnPreferenceChangeListener { _, value ->
+                if (value != ThemeHelper.getGoldStyle()) activity?.recreate()
+                true
+            }
+        }
+
         useSystemColorPreference.apply {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 isChecked = ThemeHelper.isUsingSystemColor()

@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Kräver Android 11 eller senare, eller root</string>
     <string name="settings_start_on_boot_bug">På grund av ett fel i Android 11 och 12 glömmer trådlös felsökning vilka nätverk du har tillåtit.\n\nEfter varje omstart trycker du på ”Tillåt” när Android frågar om felsökning ska tillåtas i det här nätverket.</string>
     <string name="settings_use_system_color">Använd systemfärger</string>
+    <string name="settings_gold_style">Guldstil</string>
+    <string name="settings_gold_style_balanced">Balanserad</string>
+    <string name="settings_gold_style_rich">Fyllig</string>
+    <string name="settings_gold_style_quiet">Diskret</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Starta om Tsuyu automatiskt om den kraschar</string>
     <string name="settings_restart_after_update">Starta om tjänsten efter uppdateringar</string>

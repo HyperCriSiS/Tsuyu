@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Yesra Android 11 neɣ wayen i d-yeṭṭfen, neɣ root</string>
     <string name="settings_start_on_boot_bug">Ɣef ugur deg Android 11 d 12, asefsad war ttawil yettu izeṭṭa i tsirgeḍ.\n\nSeld yal aseddu, sit ɣef \"Sireg\" mi ara d-yeqqar Android ma ilaq ad yettusireg usefsad ɣef uzeṭṭa-a.</string>
     <string name="settings_use_system_color">Seqdec initen n unagraw</string>
+    <string name="settings_gold_style">Aɣanib n wureɣ</string>
+    <string name="settings_gold_style_balanced">Yemyezgen</string>
+    <string name="settings_gold_style_rich">Ukssir</string>
+    <string name="settings_gold_style_quiet">Isusem</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Ales aseddu n Tsuyu s wudem awurman ma yexdem tuccḍa</string>
     <string name="settings_restart_after_update">Ales aseddu n zzerb deffir ileqqmen</string>

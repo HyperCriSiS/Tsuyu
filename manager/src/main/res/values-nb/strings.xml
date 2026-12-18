@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Krever Android 11 eller nyere, eller root</string>
     <string name="settings_start_on_boot_bug">På grunn av en feil i Android 11 og 12 glemmer trådløs feilsøking hvilke nettverk du har tillatt.\n\nEtter hver omstart trykker du «Tillat» når Android spør om feilsøking skal tillates på dette nettverket.</string>
     <string name="settings_use_system_color">Bruk systemfarger</string>
+    <string name="settings_gold_style">Gullstil</string>
+    <string name="settings_gold_style_balanced">Balansert</string>
+    <string name="settings_gold_style_rich">Fyldig</string>
+    <string name="settings_gold_style_quiet">Diskret</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Start Tsuyu på nytt automatisk hvis den krasjer</string>
     <string name="settings_restart_after_update">Start tjenesten på nytt etter oppdateringer</string>

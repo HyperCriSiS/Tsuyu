@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Vereis Android 11 of nuwer, of root</string>
     <string name="settings_start_on_boot_bug">As gevolg van \'n fout in Android 11 en 12 onthou draadlose ontfouting nie watter netwerke jy toegelaat het nie.\n\nTik ná elke herbegin op \"Laat toe\" wanneer Android vra of ontfouting op hierdie netwerk toegelaat moet word.</string>
     <string name="settings_use_system_color">Gebruik stelselkleure</string>
+    <string name="settings_gold_style">Goudstyl</string>
+    <string name="settings_gold_style_balanced">Gebalanseerd</string>
+    <string name="settings_gold_style_rich">Ryk</string>
+    <string name="settings_gold_style_quiet">Stil</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Herbegin Tsuyu outomaties as dit omval</string>
     <string name="settings_restart_after_update">Herbegin diens ná opdaterings</string>

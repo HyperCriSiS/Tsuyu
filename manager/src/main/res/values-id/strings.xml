@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Memerlukan Android 11 atau yang lebih baru, atau root</string>
     <string name="settings_start_on_boot_bug">Karena bug di Android 11 dan 12, Proses debug nirkabel lupa jaringan mana yang Anda izinkan.\n\nSetelah setiap kali perangkat dihidupkan ulang, ketuk \"Izinkan\" saat Android menanyakan apakah debug diizinkan di jaringan ini.</string>
     <string name="settings_use_system_color">Gunakan warna sistem</string>
+    <string name="settings_gold_style">Gaya emas</string>
+    <string name="settings_gold_style_balanced">Seimbang</string>
+    <string name="settings_gold_style_rich">Pekat</string>
+    <string name="settings_gold_style_quiet">Kalem</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Mulai ulang Tsuyu otomatis jika mengalami crash</string>
     <string name="settings_restart_after_update">Mulai ulang layanan setelah pembaruan</string>

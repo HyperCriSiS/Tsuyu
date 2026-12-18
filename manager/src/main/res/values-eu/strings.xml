@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Android 11 edo berriagoa edo root behar du</string>
     <string name="settings_start_on_boot_bug">Android 11 eta 12ko errore baten ondorioz, hari gabeko arazketak ahaztu egiten ditu baimendutako sareak.\n\nBerrabiarazte bakoitzean, sakatu \"Baimendu\" Androidek sare honetan arazketa baimendu nahi duzun galdetzen duenean.</string>
     <string name="settings_use_system_color">Erabili sistemaren koloreak</string>
+    <string name="settings_gold_style">Urrezko estiloa</string>
+    <string name="settings_gold_style_balanced">Orekatua</string>
+    <string name="settings_gold_style_rich">Bizia</string>
+    <string name="settings_gold_style_quiet">Lasaia</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Berrabiarazi Tsuyu automatikoki huts egiten badu</string>
     <string name="settings_restart_after_update">Berrabiarazi zerbitzua eguneratzeen ondoren</string>

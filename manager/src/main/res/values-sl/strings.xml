@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">Zahteva Android 11 ali novejši ali root</string>
     <string name="settings_start_on_boot_bug">Zaradi napake v Androidu 11 in 12 si brezžično odpravljanje napak ne zapomni dovoljenih omrežij.\n\nPo vsakem vnovičnem zagonu tapnite »Dovoli«, ko Android vpraša, ali dovoliti odpravljanje napak v tem omrežju.</string>
     <string name="settings_use_system_color">Uporabi sistemske barve</string>
+    <string name="settings_gold_style">Zlati slog</string>
+    <string name="settings_gold_style_balanced">Uravnotežen</string>
+    <string name="settings_gold_style_rich">Bogat</string>
+    <string name="settings_gold_style_quiet">Umirjen</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Samodejno znova zaženi Tsuyu po sesutju</string>
     <string name="settings_restart_after_update">Znova zaženi storitev po posodobitvah</string>

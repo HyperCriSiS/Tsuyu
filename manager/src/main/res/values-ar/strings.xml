@@ -129,6 +129,10 @@
     <string name="settings_start_on_boot_summary">يتطلب Android 11 أو إصدارًا أحدث، أو root</string>
     <string name="settings_start_on_boot_bug">بسبب خطأ في Android 11 و12، ينسى التصحيح اللاسلكي الشبكات التي سمحت بها.\n\nبعد كل إعادة تشغيل، المس \"سماح\" عندما يسأل Android عن السماح بالتصحيح على هذه الشبكة.</string>
     <string name="settings_use_system_color">استخدام ألوان النظام</string>
+    <string name="settings_gold_style">نمط الذهبي</string>
+    <string name="settings_gold_style_balanced">متوازن</string>
+    <string name="settings_gold_style_rich">غني</string>
+    <string name="settings_gold_style_quiet">هادئ</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">إعادة تشغيل Tsuyu تلقائيًا عند تعطّله</string>
     <string name="settings_restart_after_update">إعادة تشغيل الخدمة بعد التحديثات</string>
