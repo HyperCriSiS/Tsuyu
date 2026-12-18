@@ -1,0 +1,2 @@
+- „Alle pausieren“ heißt jetzt „Aktive pausieren“: Es pausiert nur die Apps, die an sind.
+- Die App-Karte zeigt ihren Titel in allen Sprachen in einer Zeile.
