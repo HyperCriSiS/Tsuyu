@@ -1,6 +1,7 @@
 package rikka.shizuku.server.ops;
 
 import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
 import android.content.pm.VersionedPackage;
 import android.os.Build;
 import android.os.ParcelFileDescriptor;
@@ -60,7 +61,7 @@ public final class InstallShim {
         // The system refuses files of another package, so no app can replace one it did not name.
         params.setAppPackageName(packageName);
         if (Build.VERSION.SDK_INT >= 26) {
-            params.setInstallReason(4 /* PackageManager.INSTALL_REASON_USER */);
+            params.setInstallReason(PackageManager.INSTALL_REASON_USER);
         }
         PackageInstaller.SessionParams.class.getField("installFlags").setInt(params,
                 PackageInstaller.SessionParams.class.getField("installFlags").getInt(params) | INSTALL_REPLACE_EXISTING);
@@ -111,7 +112,7 @@ public final class InstallShim {
      */
     public static int uninstall(String packageName, boolean keepData, boolean systemApp, int userId) throws Exception {
         SystemReply reply = new SystemReply(SystemReply.INTENT_SENDER);
-        Object target = UNINSTALL.variant() == 0
+        Object target = Build.VERSION.SDK_INT >= 26 && UNINSTALL.variant() == 0
                 ? new VersionedPackage(packageName, -1 /* PackageManager.VERSION_CODE_HIGHEST */) : packageName;
         UNINSTALL.callOn(installer(), target, PackageShim.caller(), (keepData ? DELETE_KEEP_DATA : 0) | (systemApp ? DELETE_SYSTEM_APP : 0), reply.asIntentSender(), userId);
         return reply.await(TIMEOUT_SECONDS);
