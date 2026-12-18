@@ -10,6 +10,31 @@ The extension lives in the same API library as `Shizuku`:
 - `rikka.shizuku.TsuyuConstants`: all keys, flags, scopes and result values.
 - `moe.shizuku.server.ITsuyuService`: the raw binder interface, if you need it.
 
+## Setup
+
+The library is published on JitPack. Add the repository and use these artifacts instead of
+`dev.rikka.shizuku`:
+
+```groovy
+// settings.gradle
+dependencyResolutionManagement {
+    repositories {
+        maven { url "https://jitpack.io" }
+    }
+}
+```
+
+```groovy
+// app/build.gradle
+def tsuyu_api = "tsuyu-api-2.0"
+implementation "com.github.HyperCriSiS.Shizuku-API:api:$tsuyu_api"
+implementation "com.github.HyperCriSiS.Shizuku-API:provider:$tsuyu_api"
+```
+
+Use either these artifacts or `dev.rikka.shizuku`, never both: they contain the same classes. The
+Shizuku API in them stays compatible, so the app keeps working with Shizuku and Sui. The newest
+version is in the [tags](https://github.com/HyperCriSiS/Shizuku-API/tags).
+
 ## Requirements
 
 - The Shizuku binder has been received and the user has granted your app the Shizuku permission, as
