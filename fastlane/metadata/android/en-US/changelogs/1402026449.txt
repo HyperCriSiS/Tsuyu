@@ -1,0 +1,1 @@
+- Updates continue after the system restarts Tsuyu while granting the install permission (GrapheneOS).
