@@ -519,6 +519,9 @@
     <string name="backup_saved">Резервната копија е зачувана: %1$s</string>
     <string name="backup_failed">Резервната копија не можеше да се зачува</string>
     <string name="backup_none">Не е пронајдена важечка резервна копија</string>
+    <string name="backup_empty_folder">Нема резервна копија во папката \"%1$s\". Изберете ја папката со вашите резервни копии во Папка за резервни копии.</string>
+    <string name="backup_last">Последна резервна копија: %1$s</string>
+    <string name="backup_needs_service">Прво стартувајте го Tsuyu. Резервното копирање и враќањето бараат активна услуга.</string>
     <string name="backup_restore_settings">Поставките на овој уред се заменуваат.</string>
     <string name="backup_restore_turned_on">Ќе се вклучи:</string>
     <string name="backup_restore_turned_off">Ќе се исклучи:</string>

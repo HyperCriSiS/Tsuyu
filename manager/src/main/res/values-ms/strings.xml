@@ -518,6 +518,9 @@
     <string name="backup_saved">Sandaran disimpan: %1$s</string>
     <string name="backup_failed">Sandaran tidak dapat disimpan</string>
     <string name="backup_none">Tiada sandaran yang sah ditemui</string>
+    <string name="backup_empty_folder">Tiada sandaran dalam folder \"%1$s\". Pilih folder yang mengandungi sandaran anda di bawah Folder sandaran.</string>
+    <string name="backup_last">Sandaran terakhir: %1$s</string>
+    <string name="backup_needs_service">Mulakan Tsuyu dahulu. Sandaran dan pemulihan memerlukan perkhidmatan yang sedang berjalan.</string>
     <string name="backup_restore_settings">Tetapan peranti ini akan diganti.</string>
     <string name="backup_restore_turned_on">Akan dihidupkan:</string>
     <string name="backup_restore_turned_off">Akan dimatikan:</string>

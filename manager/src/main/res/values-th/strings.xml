@@ -518,6 +518,9 @@
     <string name="backup_saved">บันทึกข้อมูลสำรองแล้ว: %1$s</string>
     <string name="backup_failed">ไม่สามารถบันทึกข้อมูลสำรองได้</string>
     <string name="backup_none">ไม่พบข้อมูลสำรองที่ใช้ได้</string>
+    <string name="backup_empty_folder">ไม่มีข้อมูลสำรองในโฟลเดอร์ \"%1$s\" เลือกโฟลเดอร์ที่มีข้อมูลสำรองของคุณใน โฟลเดอร์สำรองข้อมูล</string>
+    <string name="backup_last">ข้อมูลสำรองล่าสุด: %1$s</string>
+    <string name="backup_needs_service">เริ่ม Tsuyu ก่อน การสำรองและกู้คืนข้อมูลต้องใช้บริการที่กำลังทำงานอยู่</string>
     <string name="backup_restore_settings">การตั้งค่าของอุปกรณ์นี้จะถูกแทนที่</string>
     <string name="backup_restore_turned_on">จะเปิด:</string>
     <string name="backup_restore_turned_off">จะปิด:</string>

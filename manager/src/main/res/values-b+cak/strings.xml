@@ -519,6 +519,9 @@
     <string name="backup_saved">Xyak ri ruwachib\'äl: %1$s</string>
     <string name="backup_failed">Man xtikïr ta xyak ri ruwachib\'äl</string>
     <string name="backup_none">Majun ütz ruwachib\'äl xilitäj</string>
+    <string name="backup_empty_folder">Majun ruwachib\'äl pa ri ruyakwuj \"%1$s\". Tacha\' ri ruyakwuj rik\'in ri ruwachib\'äl chi ruwäch Ruyakwuj ruwachib\'äl.</string>
+    <string name="backup_last">Roma\' ruwachib\'äl: %1$s</string>
+    <string name="backup_needs_service">Tatikirisaj nab\'ey Tsuyu. Richin ri ruwachib\'äl chuqa\' ri titzolïx nrajoj ri samaj ri tajin nisamajib\'ex.</string>
     <string name="backup_restore_settings">Yejal ri runuk\'ulem re okisab\'äl re\'.</string>
     <string name="backup_restore_turned_on">Xtiyak:</string>
     <string name="backup_restore_turned_off">Xtichup:</string>

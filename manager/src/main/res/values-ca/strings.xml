@@ -519,6 +519,9 @@
     <string name="backup_saved">Còpia de seguretat desada: %1$s</string>
     <string name="backup_failed">No s\'ha pogut desar la còpia de seguretat</string>
     <string name="backup_none">No s\'ha trobat cap còpia de seguretat vàlida</string>
+    <string name="backup_empty_folder">No hi ha cap còpia de seguretat a la carpeta \"%1$s\". Trieu la carpeta amb les vostres còpies de seguretat a Carpeta de còpies de seguretat.</string>
+    <string name="backup_last">Última còpia de seguretat: %1$s</string>
+    <string name="backup_needs_service">Inicieu primer Tsuyu. La còpia de seguretat i la restauració necessiten el servei en execució.</string>
     <string name="backup_restore_settings">La configuració d\'aquest dispositiu se substitueix.</string>
     <string name="backup_restore_turned_on">S\'activarà:</string>
     <string name="backup_restore_turned_off">Es desactivarà:</string>

@@ -519,6 +519,9 @@
     <string name="backup_saved">სარეზერვო ასლი შენახულია: %1$s</string>
     <string name="backup_failed">სარეზერვო ასლის შენახვა ვერ მოხერხდა</string>
     <string name="backup_none">მოქმედი სარეზერვო ასლი ვერ მოიძებნა</string>
+    <string name="backup_empty_folder">საქაღალდეში \"%1$s\" სარეზერვო ასლი არ არის. აირჩიეთ თქვენი სარეზერვო ასლების საქაღალდე განყოფილებაში სარეზერვო ასლების საქაღალდე.</string>
+    <string name="backup_last">ბოლო სარეზერვო ასლი: %1$s</string>
+    <string name="backup_needs_service">ჯერ გაუშვით Tsuyu. სარეზერვო ასლისა და აღდგენისთვის საჭიროა გაშვებული სერვისი.</string>
     <string name="backup_restore_settings">ამ მოწყობილობის პარამეტრები ჩანაცვლდება.</string>
     <string name="backup_restore_turned_on">ჩაირთვება:</string>
     <string name="backup_restore_turned_off">გამოირთვება:</string>

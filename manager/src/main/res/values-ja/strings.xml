@@ -518,6 +518,9 @@
     <string name="backup_saved">バックアップを保存しました: %1$s</string>
     <string name="backup_failed">バックアップを保存できませんでした</string>
     <string name="backup_none">有効なバックアップが見つかりません</string>
+    <string name="backup_empty_folder">フォルダ \"%1$s\" にバックアップがありません。バックアップを置いたフォルダを「バックアップフォルダ」で選んでください。</string>
+    <string name="backup_last">最終バックアップ: %1$s</string>
+    <string name="backup_needs_service">先に Tsuyu を起動してください。バックアップと復元には、サービスが動作している必要があります。</string>
     <string name="backup_restore_settings">このデバイスの設定は置き換えられます。</string>
     <string name="backup_restore_turned_on">オンになります:</string>
     <string name="backup_restore_turned_off">オフになります:</string>

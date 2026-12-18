@@ -2,12 +2,6 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/action_bulk"
-        android:title="@string/home_apps_allow_all"
-        android:showAsAction="never"
-        android:visible="false"/>
-
-    <item
         android:id="@+id/action_about"
         android:title="@string/action_about"
         android:showAsAction="never"/>

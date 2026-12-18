@@ -518,6 +518,9 @@
     <string name="backup_saved">Cadangan disimpan: %1$s</string>
     <string name="backup_failed">Cadangan tidak dapat disimpan</string>
     <string name="backup_none">Tidak ada cadangan yang valid</string>
+    <string name="backup_empty_folder">Tidak ada cadangan di folder \"%1$s\". Pilih folder berisi cadangan Anda di Folder cadangan.</string>
+    <string name="backup_last">Cadangan terakhir: %1$s</string>
+    <string name="backup_needs_service">Mulai Tsuyu terlebih dahulu. Pencadangan dan pemulihan memerlukan layanan yang berjalan.</string>
     <string name="backup_restore_settings">Setelan perangkat ini akan diganti.</string>
     <string name="backup_restore_turned_on">Akan diaktifkan:</string>
     <string name="backup_restore_turned_off">Akan dinonaktifkan:</string>

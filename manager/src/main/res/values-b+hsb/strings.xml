@@ -521,6 +521,9 @@
     <string name="backup_saved">Zawěsćenje składowane: %1$s</string>
     <string name="backup_failed">Zawěsćenje njeda so składować</string>
     <string name="backup_none">Žane płaćiwe zawěsćenje namakane</string>
+    <string name="backup_empty_folder">Žane zawěsćenje w rjadowaku \"%1$s\". Wubjer rjadowak ze swojimi zawěsćenjemi pod Rjadowak za zawěsćenja.</string>
+    <string name="backup_last">Poslednje zawěsćenje: %1$s</string>
+    <string name="backup_needs_service">Startuj najprjedy Tsuyu. Zawěsćenje a wobnowjenje trjebatej běžacu słužbu.</string>
     <string name="backup_restore_settings">Nastajenja tutoho grata so wuměnja.</string>
     <string name="backup_restore_turned_on">Zapina so:</string>
     <string name="backup_restore_turned_off">Wupina so:</string>

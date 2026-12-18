@@ -263,7 +263,9 @@ object UpdateHelper {
         // Staging copies the whole APK into the installer session, so it stays off the main thread.
         try {
             withContext(Dispatchers.IO) {
-                appContext.installPackage(apk) { isSuccess, _ ->
+                appContext.installPackage(apk) { isSuccess, msg ->
+                    // The toast has no room for Android's reason, so the activity log keeps it.
+                    if (!isSuccess) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, msg.orEmpty())
                     toast(if (isSuccess) R.string.update_success else R.string.update_failed)
                 }
             }

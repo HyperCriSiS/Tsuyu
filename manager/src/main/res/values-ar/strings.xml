@@ -523,6 +523,9 @@
     <string name="backup_saved">تم حفظ النسخة الاحتياطية: %1$s</string>
     <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية</string>
     <string name="backup_none">لم يُعثر على نسخة احتياطية صالحة</string>
+    <string name="backup_empty_folder">لا توجد نسخة احتياطية في المجلد \"%1$s\". اختر المجلد الذي يحتوي على نسخك الاحتياطية ضمن مجلد النسخ الاحتياطي.</string>
+    <string name="backup_last">آخر نسخة احتياطية: %1$s</string>
+    <string name="backup_needs_service">شغّل Tsuyu أولاً. يحتاج النسخ الاحتياطي والاستعادة إلى الخدمة قيد التشغيل.</string>
     <string name="backup_restore_settings">سيتم استبدال إعدادات هذا الجهاز.</string>
     <string name="backup_restore_turned_on">سيتم تشغيل:</string>
     <string name="backup_restore_turned_off">سيتم إيقاف:</string>

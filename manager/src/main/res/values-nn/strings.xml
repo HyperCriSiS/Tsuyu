@@ -519,6 +519,9 @@
     <string name="backup_saved">Tryggingskopi lagra: %1$s</string>
     <string name="backup_failed">Tryggingskopien kunne ikkje lagrast</string>
     <string name="backup_none">Fann ingen gyldig tryggingskopi</string>
+    <string name="backup_empty_folder">Ingen tryggingskopiar i mappa \"%1$s\". Vel mappa med tryggingskopiane dine under Mappe for tryggingskopiar.</string>
+    <string name="backup_last">Siste tryggingskopi: %1$s</string>
+    <string name="backup_needs_service">Start Tsuyu først. Tryggingskopiering og gjenoppretting krev at tenesta køyrer.</string>
     <string name="backup_restore_settings">Innstillingane på denne eininga blir erstatta.</string>
     <string name="backup_restore_turned_on">Vert slått på:</string>
     <string name="backup_restore_turned_off">Vert slått av:</string>

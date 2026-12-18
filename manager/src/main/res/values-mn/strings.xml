@@ -519,6 +519,9 @@
     <string name="backup_saved">Нөөцлөлтийг хадгаллаа: %1$s</string>
     <string name="backup_failed">Нөөцлөлтийг хадгалж чадсангүй</string>
     <string name="backup_none">Хүчинтэй нөөцлөлт олдсонгүй</string>
+    <string name="backup_empty_folder">\"%1$s\" хавтсанд нөөцлөлт алга. Нөөцлөлтүүдээ агуулсан хавтсаа Нөөцлөлтийн хавтас хэсгээс сонгоно уу.</string>
+    <string name="backup_last">Сүүлийн нөөцлөлт: %1$s</string>
+    <string name="backup_needs_service">Эхлээд Tsuyu-г эхлүүлнэ үү. Нөөцлөх болон сэргээхэд ажиллаж буй үйлчилгээ шаардлагатай.</string>
     <string name="backup_restore_settings">Энэ төхөөрөмжийн тохиргоо солигдоно.</string>
     <string name="backup_restore_turned_on">Асаана:</string>
     <string name="backup_restore_turned_off">Унтраана:</string>

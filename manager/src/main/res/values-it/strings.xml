@@ -520,6 +520,9 @@
     <string name="backup_saved">Backup salvato: %1$s</string>
     <string name="backup_failed">Impossibile salvare il backup</string>
     <string name="backup_none">Nessun backup valido trovato</string>
+    <string name="backup_empty_folder">Nessun backup nella cartella \"%1$s\". Scegli la cartella con i tuoi backup in Cartella dei backup.</string>
+    <string name="backup_last">Ultimo backup: %1$s</string>
+    <string name="backup_needs_service">Avvia prima Tsuyu. Backup e ripristino richiedono il servizio in esecuzione.</string>
     <string name="backup_restore_settings">Le impostazioni di questo dispositivo vengono sostituite.</string>
     <string name="backup_restore_turned_on">Verrà attivato:</string>
     <string name="backup_restore_turned_off">Verrà disattivato:</string>

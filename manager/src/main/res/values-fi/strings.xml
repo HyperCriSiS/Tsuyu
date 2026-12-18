@@ -519,6 +519,9 @@
     <string name="backup_saved">Varmuuskopio tallennettu: %1$s</string>
     <string name="backup_failed">Varmuuskopiota ei voitu tallentaa</string>
     <string name="backup_none">Kelvollista varmuuskopiota ei löytynyt</string>
+    <string name="backup_empty_folder">Kansiossa \"%1$s\" ei ole varmuuskopiota. Valitse varmuuskopioidesi kansio kohdassa Varmuuskopiokansio.</string>
+    <string name="backup_last">Viimeisin varmuuskopio: %1$s</string>
+    <string name="backup_needs_service">Käynnistä ensin Tsuyu. Varmuuskopiointi ja palautus tarvitsevat käynnissä olevan palvelun.</string>
     <string name="backup_restore_settings">Tämän laitteen asetukset korvataan.</string>
     <string name="backup_restore_turned_on">Otetaan käyttöön:</string>
     <string name="backup_restore_turned_off">Poistetaan käytöstä:</string>

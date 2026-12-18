@@ -138,6 +138,24 @@ class BackupTest {
     }
 
     @Test
+    fun oldAndNewNamesArePrunedByTheirTime() {
+        val old = "moe.shizuku.privileged.api.backup-20261218-074312.json"
+        val new = "Tsuyu-Backup-2026.12.18-07.45.10.json"
+        val newest = Backup.fileName(java.util.GregorianCalendar(2026, 11, 19, 8, 0, 0).timeInMillis)
+        assertEquals("Tsuyu-Backup-2026.12.19-08.00.00.json", newest)
+        assertEquals(listOf(new, old), Backup.toDelete(listOf(old, newest, new), 1))
+        assertEquals(listOf(old), Backup.toDelete(listOf(new, old, "Tsuyu-Backup-2026.12.18.json"), 1))
+    }
+
+    @Test
+    fun theDateIsShownInsteadOfTheName() {
+        val label = Backup.label("Tsuyu-Backup-2026.12.18-07.45.10.json", java.util.Locale.US)
+        assertEquals(label, Backup.label("moe.shizuku.privileged.api.backup-20261218-074510.json", java.util.Locale.US))
+        assertTrue(label, "2026" in label && "7:45:10" in label)
+        assertEquals("notes.txt", Backup.label("notes.txt"))
+    }
+
+    @Test
     fun `a restore names the security settings it changes and no others`() {
         val backup = mapOf<String, Any>(
             "confirm_grants" to false, "block_requests" to false, "trusted_wifi_only" to true, "tcp_mode" to true,

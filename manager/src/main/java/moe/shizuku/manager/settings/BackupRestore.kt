@@ -31,18 +31,18 @@ import rikka.material.app.LocaleDelegate
 /** Lets the user pick a backup from the folder and restore it. Only the running server can check and grant the apps. */
 fun showRestore(activity: FragmentActivity) {
     if (!ShizukuStateMachine.isRunning()) {
-        val message = activity.getString(R.string.home_status_service_not_running, activity.getString(R.string.service_name))
-        Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
+        Toast.makeText(activity, R.string.backup_needs_service, Toast.LENGTH_LONG).show()
         return
     }
     activity.lifecycleScope.launch {
         val files = withContext(Dispatchers.IO) { runCatching { Backup.files(activity) }.getOrDefault(emptyList()) }
         when (files.size) {
-            0 -> Toast.makeText(activity, R.string.backup_none, Toast.LENGTH_LONG).show()
+            // The folder may be another one than the backups were saved to, for example after a reinstall.
+            0 -> Toast.makeText(activity, activity.getString(R.string.backup_empty_folder, Backup.folder()?.lastPathSegment?.substringAfterLast(':').orEmpty()), Toast.LENGTH_LONG).show()
             1 -> confirmRestore(activity, files[0].first, files[0].second)
             else -> AppAlertDialogBuilder(activity)
                 .setTitle(R.string.settings_backup_restore)
-                .setItems(files.map { it.first }.toTypedArray()) { _, which -> confirmRestore(activity, files[which].first, files[which].second) }
+                .setItems(files.map { Backup.label(it.first) }.toTypedArray()) { _, which -> confirmRestore(activity, files[which].first, files[which].second) }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
         }
@@ -73,7 +73,7 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
         }
         fun user(grant: Backup.Grant) = if (grant.userId == UserHandleCompat.myUserId()) "" else " [${grant.userId}]"
         val message = buildString {
-            append(name).append("\n\n").append(activity.getString(R.string.backup_restore_settings))
+            append(Backup.label(name)).append("\n\n").append(activity.getString(R.string.backup_restore_settings))
             // The file may have been changed by another app: what it does to the protection is spelled out.
             val changes = Backup.securityChanges(plan.data.settings, ShizukuSettings.getPreferences().all)
             fun list(header: Int, part: Map<String, Any>, value: (Any) -> String) {

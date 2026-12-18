@@ -519,6 +519,9 @@
     <string name="backup_saved">Säkerhetskopian sparades: %1$s</string>
     <string name="backup_failed">Säkerhetskopian kunde inte sparas</string>
     <string name="backup_none">Ingen giltig säkerhetskopia hittades</string>
+    <string name="backup_empty_folder">Ingen säkerhetskopia i mappen \"%1$s\". Välj mappen med dina säkerhetskopior under Mapp för säkerhetskopior.</string>
+    <string name="backup_last">Senaste säkerhetskopia: %1$s</string>
+    <string name="backup_needs_service">Starta Tsuyu först. Säkerhetskopiering och återställning kräver att tjänsten körs.</string>
     <string name="backup_restore_settings">Inställningarna på den här enheten ersätts.</string>
     <string name="backup_restore_turned_on">Slås på:</string>
     <string name="backup_restore_turned_off">Stängs av:</string>

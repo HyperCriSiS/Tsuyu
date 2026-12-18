@@ -26,6 +26,7 @@ import moe.shizuku.manager.authorization.AuthorizationManager
 import rikka.shizuku.server.Scopes
 import java.io.IOException
 import java.security.MessageDigest
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -44,8 +45,8 @@ object Backup {
     const val CUSTOM = -1
     const val MAX_DAYS = 365
 
-    private const val PREFIX = "moe.shizuku.privileged.api.backup-"
-    private val NAME = Regex(Regex.escape(PREFIX) + """\d{8}-\d{6}\.json""")
+    // Backups made before 14.2.1 carry the package name. They are still found, sorted and pruned.
+    private val NAME = Regex("""Tsuyu-Backup-\d{4}\.\d{2}\.\d{2}-\d{2}\.\d{2}\.\d{2}\.json|moe\.shizuku\.privileged\.api\.backup-\d{8}-\d{6}\.json""")
     private const val KEY_FOLDER = "folder"
     private const val KEY_LAST_FILE = "last_file"
     private const val KEY_OFFERED = "backup_restore_offered"
@@ -113,11 +114,19 @@ object Backup {
     internal fun settings(all: Map<String, *>): Map<String, Any> =
         all.mapNotNull { (key, value) -> setting(key, value)?.let { key to it } }.toMap()
 
-    internal fun fileName(time: Long): String = PREFIX + SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date(time)) + ".json"
+    internal fun fileName(time: Long): String = "Tsuyu-Backup-" + SimpleDateFormat("yyyy.MM.dd-HH.mm.ss", Locale.US).format(Date(time)) + ".json"
+
+    /** The time a backup was made, from its name in either form: the digits are the same. */
+    private fun stamp(name: String) = name.filter(Char::isDigit)
+
+    /** Date and time of the backup, as the user reads them. The file name if it holds none. */
+    internal fun label(name: String, locale: Locale = Locale.getDefault()): String =
+        runCatching { SimpleDateFormat("yyyyMMddHHmmss", Locale.US).parse(stamp(name)) }.getOrNull()
+            ?.let { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM, locale).format(it) } ?: name
 
     /** Which of the files in the folder go so that the [keep] newest backups stay. Files of others are never named. */
     internal fun toDelete(names: Collection<String>, keep: Int): List<String> =
-        names.filter(NAME::matches).sortedDescending().drop(keep.coerceAtLeast(1))
+        names.filter(NAME::matches).sortedByDescending(::stamp).drop(keep.coerceAtLeast(1))
 
     /** An app gets a grant back only if every certificate it is signed with now was in the backup. */
     internal fun signersMatch(backup: Collection<String>, current: Collection<String>) =
@@ -234,7 +243,7 @@ object Backup {
                 if (NAME.matches(name)) files += name to DocumentsContract.buildDocumentUriUsingTree(tree, cursor.getString(0))
             }
         }
-        return files.sortedByDescending { it.first }
+        return files.sortedByDescending { stamp(it.first) }
     }
 
     @Suppress("DEPRECATION")

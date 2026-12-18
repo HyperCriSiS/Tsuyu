@@ -522,6 +522,9 @@
     <string name="backup_saved">Cúltaca sábháilte: %1$s</string>
     <string name="backup_failed">Níorbh fhéidir an cúltaca a shábháil</string>
     <string name="backup_none">Níor aimsíodh cúltaca bailí</string>
+    <string name="backup_empty_folder">Níl aon chúltaca san fhillteán \"%1$s\". Roghnaigh an fillteán le do chúltacaí faoi Fillteán cúltaca.</string>
+    <string name="backup_last">Cúltaca is déanaí: %1$s</string>
+    <string name="backup_needs_service">Tosaigh Tsuyu ar dtús. Teastaíonn an tseirbhís atá ag rith le haghaidh cúltaca agus athchóirithe.</string>
     <string name="backup_restore_settings">Cuirfear socruithe eile in ionad shocruithe an ghléis seo.</string>
     <string name="backup_restore_turned_on">Casfar air:</string>
     <string name="backup_restore_turned_off">Casfar as:</string>

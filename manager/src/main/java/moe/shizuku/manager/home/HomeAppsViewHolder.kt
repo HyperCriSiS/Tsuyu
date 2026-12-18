@@ -42,24 +42,20 @@ internal fun distinctLabels(apps: List<Pair<String, String>>) = apps.map { (labe
 internal fun bulkLabel(label: String, total: Int, shown: Int, locale: Locale) =
     if (shown < total) String.format(locale, "%s (%d)", label, total) else label
 
-/** "Allow all" or "Revoke all", with the label that fits the apps right now. */
-class BulkAction(val label: String, val run: () -> Unit)
-
 /** The apps that use Tsuyu, with a switch each, right on the status tab. */
 class HomeAppsViewHolder(
     private val binding: HomeSectionBinding,
     root: View,
     private val onChanged: () -> Unit,
-    private val onBulkAction: (BulkAction?) -> Unit,
 ) : BaseViewHolder<List<PackageInfo>>(root) {
 
     companion object {
-        fun creator(onChanged: () -> Unit, onBulkAction: (BulkAction?) -> Unit) = Creator<List<PackageInfo>> { inflater: LayoutInflater, parent: ViewGroup? ->
+        fun creator(onChanged: () -> Unit) = Creator<List<PackageInfo>> { inflater: LayoutInflater, parent: ViewGroup? ->
             val outer = HomeItemContainerBinding.inflate(inflater, parent, false)
             val inner = HomeSectionBinding.inflate(inflater, outer.root, true)
             outer.root.isClickable = false
             outer.root.isFocusable = false
-            HomeAppsViewHolder(inner, outer.root, onChanged, onBulkAction)
+            HomeAppsViewHolder(inner, outer.root, onChanged)
         }
     }
 
@@ -85,7 +81,6 @@ class HomeAppsViewHolder(
     private var scopesRead = 0
 
     private var actionLabel = R.string.home_apps_allow_all
-    private var action: (() -> Unit)? = null
     private var action2Label = R.string.home_apps_pause_all
 
     private fun entry(pi: PackageInfo) = pausedEntry(pi.packageName, pi.applicationInfo!!.uid)
@@ -150,15 +145,15 @@ class HomeAppsViewHolder(
 
         val allGranted = count == apps.size
         actionLabel = if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all
-        // Shown in the overflow menu of the screen, not on the card.
-        action = if (apps.size > 1) fun() {
+        binding.action.isVisible = apps.size > 1
+        binding.action.setOnClickListener {
             val change = {
                 // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
                 apps.filter { isOn(it) == allGranted }.forEach { setGranted(it, !allGranted) }
                 onChanged()
             }
             if (allGranted) change() else context.confirmGrant(context.getString(actionLabel), change)
-        } else null
+        }
 
         binding.action2.isVisible = pausedApps.isNotEmpty() || count > 0
         action2Label = if (pausedApps.isEmpty()) R.string.home_apps_pause_all else R.string.home_apps_resume
@@ -217,7 +212,7 @@ class HomeAppsViewHolder(
         val focused = binding.rows.focusedChild?.tag
         binding.rows.removeAllViews()
         val shown = filterBar.apply(entries) { it.second }
-        onBulkAction(action?.let { BulkAction(bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale), it) })
+        binding.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
         binding.action2.text = context.getString(action2Label).let {
             if (action2Label == R.string.home_apps_resume) it else bulkLabel(it, entries.size, shown.size, locale)
         }

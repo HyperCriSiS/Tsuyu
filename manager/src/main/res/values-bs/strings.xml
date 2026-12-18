@@ -520,6 +520,9 @@
     <string name="backup_saved">Sigurnosna kopija sačuvana: %1$s</string>
     <string name="backup_failed">Sigurnosnu kopiju nije moguće sačuvati</string>
     <string name="backup_none">Nije pronađena važeća sigurnosna kopija</string>
+    <string name="backup_empty_folder">Nema sigurnosne kopije u mapi \"%1$s\". Odaberite mapu sa svojim sigurnosnim kopijama pod Mapa za sigurnosne kopije.</string>
+    <string name="backup_last">Posljednja sigurnosna kopija: %1$s</string>
+    <string name="backup_needs_service">Prvo pokrenite Tsuyu. Sigurnosna kopija i vraćanje zahtijevaju pokrenutu uslugu.</string>
     <string name="backup_restore_settings">Postavke ovog uređaja bit će zamijenjene.</string>
     <string name="backup_restore_turned_on">Uključit će se:</string>
     <string name="backup_restore_turned_off">Isključit će se:</string>

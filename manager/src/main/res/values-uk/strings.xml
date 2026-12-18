@@ -521,6 +521,9 @@
     <string name="backup_saved">Резервну копію збережено: %1$s</string>
     <string name="backup_failed">Не вдалося зберегти резервну копію</string>
     <string name="backup_none">Дійсної резервної копії не знайдено</string>
+    <string name="backup_empty_folder">У теці \"%1$s\" немає резервних копій. Виберіть теку з резервними копіями в розділі Тека резервних копій.</string>
+    <string name="backup_last">Остання резервна копія: %1$s</string>
+    <string name="backup_needs_service">Спочатку запустіть Tsuyu. Для резервного копіювання та відновлення потрібна запущена служба.</string>
     <string name="backup_restore_settings">Налаштування цього пристрою буде замінено.</string>
     <string name="backup_restore_turned_on">Буде ввімкнено:</string>
     <string name="backup_restore_turned_off">Буде вимкнено:</string>

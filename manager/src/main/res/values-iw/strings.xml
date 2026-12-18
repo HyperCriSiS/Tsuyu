@@ -520,6 +520,9 @@
     <string name="backup_saved">הגיבוי נשמר: %1$s</string>
     <string name="backup_failed">לא ניתן היה לשמור את הגיבוי</string>
     <string name="backup_none">לא נמצא גיבוי תקין</string>
+    <string name="backup_empty_folder">אין גיבוי בתיקייה \"%1$s\". בחרו את התיקייה עם הגיבויים שלכם תחת תיקיית גיבוי.</string>
+    <string name="backup_last">הגיבוי האחרון: %1$s</string>
+    <string name="backup_needs_service">הפעילו את Tsuyu קודם. גיבוי ושחזור דורשים שהשירות יפעל.</string>
     <string name="backup_restore_settings">ההגדרות של המכשיר הזה יוחלפו.</string>
     <string name="backup_restore_turned_on">יופעל:</string>
     <string name="backup_restore_turned_off">יכובה:</string>

@@ -519,6 +519,9 @@
     <string name="backup_saved">Το αντίγραφο ασφαλείας αποθηκεύτηκε: %1$s</string>
     <string name="backup_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
     <string name="backup_none">Δεν βρέθηκε έγκυρο αντίγραφο ασφαλείας</string>
+    <string name="backup_empty_folder">Δεν υπάρχει αντίγραφο ασφαλείας στον φάκελο \"%1$s\". Επιλέξτε τον φάκελο με τα αντίγραφά σας στην ενότητα Φάκελος αντιγράφων ασφαλείας.</string>
+    <string name="backup_last">Τελευταίο αντίγραφο ασφαλείας: %1$s</string>
+    <string name="backup_needs_service">Ξεκινήστε πρώτα το Tsuyu. Η δημιουργία αντιγράφων και η επαναφορά απαιτούν την υπηρεσία σε λειτουργία.</string>
     <string name="backup_restore_settings">Οι ρυθμίσεις αυτής της συσκευής αντικαθίστανται.</string>
     <string name="backup_restore_turned_on">Θα ενεργοποιηθεί:</string>
     <string name="backup_restore_turned_off">Θα απενεργοποιηθεί:</string>

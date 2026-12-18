@@ -519,6 +519,9 @@
     <string name="backup_saved">Babeskopia gorde da: %1$s</string>
     <string name="backup_failed">Ezin izan da babeskopia gorde</string>
     <string name="backup_none">Ez da baliozko babeskopiarik aurkitu</string>
+    <string name="backup_empty_folder">Ez dago babeskopiarik \"%1$s\" karpetan. Aukeratu zure babeskopiak dituen karpeta hemen: Babeskopien karpeta.</string>
+    <string name="backup_last">Azken babeskopia: %1$s</string>
+    <string name="backup_needs_service">Hasi Tsuyu lehenengo. Babeskopiak egiteko eta leheneratzeko, zerbitzua martxan egon behar da.</string>
     <string name="backup_restore_settings">Gailu honen ezarpenak ordeztuko dira.</string>
     <string name="backup_restore_turned_on">Aktibatuko da:</string>
     <string name="backup_restore_turned_off">Desaktibatuko da:</string>
