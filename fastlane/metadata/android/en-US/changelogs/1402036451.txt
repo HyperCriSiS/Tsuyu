@@ -1,0 +1,2 @@
+- "Pause all" is now "Pause active": it pauses only the apps that are on.
+- The apps card keeps its title on one line in all languages.
