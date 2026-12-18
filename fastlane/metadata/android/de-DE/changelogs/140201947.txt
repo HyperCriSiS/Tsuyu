@@ -1,0 +1,6 @@
+- Start beim Booten schließt die App nach der Akku-Freigabe nicht mehr.
+- Updates lassen sich wieder über Beta- und selbst gebaute Versionen installieren.
+- Sicherungen tragen das Datum im Namen, Wiederherstellen erklärt, was fehlt.
+- „Alle aktivieren“ ist wieder auf der App-Karte.
+- Unverändert gespeicherte App-Rechte behalten die Systemdienste.
+- Tsuyu-API: Apps installieren, deinstallieren, verstecken, Daten und Cache löschen, App-Teile schalten.
