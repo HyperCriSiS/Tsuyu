@@ -519,6 +519,9 @@
     <string name="backup_saved">بیک اپ محفوظ ہو گیا: %1$s</string>
     <string name="backup_failed">بیک اپ محفوظ نہیں ہو سکا</string>
     <string name="backup_none">کوئی درست بیک اپ نہیں ملا</string>
+    <string name="backup_empty_folder">فولڈر \"%1$s\" میں کوئی بیک اپ نہیں ہے۔ اپنے بیک اپ والا فولڈر بیک اپ فولڈر کے تحت منتخب کریں۔</string>
+    <string name="backup_last">آخری بیک اپ: %1$s</string>
+    <string name="backup_needs_service">پہلے Tsuyu شروع کریں۔ بیک اپ اور بحالی کے لیے چلتی ہوئی سروس درکار ہے۔</string>
     <string name="backup_restore_settings">اس آلے کی ترتیبات بدل دی جائیں گی۔</string>
     <string name="backup_restore_turned_on">آن ہو جائے گا:</string>
     <string name="backup_restore_turned_off">آف ہو جائے گا:</string>

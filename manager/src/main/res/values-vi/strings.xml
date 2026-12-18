@@ -518,6 +518,9 @@
     <string name="backup_saved">Đã lưu bản sao lưu: %1$s</string>
     <string name="backup_failed">Không thể lưu bản sao lưu</string>
     <string name="backup_none">Không tìm thấy bản sao lưu hợp lệ</string>
+    <string name="backup_empty_folder">Không có bản sao lưu nào trong thư mục \"%1$s\". Chọn thư mục chứa bản sao lưu của bạn trong Thư mục sao lưu.</string>
+    <string name="backup_last">Bản sao lưu gần nhất: %1$s</string>
+    <string name="backup_needs_service">Hãy khởi động Tsuyu trước. Sao lưu và khôi phục cần dịch vụ đang chạy.</string>
     <string name="backup_restore_settings">Cài đặt của thiết bị này sẽ được thay thế.</string>
     <string name="backup_restore_turned_on">Sẽ bật:</string>
     <string name="backup_restore_turned_off">Sẽ tắt:</string>

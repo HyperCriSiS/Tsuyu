@@ -519,6 +519,9 @@
     <string name="backup_saved">Mentés elmentve: %1$s</string>
     <string name="backup_failed">A mentést nem sikerült elmenteni</string>
     <string name="backup_none">Nem található érvényes mentés</string>
+    <string name="backup_empty_folder">A \"%1$s\" mappában nincs mentés. Válassza ki a mentéseit tartalmazó mappát itt: Mentések mappája.</string>
+    <string name="backup_last">Utolsó mentés: %1$s</string>
+    <string name="backup_needs_service">Először indítsa el a Tsuyut. A mentéshez és a visszaállításhoz futó szolgáltatás szükséges.</string>
     <string name="backup_restore_settings">Az eszköz beállításai lecserélődnek.</string>
     <string name="backup_restore_turned_on">Bekapcsol:</string>
     <string name="backup_restore_turned_off">Kikapcsol:</string>

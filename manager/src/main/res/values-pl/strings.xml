@@ -521,6 +521,9 @@
     <string name="backup_saved">Kopia zapasowa zapisana: %1$s</string>
     <string name="backup_failed">Nie udało się zapisać kopii zapasowej</string>
     <string name="backup_none">Nie znaleziono prawidłowej kopii zapasowej</string>
+    <string name="backup_empty_folder">W folderze \"%1$s\" nie ma kopii zapasowej. Wybierz folder z kopiami zapasowymi w sekcji Folder kopii zapasowych.</string>
+    <string name="backup_last">Ostatnia kopia zapasowa: %1$s</string>
+    <string name="backup_needs_service">Najpierw uruchom Tsuyu. Tworzenie i przywracanie kopii zapasowych wymaga działającej usługi.</string>
     <string name="backup_restore_settings">Ustawienia tego urządzenia zostaną zastąpione.</string>
     <string name="backup_restore_turned_on">Zostanie włączone:</string>
     <string name="backup_restore_turned_off">Zostanie wyłączone:</string>

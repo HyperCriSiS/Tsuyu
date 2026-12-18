@@ -518,6 +518,9 @@
     <string name="backup_saved">备份已保存：%1$s</string>
     <string name="backup_failed">无法保存备份</string>
     <string name="backup_none">未找到有效的备份</string>
+    <string name="backup_empty_folder">文件夹 \"%1$s\" 中没有备份。请在“备份文件夹”下选择存放备份的文件夹。</string>
+    <string name="backup_last">上次备份：%1$s</string>
+    <string name="backup_needs_service">请先启动 Tsuyu。备份和恢复需要服务正在运行。</string>
     <string name="backup_restore_settings">此设备的设置将被替换。</string>
     <string name="backup_restore_turned_on">将开启：</string>
     <string name="backup_restore_turned_off">将关闭：</string>

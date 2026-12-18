@@ -520,6 +520,9 @@
     <string name="backup_saved">Cópia de segurança guardada: %1$s</string>
     <string name="backup_failed">Não foi possível guardar a cópia de segurança</string>
     <string name="backup_none">Nenhuma cópia de segurança válida encontrada</string>
+    <string name="backup_empty_folder">Nenhuma cópia de segurança na pasta \"%1$s\". Escolha a pasta com as suas cópias de segurança em Pasta das cópias de segurança.</string>
+    <string name="backup_last">Última cópia de segurança: %1$s</string>
+    <string name="backup_needs_service">Inicie primeiro o Tsuyu. A cópia de segurança e o restauro precisam do serviço em execução.</string>
     <string name="backup_restore_settings">As definições deste dispositivo são substituídas.</string>
     <string name="backup_restore_turned_on">Será ativado:</string>
     <string name="backup_restore_turned_off">Será desativado:</string>

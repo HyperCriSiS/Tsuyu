@@ -519,6 +519,9 @@
     <string name="backup_saved">Kopja rezervë u ruajt: %1$s</string>
     <string name="backup_failed">Kopja rezervë nuk mund të ruhej</string>
     <string name="backup_none">Nuk u gjet asnjë kopje rezervë e vlefshme</string>
+    <string name="backup_empty_folder">Nuk ka kopje rezervë në dosjen \"%1$s\". Zgjidhni dosjen me kopjet tuaja rezervë te Dosja e kopjeve rezervë.</string>
+    <string name="backup_last">Kopja rezervë e fundit: %1$s</string>
+    <string name="backup_needs_service">Nisni së pari Tsuyu. Kopjet rezervë dhe rikthimi kërkojnë shërbimin në punë.</string>
     <string name="backup_restore_settings">Cilësimet e kësaj pajisjeje zëvendësohen.</string>
     <string name="backup_restore_turned_on">Do të aktivizohet:</string>
     <string name="backup_restore_turned_off">Do të çaktivizohet:</string>

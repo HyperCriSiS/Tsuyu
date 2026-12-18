@@ -519,6 +519,9 @@
     <string name="backup_saved">Sikkerhedskopi gemt: %1$s</string>
     <string name="backup_failed">Sikkerhedskopien kunne ikke gemmes</string>
     <string name="backup_none">Ingen gyldig sikkerhedskopi fundet</string>
+    <string name="backup_empty_folder">Ingen sikkerhedskopi i mappen \"%1$s\". Vælg mappen med dine sikkerhedskopier under Mappe til sikkerhedskopier.</string>
+    <string name="backup_last">Seneste sikkerhedskopi: %1$s</string>
+    <string name="backup_needs_service">Start Tsuyu først. Sikkerhedskopiering og gendannelse kræver, at tjenesten kører.</string>
     <string name="backup_restore_settings">Indstillingerne på denne enhed erstattes.</string>
     <string name="backup_restore_turned_on">Slås til:</string>
     <string name="backup_restore_turned_off">Slås fra:</string>

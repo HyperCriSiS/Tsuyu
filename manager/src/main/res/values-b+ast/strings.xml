@@ -520,6 +520,9 @@
     <string name="backup_saved">Copia guardada: %1$s</string>
     <string name="backup_failed">Nun se pudo guardar la copia de seguranza</string>
     <string name="backup_none">Nun s\'atopó nenguna copia de seguranza válida</string>
+    <string name="backup_empty_folder">Nun hai nenguna copia de seguranza na carpeta \"%1$s\". Escueye la carpeta coles tos copies de seguranza en Carpeta de copies de seguranza.</string>
+    <string name="backup_last">Última copia: %1$s</string>
+    <string name="backup_needs_service">Aniciá primero Tsuyu. Les copies de seguranza y la restauración necesiten el serviciu en funcionamientu.</string>
     <string name="backup_restore_settings">Los axustes d\'esti preséu van trocase.</string>
     <string name="backup_restore_turned_on">Va activase:</string>
     <string name="backup_restore_turned_off">Va desactivase:</string>

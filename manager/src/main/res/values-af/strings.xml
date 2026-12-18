@@ -519,6 +519,9 @@
     <string name="backup_saved">Rugsteun gestoor: %1$s</string>
     <string name="backup_failed">Die rugsteun kon nie gestoor word nie</string>
     <string name="backup_none">Geen geldige rugsteun gevind nie</string>
+    <string name="backup_empty_folder">Geen rugsteun in die vouer \"%1$s\" nie. Kies die vouer met jou rugsteune onder Rugsteunvouer.</string>
+    <string name="backup_last">Laaste rugsteun: %1$s</string>
+    <string name="backup_needs_service">Begin eers Tsuyu. Rugsteun en herstel het die diens nodig wat loop.</string>
     <string name="backup_restore_settings">Die instellings van hierdie toestel word vervang.</string>
     <string name="backup_restore_turned_on">Word aangeskakel:</string>
     <string name="backup_restore_turned_off">Word afgeskakel:</string>

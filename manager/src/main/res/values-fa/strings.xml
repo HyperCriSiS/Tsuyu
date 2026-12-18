@@ -519,6 +519,9 @@
     <string name="backup_saved">پشتیبان ذخیره شد: %1$s</string>
     <string name="backup_failed">پشتیبان ذخیره نشد</string>
     <string name="backup_none">هیچ پشتیبان معتبری پیدا نشد</string>
+    <string name="backup_empty_folder">هیچ پشتیبانی در پوشه \"%1$s\" نیست. پوشهٔ حاوی پشتیبان‌هایتان را در پوشهٔ پشتیبان انتخاب کنید.</string>
+    <string name="backup_last">آخرین پشتیبان: %1$s</string>
+    <string name="backup_needs_service">ابتدا Tsuyu را اجرا کنید. پشتیبان‌گیری و بازیابی به سرویس در حال اجرا نیاز دارند.</string>
     <string name="backup_restore_settings">تنظیمات این دستگاه جایگزین می‌شود.</string>
     <string name="backup_restore_turned_on">روشن می‌شود:</string>
     <string name="backup_restore_turned_off">خاموش می‌شود:</string>

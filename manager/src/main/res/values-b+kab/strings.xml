@@ -519,6 +519,9 @@
     <string name="backup_saved">Aḥraz yettwasekles: %1$s</string>
     <string name="backup_failed">Ur yezmir ara ad yettwasekles uḥraz</string>
     <string name="backup_none">Ulac aḥraz ameɣtu i yettwafen</string>
+    <string name="backup_empty_folder">Ulac aḥraz deg ukaram \"%1$s\". Fren akaram yesɛan iḥrazen-ik deg Akaram n uḥraz.</string>
+    <string name="backup_last">Aḥraz aneggaru: %1$s</string>
+    <string name="backup_needs_service">Bdu Tsuyu zwaṛ. Aḥraz akked tririt ḥwaǧen ameẓlu yetteddun.</string>
     <string name="backup_restore_settings">Iɣewwaren n yibenk-a ad ttwabeddlen.</string>
     <string name="backup_restore_turned_on">Ad yettwarmed:</string>
     <string name="backup_restore_turned_off">Ad yettwasens:</string>

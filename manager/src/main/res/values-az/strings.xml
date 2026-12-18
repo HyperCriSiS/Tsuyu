@@ -519,6 +519,9 @@
     <string name="backup_saved">Ehtiyat nüsxə saxlanıldı: %1$s</string>
     <string name="backup_failed">Ehtiyat nüsxəni saxlamaq mümkün olmadı</string>
     <string name="backup_none">Etibarlı ehtiyat nüsxə tapılmadı</string>
+    <string name="backup_empty_folder">\"%1$s\" qovluğunda ehtiyat nüsxə yoxdur. Ehtiyat nüsxələrinizin olduğu qovluğu Ehtiyat nüsxə qovluğu bölməsində seçin.</string>
+    <string name="backup_last">Son ehtiyat nüsxə: %1$s</string>
+    <string name="backup_needs_service">Əvvəlcə Tsuyu işə salın. Ehtiyat nüsxə və bərpa işləyən xidmət tələb edir.</string>
     <string name="backup_restore_settings">Bu cihazın ayarları əvəz olunur.</string>
     <string name="backup_restore_turned_on">Aktiv ediləcək:</string>
     <string name="backup_restore_turned_off">Söndürüləcək:</string>

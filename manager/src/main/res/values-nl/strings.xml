@@ -519,6 +519,9 @@
     <string name="backup_saved">Back-up opgeslagen: %1$s</string>
     <string name="backup_failed">De back-up kon niet worden opgeslagen</string>
     <string name="backup_none">Geen geldige back-up gevonden</string>
+    <string name="backup_empty_folder">Geen back-up in de map \"%1$s\". Kies de map met je back-ups onder Back-upmap.</string>
+    <string name="backup_last">Laatste back-up: %1$s</string>
+    <string name="backup_needs_service">Start eerst Tsuyu. Back-up en herstel hebben de draaiende service nodig.</string>
     <string name="backup_restore_settings">De instellingen van dit apparaat worden vervangen.</string>
     <string name="backup_restore_turned_on">Wordt ingeschakeld:</string>
     <string name="backup_restore_turned_off">Wordt uitgeschakeld:</string>

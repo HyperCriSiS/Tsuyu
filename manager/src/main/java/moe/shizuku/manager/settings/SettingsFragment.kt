@@ -34,7 +34,6 @@ import androidx.preference.*
 import androidx.preference.Preference.SummaryProvider
 import androidx.recyclerview.widget.RecyclerView
 import moe.shizuku.manager.app.AppAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -131,15 +130,14 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
     private fun updateBackup() {
         findPreference<Preference>("backup_folder")!!.summary =
-            Backup.folder()?.takeIf { Backup.hasAccess(requireContext()) }?.lastPathSegment
-        findPreference<Preference>("backup_now")!!.summary = Backup.lastFile()
+            Backup.folder()?.takeIf { Backup.hasAccess(requireContext()) }?.lastPathSegment?.substringAfterLast(':')
+        findPreference<Preference>("backup_now")!!.summary = Backup.lastFile()?.let { getString(R.string.backup_last, Backup.label(it)) }
     }
 
     private fun backupNow() {
         val context = requireContext()
         if (!ShizukuStateMachine.isRunning()) {
-            val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
-            SnackbarHelper.show(context, requireView(), message)
+            SnackbarHelper.show(context, requireView(), getString(R.string.backup_needs_service))
             return
         }
         lifecycleScope.launch {
@@ -181,7 +179,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         batteryOptimizationListener = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             val accepted = SettingsHelper.isIgnoringBatteryOptimizations(requireContext())
-            batteryOptimizationContinuation?.resume(accepted)
+            // The wait may have ended already: a second answer crashed the app after "Allow".
+            batteryOptimizationContinuation?.takeIf { it.isActive }?.resume(accepted)
+            batteryOptimizationContinuation = null
         }
 
         startOnBootPreference.apply {
@@ -887,17 +887,19 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         lifecycleScope.launch {
             val result = suspendCancellableCoroutine<Boolean> { continuation ->
                 batteryOptimizationContinuation = continuation
+                // Set by "Fix": from then on the answer of the system dialog decides, not how the snackbar went away.
+                var fixing = false
                 SnackbarHelper.show(
                     context,
                     requireView(),
                     msg = context.getString(R.string.snackbar_battery_optimization_settings),
                     duration = 6000,
                     actionText = context.getString(R.string.snackbar_action_fix),
-                    action = { SettingsHelper.requestIgnoreBatteryOptimizations(context, batteryOptimizationListener) },
-                    onDismiss = { event ->
-                        if (event != Snackbar.Callback.DISMISS_EVENT_ACTION && continuation.isActive)
-                            continuation.resume(false)
-                    }
+                    action = {
+                        // Some devices have no such dialog: then the snackbar ends the wait as for a dismissal.
+                        fixing = runCatching { SettingsHelper.requestIgnoreBatteryOptimizations(context, batteryOptimizationListener) }.isSuccess
+                    },
+                    onDismiss = { if (!fixing && continuation.isActive) continuation.resume(false) }
                 )
             }
             onResult(result)

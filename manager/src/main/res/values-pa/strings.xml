@@ -519,6 +519,9 @@
     <string name="backup_saved">ਬੈਕਅੱਪ ਸੰਭਾਲਿਆ ਗਿਆ: %1$s</string>
     <string name="backup_failed">ਬੈਕਅੱਪ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
     <string name="backup_none">ਕੋਈ ਵੈਧ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="backup_empty_folder">ਫੋਲਡਰ \"%1$s\" ਵਿੱਚ ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ ਹੈ। ਆਪਣੇ ਬੈਕਅੱਪ ਵਾਲਾ ਫੋਲਡਰ ਬੈਕਅੱਪ ਫੋਲਡਰ ਹੇਠ ਚੁਣੋ।</string>
+    <string name="backup_last">ਆਖਰੀ ਬੈਕਅੱਪ: %1$s</string>
+    <string name="backup_needs_service">ਪਹਿਲਾਂ Tsuyu ਸ਼ੁਰੂ ਕਰੋ। ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ ਲਈ ਚੱਲਦੀ ਸੇਵਾ ਲੋੜੀਂਦੀ ਹੈ।</string>
     <string name="backup_restore_settings">ਇਸ ਡਿਵਾਈਸ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਬਦਲ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।</string>
     <string name="backup_restore_turned_on">ਚਾਲੂ ਹੋਵੇਗਾ:</string>
     <string name="backup_restore_turned_off">ਬੰਦ ਹੋਵੇਗਾ:</string>

@@ -521,6 +521,9 @@
     <string name="backup_saved">Varnostna kopija shranjena: %1$s</string>
     <string name="backup_failed">Varnostne kopije ni bilo mogoče shraniti</string>
     <string name="backup_none">Veljavne varnostne kopije ni bilo mogoče najti</string>
+    <string name="backup_empty_folder">V mapi \"%1$s\" ni varnostne kopije. Izberite mapo s svojimi varnostnimi kopijami v razdelku Mapa za varnostne kopije.</string>
+    <string name="backup_last">Zadnja varnostna kopija: %1$s</string>
+    <string name="backup_needs_service">Najprej zaženite Tsuyu. Varnostno kopiranje in obnovitev zahtevata delujočo storitev.</string>
     <string name="backup_restore_settings">Nastavitve te naprave bodo zamenjane.</string>
     <string name="backup_restore_turned_on">Vklopljeno bo:</string>
     <string name="backup_restore_turned_off">Izklopljeno bo:</string>

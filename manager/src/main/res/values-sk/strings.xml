@@ -521,6 +521,9 @@
     <string name="backup_saved">Záloha uložená: %1$s</string>
     <string name="backup_failed">Zálohu sa nepodarilo uložiť</string>
     <string name="backup_none">Nenašla sa žiadna platná záloha</string>
+    <string name="backup_empty_folder">V priečinku \"%1$s\" nie je žiadna záloha. Vyberte priečinok so zálohami v časti Priečinok so zálohami.</string>
+    <string name="backup_last">Posledná záloha: %1$s</string>
+    <string name="backup_needs_service">Najprv spustite Tsuyu. Zálohovanie a obnovenie potrebujú spustenú službu.</string>
     <string name="backup_restore_settings">Nastavenia tohto zariadenia sa nahradia.</string>
     <string name="backup_restore_turned_on">Zapne sa:</string>
     <string name="backup_restore_turned_off">Vypne sa:</string>

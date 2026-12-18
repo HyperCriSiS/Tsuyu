@@ -519,6 +519,9 @@
     <string name="backup_saved">Sicherung gespeichert: %1$s</string>
     <string name="backup_failed">Die Sicherung konnte nicht gespeichert werden</string>
     <string name="backup_none">Keine gültige Sicherung gefunden</string>
+    <string name="backup_empty_folder">Keine Sicherung im Ordner \"%1$s\". Wähle unter Sicherungsordner den Ordner mit deinen Sicherungen.</string>
+    <string name="backup_last">Letzte Sicherung: %1$s</string>
+    <string name="backup_needs_service">Starte zuerst Tsuyu. Sicherung und Wiederherstellung brauchen den laufenden Dienst.</string>
     <string name="backup_restore_settings">Die Einstellungen dieses Geräts werden ersetzt.</string>
     <string name="backup_restore_turned_on">Wird eingeschaltet:</string>
     <string name="backup_restore_turned_off">Wird ausgeschaltet:</string>

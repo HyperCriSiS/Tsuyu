@@ -519,6 +519,9 @@
     <string name="backup_saved">ব্যাকআপ সংরক্ষিত হয়েছে: %1$s</string>
     <string name="backup_failed">ব্যাকআপ সংরক্ষণ করা যায়নি</string>
     <string name="backup_none">কোনো বৈধ ব্যাকআপ পাওয়া যায়নি</string>
+    <string name="backup_empty_folder">\"%1$s\" ফোল্ডারে কোনো ব্যাকআপ নেই। আপনার ব্যাকআপ আছে এমন ফোল্ডারটি ব্যাকআপ ফোল্ডার-এ বেছে নিন।</string>
+    <string name="backup_last">সর্বশেষ ব্যাকআপ: %1$s</string>
+    <string name="backup_needs_service">প্রথমে Tsuyu চালু করুন। ব্যাকআপ ও পুনরুদ্ধারের জন্য সার্ভিস চালু থাকতে হবে।</string>
     <string name="backup_restore_settings">এই ডিভাইসের সেটিংস প্রতিস্থাপিত হবে।</string>
     <string name="backup_restore_turned_on">চালু হবে:</string>
     <string name="backup_restore_turned_off">বন্ধ হবে:</string>

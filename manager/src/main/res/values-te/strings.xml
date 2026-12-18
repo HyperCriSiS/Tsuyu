@@ -519,6 +519,9 @@
     <string name="backup_saved">బ్యాకప్ సేవ్ అయింది: %1$s</string>
     <string name="backup_failed">బ్యాకప్‌ను సేవ్ చేయడం సాధ్యపడలేదు</string>
     <string name="backup_none">చెల్లుబాటు అయ్యే బ్యాకప్ కనుగొనబడలేదు</string>
+    <string name="backup_empty_folder">\"%1$s\" ఫోల్డర్లో బ్యాకప్ లేదు. మీ బ్యాకప్‌లు ఉన్న ఫోల్డర్‌ను బ్యాకప్ ఫోల్డర్ కింద ఎంచుకోండి.</string>
+    <string name="backup_last">చివరి బ్యాకప్: %1$s</string>
+    <string name="backup_needs_service">ముందుగా Tsuyu ప్రారంభించండి. బ్యాకప్ మరియు పునరుద్ధరణకు నడుస్తున్న సేవ అవసరం.</string>
     <string name="backup_restore_settings">ఈ పరికరం సెట్టింగ్‌లు భర్తీ చేయబడతాయి.</string>
     <string name="backup_restore_turned_on">ఆన్ అవుతుంది:</string>
     <string name="backup_restore_turned_off">ఆఫ్ అవుతుంది:</string>

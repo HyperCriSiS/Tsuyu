@@ -520,6 +520,9 @@
     <string name="backup_saved">Sauvegarde enregistrée : %1$s</string>
     <string name="backup_failed">La sauvegarde n\'a pas pu être enregistrée</string>
     <string name="backup_none">Aucune sauvegarde valide trouvée</string>
+    <string name="backup_empty_folder">Aucune sauvegarde dans le dossier \"%1$s\". Choisissez le dossier de vos sauvegardes dans Dossier de sauvegarde.</string>
+    <string name="backup_last">Dernière sauvegarde : %1$s</string>
+    <string name="backup_needs_service">Démarrez d\'abord Tsuyu. La sauvegarde et la restauration nécessitent le service en cours d\'exécution.</string>
     <string name="backup_restore_settings">Les paramètres de cet appareil sont remplacés.</string>
     <string name="backup_restore_turned_on">Sera activé :</string>
     <string name="backup_restore_turned_off">Sera désactivé :</string>

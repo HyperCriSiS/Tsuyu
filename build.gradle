@@ -27,9 +27,13 @@ subprojects { subproject ->
 }
 
 def gitCommitCount = Integer.parseInt("git rev-list --count HEAD".execute([], project.rootDir).text.trim())
-def baseVersionName = "14.2.0"
+def baseVersionName = "14.2.1"
 def isBeta = project.hasProperty("beta")
+// Derived from the version, not from the commit count alone: squash merges make master count fewer
+// commits than the beta branch, and Android refuses an update whose code is lower than the installed one.
+// Every version sits above all earlier ones, and its stable build above its betas.
+def versionParts = baseVersionName.tokenize('.').collect { it as int }
 ext {
-    versionCode = gitCommitCount
+    versionCode = ((versionParts[0] * 100 + versionParts[1]) * 100 + versionParts[2]) * 10000 + (isBeta ? 0 : 5000) + gitCommitCount % 5000
     versionName = "${baseVersionName}${if (isBeta) "-beta" else ""}-tsuyu"
 }

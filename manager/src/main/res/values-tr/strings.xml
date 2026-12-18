@@ -519,6 +519,9 @@
     <string name="backup_saved">Yedek kaydedildi: %1$s</string>
     <string name="backup_failed">Yedek kaydedilemedi</string>
     <string name="backup_none">Geçerli bir yedek bulunamadı</string>
+    <string name="backup_empty_folder">\"%1$s\" klasöründe yedek yok. Yedeklerinizin bulunduğu klasörü Yedekleme klasörü bölümünden seçin.</string>
+    <string name="backup_last">Son yedek: %1$s</string>
+    <string name="backup_needs_service">Önce Tsuyu uygulamasını başlatın. Yedekleme ve geri yükleme, çalışan hizmeti gerektirir.</string>
     <string name="backup_restore_settings">Bu cihazın ayarları değiştirilecek.</string>
     <string name="backup_restore_turned_on">Açılacak:</string>
     <string name="backup_restore_turned_off">Kapatılacak:</string>

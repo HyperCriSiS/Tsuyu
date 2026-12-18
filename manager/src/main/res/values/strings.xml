@@ -585,6 +585,9 @@
     <string name="backup_saved">Backup saved: %1$s</string>
     <string name="backup_failed">The backup could not be saved</string>
     <string name="backup_none">No valid backup found</string>
+    <string name="backup_empty_folder">No backup in the folder \"%1$s\". Choose the folder with your backups under Backup folder.</string>
+    <string name="backup_last">Last backup: %1$s</string>
+    <string name="backup_needs_service">Start Tsuyu first. Backup and restore need the running service.</string>
     <string name="backup_restore_settings">The settings of this device are replaced.</string>
     <string name="backup_restore_turned_on">Will be turned on:</string>
     <string name="backup_restore_turned_off">Will be turned off:</string>

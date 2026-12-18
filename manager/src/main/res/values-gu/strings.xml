@@ -519,6 +519,9 @@
     <string name="backup_saved">બૅકઅપ સાચવ્યું: %1$s</string>
     <string name="backup_failed">બૅકઅપ સાચવી શકાયું નથી</string>
     <string name="backup_none">કોઈ માન્ય બૅકઅપ મળ્યું નથી</string>
+    <string name="backup_empty_folder">ફોલ્ડર \"%1$s\" માં કોઈ બૅકઅપ નથી. તમારા બૅકઅપ ધરાવતો ફોલ્ડર બૅકઅપ ફોલ્ડર માં પસંદ કરો.</string>
+    <string name="backup_last">છેલ્લું બૅકઅપ: %1$s</string>
+    <string name="backup_needs_service">પહેલા Tsuyu શરૂ કરો. બૅકઅપ અને રિસ્ટોર માટે ચાલતી સેવા જરૂરી છે.</string>
     <string name="backup_restore_settings">આ ડિવાઇસના સેટિંગ બદલાઈ જશે.</string>
     <string name="backup_restore_turned_on">ચાલુ થશે:</string>
     <string name="backup_restore_turned_off">બંધ થશે:</string>

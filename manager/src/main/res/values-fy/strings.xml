@@ -519,6 +519,9 @@
     <string name="backup_saved">Reservekopy bewarre: %1$s</string>
     <string name="backup_failed">De reservekopy koe net bewarre wurde</string>
     <string name="backup_none">Gjin jildige reservekopy fûn</string>
+    <string name="backup_empty_folder">Gjin reservekopy yn de map \"%1$s\". Kies de map mei jo reservekopyen ûnder Reservekopymap.</string>
+    <string name="backup_last">Lêste reservekopy: %1$s</string>
+    <string name="backup_needs_service">Start Tsuyu earst. Reservekopy en weromsette hawwe de draaiende tsjinst nedich.</string>
     <string name="backup_restore_settings">De ynstellingen fan dit apparaat wurde ferfongen.</string>
     <string name="backup_restore_turned_on">Wurdt ynskeakele:</string>
     <string name="backup_restore_turned_off">Wurdt útskeakele:</string>
