@@ -475,7 +475,9 @@
     <string name="scopes_title">دسترسی مجاز</string>
     <string name="scopes_note">برنامه‌ای که اجازهٔ استفاده از فرمان‌های پوسته یا سرویس‌های کاربر را دارد، می‌تواند هر کار دیگری را هم انجام دهد.</string>
     <string name="scope_binder">سرویس‌های سیستم</string>
-    <string name="scope_packages">منجمد کردن، تعلیق و توقف برنامه‌ها</string>
+    <string name="scope_packages">منجمد کردن، پنهان کردن، تعلیق و توقف برنامه‌ها یا بخش‌های آن‌ها</string>
+    <string name="scope_install">نصب و حذف نصب برنامه‌ها</string>
+    <string name="scope_app_data">پاک کردن داده‌ها و حافظه نهان برنامه‌ها</string>
     <string name="scope_app_ops">تغییر عملیات برنامه‌ها</string>
     <string name="scope_permissions">دادن و لغو مجوزها</string>
     <string name="scope_settings">تغییر تنظیمات</string>

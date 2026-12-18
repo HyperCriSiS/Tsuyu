@@ -475,7 +475,9 @@
     <string name="scopes_title">İcazə verilən giriş</string>
     <string name="scopes_note">Shell əmrlərindən və ya istifadəçi xidmətlərindən istifadə edə bilən tətbiq qalan hər şeyi də edə bilər.</string>
     <string name="scope_binder">Sistem xidmətləri</string>
-    <string name="scope_packages">Tətbiqləri dondur, dayandır və bağla</string>
+    <string name="scope_packages">Tətbiqləri və ya hissələrini dondur, gizlət, dayandır və bağla</string>
+    <string name="scope_install">Tətbiqləri quraşdır və sil</string>
+    <string name="scope_app_data">Tətbiq datasını və keşi təmizlə</string>
     <string name="scope_app_ops">Tətbiq əməliyyatlarını dəyiş</string>
     <string name="scope_permissions">İcazələri ver və geri al</string>
     <string name="scope_settings">Ayarları dəyiş</string>

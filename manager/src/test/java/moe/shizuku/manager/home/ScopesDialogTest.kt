@@ -44,9 +44,9 @@ class ScopesDialogTest {
 
     @Test
     fun scopeCountOnlyCountsKnownScopes() {
-        assertEquals(0 to 9, scopeCount(0))
-        assertEquals(9 to 9, scopeCount(-1))
-        assertEquals(2 to 9, scopeCount(TsuyuConstants.SCOPE_SHELL or TsuyuConstants.SCOPE_SETTINGS))
+        assertEquals(0 to 11, scopeCount(0))
+        assertEquals(11 to 11, scopeCount(-1))
+        assertEquals(2 to 11, scopeCount(TsuyuConstants.SCOPE_SHELL or TsuyuConstants.SCOPE_SETTINGS))
     }
 
     @Test

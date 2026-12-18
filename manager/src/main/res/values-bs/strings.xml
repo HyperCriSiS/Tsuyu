@@ -476,7 +476,9 @@
     <string name="scopes_title">Dozvoljeni pristup</string>
     <string name="scopes_note">Aplikacija koja smije koristiti shell naredbe ili korisničke usluge može raditi i sve ostalo.</string>
     <string name="scope_binder">Sistemske usluge</string>
-    <string name="scope_packages">Zamrzavanje, obustavljanje i zaustavljanje aplikacija</string>
+    <string name="scope_packages">Zamrzavanje, skrivanje, obustavljanje i zaustavljanje aplikacija ili njihovih dijelova</string>
+    <string name="scope_install">Instaliranje i deinstaliranje aplikacija</string>
+    <string name="scope_app_data">Brisanje podataka i keša aplikacija</string>
     <string name="scope_app_ops">Promjena operacija aplikacija</string>
     <string name="scope_permissions">Davanje i opoziv dozvola</string>
     <string name="scope_settings">Promjena postavki</string>

@@ -474,7 +474,9 @@
     <string name="scopes_title">การเข้าถึงที่อนุญาต</string>
     <string name="scopes_note">แอปที่ใช้คำสั่งเชลล์หรือบริการผู้ใช้ได้ จะทำอย่างอื่นทั้งหมดได้ด้วย</string>
     <string name="scope_binder">บริการระบบ</string>
-    <string name="scope_packages">แช่แข็ง ระงับ และหยุดแอป</string>
+    <string name="scope_packages">แช่แข็ง ซ่อน ระงับ และหยุดแอปหรือส่วนประกอบของแอป</string>
+    <string name="scope_install">ติดตั้งและถอนการติดตั้งแอป</string>
+    <string name="scope_app_data">ล้างข้อมูลและแคชของแอป</string>
     <string name="scope_app_ops">เปลี่ยนการทำงานของแอป</string>
     <string name="scope_permissions">ให้และเพิกถอนสิทธิ์</string>
     <string name="scope_settings">เปลี่ยนการตั้งค่า</string>

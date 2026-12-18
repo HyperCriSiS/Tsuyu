@@ -44,6 +44,10 @@ public class CallerChecksTest {
         assertTrue(methods.length > 10);
         for (int i = 1; i < methods.length; i++) {
             String body = methods[i].substring(methods[i].indexOf('{') + 1).trim();
+            // installPackage closes the files it got also when the caller is refused.
+            if (body.startsWith("try {")) {
+                body = body.substring("try {".length()).trim();
+            }
             // addEventListener picks the scope by the stream first.
             assertTrue(body, body.startsWith("service.enforceTsuyu(") || body.startsWith("if (stream == "));
         }
@@ -91,7 +95,8 @@ public class CallerChecksTest {
         for (int i = 1; i < methods.length; i++) {
             String signature = methods[i].substring(0, methods[i].indexOf('{'));
             if (signature.contains("int userId")) {
-                String check = methods[i].substring(methods[i].indexOf('{') + 1).trim().split(";")[0];
+                String check = methods[i].substring(methods[i].indexOf('{') + 1).trim();
+                check = (check.startsWith("try {") ? check.substring("try {".length()).trim() : check).split(";")[0];
                 assertTrue(check, check.startsWith("service.enforceTsuyu(") && check.endsWith(", userId)"));
                 checked++;
             }

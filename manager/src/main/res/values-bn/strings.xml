@@ -475,7 +475,9 @@
     <string name="scopes_title">অনুমোদিত অ্যাক্সেস</string>
     <string name="scopes_note">যে অ্যাপ শেল কমান্ড বা ইউজার সার্ভিস ব্যবহার করতে পারে, সেটি বাকি সবকিছুও করতে পারে।</string>
     <string name="scope_binder">সিস্টেম পরিষেবা</string>
-    <string name="scope_packages">অ্যাপ ফ্রিজ, স্থগিত ও বন্ধ করা</string>
+    <string name="scope_packages">অ্যাপ বা তার অংশ ফ্রিজ, লুকানো, স্থগিত ও বন্ধ করা</string>
+    <string name="scope_install">অ্যাপ ইনস্টল ও আনইনস্টল করা</string>
+    <string name="scope_app_data">অ্যাপের ডেটা ও ক্যাশ মুছে ফেলা</string>
     <string name="scope_app_ops">অ্যাপ অপারেশন পরিবর্তন করা</string>
     <string name="scope_permissions">অনুমতি দেওয়া ও প্রত্যাহার করা</string>
     <string name="scope_settings">সেটিংস পরিবর্তন করা</string>

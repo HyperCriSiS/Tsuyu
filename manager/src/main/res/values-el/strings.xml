@@ -475,7 +475,9 @@
     <string name="scopes_title">Επιτρεπόμενη πρόσβαση</string>
     <string name="scopes_note">Μια εφαρμογή που μπορεί να χρησιμοποιεί εντολές κελύφους ή υπηρεσίες χρήστη μπορεί να κάνει και όλα τα υπόλοιπα.</string>
     <string name="scope_binder">Υπηρεσίες συστήματος</string>
-    <string name="scope_packages">Πάγωμα, αναστολή και διακοπή εφαρμογών</string>
+    <string name="scope_packages">Πάγωμα, απόκρυψη, αναστολή και διακοπή εφαρμογών ή των τμημάτων τους</string>
+    <string name="scope_install">Εγκατάσταση και απεγκατάσταση εφαρμογών</string>
+    <string name="scope_app_data">Διαγραφή δεδομένων και προσωρινής μνήμης εφαρμογών</string>
     <string name="scope_app_ops">Αλλαγή λειτουργιών εφαρμογών</string>
     <string name="scope_permissions">Χορήγηση και ανάκληση αδειών</string>
     <string name="scope_settings">Αλλαγή ρυθμίσεων</string>

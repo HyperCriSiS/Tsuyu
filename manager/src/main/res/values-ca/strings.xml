@@ -475,7 +475,9 @@
     <string name="scopes_title">Accés permès</string>
     <string name="scopes_note">Una aplicació que pot utilitzar ordres de shell o serveis d\'usuari també pot fer tota la resta.</string>
     <string name="scope_binder">Serveis del sistema</string>
-    <string name="scope_packages">Congelar, suspendre i aturar aplicacions</string>
+    <string name="scope_packages">Congelar, amagar, suspendre i aturar aplicacions o les seves parts</string>
+    <string name="scope_install">Instal·lar i desinstal·lar aplicacions</string>
+    <string name="scope_app_data">Esborrar les dades i la memòria cau de les aplicacions</string>
     <string name="scope_app_ops">Canviar operacions d\'aplicacions</string>
     <string name="scope_permissions">Concedir i revocar permisos</string>
     <string name="scope_settings">Canviar la configuració</string>

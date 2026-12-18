@@ -474,7 +474,9 @@
     <string name="scopes_title">Akses yang dibenarkan</string>
     <string name="scopes_note">Apl yang boleh menggunakan perintah shell atau perkhidmatan pengguna juga boleh melakukan semua perkara lain.</string>
     <string name="scope_binder">Perkhidmatan sistem</string>
-    <string name="scope_packages">Bekukan, gantung dan hentikan apl</string>
+    <string name="scope_packages">Bekukan, sembunyi, gantung dan hentikan apl atau bahagiannya</string>
+    <string name="scope_install">Pasang dan nyahpasang apl</string>
+    <string name="scope_app_data">Kosongkan data dan cache apl</string>
     <string name="scope_app_ops">Tukar operasi apl</string>
     <string name="scope_permissions">Beri dan batalkan kebenaran</string>
     <string name="scope_settings">Tukar tetapan</string>

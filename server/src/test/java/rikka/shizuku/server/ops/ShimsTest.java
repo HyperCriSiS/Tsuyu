@@ -126,4 +126,33 @@ public class ShimsTest {
         // PROTECTION_INTERNAL
         assertFalse(PackageShim.isRuntime(4));
     }
+
+    interface InstallExisting7 {
+        int installExistingPackageAsUser(String packageName, int userId);
+    }
+
+    interface InstallExisting8 {
+        int installExistingPackageAsUser(String packageName, int userId, int installFlags, int installReason);
+    }
+
+    interface InstallExisting10 {
+        int installExistingPackageAsUser(String packageName, int userId, int installFlags, int installReason,
+                java.util.List<String> whitelistedRestrictedPermissions);
+    }
+
+    @Test
+    public void installExistingMatchesEveryAndroidVersionWithItsArguments() {
+        String[] signatures = PackageShim.INSTALL_EXISTING_SIGNATURES;
+        int v10 = HiddenMethod.select(InstallExisting10.class, "installExistingPackageAsUser", signatures);
+        int v8 = HiddenMethod.select(InstallExisting8.class, "installExistingPackageAsUser", signatures);
+        int v7 = HiddenMethod.select(InstallExisting7.class, "installExistingPackageAsUser", signatures);
+        assertEquals(0, v10);
+        assertEquals(1, v8);
+        assertEquals(2, v7);
+        assertEquals(5, PackageShim.installExistingArgs(v10, "a.b", 10).length);
+        assertEquals(4, PackageShim.installExistingArgs(v8, "a.b", 10).length);
+        assertEquals(2, PackageShim.installExistingArgs(v7, "a.b", 10).length);
+        // The user always follows the package.
+        assertEquals(10, PackageShim.installExistingArgs(v10, "a.b", 10)[1]);
+    }
 }

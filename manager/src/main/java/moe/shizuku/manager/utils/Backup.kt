@@ -160,7 +160,7 @@ object Backup {
         return Grant(
             json["package"].text()?.takeIf(PACKAGE::matches) ?: return null,
             json["user"].number()?.intOrNull?.takeIf { it >= 0 } ?: return null,
-            json["scopes"].number()?.intOrNull?.takeIf { it in 0..Scopes.ALL } ?: return null,
+            json["scopes"].number()?.intOrNull?.takeIf { it in 0..Scopes.ALL }?.let(Scopes::fromBackup) ?: return null,
             json["services"].texts(MAX_SERVICES)?.takeIf { list -> list.none { it.isBlank() } } ?: return null,
             json["signers"].texts(MAX_SERVICES)?.takeIf { list -> list.isNotEmpty() && list.all(DIGEST::matches) } ?: return null,
         )

@@ -474,7 +474,9 @@
     <string name="scopes_title">允许的访问</string>
     <string name="scopes_note">可以使用 Shell 命令或用户服务的应用也能做其他所有事情。</string>
     <string name="scope_binder">系统服务</string>
-    <string name="scope_packages">冻结、暂停和停止应用</string>
+    <string name="scope_packages">冻结、隐藏、暂停和停止应用或其组件</string>
+    <string name="scope_install">安装和卸载应用</string>
+    <string name="scope_app_data">清除应用数据和缓存</string>
     <string name="scope_app_ops">更改应用操作</string>
     <string name="scope_permissions">授予和撤销权限</string>
     <string name="scope_settings">更改设置</string>

@@ -475,7 +475,9 @@
     <string name="scopes_title">Engedélyezett hozzáférés</string>
     <string name="scopes_note">Az az alkalmazás, amely shell-parancsokat vagy felhasználói szolgáltatásokat használhat, minden mást is megtehet.</string>
     <string name="scope_binder">Rendszerszolgáltatások</string>
-    <string name="scope_packages">Alkalmazások fagyasztása, felfüggesztése és leállítása</string>
+    <string name="scope_packages">Alkalmazások vagy részeik fagyasztása, elrejtése, felfüggesztése és leállítása</string>
+    <string name="scope_install">Alkalmazások telepítése és eltávolítása</string>
+    <string name="scope_app_data">Alkalmazásadatok és gyorsítótár törlése</string>
     <string name="scope_app_ops">Alkalmazásműveletek módosítása</string>
     <string name="scope_permissions">Engedélyek megadása és visszavonása</string>
     <string name="scope_settings">Beállítások módosítása</string>

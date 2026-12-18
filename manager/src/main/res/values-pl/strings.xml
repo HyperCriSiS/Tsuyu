@@ -477,7 +477,9 @@
     <string name="scopes_title">Dozwolony dostęp</string>
     <string name="scopes_note">Aplikacja, która może używać poleceń powłoki lub usług użytkownika, może też robić wszystko inne.</string>
     <string name="scope_binder">Usługi systemowe</string>
-    <string name="scope_packages">Zamrażanie, zawieszanie i zatrzymywanie aplikacji</string>
+    <string name="scope_packages">Zamrażanie, ukrywanie, zawieszanie i zatrzymywanie aplikacji lub ich części</string>
+    <string name="scope_install">Instalowanie i odinstalowywanie aplikacji</string>
+    <string name="scope_app_data">Czyszczenie danych i pamięci podręcznej aplikacji</string>
     <string name="scope_app_ops">Zmiana operacji aplikacji</string>
     <string name="scope_permissions">Przyznawanie i cofanie uprawnień</string>
     <string name="scope_settings">Zmiana ustawień</string>

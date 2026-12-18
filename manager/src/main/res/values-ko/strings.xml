@@ -474,7 +474,9 @@
     <string name="scopes_title">허용된 액세스</string>
     <string name="scopes_note">셸 명령이나 사용자 서비스를 쓸 수 있는 앱은 나머지도 모두 할 수 있어요.</string>
     <string name="scope_binder">시스템 서비스</string>
-    <string name="scope_packages">앱 동결, 일시 중지, 중지</string>
+    <string name="scope_packages">앱 또는 앱 구성요소 동결, 숨김, 일시 중지, 중지</string>
+    <string name="scope_install">앱 설치 및 삭제</string>
+    <string name="scope_app_data">앱 데이터 및 캐시 삭제</string>
     <string name="scope_app_ops">앱 작업 변경</string>
     <string name="scope_permissions">권한 부여 및 취소</string>
     <string name="scope_settings">설정 변경</string>

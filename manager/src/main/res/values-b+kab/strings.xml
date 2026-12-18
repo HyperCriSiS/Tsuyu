@@ -475,7 +475,9 @@
     <string name="scopes_title">Anekcum yettusirgen</string>
     <string name="scopes_note">Asnas i izemren ad iseqdec tiludna n shell neɣ imeẓla n useqdac yezmer ad yexdem ula d ayen nniḍen akk.</string>
     <string name="scope_binder">Imeẓla n unagraw</string>
-    <string name="scope_packages">Sgugem, seḥbes ticki, tḥebseḍ isnasen</string>
+    <string name="scope_packages">Sgugem, ffer, seḥbes ticki, tḥebseḍ isnasen neɣ iḥricen-nsen</string>
+    <string name="scope_install">Sebded u kkes isnasen</string>
+    <string name="scope_app_data">Sfeḍ isefka d tuffirt n yisnasen</string>
     <string name="scope_app_ops">Beddel timhalin n yisnasen</string>
     <string name="scope_permissions">Efk, tekkseḍ tisirag</string>
     <string name="scope_settings">Beddel iɣewwaren</string>

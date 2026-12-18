@@ -478,7 +478,9 @@
     <string name="scopes_title">Rochtain cheadaithe</string>
     <string name="scopes_note">Is féidir le haip a bhfuil cead aici orduithe blaoisce nó seirbhísí úsáideora a úsáid gach rud eile a dhéanamh freisin.</string>
     <string name="scope_binder">Seirbhísí córais</string>
-    <string name="scope_packages">Aipeanna a reo, a chur ar fionraí agus a stopadh</string>
+    <string name="scope_packages">Aipeanna nó codanna díobh a reo, a cheilt, a chur ar fionraí agus a stopadh</string>
+    <string name="scope_install">Aipeanna a shuiteáil agus a dhíshuiteáil</string>
+    <string name="scope_app_data">Sonraí agus taisce aipeanna a ghlanadh</string>
     <string name="scope_app_ops">Oibríochtaí aipeanna a athrú</string>
     <string name="scope_permissions">Ceadanna a dheonú agus a chúlghairm</string>
     <string name="scope_settings">Socruithe a athrú</string>

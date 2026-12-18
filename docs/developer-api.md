@@ -20,7 +20,9 @@ The extension lives in the same API library as `Shizuku`:
 | Call | Scope |
 |---|---|
 | `capabilities`, `startInfo` | none |
-| `setAppEnabled`, `setPackagesSuspended`, `forceStop` | `SCOPE_PACKAGES` |
+| `setAppEnabled`, `setPackagesSuspended`, `forceStop`, `setAppHidden`, `setComponentEnabled` | `SCOPE_PACKAGES` |
+| `installPackage`, `uninstallPackage`, `installExistingPackage` | `SCOPE_INSTALL` (API 2) |
+| `clearAppData`, `clearAppCache` | `SCOPE_APP_DATA` (API 2) |
 | `setAppOpMode` | `SCOPE_APP_OPS` |
 | `grantRuntimePermission`, `revokeRuntimePermission` | `SCOPE_PERMISSIONS` |
 | `putSetting` | `SCOPE_SETTINGS` |
@@ -28,7 +30,9 @@ The extension lives in the same API library as `Shizuku`:
 | `addEventListener(EVENT_APP_OPS, ...)` | `SCOPE_EVENT_APP_OPS` |
 
 A call outside of the scopes left to your app throws a `SecurityException`. The scopes your app holds
-are in the capabilities under `CAPABILITY_SCOPES`.
+are in the capabilities under `CAPABILITY_SCOPES`. An app the user limited before API 2 gets the scopes of
+API 2 only once the user allows them. `SCOPE_PACKAGES` also covers `setAppHidden` and
+`setComponentEnabled` since API 2.
 
 ## Detecting Tsuyu
 
@@ -60,8 +64,13 @@ Each operation returns a `RESULT_` value:
 | `RESULT_FAILED` | The system refused or failed. |
 | `RESULT_PARTIAL` | The system did it for some of the packages only. |
 
-Pass `FLAG_DRY_RUN` to check everything, including device support, without changing anything. No
-operation works on Tsuyu itself. `userId` is the Android user, `0` for the main user.
+Pass `FLAG_DRY_RUN` to check everything, including device support, without changing anything. A dry
+run of `installPackage` does not look into the APK files. No operation works on Tsuyu itself. `userId`
+is the Android user, `0` for the main user.
+
+Which operations work depends on how Tsuyu was started. On Android 16 with adb, `setAppHidden`,
+`setComponentEnabled` and `clearAppCache` are not allowed to the shell and answer `RESULT_UNSUPPORTED`;
+with root all of them work. `CAPABILITY_OPS` always tells the truth for the running server.
 
 ### Enable or disable an app
 
@@ -82,6 +91,58 @@ int result = Tsuyu.setPackagesSuspended(new String[] {"com.example.app"}, true, 
 ```java
 int result = Tsuyu.forceStop("com.example.app", 0, 0);
 ```
+
+### Hide an app
+
+```java
+int result = Tsuyu.setAppHidden("com.example.app", true, 0, 0);
+```
+
+This works like `pm hide` and `pm unhide`. A hidden app looks uninstalled but keeps its data.
+
+### Switch a part of an app
+
+```java
+int result = Tsuyu.setComponentEnabled("com.example.app", "com.example.app.SyncService",
+        PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 0, 0);
+```
+
+The class can be an activity, service, receiver or provider of the app. `COMPONENT_ENABLED_STATE_DEFAULT`
+gives the part back the state from the app's manifest.
+
+### Clear data or cache
+
+```java
+int result = Tsuyu.clearAppData("com.example.app", 0, 0);
+int cache = Tsuyu.clearAppCache("com.example.app", 0, 0);
+```
+
+`clearAppData` works like `pm clear` and also stops the app. Both wait until the system is done.
+
+### Install, uninstall and bring back apps
+
+```java
+ParcelFileDescriptor[] apks = {
+        ParcelFileDescriptor.open(baseApk, ParcelFileDescriptor.MODE_READ_ONLY),
+        ParcelFileDescriptor.open(splitApk, ParcelFileDescriptor.MODE_READ_ONLY),
+};
+int result = Tsuyu.installPackage("com.example.app", apks, 0, 0);
+```
+
+- `installPackage` installs a new app or updates one: the base APK and its splits, at most 64 files.
+  The system refuses files of another package than the one you name (`RESULT_INVALID`), and an update
+  needs the same signature and no lower version. Your app becomes the installer of record.
+- `uninstallPackage` removes the app for the user, as `pm uninstall --user` does. `FLAG_KEEP_DATA`
+  keeps its data. An app that came with the device stays on it.
+- `installExistingPackage` brings such an app back for the user, as `pm install-existing` does.
+
+These calls wait until the system is done, up to five minutes, so do not make them on the main thread.
+After five minutes they answer `RESULT_FAILED`, although the system may still finish later.
+
+- Only regular files are accepted, together at most 8 GiB. A pipe or socket answers `RESULT_INVALID`.
+- Tsuyu installs one app at a time. A second install while one runs answers `RESULT_FAILED`; try again
+  later.
+- A hidden app counts as not installed for `uninstallPackage`: show it again first.
 
 ### Set an app op
 
@@ -156,6 +217,9 @@ if (info != null) {
     long idleTimeoutMs = info.getLong(TsuyuConstants.START_IDLE_TIMEOUT);
 }
 ```
+
+The helpers marked API 2 answer `RESULT_UNSUPPORTED` on a Tsuyu server of API 1, so an app can call
+them on any server.
 
 A server started through adb (`START_MODE_ADB`) ends when the device restarts and can end when
 debugging is turned off or adb restarts. With wireless debugging that also happens when the Wi-Fi

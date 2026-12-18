@@ -475,7 +475,9 @@
     <string name="scopes_title">Tastiene tagong</string>
     <string name="scopes_note">In app dy\'t shell-opdrachten of brûkerstsjinsten brûke mei, kin ek al it oare.</string>
     <string name="scope_binder">Systeemtsjinsten</string>
-    <string name="scope_packages">Apps befrieze, opskoarte en stopje</string>
+    <string name="scope_packages">Apps of dielen dêrfan befrieze, ferstopje, opskoarte en stopje</string>
+    <string name="scope_install">Apps ynstallearje en deïnstallearje</string>
+    <string name="scope_app_data">App-gegevens en cache wiskje</string>
     <string name="scope_app_ops">App-bewurkingen wizigje</string>
     <string name="scope_permissions">Tastimmingen jaan en ynlûke</string>
     <string name="scope_settings">Ynstellingen wizigje</string>

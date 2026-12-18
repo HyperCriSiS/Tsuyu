@@ -1,0 +1,29 @@
+// Two small apps that check the Tsuyu API on a device: "checker" calls every operation, "target" is
+// what it installs, hides, clears and removes. Not part of a release. See docs/developer-api.md.
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace = "moe.shizuku.apicheck"
+    defaultConfig {
+        applicationId = "moe.shizuku.apicheck"
+        versionCode = 1
+        versionName = "1"
+    }
+    flavorDimensions += "role"
+    productFlavors {
+        checker {
+            dimension = "role"
+        }
+        target {
+            dimension = "role"
+            applicationIdSuffix = ".target"
+        }
+    }
+}
+
+dependencies {
+    checkerImplementation project(":api")
+    checkerImplementation project(":provider")
+}

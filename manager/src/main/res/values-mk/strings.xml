@@ -475,7 +475,9 @@
     <string name="scopes_title">Дозволен пристап</string>
     <string name="scopes_note">Апликација што смее да користи наредби на школката или кориснички услуги може да прави и сè друго.</string>
     <string name="scope_binder">Системски услуги</string>
-    <string name="scope_packages">Замрзнување, суспендирање и запирање апликации</string>
+    <string name="scope_packages">Замрзнување, криење, суспендирање и запирање апликации или нивни делови</string>
+    <string name="scope_install">Инсталирање и деинсталирање апликации</string>
+    <string name="scope_app_data">Бришење податоци и кеш на апликации</string>
     <string name="scope_app_ops">Менување операции на апликации</string>
     <string name="scope_permissions">Давање и одземање дозволи</string>
     <string name="scope_settings">Менување поставки</string>

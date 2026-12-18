@@ -474,7 +474,9 @@
     <string name="scopes_title">許可するアクセス</string>
     <string name="scopes_note">シェルコマンドまたはユーザーサービスを使えるアプリは、ほかのすべても実行できます。</string>
     <string name="scope_binder">システムサービス</string>
-    <string name="scope_packages">アプリの凍結、一時停止、停止</string>
+    <string name="scope_packages">アプリやその一部の凍結、非表示、一時停止、停止</string>
+    <string name="scope_install">アプリのインストールとアンインストール</string>
+    <string name="scope_app_data">アプリのデータとキャッシュの消去</string>
     <string name="scope_app_ops">アプリ操作の変更</string>
     <string name="scope_permissions">権限の付与と取り消し</string>
     <string name="scope_settings">設定の変更</string>

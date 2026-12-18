@@ -475,7 +475,9 @@
     <string name="scopes_title">Erlaubter Zugriff</string>
     <string name="scopes_note">Eine App, die Shell-Befehle oder Benutzerdienste nutzen darf, kann auch alles andere.</string>
     <string name="scope_binder">Systemdienste</string>
-    <string name="scope_packages">Apps einfrieren, pausieren und stoppen</string>
+    <string name="scope_packages">Apps oder Teile davon einfrieren, verstecken, pausieren und stoppen</string>
+    <string name="scope_install">Apps installieren und deinstallieren</string>
+    <string name="scope_app_data">App-Daten und Cache löschen</string>
     <string name="scope_app_ops">App-Vorgänge ändern</string>
     <string name="scope_permissions">Berechtigungen erteilen und entziehen</string>
     <string name="scope_settings">Einstellungen ändern</string>

@@ -475,7 +475,9 @@
     <string name="scopes_title">Зөвшөөрөгдсөн хандалт</string>
     <string name="scopes_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээ ашиглаж чадах апп бусад бүх зүйлийг ч хийж чадна.</string>
     <string name="scope_binder">Системийн үйлчилгээ</string>
-    <string name="scope_packages">Апп хөлдөөх, түр зогсоох, зогсоох</string>
+    <string name="scope_packages">Апп эсвэл түүний хэсгийг хөлдөөх, нуух, түр зогсоох, зогсоох</string>
+    <string name="scope_install">Апп суулгах ба устгах</string>
+    <string name="scope_app_data">Аппын өгөгдөл болон кэшийг арилгах</string>
     <string name="scope_app_ops">Аппын үйлдлийг өөрчлөх</string>
     <string name="scope_permissions">Зөвшөөрөл олгох, цуцлах</string>
     <string name="scope_settings">Тохиргоог өөрчлөх</string>

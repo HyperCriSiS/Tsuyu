@@ -474,7 +474,9 @@
     <string name="scopes_title">允許的存取</string>
     <string name="scopes_note">可以使用 Shell 指令或使用者服務的應用程式也能做其他所有事情。</string>
     <string name="scope_binder">系統服務</string>
-    <string name="scope_packages">凍結、暫停和停止應用程式</string>
+    <string name="scope_packages">凍結、隱藏、暫停和停止應用程式或其元件</string>
+    <string name="scope_install">安裝和解除安裝應用程式</string>
+    <string name="scope_app_data">清除應用程式資料和快取</string>
     <string name="scope_app_ops">變更應用程式操作</string>
     <string name="scope_permissions">授予和撤銷權限</string>
     <string name="scope_settings">變更設定</string>

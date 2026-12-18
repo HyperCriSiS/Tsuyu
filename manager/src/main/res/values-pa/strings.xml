@@ -475,7 +475,9 @@
     <string name="scopes_title">ਮਨਜ਼ੂਰ ਪਹੁੰਚ</string>
     <string name="scopes_note">ਜਿਹੜੀ ਐਪ ਸ਼ੈੱਲ ਕਮਾਂਡਾਂ ਜਾਂ ਵਰਤੋਂਕਾਰ ਸੇਵਾਵਾਂ ਵਰਤ ਸਕਦੀ ਹੈ, ਉਹ ਬਾਕੀ ਸਭ ਕੁਝ ਵੀ ਕਰ ਸਕਦੀ ਹੈ।</string>
     <string name="scope_binder">ਸਿਸਟਮ ਸੇਵਾਵਾਂ</string>
-    <string name="scope_packages">ਐਪਾਂ ਫ੍ਰੀਜ਼, ਮੁਅੱਤਲ ਅਤੇ ਬੰਦ ਕਰੋ</string>
+    <string name="scope_packages">ਐਪਾਂ ਜਾਂ ਉਨ੍ਹਾਂ ਦੇ ਹਿੱਸਿਆਂ ਨੂੰ ਫ੍ਰੀਜ਼, ਲੁਕਾਉਣਾ, ਮੁਅੱਤਲ ਅਤੇ ਬੰਦ ਕਰੋ</string>
+    <string name="scope_install">ਐਪਾਂ ਇੰਸਟਾਲ ਅਤੇ ਅਣਇੰਸਟਾਲ ਕਰੋ</string>
+    <string name="scope_app_data">ਐਪ ਡੇਟਾ ਅਤੇ ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ</string>
     <string name="scope_app_ops">ਐਪ ਕਾਰਵਾਈਆਂ ਬਦਲੋ</string>
     <string name="scope_permissions">ਇਜਾਜ਼ਤਾਂ ਦਿਓ ਅਤੇ ਵਾਪਸ ਲਓ</string>
     <string name="scope_settings">ਸੈਟਿੰਗਾਂ ਬਦਲੋ</string>

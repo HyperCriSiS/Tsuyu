@@ -475,7 +475,9 @@
     <string name="scopes_title">İzin verilen erişim</string>
     <string name="scopes_note">Kabuk komutlarını veya kullanıcı hizmetlerini kullanabilen bir uygulama diğer her şeyi de yapabilir.</string>
     <string name="scope_binder">Sistem hizmetleri</string>
-    <string name="scope_packages">Uygulamaları dondur, askıya al ve durdur</string>
+    <string name="scope_packages">Uygulamaları veya parçalarını dondur, gizle, askıya al ve durdur</string>
+    <string name="scope_install">Uygulamaları yükle ve kaldır</string>
+    <string name="scope_app_data">Uygulama verilerini ve önbelleği temizle</string>
     <string name="scope_app_ops">Uygulama işlemlerini değiştir</string>
     <string name="scope_permissions">İzin ver ve izinleri geri al</string>
     <string name="scope_settings">Ayarları değiştir</string>

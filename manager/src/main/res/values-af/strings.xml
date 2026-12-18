@@ -475,7 +475,9 @@
     <string name="scopes_title">Toegelate toegang</string>
     <string name="scopes_note">\'n Program wat dopopdragte of gebruikerdienste mag gebruik, kan ook alles anders doen.</string>
     <string name="scope_binder">Stelseldienste</string>
-    <string name="scope_packages">Programme vries, opskort en stop</string>
+    <string name="scope_packages">Programme of dele daarvan vries, versteek, opskort en stop</string>
+    <string name="scope_install">Programme installeer en deïnstalleer</string>
+    <string name="scope_app_data">Programdata en kasgeheue uitvee</string>
     <string name="scope_app_ops">Programbewerkings verander</string>
     <string name="scope_permissions">Toestemmings verleen en herroep</string>
     <string name="scope_settings">Instellings verander</string>

@@ -475,7 +475,9 @@
     <string name="scopes_title">అనుమతించిన యాక్సెస్</string>
     <string name="scopes_note">షెల్ ఆదేశాలు లేదా యూజర్ సేవలను ఉపయోగించగల యాప్ మిగతా అన్నీ కూడా చేయగలదు.</string>
     <string name="scope_binder">సిస్టమ్ సేవలు</string>
-    <string name="scope_packages">యాప్‌లను ఫ్రీజ్ చేయి, సస్పెండ్ చేయి, ఆపు</string>
+    <string name="scope_packages">యాప్‌లను లేదా వాటి భాగాలను ఫ్రీజ్ చేయి, దాచు, సస్పెండ్ చేయి, ఆపు</string>
+    <string name="scope_install">యాప్‌లను ఇన్‌స్టాల్ చేయి, అన్‌ఇన్‌స్టాల్ చేయి</string>
+    <string name="scope_app_data">యాప్ డేటా, కాష్‌ను తొలగించు</string>
     <string name="scope_app_ops">యాప్ ఆపరేషన్‌లను మార్చు</string>
     <string name="scope_permissions">అనుమతులను ఇవ్వు, ఉపసంహరించు</string>
     <string name="scope_settings">సెట్టింగ్‌లను మార్చు</string>

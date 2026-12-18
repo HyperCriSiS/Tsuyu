@@ -475,7 +475,9 @@
     <string name="scopes_title">Qasja e lejuar</string>
     <string name="scopes_note">Një aplikacion që mund të përdorë komanda shell ose shërbime përdoruesi mund të bëjë edhe gjithçka tjetër.</string>
     <string name="scope_binder">Shërbimet e sistemit</string>
-    <string name="scope_packages">Ngrij, pezullo dhe ndalo aplikacione</string>
+    <string name="scope_packages">Ngrij, fshih, pezullo dhe ndalo aplikacione ose pjesë të tyre</string>
+    <string name="scope_install">Instalo dhe çinstalo aplikacione</string>
+    <string name="scope_app_data">Pastro të dhënat dhe cache-n e aplikacioneve</string>
     <string name="scope_app_ops">Ndrysho veprimet e aplikacioneve</string>
     <string name="scope_permissions">Jep dhe hiq leje</string>
     <string name="scope_settings">Ndrysho cilësimet</string>
