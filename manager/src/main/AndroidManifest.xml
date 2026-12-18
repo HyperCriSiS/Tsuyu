@@ -314,6 +314,15 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".receiver.ManualStatusReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.STATUS" />
+            </intent-filter>
+        </receiver>
+
         <receiver android:name=".receiver.NotifAttemptReceiver" />
         <receiver android:name=".receiver.NotifCancelReceiver" />
         <receiver android:name=".receiver.NotifRestoreReceiver" />

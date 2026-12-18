@@ -47,6 +47,12 @@ These options are in Settings under **Connection**.
 
 Apps like Tasker and MacroDroid can start and stop Tsuyu with a broadcast intent. Open **Tools > Control Tsuyu with automation apps > View intents** for the exact action, package, class and the `auth` token. The token keeps other apps from starting or stopping Tsuyu. If you regenerate it, update your automations. An automation app that Android identifies is tied to its signing certificate after its first valid intent. If that app is later signed differently, regenerate the token.
 
+The status intent answers as an ordered broadcast: result code 1 while Tsuyu runs, 0 otherwise, and the state (`running`, `starting`, `stopping`, `stopped` or `crashed`) as result data. Send it with an app that reads the result, or from a shell:
+
+```
+am broadcast -a moe.shizuku.privileged.api.STATUS -n moe.shizuku.privileged.api/moe.shizuku.manager.receiver.ManualStatusReceiver --es auth <token>
+```
+
 On Android 10 and older without root, the start intent works only after ADB over TCP is enabled from a computer:
 
 ```

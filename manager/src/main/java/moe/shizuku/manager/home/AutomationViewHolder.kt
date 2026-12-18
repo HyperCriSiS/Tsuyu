@@ -19,6 +19,7 @@ import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.receiver.ManualStartReceiver
 import moe.shizuku.manager.receiver.ManualStopReceiver
+import moe.shizuku.manager.receiver.ManualStatusReceiver
 import moe.shizuku.manager.utils.EnvironmentUtils
 import rikka.core.util.ClipboardUtils
 import rikka.html.text.HtmlCompat
@@ -131,6 +132,7 @@ class AutomationViewHolder(
         when (buttonId) {
             R.id.buttonStart -> ManualStartReceiver::class.java.name
             R.id.buttonStop -> ManualStopReceiver::class.java.name
+            R.id.buttonStatus -> ManualStatusReceiver::class.java.name
             else -> ""
         }
 
@@ -138,6 +140,7 @@ class AutomationViewHolder(
         when (buttonId) {
             R.id.buttonStart -> "${BuildConfig.APPLICATION_ID}.START"
             R.id.buttonStop -> "${BuildConfig.APPLICATION_ID}.STOP"
+            R.id.buttonStatus -> "${BuildConfig.APPLICATION_ID}.STATUS"
             else -> ""
         }
 }

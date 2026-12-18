@@ -19,6 +19,7 @@ import moe.shizuku.manager.service.WatchdogService;
 import moe.shizuku.manager.receiver.BootCompleteReceiver;
 import moe.shizuku.manager.receiver.ManualStartReceiver;
 import moe.shizuku.manager.receiver.ManualStopReceiver;
+import moe.shizuku.manager.receiver.ManualStatusReceiver;
 import moe.shizuku.manager.utils.AutomationPins;
 import moe.shizuku.manager.utils.Token;
 import moe.shizuku.manager.utils.EmptySharedPreferencesImpl;
@@ -222,7 +223,7 @@ public class ShizukuSettings {
         return token;
     }
 
-    private static final Class<?>[] AUTOMATION_RECEIVERS = {ManualStartReceiver.class, ManualStopReceiver.class};
+    private static final Class<?>[] AUTOMATION_RECEIVERS = {ManualStartReceiver.class, ManualStopReceiver.class, ManualStatusReceiver.class};
 
     public static boolean getAutomationIntents(Context context) {
         ComponentName receiver = new ComponentName(context, AUTOMATION_RECEIVERS[0]);
