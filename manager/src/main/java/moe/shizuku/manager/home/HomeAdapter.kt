@@ -9,22 +9,19 @@ import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.IdBasedRecyclerViewAdapter
 import rikka.recyclerview.IndexCreatorPool
 
-/** The cards of the status, log or tools tab, picked by [page]. */
+/** The cards of the status, log or tools tab, picked by [page]. Each tab has its own list and adapter. */
 class HomeAdapter(
     private val homeModel: HomeViewModel,
     private val appsModel: AppsViewModel,
     scope: CoroutineScope,
+    private val page: Int,
+    private val onBulkAction: (BulkAction?) -> Unit,
 ) : IdBasedRecyclerViewAdapter(ArrayList()) {
 
     private val statusCreator = ServerStatusViewHolder.creator(scope)
     private val otherWaysCreator = OtherWaysViewHolder.creator(scope)
-    private val appsCreator = HomeAppsViewHolder.creator { appsModel.load(true) }
-
-    var page = R.id.tab_status
-        set(value) {
-            field = value
-            updateData()
-        }
+    private val checklistCreator = ChecklistViewHolder.creator(scope)
+    private val appsCreator = HomeAppsViewHolder.creator({ appsModel.load(true) }, onBulkAction)
 
     init {
         updateData()
@@ -54,6 +51,8 @@ class HomeAdapter(
         val running = status.isRunning
 
         clear()
+        // The apps card sets it again when it is bound.
+        if (page == R.id.tab_status) onBulkAction(null)
         if (page == R.id.tab_log) {
             addItem(ActivityLogViewHolder.CREATOR, null, ID_BOOT_LOG)
         } else if (page == R.id.tab_tools) {
@@ -67,7 +66,7 @@ class HomeAdapter(
                 addItem(AdbPermissionLimitedViewHolder.CREATOR, status, ID_ADB_PERMISSION_LIMITED)
             }
             if (!running && UserHandleCompat.myUserId() == 0) {
-                addItem(ChecklistViewHolder.CREATOR, null, ID_CHECKLIST)
+                addItem(checklistCreator, null, ID_CHECKLIST)
                 // Without root or Wireless debugging, the start button already shows the adb command.
                 if (StartActions.isWirelessSupported() || EnvironmentUtils.isRooted()) {
                     addItem(otherWaysCreator, null, ID_OTHER_WAYS)

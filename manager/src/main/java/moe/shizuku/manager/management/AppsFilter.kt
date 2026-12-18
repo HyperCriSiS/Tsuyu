@@ -20,9 +20,6 @@ data class AppEntry(
 
 enum class AppsSort { NAME, ALLOWED_FIRST }
 
-/** The search field only shows for lists longer than this. */
-const val APPS_SEARCH_MIN = 8
-
 /** The items whose label or package contains [query], in the order of [sort]. Equal items go by name. */
 fun <T> filterApps(items: List<T>, query: String, sort: AppsSort, entry: (T) -> AppEntry): List<T> {
     val q = query.trim()
@@ -64,9 +61,10 @@ class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> U
         binding.search.doAfterTextChanged { onChange() }
     }
 
-    /** Shows what a list of [count] apps needs. */
+    /** Shows what a list of [count] apps needs. The search field follows its setting; hiding it clears the filter. */
     fun show(count: Int) {
-        binding.search.isVisible = count > APPS_SEARCH_MIN
+        binding.search.isVisible = ShizukuSettings.getAppsSearch()
+        if (!binding.search.isVisible && binding.search.length() > 0) binding.search.text?.clear()
         binding.sort.isVisible = count > 1
     }
 

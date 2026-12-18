@@ -38,7 +38,9 @@ import androidx.annotation.Nullable;
 import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -56,6 +58,7 @@ import rikka.hidden.compat.UserManagerApis;
 import rikka.parcelablelist.ParcelableListSlice;
 import rikka.rish.RishConfig;
 import rikka.shizuku.ShizukuApiConstants;
+import rikka.shizuku.TsuyuConstants;
 import rikka.shizuku.server.api.IContentProviderUtils;
 import rikka.shizuku.server.ktx.HandlerKt;
 import rikka.shizuku.server.util.HandlerUtil;
@@ -123,6 +126,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final ShizukuConfigManager configManager;
     private final int managerAppId;
     private final UsageLog usageLog = new UsageLog();
+    private final BlockedRequests blockedRequests = new BlockedRequests();
+    /** See {@link ServerConstants#EXTRA_CALL_TOKEN}. */
+    private static final long CALL_TOKEN = new SecureRandom().nextLong() | 1;
     private volatile int usageOptions;
     private volatile int revokeUnusedDays;
     private final long startTime = SystemClock.elapsedRealtime();
@@ -151,6 +157,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         configManager = getConfigManager();
         clientManager = getClientManager();
+        // The other options arrive with the manager. This one must hold before the first request does.
+        if (configManager.getBlockRequests()) {
+            usageOptions = ServerConstants.USAGE_OPTION_BLOCK_REQUESTS;
+        }
 
         ApkChangedObservers.start(ai.sourceDir, () -> {
             managerApkChangedAt = SystemClock.elapsedRealtime();
@@ -162,6 +172,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         BinderSender.register(this);
 
+        // For the timed grants the last server left.
+        mainHandler.post(timedGrantsCheck);
         mainHandler.post(() -> {
             sendBinderToClient();
             sendBinderToManager();
@@ -289,6 +301,18 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     @Override
     public void showPermissionConfirmation(int requestCode, @NonNull ClientRecord clientRecord, int callingUid, int callingPid, int userId) {
+        // "Block new requests": every request of an app without a grant ends up here. Nothing is stored,
+        // so the app can ask again once the setting is off.
+        if ((usageOptions & ServerConstants.USAGE_OPTION_BLOCK_REQUESTS) != 0) {
+            clientRecord.dispatchRequestPermissionResult(requestCode, false);
+            if (blockedRequests.report(callingUid, SystemClock.elapsedRealtime())) {
+                Bundle extras = new Bundle();
+                extras.putStringArrayList(ServerConstants.EXTRA_BLOCKED, new ArrayList<>(Collections.singletonList(clientRecord.packageName)));
+                HandlerKt.getWorkerHandler().post(() -> sendUsageToManager(extras));
+            }
+            return;
+        }
+
         ApplicationInfo ai = Android17Compat.getApplicationInfo(clientRecord.packageName, 0, userId);
         if (ai == null) {
             return;
@@ -311,6 +335,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 .putExtra("uid", callingUid)
                 .putExtra("pid", callingPid)
                 .putExtra("requestCode", requestCode)
+                .putExtra(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN)
                 .putExtra("applicationInfo", ai);
         ActivityManagerApis.startActivityNoThrow(intent, null, isWorkProfileUser ? 0 : userId);
     }
@@ -435,6 +460,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 record.allowed = false;
             }
         }
+        // After the records: a listener that is added meanwhile sees that the grant is gone.
+        tsuyuService.events.removeUid(uid);
         // Also ends the remote processes and user services the app started, as a revoke does.
         int userId = UserHandleCompat.getUserId(uid);
         for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
@@ -496,6 +523,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
                     onPermissionRevoked(record.packageName);
                 }
+            }
+            if (!allowed) {
+                // After the records: a listener that is added meanwhile sees that the grant is gone.
+                tsuyuService.events.removeUid(uid);
             }
 
             for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
@@ -586,6 +617,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         expireTimedGrant(callingUid);
         if (code == ServerConstants.BINDER_TRANSACTION_getApplications) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            // The list names apps of every user, which an app without access must not learn.
+            enforceManagerPermission("getApplications");
             int userId = data.readInt();
             ParcelableListSlice<PackageInfo> result = getApplications(userId);
             reply.writeNoException();
@@ -597,6 +630,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             if (UserHandleCompat.getUserId(callingUid) == 0) {
                 usageOptions = data.readInt();
                 revokeUnusedDays = data.readInt();
+                configManager.setBlockRequests((usageOptions & ServerConstants.USAGE_OPTION_BLOCK_REQUESTS) != 0);
                 usageLog.setNamesRecorded((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0);
                 HandlerKt.getWorkerHandler().post(usageIndicatorReset);
                 HandlerKt.getWorkerHandler().post(revokeUnusedCheck);
@@ -628,6 +662,25 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             reply.writeNoException();
             reply.writeInt(moe.shizuku.server.BuildConfig.MANAGER_VERSION_CODE);
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_getCallToken) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("getCallToken");
+            reply.writeNoException();
+            reply.writeLong(CALL_TOKEN);
+            return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_proveServer) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("proveServer");
+            IBinder proof = data.readStrongBinder();
+            Parcel call = Parcel.obtain();
+            try {
+                call.writeInterfaceToken(PROOF_DESCRIPTOR);
+                proof.transact(code, call, null, 0);
+            } finally {
+                call.recycle();
+            }
+            reply.writeNoException();
+            return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_setIdleTimeout) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setIdleTimeout");
@@ -636,14 +689,52 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 mainHandler.post(() -> setIdleTimeout(timeout));
             }
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_getScopes) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("getScopes");
+            ShizukuConfig.PackageEntry entry = configManager.peek(data.readInt());
+            reply.writeNoException();
+            reply.writeInt(entry == null || entry.scopes == null ? Scopes.ALL : entry.scopes);
+            reply.writeStringList(entry == null || entry.services == null ? new ArrayList<>() : entry.services);
+            return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_setScopes) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("setScopes");
+            int uid = data.readInt();
+            int scopes = data.readInt();
+            List<String> services = data.createStringArrayList();
+            if (!Scopes.validServices(services)) {
+                throw new IllegalArgumentException("Too many system services");
+            }
+            setScopes(uid, scopes, services);
+            reply.writeNoException();
+            return true;
         }
-        boolean app = callingUid != OsUtils.getUid() && UserHandleCompat.getAppId(callingUid) != managerAppId;
-        String used = app ? usedName(code) : null;
-        IBinder target = used != null && code == ShizukuApiConstants.BINDER_TRANSACTION_transact
-                && (usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0 ? peekTarget(data) : null;
+        boolean app = isApp(callingUid);
+        String used = app ? Scopes.usedName(code) : null;
+        IBinder target = null;
+        if (used != null) {
+            boolean transact = code == ShizukuApiConstants.BINDER_TRANSACTION_transact;
+            // Before anything is read from the call: asking a binder of the caller for its descriptor is a
+            // call into its process, which only an allowed app may cause.
+            enforceCallingPermission(transact ? "transact" : used);
+            ShizukuConfig.PackageEntry entry = configManager.peek(callingUid);
+            enforceScope(entry, Scopes.ofUse(used), transact ? "transact" : used);
+            // The user named the system services the app may call.
+            boolean named = transact && entry != null && entry.services != null && !entry.services.isEmpty();
+            if (transact && (named || (usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0)) {
+                target = peekTarget(data);
+            }
+            if (named) {
+                String descriptor = target == null ? null : target.getInterfaceDescriptor();
+                if (!Scopes.allowsService(entry.services, descriptor)) {
+                    LOGGER.w("uid %d may not call %s", callingUid, descriptor);
+                    throw new SecurityException("The user has not allowed this system service");
+                }
+            }
+        }
         boolean res = super.onTransact(code, data, reply, flags);
         // Reached only if the call was allowed: a denied one throws.
-        long now = System.currentTimeMillis();
         if (used != null) {
             if (target != null) {
                 // transactRemote has asked the binder, which comes from the app, for its descriptor. As
@@ -656,22 +747,139 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 } catch (Throwable ignored) {
                 }
             }
-            int recorded = usageLog.record(callingUid, used, now);
-            usageLog.used(SystemClock.elapsedRealtime());
-            if ((recorded & UsageLog.STORE_DUE) != 0) {
-                configManager.markUsed(callingUid, now);
-            }
-            if ((recorded & UsageLog.BECAME_ACTIVE) != 0 && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
-                HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
-            }
+            recordUse(callingUid, used);
         } else if (app && (code == ServerConstants.TRANSACTION_attachApplication
-                || code == ServerConstants.TRANSACTION_attachApplicationLegacy)
-                && usageLog.storeDue(callingUid, now)) {
+                || code == ServerConstants.TRANSACTION_attachApplicationLegacy)) {
+            long now = System.currentTimeMillis();
             // An app that only talks to its user service or remote process never comes by here again.
             // Its processes still attach, which keeps its grant from looking unused.
-            configManager.markUsed(callingUid, now);
+            if (usageLog.storeDue(callingUid, now)) {
+                configManager.markUsed(callingUid, now);
+            }
         }
         return res;
+    }
+
+    /** Neither the manager nor the server itself. */
+    private boolean isApp(int uid) {
+        return uid != OsUtils.getUid() && UserHandleCompat.getAppId(uid) != managerAppId;
+    }
+
+    /** Notes in the usage log that an app used its access. */
+    private void recordUse(int uid, String used) {
+        long now = System.currentTimeMillis();
+        int recorded = usageLog.record(uid, used, now);
+        usageLog.used(SystemClock.elapsedRealtime());
+        if ((recorded & UsageLog.STORE_DUE) != 0) {
+            configManager.markUsed(uid, now);
+        }
+        if ((recorded & UsageLog.BECAME_ACTIVE) != 0 && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
+            HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
+        }
+    }
+
+    private final TsuyuService tsuyuService = new TsuyuService(this);
+
+    @Override
+    public IBinder getTsuyuService() {
+        enforceCallingPermission("getTsuyuService");
+        return tsuyuService;
+    }
+
+    /**
+     * The check of every call of the Tsuyu service: the caller must be allowed right now. What it used goes
+     * to the usage log.
+     */
+    void enforceTsuyu(String name, int scope) {
+        int callingUid = Binder.getCallingUid();
+        expireTimedGrant(callingUid);
+        enforceCallingPermission(name);
+        if (isApp(callingUid)) {
+            enforceScope(configManager.peek(callingUid), scope, name);
+            recordUse(callingUid, ServerConstants.ACCESS_TSUYU + name);
+        }
+    }
+
+    /** For an operation on a user: an app reaches only its own, so that profiles stay apart. */
+    void enforceTsuyu(String name, int scope, int userId) {
+        enforceTsuyu(name, scope);
+        int callingUid = Binder.getCallingUid();
+        if (isApp(callingUid) && !Scopes.ownUser(callingUid, userId)) {
+            LOGGER.w("uid %d may not use %s for user %d", callingUid, name, userId);
+            throw new SecurityException("An app can only act on its own user");
+        }
+    }
+
+    /**
+     * Whether the app of the UID may get the events of the stream right now, by what the server holds: its
+     * scopes, its grant and a timed grant that may be over without the server having taken it back yet.
+     */
+    boolean mayListen(int uid, int stream) {
+        if (!isApp(uid)) {
+            return true;
+        }
+        ShizukuConfig.PackageEntry entry = configManager.peek(uid);
+        int scope = stream == TsuyuConstants.EVENT_PACKAGES ? TsuyuConstants.SCOPE_EVENT_PACKAGES : TsuyuConstants.SCOPE_EVENT_APP_OPS;
+        boolean kept = entry != null && entry.isAllowed();
+        if ((entry != null && !Scopes.allows(entry.scopes, scope))
+                || (!kept && clientManager.timedGrants.isOver(uid, SystemClock.elapsedRealtime()))) {
+            return false;
+        }
+        List<ClientRecord> records = clientManager.findClients(uid);
+        for (ClientRecord record : records) {
+            if (record.allowed) {
+                return true;
+            }
+        }
+        // A legacy client has no record.
+        return kept && records.isEmpty();
+    }
+
+    /** For getStartInfo of the Tsuyu service. */
+    Bundle startInfo() {
+        Bundle res = new Bundle();
+        res.putInt(TsuyuConstants.START_MODE, OsUtils.getUid() == 0 ? TsuyuConstants.START_MODE_ROOT : TsuyuConstants.START_MODE_ADB);
+        res.putLong(TsuyuConstants.START_UPTIME, SystemClock.elapsedRealtime() - startTime);
+        res.putLong(TsuyuConstants.START_IDLE_TIMEOUT, idleTimeout);
+        return res;
+    }
+
+    /** The SCOPE values the user left to the app that is calling. */
+    int callingScopes() {
+        ShizukuConfig.PackageEntry entry = configManager.peek(Binder.getCallingUid());
+        return entry == null || entry.scopes == null ? Scopes.ALL : entry.scopes;
+    }
+
+    private static void enforceScope(@Nullable ShizukuConfig.PackageEntry entry, int scope, String what) {
+        if (entry != null && !Scopes.allows(entry.scopes, scope)) {
+            LOGGER.w("uid %d may not use %s", entry.uid, what);
+            throw new SecurityException("The user has not allowed this part of the access");
+        }
+    }
+
+    /** What the manager sends for an app. All scopes and no named service mean that the app is not limited. */
+    private void setScopes(int uid, int scopes, List<String> services) {
+        if (!isApp(uid)) {
+            return;
+        }
+        ShizukuConfig.PackageEntry entry = configManager.peek(uid);
+        boolean reduces = Scopes.reduces(entry == null ? null : entry.scopes, scopes)
+                || Scopes.reducesServices(entry == null ? null : entry.services, services);
+        List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
+        boolean stored = configManager.setScopes(uid, packages, (scopes & Scopes.ALL) == Scopes.ALL ? null : scopes,
+                services == null || services.isEmpty() ? null : services);
+        if (reduces) {
+            // What the app started with the scopes it had ends, as with a revoke.
+            tsuyuService.events.removeUid(uid);
+            for (String packageName : packages) {
+                ActivityManagerApis.forceStopPackageNoThrow(packageName, UserHandleCompat.getUserId(uid));
+            }
+            getUserServiceManager().removeUserServicesForUid(uid);
+        }
+        if (!stored) {
+            // The manager must not show as saved what the next start of the server forgets.
+            throw new IllegalStateException("The limit could not be stored and lasts only until the server stops");
+        }
     }
 
     /** The grants that were revoked as unused and are not in the log of the manager yet. Worker thread only. */
@@ -773,6 +981,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
      */
     private static boolean sendUsageToManager(Bundle extras) {
         String name = MANAGER_APPLICATION_ID + ".shizuku";
+        extras.putLong(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN);
         IContentProvider provider = null;
         try {
             provider = ActivityManagerApis.getContentProviderExternal(name, 0, null, name);
@@ -792,25 +1001,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
-    /**
-     * What a transaction of an app uses: the shell, a user service or, as an empty name, a system service.
-     * Null if it uses nothing.
-     */
-    @Nullable
-    private static String usedName(int code) {
-        switch (code) {
-            case ShizukuApiConstants.BINDER_TRANSACTION_transact:
-                return "";
-            case ServerConstants.TRANSACTION_newProcess:
-            case ServerConstants.TRANSACTION_rishCreateHost:
-                return ServerConstants.ACCESS_SHELL;
-            case ServerConstants.TRANSACTION_addUserService:
-                return ServerConstants.ACCESS_USER_SERVICE;
-            default:
-                return null;
-        }
-    }
-
     /** The binder a transactRemote call is for. Reads nothing else and leaves the parcel as it was. */
     @Nullable
     private static IBinder peekTarget(Parcel data) {
@@ -825,7 +1015,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
-    private long idleTimeout;
+    private volatile long idleTimeout;
     /** When a user service or a remote process was last seen. */
     private long lastBusy;
 
@@ -870,6 +1060,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         String name = MANAGER_APPLICATION_ID + ".shizuku";
         Bundle extras = new Bundle();
         extras.putBoolean(ServerConstants.EXTRA_CANCELED, canceled);
+        extras.putLong(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN);
         List<Integer> userIds = new ArrayList<>(UserManagerApis.getUserIdsNoThrow());
         userIds.remove((Integer) 0);
         userIds.add(0);

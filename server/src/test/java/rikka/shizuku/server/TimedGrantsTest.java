@@ -6,9 +6,68 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
 public class TimedGrantsTest {
 
-    private final TimedGrants grants = new TimedGrants();
+    /** What a restart of the server would find, by UID. */
+    private final Map<Integer, Long> stored = new HashMap<>();
+    private final TimedGrants grants = new TimedGrants(new TimedGrants.Store() {
+
+        @Override
+        public void putTimed(int uid, long deadline) {
+            stored.put(uid, deadline);
+        }
+
+        @Override
+        public void removeTimed(int uid) {
+            stored.remove(uid);
+        }
+    }, Collections.emptyMap());
+
+    @Test
+    public void storeFollowsEveryChange() {
+        grants.put(10001, 100);
+        grants.put(10002, 200);
+        assertEquals(2, stored.size());
+        // An ended or revoked grant must not come back with the next start.
+        assertTrue(grants.expire(10001, 100));
+        grants.remove(10002);
+        assertTrue(stored.isEmpty());
+    }
+
+    @Test
+    public void restoredGrantsAreActive() {
+        TimedGrants restored = new TimedGrants(null, Collections.singletonMap(10001, 100L));
+        assertTrue(restored.isActive(10001, 99));
+        assertFalse(restored.isActive(10001, 100));
+    }
+
+    @Test
+    public void grantContinuesOnlyWithinTheSameBoot() {
+        assertEquals(500, TimedGrants.restoredDeadline("a", "a", 500, 10_500, 100, 10_100));
+        assertEquals(0, TimedGrants.restoredDeadline("a", "b", 500, 10_500, 100, 10_100));
+        // Without a boot id nothing tells a reboot from a restart.
+        assertEquals(0, TimedGrants.restoredDeadline(null, "a", 500, 10_500, 100, 10_100));
+        assertEquals(0, TimedGrants.restoredDeadline("a", null, 500, 10_500, 100, 10_100));
+        assertEquals(0, TimedGrants.restoredDeadline(null, null, 500, 10_500, 100, 10_100));
+        assertEquals(0, TimedGrants.restoredDeadline("", "", 500, 10_500, 100, 10_100));
+    }
+
+    @Test
+    public void restoredGrantNeverLastsLonger() {
+        // Over by either clock.
+        assertEquals(0, TimedGrants.restoredDeadline("a", "a", 500, 10_500, 500, 10_100));
+        assertEquals(0, TimedGrants.restoredDeadline("a", "a", 500, 10_500, 100, 10_500));
+        // The wall clock was set back: the time since boot still ends the grant when it was due.
+        assertEquals(500, TimedGrants.restoredDeadline("a", "a", 500, 10_500, 100, 5_000));
+        // The wall clock was set forward: the grant ends early and never late.
+        assertEquals(300, TimedGrants.restoredDeadline("a", "a", 500, 10_500, 100, 10_300));
+        // A damaged file with a deadline far away is cut by the other clock.
+        assertEquals(500, TimedGrants.restoredDeadline("a", "a", Long.MAX_VALUE, 10_500, 100, 10_100));
+    }
 
     @Test
     public void unknownUidIsNeitherActiveNorExpired() {
@@ -22,6 +81,17 @@ public class TimedGrantsTest {
         assertTrue(grants.isActive(10001, 99));
         assertFalse(grants.isActive(10001, 100));
         assertFalse(grants.isActive(10002, 99));
+    }
+
+    @Test
+    public void grantIsOverFromTheDeadlineUntilItIsDropped() {
+        grants.put(10001, 100);
+        assertFalse(grants.isOver(10001, 99));
+        assertTrue(grants.isOver(10001, 100));
+        // An app that never had a timed grant has none that is over.
+        assertFalse(grants.isOver(10002, 100));
+        grants.expire(10001, 100);
+        assertFalse(grants.isOver(10001, 100));
     }
 
     @Test

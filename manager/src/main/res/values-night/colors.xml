@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="nav_divider">#303842</color>
+    <color name="gold_rich_track_start">#DFD0A3</color>
+    <color name="gold_rich_track_end">#8F7646</color>
+    <color name="gold_rich_thumb">#17130B</color>
+    <color name="gold_quiet_ink">#DFD0A3</color>
 </resources>

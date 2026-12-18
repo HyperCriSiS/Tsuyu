@@ -1,5 +1,6 @@
 package moe.shizuku.manager.management
 
+import android.content.Context
 import android.content.pm.PackageInfo
 import android.text.TextUtils
 import android.text.method.LinkMovementMethod
@@ -14,6 +15,8 @@ import kotlinx.coroutines.Job
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.confirmGrant
+import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.databinding.AppListItemBinding
 import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.utils.AppIconCache
@@ -51,10 +54,15 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
 
     override fun onClick(v: View) {
         val context = v.context
+        // What the switch shows decides, not a new read: turning off must never grant. A timed
+        // grant shows as on, so a tap ends it instead of making it permanent.
+        if (switchWidget.isChecked) setAccess(context, false)
+        else context.confirmGrant(sanitizeLabel(ai.loadLabel(context.packageManager))) { setAccess(context, true) }
+    }
+
+    private fun setAccess(context: Context, grant: Boolean) {
         try {
-            // What the switch shows decides, not a new read: turning off must never grant. A timed
-            // grant shows as on, so a tap ends it instead of making it permanent.
-            if (switchWidget.isChecked) {
+            if (!grant) {
                 AuthorizationManager.revoke(packageName, uid)
             } else {
                 AuthorizationManager.grant(packageName, uid)

@@ -1,0 +1,7 @@
+- Drei Gold-Stile: Balanced, Rich und Quiet, abgestimmt für dunkel und hell.
+- Pro App festlegen, was eine erlaubte App darf.
+- Zeitliche Freigaben überstehen Neustarts, neu: 5 Minuten und eigene Dauer.
+- Einstellungen und Freigaben sichern und wiederherstellen, Diagnose.
+- Neue Tsuyu-API für Apps: Fähigkeiten, stabile Operationen und Ereignisse.
+- Schnellerer Start beim Booten, Start sobald WLAN verbunden ist, Status-Intent.
+- Mehr Sicherheit, Korrekturen beim Koppeln und im TCP-Modus.

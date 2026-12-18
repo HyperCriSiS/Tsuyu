@@ -90,7 +90,10 @@ class AdbPairDialogFragment : DialogFragment() {
             SettingsHelper.launchOrHighlightWirelessDebugging(it.context)
         }
 
+        // Keep the address of the displayed result even if another discovery is pending.
+        var displayedHost: String? = null
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val host = displayedHost ?: return@setOnClickListener
             val context = it.context
             val port = try {
                 binding.port.editText!!.text.toString().trim().toInt()
@@ -105,22 +108,23 @@ class AdbPairDialogFragment : DialogFragment() {
 
             val password = binding.pairingCode.editText!!.text.toString().trim()
 
-            viewModel.run(port, password)
+            viewModel.run(host, port, password)
         }
 
-        viewModel.port.observe(this) {
-            if (it == -1) {
+        viewModel.endpoint.observe(this) { (host, port) ->
+            displayedHost = host.takeIf { port > 0 && it.isNotBlank() }
+            if (displayedHost == null) {
                 dialog.setTitle(R.string.dialog_adb_pairing_discovery)
                 binding.text1.isVisible = true
                 binding.pairingCode.isVisible = false
-                binding.port.editText!!.setText(it.toString())
+                binding.port.editText!!.setText(port.toString())
                 dialog.getButton(AlertDialog.BUTTON_POSITIVE).isVisible = false
                 dialog.getButton(AlertDialog.BUTTON_NEUTRAL).isVisible = true
             } else {
                 dialog.setTitle(R.string.dialog_adb_pairing_title)
                 binding.text1.isVisible = false
                 binding.pairingCode.isVisible = true
-                binding.port.editText!!.setText(it.toString())
+                binding.port.editText!!.setText(port.toString())
                 dialog.getButton(AlertDialog.BUTTON_POSITIVE).isVisible = true
                 dialog.getButton(AlertDialog.BUTTON_NEUTRAL).isVisible = false
             }
@@ -184,15 +188,11 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
     private val _result = MutableLiveData<Throwable?>()
     val result = _result as LiveData<Throwable?>
 
-    private val _port = MutableLiveData<Int>()
-    val port = _port as LiveData<Int>
+    private val _endpoint = MutableLiveData<Pair<String, Int>>()
+    val endpoint: LiveData<Pair<String, Int>> = _endpoint
 
-    @Volatile
-    private var resolvedHost: String = "127.0.0.1"
-
-    private val adbMdns: AdbMdns = AdbMdns(appContext, AdbMdns.TLS_PAIRING) {
-        if (it.second > 0) resolvedHost = it.first
-        _port.postValue(it.second)
+    private val adbMdns = AdbMdns(appContext, AdbMdns.TLS_PAIRING) {
+        _endpoint.postValue(it)
     }
 
     // Restart after a grant: a search begun without the permission may never return results.
@@ -203,11 +203,9 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
 
     private var job: Job? = null
 
-    fun run(port: Int, password: String) {
+    fun run(host: String, port: Int, password: String) {
         if (job?.isActive == true) return
         job = viewModelScope.launch(Dispatchers.IO) {
-            val host = resolvedHost
-
             val key = try {
                 AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
             } catch (e: Throwable) {

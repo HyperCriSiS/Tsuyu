@@ -5,7 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import moe.shizuku.manager.R
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.confirmGrant
 import moe.shizuku.manager.databinding.AppListToggleAllBinding
 import moe.shizuku.manager.management.AppsAdapter.HeaderMarker
 import rikka.recyclerview.BaseViewHolder
@@ -27,8 +29,13 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
 
     override fun onClick(v: View) {
         // What the switch shows decides, not a new read: turning off must never grant.
-        setAllEnabled(!switchWidget.isChecked)
-        switchWidget.isChecked = areAllEnabled()
+        if (switchWidget.isChecked) {
+            setAllEnabled(false)
+            switchWidget.isChecked = areAllEnabled()
+        } else v.context.confirmGrant(v.context.getString(R.string.home_apps_allow_all)) {
+            setAllEnabled(true)
+            switchWidget.isChecked = areAllEnabled()
+        }
     }
 
     override fun onBind() {

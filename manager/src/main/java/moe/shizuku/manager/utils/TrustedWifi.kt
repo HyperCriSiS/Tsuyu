@@ -37,6 +37,11 @@ object TrustedWifi {
         else -> Action.NONE
     }
 
+    fun isOnWifi(context: Context): Boolean {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
+        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+    }
+
     @Suppress("DEPRECATION")
     fun currentSsid(context: Context): String? = runCatching {
         normalizeSsid(context.applicationContext.getSystemService(WifiManager::class.java).connectionInfo?.ssid)

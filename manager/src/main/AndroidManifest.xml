@@ -151,6 +151,10 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".settings.DiagnosticsActivity"
+            android:exported="false"
+            android:label="@string/diagnostics_title" />
+        <activity
             android:name=".starter.StarterActivity"
             android:label="@string/wadb_notification_title" />
         <activity
@@ -267,7 +271,8 @@
             android:name=".receiver.BootCompleteReceiver"
             android:enabled="false"
             android:exported="true">
-            <intent-filter>
+            <!-- Android hands BOOT_COMPLETED to apps one after another; the highest priority puts this one at the front, as the server is what other apps wait for. -->
+            <intent-filter android:priority="2147483647">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
@@ -309,9 +314,21 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".receiver.ManualStatusReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.STATUS" />
+            </intent-filter>
+        </receiver>
+
         <receiver android:name=".receiver.NotifAttemptReceiver" />
         <receiver android:name=".receiver.NotifCancelReceiver" />
         <receiver android:name=".receiver.NotifRestoreReceiver" />
+        <receiver
+            android:name=".receiver.WifiAvailableReceiver"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

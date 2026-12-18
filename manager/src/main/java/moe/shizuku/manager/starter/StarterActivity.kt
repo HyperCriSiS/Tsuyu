@@ -27,6 +27,7 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.adb.AdbKeyException
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.app.AppBarActivity
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.databinding.StarterActivityBinding
@@ -115,6 +116,7 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
 
     private val handler = CoroutineExceptionHandler { _, throwable ->
         ShizukuStateMachine.update()
+        ActivityLog.add(ActivityLog.Event.START_FAILED, throwable.message ?: throwable.javaClass.simpleName)
         log(error = throwable)
     }
 

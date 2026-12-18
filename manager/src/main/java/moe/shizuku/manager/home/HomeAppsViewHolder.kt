@@ -8,9 +8,12 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.core.view.isVisible
+import com.google.android.material.snackbar.Snackbar
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.confirmGrant
 import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
@@ -39,20 +42,24 @@ internal fun distinctLabels(apps: List<Pair<String, String>>) = apps.map { (labe
 internal fun bulkLabel(label: String, total: Int, shown: Int, locale: Locale) =
     if (shown < total) String.format(locale, "%s (%d)", label, total) else label
 
+/** "Allow all" or "Revoke all", with the label that fits the apps right now. */
+class BulkAction(val label: String, val run: () -> Unit)
+
 /** The apps that use Tsuyu, with a switch each, right on the status tab. */
 class HomeAppsViewHolder(
     private val binding: HomeSectionBinding,
     root: View,
     private val onChanged: () -> Unit,
+    private val onBulkAction: (BulkAction?) -> Unit,
 ) : BaseViewHolder<List<PackageInfo>>(root) {
 
     companion object {
-        fun creator(onChanged: () -> Unit) = Creator<List<PackageInfo>> { inflater: LayoutInflater, parent: ViewGroup? ->
+        fun creator(onChanged: () -> Unit, onBulkAction: (BulkAction?) -> Unit) = Creator<List<PackageInfo>> { inflater: LayoutInflater, parent: ViewGroup? ->
             val outer = HomeItemContainerBinding.inflate(inflater, parent, false)
             val inner = HomeSectionBinding.inflate(inflater, outer.root, true)
             outer.root.isClickable = false
             outer.root.isFocusable = false
-            HomeAppsViewHolder(inner, outer.root, onChanged)
+            HomeAppsViewHolder(inner, outer.root, onChanged, onBulkAction)
         }
     }
 
@@ -73,7 +80,12 @@ class HomeAppsViewHolder(
     /** What the rows show, by [entry]. The buttons act on this and not on a new read. */
     private val states = HashMap<String, AuthorizationManager.GrantState?>()
 
+    /** The scopes of the apps with access, by UID, read off the main thread after each bind. */
+    private val scopes = HashMap<Int, Pair<Int, List<String>>>()
+    private var scopesRead = 0
+
     private var actionLabel = R.string.home_apps_allow_all
+    private var action: (() -> Unit)? = null
     private var action2Label = R.string.home_apps_pause_all
 
     private fun entry(pi: PackageInfo) = pausedEntry(pi.packageName, pi.applicationInfo!!.uid)
@@ -120,6 +132,13 @@ class HomeAppsViewHolder(
         entries = distinctLabels(apps.map { label(it) to it.packageName })
             .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i])) }
         val count = entries.count { it.second.granted }
+        // Once ever, as soon as an app has access: a snackbar needs the row to be on screen.
+        if (count > 0) itemView.post {
+            if (itemView.isAttachedToWindow && ShizukuSettings.takeScopesHint())
+                // With the access log on, a tap opens the log.
+                SnackbarHelper.show(context, itemView, context.getString(if (UsageInsight.isAccessLogEnabled())
+                    R.string.home_apps_scopes_hint_log else R.string.home_apps_scopes_hint), Snackbar.LENGTH_LONG)
+        }
         binding.summary.isVisible = true
         val pausedApps = paused
         binding.summary.text = when {
@@ -130,13 +149,16 @@ class HomeAppsViewHolder(
         filterBar.show(apps.size)
 
         val allGranted = count == apps.size
-        binding.action.isVisible = apps.size > 1
         actionLabel = if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all
-        binding.action.setOnClickListener {
-            // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
-            apps.filter { isOn(it) == allGranted }.forEach { setGranted(it, !allGranted) }
-            onChanged()
-        }
+        // Shown in the overflow menu of the screen, not on the card.
+        action = if (apps.size > 1) fun() {
+            val change = {
+                // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
+                apps.filter { isOn(it) == allGranted }.forEach { setGranted(it, !allGranted) }
+                onChanged()
+            }
+            if (allGranted) change() else context.confirmGrant(context.getString(actionLabel), change)
+        } else null
 
         binding.action2.isVisible = pausedApps.isNotEmpty() || count > 0
         action2Label = if (pausedApps.isEmpty()) R.string.home_apps_pause_all else R.string.home_apps_resume
@@ -159,7 +181,8 @@ class HomeAppsViewHolder(
                     Toast.makeText(context, context.getString(R.string.home_apps_still_allowed,
                         left.joinToString { it.second.label }), Toast.LENGTH_LONG).show()
                 }
-            } else {
+                onChanged()
+            } else context.confirmGrant(context.getString(R.string.home_apps_resume)) {
                 // Apps that were uninstalled since are not in the list anymore.
                 val stored = apps.filter { entry(it) in pausedApps }
                 stored.forEach { setGranted(it, true, log = false) }
@@ -167,11 +190,24 @@ class HomeAppsViewHolder(
                 val failed = stored.filterNot { state(it)?.granted == true }
                 paused = failed.map { entry(it) }.toSet()
                 if (failed.size < stored.size) ActivityLog.add(ActivityLog.Event.APPS_RESUMED)
+                onChanged()
             }
-            onChanged()
         }
 
         bindRows()
+
+        // One call per app: the rows show "Allowed" until the scopes are known.
+        scopes.clear()
+        val read = ++scopesRead
+        val uids = entries.filter { it.second.granted }.map { it.first.applicationInfo!!.uid }
+        Thread {
+            val found = uids.mapNotNull { uid -> runCatching { UsageInsight.scopes(uid) }.getOrNull()?.let { uid to it } }
+            itemView.post {
+                if (read != scopesRead || found.isEmpty()) return@post
+                scopes.putAll(found)
+                bindRows()
+            }
+        }.start()
     }
 
     private fun bindRows() {
@@ -181,7 +217,7 @@ class HomeAppsViewHolder(
         val focused = binding.rows.focusedChild?.tag
         binding.rows.removeAllViews()
         val shown = filterBar.apply(entries) { it.second }
-        binding.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
+        onBulkAction(action?.let { BulkAction(bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale), it) })
         binding.action2.text = context.getString(action2Label).let {
             if (action2Label == R.string.home_apps_resume) it else bulkLabel(it, entries.size, shown.size, locale)
         }
@@ -192,36 +228,55 @@ class HomeAppsViewHolder(
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
             var on = false
+            // Set while the code moves the switch, so only the user's tap or drag changes the access.
+            var showing = false
             fun show(state: AuthorizationManager.GrantState?) {
                 states[entry(pi)] = state
                 on = state?.on == true
+                showing = true
                 row.switchWidget.isChecked = on
+                showing = false
                 val until = state?.timedUntil ?: 0
                 // The app may use another language than the system, so format with the app's locale.
                 row.summary.text = if (until > 0) context.getString(R.string.home_apps_allowed_until,
                     java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, locale).format(until))
-                else context.getString(when {
-                    on -> R.string.home_apps_allowed
-                    state?.denied == true -> R.string.home_apps_denied
-                    else -> R.string.home_apps_wants_access
-                })
+                else if (on) scopes[ai.uid]?.let { scopesSummary(context, it.first, it.second) }
+                    ?: context.getString(R.string.home_apps_allowed)
+                else context.getString(if (state?.denied == true) R.string.home_apps_denied else R.string.home_apps_wants_access)
                 // The row must not stay on once the time is over.
                 if (until > 0) row.root.postDelayed({ if (row.root.isAttachedToWindow) show(state(pi)) },
                     maxOf(until - System.currentTimeMillis(), 1000L))
             }
             show(states[entry(pi)])
-            val toggle = View.OnClickListener {
+            val toggle = {
                 // What the row shows decides, not a new read: once a timed grant has run out, turning off
                 // the row that still shows "on" would otherwise grant for good.
-                setGranted(pi, !on)
-                show(state(pi))
-                onChanged()
+                val change = {
+                    setGranted(pi, !on)
+                    show(state(pi))
+                    onChanged()
+                }
+                if (on) change() else {
+                    // A tap or drag has moved the switch already. It goes on once the screen lock is passed.
+                    show(states[entry(pi)])
+                    context.confirmGrant(app.label, change)
+                }
             }
-            // With the access log on, the row shows it and only the switch changes the access.
-            if (UsageInsight.isAccessLogEnabled()) {
-                row.switchWidget.setOnClickListener(toggle)
-                row.root.setOnClickListener { showAccessLog(context, app.label, ai.uid) }
-            } else row.root.setOnClickListener(toggle)
+            // With the access log on, the row shows it. Otherwise a tap on an app with access opens
+            // its scopes, and on any other app it turns the access on. The switch always changes the access,
+            // whether it is tapped or dragged.
+            row.switchWidget.setOnCheckedChangeListener { _, checked -> if (!showing && checked != on) toggle() }
+            row.root.setOnClickListener {
+                when {
+                    UsageInsight.isAccessLogEnabled() -> showAccessLog(context, app.label, ai.uid, pi.packageName)
+                    on -> showScopes(context, app.label, ai.uid, pi.packageName, onChanged)
+                    else -> toggle()
+                }
+            }
+            row.root.setOnLongClickListener {
+                showScopes(context, app.label, ai.uid, pi.packageName, onChanged)
+                true
+            }
             row.root.tag = entry(pi)
             binding.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }

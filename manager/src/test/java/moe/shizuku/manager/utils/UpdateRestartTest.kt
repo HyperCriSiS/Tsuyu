@@ -41,6 +41,16 @@ class UpdateRestartTest {
     }
 
     @Test
+    fun onlyAReplaceEventCanRecoverAServerExpectedOnThisBootWithTcpMode() {
+        assertTrue(UpdateRestart.mayRecoverMissingServer(true, 4, 4, true))
+        assertFalse(UpdateRestart.mayRecoverMissingServer(false, 4, 4, true))
+        assertFalse(UpdateRestart.mayRecoverMissingServer(true, 4, -1, true))
+        assertFalse(UpdateRestart.mayRecoverMissingServer(true, 4, 3, true))
+        assertFalse(UpdateRestart.mayRecoverMissingServer(true, -1, -1, true))
+        assertFalse(UpdateRestart.mayRecoverMissingServer(true, 4, 4, false))
+    }
+
+    @Test
     fun replacesOnlyAServerOfTheSameKind() {
         assertTrue(UpdateRestart.sameKind(serverUid = 0, root = true))
         assertTrue(UpdateRestart.sameKind(serverUid = 2000, root = false))

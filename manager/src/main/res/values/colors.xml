@@ -6,4 +6,8 @@
     <color name="app_color_dark">#DFD0A3</color>
     <color name="ic_launcher_background">#191e25</color>
     <color name="nav_divider">#E7E2D9</color>
+    <color name="gold_rich_track_start">#E4D6AD</color>
+    <color name="gold_rich_track_end">#C4AA72</color>
+    <color name="gold_rich_thumb">#45392A</color>
+    <color name="gold_quiet_ink">#5E4A2A</color>
 </resources>

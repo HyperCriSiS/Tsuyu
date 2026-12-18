@@ -1,6 +1,6 @@
 # Tsuyu help
 
-The app explains setup and starting on its own screens. This page covers the cases the app links to when something goes wrong.
+The app explains setup and starting on its own screens. This page covers the main settings and the cases the app links to when something goes wrong.
 
 ## Start on boot
 
@@ -30,11 +30,28 @@ Tsuyu stops when the system ends its service. Common causes:
 - **Battery optimization.** Set the battery usage of Tsuyu to *Unrestricted*.
 - **Restricted adb permissions.** Some manufacturers limit what adb may do. The app shows a hint when it detects this. Usually an option in Developer options lifts the limit; its name differs between manufacturers.
 
-Turn on **Watchdog** in Settings so Tsuyu restarts itself after a crash. Each crash and restart is listed in the **Log** tab.
+Turn on **Watchdog** in Settings so Tsuyu restarts itself after a crash. **Check that Tsuyu responds** also restarts Tsuyu when it stops responding. It checks every few minutes while the screen is on. With **Also check while the screen is off**, the device wakes briefly for each check. Each crash and restart is listed in the **Log** tab.
+
+## Start options
+
+These options are in Settings under **Connection**.
+
+- **TCP mode** lets Tsuyu restart without Wi-Fi, as long as Tsuyu has run once since the device started. The ADB port stays open on the network while TCP mode is on, so use it only on networks you trust. **TCP port** sets the port (default 5555).
+- After a start, Tsuyu turns Wireless debugging off again. Turn on **Keep wireless debugging on** to leave it on. Computers paired before can then connect over the same network.
+- **Wireless debugging only on trusted Wi-Fi** lets Tsuyu turn on Wireless debugging only on the networks listed under **Trusted networks**. This needs location access, because Android hides the Wi-Fi name otherwise.
+- **Turn off USB debugging automatically** turns USB debugging off when you stop Tsuyu by hand. In TCP mode this also closes the TCP port.
+- **Disable adb authorization timeout** keeps Android from forgetting authorized computers and apps that did not connect for 7 days. It is the same option as in Developer options and applies to the whole device.
+
 
 ## Automation
 
-Apps like Tasker and MacroDroid can start and stop Tsuyu with a broadcast intent. Open **Tools > Control Tsuyu with automation apps > View intents** for the exact action, package, class and the `auth` token. The token keeps other apps from starting or stopping Tsuyu. If you regenerate it, update your automations.
+Apps like Tasker and MacroDroid can start and stop Tsuyu and ask for its state with a broadcast intent. Open **Tools > Control Tsuyu with automation apps > View intents** for the exact action, package, class and the `auth` token. The token keeps other apps from starting, stopping or asking about Tsuyu. If you regenerate it, update your automations. An automation app that Android identifies is tied to its signing certificate after its first valid intent. If that app is later signed differently, regenerate the token.
+
+The status intent answers as an ordered broadcast: result code 1 while Tsuyu runs, 0 otherwise, and the state (`running`, `starting`, `stopping`, `stopped` or `crashed`) as result data. A wrong token or switched-off intents leave the result data empty, so check the data, not only the code. Send it with an app that reads the result, or from a shell:
+
+```
+am broadcast -a moe.shizuku.privileged.api.STATUS -n moe.shizuku.privileged.api/moe.shizuku.manager.receiver.ManualStatusReceiver --es auth <token>
+```
 
 On Android 10 and older without root, the start intent works only after ADB over TCP is enabled from a computer:
 
@@ -42,7 +59,75 @@ On Android 10 and older without root, the start intent works only after ADB over
 adb tcpip 5555
 ```
 
+## App access
+
+Tap an allowed app in the list on the home screen, or long-press any app, to see and limit what it may use. With the access log on, a tap opens the log instead and long-press opens the permissions. The top of the dialog shows where the app was installed from, when, and the start of its signing certificate, as in an access request.
+
+- **System services**: call Android's system services directly.
+- **Shell commands**: run commands with adb or root rights.
+- **User service**: run the app's own code in a process with adb or root rights.
+- **Freeze, suspend and stop apps**: change the state of other apps.
+- **Change app operations**: change what Android's app operations allow other apps to do.
+- **Grant and revoke permissions**: change the permissions of other apps.
+- **Change settings**: change Android's system settings.
+- **Notice app changes**: be told when apps are installed, updated or removed.
+- **Notice app operation changes**: be told when app ops change.
+
+An app that may run shell commands or a user service can do everything else too. Limit those two first if you want the other limits to matter. Under **System services** you can pick single services from a list; this list has no effect while shell commands or a user service are allowed. Saving with no service selected turns **System services** off.
+
+### Access requests
+
+When an app asks for access, the dialog shows where it was installed from, when, and the start of its signing certificate. Tap or long press the signature to copy the full fingerprint. Be careful if:
+
+- The app was installed less than a day ago (shown with a warning icon).
+- It comes from an unknown source (a file or adb) although you installed it from a store.
+- The signature differs from the one the developer publishes.
+
+### Block new requests
+
+With **Block new requests** on, apps without access are denied without being asked. Apps that already have access keep it. Each denial is listed in the **Log** tab.
+
+### Confirm access with screen lock
+
+With **Confirm access with screen lock** on, Tsuyu asks for biometrics or the screen lock before an app gets access. This covers the request dialog, the switches in Tsuyu's app lists, **Allow all**, **Resume** and restoring a backup. Taking access away never asks.
+
+After you confirm once in Tsuyu's own lists, further grants there do not ask again for 30 seconds, so you can allow several apps in a row. A request that an app raises always asks.
+
+## Backup and restore
+
+Settings under **Backup** saves Tsuyu's settings and the permanent access of apps as a file:
+
+- **Backup folder**: the folder for the files. Keep it private, it lists your trusted networks and the apps with access.
+- **Back up now** saves a file at once. **Automatic backup** does it daily, weekly, monthly or at a custom interval.
+- **Keep backups** sets how many files are kept (default 5). Older files of Tsuyu are deleted; other files in the folder are never touched.
+- **Restore** shows what will change before anything happens. Access comes back only for apps that are installed and signed with the same certificate as before. Other apps are listed as skipped. Restoring does not take access away from apps that are not in the file.
+
+After a reinstall or on a new phone, Android's own backup brings back which folder Tsuyu used. Android does not keep the permission for the folder, so Tsuyu asks you once to open it again and then offers the restore.
+
+Tool authors can read the file format in [docs/backup-format.md](docs/backup-format.md).
+
+## Log
+
+The **Log** tab lists what Tsuyu did. The icons mean:
+
+- Check: a start or pairing that worked.
+- Warning: something failed.
+- Clock: a step on the way, such as waiting for Wi-Fi or a restart in progress.
+- Open lock: access was given, or paused apps were resumed.
+- Closed lock: access was taken away, blocked or paused.
+- "i": other information, such as a stop or a device boot.
+
+## Appearance
+
+**Show app search** adds a search field above the app list. It is off by default.
+
+## Developer API
+
+App developers can find the API that Tsuyu offers in [docs/developer-api.md](docs/developer-api.md).
+
 ## Troubleshooting
+
+**Settings > Diagnostics** checks what Tsuyu needs to start and keep running: Developer options, USB debugging, Wireless debugging, battery optimization, notifications, local network access, start on boot and whether the service runs. Tap a failed check to open the matching system screen. Known issues of some manufacturers are shown there too. **Copy report** copies the results with the Tsuyu and Android version, ready to paste into an issue.
 
 Before reporting a bug:
 
@@ -50,4 +135,4 @@ Before reporting a bug:
 2. Check the **Log** tab. It lists starts, stops, crashes, boot attempts and access changes with their reasons.
 3. Search the [existing issues](https://github.com/HyperCriSiS/Tsuyu/issues).
 
-If none of this helps, open an issue with your device, Android version, Tsuyu version and the relevant entries from the **Log** tab.
+If none of this helps, open an issue with the report from **Diagnostics** and the relevant entries from the **Log** tab.

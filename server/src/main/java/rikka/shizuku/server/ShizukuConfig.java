@@ -25,6 +25,35 @@ public class ShizukuConfig {
     @SerializedName("lastSeen")
     public long lastSeen;
 
+    /** The boot the timed grants are from: their deadlines are times since boot. Null in older files. */
+    @SerializedName("bootId")
+    public String bootId;
+
+    /** The timed grants that still last, so that they outlive a restart of the server. Null in older files. */
+    @SerializedName("timed")
+    public List<TimedEntry> timed;
+
+    /** "Block new requests" of the manager, kept so that it holds from the start of the server on. False in older files. */
+    @SerializedName("blockRequests")
+    public boolean blockRequests;
+
+    public static class TimedEntry {
+
+        @SerializedName("uid")
+        public int uid;
+
+        /** The deadline as time since boot and as wall clock time. The earlier one counts. */
+        @SerializedName("elapsed")
+        public long elapsed;
+
+        @SerializedName("wall")
+        public long wall;
+
+        /** SHA-256 digests of the signing certificates the grant was given to. */
+        @SerializedName("signers")
+        public List<String> signers;
+    }
+
     /**
      * False while the file exists but could not be read or parsed. Then the start neither adopts nor
      * revokes, and nothing is written until an explicit change, so a transient error costs no grant.
@@ -55,6 +84,14 @@ public class ShizukuConfig {
         /** When the grant was given or last used, as wall clock time. 0 in older files. */
         @SerializedName("lastUsed")
         public long lastUsed;
+
+        /** The {@link Scopes} the user left to the app. Null for all, as in older files. */
+        @SerializedName("scopes")
+        public Integer scopes;
+
+        /** The interfaces of the system services the app may call. Null or empty for all, as in older files. */
+        @SerializedName("services")
+        public List<String> services;
 
         public PackageEntry(int uid, int flags) {
             this.uid = uid;

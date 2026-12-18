@@ -52,14 +52,27 @@
         <item name="goldColor">#B49A64</item>
         <item name="goldHighlightColor">#DFD0A3</item>
         <item name="goldInkColor">#17130B</item>
-        <item name="switchCheckedStrokeColor">#8A6F3A</item>
         <item name="switchTrackColor">?colorSurfaceContainerHighest</item>
         <item name="switchThumbColor">?colorOutline</item>
-        <item name="statusCardColor">?colorSurfaceContainerLow</item>
+        <item name="statusCardColor">#F6F0E4</item>
+        <item name="statusCardStrokeColor">#E7DCC6</item>
+        <item name="navBackgroundColor">#FDFCFA</item>
+
+        <!-- Balanced gold style; ThemeOverlay.Gold.Rich and .Quiet change these -->
+        <item name="goldAccentFillStartColor">?goldHighlightColor</item>
+        <item name="goldAccentFillEndColor">?goldColor</item>
+        <item name="goldAccentStrokeColor">@android:color/transparent</item>
+        <item name="goldAccentInkColor">?goldInkColor</item>
+        <item name="switchCheckedTrackStartColor">#F6EFE0</item>
+        <item name="switchCheckedTrackEndColor">#F6EFE0</item>
+        <item name="switchCheckedStrokeColor">?goldColor</item>
+        <item name="switchCheckedThumbStartColor">#CDB57F</item>
+        <item name="switchCheckedThumbEndColor">#A08445</item>
 
         <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>
-        <item name="secondaryButtonBackgroundColor">?colorSurfaceContainerLowest</item>
+        <item name="secondaryButtonBackgroundColor">#FDFCFA</item>
         <item name="secondaryButtonTextColor">?colorOnSurface</item>
+        <item name="secondaryButtonStrokeColor">#A88A48</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
@@ -118,14 +131,27 @@
         <item name="goldColor">?colorPrimary</item>
         <item name="goldHighlightColor">#DFD0A3</item>
         <item name="goldInkColor">?colorOnPrimary</item>
-        <item name="switchCheckedStrokeColor">?colorPrimary</item>
         <item name="switchTrackColor">#11161D</item>
         <item name="switchThumbColor">#9AA3AE</item>
         <item name="statusCardColor">?colorSecondaryContainer</item>
+        <item name="statusCardStrokeColor">@android:color/transparent</item>
+        <item name="navBackgroundColor">?colorSurfaceContainer</item>
+
+        <!-- Balanced gold style; ThemeOverlay.Gold.Rich and .Quiet change these -->
+        <item name="goldAccentFillStartColor">?goldHighlightColor</item>
+        <item name="goldAccentFillEndColor">#8F7646</item>
+        <item name="goldAccentStrokeColor">@android:color/transparent</item>
+        <item name="goldAccentInkColor">?goldInkColor</item>
+        <item name="switchCheckedTrackStartColor">#11161D</item>
+        <item name="switchCheckedTrackEndColor">#11161D</item>
+        <item name="switchCheckedStrokeColor">?goldColor</item>
+        <item name="switchCheckedThumbStartColor">?goldColor</item>
+        <item name="switchCheckedThumbEndColor">?goldColor</item>
 
         <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>
         <item name="secondaryButtonBackgroundColor">#11161D</item>
         <item name="secondaryButtonTextColor">?colorOnPrimaryContainer</item>
+        <item name="secondaryButtonStrokeColor">?goldColor</item>
 
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>

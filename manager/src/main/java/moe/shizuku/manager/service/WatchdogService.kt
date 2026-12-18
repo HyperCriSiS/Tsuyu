@@ -1,6 +1,6 @@
 package moe.shizuku.manager.service
 
-import moe.shizuku.manager.utils.ActivityLog
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -54,7 +54,6 @@ class WatchdogService : Service() {
                 AdbStartWorker.isPending(applicationContext)
             ) return@execute
             if (ShizukuStateMachine.update() != ShizukuStateMachine.State.RUNNING) {
-                ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
                 ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
             }
         }
@@ -98,7 +97,8 @@ class WatchdogService : Service() {
 
     // Asks the server for its version every few minutes. Runs only while the setting is on, the server
     // is running and the screen is on; state and screen changes arm it again. A server that fails
-    // twice in a row is restarted. The count starts anew when the screen turns off.
+    // twice in a row is restarted. The count starts anew when the screen turns off, unless the checks
+    // go on then: an alarm wakes the device for them at the chosen interval.
     private val liveness = LivenessProbe()
     private var livenessRun = 0
     private var lastLivenessCheck = SystemClock.elapsedRealtime()
@@ -106,22 +106,25 @@ class WatchdogService : Service() {
         override fun run() {
             handler.postDelayed(this, LIVENESS_CHECK_MS)
             lastLivenessCheck = SystemClock.elapsedRealtime()
-            val binder = Shizuku.getBinder() ?: return
-            if (getSystemService(PowerManager::class.java).isDeviceIdleMode) return
-            val run = ++livenessRun
-            // The last call to this server never returned and still holds its thread. Another one would only add a thread.
-            if (probing.getAndSet(binder) === binder) {
-                onLivenessResult(run, false)
-                return
-            }
-            // A real call: Shizuku.getVersion() answers from its cache. A hung server never returns.
-            thread(isDaemon = true) {
-                val ok = runCatching { IShizukuService.Stub.asInterface(binder).version }.isSuccess
-                probing.compareAndSet(binder, null)
-                handler.post { onLivenessResult(run, ok) }
-            }
-            handler.postDelayed({ onLivenessResult(run, false) }, LIVENESS_TIMEOUT_MS)
+            if (!getSystemService(PowerManager::class.java).isDeviceIdleMode) probeLiveness()
         }
+    }
+
+    private fun probeLiveness() {
+        val binder = Shizuku.getBinder() ?: return
+        val run = ++livenessRun
+        // The last call to this server never returned and still holds its thread. Another one would only add a thread.
+        if (probing.getAndSet(binder) === binder) {
+            onLivenessResult(run, false)
+            return
+        }
+        // A real call: Shizuku.getVersion() answers from its cache. A hung server never returns.
+        thread(isDaemon = true) {
+            val ok = runCatching { IShizukuService.Stub.asInterface(binder).version }.isSuccess
+            probing.compareAndSet(binder, null)
+            handler.post { onLivenessResult(run, ok) }
+        }
+        handler.postDelayed({ onLivenessResult(run, false) }, LIVENESS_TIMEOUT_MS)
     }
 
     // Takes the first answer of the current run only: the call or its timeout, and none after the check was armed again.
@@ -132,7 +135,6 @@ class WatchdogService : Service() {
         worker.execute {
             // Never while a start is in progress.
             if (!ShizukuStateMachine.isRunning() || AdbStartWorker.isPending(applicationContext)) return@execute
-            ActivityLog.add(ActivityLog.Event.UNRESPONSIVE)
             // The starter kills the old server itself, as after an app update.
             ShizukuReceiverStarter.start(applicationContext, true, reason = StartReason.Reason.UNRESPONSIVE)
         }
@@ -142,14 +144,26 @@ class WatchdogService : Service() {
         handler.removeCallbacks(livenessCheck)
         livenessRun++
         val interactive = getSystemService(PowerManager::class.java).isInteractive
-        if (!ShizukuStateMachine.isRunning() || !interactive) liveness.reset()
-        if (ShizukuSettings.getLivenessProbe() && ShizukuStateMachine.isRunning() && interactive &&
+        val screenOff = ShizukuSettings.getLivenessScreenOff()
+        if (!ShizukuStateMachine.isRunning() || (!interactive && !screenOff)) liveness.reset()
+        val armed = ShizukuSettings.getLivenessProbe() && ShizukuStateMachine.isRunning() &&
             ShizukuReceiverStarter.canStartInBackground(applicationContext)
-        ) handler.postDelayed(
+        if (armed && interactive) handler.postDelayed(
             livenessCheck,
             LivenessProbe.nextDelay(LIVENESS_CHECK_MS, lastLivenessCheck, SystemClock.elapsedRealtime())
         )
+        val alarms = getSystemService(AlarmManager::class.java)
+        if (armed && !interactive && screenOff) alarms.setAndAllowWhileIdle(
+            AlarmManager.ELAPSED_REALTIME_WAKEUP,
+            SystemClock.elapsedRealtime() + ShizukuSettings.getLivenessIntervalMinutes() * 60_000L,
+            livenessAlarm()
+        ) else alarms.cancel(livenessAlarm())
     }
+
+    private fun livenessAlarm(): PendingIntent = PendingIntent.getService(
+        this, 2, Intent(this, WatchdogService::class.java).setAction(ACTION_LIVENESS),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -167,7 +181,6 @@ class WatchdogService : Service() {
         armLivenessCheck()
         if (it == ShizukuStateMachine.State.CRASHED) {
             recovering = true
-            ActivityLog.add(ActivityLog.Event.WATCHDOG_RESTART)
             worker.execute { ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG) }
         } else if (it == ShizukuStateMachine.State.RUNNING && recovering) {
             recovering = false
@@ -190,6 +203,15 @@ class WatchdogService : Service() {
             ShizukuSettings.setWatchdog(applicationContext, false)
             stopSelf()
             return START_NOT_STICKY
+        }
+        if (intent?.action == ACTION_LIVENESS) {
+            // Arms the next alarm first: arming again drops the answer of a check that runs.
+            armLivenessCheck()
+            // The alarm keeps the device awake only until here. The call and its timeout need longer.
+            getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Tsuyu:liveness")
+                .acquire(LIVENESS_TIMEOUT_MS + 5_000)
+            probeLiveness()
+            return START_STICKY
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(
@@ -215,6 +237,7 @@ class WatchdogService : Service() {
         handler.removeCallbacks(startupCheck)
         handler.removeCallbacks(appOpenCheck)
         handler.removeCallbacks(livenessCheck)
+        getSystemService(AlarmManager::class.java).cancel(livenessAlarm())
         livenessRun++
         unregisterReceiver(screenReceiver)
         ShizukuStateMachine.removeListener(stateListener)
@@ -291,6 +314,7 @@ class WatchdogService : Service() {
         private const val APP_OPEN_CHECK_MS = 2_000L
         private const val LIVENESS_CHECK_MS = 5 * 60_000L
         private const val LIVENESS_TIMEOUT_MS = 20_000L
+        private const val ACTION_LIVENESS = "ACTION_LIVENESS"
         private const val NOTIFICATION_ID_WATCHDOG = 1001
         private const val NOTIFICATION_ID_CRASH = 1002
         const val CRASH_CHANNEL_ID = "crash_reports"
