@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Hišće žadyn nałožk Tsuyu njeje žadał.</string>
     <string name="home_apps_allow_all">Wšě zapinyć</string>
     <string name="home_apps_revoke_all">Wšě wupinyć</string>
-    <string name="home_apps_pause_all">Wšě pawzować</string>
+    <string name="home_apps_pause_all">Aktiwne pawzować</string>
     <string name="home_apps_paused">Pawzowane</string>
     <string name="home_apps_resume">Pokročować</string>
     <string name="home_apps_still_allowed">Hišće dowolene: %1$s</string>

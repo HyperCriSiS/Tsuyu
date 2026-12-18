@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Zatím o Tsuyu nežádala žádná aplikace.</string>
     <string name="home_apps_allow_all">Zapnout vše</string>
     <string name="home_apps_revoke_all">Vypnout vše</string>
-    <string name="home_apps_pause_all">Pozastavit vše</string>
+    <string name="home_apps_pause_all">Pozastavit aktivní</string>
     <string name="home_apps_paused">Pozastaveno</string>
     <string name="home_apps_resume">Obnovit</string>
     <string name="home_apps_still_allowed">Stále povoleno: %1$s</string>

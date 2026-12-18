@@ -386,7 +386,7 @@
     <string name="home_apps_empty">아직 Tsuyu를 요청한 앱이 없어요.</string>
     <string name="home_apps_allow_all">모두 켜기</string>
     <string name="home_apps_revoke_all">모두 끄기</string>
-    <string name="home_apps_pause_all">모두 일시중지</string>
+    <string name="home_apps_pause_all">활성 항목 일시중지</string>
     <string name="home_apps_paused">일시중지됨</string>
     <string name="home_apps_resume">재개</string>
     <string name="home_apps_still_allowed">아직 허용됨: %1$s</string>

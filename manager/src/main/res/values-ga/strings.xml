@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Níor iarr aip ar bith Tsuyu go fóill.</string>
     <string name="home_apps_allow_all">Cas gach ceann air</string>
     <string name="home_apps_revoke_all">Cas gach ceann as</string>
-    <string name="home_apps_pause_all">Cuir gach ceann ar sos</string>
+    <string name="home_apps_pause_all">Cuir na cinn ghníomhacha ar sos</string>
     <string name="home_apps_paused">Ar sos</string>
     <string name="home_apps_resume">Lean ar aghaidh</string>
     <string name="home_apps_still_allowed">Ceadaithe fós: %1$s</string>

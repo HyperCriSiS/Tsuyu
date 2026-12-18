@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Még egy alkalmazás sem kérte a Tsuyu-t.</string>
     <string name="home_apps_allow_all">Összes bekapcsolása</string>
     <string name="home_apps_revoke_all">Összes kikapcsolása</string>
-    <string name="home_apps_pause_all">Összes szüneteltetése</string>
+    <string name="home_apps_pause_all">Aktívak szüneteltetése</string>
     <string name="home_apps_paused">Szüneteltetve</string>
     <string name="home_apps_resume">Folytatás</string>
     <string name="home_apps_still_allowed">Továbbra is engedélyezve: %1$s</string>

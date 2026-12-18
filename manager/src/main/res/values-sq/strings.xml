@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Asnjë aplikacion nuk ka kërkuar ende Tsuyu.</string>
     <string name="home_apps_allow_all">Aktivizo të gjitha</string>
     <string name="home_apps_revoke_all">Çaktivizo të gjitha</string>
-    <string name="home_apps_pause_all">Vendos të gjitha në pauzë</string>
+    <string name="home_apps_pause_all">Vendos aktivet në pauzë</string>
     <string name="home_apps_paused">Në pauzë</string>
     <string name="home_apps_resume">Vazhdo</string>
     <string name="home_apps_still_allowed">Ende të lejuara: %1$s</string>

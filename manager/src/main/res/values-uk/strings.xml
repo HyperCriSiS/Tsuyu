@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Жоден застосунок ще не запитував Tsuyu.</string>
     <string name="home_apps_allow_all">Увімкнути всі</string>
     <string name="home_apps_revoke_all">Вимкнути всі</string>
-    <string name="home_apps_pause_all">Призупинити всі</string>
+    <string name="home_apps_pause_all">Пауза активних</string>
     <string name="home_apps_paused">Призупинено</string>
     <string name="home_apps_resume">Відновити</string>
     <string name="home_apps_still_allowed">Досі дозволено: %1$s</string>

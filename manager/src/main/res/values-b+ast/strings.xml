@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Inda nenguna aplicación pidió Tsuyu.</string>
     <string name="home_apps_allow_all">Activar too</string>
     <string name="home_apps_revoke_all">Desactivar too</string>
-    <string name="home_apps_pause_all">Posar too</string>
+    <string name="home_apps_pause_all">Posar los activos</string>
     <string name="home_apps_paused">En posa</string>
     <string name="home_apps_resume">Siguir</string>
     <string name="home_apps_still_allowed">Tovía permitíes: %1$s</string>

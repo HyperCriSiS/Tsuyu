@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Gjin app hat noch om Tsuyu frege.</string>
     <string name="home_apps_allow_all">Alles ynskeakelje</string>
     <string name="home_apps_revoke_all">Alles útskeakelje</string>
-    <string name="home_apps_pause_all">Alles pauzearje</string>
+    <string name="home_apps_pause_all">Aktive pauzearje</string>
     <string name="home_apps_paused">Pauzearre</string>
     <string name="home_apps_resume">Ferfetsje</string>
     <string name="home_apps_still_allowed">Noch hieltyd tastien: %1$s</string>

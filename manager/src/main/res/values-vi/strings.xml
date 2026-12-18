@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Chưa có ứng dụng nào yêu cầu Tsuyu.</string>
     <string name="home_apps_allow_all">Bật tất cả</string>
     <string name="home_apps_revoke_all">Tắt tất cả</string>
-    <string name="home_apps_pause_all">Tạm dừng tất cả</string>
+    <string name="home_apps_pause_all">Tạm dừng mục đang bật</string>
     <string name="home_apps_paused">Đã tạm dừng</string>
     <string name="home_apps_resume">Tiếp tục</string>
     <string name="home_apps_still_allowed">Vẫn được cho phép: %1$s</string>

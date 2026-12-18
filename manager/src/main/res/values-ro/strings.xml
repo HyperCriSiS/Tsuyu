@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Nicio aplicație nu a solicitat încă Tsuyu.</string>
     <string name="home_apps_allow_all">Activează toate</string>
     <string name="home_apps_revoke_all">Dezactivează toate</string>
-    <string name="home_apps_pause_all">Întrerupe toate</string>
+    <string name="home_apps_pause_all">Întrerupe cele active</string>
     <string name="home_apps_paused">Întrerupt</string>
     <string name="home_apps_resume">Reia</string>
     <string name="home_apps_still_allowed">Încă permise: %1$s</string>

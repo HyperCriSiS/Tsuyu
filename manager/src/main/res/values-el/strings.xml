@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Καμία εφαρμογή δεν έχει ζητήσει ακόμη το Tsuyu.</string>
     <string name="home_apps_allow_all">Ενεργοποίηση όλων</string>
     <string name="home_apps_revoke_all">Απενεργοποίηση όλων</string>
-    <string name="home_apps_pause_all">Παύση όλων</string>
+    <string name="home_apps_pause_all">Παύση ενεργών</string>
     <string name="home_apps_paused">Σε παύση</string>
     <string name="home_apps_resume">Συνέχιση</string>
     <string name="home_apps_still_allowed">Επιτρέπονται ακόμα: %1$s</string>

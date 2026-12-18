@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Tsuyu še ni zahtevala nobena aplikacija.</string>
     <string name="home_apps_allow_all">Vklopi vse</string>
     <string name="home_apps_revoke_all">Izklopi vse</string>
-    <string name="home_apps_pause_all">Začasno ustavi vse</string>
+    <string name="home_apps_pause_all">Začasno ustavi aktivne</string>
     <string name="home_apps_paused">Začasno ustavljeno</string>
     <string name="home_apps_resume">Nadaljuj</string>
     <string name="home_apps_still_allowed">Še vedno dovoljeno: %1$s</string>

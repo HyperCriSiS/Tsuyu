@@ -386,7 +386,7 @@
     <string name="home_apps_empty">لم يطلب أي تطبيق Tsuyu حتى الآن.</string>
     <string name="home_apps_allow_all">تفعيل الكل</string>
     <string name="home_apps_revoke_all">إيقاف الكل</string>
-    <string name="home_apps_pause_all">إيقاف الكل مؤقتًا</string>
+    <string name="home_apps_pause_all">إيقاف النشطة مؤقتًا</string>
     <string name="home_apps_paused">متوقف مؤقتًا</string>
     <string name="home_apps_resume">استئناف</string>
     <string name="home_apps_still_allowed">ما زال مسموحًا: %1$s</string>

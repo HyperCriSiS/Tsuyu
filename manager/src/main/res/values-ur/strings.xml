@@ -386,7 +386,7 @@
     <string name="home_apps_empty">ابھی تک کسی ایپ نے Tsuyu نہیں مانگا۔</string>
     <string name="home_apps_allow_all">سب آن کریں</string>
     <string name="home_apps_revoke_all">سب بند کریں</string>
-    <string name="home_apps_pause_all">سب موقوف کریں</string>
+    <string name="home_apps_pause_all">فعال موقوف کریں</string>
     <string name="home_apps_paused">موقوف ہے</string>
     <string name="home_apps_resume">دوبارہ شروع کریں</string>
     <string name="home_apps_still_allowed">اب بھی اجازت یافتہ: %1$s</string>

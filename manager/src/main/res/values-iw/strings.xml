@@ -386,7 +386,7 @@
     <string name="home_apps_empty">אף אפליקציה עדיין לא ביקשה את Tsuyu.</string>
     <string name="home_apps_allow_all">הפעלת הכול</string>
     <string name="home_apps_revoke_all">כיבוי הכול</string>
-    <string name="home_apps_pause_all">השהיית הכול</string>
+    <string name="home_apps_pause_all">השהיית הפעילים</string>
     <string name="home_apps_paused">מושהה</string>
     <string name="home_apps_resume">המשך</string>
     <string name="home_apps_still_allowed">עדיין מורשות: %1$s</string>

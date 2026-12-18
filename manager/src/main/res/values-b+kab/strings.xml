@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Ulac asnas i yessuteren Tsuyu ar tura.</string>
     <string name="home_apps_allow_all">Rmed akk</string>
     <string name="home_apps_revoke_all">Sens akk</string>
-    <string name="home_apps_pause_all">Seḥbes akk</string>
+    <string name="home_apps_pause_all">Seḥbes iremden</string>
     <string name="home_apps_paused">Yeḥbes</string>
     <string name="home_apps_resume">Kemmel</string>
     <string name="home_apps_still_allowed">Mazal yettwasireg: %1$s</string>

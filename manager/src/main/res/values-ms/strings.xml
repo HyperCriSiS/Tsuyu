@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Belum ada apl yang meminta Tsuyu.</string>
     <string name="home_apps_allow_all">Hidupkan semua</string>
     <string name="home_apps_revoke_all">Matikan semua</string>
-    <string name="home_apps_pause_all">Jeda semua</string>
+    <string name="home_apps_pause_all">Jeda yang aktif</string>
     <string name="home_apps_paused">Dijeda</string>
     <string name="home_apps_resume">Sambung semula</string>
     <string name="home_apps_still_allowed">Masih dibenarkan: %1$s</string>

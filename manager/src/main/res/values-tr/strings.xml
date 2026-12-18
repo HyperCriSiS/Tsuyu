@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Henüz hiçbir uygulama Tsuyu\'yu istemedi.</string>
     <string name="home_apps_allow_all">Tümünü aç</string>
     <string name="home_apps_revoke_all">Tümünü kapat</string>
-    <string name="home_apps_pause_all">Tümünü duraklat</string>
+    <string name="home_apps_pause_all">Etkinleri duraklat</string>
     <string name="home_apps_paused">Duraklatıldı</string>
     <string name="home_apps_resume">Devam ettir</string>
     <string name="home_apps_still_allowed">Hâlâ izin verilenler: %1$s</string>

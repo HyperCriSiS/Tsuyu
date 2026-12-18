@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Dotychměst njejo žedna aplikacija wó Tsuyu pšosyła.</string>
     <string name="home_apps_allow_all">Wšykne zašaltowaś</string>
     <string name="home_apps_revoke_all">Wšykne wótšaltowaś</string>
-    <string name="home_apps_pause_all">Wšykne pawzěrowaś</string>
+    <string name="home_apps_pause_all">Aktiwne pawzěrowaś</string>
     <string name="home_apps_paused">Pawzěrowane</string>
     <string name="home_apps_resume">Pókšacowaś</string>
     <string name="home_apps_still_allowed">Hyšći dowólone: %1$s</string>

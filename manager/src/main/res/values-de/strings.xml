@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Noch keine App hat Tsuyu angefragt.</string>
     <string name="home_apps_allow_all">Alle aktivieren</string>
     <string name="home_apps_revoke_all">Alle deaktivieren</string>
-    <string name="home_apps_pause_all">Alle pausieren</string>
+    <string name="home_apps_pause_all">Aktive pausieren</string>
     <string name="home_apps_paused">Pausiert</string>
     <string name="home_apps_resume">Fortsetzen</string>
     <string name="home_apps_still_allowed">Weiterhin freigegeben: %1$s</string>

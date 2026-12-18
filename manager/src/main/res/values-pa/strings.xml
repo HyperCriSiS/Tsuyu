@@ -386,7 +386,7 @@
     <string name="home_apps_empty">ਹਾਲੇ ਤੱਕ ਕਿਸੇ ਐਪ ਨੇ Tsuyu ਨਹੀਂ ਮੰਗਿਆ।</string>
     <string name="home_apps_allow_all">ਸਭ ਚਾਲੂ ਕਰੋ</string>
     <string name="home_apps_revoke_all">ਸਭ ਬੰਦ ਕਰੋ</string>
-    <string name="home_apps_pause_all">ਸਭ ਰੋਕੋ</string>
+    <string name="home_apps_pause_all">ਚਾਲੂ ਵਾਲੇ ਰੋਕੋ</string>
     <string name="home_apps_paused">ਰੋਕਿਆ ਹੋਇਆ</string>
     <string name="home_apps_resume">ਮੁੜ ਚਾਲੂ ਕਰੋ</string>
     <string name="home_apps_still_allowed">ਹਾਲੇ ਵੀ ਇਜਾਜ਼ਤ ਹੈ: %1$s</string>

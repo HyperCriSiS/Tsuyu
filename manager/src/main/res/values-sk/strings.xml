@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Tsuyu zatiaľ nepožiadala žiadna aplikácia.</string>
     <string name="home_apps_allow_all">Zapnúť všetko</string>
     <string name="home_apps_revoke_all">Vypnúť všetko</string>
-    <string name="home_apps_pause_all">Pozastaviť všetko</string>
+    <string name="home_apps_pause_all">Pozastaviť aktívne</string>
     <string name="home_apps_paused">Pozastavené</string>
     <string name="home_apps_resume">Obnoviť</string>
     <string name="home_apps_still_allowed">Stále povolené: %1$s</string>

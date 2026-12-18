@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Ingen app har bede om Tsuyu enno.</string>
     <string name="home_apps_allow_all">Slå på alle</string>
     <string name="home_apps_revoke_all">Slå av alle</string>
-    <string name="home_apps_pause_all">Set alle på pause</string>
+    <string name="home_apps_pause_all">Set aktive på pause</string>
     <string name="home_apps_paused">På pause</string>
     <string name="home_apps_resume">Hald fram</string>
     <string name="home_apps_still_allowed">Framleis tillate: %1$s</string>
