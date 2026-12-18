@@ -252,13 +252,30 @@ public class ShizukuSettings {
         return null;
     }
 
+    /** Whether a receiver is on while the first one is off, or the other way round. */
+    static boolean automationReceiversDiffer(int[] states) {
+        boolean first = states[0] == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+        for (int state : states) {
+            if ((state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) != first) return true;
+        }
+        return false;
+    }
+
     public static void migrateAutomationIntents(Context context) {
         // Without readable settings the token is unknown; decide on a later start.
         if (getPreferences() instanceof EmptySharedPreferencesImpl) return;
         int state = context.getPackageManager().getComponentEnabledSetting(new ComponentName(context, AUTOMATION_RECEIVERS[0]));
         Boolean enable = automationIntentsAfterUpdate(state, sLocalPreferences.getString("auth_token", null),
             sLocalPreferences.getBoolean(KEY_AUTOMATION_OFF_WITHOUT_TOKEN, false));
-        if (enable == null) return;
+        if (enable == null) {
+            // A receiver added in an update starts off and has to follow the switch the user already set.
+            int[] states = new int[AUTOMATION_RECEIVERS.length];
+            for (int i = 0; i < states.length; i++) {
+                states[i] = context.getPackageManager().getComponentEnabledSetting(new ComponentName(context, AUTOMATION_RECEIVERS[i]));
+            }
+            if (automationReceiversDiffer(states)) setAutomationIntents(context, state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED);
+            return;
+        }
         setAutomationIntents(context, enable);
         if (!enable) sLocalPreferences.edit().putBoolean(KEY_AUTOMATION_OFF_WITHOUT_TOKEN, true).apply();
     }

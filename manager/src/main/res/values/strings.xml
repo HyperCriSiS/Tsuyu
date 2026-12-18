@@ -77,7 +77,7 @@
 
     <!-- Home - Automation -->
     <string name="home_automation_title">Control Tsuyu with automation apps</string>
-    <string name="home_automation_description">Apps like Tasker and MacroDroid can start and stop Tsuyu automatically with intents.</string>
+    <string name="home_automation_description">Apps like Tasker and MacroDroid can start and stop Tsuyu and check its state with intents.</string>
     <string name="home_automation_description_device_restriction">To use the start intent on this device, first turn on ADB over TCP by running %1$s from a computer.</string>
     <string name="home_automation_button_view_intents">View intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
