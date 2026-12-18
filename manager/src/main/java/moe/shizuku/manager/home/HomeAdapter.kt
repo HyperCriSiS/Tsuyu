@@ -9,11 +9,12 @@ import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.IdBasedRecyclerViewAdapter
 import rikka.recyclerview.IndexCreatorPool
 
-/** The cards of the status, log or tools tab, picked by [page]. */
+/** The cards of the status, log or tools tab, picked by [page]. Each tab has its own list and adapter. */
 class HomeAdapter(
     private val homeModel: HomeViewModel,
     private val appsModel: AppsViewModel,
     scope: CoroutineScope,
+    private val page: Int,
     private val onBulkAction: (BulkAction?) -> Unit,
 ) : IdBasedRecyclerViewAdapter(ArrayList()) {
 
@@ -21,12 +22,6 @@ class HomeAdapter(
     private val otherWaysCreator = OtherWaysViewHolder.creator(scope)
     private val checklistCreator = ChecklistViewHolder.creator(scope)
     private val appsCreator = HomeAppsViewHolder.creator({ appsModel.load(true) }, onBulkAction)
-
-    var page = R.id.tab_status
-        set(value) {
-            field = value
-            updateData()
-        }
 
     init {
         updateData()
@@ -57,7 +52,7 @@ class HomeAdapter(
 
         clear()
         // The apps card sets it again when it is bound.
-        onBulkAction(null)
+        if (page == R.id.tab_status) onBulkAction(null)
         if (page == R.id.tab_log) {
             addItem(ActivityLogViewHolder.CREATOR, null, ID_BOOT_LOG)
         } else if (page == R.id.tab_tools) {

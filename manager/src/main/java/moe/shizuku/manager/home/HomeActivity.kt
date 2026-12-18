@@ -4,6 +4,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.Manifest
 import android.net.Uri
 import android.os.Build
@@ -19,6 +20,8 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.AppBarLayout
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -60,7 +63,7 @@ abstract class HomeActivity : AppBarActivity() {
         if (!granted && !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_LOCAL_NETWORK)) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
         }
-        adapter.updateData()
+        updateTabs()
     }
 
     /** Asks for local network access, which a start after a reboot needs on Android 17 to run without a prompt. */
@@ -117,11 +120,29 @@ abstract class HomeActivity : AppBarActivity() {
     }
 
     private val appsModel: AppsViewModel by viewModels()
-    private val adapter by unsafeLazy {
-        HomeAdapter(homeModel, appsModel, lifecycleScope) {
-            if (it?.label != bulkAction?.label) invalidateOptionsMenu()
-            bulkAction = it
+    // One list per tab, kept while hidden: a switch only shows another list and binds nothing that did not change.
+    private val adapters by unsafeLazy {
+        listOf(R.id.tab_status, R.id.tab_log, R.id.tab_tools).associateWith { tab ->
+            HomeAdapter(homeModel, appsModel, lifecycleScope, tab) {
+                if (it?.label != bulkAction?.label) invalidateOptionsMenu()
+                bulkAction = it
+            }
         }
+    }
+
+    private fun list(tab: Int): RecyclerView = when (tab) {
+        R.id.tab_log -> binding.logList
+        R.id.tab_tools -> binding.toolsList
+        else -> binding.list
+    }
+
+    // A hidden list binds only once it is shown again.
+    private fun updateTabs() = adapters.values.forEach { it.updateData() }
+
+    // Settings and log entries may change while a tab is hidden. Rebinding the shown tab is left to the
+    // observers, so a write during its own bind or click does not rebuild it.
+    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+        adapters.filterKeys { it != binding.bottomNav.selectedItemId }.values.forEach { it.updateData() }
     }
     private var bulkAction: BulkAction? = null
     private lateinit var binding: HomeActivityBinding
@@ -146,7 +167,7 @@ abstract class HomeActivity : AppBarActivity() {
 
         homeModel.serviceStatus.observe(this) {
             if (it.status == Status.SUCCESS) {
-                adapter.updateData()
+                updateTabs()
             }
         }
 
@@ -180,12 +201,12 @@ abstract class HomeActivity : AppBarActivity() {
 
         appsModel.grantedCount.observe(this) {
             if (it.status == Status.SUCCESS) {
-                adapter.updateData()
+                updateTabs()
             }
         }
 
         appsModel.packages.observe(this) {
-            if (it.status == Status.SUCCESS) adapter.updateData()
+            if (it.status == Status.SUCCESS) updateTabs()
         }
 
         UpdateHelper.signingKeyRequest = signingKeyRequest
@@ -210,10 +231,6 @@ abstract class HomeActivity : AppBarActivity() {
             }
         }
 
-        val recyclerView = binding.list
-        recyclerView.adapter = adapter
-        recyclerView.fixEdgeEffect()
-
         val cardSpacing = resources.getDimension(R.dimen.card_spacing)
         val marginHorizontal = resources.getDimension(R.dimen.margin_horizontal)
         val marginVertical = resources.getDimension(R.dimen.margin_vertical)
@@ -222,8 +239,14 @@ abstract class HomeActivity : AppBarActivity() {
         val edgeSpacingH = marginHorizontal
         val edgeSpacingV = marginVertical - itemSpacing
 
-        recyclerView.addItemSpacing(top = itemSpacing, bottom = itemSpacing)
-        recyclerView.addEdgeSpacing(top = edgeSpacingV, bottom = edgeSpacingV, left = edgeSpacingH, right = edgeSpacingH)
+        for ((tab, adapter) in adapters) {
+            val recyclerView = list(tab)
+            recyclerView.adapter = adapter
+            recyclerView.fixEdgeEffect()
+            recyclerView.addItemSpacing(top = itemSpacing, bottom = itemSpacing)
+            recyclerView.addEdgeSpacing(top = edgeSpacingV, bottom = edgeSpacingV, left = edgeSpacingH, right = edgeSpacingH)
+        }
+        ShizukuSettings.getPreferences().registerOnSharedPreferenceChangeListener(prefsListener)
 
         binding.bottomNav.setOnItemSelectedListener { item ->
             showTab(item.itemId)
@@ -238,10 +261,10 @@ abstract class HomeActivity : AppBarActivity() {
     }
 
     private fun showTab(id: Int) {
-        val list = id != R.id.tab_settings
-        binding.list.isVisible = list
-        binding.settingsContainer.isVisible = !list
-        if (list) adapter.page = id
+        for (tab in adapters.keys) list(tab).isVisible = tab == id
+        binding.settingsContainer.isVisible = id == R.id.tab_settings
+        // Each list keeps its own scroll position, so the app bar follows the one shown.
+        if (id != R.id.tab_settings) findViewById<AppBarLayout>(R.id.toolbar_container).setLifted(list(id).canScrollVertically(-1))
 
         if (id == R.id.tab_settings && supportFragmentManager.findFragmentById(R.id.settings_container) == null) {
             supportFragmentManager.beginTransaction().add(R.id.settings_container, SettingsFragment()).commit()
@@ -315,6 +338,7 @@ abstract class HomeActivity : AppBarActivity() {
 
     override fun onDestroy() {
         ShizukuStateMachine.removeListener(stateListener)
+        ShizukuSettings.getPreferences().unregisterOnSharedPreferenceChangeListener(prefsListener)
         // A newer instance may already have taken the slot.
         if (UpdateHelper.signingKeyRequest === signingKeyRequest) UpdateHelper.signingKeyRequest = null
         super.onDestroy()
