@@ -75,6 +75,10 @@ internal fun servicesToSave(checked: Collection<String>, listed: Collection<Stri
     }
 }
 
+/** The services checked when the list appears: all of them for an app that may use every service, else the stored ones. */
+internal fun initiallyChecked(stored: Collection<String>, listed: Collection<String>): Set<String> =
+    if (stored.isEmpty()) listed.toSet() else stored.toSet()
+
 /**
  * Whether none of the [listed] services is checked. "Select none" means no service, while an empty list stores all of
  * them, so saving then turns the system services scope off.
@@ -220,6 +224,9 @@ private fun showScopes(
             listScroll.isVisible = true
             // Saved services that are not running now stay on top, checked.
             listed += (services + names).distinct()
+            // No stored service means all of them, so the list starts with every one checked.
+            selected.clear()
+            selected += initiallyChecked(services, listed)
             listed.forEach { name ->
                 list.addView(row(CheckBox(context)).apply {
                     text = name

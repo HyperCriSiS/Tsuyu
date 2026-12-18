@@ -82,4 +82,15 @@ class ScopesDialogTest {
         assertFalse(noServiceChecked(listOf(""), emptyList()))
         assertFalse(noServiceChecked(emptyList(), emptyList()))
     }
+
+    @Test
+    fun anAppWithAllServicesStartsWithEveryListedServiceChecked() {
+        val listed = listOf("a", "b", "c")
+        val checked = initiallyChecked(emptyList(), listed)
+        assertEquals(setOf("a", "b", "c"), checked)
+        // Saving it unchanged keeps all services and the scope on.
+        assertEquals(emptyList<String>(), servicesToSave(checked, listed))
+        assertEquals(false, noServiceChecked(checked, listed))
+        assertEquals(setOf("b"), initiallyChecked(listOf("b"), listed))
+    }
 }
