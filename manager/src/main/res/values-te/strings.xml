@@ -386,7 +386,7 @@
     <string name="home_apps_empty">ఇంకా ఏ యాప్ Tsuyuను అభ్యర్థించలేదు.</string>
     <string name="home_apps_allow_all">అన్నింటినీ ఆన్ చేయి</string>
     <string name="home_apps_revoke_all">అన్నింటినీ ఆఫ్ చేయి</string>
-    <string name="home_apps_pause_all">అన్నింటినీ పాజ్ చేయి</string>
+    <string name="home_apps_pause_all">యాక్టివ్‌వి పాజ్ చేయి</string>
     <string name="home_apps_paused">పాజ్ చేయబడింది</string>
     <string name="home_apps_resume">కొనసాగించు</string>
     <string name="home_apps_still_allowed">ఇంకా అనుమతించినవి: %1$s</string>

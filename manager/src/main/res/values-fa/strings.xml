@@ -386,7 +386,7 @@
     <string name="home_apps_empty">هنوز هیچ برنامه‌ای Tsuyu را درخواست نکرده است.</string>
     <string name="home_apps_allow_all">روشن کردن همه</string>
     <string name="home_apps_revoke_all">خاموش کردن همه</string>
-    <string name="home_apps_pause_all">توقف موقت همه</string>
+    <string name="home_apps_pause_all">توقف موقت فعال‌ها</string>
     <string name="home_apps_paused">موقتاً متوقف شده</string>
     <string name="home_apps_resume">ازسرگیری</string>
     <string name="home_apps_still_allowed">هنوز مجاز: %1$s</string>

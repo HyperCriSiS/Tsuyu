@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Mikään sovellus ei ole vielä pyytänyt Tsuyua.</string>
     <string name="home_apps_allow_all">Ota kaikki käyttöön</string>
     <string name="home_apps_revoke_all">Poista kaikki käytöstä</string>
-    <string name="home_apps_pause_all">Keskeytä kaikki</string>
+    <string name="home_apps_pause_all">Keskeytä käytössä olevat</string>
     <string name="home_apps_paused">Keskeytetty</string>
     <string name="home_apps_resume">Jatka</string>
     <string name="home_apps_still_allowed">Edelleen sallitut: %1$s</string>

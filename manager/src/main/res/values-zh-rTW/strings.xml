@@ -386,7 +386,7 @@
     <string name="home_apps_empty">還沒有應用程式要求使用 Tsuyu。</string>
     <string name="home_apps_allow_all">全部開啟</string>
     <string name="home_apps_revoke_all">全部關閉</string>
-    <string name="home_apps_pause_all">全部暫停</string>
+    <string name="home_apps_pause_all">暫停已開啟項</string>
     <string name="home_apps_paused">已暫停</string>
     <string name="home_apps_resume">恢復</string>
     <string name="home_apps_still_allowed">仍然允許：%1$s</string>

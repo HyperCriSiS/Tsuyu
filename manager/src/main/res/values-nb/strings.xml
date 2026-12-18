@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Ingen app har bedt om Tsuyu ennå.</string>
     <string name="home_apps_allow_all">Slå på alle</string>
     <string name="home_apps_revoke_all">Slå av alle</string>
-    <string name="home_apps_pause_all">Sett alle på pause</string>
+    <string name="home_apps_pause_all">Sett aktive på pause</string>
     <string name="home_apps_paused">På pause</string>
     <string name="home_apps_resume">Gjenoppta</string>
     <string name="home_apps_still_allowed">Fortsatt tillatt: %1$s</string>

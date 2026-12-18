@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Nog geen program het Tsuyu versoek nie.</string>
     <string name="home_apps_allow_all">Skakel almal aan</string>
     <string name="home_apps_revoke_all">Skakel almal af</string>
-    <string name="home_apps_pause_all">Onderbreek almal</string>
+    <string name="home_apps_pause_all">Onderbreek aktiewe</string>
     <string name="home_apps_paused">Onderbreek</string>
     <string name="home_apps_resume">Hervat</string>
     <string name="home_apps_still_allowed">Steeds toegelaat: %1$s</string>

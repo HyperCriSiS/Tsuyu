@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Ez da aplikaziorik Tsuyu eskatzen hasi oraindik.</string>
     <string name="home_apps_allow_all">Aktibatu guztiak</string>
     <string name="home_apps_revoke_all">Desaktibatu guztiak</string>
-    <string name="home_apps_pause_all">Pausatu guztiak</string>
+    <string name="home_apps_pause_all">Pausatu aktiboak</string>
     <string name="home_apps_paused">Pausatuta</string>
     <string name="home_apps_resume">Berrekin</string>
     <string name="home_apps_still_allowed">Oraindik baimenduta: %1$s</string>

@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Nog geen app heeft Tsuyu aangevraagd.</string>
     <string name="home_apps_allow_all">Alles inschakelen</string>
     <string name="home_apps_revoke_all">Alles uitschakelen</string>
-    <string name="home_apps_pause_all">Alles pauzeren</string>
+    <string name="home_apps_pause_all">Actieve pauzeren</string>
     <string name="home_apps_paused">Gepauzeerd</string>
     <string name="home_apps_resume">Hervatten</string>
     <string name="home_apps_still_allowed">Nog steeds toegestaan: %1$s</string>

@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Majun app xutz\'onoj chik Tsuyu.</string>
     <string name="home_apps_allow_all">Tayaka\' ronojel</string>
     <string name="home_apps_revoke_all">Tachupu\' ronojel</string>
-    <string name="home_apps_pause_all">Taq\'ata\' ronojel</string>
+    <string name="home_apps_pause_all">Taq\'ata\' jeb\'ël tzijon</string>
     <string name="home_apps_paused">Q\'aton</string>
     <string name="home_apps_resume">Titikïr chik</string>
     <string name="home_apps_still_allowed">K\'a k\'o na b\'ey chike: %1$s</string>

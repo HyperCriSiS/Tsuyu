@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Одоогоор Tsuyu-г хүссэн апп алга.</string>
     <string name="home_apps_allow_all">Бүгдийг асаах</string>
     <string name="home_apps_revoke_all">Бүгдийг унтраах</string>
-    <string name="home_apps_pause_all">Бүгдийг түр зогсоох</string>
+    <string name="home_apps_pause_all">Идэвхтэйг түр зогсоох</string>
     <string name="home_apps_paused">Түр зогсоосон</string>
     <string name="home_apps_resume">Үргэлжлүүлэх</string>
     <string name="home_apps_still_allowed">Зөвшөөрсөн хэвээр: %1$s</string>

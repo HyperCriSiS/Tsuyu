@@ -386,7 +386,7 @@
     <string name="home_apps_empty">ჯერ არც ერთ აპს არ უთხოვია Tsuyu.</string>
     <string name="home_apps_allow_all">ყველას ჩართვა</string>
     <string name="home_apps_revoke_all">ყველას გამორთვა</string>
-    <string name="home_apps_pause_all">ყველას შეჩერება</string>
+    <string name="home_apps_pause_all">აქტიურების შეჩერება</string>
     <string name="home_apps_paused">შეჩერებულია</string>
     <string name="home_apps_resume">გაგრძელება</string>
     <string name="home_apps_still_allowed">ჯერ კიდევ დაშვებულია: %1$s</string>

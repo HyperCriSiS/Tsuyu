@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Nijedna aplikacija još nije zatražila Tsuyu.</string>
     <string name="home_apps_allow_all">Uključi sve</string>
     <string name="home_apps_revoke_all">Isključi sve</string>
-    <string name="home_apps_pause_all">Pauziraj sve</string>
+    <string name="home_apps_pause_all">Pauziraj aktivne</string>
     <string name="home_apps_paused">Pauzirano</string>
     <string name="home_apps_resume">Nastavi</string>
     <string name="home_apps_still_allowed">Još uvijek dozvoljeno: %1$s</string>

@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Hələ heç bir tətbiq Tsuyu tələb etməyib.</string>
     <string name="home_apps_allow_all">Hamısını aktiv et</string>
     <string name="home_apps_revoke_all">Hamısını deaktiv et</string>
-    <string name="home_apps_pause_all">Hamısını dayandır</string>
+    <string name="home_apps_pause_all">Aktivləri dayandır</string>
     <string name="home_apps_paused">Dayandırılıb</string>
     <string name="home_apps_resume">Davam et</string>
     <string name="home_apps_still_allowed">Hələ də icazəli: %1$s</string>

@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Cap aplicació ha sol·licitat Tsuyu encara.</string>
     <string name="home_apps_allow_all">Activa-ho tot</string>
     <string name="home_apps_revoke_all">Desactiva-ho tot</string>
-    <string name="home_apps_pause_all">Posa-ho tot en pausa</string>
+    <string name="home_apps_pause_all">Posa en pausa els actius</string>
     <string name="home_apps_paused">En pausa</string>
     <string name="home_apps_resume">Reprèn</string>
     <string name="home_apps_still_allowed">Encara permeses: %1$s</string>

@@ -386,7 +386,7 @@
     <string name="home_apps_empty">Tsuyu をリクエストしたアプリはまだありません。</string>
     <string name="home_apps_allow_all">すべてオンにする</string>
     <string name="home_apps_revoke_all">すべてオフにする</string>
-    <string name="home_apps_pause_all">すべて一時停止</string>
+    <string name="home_apps_pause_all">オンのものを一時停止</string>
     <string name="home_apps_paused">一時停止中</string>
     <string name="home_apps_resume">再開</string>
     <string name="home_apps_still_allowed">まだ許可されています: %1$s</string>
