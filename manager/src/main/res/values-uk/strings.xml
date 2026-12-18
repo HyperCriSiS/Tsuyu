@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Торкніться, щоб керувати дозволеними застосунками]]></string>
     <string name="home_app_management_empty">Тут з’являються застосунки, які запитують або оголошують дозвіл Shizuku.</string>
     <string name="home_automation_title">Керування Tsuyu з застосунків автоматизації</string>
-    <string name="home_automation_description">Застосунки на кшталт Tasker і MacroDroid можуть автоматично запускати й зупиняти Tsuyu через інтенти.</string>
+    <string name="home_automation_description">Застосунки на кшталт Tasker і MacroDroid можуть автоматично запускати й зупиняти Tsuyu та перевіряти його стан через інтенти.</string>
     <string name="home_automation_description_device_restriction">Щоб використовувати інтент запуску на цьому пристрої, спершу ввімкніть ADB через TCP, виконавши %1$s з комп’ютера.</string>
     <string name="home_automation_button_view_intents">Показати інтенти</string>
     <string name="home_automation_bottom_sheet_intents">Інтенти</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Нагадувати про запуск після перезавантаження</string>
     <string name="settings_remind_after_boot_summary_boot">«Запуск під час завантаження» сам повідомляє про проблеми</string>
     <string name="notification_service_start_open_app">Відкрийте Tsuyu, щоб запустити його</string>
-    <string name="home_automation_allow_intents">Дозволити інтенти запуску й зупинки</string>
+    <string name="home_automation_allow_intents">Дозволити інтенти запуску, зупинки й стану</string>
     <string name="settings_tcp_mode">Режим TCP</string>
     <string name="settings_tcp_mode_summary">"Дозволяє Tsuyu перезапускатися без Wi-Fi. (Після запуску пристрою Tsuyu має запуститися принаймні один раз.) Поки ввімкнено режим TCP, порт ADB залишається відкритим у мережі."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Порт TCP закриється негайно. Щоб знову ввімкнути режим TCP, потрібен Wi-Fi. Продовжити?"</string>

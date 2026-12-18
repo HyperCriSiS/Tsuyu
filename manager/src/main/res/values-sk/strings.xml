@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Ťuknutím spravujete povolené aplikácie]]></string>
     <string name="home_app_management_empty">Tu sa zobrazia aplikácie, ktoré žiadajú o povolenie Shizuku alebo ho uvádzajú.</string>
     <string name="home_automation_title">Ovládanie Tsuyu pomocou aplikácií na automatizáciu</string>
-    <string name="home_automation_description">Aplikácie ako Tasker a MacroDroid môžu Tsuyu automaticky spúšťať a zastavovať pomocou intentov.</string>
+    <string name="home_automation_description">Aplikácie ako Tasker a MacroDroid môžu Tsuyu automaticky spúšťať, zastavovať a zisťovať jeho stav pomocou intentov.</string>
     <string name="home_automation_description_device_restriction">Ak chcete na tomto zariadení použiť intent na spustenie, najprv zapnite ADB cez TCP spustením %1$s z počítača.</string>
     <string name="home_automation_button_view_intents">Zobraziť intenty</string>
     <string name="home_automation_bottom_sheet_intents">Intenty</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Pripomenúť spustenie po reštarte zariadenia</string>
     <string name="settings_remind_after_boot_summary_boot">„Spustiť pri štarte zariadenia“ hlási problémy samo</string>
     <string name="notification_service_start_open_app">Otvorte Tsuyu a spustite ho</string>
-    <string name="home_automation_allow_intents">Povoliť intenty na spustenie a zastavenie</string>
+    <string name="home_automation_allow_intents">Povoliť intenty na spustenie, zastavenie a stav</string>
     <string name="settings_tcp_mode">Režim TCP</string>
     <string name="settings_tcp_mode_summary">"Umožní Tsuyu reštartovať sa bez Wi-Fi. (Tsuyu musela od spustenia zariadenia aspoň raz bežať.) Kým je režim TCP zapnutý, port ADB zostáva v sieti otvorený."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP sa okamžite zatvorí. Opätovné zapnutie režimu TCP vyžaduje Wi-Fi. Pokračovať?"</string>

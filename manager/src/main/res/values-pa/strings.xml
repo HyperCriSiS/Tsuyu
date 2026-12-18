@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[ਇਜਾਜ਼ਤ ਵਾਲੀਆਂ ਐਪਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ]]></string>
     <string name="home_app_management_empty">ਜਿਹੜੀਆਂ ਐਪਾਂ Shizuku ਇਜਾਜ਼ਤ ਮੰਗਦੀਆਂ ਜਾਂ ਐਲਾਨ ਕਰਦੀਆਂ ਹਨ, ਉਹ ਇੱਥੇ ਦਿਸਦੀਆਂ ਹਨ।</string>
     <string name="home_automation_title">ਆਟੋਮੇਸ਼ਨ ਐਪਾਂ ਨਾਲ Tsuyu ਨੂੰ ਕੰਟਰੋਲ ਕਰੋ</string>
-    <string name="home_automation_description">Tasker ਅਤੇ MacroDroid ਵਰਗੀਆਂ ਐਪਾਂ intents ਨਾਲ Tsuyu ਨੂੰ ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਕਰ ਸਕਦੀਆਂ ਹਨ।</string>
+    <string name="home_automation_description">Tasker ਅਤੇ MacroDroid ਵਰਗੀਆਂ ਐਪਾਂ intents ਨਾਲ Tsuyu ਨੂੰ ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਕਰ ਸਕਦੀਆਂ ਹਨ ਅਤੇ ਉਸ ਦੀ ਸਥਿਤੀ ਜਾਂਚ ਸਕਦੀਆਂ ਹਨ।</string>
     <string name="home_automation_description_device_restriction">ਇਸ ਡੀਵਾਈਸ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰਨ ਵਾਲਾ intent ਵਰਤਣ ਲਈ, ਪਹਿਲਾਂ ਕੰਪਿਊਟਰ ਤੋਂ %1$s ਚਲਾ ਕੇ TCP ਉੱਤੇ ADB ਚਾਲੂ ਕਰੋ।</string>
     <string name="home_automation_button_view_intents">Intents ਦੇਖੋ</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">ਰੀਬੂਟ ਤੋਂ ਬਾਅਦ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਯਾਦ ਕਰਵਾਓ</string>
     <string name="settings_remind_after_boot_summary_boot">“ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ” ਸਮੱਸਿਆਵਾਂ ਬਾਰੇ ਆਪ ਦੱਸਦਾ ਹੈ</string>
     <string name="notification_service_start_open_app">ਸ਼ੁਰੂ ਕਰਨ ਲਈ Tsuyu ਖੋਲ੍ਹੋ</string>
-    <string name="home_automation_allow_intents">ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਕਰਨ ਵਾਲੇ Intents ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="home_automation_allow_intents">ਸ਼ੁਰੂ, ਬੰਦ ਅਤੇ ਸਥਿਤੀ ਵਾਲੇ Intents ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="settings_tcp_mode">TCP ਮੋਡ</string>
     <string name="settings_tcp_mode_summary">"Tsuyu ਨੂੰ Wi-Fi ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਸ਼ੁਰੂ ਹੋਣ ਦਿੰਦਾ ਹੈ। (ਡੀਵਾਈਸ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ Tsuyu ਇੱਕ ਵਾਰ ਚੱਲਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।) ਜਦੋਂ ਤੱਕ TCP ਮੋਡ ਚਾਲੂ ਹੈ, ADB ਪੋਰਟ ਨੈੱਟਵਰਕ \'ਤੇ ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ।"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP ਪੋਰਟ ਤੁਰੰਤ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ। TCP ਮੋਡ ਨੂੰ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰਨ ਲਈ Wi-Fi ਦੀ ਲੋੜ ਹੈ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?"</string>

@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[অনুমোদিত অ্যাপ পরিচালনা করতে ট্যাপ করুন]]></string>
     <string name="home_app_management_empty">যে অ্যাপগুলো Shizuku অনুমতি চায় বা ঘোষণা করে সেগুলো এখানে দেখা যাবে।</string>
     <string name="home_automation_title">অটোমেশন অ্যাপ দিয়ে Tsuyu নিয়ন্ত্রণ করুন</string>
-    <string name="home_automation_description">Tasker ও MacroDroid-এর মতো অ্যাপ Intent দিয়ে নিজে থেকেই Tsuyu চালু ও বন্ধ করতে পারে।</string>
+    <string name="home_automation_description">Tasker ও MacroDroid-এর মতো অ্যাপ Intent দিয়ে নিজে থেকেই Tsuyu চালু ও বন্ধ করতে এবং এর অবস্থা পরীক্ষা করতে পারে।</string>
     <string name="home_automation_description_device_restriction">এই ডিভাইসে স্টার্ট Intent ব্যবহার করতে আগে কম্পিউটার থেকে %1$s চালিয়ে TCP-তে ADB চালু করুন।</string>
     <string name="home_automation_button_view_intents">Intent দেখুন</string>
     <string name="home_automation_bottom_sheet_intents">Intent</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">রিবুটের পরে চালু করার কথা মনে করিয়ে দিন</string>
     <string name="settings_remind_after_boot_summary_boot">“বুটের সময় চালু করুন” নিজেই সমস্যার কথা জানায়</string>
     <string name="notification_service_start_open_app">চালু করতে Tsuyu খুলুন</string>
-    <string name="home_automation_allow_intents">চালু ও বন্ধ করার Intent-এর অনুমতি দিন</string>
+    <string name="home_automation_allow_intents">চালু, বন্ধ ও অবস্থার Intent-এর অনুমতি দিন</string>
     <string name="settings_tcp_mode">TCP মোড</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi ছাড়াই Tsuyu আবার চালু হতে দেয়। (ডিভাইস চালু হওয়ার পর Tsuyu অন্তত একবার চলে থাকতে হবে।) TCP মোড চালু থাকা অবস্থায় ADB পোর্ট নেটওয়ার্কে খোলা থাকে।"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP পোর্ট সঙ্গে সঙ্গে বন্ধ হয়ে যাবে। TCP মোড আবার চালু করতে Wi-Fi লাগবে। চালিয়ে যাবেন?"</string>

@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Нажмите, чтобы управлять разрешёнными приложениями]]></string>
     <string name="home_app_management_empty">Здесь появятся приложения, которые запрашивают или объявляют разрешение Shizuku.</string>
     <string name="home_automation_title">Управление Tsuyu из приложений автоматизации</string>
-    <string name="home_automation_description">Приложения вроде Tasker и MacroDroid могут автоматически запускать и останавливать Tsuyu с помощью intent.</string>
+    <string name="home_automation_description">Приложения вроде Tasker и MacroDroid могут автоматически запускать и останавливать Tsuyu и проверять его состояние с помощью intent.</string>
     <string name="home_automation_description_device_restriction">Чтобы использовать intent запуска на этом устройстве, сначала включите ADB через TCP, выполнив %1$s с компьютера.</string>
     <string name="home_automation_button_view_intents">Показать intent</string>
     <string name="home_automation_bottom_sheet_intents">Intent</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Напоминать о запуске после перезагрузки</string>
     <string name="settings_remind_after_boot_summary_boot">«Запуск при загрузке» сам сообщает о проблемах</string>
     <string name="notification_service_start_open_app">Откройте Tsuyu, чтобы запустить его</string>
-    <string name="home_automation_allow_intents">Разрешить intent для запуска и остановки</string>
+    <string name="home_automation_allow_intents">Разрешить intent для запуска, остановки и состояния</string>
     <string name="settings_tcp_mode">Режим TCP</string>
     <string name="settings_tcp_mode_summary">"Позволяет перезапускать Tsuyu без Wi-Fi. (Tsuyu должен был запускаться хотя бы раз после включения устройства.) Пока включён режим TCP, порт ADB остаётся открытым в сети."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Порт TCP будет закрыт сразу. Чтобы снова включить режим TCP, нужен Wi-Fi. Продолжить?"</string>

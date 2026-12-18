@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Trykk for å håndtere tillatte apper]]></string>
     <string name="home_app_management_empty">Apper som ber om eller oppgir Shizuku-tillatelsen, vises her.</string>
     <string name="home_automation_title">Styr Tsuyu med automatiseringsapper</string>
-    <string name="home_automation_description">Apper som Tasker og MacroDroid kan starte og stoppe Tsuyu automatisk med intents.</string>
+    <string name="home_automation_description">Apper som Tasker og MacroDroid kan starte og stoppe Tsuyu og sjekke statusen automatisk med intents.</string>
     <string name="home_automation_description_device_restriction">For å bruke start-intenten på denne enheten må du først slå på ADB over TCP ved å kjøre %1$s fra en datamaskin.</string>
     <string name="home_automation_button_view_intents">Vis intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Minn meg på å starte etter omstart</string>
     <string name="settings_remind_after_boot_summary_boot">«Start ved oppstart» melder selv fra om problemer</string>
     <string name="notification_service_start_open_app">Åpne Tsuyu for å starte den</string>
-    <string name="home_automation_allow_intents">Tillat intents for start og stopp</string>
+    <string name="home_automation_allow_intents">Tillat intents for start, stopp og status</string>
     <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Lar Tsuyu starte på nytt uten Wi-Fi. (Tsuyu må ha kjørt én gang siden enheten startet.) ADB-porten forblir åpen på nettverket så lenge TCP-modus er på."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten lukkes umiddelbart. For å slå på TCP-modus igjen trengs Wi-Fi. Fortsette?"</string>

@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[הקשה לניהול אפליקציות מורשות]]></string>
     <string name="home_app_management_empty">אפליקציות שמבקשות או מצהירות על הרשאת Shizuku יופיעו כאן.</string>
     <string name="home_automation_title">שליטה ב-Tsuyu באמצעות אפליקציות אוטומציה</string>
-    <string name="home_automation_description">אפליקציות כמו Tasker ו-MacroDroid יכולות להפעיל ולעצור את Tsuyu אוטומטית באמצעות Intents.</string>
+    <string name="home_automation_description">אפליקציות כמו Tasker ו-MacroDroid יכולות להפעיל ולעצור את Tsuyu ולבדוק את הסטטוס שלו אוטומטית באמצעות Intents.</string>
     <string name="home_automation_description_device_restriction">כדי להשתמש ב-Intent ההפעלה במכשיר הזה, יש להפעיל קודם את ADB דרך TCP על ידי הרצת %1$s ממחשב.</string>
     <string name="home_automation_button_view_intents">הצגת Intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">תזכורת להפעלה לאחר אתחול</string>
     <string name="settings_remind_after_boot_summary_boot">„הפעלה באתחול” מדווחת על בעיות בעצמה</string>
     <string name="notification_service_start_open_app">יש לפתוח את Tsuyu כדי להפעיל אותו</string>
-    <string name="home_automation_allow_intents">אישור Intents להפעלה ולעצירה</string>
+    <string name="home_automation_allow_intents">אישור Intents להפעלה, לעצירה ולסטטוס</string>
     <string name="settings_tcp_mode">מצב TCP</string>
     <string name="settings_tcp_mode_summary">"מאפשר ל-Tsuyu לפעול מחדש בלי Wi-Fi. (Tsuyu צריך לפעול פעם אחת מאז הפעלת המכשיר.) יציאת ה-ADB נשארת פתוחה ברשת כל עוד מצב TCP מופעל."</string>
     <string name="settings_tcp_mode_dialog_close_port">"יציאת ה-TCP תיסגר מיד. כדי להפעיל שוב את מצב TCP צריך Wi-Fi. להמשיך?"</string>

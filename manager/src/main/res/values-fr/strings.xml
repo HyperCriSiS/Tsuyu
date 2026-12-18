@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Appuyez pour gérer les applications autorisées]]></string>
     <string name="home_app_management_empty">Les applications qui demandent ou déclarent l\'autorisation Shizuku apparaissent ici.</string>
     <string name="home_automation_title">Contrôler Tsuyu avec des applications d\'automatisation</string>
-    <string name="home_automation_description">Des applications comme Tasker et MacroDroid peuvent démarrer et arrêter Tsuyu automatiquement avec des intents.</string>
+    <string name="home_automation_description">Des applications comme Tasker et MacroDroid peuvent démarrer et arrêter Tsuyu et vérifier son état automatiquement avec des intents.</string>
     <string name="home_automation_description_device_restriction">Pour utiliser l\'intent de démarrage sur cet appareil, activez d\'abord ADB sur TCP en exécutant %1$s depuis un ordinateur.</string>
     <string name="home_automation_button_view_intents">Afficher les intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Me rappeler de démarrer après un redémarrage</string>
     <string name="settings_remind_after_boot_summary_boot">« Démarrer au lancement de l\'appareil » signale lui-même les problèmes</string>
     <string name="notification_service_start_open_app">Ouvrez Tsuyu pour le démarrer</string>
-    <string name="home_automation_allow_intents">Autoriser les intents de démarrage et d\'arrêt</string>
+    <string name="home_automation_allow_intents">Autoriser les intents de démarrage, d\'arrêt et d\'état</string>
     <string name="settings_tcp_mode">Mode TCP</string>
     <string name="settings_tcp_mode_summary">"Permet à Tsuyu de redémarrer sans Wi-Fi. (Tsuyu doit avoir été exécuté une fois depuis le démarrage de l\'appareil.) Le port ADB reste ouvert sur le réseau tant que le mode TCP est activé."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Le port TCP se ferme immédiatement. Réactiver le mode TCP nécessite le Wi-Fi. Continuer ?"</string>

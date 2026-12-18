@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Tapitzij richin natzu\' ri app chi k\'o b\'ey chike]]></string>
     <string name="home_app_management_empty">Waral nikik\'üt ri app chi nikajo\' o nikik\'üt ri permiso Shizuku.</string>
     <string name="home_automation_title">Tichajij Tsuyu rik\'in app richin automatización</string>
-    <string name="home_automation_description">Ri app achi\'el Tasker y MacroDroid nikitikïr nikikirisaj y nikik\'isa\' Tsuyu rakän rik\'in intents.</string>
+    <string name="home_automation_description">Ri app achi\'el Tasker y MacroDroid nikitikïr nikikirisaj y nikik\'isa\' Tsuyu y nikitz\'ët ri rub\'anik rakän rik\'in intents.</string>
     <string name="home_automation_description_device_restriction">Richin nawokisaj ri intent richin kirisaj pa re samajib\'äl re\', nab\'ey tayaka\' ADB pa TCP, nakanöj %1$s pa jun kematz\'ib\'.</string>
     <string name="home_automation_button_view_intents">Tanaj ri intents</string>
     <string name="home_automation_bottom_sheet_intents">Intents</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Tanataj chwe richin ninkirisaj toq nitzij chik ri samajib\'äl</string>
     <string name="settings_remind_after_boot_summary_boot">«Tikirisaj toq nikirisäx ri samajib\'äl» nuya\' rutzijol ri k\'ayewal</string>
     <string name="notification_service_start_open_app">Tajaqa\' Tsuyu richin natikirisaj</string>
-    <string name="home_automation_allow_intents">Tiya\' q\'ij chi ke ri intents richin nikirisäx y nik\'is</string>
+    <string name="home_automation_allow_intents">Tiya\' q\'ij chi ke ri intents richin nikirisäx, nik\'is y rub\'anik</string>
     <string name="settings_tcp_mode">Modo TCP</string>
     <string name="settings_tcp_mode_summary">"Nuya\' b\'ey chi Tsuyu nikirisäx chik majun Wi-Fi. (Tsuyu k\'o chi xchakun jun mul chi rij xkirisäx ri samajib\'äl.) Ri ADB ruchi\' jaqäl pa ri k\'amab\'ey toq tzijon ri TCP rub\'anikil."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Ri puerto TCP nitz\'apïx chanin. Richin nayaka\' chik ri modo TCP nrajo\' Wi-Fi. ¿Nachäp chik?"</string>

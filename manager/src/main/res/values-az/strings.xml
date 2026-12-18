@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[İcazəli tətbiqləri idarə etmək üçün toxunun]]></string>
     <string name="home_app_management_empty">Shizuku icazəsini tələb edən və ya elan edən tətbiqlər burada görünür.</string>
     <string name="home_automation_title">Tsuyu tətbiqini avtomatlaşdırma tətbiqləri ilə idarə edin</string>
-    <string name="home_automation_description">Tasker və MacroDroid kimi tətbiqlər Tsuyu tətbiqini intent ilə avtomatik başlada və dayandıra bilər.</string>
+    <string name="home_automation_description">Tasker və MacroDroid kimi tətbiqlər Tsuyu tətbiqini intent ilə avtomatik başlada, dayandıra və statusunu yoxlaya bilər.</string>
     <string name="home_automation_description_device_restriction">Bu cihazda başlatma intentindən istifadə etmək üçün əvvəlcə kompüterdən %1$s icra edərək TCP üzərindən ADB-ni aktiv edin.</string>
     <string name="home_automation_button_view_intents">Intentlərə bax</string>
     <string name="home_automation_bottom_sheet_intents">Intentlər</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Yenidən yükləmədən sonra başlatmağı xatırlat</string>
     <string name="settings_remind_after_boot_summary_boot">“Yükləmə zamanı başlat” problemləri özü bildirir</string>
     <string name="notification_service_start_open_app">Başlatmaq üçün Tsuyu tətbiqini açın</string>
-    <string name="home_automation_allow_intents">Başlatma və dayandırma intentlərinə icazə ver</string>
+    <string name="home_automation_allow_intents">Başlatma, dayandırma və status intentlərinə icazə ver</string>
     <string name="settings_tcp_mode">TCP rejimi</string>
     <string name="settings_tcp_mode_summary">"Tsuyu tətbiqinin Wi-Fi olmadan yenidən başlamasına imkan verir. (Cihaz açıldıqdan sonra Tsuyu ən azı bir dəfə işləmiş olmalıdır.) TCP rejimi aktiv olduqca ADB portu şəbəkədə açıq qalır."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu dərhal bağlanır. TCP rejimini yenidən aktiv etmək üçün Wi-Fi lazımdır. Davam edilsin?"</string>

@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Koppintson az engedélyezett alkalmazások kezeléséhez]]></string>
     <string name="home_app_management_empty">Itt jelennek meg azok az alkalmazások, amelyek kérik vagy deklarálják a Shizuku-engedélyt.</string>
     <string name="home_automation_title">A Tsuyu vezérlése automatizálási alkalmazásokkal</string>
-    <string name="home_automation_description">Az olyan alkalmazások, mint a Tasker és a MacroDroid, intentekkel automatikusan el tudják indítani és le tudják állítani a Tsuyu-t.</string>
+    <string name="home_automation_description">Az olyan alkalmazások, mint a Tasker és a MacroDroid, intentekkel automatikusan el tudják indítani és le tudják állítani a Tsuyu-t, és le tudják kérdezni az állapotát.</string>
     <string name="home_automation_description_device_restriction">Az indítási intent ezen az eszközön való használatához előbb kapcsolja be az ADB-t TCP-n: futtassa a(z) %1$s parancsot számítógépről.</string>
     <string name="home_automation_button_view_intents">Intentek megjelenítése</string>
     <string name="home_automation_bottom_sheet_intents">Intentek</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Emlékeztetés az indításra újraindítás után</string>
     <string name="settings_remind_after_boot_summary_boot">Az „Indítás rendszerindításkor” maga jelzi a problémákat</string>
     <string name="notification_service_start_open_app">Az indításhoz nyissa meg a Tsuyu alkalmazást</string>
-    <string name="home_automation_allow_intents">Indító és leállító intentek engedélyezése</string>
+    <string name="home_automation_allow_intents">Indító, leállító és állapot-intentek engedélyezése</string>
     <string name="settings_tcp_mode">TCP-mód</string>
     <string name="settings_tcp_mode_summary">"Lehetővé teszi a Tsuyu újraindítását Wi-Fi nélkül. (A Tsuyu-nak az eszköz indítása óta egyszer futnia kellett.) Amíg a TCP mód be van kapcsolva, az ADB-port nyitva marad a hálózaton."</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP-port azonnal lezárul. A TCP-mód újbóli bekapcsolásához Wi-Fi kell. Folytatja?"</string>

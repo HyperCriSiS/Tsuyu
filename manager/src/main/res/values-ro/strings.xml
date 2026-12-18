@@ -59,7 +59,7 @@
     <string name="home_app_management_view_authorized_apps"><![CDATA[Atinge pentru a gestiona aplicațiile permise]]></string>
     <string name="home_app_management_empty">Aici apar aplicațiile care solicită sau declară permisiunea Shizuku.</string>
     <string name="home_automation_title">Controlează Tsuyu cu aplicații de automatizare</string>
-    <string name="home_automation_description">Aplicații precum Tasker și MacroDroid pot porni și opri Tsuyu automat cu intenții.</string>
+    <string name="home_automation_description">Aplicații precum Tasker și MacroDroid pot porni și opri Tsuyu și îi pot verifica starea automat cu intenții.</string>
     <string name="home_automation_description_device_restriction">Pentru a folosi intenția de pornire pe acest dispozitiv, activează mai întâi ADB prin TCP rulând %1$s de la un computer.</string>
     <string name="home_automation_button_view_intents">Afișează intențiile</string>
     <string name="home_automation_bottom_sheet_intents">Intenții</string>
@@ -155,7 +155,7 @@
     <string name="settings_remind_after_boot">Amintește-mi să pornesc după repornire</string>
     <string name="settings_remind_after_boot_summary_boot">„Pornire la boot” raportează singură problemele</string>
     <string name="notification_service_start_open_app">Deschide Tsuyu pentru a-l porni</string>
-    <string name="home_automation_allow_intents">Permite intențiile de pornire și oprire</string>
+    <string name="home_automation_allow_intents">Permite intențiile de pornire, oprire și stare</string>
     <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Permite Tsuyu să repornească fără Wi-Fi. (Tsuyu trebuie să fi rulat o dată de la pornirea dispozitivului.) Cât timp modul TCP este activat, portul ADB rămâne deschis în rețea."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Portul TCP se închide imediat. Reactivarea modului TCP necesită Wi-Fi. Continui?"</string>
