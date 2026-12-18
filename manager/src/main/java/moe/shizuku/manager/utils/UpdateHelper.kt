@@ -271,6 +271,7 @@ object UpdateHelper {
             }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
+            ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
             toast(R.string.update_failed)
         }
     }

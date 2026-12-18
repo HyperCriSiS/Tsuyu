@@ -125,8 +125,9 @@ object Backup {
             ?.let { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM, locale).format(it) } ?: name
 
     /** Which of the files in the folder go so that the [keep] newest backups stay. Files of others are never named. */
-    internal fun toDelete(names: Collection<String>, keep: Int): List<String> =
-        names.filter(NAME::matches).sortedByDescending(::stamp).drop(keep.coerceAtLeast(1))
+    internal fun toDelete(names: Collection<String>, keep: Int, written: String? = null): List<String> =
+        // The backup just [written] stays even if the clock went back and older names look newer.
+        names.filter(NAME::matches).sortedByDescending(::stamp).drop(keep.coerceAtLeast(1)) - setOfNotNull(written)
 
     /** An app gets a grant back only if every certificate it is signed with now was in the backup. */
     internal fun signersMatch(backup: Collection<String>, current: Collection<String>) =
@@ -286,7 +287,7 @@ object Backup {
         (resolver.openOutputStream(file) ?: throw IOException("not opened")).use { it.write(text.toByteArray()) }
         pointer.edit().putString(KEY_LAST_FILE, name).apply()
         val files = files(context)
-        val delete = toDelete(files.map { it.first }, prefs.getInt(KEY_KEEP, 5))
+        val delete = toDelete(files.map { it.first }, prefs.getInt(KEY_KEEP, 5), name)
         files.filter { it.first in delete }.forEach { runCatching { DocumentsContract.deleteDocument(resolver, it.second) } }
         return name
     }

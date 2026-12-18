@@ -896,8 +896,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     duration = 6000,
                     actionText = context.getString(R.string.snackbar_action_fix),
                     action = {
-                        fixing = true
-                        SettingsHelper.requestIgnoreBatteryOptimizations(context, batteryOptimizationListener)
+                        // Some devices have no such dialog: then the snackbar ends the wait as for a dismissal.
+                        fixing = runCatching { SettingsHelper.requestIgnoreBatteryOptimizations(context, batteryOptimizationListener) }.isSuccess
                     },
                     onDismiss = { if (!fixing && continuation.isActive) continuation.resume(false) }
                 )

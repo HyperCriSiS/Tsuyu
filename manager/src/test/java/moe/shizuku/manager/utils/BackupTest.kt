@@ -145,6 +145,8 @@ class BackupTest {
         assertEquals("Tsuyu-Backup-2026.12.19-08.00.00.json", newest)
         assertEquals(listOf(new, old), Backup.toDelete(listOf(old, newest, new), 1))
         assertEquals(listOf(old), Backup.toDelete(listOf(new, old, "Tsuyu-Backup-2026.12.18.json"), 1))
+        // After the clock went back the backup just written looks oldest, and still stays.
+        assertEquals(listOf(new), Backup.toDelete(listOf(newest, new, old), 1, old))
     }
 
     @Test

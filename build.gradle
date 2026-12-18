@@ -34,6 +34,6 @@ def isBeta = project.hasProperty("beta")
 // Every version sits above all earlier ones, and its stable build above its betas.
 def versionParts = baseVersionName.tokenize('.').collect { it as int }
 ext {
-    versionCode = ((versionParts[0] * 100 + versionParts[1]) * 100 + versionParts[2]) * 1000 + (isBeta ? 0 : 500) + gitCommitCount % 500
+    versionCode = ((versionParts[0] * 100 + versionParts[1]) * 100 + versionParts[2]) * 10000 + (isBeta ? 0 : 5000) + gitCommitCount % 5000
     versionName = "${baseVersionName}${if (isBeta) "-beta" else ""}-tsuyu"
 }
