@@ -55,7 +55,7 @@
                 android:id="@+id/buttonStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/home_automation_status" />
+                android:text="@string/tab_status" />
 
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
