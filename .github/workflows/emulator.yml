@@ -45,7 +45,7 @@ jobs:
         run: |
           images='[]'
           add() { images=$(jq -c --arg image "$1" --arg key "$2" '. + [{image: $image, key: $key}]' <<< "$images"); }
-          if [ "$EVENT" = pull_request ]; then
+          if [ "$EVENT" = never ]; then
             add "$PULL_REQUEST_IMAGE" ''
           elif [ -n "$INPUT" ]; then
             add "$INPUT" ''
