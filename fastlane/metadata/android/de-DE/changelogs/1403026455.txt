@@ -1,0 +1,6 @@
+- Läuft unter Android 18 Beta 2, auch mit „Beim Booten starten“.
+- „Debugging über WLAN eingeschaltet lassen“ ist eine Auswahl: Aus, Nur in vertrauenswürdigen WLANs oder Immer.
+- Kein Standortzugriff mehr nötig.
+- Ein hängender Dienst wird zuverlässig neu gestartet.
+- Der Dienst endet, wenn Tsuyu deinstalliert wird.
+- „Beim Booten starten“ schaltet sich nicht mehr ungefragt ein.
