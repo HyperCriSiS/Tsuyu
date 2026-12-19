@@ -623,7 +623,11 @@ def idle_stop():
     open_settings()
     tap_row("Stop when no app uses Tsuyu")
     tap("Off")
-    start()
+    # An app that was force-stopped, as open_settings does, is told about the boot again when it opens.
+    # So start on boot may have brought the server back already.
+    time.sleep(5)
+    if not server():
+        start()
 
 
 def start_on_app():
