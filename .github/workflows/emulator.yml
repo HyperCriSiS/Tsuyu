@@ -1,0 +1,159 @@
+name: Emulator
+
+# Pull requests run on one fixed image. Every day the newest final image and the newest beta are looked up,
+# and each runs against the default branch until it passed. A pass is remembered as a cache entry, which GitHub
+# drops after a week, so every image is also tested again once a week.
+
+on:
+  pull_request:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+    inputs:
+      image:
+        description: 'Image as sdkmanager names it. Empty: the newest final one and the newest beta.'
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: emulator-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PULL_REQUEST_IMAGE: system-images;android-37.2;google_apis;x86_64
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    outputs:
+      images: ${{ steps.pick.outputs.images }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Pick the images
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ inputs.image }}
+        run: |
+          images='[]'
+          add() { images=$(jq -c --arg image "$1" --arg key "$2" '. + [{image: $image, key: $key}]' <<< "$images"); }
+          if [ "$EVENT" = pull_request ]; then
+            add "$PULL_REQUEST_IMAGE" ''
+          elif [ -n "$INPUT" ]; then
+            add "$INPUT" ''
+          else
+            list=$("$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list | python3 .github/scripts/newest_images.py)
+            while read -r image revision; do
+              key="emulator-passed-${image//;/-}-r$revision"
+              passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/caches?key=$key" --jq .total_count)
+              echo "$image revision $revision: passed within the last week: $passed"
+              if [ "$EVENT" != schedule ] || [ "$passed" = 0 ]; then add "$image" "$key"; fi
+            done <<< "$list"
+          fi
+          echo "images=$images" | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    needs: images
+    if: needs.images.outputs.images != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          submodules: 'recursive'
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+
+      - name: Build
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          ./gradlew :manager:assembleDebug :apicheck:assembleDebug
+          mkdir apks
+          cp manager/build/outputs/apk/debug/*.apk apks/new.apk
+          cp apicheck/build/outputs/apk/checker/debug/*.apk apks/checker.apk
+          cp apicheck/build/outputs/apk/target/debug/*.apk apks/target.apk
+
+      # Android takes an update only with the same signature, so the last release gets the one of the debug build.
+      - name: Get the last release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R "$GITHUB_REPOSITORY" -p '*.apk' -O apks/old.apk
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$signer" sign --ks ~/.android/debug.keystore --ks-pass pass:android --v4-signing-enabled false apks/old.apk
+
+      - name: Upload the APKs
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: emulator-apks
+          path: apks
+          retention-days: 3
+
+  test:
+    needs: [images, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.images.outputs.images) }}
+    name: ${{ matrix.image }}
+    env:
+      IMAGE: ${{ matrix.image }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Download the APKs
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: emulator-apks
+          path: apks
+
+      - name: Start the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$tools/sdkmanager" emulator platform-tools "$IMAGE" > sdk.txt || { tail -20 sdk.txt; exit 1; }
+          echo no | "$tools/avdmanager" create avd -n test -k "$IMAGE" -d pixel_6
+          mkdir -p output
+          nohup "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-snapshot -no-boot-anim \
+            -gpu swiftshader_indirect -memory 4096 -cores 4 > output/emulator.txt 2>&1 &
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Test
+        run: python3 .github/scripts/emulator_test.py apks/old.apk apks/new.apk apks/checker.apk apks/target.apk output
+
+      - name: Upload the logs
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: emulator-logs-${{ strategy.job-index }}
+          path: output
+          retention-days: 14
+
+      - name: Remember the pass
+        if: matrix.key != ''
+        run: date > passed.txt
+
+      - name: Save the pass
+        if: matrix.key != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: passed.txt
+          key: ${{ matrix.key }}

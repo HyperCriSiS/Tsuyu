@@ -11,7 +11,7 @@
 | thedjchi/Shizuku (`master`) | Fork source | `.github/workflows/upstream-watch.yml`, Mondays 05:17 UTC, compares the head with `.github/upstream-reviewed` | Manual |
 | RikkaApps/Shizuku (`master`) | Fork source | Same workflow and file | Manual |
 
-- Protected features: starting over wireless debugging, TCP and root; start on boot; watchdog recovery; pairing. CI cannot run these, so every change that touches them is checked on an emulator or device before merging, and releases stay manual.
+- Protected features: starting over wireless debugging, TCP and root; start on boot; watchdog recovery; pairing. CI runs only a part of these (see Emulator tests), so every change that touches them is checked on an emulator or device before merging, and releases stay manual.
 - Agent run: none. A red Upstream watch run means new upstream commits. Review them, adopt single commits by pull request (never merge or rebase upstream wholesale), then update the hash in `.github/upstream-reviewed`.
 - Recovery: run Upstream watch by hand (`workflow_dispatch`) after updating `.github/upstream-reviewed`.
 - Pause: repository variable `UPSTREAM_WATCH_PAUSED` set to `true`.
@@ -34,6 +34,19 @@ A change counts as checked only when:
 1. `./gradlew :manager:testDebugUnitTest :manager:assembleDebug` passes.
 2. The debug APK was installed on an emulator or device and every touched
    screen or flow was exercised there.
+
+## Emulator tests
+
+`.github/workflows/emulator.yml` runs `.github/scripts/emulator_test.py`: update from the last release, pairing,
+start without TCP mode, start on boot, API check, reboot, uninstall, start from a computer, reinstall.
+
+- Pull requests run on the image in `PULL_REQUEST_IMAGE`.
+- Every day it looks for a new final image and a new beta of Android and tests the default branch on them. It
+  stays red until they pass, and repeats each pass after about a week.
+- `workflow_dispatch` takes any image name from `sdkmanager --list`.
+- A bug that a user could hit on this path gets a step of its own. `KNOWN_API_FAILURES` lists the API checks that
+  may fail.
+- Not covered: root, watchdog, backup, work profiles, all other settings, real phones.
 
 ## Release check from scratch
 
