@@ -499,13 +499,20 @@ def update_while_running():
     start()
     pid = server()
     adb("install", "-r", NEW, timeout=180, check=True)
-    new_server(pid, "new server after the update")
+    # Android does not always tell an app that it was updated. Then opening it has to be enough.
+    try:
+        new_server(pid, "new server after the update", 45)
+        how = "on its own"
+    except Failed:
+        how = "once the app was opened"
     open_tsuyu()
+    new_server(pid, "new server after the update and opening the app")
     wait("'running' after the update", lambda: find("Tsuyu is running"), 30)
     # The start has to be over: Android repeats one that the next step cuts off, even after a reboot.
     wait("end of the start", lambda: "AdbStartWorker" not in
          shell("dumpsys jobscheduler | grep -F AdbStartWorker | grep -F JOB"), 60, 2)
     time.sleep(5)
+    return how
 
 
 def watchdog():
