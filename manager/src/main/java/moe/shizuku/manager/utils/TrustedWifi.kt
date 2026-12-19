@@ -133,15 +133,21 @@ object TrustedWifi {
         // that may do it. It also reads the network name. It comes up shortly after the start command.
         worker.execute {
             val end = SystemClock.elapsedRealtime() + SERVER_WAIT_MS
-            while (mode() != Mode.ALWAYS && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() < end) Thread.sleep(200)
-            val running = Shizuku.pingBinder()
+            // Not pinged: an old server that hangs would never answer.
+            fun running() = Shizuku.getBinder()?.isBinderAlive == true
+            while (mode() != Mode.ALWAYS && !running() && SystemClock.elapsedRealtime() < end) Thread.sleep(200)
             when (mode()) {
                 Mode.OFF -> SettingsHelper.setWireless(context, false)
                 // With a server, check() decides. Without one the network is unknown.
-                Mode.TRUSTED -> if (!running && SettingsHelper.setWireless(context, false)) setRestore(true)
+                Mode.TRUSTED -> if (!running() && SettingsHelper.setWireless(context, false)) setRestore(true)
                 Mode.ALWAYS -> Unit
             }
         }
+    }
+
+    /** The device is on a network that is not trusted, and no server is left to find that out. */
+    fun leaveTrusted(context: Context) = worker.execute {
+        if (SettingsHelper.setWireless(context, false)) setRestore(true)
     }
 
     private fun setRestore(restore: Boolean) =
@@ -154,7 +160,10 @@ object TrustedWifi {
         val restore = wasOn || SettingsHelper.isDebuggingLocked()
         when (mode()) {
             Mode.OFF -> if (wasOn) setRestore(false)
-            Mode.ALWAYS -> if (restore && SettingsHelper.isWirelessOn(context) == false) SettingsHelper.setWireless(context, true)
+            Mode.ALWAYS -> if (restore && SettingsHelper.isWirelessOn(context) == false) {
+                // Once, so that it stays off when the user turns it off, unless no start could turn it on.
+                if (SettingsHelper.setWireless(context, true)) setRestore(false)
+            }
             Mode.TRUSTED -> {
                 val ssid = currentSsid() ?: return@execute
                 val trusted = ShizukuSettings.getTrustedNetworks()

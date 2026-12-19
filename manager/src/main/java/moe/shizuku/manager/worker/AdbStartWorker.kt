@@ -108,8 +108,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }
 
             val port = env.tcpPort ?: callbackFlow {
-                // Where Android hides the state, a search that finds nothing leaves it on only if it may stay on.
-                val wifiWasOn = SettingsHelper.isWirelessOn(applicationContext) ?: (TrustedWifi.mode() != TrustedWifi.Mode.OFF)
+                // Where Android hides the state, a search that finds nothing leaves it on only if it may stay on anywhere.
+                val wifiWasOn = SettingsHelper.isWirelessOn(applicationContext) ?: (TrustedWifi.mode() == TrustedWifi.Mode.ALWAYS)
                 var locked = false
                 fun timeout() = if (locked) WirelessLockedException(applicationContext.getString(R.string.wireless_debugging_locked))
                     else TimeoutException("Timed out during mDNS port discovery")
@@ -281,7 +281,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             if (ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
 
             // A server that answers counts only when it is not the one this attempt was to replace.
-            if (ShizukuStateMachine.update() == ShizukuStateMachine.State.RUNNING && isNewServer(oldBinder, Shizuku.getBinder())) {
+            // Checked first: asking an old server that hangs would wait forever.
+            if (isNewServer(oldBinder, Shizuku.getBinder()) && ShizukuStateMachine.update() == ShizukuStateMachine.State.RUNNING) {
                 BootLog.add(BootLog.Event.STARTED)
                 (applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
                 return Result.success()

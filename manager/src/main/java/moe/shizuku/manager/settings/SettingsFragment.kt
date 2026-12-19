@@ -799,6 +799,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 ShizukuStateMachine.stopByUser()
                 apply()
+                TrustedWifi.leaveTrusted(context)
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
