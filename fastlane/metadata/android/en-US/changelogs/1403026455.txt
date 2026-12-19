@@ -1,0 +1,6 @@
+- Works on Android 18 Beta 2, including Start on boot.
+- Keep wireless debugging on is one choice: Off, Only on trusted Wi-Fi or Always.
+- No location access needed any more.
+- A service that hangs is restarted reliably.
+- The service ends when Tsuyu is uninstalled.
+- Start on boot is no longer turned on without asking.
