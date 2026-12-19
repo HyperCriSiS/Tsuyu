@@ -37,12 +37,12 @@ A change counts as checked only when:
 
 ## Emulator tests
 
-`.github/workflows/emulator.yml` runs `.github/scripts/emulator_test.py` (its lists `QUICK` and `FULL` name the steps).
+`.github/workflows/emulator.yml` runs `.github/scripts/emulator_test.py` (its `GROUPS` name the steps).
 
 - Pull requests: the quick run, about 10 minutes, on the image in `PULL_REQUEST_IMAGE`. Update from the last
   release, pairing, start without TCP mode, start on boot, API check, reboot, uninstall, reinstall.
 - Every day: looks for a new final image and a new beta of Android and gives the default branch the full run on
-  them, about an hour. It stays red until they pass, and repeats each pass after about a week. The full run adds
+  them, in four groups side by side, about half an hour. It stays red until they pass, and repeats each pass after about a week. The full run adds
   access control, terminal, automation, settings, recovery of the server, backup, root, work profile and more.
 - `workflow_dispatch`: the full run on any image name from `sdkmanager --list`. Do this before a release.
 - A bug that a user could hit gets a step of its own. `KNOWN_API_FAILURES` lists the API checks that may fail.

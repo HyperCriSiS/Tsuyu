@@ -1,8 +1,9 @@
 """Runs Tsuyu through its life on an emulator: update, pairing, start, API, reboot, uninstall, reinstall.
 
-Usage: emulator_test.py OLD_APK NEW_APK CHECKER_APK TARGET_APK OUTPUT_DIR [--full | STEP...]
-The quick run is for pull requests. --full adds the settings, the tools and the recovery of the server. Single
-steps are for working on the test: they need the state that the steps before them leave. Both Tsuyu APKs have to carry the same signature. adb has to see exactly one device, in English.
+Usage: emulator_test.py OLD_APK NEW_APK CHECKER_APK TARGET_APK OUTPUT_DIR [GROUP | STEP...]
+The groups are at the end of this file: "quick", the default, is for pull requests. The others together are the full
+run, each on an emulator of its own so that they can run side by side. Single steps are for working on the test:
+they need the state that the steps before them leave. Both Tsuyu APKs have to carry the same signature. adb has to see exactly one device, in English.
 """
 import html
 import re
@@ -406,7 +407,7 @@ def check_crashes():
         raise Failed("\n".join(blocks)[:6000])
 
 
-# Steps of the full run only
+# Steps of the full run
 
 def timed_access():
     adb("uninstall", CHECKER)
@@ -814,13 +815,16 @@ def root_from_app():
     shell("echo 'umount /system/xbin; setenforce 1; pkill nc; exit' | su")
 
 
-QUICK = [prepare, update, pair, tls_only, start, start_on_boot, api, reboot, stays_up, uninstall,
-         start_from_computer, boot_offer, reinstall]
-FULL = [prepare, update, pair, tls_only, start, start_on_boot, api,
-        timed_access, block_requests, terminal, automation, settings, work_profile, wireless_modes, idle_stop,
-        reboot, stays_up, watchdog, start_on_app, hanging_server, backup, automatic_backup, tcp_mode, uninstall,
-        start_from_computer, boot_offer, restore, reinstall, start_from_computer, root, root_from_app, update_while_running,
-        reminder, hidden_version]
+SETUP = [prepare, update, pair, tls_only, start, start_on_boot]
+GROUPS = {
+    "quick": SETUP + [api, reboot, stays_up, uninstall, start_from_computer, boot_offer, reinstall],
+    "access": SETUP + [api, timed_access, block_requests, terminal, automation, settings, work_profile, wireless_modes],
+    "idle": SETUP + [idle_stop],
+    # The watchdog stays on for the steps after it, which need it.
+    "recovery": SETUP + [api, reboot, stays_up, watchdog, start_on_app, hanging_server, tcp_mode],
+    "lifecycle": SETUP + [api, backup, automatic_backup, uninstall, start_from_computer, boot_offer, restore, reinstall,
+                          start_from_computer, root, root_from_app, update_while_running, reminder, hidden_version],
+}
 
 
 def evidence():
@@ -858,4 +862,5 @@ def main(steps):
 if __name__ == "__main__":
     OLD, NEW, CHECKER_APK, TARGET_APK, output, *chosen = sys.argv[1:]
     OUTPUT = Path(output)
-    sys.exit(main(FULL if chosen == ["--full"] else [globals()[name] for name in chosen] or QUICK))
+    chosen = chosen or ["quick"]
+    sys.exit(main(GROUPS.get(chosen[0]) or [globals()[name] for name in chosen]))

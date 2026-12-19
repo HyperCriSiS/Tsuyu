@@ -1,8 +1,9 @@
 name: Emulator
 
-# Pull requests get the quick run on one fixed image, everything else the full run of about an hour. Every day the newest final image and the newest beta are looked up,
-# and each runs against the default branch until it passed. A pass is remembered as a cache entry, which GitHub
-# drops after a week, so every image is also tested again once a week.
+# Pull requests get the quick run on one fixed image, everything else the full run in four groups side by side.
+# Every day the newest final image and the newest beta are looked up, and each group runs against the default branch
+# until it passed there. A pass is remembered as a cache entry, which GitHub drops after a week, so every image is
+# also tested again once a week.
 
 on:
   pull_request:
@@ -31,7 +32,7 @@ jobs:
   images:
     runs-on: ubuntu-latest
     outputs:
-      images: ${{ steps.pick.outputs.images }}
+      jobs: ${{ steps.pick.outputs.jobs }}
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -43,27 +44,31 @@ jobs:
           EVENT: ${{ github.event_name }}
           INPUT: ${{ inputs.image }}
         run: |
-          images='[]'
-          add() { images=$(jq -c --arg image "$1" --arg key "$2" '. + [{image: $image, key: $key}]' <<< "$images"); }
-          if [ "$EVENT" = never ]; then
-            add "$PULL_REQUEST_IMAGE" ''
+          jobs='[]'
+          # image, group, key to remember a pass with
+          add() { jobs=$(jq -c --arg image "$1" --arg group "$2" --arg key "$3" '. + [{image: $image, group: $group, key: $key}]' <<< "$jobs"); }
+          groups='access idle recovery lifecycle'
+          if [ "$EVENT" = pull_request ]; then
+            add "$PULL_REQUEST_IMAGE" quick ''
           elif [ -n "$INPUT" ]; then
-            add "$INPUT" ''
+            for group in $groups; do add "$INPUT" "$group" ''; done
           else
             list=$("$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list | python3 .github/scripts/newest_images.py)
             while read -r image revision; do
-              key="emulator-passed-${image//;/-}-r$revision"
-              passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/caches?key=$key&ref=$GITHUB_REF" \
-                --jq "[.actions_caches[] | select(.key == \"$key\")] | length")
-              echo "$image revision $revision: passed within the last week: $passed"
-              if [ "$EVENT" != schedule ] || [ "$passed" = 0 ]; then add "$image" "$key"; fi
+              for group in $groups; do
+                key="emulator-passed-${image//;/-}-r$revision-$group"
+                passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/caches?key=$key&ref=$GITHUB_REF" \
+                  --jq "[.actions_caches[] | select(.key == \"$key\")] | length")
+                echo "$image revision $revision, $group: passed within the last week: $passed"
+                if [ "$EVENT" != schedule ] || [ "$passed" = 0 ]; then add "$image" "$group" "$key"; fi
+              done
             done <<< "$list"
           fi
-          echo "images=$images" | tee -a "$GITHUB_OUTPUT"
+          echo "jobs=$jobs" | tee -a "$GITHUB_OUTPUT"
 
   build:
     needs: images
-    if: needs.images.outputs.images != '[]'
+    if: needs.images.outputs.jobs != '[]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -109,12 +114,12 @@ jobs:
   test:
     needs: [images, build]
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.images.outputs.images) }}
-    name: ${{ matrix.image }}
+        include: ${{ fromJSON(needs.images.outputs.jobs) }}
+    name: ${{ matrix.group }} on ${{ matrix.image }}
     env:
       IMAGE: ${{ matrix.image }}
     steps:
@@ -140,10 +145,10 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
       - name: Test
-        timeout-minutes: ${{ false && 30 || 110 }}
+        timeout-minutes: 45
         run: >
           python3 .github/scripts/emulator_test.py apks/old.apk apks/new.apk apks/checker.apk apks/target.apk output
-          ${{ true && '--full' || '' }}
+          ${{ matrix.group }}
 
       - name: Collect the log after a timeout
         if: failure()
@@ -153,7 +158,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: emulator-logs-${{ strategy.job-index }}
+          name: emulator-logs-${{ matrix.group }}-${{ strategy.job-index }}
           path: output
           retention-days: 14
 
