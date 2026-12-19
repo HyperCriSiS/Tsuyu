@@ -72,12 +72,14 @@ class BackupTest {
     fun everySettingOfTheSettingsScreenIsBackedUp() {
         val notStored = setOf(
             "empty", "translation_contributors", "help", "diagnostics", "report_bug", "keep_adb_authorization",
-            "backup_folder", "backup_now", "backup_restore",
+            "backup_folder", "backup_now", "backup_restore", "wireless_mode",
         )
         val keys = Regex("""android:key="([^"]+)"""").findAll(File("src/main/res/xml/settings.xml").readText())
             .map { it.groupValues[1] }.filter { !it.startsWith("category_") && it !in notStored }.toList()
         assertTrue(keys.size > 20)
         assertEquals(emptyList<String>(), keys.filterNot(Backup::isSetting))
+        // What the choice "wireless_mode" is stored as.
+        for (key in listOf("keep_wireless_debugging", "trusted_wifi_only")) assertTrue(Backup.isSetting(key))
         assertFalse(Backup.isSetting("auth_token"))
     }
 

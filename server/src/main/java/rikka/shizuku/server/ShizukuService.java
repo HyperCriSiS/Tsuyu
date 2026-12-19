@@ -64,6 +64,7 @@ import rikka.shizuku.server.ktx.HandlerKt;
 import rikka.shizuku.server.util.HandlerUtil;
 import rikka.shizuku.server.util.InstalledPackagesCompat;
 import rikka.shizuku.server.util.UserHandleCompat;
+import rikka.shizuku.server.util.UsersCompat;
 
 public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuClientManager, ShizukuConfigManager> {
 
@@ -162,11 +163,18 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             usageOptions = ServerConstants.USAGE_OPTION_BLOCK_REQUESTS;
         }
 
-        ApkChangedObservers.start(ai.sourceDir, () -> {
-            managerApkChangedAt = SystemClock.elapsedRealtime();
-            if (getManagerApplicationInfo() == null) {
-                LOGGER.w("manager app is uninstalled in user 0, exiting...");
-                System.exit(ServerConstants.MANAGER_APP_NOT_FOUND);
+        ApkChangedObservers.start(ai.sourceDir, new ApkChangedListener() {
+            @Override
+            public void onApkChanged() {
+                managerApkChangedAt = SystemClock.elapsedRealtime();
+                ApplicationInfo now = getManagerApplicationInfo();
+                // Another UID is a new installation: this server would refuse it and keep trusting the old UID.
+                if (now == null || now.uid != managerAppId) {
+                    LOGGER.w("manager app is uninstalled in user 0, exiting...");
+                    System.exit(ServerConstants.MANAGER_APP_NOT_FOUND);
+                }
+                ApkChangedObservers.stop(this);
+                ApkChangedObservers.start(now.sourceDir, this);
             }
         });
 
@@ -178,6 +186,15 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             sendBinderToClient();
             sendBinderToManager();
         });
+    }
+
+    private static final long APK_CHECK_DELAY_MS = 3_000;
+    private final Runnable apkCheck = ApkChangedObservers::check;
+
+    /** Once for several apps that end together, and after the system has put the files in place. */
+    void checkApksSoon() {
+        mainHandler.removeCallbacks(apkCheck);
+        mainHandler.postDelayed(apkCheck, APK_CHECK_DELAY_MS);
     }
 
     @Override
@@ -577,7 +594,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         List<PackageInfo> list = new ArrayList<>();
         List<Integer> users = new ArrayList<>();
         if (userId == -1) {
-            users.addAll(UserManagerApis.getUserIdsNoThrow());
+            users.addAll(UsersCompat.getUserIds());
         } else {
             users.add(userId);
         }
@@ -1061,7 +1078,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         Bundle extras = new Bundle();
         extras.putBoolean(ServerConstants.EXTRA_CANCELED, canceled);
         extras.putLong(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN);
-        List<Integer> userIds = new ArrayList<>(UserManagerApis.getUserIdsNoThrow());
+        List<Integer> userIds = new ArrayList<>(UsersCompat.getUserIds());
         userIds.remove((Integer) 0);
         userIds.add(0);
         for (int userId : userIds) {
@@ -1098,7 +1115,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     }
 
     void sendBinderToClient() {
-        for (int userId : UserManagerApis.getUserIdsNoThrow()) {
+        for (int userId : UsersCompat.getUserIds()) {
             sendBinderToClient(this, userId);
         }
     }
@@ -1130,7 +1147,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     }
 
     private static void sendBinderToManager(Binder binder) {
-        for (int userId : UserManagerApis.getUserIdsNoThrow()) {
+        for (int userId : UsersCompat.getUserIds()) {
             sendBinderToManager(binder, userId);
         }
     }

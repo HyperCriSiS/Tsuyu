@@ -40,8 +40,8 @@ import rikka.hidden.compat.PackageManagerApis;
 import rikka.shizuku.server.util.Android17Compat;
 import rikka.shizuku.server.util.InstalledPackagesCompat;
 import rikka.shizuku.server.util.UserHandleCompat;
-import rikka.hidden.compat.UserManagerApis;
 import rikka.shizuku.server.ktx.HandlerKt;
+import rikka.shizuku.server.util.UsersCompat;
 
 public class ShizukuConfigManager extends ConfigManager implements TimedGrants.Store {
 
@@ -202,7 +202,7 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         boolean adopt = config.version < ShizukuConfig.LATEST_VERSION && checkReliable;
         // An app missed by a failed query would lose its grant, so only a complete run ends the adoption.
         boolean complete = true;
-        for (int userId : config.loaded ? UserManagerApis.getUserIdsNoThrow() : Collections.<Integer>emptyList()) {
+        for (int userId : config.loaded ? UsersCompat.getUserIds() : Collections.<Integer>emptyList()) {
             List<PackageInfo> installed = InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId);
             // Every user has packages, so an empty list is a failed query.
             complete &= !installed.isEmpty();

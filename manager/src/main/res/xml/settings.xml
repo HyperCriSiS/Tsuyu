@@ -105,15 +105,12 @@
             android:title="@string/settings_tcp_port"
             android:inputType="number" />
 
-        <SwitchPreferenceCompat
-            android:key="keep_wireless_debugging"
-            android:title="@string/settings_keep_wireless_debugging"
-            android:summary="@string/settings_keep_wireless_debugging_summary" />
-
-        <SwitchPreferenceCompat
-            android:key="trusted_wifi_only"
-            android:title="@string/settings_trusted_wifi"
-            android:summary="@string/settings_trusted_wifi_short" />
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:entries="@array/wireless_mode"
+            android:entryValues="@array/wireless_mode_value"
+            android:key="wireless_mode"
+            android:persistent="false"
+            android:title="@string/settings_keep_wireless_debugging" />
 
         <Preference
             android:key="trusted_networks"

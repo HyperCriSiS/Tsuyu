@@ -112,11 +112,13 @@ abstract class HomeActivity : AppBarActivity() {
             ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT
         if (!ShizukuStateMachine.isRunning() || isFinishing || !supported || !ShizukuSettings.takeStartOnBootOffer(this)) return
         SnackbarHelper.show(this, binding.root, getString(R.string.start_on_boot_offer), duration = 10_000,
-            actionText = getString(R.string.enable)) {
-            binding.bottomNav.selectedItemId = R.id.tab_settings
-            supportFragmentManager.executePendingTransactions()
-            (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.turnOnStartOnBoot()
-        }
+            actionText = getString(R.string.enable),
+            // Named: a lambda after the parentheses would be onDismiss, and run without a tap.
+            action = {
+                binding.bottomNav.selectedItemId = R.id.tab_settings
+                supportFragmentManager.executePendingTransactions()
+                (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.turnOnStartOnBoot()
+            })
     }
 
     private val appsModel: AppsViewModel by viewModels()

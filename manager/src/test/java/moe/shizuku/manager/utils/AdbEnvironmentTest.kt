@@ -9,14 +9,14 @@ import org.junit.Test
 
 class AdbEnvironmentTest {
 
-    // A server started over TCP mode, on a trusted Wi-Fi network with wireless debugging kept on.
+    // A server started over TCP mode, with wireless debugging kept on.
     private val env = AdbEnvironment(
         usbDebugging = true, wirelessDebugging = true, tcpMode = true, tcpSetting = 5555, tcpProperty = 5555,
-        listeningPort = 5555, root = false, trustedWifi = true,
+        listeningPort = 5555, root = false,
     )
 
-    // Android switches wireless debugging off without Wi-Fi, and no network is a trusted one.
-    private fun AdbEnvironment.withoutWifi() = copy(wirelessDebugging = false, trustedWifi = false)
+    // Android switches wireless debugging off without Wi-Fi.
+    private fun AdbEnvironment.withoutWifi() = copy(wirelessDebugging = false)
 
     @Test
     fun wifiLossLeavesAServerThatUsbDebuggingKeepsAlive() {
@@ -32,9 +32,7 @@ class AdbEnvironmentTest {
         val wirelessOnly = env.copy(usbDebugging = false)
         val after = wirelessOnly.withoutWifi().copy(listeningPort = null)
         assertTrue(wirelessOnly.stopsAdbServer(after))
-        // Bringing it back changes no setting while the network is not trusted, whoever asks.
-        assertEquals(Step.WAIT_TRUSTED_WIFI, after.copy(tcpProperty = -1).startStep())
-        assertEquals(Step.WAIT_TRUSTED_WIFI, after.copy(tcpMode = false).startStep())
+        assertEquals(Step.ENABLE_ADB, after.copy(tcpMode = false).startStep())
     }
 
     @Test
@@ -46,12 +44,10 @@ class AdbEnvironmentTest {
         val stale = env.copy(usbDebugging = false, wirelessDebugging = false, listeningPort = null)
         assertTrue(stale.staleTcpPort)
         assertNull(stale.tcpPort)
-        // adbd may only be off: switch it on once, then go on without the port.
+        // adbd may only be off: switch it on.
         assertEquals(Step.ENABLE_ADB, stale.startStep())
-        assertEquals(Step.WIRELESS, stale.startStep(adbEnsured = true))
-        assertEquals(Step.WAIT_TRUSTED_WIFI, stale.copy(trustedWifi = false).startStep(adbEnsured = true))
         // The port opened after all.
-        assertEquals(Step.TCP, stale.copy(listeningPort = 5555).startStep(adbEnsured = true))
+        assertEquals(Step.TCP, stale.copy(listeningPort = 5555).startStep())
         assertFalse(env.staleTcpPort)
     }
 
@@ -71,7 +67,6 @@ class AdbEnvironmentTest {
         assertNull(after.tcpPort)
         assertTrue(after.wifiRequired)
         assertEquals(Step.WIRELESS, after.startStep())
-        assertEquals(Step.WAIT_TRUSTED_WIFI, after.withoutWifi().startStep())
     }
 
     @Test
@@ -81,28 +76,16 @@ class AdbEnvironmentTest {
     }
 
     @Test
-    fun limitingWirelessDebuggingStopsAServerItKeptAlive() {
+    fun turningWirelessDebuggingOffStopsAServerItKeptAlive() {
         val wirelessOnly = env.copy(usbDebugging = false)
-        assertTrue(wirelessOnly.stopsAdbServer(wirelessOnly.limitedToTrustedWifi(trusted = false, keepWireless = true)))
-        // Not on a trusted network, not while nothing switches it off, and not with USB debugging on.
-        assertFalse(wirelessOnly.stopsAdbServer(wirelessOnly.limitedToTrustedWifi(trusted = true, keepWireless = true)))
-        assertFalse(wirelessOnly.stopsAdbServer(wirelessOnly.limitedToTrustedWifi(trusted = false, keepWireless = false)))
-        assertFalse(env.stopsAdbServer(env.limitedToTrustedWifi(trusted = false, keepWireless = true)))
+        assertTrue(wirelessOnly.stopsAdbServer(wirelessOnly.copy(wirelessDebugging = false)))
+        assertFalse(env.stopsAdbServer(env.copy(wirelessDebugging = false)))
     }
 
     @Test
     fun anOpenTcpPortIsUsedEvenWhenAdbdDoesNotReportIt() {
         val unreported = env.withoutWifi().copy(usbDebugging = false, tcpProperty = -1)
         assertEquals(Step.TCP, unreported.startStep())
-        // Wireless debugging goes off after the start unless it is kept, whatever else carries adbd.
-        assertTrue(unreported.copy(trustedWifi = true).turnsWirelessOff(keep = false))
-    }
-
-    @Test
-    fun wirelessDebuggingStaysOnOnlyWhereItIsKeptAndTrusted() {
-        assertFalse(env.turnsWirelessOff(keep = true))
-        assertTrue(env.turnsWirelessOff(keep = false))
-        assertTrue(env.copy(trustedWifi = false).turnsWirelessOff(keep = true))
     }
 
     @Test

@@ -50,6 +50,8 @@ public class ShizukuSettings {
         public static final String KEY_KEEP_WIRELESS_DEBUGGING = "keep_wireless_debugging";
         public static final String KEY_TRUSTED_WIFI_ONLY = "trusted_wifi_only";
         public static final String KEY_TRUSTED_NETWORKS = "trusted_networks";
+        /** The choice on the settings screen. Stored in the two keys above, see TrustedWifi.Mode. */
+        public static final String KEY_WIRELESS_MODE = "wireless_mode";
         public static final String KEY_START_ON_APP = "start_on_app";
         public static final String KEY_START_ON_APP_PACKAGES = "start_on_app_packages";
         public static final String KEY_LANGUAGE = "language";

@@ -40,6 +40,7 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.TrustedWifi
 import rikka.shizuku.Shizuku
 
 class DiagnosticsActivity : AppBarFragmentActivity() {
@@ -60,10 +61,13 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         super.onResume()
         // The environment may probe a port, which must not block the main thread.
         val context = requireContext()
-        lifecycleScope.launch { refresh(withContext(Dispatchers.IO) { AdbEnvironment.readForWifi(context) }) }
+        lifecycleScope.launch {
+            val (adb, wireless) = withContext(Dispatchers.IO) { AdbEnvironment.readForWifi(context) to SettingsHelper.isWirelessOn(context) }
+            refresh(adb.copy(wirelessDebugging = wireless == true), wirelessKnown = wireless != null)
+        }
     }
 
-    private fun refresh(adb: AdbEnvironment) {
+    private fun refresh(adb: AdbEnvironment, wirelessKnown: Boolean) {
         val context = context ?: return
         preferenceScreen.removeAll()
         // Same structure as the settings screen, so the theme styles the rows as cards.
@@ -73,7 +77,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             it.setTitle(R.string.tab_status)
         }
         val rows = mutableListOf<Pair<Status, String>>()
-        val input = read(context, adb)
+        val input = read(context, adb).copy(wirelessKnown = wirelessKnown)
         for (check in Diagnostics.evaluate(input)) {
             val title = title(context, check.id, input)
             rows += check.status to title
@@ -81,8 +85,8 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
                 isIconSpaceReserved = true
                 icon = goldIcon(context, if (check.status == Status.OK) R.drawable.ic_check_circle_24 else R.drawable.ic_warning_24)
                 this.title = title
-                if (check.status != Status.OK) hint(check.id)?.let { setSummary(it) }
-                val action = action(check.id)
+                if (check.status != Status.OK) hint(check.id, input)?.let { setSummary(it) }
+                val action = action(check.id).takeUnless { check.id == Id.START_ON_BOOT && input.wirelessNeeded }
                 val alwaysOpen = check.id == Id.USB_DEBUGGING || check.id == Id.WIRELESS_DEBUGGING
                 if (action != null && (check.status != Status.OK || alwaysOpen)) setOnPreferenceClickListener { action(context); true }
             })
@@ -127,6 +131,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
                 ?.let { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED },
             startOnBoot = ShizukuSettings.getStartOnBoot(context).takeIf { bootSupported },
             transport = if (running) Diagnostics.transport(env) else null,
+            wirelessNeeded = TrustedWifi.breaksStartOnBoot(context),
         )
     }
 
@@ -153,7 +158,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         } ?: context.getString(R.string.home_status_service_not_running, context.getString(R.string.app_name))
     }
 
-    private fun hint(id: Id): Int? = when (id) {
+    private fun hint(id: Id, input: Diagnostics.Input): Int? = when (id) {
         Id.DEVELOPER_OPTIONS -> R.string.diagnostics_hint_developer
         Id.USB_DEBUGGING -> R.string.diagnostics_hint_usb
         Id.WIRELESS_DEBUGGING -> R.string.diagnostics_hint_wireless
@@ -161,7 +166,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         Id.BATTERY -> R.string.diagnostics_hint_battery
         Id.NOTIFICATIONS -> R.string.diagnostics_hint_notifications
         Id.LOCAL_NETWORK -> R.string.home_check_local_network_summary
-        Id.START_ON_BOOT -> R.string.diagnostics_hint_boot
+        Id.START_ON_BOOT -> if (input.wirelessNeeded) R.string.settings_keep_wireless_debugging_boot else R.string.diagnostics_hint_boot
         Id.SERVICE -> R.string.diagnostics_hint_service
     }
 

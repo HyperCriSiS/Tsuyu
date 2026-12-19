@@ -4,6 +4,7 @@ import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.IBinder
 import android.os.Parcel
 import android.os.SystemClock
@@ -125,7 +126,11 @@ object ShizukuStateMachine {
             return
         }
         set(State.STOPPING)
-        runCatching { Shizuku.exit() }
+        // Android 18 denies this to the app and only the server can do it, so before it exits and not in setDead.
+        if (ShizukuSettings.getAutoDisableUsbDebugging() && Build.VERSION.SDK_INT >= 37) thread {
+            SettingsHelper.putGlobal(appContext, Settings.Global.ADB_ENABLED, 0)
+            runCatching { Shizuku.exit() }
+        } else runCatching { Shizuku.exit() }
     }
 
     // Until when a server that comes up is told to exit again: a stop during a start cannot take back
