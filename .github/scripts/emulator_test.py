@@ -430,10 +430,13 @@ def block_requests():
     install_checker()
     # Tells "not running" until the new app got the binder.
     wait("the checker asking", lambda: "Asking" in run_checker(), 60)
-    if find("Allow all the time"):
-        raise Failed("Tsuyu asks although requests are blocked")
-    if has_access():
-        raise Failed("access without asking")
+    for _ in range(2):
+        # The dialog would come a moment after the request.
+        time.sleep(8)
+        if find("Allow all the time"):
+            raise Failed("Tsuyu asks although requests are blocked")
+        if has_access():
+            raise Failed("access without asking")
     open_settings()
     set_switch("Block new requests", False)
     ask_for_access("Allow all the time")
@@ -484,7 +487,9 @@ def automation():
 
 
 def update_while_running():
-    """The last release pairs and starts, then the update has to replace its server on its own."""
+    """The last release pairs and starts, then the update has to replace its server on its own.
+
+    This finds the texts of the last release on the screen, so a renamed one fails here until the next release."""
     adb("uninstall", TSUYU, check=True)
     wait("end of the server", lambda: not server(), 30, 2)
     adb("install", OLD, timeout=180, check=True)
@@ -499,6 +504,8 @@ def update_while_running():
 def watchdog():
     open_settings()
     set_switch("Watchdog", True)
+    # Ten seconds after it starts it looks for a missing server once. This is about what comes later.
+    time.sleep(15)
     pid = server()
     shell(f"kill -9 {pid}")
     new_server(pid, "server restarted by the watchdog")
@@ -511,8 +518,8 @@ def hanging_server():
     pid = server()
     shell(f"kill -STOP {pid}")
     begin = time.monotonic()
-    # It asks every five minutes, and only while the screen is on.
-    new_server(pid, "new server in place of the one that hangs", 480)
+    # Two checks in a row have to fail, five minutes apart.
+    new_server(pid, "new server in place of the one that hangs", 780)
     return f"after {time.monotonic() - begin:.0f} s"
 
 
@@ -572,6 +579,9 @@ def wireless_modes():
     """What Tsuyu leaves of wireless debugging after a start."""
     def expect(mode, value):
         restart()
+        if value == "1":
+            # It is on during the start anyway. Tsuyu decides up to 20 seconds later.
+            time.sleep(30)
         wait(f"wireless debugging {value} after a start with '{mode}'",
              lambda: shell("settings get global adb_wifi_enabled").strip() == value, 40, 2)
 
