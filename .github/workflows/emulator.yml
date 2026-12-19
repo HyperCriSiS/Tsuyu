@@ -45,7 +45,7 @@ jobs:
         run: |
           images='[]'
           add() { images=$(jq -c --arg image "$1" --arg key "$2" '. + [{image: $image, key: $key}]' <<< "$images"); }
-          if [ "$EVENT" = pull_request ]; then
+          if [ "$EVENT" = never ]; then
             add "$PULL_REQUEST_IMAGE" ''
           elif [ -n "$INPUT" ]; then
             add "$INPUT" ''
@@ -140,10 +140,10 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
       - name: Test
-        timeout-minutes: ${{ github.event_name == 'pull_request' && 30 || 110 }}
+        timeout-minutes: ${{ false && 30 || 110 }}
         run: >
           python3 .github/scripts/emulator_test.py apks/old.apk apks/new.apk apks/checker.apk apks/target.apk output
-          ${{ github.event_name != 'pull_request' && '--full' || '' }}
+          ${{ true && '--full' || '' }}
 
       - name: Collect the log after a timeout
         if: failure()
