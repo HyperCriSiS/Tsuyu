@@ -50,7 +50,7 @@ Everything from thedjchi's fork, such as start on boot, TCP mode, the watchdog, 
 - Optional: revoke access of apps that did not use Tsuyu for 30 or 90 days, a per-app access log and a notification while an app uses Tsuyu.
 
 **Starting and running**
-- Starts over wireless debugging on Android 17, including QPR3 and Samsung devices.
+- Starts over wireless debugging on Android 17, including QPR3 and Samsung devices, and is tested on Android 18 Beta 2.
 - Start on boot works on any Wi-Fi, including hotspots and networks without internet access.
 - Start on boot begins earlier, and a start that waits for Wi-Fi runs as soon as Wi-Fi connects.
 - Restarts with the new version after an app update, and the status card shows why it last started.
