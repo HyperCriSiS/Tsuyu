@@ -162,11 +162,17 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             usageOptions = ServerConstants.USAGE_OPTION_BLOCK_REQUESTS;
         }
 
-        ApkChangedObservers.start(ai.sourceDir, () -> {
-            managerApkChangedAt = SystemClock.elapsedRealtime();
-            if (getManagerApplicationInfo() == null) {
-                LOGGER.w("manager app is uninstalled in user 0, exiting...");
-                System.exit(ServerConstants.MANAGER_APP_NOT_FOUND);
+        ApkChangedObservers.start(ai.sourceDir, new ApkChangedListener() {
+            @Override
+            public void onApkChanged() {
+                managerApkChangedAt = SystemClock.elapsedRealtime();
+                ApplicationInfo now = getManagerApplicationInfo();
+                if (now == null) {
+                    LOGGER.w("manager app is uninstalled in user 0, exiting...");
+                    System.exit(ServerConstants.MANAGER_APP_NOT_FOUND);
+                }
+                ApkChangedObservers.stop(this);
+                ApkChangedObservers.start(now.sourceDir, this);
             }
         });
 
@@ -178,6 +184,15 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             sendBinderToClient();
             sendBinderToManager();
         });
+    }
+
+    private static final long APK_CHECK_DELAY_MS = 3_000;
+    private final Runnable apkCheck = ApkChangedObservers::check;
+
+    /** Once for several apps that end together, and after the system has put the files in place. */
+    void checkApksSoon() {
+        mainHandler.removeCallbacks(apkCheck);
+        mainHandler.postDelayed(apkCheck, APK_CHECK_DELAY_MS);
     }
 
     @Override

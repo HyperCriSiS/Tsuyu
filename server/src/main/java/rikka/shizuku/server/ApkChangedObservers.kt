@@ -27,6 +27,15 @@ object ApkChangedObservers {
         observer.addListener(listener)
     }
 
+    /**
+     * Newer versions of Android do not let the shell watch APK files. An update or uninstall stops the app,
+     * so this is called when an app has ended, and tells the listeners of every APK that is gone.
+     */
+    @JvmStatic
+    fun check() {
+        synchronized(observers) { observers.values.toList() }.forEach { it.checkApk() }
+    }
+
     @JvmStatic
     fun stop(listener: ApkChangedListener) {
         val pathToRemove = mutableListOf<String>()
@@ -68,10 +77,17 @@ class ApkChangedObserver(private val path: String) : FileObserver(path, DELETE) 
             return
         }
 
-        if (path == "base.apk") {
-            stopWatching()
-            ArrayList(listeners).forEach { it.onApkChanged() }
-        }
+        if (path == "base.apk") onApkGone()
+    }
+
+    fun checkApk() {
+        if (!File(path, "base.apk").exists()) onApkGone()
+    }
+
+    private fun onApkGone() {
+        stopWatching()
+        // A listener that goes on starts again with the new path.
+        ArrayList(listeners).forEach { it.onApkChanged() }
     }
 
     override fun startWatching() {
