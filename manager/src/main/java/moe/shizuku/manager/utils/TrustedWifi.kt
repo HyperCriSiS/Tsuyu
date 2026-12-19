@@ -53,8 +53,6 @@ object TrustedWifi {
             .putBoolean(KEY_KEEP_WIRELESS_DEBUGGING, mode.keep)
             .putBoolean(KEY_TRUSTED_WIFI_ONLY, mode.trustedOnly)
         if (networks != null) edit.putStringSet(KEY_TRUSTED_NETWORKS, networks)
-        // No later start could turn it on, so that happens now.
-        if (mode.keep && SettingsHelper.isDebuggingLocked()) edit.putBoolean(KEY_RESTORE, true)
         edit.apply()
     }
 
@@ -149,12 +147,14 @@ object TrustedWifi {
     private fun setRestore(restore: Boolean) =
         ShizukuSettings.getPreferences().edit().putBoolean(KEY_RESTORE, restore).apply()
 
-    /** Applies the mode to the network the device is on now. Does nothing without a server, except for [Mode.ALWAYS]. */
+    /** Applies the mode to the network the device is on now. Does nothing without a server. */
     fun check(context: Context) = worker.execute {
-        val restore = ShizukuSettings.getPreferences().getBoolean(KEY_RESTORE, false)
+        val wasOn = ShizukuSettings.getPreferences().getBoolean(KEY_RESTORE, false)
+        // Where no later start could turn it on, it goes on as soon as a server runs.
+        val restore = wasOn || SettingsHelper.isDebuggingLocked()
         when (mode()) {
-            Mode.OFF -> if (restore) setRestore(false)
-            Mode.ALWAYS -> if (restore && SettingsHelper.setWireless(context, true)) setRestore(false)
+            Mode.OFF -> if (wasOn) setRestore(false)
+            Mode.ALWAYS -> if (restore && SettingsHelper.isWirelessOn(context) == false) SettingsHelper.setWireless(context, true)
             Mode.TRUSTED -> {
                 val ssid = currentSsid() ?: return@execute
                 val trusted = ShizukuSettings.getTrustedNetworks()
@@ -164,7 +164,7 @@ object TrustedWifi {
                     Action.TURN_OFF -> if (SettingsHelper.setWireless(context, false)) setRestore(true)
                     Action.TURN_ON -> SettingsHelper.setWireless(context, true)
                     // Android itself may switch it off when the network changes.
-                    Action.NONE -> if (on && !restore) setRestore(true)
+                    Action.NONE -> if (on && !wasOn) setRestore(true)
                 }
             }
         }
