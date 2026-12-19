@@ -53,6 +53,8 @@ class WatchdogService : Service() {
                 state == ShizukuStateMachine.State.STOPPING ||
                 AdbStartWorker.isPending(applicationContext)
             ) return@execute
+            // Not pinged: a server that hangs never answers, and the liveness check restarts it on this thread.
+            if (Shizuku.getBinder()?.isBinderAlive == true) return@execute
             if (ShizukuStateMachine.update() != ShizukuStateMachine.State.RUNNING) {
                 ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
             }

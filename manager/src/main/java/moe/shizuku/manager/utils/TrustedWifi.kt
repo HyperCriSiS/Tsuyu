@@ -137,7 +137,9 @@ object TrustedWifi {
             fun running() = Shizuku.getBinder()?.isBinderAlive == true
             while (mode() != Mode.ALWAYS && !running() && SystemClock.elapsedRealtime() < end) Thread.sleep(200)
             when (mode()) {
-                Mode.OFF -> SettingsHelper.setWireless(context, false)
+                // A restart may still find the old server, which ends in the middle of it: tried again with the new one.
+                Mode.OFF -> while (!SettingsHelper.setWireless(context, false) && mode() == Mode.OFF &&
+                    SystemClock.elapsedRealtime() < end) Thread.sleep(500)
                 // With a server, check() decides. Without one the network is unknown.
                 Mode.TRUSTED -> if (!running() && SettingsHelper.setWireless(context, false)) setRestore(true)
                 Mode.ALWAYS -> Unit

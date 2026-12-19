@@ -225,6 +225,8 @@ if (registration != null) {
 | `EVENT_PACKAGES` | Apps were added, removed, changed or suspended. Android 14 and later. | `EVENT_ACTION`, `EVENT_PACKAGE` or `EVENT_PACKAGES_LIST`, `EVENT_UID`, `EVENT_REPLACING` |
 | `EVENT_APP_OPS` | The mode of an app op changed. | `EVENT_OP`, `EVENT_PACKAGE`, `EVENT_UID` |
 
+- On Android 17 and 18 the system does not tell the service about installed and removed apps, however it was
+  started. `addEventListener` succeeds there, but do not rely on `EVENT_PACKAGES`.
 - Events arrive on a binder thread. Post to your main thread before you touch the UI.
 - You get only the events for apps of the Android user your app runs in. An app in the main profile
   does not see changes in the work profile.
