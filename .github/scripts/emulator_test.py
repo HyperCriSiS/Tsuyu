@@ -500,6 +500,12 @@ def update_while_running():
     pid = server()
     adb("install", "-r", NEW, timeout=180, check=True)
     new_server(pid, "new server after the update")
+    open_tsuyu()
+    wait("'running' after the update", lambda: find("Tsuyu is running"), 30)
+    # The start has to be over: Android repeats one that the next step cuts off, even after a reboot.
+    wait("end of the start", lambda: "AdbStartWorker" not in
+         shell("dumpsys jobscheduler | grep -F AdbStartWorker | grep -F JOB"), 60, 2)
+    time.sleep(5)
 
 
 def watchdog():
