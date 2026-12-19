@@ -73,8 +73,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         var start: Int? = null
         // A cold process gets the binder of a running server a moment after it starts.
         while (!force && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() < BINDER_WAIT_MS) delay(100)
-        // The server from before this attempt, if any. Only another one proves a start.
-        val oldBinder = Shizuku.getBinder()?.takeIf { it.pingBinder() }
+        // The server from before this attempt, if any. Only another one proves a start. Not pinged: a server
+        // that hangs, which a restart on purpose may be for, would never answer.
+        val oldBinder = Shizuku.getBinder()?.takeIf { it.isBinderAlive }
         // Queued while the server was down, it may have been started in another way since. Starting again
         // would kill it and cut off its apps, so only a restart on purpose goes on.
         if (oldBinder != null && !force) {
