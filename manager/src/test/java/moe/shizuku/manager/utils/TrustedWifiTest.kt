@@ -10,12 +10,13 @@ class TrustedWifiTest {
 
     private val trusted = setOf("Home", "Office")
 
-    private fun onNetworkChange(ssid: String?, wirelessOn: Boolean, turnedOffHere: Boolean = false) =
-        TrustedWifi.onNetworkChange(ssid, trusted, wirelessOn, turnedOffHere)
+    private fun onNetworkChange(ssid: String?, wirelessOn: Boolean, restore: Boolean = false) =
+        TrustedWifi.onNetworkChange(ssid, trusted, wirelessOn, restore)
 
     @Test
     fun quotesAreRemoved() {
         assertEquals("Home", TrustedWifi.normalizeSsid("\"Home\""))
+        assertEquals("Home", TrustedWifi.normalizeSsid("\"Home \""))
         assertEquals("486f6d65", TrustedWifi.normalizeSsid("486f6d65"))
     }
 
@@ -44,10 +45,11 @@ class TrustedWifiTest {
             Network Id      SSID                         Security type
             0            AndroidWifi                      open
             0            AndroidWifi                      owe^
+            3            "Guest"                          open
             12           Café 2                           wpa2-psk
             12           Café 2                           wpa3-sae^
         """.trimIndent()
-        assertEquals(listOf("AndroidWifi", "Café 2"), TrustedWifi.parseSaved(list))
+        assertEquals(listOf("AndroidWifi", "\"Guest\"", "Café 2"), TrustedWifi.parseSaved(list))
         assertEquals(emptyList<String>(), TrustedWifi.parseSaved("No networks"))
     }
 
@@ -55,12 +57,12 @@ class TrustedWifiTest {
     fun leavingATrustedNetworkTurnsItOff() {
         assertEquals(Action.TURN_OFF, onNetworkChange("Cafe", wirelessOn = true))
         assertEquals(Action.TURN_OFF, onNetworkChange("home", wirelessOn = true))
-        assertEquals(Action.NONE, onNetworkChange("Cafe", wirelessOn = false, turnedOffHere = true))
+        assertEquals(Action.NONE, onNetworkChange("Cafe", wirelessOn = false, restore = true))
     }
 
     @Test
-    fun returningTurnsOnOnlyWhatWasTurnedOffHere() {
-        assertEquals(Action.TURN_ON, onNetworkChange("Home", wirelessOn = false, turnedOffHere = true))
+    fun returningTurnsOnOnlyWhatWasOnBefore() {
+        assertEquals(Action.TURN_ON, onNetworkChange("Home", wirelessOn = false, restore = true))
         assertEquals(Action.NONE, onNetworkChange("Home", wirelessOn = false))
         assertEquals(Action.NONE, onNetworkChange("Home", wirelessOn = true))
     }
@@ -68,7 +70,7 @@ class TrustedWifiTest {
     @Test
     fun withoutANetworkNothingChanges() {
         assertEquals(Action.NONE, onNetworkChange(null, wirelessOn = true))
-        assertEquals(Action.NONE, onNetworkChange(null, wirelessOn = false, turnedOffHere = true))
+        assertEquals(Action.NONE, onNetworkChange(null, wirelessOn = false, restore = true))
     }
 
     @Test

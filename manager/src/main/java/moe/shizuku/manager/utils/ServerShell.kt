@@ -4,6 +4,7 @@ import android.os.ParcelFileDescriptor
 import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
+import moe.shizuku.server.IRemoteProcess
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
 
@@ -18,12 +19,20 @@ object ServerShell {
      */
     fun run(vararg command: String): String? {
         val binder = Shizuku.getBinder() ?: return null
+        var started: IRemoteProcess? = null
         val task = FutureTask {
             val process = IShizukuService.Stub.asInterface(binder).newProcess(arrayOf(*command), null, null)
+            started = process
             val output = ParcelFileDescriptor.AutoCloseInputStream(process.inputStream).bufferedReader().use { it.readText() }
             output.takeIf { process.waitFor() == 0 }
         }
         thread(isDaemon = true) { task.run() }
-        return runCatching { task.get(TIMEOUT_SECONDS, TimeUnit.SECONDS) }.getOrNull()
+        return try {
+            task.get(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        } catch (_: Exception) {
+            // A command that hangs would hold its thread and its process. Not waited for: the server may hang itself.
+            thread(isDaemon = true) { runCatching { started?.destroy() } }
+            null
+        }
     }
 }

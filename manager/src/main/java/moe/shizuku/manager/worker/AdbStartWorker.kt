@@ -107,9 +107,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }
 
             val port = env.tcpPort ?: callbackFlow {
-                // Where Android hides the state, it may have been on: a search that finds nothing then leaves it on.
-                val wirelessWas = SettingsHelper.isWirelessOn(applicationContext)
-                val wifiWasOn = wirelessWas ?: true
+                // Where Android hides the state, a search that finds nothing leaves it on only if it may stay on.
+                val wifiWasOn = SettingsHelper.isWirelessOn(applicationContext) ?: (TrustedWifi.mode() != TrustedWifi.Mode.OFF)
                 var locked = false
                 fun timeout() = if (locked) WirelessLockedException(applicationContext.getString(R.string.wireless_debugging_locked))
                     else TimeoutException("Timed out during mDNS port discovery")
@@ -139,7 +138,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     timeoutJob?.cancel()
                     timeoutJob = launch {
                         delay(15_000)
-                        if (locked || togglesLeft-- <= 0) {
+                        // Off through a server that this start replaces could not be taken back.
+                        if (locked || SettingsHelper.isDebuggingLocked() || togglesLeft-- <= 0) {
                             close(timeout())
                             return@launch
                         }

@@ -86,7 +86,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
                 icon = goldIcon(context, if (check.status == Status.OK) R.drawable.ic_check_circle_24 else R.drawable.ic_warning_24)
                 this.title = title
                 if (check.status != Status.OK) hint(check.id, input)?.let { setSummary(it) }
-                val action = action(check.id)
+                val action = action(check.id).takeUnless { check.id == Id.START_ON_BOOT && input.wirelessNeeded }
                 val alwaysOpen = check.id == Id.USB_DEBUGGING || check.id == Id.WIRELESS_DEBUGGING
                 if (action != null && (check.status != Status.OK || alwaysOpen)) setOnPreferenceClickListener { action(context); true }
             })

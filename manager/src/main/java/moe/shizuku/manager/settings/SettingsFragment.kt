@@ -278,7 +278,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         // Wireless debugging only exists where Shizuku can start over TLS.
         findPreference<IntegerSimpleMenuPreference>(KEY_WIRELESS_MODE)!!.apply {
             isVisible = EnvironmentUtils.isTlsSupported()
-            value = TrustedWifi.mode().ordinal
             setOnPreferenceChangeListener { _, newValue ->
                 val mode = TrustedWifi.Mode.entries[newValue as Int]
                 // Without a network it would go off at once, so the choice counts only together with one.
@@ -600,6 +599,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         super.onResume()
         preferenceScreen.sharedPreferences?.registerOnSharedPreferenceChangeListener(this)
         ShizukuStateMachine.addListener(stateListener)
+        // It is not stored under its own key, so the state a recreated screen brings back may be an old one.
+        findPreference<IntegerSimpleMenuPreference>(KEY_WIRELESS_MODE)!!.value = TrustedWifi.mode().ordinal
     }
 
     override fun onPause() {

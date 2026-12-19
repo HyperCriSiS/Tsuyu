@@ -5,15 +5,19 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.os.Build
+import android.os.SystemClock
 import java.util.concurrent.Executors
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.KEY_KEEP_WIRELESS_DEBUGGING
 import moe.shizuku.manager.ShizukuSettings.Keys.KEY_TRUSTED_NETWORKS
 import moe.shizuku.manager.ShizukuSettings.Keys.KEY_TRUSTED_WIFI_ONLY
+import rikka.shizuku.Shizuku
 
 /**
  * Whether wireless debugging stays on after a start, and on which Wi-Fi networks. The running server reads
- * the network names, so the app needs no location access. Never stops a running server.
+ * the network names, so the app needs no location access. Never stops a running server, see
+ * [SettingsHelper.setWireless].
  */
 object TrustedWifi {
 
@@ -32,7 +36,10 @@ object TrustedWifi {
 
     enum class Action { NONE, TURN_OFF, TURN_ON }
 
-    private const val KEY_TURNED_OFF = "wadb_off_untrusted"
+    // Wireless debugging was on in a trusted network, so it goes on again in the next one.
+    private const val KEY_RESTORE = "wadb_off_untrusted"
+
+    private const val SERVER_WAIT_MS = 20_000L
 
     // Reading the network asks the server, which must not block the main thread. One after another, so that
     // the last network change wins.
@@ -46,6 +53,8 @@ object TrustedWifi {
             .putBoolean(KEY_KEEP_WIRELESS_DEBUGGING, mode.keep)
             .putBoolean(KEY_TRUSTED_WIFI_ONLY, mode.trustedOnly)
         if (networks != null) edit.putStringSet(KEY_TRUSTED_NETWORKS, networks)
+        // No later start could turn it on, so that happens now.
+        if (mode.keep && SettingsHelper.isDebuggingLocked()) edit.putBoolean(KEY_RESTORE, true)
         edit.apply()
     }
 
@@ -55,7 +64,7 @@ object TrustedWifi {
 
     /** The network name as stored: without the quotes Android adds. Null when Android hides it or has none. */
     fun normalizeSsid(raw: String?): String? =
-        raw?.removeSurrounding("\"")?.takeUnless { it.isEmpty() || it == "<unknown ssid>" }
+        raw?.removeSurrounding("\"")?.trim()?.takeUnless { it.isEmpty() || it == "<unknown ssid>" }
 
     /** The connected network in the output of "cmd wifi status". */
     internal fun parseConnected(status: String): String? =
@@ -63,7 +72,7 @@ object TrustedWifi {
 
     /** The saved networks in the output of "cmd wifi list-networks". A network can be listed once per security type. */
     internal fun parseSaved(list: String): List<String> =
-        list.lineSequence().mapNotNull { normalizeSsid(SAVED.find(it.trimEnd())?.groupValues?.get(1)) }.distinct().toList()
+        list.lineSequence().mapNotNull { SAVED.find(it.trimEnd())?.groupValues?.get(1) }.distinct().toList()
 
     private val CONNECTED = Regex("^Wifi is connected to (.+)$")
     private val SAVED = Regex("""^\d+\s+(.+?)\s+\S+$""")
@@ -77,12 +86,12 @@ object TrustedWifi {
      * What to do with wireless debugging on the network [ssid]. Nothing without one: Android itself ends
      * wireless debugging together with Wi-Fi.
      *
-     * @param turnedOffHere wireless debugging is off because the device left a trusted network
+     * @param restore wireless debugging was on in a trusted network before
      */
-    fun onNetworkChange(ssid: String?, trusted: Set<String>, wirelessOn: Boolean, turnedOffHere: Boolean): Action = when {
+    fun onNetworkChange(ssid: String?, trusted: Set<String>, wirelessOn: Boolean, restore: Boolean): Action = when {
         ssid == null -> Action.NONE
         ssid !in trusted && wirelessOn -> Action.TURN_OFF
-        ssid in trusted && !wirelessOn && turnedOffHere -> Action.TURN_ON
+        ssid in trusted && !wirelessOn && restore -> Action.TURN_ON
         else -> Action.NONE
     }
 
@@ -116,44 +125,48 @@ object TrustedWifi {
         check(appContext)
     }
 
-    @Volatile
-    private var offAfterStart = false
-
-    /**
-     * After a start: wireless debugging goes off again unless it is to stay on. Where only the server may
-     * switch it, that happens once the server is here, see [onServerRunning].
-     */
+    /** After a start, even a failed one: wireless debugging goes off again unless it is to stay on here. */
     fun afterStart(context: Context) {
-        if (mode() != Mode.OFF) return
-        offAfterStart = true
-        if (SettingsHelper.setWireless(context, false)) offAfterStart = false
-    }
-
-    fun onServerRunning(context: Context) {
-        if (offAfterStart) worker.execute {
-            offAfterStart = false
+        if (mode() == Mode.OFF && Build.VERSION.SDK_INT < 37) {
             SettingsHelper.setWireless(context, false)
+            return
         }
-        check(context)
-    }
-
-    private fun check(context: Context) = worker.execute {
-        val prefs = ShizukuSettings.getPreferences()
-        val turnedOffHere = prefs.getBoolean(KEY_TURNED_OFF, false)
-        val action = when (mode()) {
-            Mode.OFF -> Action.NONE
-            Mode.ALWAYS -> if (turnedOffHere) Action.TURN_ON else Action.NONE
-            Mode.TRUSTED -> {
-                // Without an answer it counts as on: switching it off once more does no harm.
-                val on = SettingsHelper.isWirelessOn(context) ?: true
-                onNetworkChange(currentSsid(), ShizukuSettings.getTrustedNetworks(), on, turnedOffHere)
+        // From Android 17 on only the server knows whether adbd survives this, and it may be the only one
+        // that may do it. It also reads the network name. It comes up shortly after the start command.
+        worker.execute {
+            val end = SystemClock.elapsedRealtime() + SERVER_WAIT_MS
+            while (mode() != Mode.ALWAYS && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() < end) Thread.sleep(200)
+            val running = Shizuku.pingBinder()
+            when (mode()) {
+                Mode.OFF -> SettingsHelper.setWireless(context, false)
+                // With a server, check() decides. Without one the network is unknown.
+                Mode.TRUSTED -> if (!running && SettingsHelper.setWireless(context, false)) setRestore(true)
+                Mode.ALWAYS -> Unit
             }
         }
-        if (action != Action.NONE) {
-            val on = action == Action.TURN_ON
-            if (SettingsHelper.setWireless(context, on)) prefs.edit().putBoolean(KEY_TURNED_OFF, !on).apply()
-        } else if (turnedOffHere && mode() == Mode.OFF) {
-            prefs.edit().remove(KEY_TURNED_OFF).apply()
+    }
+
+    private fun setRestore(restore: Boolean) =
+        ShizukuSettings.getPreferences().edit().putBoolean(KEY_RESTORE, restore).apply()
+
+    /** Applies the mode to the network the device is on now. Does nothing without a server, except for [Mode.ALWAYS]. */
+    fun check(context: Context) = worker.execute {
+        val restore = ShizukuSettings.getPreferences().getBoolean(KEY_RESTORE, false)
+        when (mode()) {
+            Mode.OFF -> if (restore) setRestore(false)
+            Mode.ALWAYS -> if (restore && SettingsHelper.setWireless(context, true)) setRestore(false)
+            Mode.TRUSTED -> {
+                val ssid = currentSsid() ?: return@execute
+                val trusted = ShizukuSettings.getTrustedNetworks()
+                // Without an answer it counts as on: switching it off once more does no harm.
+                val on = SettingsHelper.isWirelessOn(context) ?: true
+                when (onNetworkChange(ssid, trusted, on, restore)) {
+                    Action.TURN_OFF -> if (SettingsHelper.setWireless(context, false)) setRestore(true)
+                    Action.TURN_ON -> SettingsHelper.setWireless(context, true)
+                    // Android itself may switch it off when the network changes.
+                    Action.NONE -> if (on && !restore) setRestore(true)
+                }
+            }
         }
     }
 }

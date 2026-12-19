@@ -44,11 +44,10 @@ class AdbEnvironmentTest {
         val stale = env.copy(usbDebugging = false, wirelessDebugging = false, listeningPort = null)
         assertTrue(stale.staleTcpPort)
         assertNull(stale.tcpPort)
-        // adbd may only be off: switch it on once, then go on without the port.
+        // adbd may only be off: switch it on.
         assertEquals(Step.ENABLE_ADB, stale.startStep())
-        assertEquals(Step.WIRELESS, stale.startStep(adbEnsured = true))
         // The port opened after all.
-        assertEquals(Step.TCP, stale.copy(listeningPort = 5555).startStep(adbEnsured = true))
+        assertEquals(Step.TCP, stale.copy(listeningPort = 5555).startStep())
         assertFalse(env.staleTcpPort)
     }
 

@@ -49,12 +49,12 @@ data class AdbEnvironment(
     val wifiRequired get() = !tcpMode || (tcpProperty <= 0 && listeningPort == null)
 
     /**
-     * What a start in the background does next. [adbEnsured]: USB debugging was switched on already.
+     * What a start in the background does next.
      */
-    fun startStep(adbEnsured: Boolean = false): Step = when {
+    fun startStep(): Step = when {
         tcpPort != null -> Step.TCP
         // adbd may only need to be switched on. Never while it answers: the write restarts it on some ROMs.
-        listeningPort == null && !adbEnsured -> Step.ENABLE_ADB
+        listeningPort == null -> Step.ENABLE_ADB
         else -> Step.WIRELESS
     }
 

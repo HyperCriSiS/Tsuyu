@@ -11,7 +11,7 @@ Tsuyu can start itself after a reboot. With root, turning on **Start on boot** i
 - Pairing with Wireless debugging, done once in the app.
 - Battery optimization turned off for Tsuyu. The app asks for this when you turn on **Start on boot**.
 - The permission `WRITE_SECURE_SETTINGS`, so Tsuyu can turn on Wireless debugging by itself.
-- On Android 18: **Keep wireless debugging on** set to **Only on trusted Wi-Fi** or **Always**. Apps can no longer turn on Wireless debugging there, so it has to stay on for the next start.
+- On Android 18: **Keep wireless debugging on** set to **Only on trusted Wi-Fi** or **Always**. Apps can no longer turn on Wireless debugging there, so it has to stay on for the next start. If you restart the device on a Wi-Fi that is not trusted, turn on Wireless debugging by hand afterwards.
 
 Tsuyu receives `WRITE_SECURE_SETTINGS` automatically the first time you start it by hand. On some devices, installing or updating Tsuyu with the system package installer removes the permission again. Start Tsuyu once by hand, or grant it from a computer:
 

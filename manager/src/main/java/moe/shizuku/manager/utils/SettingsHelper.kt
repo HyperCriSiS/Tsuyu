@@ -12,6 +12,7 @@ import android.provider.Settings
 import android.util.Log
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.utils.SettingsPage
+import rikka.shizuku.Shizuku
 
 object SettingsHelper {
 
@@ -43,7 +44,17 @@ object SettingsHelper {
         if (!isHidden(WIRELESS_DEBUGGING)) Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1
         else ServerShell.run("settings", "get", "global", WIRELESS_DEBUGGING)?.let { it.trim() == "1" }
 
-    fun setWireless(context: Context, on: Boolean): Boolean = putGlobal(context, WIRELESS_DEBUGGING, if (on) 1 else 0)
+    /**
+     * Switching it off never takes a running server along: adbd, and a server started over adb with it, ends
+     * when USB debugging is off as well, so that goes on first. Older versions make sure of it before a start.
+     */
+    fun setWireless(context: Context, on: Boolean): Boolean {
+        if (!on && Build.VERSION.SDK_INT >= 37 && runCatching { Shizuku.getUid() != 0 }.getOrDefault(false)) {
+            val usb = ServerShell.run("settings", "get", "global", Settings.Global.ADB_ENABLED)?.trim()
+            if (usb != "1" && !putGlobal(context, Settings.Global.ADB_ENABLED, 1)) return false
+        }
+        return putGlobal(context, WIRELESS_DEBUGGING, if (on) 1 else 0)
+    }
 
     // Writes a global setting only when it differs, because some ROMs restart adbd on every write.
     // What Android denies to the app, the running server writes.
