@@ -19,11 +19,13 @@ permissions:
   actions: read
 
 concurrency:
-  group: emulator-${{ github.event_name }}-${{ github.ref }}
+  group: emulator-${{ github.event_name }}-${{ github.ref }}-${{ inputs.image }}
   cancel-in-progress: true
 
 env:
   PULL_REQUEST_IMAGE: system-images;android-37.2;google_apis;x86_64
+  # The runner sets XDG_CONFIG_HOME, which some of the Android tools follow and others do not.
+  ANDROID_USER_HOME: /home/runner/.android
 
 jobs:
   images:
@@ -43,7 +45,7 @@ jobs:
         run: |
           images='[]'
           add() { images=$(jq -c --arg image "$1" --arg key "$2" '. + [{image: $image, key: $key}]' <<< "$images"); }
-          if [ "$EVENT" = never ]; then
+          if [ "$EVENT" = pull_request ]; then
             add "$PULL_REQUEST_IMAGE" ''
           elif [ -n "$INPUT" ]; then
             add "$INPUT" ''
@@ -51,7 +53,8 @@ jobs:
             list=$("$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list | python3 .github/scripts/newest_images.py)
             while read -r image revision; do
               key="emulator-passed-${image//;/-}-r$revision"
-              passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/caches?key=$key" --jq .total_count)
+              passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/caches?key=$key&ref=$GITHUB_REF" \
+                --jq "[.actions_caches[] | select(.key == \"$key\")] | length")
               echo "$image revision $revision: passed within the last week: $passed"
               if [ "$EVENT" != schedule ] || [ "$passed" = 0 ]; then add "$image" "$key"; fi
             done <<< "$list"
@@ -137,7 +140,12 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
       - name: Test
+        timeout-minutes: 30
         run: python3 .github/scripts/emulator_test.py apks/old.apk apks/new.apk apks/checker.apk apks/target.apk output
+
+      - name: Collect the log after a timeout
+        if: failure()
+        run: '[ -e output/logcat.txt ] || timeout 60 adb logcat -d > output/logcat.txt || true'
 
       - name: Upload the logs
         if: failure()

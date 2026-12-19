@@ -17,6 +17,8 @@ KNOWN_API_FAILURES = {
     # Since Android 16 the server is not told about removed packages.
     "event for the removal",
 }
+# The only operations an ADB start does not offer. One more is missing if Android changed what it calls.
+UNSUPPORTED_WITHOUT_ROOT = {"setAppHidden", "clearAppCache", "setComponentEnabled"}
 
 
 class Failed(Exception):
@@ -110,7 +112,13 @@ def switch_near(text):
 # Tsuyu
 
 def server():
-    return shell("pidof shizuku_server").strip()
+    """The process ID, or nothing. Fails if adb does not answer: that says nothing about the server."""
+    for _ in range(5):
+        out = shell("pidof shizuku_server; echo asked", timeout=20).strip()
+        if re.fullmatch(r"[\d\s]*asked", out):
+            return out[:-len("asked")].strip()
+        time.sleep(3)
+    raise Failed(f"adb: {out or 'no answer'}")
 
 
 def wait_server(what, timeout=90):
@@ -176,8 +184,9 @@ def pair():
     tap("Pair")
     time.sleep(2)
     # Permission for the local network, asked from Android 17 on.
-    while tap_if_there("Allow"):
-        pass
+    for _ in range(3):
+        if not tap_if_there("Allow"):
+            break
     shell("am force-stop com.android.settings; am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS")
     time.sleep(2)
     node = scroll_to("Wireless debugging")
@@ -269,16 +278,18 @@ def api():
             return log if re.search("DONE|Asking|not running", log) else None
         return wait("answer of the API check", answer, 180, 2)
 
-    log = run()
-    if "Asking" in log:
-        tap("Allow all the time")
+    # A new install gets the binder a moment after its first start, then Tsuyu asks for access.
+    for _ in range(6):
         log = run()
-    # A new install gets the binder a moment after its first start.
-    for _ in range(3):
-        if "not running" not in log:
+        if "Asking" in log:
+            tap("Allow all the time")
+        elif "not running" in log:
+            time.sleep(3)
+        else:
             break
-        time.sleep(3)
-        log = run()
+    supported = re.search(r"supported: (\d+) of (\d+) .*", log)
+    if not supported or int(supported[2]) - int(supported[1]) > len(UNSUPPORTED_WITHOUT_ROOT):
+        raise Failed(f"an operation is gone on this Android: {supported[0] if supported else log}")
     failures = [line for line in log.splitlines() if line.startswith("FAIL")]
     unexpected = [line for line in failures if line[5:].split(" -> ")[0] not in KNOWN_API_FAILURES]
     done = re.search("DONE.*", log)
@@ -300,6 +311,8 @@ def reboot():
 
 def stays_up():
     pid = server()
+    if not pid:
+        raise Failed("the server ended")
     time.sleep(20)
     if server() != pid:
         raise Failed(f"the server {pid} was replaced by '{server()}' or ended")
@@ -328,9 +341,10 @@ def reinstall():
 
 
 def check_crashes():
+    # The server is no app, so its own exceptions carry no process name, only its classes.
     crash = shell("logcat -d -b crash")
     blocks = [b for b in re.split(r"(?=^.*FATAL EXCEPTION|^.*\*\*\* \*\*\*)", crash, flags=re.M)
-              if re.search(f"{re.escape(TSUYU)}|shizuku_server", b)]
+              if re.search(f"{re.escape(TSUYU)}|shizuku_server|rikka\\.shizuku|moe\\.shizuku\\.(manager|server)", b)]
     if blocks:
         raise Failed("\n".join(blocks)[:6000])
 
