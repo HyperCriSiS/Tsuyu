@@ -723,6 +723,16 @@ def backup():
     wait("file of the backup", lambda: shell("ls /sdcard/Documents/TsuyuTest").strip())
 
 
+def automatic_backup():
+    """The first one comes right after it is turned on, then one per interval."""
+    shell("rm /sdcard/Documents/TsuyuTest/*")
+    open_settings()
+    tap_row("Automatic backup")
+    tap("Daily")
+    shell("input keyevent KEYCODE_HOME")
+    wait("file of the automatic backup", lambda: shell("ls /sdcard/Documents/TsuyuTest").strip(), 180, 3)
+
+
 def restore():
     """Into a new installation, which has neither the setting nor the grant."""
     open_settings()
@@ -772,12 +782,40 @@ def root():
     return api(unsupported=0)
 
 
+def root_from_app():
+    """Start with root on the home screen. The su of the image refuses apps, so one that does not stands in for it."""
+    folder = "/data/local/tmp/xbin"
+    with tempfile.TemporaryDirectory() as local:
+        # One connection for input and output, one for the errors, which the app waits for as well.
+        Path(local, "su").write_bytes(b"#!/system/bin/sh\n"
+                                      b"/system/bin/nc 127.0.0.1 5600 < /dev/null >&2 &\n"
+                                      b"exec /system/bin/nc 127.0.0.1 5599\n")
+        shell(f"su 0 rm -rf {folder}; mkdir {folder}")
+        adb("push", str(Path(local, "su")), f"{folder}/su", check=True)
+    shell(f"chmod 755 {folder} {folder}/su; su 0 setenforce 0; su 0 mkfifo {folder}/errors", check=True)
+    for port, command in (5599, f"sh -c 'exec sh 2>{folder}/errors'"), (5600, f"cat {folder}/errors"):
+        shell(f"""su 0 sh -c "nohup nc -s 127.0.0.1 -p {port} -L {command} >/dev/null 2>&1 &" """)
+    shell(f"su 0 mount --bind {folder} /system/xbin")
+    if "uid=0" not in shell("echo 'id; exit' | su"):
+        raise Failed("the stand-in for su does not work")
+    if server():
+        stop()
+    shell(f"am force-stop {TSUYU}")
+    open_tab("Status", "via root")
+    tap("Start")
+    wait_server("server after a start with root")
+    if shell("ps -o USER= -p $(pidof shizuku_server)").strip() != "root":
+        raise Failed("the server does not run as root")
+    stop()
+    shell("echo 'umount /system/xbin; setenforce 1; pkill nc; exit' | su")
+
+
 QUICK = [prepare, update, pair, tls_only, start, start_on_boot, api, reboot, stays_up, uninstall,
          start_from_computer, boot_offer, reinstall]
 FULL = [prepare, update, pair, tls_only, start, start_on_boot, api,
         timed_access, block_requests, terminal, automation, settings, work_profile, wireless_modes, idle_stop,
-        reboot, stays_up, watchdog, start_on_app, hanging_server, backup, tcp_mode, uninstall,
-        start_from_computer, boot_offer, restore, reinstall, start_from_computer, root, update_while_running,
+        reboot, stays_up, watchdog, start_on_app, hanging_server, backup, automatic_backup, tcp_mode, uninstall,
+        start_from_computer, boot_offer, restore, reinstall, start_from_computer, root, root_from_app, update_while_running,
         reminder, hidden_version]
 
 

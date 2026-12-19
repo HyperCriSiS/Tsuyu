@@ -46,8 +46,8 @@ A change counts as checked only when:
   access control, terminal, automation, settings, recovery of the server, backup, root, work profile and more.
 - `workflow_dispatch`: the full run on any image name from `sdkmanager --list`. Do this before a release.
 - A bug that a user could hit gets a step of its own. `KNOWN_API_FAILURES` lists the API checks that may fail.
-- Not covered: starting with root from the app (the images have no su for apps), automatic backups, removing
-  unused access, updates by the app itself, TVs, how things look, real phones.
+- Not covered: removing unused access (the server waits a day for it), updates by the app
+  itself, TVs, how things look, real phones.
 
 ## Release check from scratch
 
