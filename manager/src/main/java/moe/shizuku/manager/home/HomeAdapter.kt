@@ -9,22 +9,18 @@ import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.recyclerview.IdBasedRecyclerViewAdapter
 import rikka.recyclerview.IndexCreatorPool
 
-/** The cards of the status, log or tools tab, picked by [page]. */
+/** The cards of the status, log or tools tab, picked by [page]. Each tab has its own list and adapter. */
 class HomeAdapter(
     private val homeModel: HomeViewModel,
     private val appsModel: AppsViewModel,
     scope: CoroutineScope,
+    private val page: Int,
 ) : IdBasedRecyclerViewAdapter(ArrayList()) {
 
     private val statusCreator = ServerStatusViewHolder.creator(scope)
     private val otherWaysCreator = OtherWaysViewHolder.creator(scope)
+    private val checklistCreator = ChecklistViewHolder.creator(scope)
     private val appsCreator = HomeAppsViewHolder.creator { appsModel.load(true) }
-
-    var page = R.id.tab_status
-        set(value) {
-            field = value
-            updateData()
-        }
 
     init {
         updateData()
@@ -67,7 +63,7 @@ class HomeAdapter(
                 addItem(AdbPermissionLimitedViewHolder.CREATOR, status, ID_ADB_PERMISSION_LIMITED)
             }
             if (!running && UserHandleCompat.myUserId() == 0) {
-                addItem(ChecklistViewHolder.CREATOR, null, ID_CHECKLIST)
+                addItem(checklistCreator, null, ID_CHECKLIST)
                 // Without root or Wireless debugging, the start button already shows the adb command.
                 if (StartActions.isWirelessSupported() || EnvironmentUtils.isRooted()) {
                     addItem(otherWaysCreator, null, ID_OTHER_WAYS)

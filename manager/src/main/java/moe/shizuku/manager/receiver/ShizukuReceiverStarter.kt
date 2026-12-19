@@ -26,6 +26,7 @@ import moe.shizuku.manager.ShortcutActivity
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.LaunchMethod
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsPage
@@ -46,8 +47,7 @@ object ShizukuReceiverStarter {
 
     enum class WorkerState {
         AWAITING_WIFI,
-        AWAITING_TRUSTED_WIFI,
-        AWAITING_WIFI_NAME,
+        WIRELESS_LOCKED,
         AWAITING_RETRY,
         RUNNING,
         STOPPED
@@ -84,8 +84,7 @@ object ShizukuReceiverStarter {
         } else if ((preferTcp || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
             && ShizukuSettings.getLastLaunchMode() == LaunchMethod.ADB) {
                 if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
-                    AdbStartWorker.enqueue(context, prepareOnly = prepareOnly, force = forceStart,
-                        preferTcp = preferTcp)
+                    AdbStartWorker.enqueue(context, prepareOnly = prepareOnly, force = forceStart)
                     updateNotification(context, WorkerState.AWAITING_WIFI, prepareOnly)
                 } else {
                     UpdateRestart.onStartFailed()
@@ -122,7 +121,7 @@ object ShizukuReceiverStarter {
     }
 
     // prepareOnly travels with the actions, so "Attempt now" repeats the same kind of start.
-    fun buildNotification(context: Context, msg: String? = null, prepareOnly: Boolean = false): Notification {
+    fun buildNotification(context: Context, msg: String? = null, prepareOnly: Boolean = false, tap: SettingsPage = SettingsPage.InternetPanel): Notification {
         createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
 
         val cancelIntent = Intent(context, NotifCancelReceiver::class.java)
@@ -140,9 +139,8 @@ object ShizukuReceiverStarter {
             context, 0, restoreIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val wifiIntent = SettingsPage.InternetPanel.buildIntent(context)
-        val wifiPendingIntent = PendingIntent.getActivity(
-            context, 0, wifiIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        val tapPendingIntent = PendingIntent.getActivity(
+            context, 0, tap.buildIntent(context), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         val nb = NotificationCompat.Builder(context, CHANNEL_ID)
@@ -157,7 +155,7 @@ object ShizukuReceiverStarter {
             .addAction(R.drawable.ic_server_restart, context.getString(R.string.wadb_notification_attempt_now), attemptNowPendingIntent)
             .addAction(R.drawable.ic_close_24, context.getString(android.R.string.cancel), cancelPendingIntent)
             .setDeleteIntent(restorePendingIntent)
-            .setContentIntent(wifiPendingIntent)
+            .setContentIntent(tapPendingIntent)
             .build()
     }
 
@@ -165,14 +163,14 @@ object ShizukuReceiverStarter {
         if (state == WorkerState.STOPPED) return
         val msgId = when (state) {
             WorkerState.AWAITING_WIFI -> R.string.wadb_notification_wifi_required
-            WorkerState.AWAITING_TRUSTED_WIFI -> R.string.wadb_notification_trusted_wifi_required
-            WorkerState.AWAITING_WIFI_NAME -> R.string.settings_trusted_networks_unknown
+            WorkerState.WIRELESS_LOCKED -> R.string.wireless_debugging_locked
             WorkerState.AWAITING_RETRY -> R.string.wadb_notification_retry
             else -> null
         }
         val msg = if (msgId != null) context.getString(msgId) else null
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.notify(NOTIFICATION_ID, buildNotification(context, msg, prepareOnly))
+        val tap = if (state == WorkerState.WIRELESS_LOCKED) SettingsPage.Developer.HighlightWirelessDebugging else SettingsPage.InternetPanel
+        nm.notify(NOTIFICATION_ID, buildNotification(context, msg, prepareOnly, tap))
     }
 
     /**
@@ -221,6 +219,7 @@ object ShizukuReceiverStarter {
     }
 
     private fun rootStartLocked(context: Context) {
+        val startId = ActivityLog.startId
         if (!Shell.getShell().isRoot) {
             bootFailed(context, "no root", root = true)
             //NotificationHelper.notify(context, AppConstants.NOTIFICATION_ID_STATUS, AppConstants.NOTIFICATION_CHANNEL_STATUS, R.string.notification_service_start_no_root)
@@ -249,6 +248,8 @@ object ShizukuReceiverStarter {
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
         } finally {
             ShizukuStateMachine.startEnded(start)
+            // Another start may have begun meanwhile, and its ID is not this one's to clear.
+            if (ActivityLog.startId == startId) ActivityLog.startId = ""
         }
     }
 

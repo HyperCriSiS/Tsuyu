@@ -41,25 +41,48 @@ I ran into a few problems on my phone: Shizuku did not start on its own after a 
 Everything from thedjchi's fork, such as start on boot, TCP mode, the watchdog, start and stop intents, stealth mode and Android TV support. On top of that:
 
 **Access control**
-- Permission dialog with "Allow all the time", "Allow for 1 hour", "Only this time", "Deny" and "Deny and don't ask again".
-- Optional screen-lock confirmation before an app gets access.
+- Permission dialog with "Allow all the time", "Allow for 1 hour", "Only this time", "Deny" and "Deny and don't ask again", plus 5 minutes and a custom duration. Timed grants survive a restart of the service.
+- The dialog shows where the app was installed from, when, and its signing certificate.
+- Limit per app what an allowed app may use: system services (all or a chosen list), freezing and stopping apps, app ops, permissions, settings and change events.
+- Optional screen-lock confirmation before an app gets access or a protection is turned off, and a switch that blocks new requests.
 - Pause and resume all apps at once.
 - Only grants made in Tsuyu count, and grants are bound to the app's signing certificate.
 - Optional: revoke access of apps that did not use Tsuyu for 30 or 90 days, a per-app access log and a notification while an app uses Tsuyu.
 
 **Starting and running**
-- Starts over wireless debugging on Android 17, including QPR3 and Samsung devices.
+- Starts over wireless debugging on Android 17, including QPR3 and Samsung devices, and is tested on Android 18 Beta 2.
 - Start on boot works on any Wi-Fi, including hotspots and networks without internet access.
+- Start on boot begins earlier, and a start that waits for Wi-Fi runs as soon as Wi-Fi connects.
 - Restarts with the new version after an app update, and the status card shows why it last started.
+- Every start gets a number in the log, with its trigger, path and outcome.
 - Quick Settings tile and launcher shortcuts for start and stop.
-- Optional: wireless debugging only on trusted Wi-Fi, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
+- Start, stop and status intents for Tasker, MacroDroid and other automation apps.
+- Optional: wireless debugging stays on only on trusted Wi-Fi, without location access, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
 - Clear hints when the service stops unexpectedly.
 
 **Everyday use**
-- Golden Times design in dark and light, with the settings grouped by topic.
+- Golden Times design in dark and light with three gold styles, and the settings grouped by topic.
+- Backup and restore of settings and grants.
+- A diagnostics screen that checks the setup step by step.
 - Apps list with search and sort, also visible while Tsuyu is stopped.
 - Remote and keyboard navigation for Android TV.
 - 56 languages.
+
+**For app developers**
+- An optional Tsuyu API on top of the Shizuku API: ask what Tsuyu supports, use stable operations such as enabling, suspending or force-stopping apps and setting app ops and permissions, and get events for package and app op changes. Apps keep working on plain Shizuku. See the [developer docs](docs/developer-api.md).
+
+## 🎨 Gold styles
+
+Settings > Appearance > Gold style picks how much gold Tsuyu shows. Balanced is the default. The choice is grayed out while "Use system colors" is on.
+
+| | Balanced | Rich | Quiet |
+|---|---|---|---|
+| Dark | <img src="docs/screenshot-dark.png" alt="Balanced, dark" width="200"> | <img src="docs/screens/gold-rich-dark.png" alt="Rich, dark" width="200"> | <img src="docs/screens/gold-quiet-dark.png" alt="Quiet, dark" width="200"> |
+| Light | <img src="docs/screenshot-light.png" alt="Balanced, light" width="200"> | <img src="docs/screens/gold-rich-light.png" alt="Rich, light" width="200"> | <img src="docs/screens/gold-quiet-light.png" alt="Quiet, light" width="200"> |
+
+- **Balanced:** filled gold badge and tab, switches with a gold knob.
+- **Rich:** like Balanced, with solid gold switches and a dark knob.
+- **Quiet:** a gold outline instead of a filled badge and tab.
 
 ## 📦 Installation
 
@@ -89,7 +112,7 @@ The app guides you through setup. For start on boot, crashes, automation and tro
 
 ## 🛠️ Development
 
-Clone with `git clone --recurse-submodules`, then run `./gradlew :manager:assembleDebug`. The API and a demo project live in [Shizuku-API](https://github.com/thedjchi/Shizuku-API).
+Clone with `git clone --recurse-submodules`, then run `./gradlew :manager:assembleDebug`. The API, with the Tsuyu extension, lives in the [Shizuku-API fork](https://github.com/HyperCriSiS/Shizuku-API/tree/tsuyu-14-api). How apps use the extension is described in the [developer docs](docs/developer-api.md).
 
 ## 💬 Support
 

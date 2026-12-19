@@ -47,6 +47,18 @@ public class ShizukuConfigTest {
     }
 
     @Test
+    public void timedGrantsAreStoredAndMissingInOlderFiles() {
+        assertNull(parse("{\"version\":3,\"packages\":[]}").timed);
+        ShizukuConfig config = parse("{\"version\":3,\"packages\":[],\"bootId\":\"b\","
+                + "\"timed\":[{\"uid\":10123,\"elapsed\":500,\"wall\":10500,\"signers\":[\"ab\"]}]}");
+        assertEquals("b", config.bootId);
+        assertEquals(10123, config.timed.get(0).uid);
+        assertEquals(500, config.timed.get(0).elapsed);
+        assertEquals(10500, config.timed.get(0).wall);
+        assertEquals(Collections.singletonList("ab"), config.timed.get(0).signers);
+    }
+
+    @Test
     public void secondPackageOfASharedUidIsAddedOnce() {
         ShizukuConfig.PackageEntry entry = new ShizukuConfig.PackageEntry(10123, ConfigManager.FLAG_ALLOWED);
         assertTrue(entry.addPackages(Collections.singletonList("com.example.one")));
@@ -54,5 +66,23 @@ public class ShizukuConfigTest {
         assertFalse(entry.addPackages(Collections.singletonList("com.example.two")));
         assertFalse(entry.addPackages(null));
         assertEquals(Arrays.asList("com.example.one", "com.example.two"), entry.packages);
+    }
+
+    @Test
+    public void blockedRequestsAreStoredAndOffInOlderFiles() {
+        assertFalse(parse("{\"version\":3,\"packages\":[]}").blockRequests);
+        ShizukuConfig config = new ShizukuConfig(new java.util.ArrayList<>());
+        config.blockRequests = true;
+        assertTrue(parse(new Gson().toJson(config)).blockRequests);
+    }
+
+    /** The server must know the setting before the manager sends it, which is after the first clients got their binder. */
+    @Test
+    public void serverReadsTheStoredBlockBeforeItSendsItsBinder() throws Exception {
+        String source = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+                "src/main/java/rikka/shizuku/server/ShizukuService.java")), java.nio.charset.StandardCharsets.UTF_8);
+        int read = source.indexOf("if (configManager.getBlockRequests()) {");
+        assertTrue(read >= 0 && read < source.indexOf("sendBinderToClient();"));
+        assertTrue(source.contains("configManager.setBlockRequests((usageOptions & ServerConstants.USAGE_OPTION_BLOCK_REQUESTS) != 0);"));
     }
 }

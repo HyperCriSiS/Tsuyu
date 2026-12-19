@@ -32,4 +32,15 @@ class AutomationMigrationTest {
         assertEquals(true, ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DISABLED, "token", true))
         assertNull(ShizukuSettings.automationIntentsAfterUpdate(COMPONENT_ENABLED_STATE_DISABLED, null, true))
     }
+
+    @Test
+    fun aReceiverAddedInAnUpdateFollowsTheSwitch() {
+        val on = COMPONENT_ENABLED_STATE_ENABLED
+        val off = COMPONENT_ENABLED_STATE_DISABLED
+        val default = COMPONENT_ENABLED_STATE_DEFAULT
+        assertEquals(true, ShizukuSettings.automationReceiversDiffer(intArrayOf(on, on, default)))
+        assertEquals(false, ShizukuSettings.automationReceiversDiffer(intArrayOf(on, on, on)))
+        assertEquals(false, ShizukuSettings.automationReceiversDiffer(intArrayOf(off, off, default)))
+        assertEquals(true, ShizukuSettings.automationReceiversDiffer(intArrayOf(off, off, on)))
+    }
 }

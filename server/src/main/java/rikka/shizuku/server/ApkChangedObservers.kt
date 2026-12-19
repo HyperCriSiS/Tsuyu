@@ -9,26 +9,37 @@ interface ApkChangedListener {
     fun onApkChanged()
 }
 
-private val observers = Collections.synchronizedMap(HashMap<String, ApkChangedObserver>())
+// Guarded by itself, the listeners of each observer included: binder threads, the main thread and the file
+// observer use them. A listener calls back into start and stop, so it is never called under the lock.
+private val observers = HashMap<String, ApkChangedObserver>()
 
 object ApkChangedObservers {
 
     @JvmStatic
-    fun start(apkPath: String, listener: ApkChangedListener) {
+    fun start(apkPath: String, listener: ApkChangedListener): Unit = synchronized(observers) {
         // inotify watchs inode, if the there are still processes holds the file, DELTE_SELF will not be triggered
         // so we need to watch the parent folder
 
-        val path = File(apkPath).parent!!
-        val observer = observers.getOrPut(path) {
-            ApkChangedObserver(path).apply {
+        val apk = File(apkPath)
+        val observer = observers.getOrPut(apk.parent!!) {
+            ApkChangedObserver(apk).apply {
                 startWatching()
             }
         }
         observer.addListener(listener)
     }
 
+    /**
+     * Newer versions of Android do not let the shell watch APK files. An update or uninstall stops the app,
+     * so this is called when an app has ended, and tells the listeners of every APK that is gone.
+     */
     @JvmStatic
-    fun stop(listener: ApkChangedListener) {
+    fun check() {
+        synchronized(observers) { observers.values.toList() }.forEach { it.checkApk() }
+    }
+
+    @JvmStatic
+    fun stop(listener: ApkChangedListener): Unit = synchronized(observers) {
         val pathToRemove = mutableListOf<String>()
 
         for ((path, observer) in observers) {
@@ -45,7 +56,7 @@ object ApkChangedObservers {
     }
 }
 
-class ApkChangedObserver(private val path: String) : FileObserver(path, DELETE) {
+class ApkChangedObserver(private val apk: File) : FileObserver(apk.parent!!, DELETE) {
 
     private val listeners = mutableSetOf<ApkChangedListener>()
 
@@ -68,20 +79,27 @@ class ApkChangedObserver(private val path: String) : FileObserver(path, DELETE) 
             return
         }
 
-        if (path == "base.apk") {
-            stopWatching()
-            ArrayList(listeners).forEach { it.onApkChanged() }
-        }
+        if (path == apk.name) onApkGone()
+    }
+
+    fun checkApk() {
+        if (!apk.exists()) onApkGone()
+    }
+
+    private fun onApkGone() {
+        stopWatching()
+        // A listener that goes on starts again with the new path.
+        synchronized(observers) { ArrayList(listeners) }.forEach { it.onApkChanged() }
     }
 
     override fun startWatching() {
         super.startWatching()
-        Log.d("ShizukuServer", "start watching $path")
+        Log.d("ShizukuServer", "start watching $apk")
     }
 
     override fun stopWatching() {
         super.stopWatching()
-        Log.d("ShizukuServer", "stop watching $path")
+        Log.d("ShizukuServer", "stop watching $apk")
     }
 }
 

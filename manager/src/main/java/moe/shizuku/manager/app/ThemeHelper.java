@@ -18,6 +18,10 @@ public class ThemeHelper {
     private static final String THEME_DEFAULT = "DEFAULT";
     private static final String THEME_BLACK = "BLACK";
 
+    public static final String GOLD_STYLE_BALANCED = "balanced";
+    public static final String GOLD_STYLE_RICH = "rich";
+    public static final String GOLD_STYLE_QUIET = "quiet";
+
     public static boolean isBlackNightTheme(Context context) {
         return ShizukuSettings.getPreferences().getBoolean(ShizukuSettings.Keys.KEY_BLACK_NIGHT_THEME, EnvironmentUtils.isWatch());
     }
@@ -27,7 +31,11 @@ public class ThemeHelper {
                 && ShizukuSettings.getPreferences().getBoolean(ShizukuSettings.Keys.KEY_USE_SYSTEM_COLOR, false);
     }
 
-    public static String getTheme(Context context) {
+    public static String getGoldStyle() {
+        return ShizukuSettings.getPreferences().getString(ShizukuSettings.Keys.KEY_GOLD_STYLE, GOLD_STYLE_BALANCED);
+    }
+
+    private static String getSurfaceTheme(Context context) {
         if (isBlackNightTheme(context)
                 && ResourceUtils.isNightMode(context.getResources().getConfiguration()))
             return THEME_BLACK;
@@ -35,14 +43,33 @@ public class ThemeHelper {
         return ShizukuSettings.getPreferences().getString(ShizukuSettings.Keys.KEY_LIGHT_THEME, THEME_DEFAULT);
     }
 
+    // The gold style is part of the key, so activities recreate when it changes.
+    public static String getTheme(Context context) {
+        return getSurfaceTheme(context) + "_" + getGoldStyle();
+    }
+
     @StyleRes
     public static int getThemeStyleRes(Context context) {
-        switch (getTheme(context)) {
+        switch (getSurfaceTheme(context)) {
             case THEME_BLACK:
                 return R.style.ThemeOverlay_Black;
             case THEME_DEFAULT:
             default:
                 return R.style.ThemeOverlay;
+        }
+    }
+
+    /** The overlay of the gold style, 0 for Balanced, which the base themes are, and with system colors. */
+    @StyleRes
+    public static int getGoldStyleRes() {
+        if (isUsingSystemColor()) return 0;
+        switch (getGoldStyle()) {
+            case GOLD_STYLE_RICH:
+                return R.style.ThemeOverlay_Gold_Rich;
+            case GOLD_STYLE_QUIET:
+                return R.style.ThemeOverlay_Gold_Quiet;
+            default:
+                return 0;
         }
     }
 

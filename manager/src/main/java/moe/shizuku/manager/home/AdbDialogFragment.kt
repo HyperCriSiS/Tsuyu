@@ -67,7 +67,7 @@ class AdbDialogFragment : DialogFragment() {
         } else {
             adbMdns.start()
         }
-        SettingsHelper.putGlobal(context, "adb_wifi_enabled", 1)
+        SettingsHelper.setWireless(context, true)
 
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             SettingsPage.Developer.HighlightWirelessDebugging.launch(context)

@@ -18,6 +18,7 @@ public class ServerConstantsTest {
     public void transactionCodesMatchTheGeneratedOnes() throws Exception {
         assertEquals(generated("TRANSACTION_newProcess"), ServerConstants.TRANSACTION_newProcess);
         assertEquals(generated("TRANSACTION_addUserService"), ServerConstants.TRANSACTION_addUserService);
+        assertEquals(generated("TRANSACTION_setSystemProperty"), ServerConstants.TRANSACTION_setSystemProperty);
         assertEquals(generated("TRANSACTION_attachApplication"), ServerConstants.TRANSACTION_attachApplication);
         assertEquals(8, ServerConstants.TRANSACTION_newProcess);
         assertEquals(12, ServerConstants.TRANSACTION_addUserService);

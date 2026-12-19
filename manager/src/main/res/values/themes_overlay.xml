@@ -19,6 +19,13 @@
         <item name="goldInkColor">?colorOnPrimary</item>
         <item name="switchCheckedStrokeColor">?colorPrimary</item>
         <item name="statusCardColor">?colorSecondaryContainer</item>
+        <item name="statusCardStrokeColor">?colorOutlineVariant</item>
+        <item name="secondaryButtonStrokeColor">?colorPrimary</item>
+        <item name="navBackgroundColor">?colorSurfaceContainer</item>
+        <item name="switchCheckedTrackStartColor">?colorPrimary</item>
+        <item name="switchCheckedTrackEndColor">?colorPrimary</item>
+        <item name="switchCheckedThumbStartColor">?colorOnPrimary</item>
+        <item name="switchCheckedThumbEndColor">?colorOnPrimary</item>
     </style>
 
     <style name="ThemeOverlay.DynamicColors.Dark" parent="ThemeOverlay.Material3.DynamicColors.Dark.Shizuku">
@@ -27,6 +34,28 @@
         <item name="goldHighlightColor">?colorPrimary</item>
         <item name="switchTrackColor">?colorSurfaceContainerHighest</item>
         <item name="switchThumbColor">?colorOutline</item>
+        <item name="goldAccentFillEndColor">?colorPrimary</item>
+        <item name="switchCheckedTrackStartColor">?colorPrimary</item>
+        <item name="switchCheckedTrackEndColor">?colorPrimary</item>
+        <item name="switchCheckedThumbStartColor">?colorOnPrimary</item>
+        <item name="switchCheckedThumbEndColor">?colorOnPrimary</item>
+    </style>
+
+    <!-- Gold styles. Balanced is the base theme; these apply only without system colors.
+         The colors that differ between dark and light come from values-night. -->
+    <style name="ThemeOverlay.Gold.Rich" parent="">
+        <item name="switchCheckedTrackStartColor">@color/gold_rich_track_start</item>
+        <item name="switchCheckedTrackEndColor">@color/gold_rich_track_end</item>
+        <item name="switchCheckedStrokeColor">@color/gold_rich_track_end</item>
+        <item name="switchCheckedThumbStartColor">@color/gold_rich_thumb</item>
+        <item name="switchCheckedThumbEndColor">@color/gold_rich_thumb</item>
+    </style>
+
+    <style name="ThemeOverlay.Gold.Quiet" parent="">
+        <item name="goldAccentFillStartColor">@android:color/transparent</item>
+        <item name="goldAccentFillEndColor">@android:color/transparent</item>
+        <item name="goldAccentStrokeColor">#B49A64</item>
+        <item name="goldAccentInkColor">@color/gold_quiet_ink</item>
     </style>
 
 </resources>

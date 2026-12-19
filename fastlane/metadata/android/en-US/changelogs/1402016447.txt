@@ -1,0 +1,6 @@
+- Turning on Start on boot no longer closes the app after allowing the battery exemption.
+- Updates install over beta and self-built versions again.
+- Backups are named by date, restore explains what is missing.
+- "Turn all on" is back on the apps card.
+- Saving app permissions unchanged keeps its system services.
+- Tsuyu API: install, uninstall, hide apps, clear data and cache, switch app parts.

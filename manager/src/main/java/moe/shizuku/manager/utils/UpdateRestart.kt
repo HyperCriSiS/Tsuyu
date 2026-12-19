@@ -84,7 +84,6 @@ object UpdateRestart {
         if (!shouldRestart(BuildConfig.VERSION_CODE, serverVersion, restartedFor)) return
 
         prefs.edit().putInt(KEY, BuildConfig.VERSION_CODE).apply()
-        ActivityLog.add(ActivityLog.Event.UPDATE_RESTART)
         // The starter kills the old server itself. Both start paths switch to STARTING first,
         // so its death is not taken for a crash.
         ShizukuReceiverStarter.start(context, true, reason = StartReason.Reason.UPDATE)

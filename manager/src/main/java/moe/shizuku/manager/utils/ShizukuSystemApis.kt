@@ -4,10 +4,12 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.RemoteException
 import rikka.hidden.compat.PermissionManagerApis
-import rikka.hidden.compat.UserManagerApis
 import rikka.hidden.compat.util.SystemServiceBinder
 import rikka.shizuku.ShizukuBinderWrapper
+import rikka.shizuku.SystemServiceHelper
+import rikka.shizuku.server.util.Android17Compat
 import rikka.shizuku.server.util.InstalledPackagesCompat
+import rikka.shizuku.server.util.UsersCompat
 
 object ShizukuSystemApis {
 
@@ -23,7 +25,7 @@ object ShizukuSystemApis {
         return if (!ShizukuStateMachine.isRunning()) {
             arrayListOf(UserInfoCompat(UserHandleCompat.myUserId(), "Owner"))
         } else try {
-            val list = UserManagerApis.getUsers(true, true, true)
+            val list = UsersCompat.getUsers(ShizukuBinderWrapper(SystemServiceHelper.getSystemService("user")))
             val users: MutableList<UserInfoCompat> = ArrayList<UserInfoCompat>()
             for (ui in list) {
                 users.add(UserInfoCompat(ui.id, ui.name))
@@ -61,6 +63,12 @@ object ShizukuSystemApis {
         } catch (tr: ReflectiveOperationException) {
             throw RuntimeException(tr.message, tr)
         }
+    }
+
+    /** Null if the package is not installed for the user or the server does not answer. */
+    fun getPackageInfo(packageName: String, flags: Long, userId: Int): PackageInfo? {
+        return if (!ShizukuStateMachine.isRunning()) null
+        else runCatching { Android17Compat.getPackageInfo(packageName, flags, userId) }.getOrNull()
     }
 
     fun checkPermission(permName: String, pkgName: String, userId: Int): Int {

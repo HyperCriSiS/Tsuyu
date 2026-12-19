@@ -3,8 +3,6 @@ package moe.shizuku.manager.home
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Build
 import android.provider.Settings
 import android.text.format.DateFormat
@@ -19,6 +17,8 @@ import com.google.android.material.chip.ChipDrawable
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -26,10 +26,12 @@ import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeRowBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
 import moe.shizuku.manager.utils.ActivityLog
+import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.TrustedWifi
 import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
@@ -48,13 +50,18 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
             }
     }
 
-    enum class Mark { DONE, TODO, WARN, NONE }
+    // INFO: the given icon in gold, NONE: in gray.
+    enum class Mark { DONE, TODO, WARN, INFO, NONE }
+
+    // Whether a row since the last header carries a warning.
+    protected var warned = false
 
     protected fun setHeader(title: Int, summary: String? = null) {
         binding.title.setText(title)
         binding.summary.isVisible = summary != null
         binding.summary.text = summary
         binding.rows.removeAllViews()
+        warned = false
     }
 
     protected fun addRow(
@@ -65,6 +72,7 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
         button: Int = 0,
         onClick: ((View) -> Unit)? = null,
     ) {
+        if (mark == Mark.WARN) warned = true
         val row = HomeRowBinding.inflate(LayoutInflater.from(itemView.context), binding.rows, false)
         val iconRes = when (mark) {
             Mark.DONE -> R.drawable.ic_check_circle_24
@@ -93,10 +101,14 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
 }
 
 /** First run: the steps to pair. Later, while stopped: what may keep Tsuyu from starting. */
-class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSectionViewHolder(binding, root) {
+class ChecklistViewHolder(binding: HomeSectionBinding, root: View, private val scope: CoroutineScope) : HomeSectionViewHolder(binding, root) {
+
+    // The TCP port that answered the last probe. The probe runs off the main thread and binds again.
+    private var listeningPort: Int? = null
+    private var probe: Job? = null
 
     companion object {
-        val CREATOR = creator(::ChecklistViewHolder)
+        fun creator(scope: CoroutineScope) = creator { b, r -> ChecklistViewHolder(b, r, scope) }
 
         fun isSetupNeeded(): Boolean =
             ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.UNKNOWN &&
@@ -135,8 +147,19 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
         } else {
             addRow(Mark.NONE, context.getString(R.string.development_settings),
                 button = R.string.button_open, onClick = openDeveloperSettings)
-            if (StartActions.isWirelessSupported() && EnvironmentUtils.isWifiRequired()) {
-                if (isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
+            val env = AdbEnvironment.read(context).copy(listeningPort = listeningPort)
+            if (env.tcpMode && env.tcpProperty <= 0) {
+                probe?.cancel()
+                probe = scope.launch {
+                    val port = AdbEnvironment.probe(context).listeningPort
+                    if (port != listeningPort) {
+                        listeningPort = port
+                        onBind()
+                    }
+                }
+            }
+            if (StartActions.isWirelessSupported() && env.wifiRequired) {
+                if (TrustedWifi.isOnWifi(context)) addRow(Mark.DONE, context.getString(R.string.home_check_wifi))
                 else addRow(Mark.WARN, context.getString(R.string.home_check_no_wifi), context.getString(R.string.home_check_no_wifi_summary))
             }
         }
@@ -151,11 +174,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View) : HomeSection
             BootLog.Event.WAITING_WIFI -> addRow(Mark.WARN, context.getString(R.string.home_check_last_start_waiting))
             else -> Unit
         }
-    }
-
-    private fun isOnWifi(context: Context): Boolean {
-        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
-        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+        if (warned) binding.title.setText(R.string.home_check_title_warning)
     }
 }
 
@@ -257,6 +276,8 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.BOOT_WAITING_WIFI -> context.getString(R.string.boot_log_waiting_wifi)
                 ActivityLog.Event.BOOT_PORT -> context.getString(R.string.boot_log_port, e.detail)
                 ActivityLog.Event.BOOT_FAILED -> context.getString(R.string.boot_log_failed, e.detail)
+                ActivityLog.Event.START_FAILED -> context.getString(R.string.notification_service_start_failed) + " " + e.detail
+                ActivityLog.Event.START_RETRY -> context.getString(R.string.wadb_notification_retry) + ": " + e.detail
                 ActivityLog.Event.SERVICE_STARTED ->
                     if (e.detail.isEmpty()) context.getString(R.string.boot_log_started)
                     else context.getString(R.string.log_service_started_via, e.detail)
@@ -273,23 +294,33 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.SERVICE_CRASHED -> context.getString(DeathCause.of(e.detail)?.title ?: R.string.log_service_crashed)
                 ActivityLog.Event.REQUEST_ALLOWED -> context.getString(R.string.log_request_allowed, e.detail)
                 ActivityLog.Event.REQUEST_DENIED -> context.getString(R.string.log_request_denied, e.detail)
+                ActivityLog.Event.REQUEST_BLOCKED -> context.getString(R.string.log_request_blocked, e.detail)
                 ActivityLog.Event.ACCESS_GRANTED -> context.getString(R.string.log_access_granted, e.detail)
                 ActivityLog.Event.ACCESS_REVOKED -> context.getString(R.string.log_access_revoked, e.detail)
                 ActivityLog.Event.ACCESS_REVOKED_UNUSED -> context.getString(R.string.log_access_revoked_unused, e.detail)
                 ActivityLog.Event.APPS_PAUSED -> context.getString(R.string.log_apps_paused)
                 ActivityLog.Event.APPS_RESUMED -> context.getString(R.string.log_apps_resumed)
             }
-            val mark = when (e.event) {
-                ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED,
-                ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED -> Mark.DONE
-                ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE, ActivityLog.Event.PAIRING_FAILED,
-                ActivityLog.Event.UPDATE_FAILED -> Mark.WARN
-                else -> Mark.NONE
-            }
             // The app may use another language than the system, so format with the app's locale.
             val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
                 context.resources.configuration.locales[0]).format(e.time)
-            addRow(mark, text, date, icon = R.drawable.ic_outline_info_24)
+            // Entries of one start attempt show the same number.
+            addRow(Mark.INFO, text, if (e.start.isEmpty()) date else "$date · #${e.start}", icon = logIcon(e.event))
         }
     }
+}
+
+/** The icon of a log entry: check or warning for an outcome, clock for a step on the way, lock for access, "i" for the rest. */
+@DrawableRes
+internal fun logIcon(event: ActivityLog.Event): Int = when (event) {
+    ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED -> R.drawable.ic_check_circle_24
+    ActivityLog.Event.START_FAILED, ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE,
+    ActivityLog.Event.PAIRING_FAILED, ActivityLog.Event.UPDATE_FAILED -> R.drawable.ic_warning_24
+    ActivityLog.Event.BOOT_ATTEMPT, ActivityLog.Event.BOOT_WAITING_WIFI, ActivityLog.Event.BOOT_PORT, ActivityLog.Event.START_RETRY,
+    ActivityLog.Event.WATCHDOG_RESTART, ActivityLog.Event.UPDATE_RESTART -> R.drawable.ic_schedule_24
+    ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED, ActivityLog.Event.APPS_RESUMED -> R.drawable.ic_lock_open_24
+    ActivityLog.Event.REQUEST_DENIED, ActivityLog.Event.REQUEST_BLOCKED, ActivityLog.Event.ACCESS_REVOKED,
+    ActivityLog.Event.ACCESS_REVOKED_UNUSED, ActivityLog.Event.APPS_PAUSED -> R.drawable.ic_lock_24
+    ActivityLog.Event.DEVICE_BOOT, ActivityLog.Event.APP_UPDATED, ActivityLog.Event.UPDATE_FOUND,
+    ActivityLog.Event.SERVICE_STOPPED -> R.drawable.ic_outline_info_24
 }

@@ -18,12 +18,6 @@
         tools:targetApi="33" />
     <!-- Needed to receive mDNS multicast for wireless ADB service discovery. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
-    <!-- Only for the optional "Wireless debugging only on trusted Wi-Fi": Android hides the name of
-         the connected network without location access, also in the background. -->
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <!-- Only for the optional "Start when a chosen app opens". The server grants it to the manager. -->
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
@@ -151,6 +145,10 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".settings.DiagnosticsActivity"
+            android:exported="false"
+            android:label="@string/diagnostics_title" />
+        <activity
             android:name=".starter.StarterActivity"
             android:label="@string/wadb_notification_title" />
         <activity
@@ -267,7 +265,8 @@
             android:name=".receiver.BootCompleteReceiver"
             android:enabled="false"
             android:exported="true">
-            <intent-filter>
+            <!-- Android hands BOOT_COMPLETED to apps one after another; the highest priority puts this one at the front, as the server is what other apps wait for. -->
+            <intent-filter android:priority="2147483647">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
@@ -309,9 +308,21 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".receiver.ManualStatusReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.STATUS" />
+            </intent-filter>
+        </receiver>
+
         <receiver android:name=".receiver.NotifAttemptReceiver" />
         <receiver android:name=".receiver.NotifCancelReceiver" />
         <receiver android:name=".receiver.NotifRestoreReceiver" />
+        <receiver
+            android:name=".receiver.WifiAvailableReceiver"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -1,0 +1,1 @@
+Lets apps use system APIs through ADB or root, with fine-grained access control

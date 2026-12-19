@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Not tinted, so the checked track can carry the gradient. The border is part of the
-     shapes: a tinted stroke-only decoration layer gets filled completely. -->
+<!-- Not tinted, so the checked track can carry the gradient of the gold style. The border is
+     part of the shapes: a tinted stroke-only decoration layer gets filled completely. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true" android:state_enabled="true">
         <shape>
@@ -10,10 +10,12 @@
             <corners android:radius="8dp" />
             <gradient
                 android:angle="315"
-                android:endColor="?goldColor"
-                android:startColor="?goldHighlightColor" />
+                android:centerColor="?switchCheckedTrackEndColor"
+                android:centerX="0.85"
+                android:endColor="?switchCheckedTrackEndColor"
+                android:startColor="?switchCheckedTrackStartColor" />
             <stroke
-                android:width="1dp"
+                android:width="1.5dp"
                 android:color="?switchCheckedStrokeColor" />
         </shape>
     </item>

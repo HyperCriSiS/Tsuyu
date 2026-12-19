@@ -18,7 +18,6 @@
 
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="0"
-            android:dependency="start_on_boot"
             android:entries="@array/boot_mode"
             android:entryValues="@array/boot_mode_value"
             android:key="boot_mode"
@@ -47,10 +46,20 @@
             android:title="@string/settings_watchdog" />
 
         <SwitchPreferenceCompat
-            android:dependency="watchdog"
             android:key="liveness_probe"
             android:summary="@string/settings_liveness_probe_summary"
             android:title="@string/settings_liveness_probe" />
+
+        <SwitchPreferenceCompat
+            android:key="liveness_screen_off"
+            android:summary="@string/settings_liveness_screen_off_summary"
+            android:title="@string/settings_liveness_screen_off" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="30"
+            android:entryValues="@array/liveness_interval_value"
+            android:key="liveness_interval"
+            android:title="@string/settings_liveness_interval" />
 
     </PreferenceCategory>
 
@@ -73,7 +82,6 @@
             android:title="@string/settings_start_on_app" />
 
         <Preference
-            android:dependency="start_on_app"
             android:key="start_on_app_packages"
             android:title="@string/settings_start_on_app_apps" />
 
@@ -97,18 +105,14 @@
             android:title="@string/settings_tcp_port"
             android:inputType="number" />
 
-        <SwitchPreferenceCompat
-            android:key="keep_wireless_debugging"
-            android:title="@string/settings_keep_wireless_debugging"
-            android:summary="@string/settings_keep_wireless_debugging_summary" />
-
-        <SwitchPreferenceCompat
-            android:key="trusted_wifi_only"
-            android:title="@string/settings_trusted_wifi"
-            android:summary="@string/settings_trusted_wifi_short" />
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:entries="@array/wireless_mode"
+            android:entryValues="@array/wireless_mode_value"
+            android:key="wireless_mode"
+            android:persistent="false"
+            android:title="@string/settings_keep_wireless_debugging" />
 
         <Preference
-            android:dependency="trusted_wifi_only"
             android:key="trusted_networks"
             android:title="@string/settings_trusted_networks" />
 
@@ -134,6 +138,11 @@
             android:title="@string/settings_confirm_grants"
             android:summary="@string/settings_confirm_grants_summary" />
 
+        <SwitchPreferenceCompat
+            android:key="block_requests"
+            android:title="@string/settings_block_requests"
+            android:summary="@string/settings_block_requests_summary" />
+
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="0"
             android:entryValues="@array/revoke_unused_value"
@@ -145,11 +154,6 @@
             android:key="usage_indicator"
             android:summary="@string/settings_usage_indicator_summary"
             android:title="@string/settings_usage_indicator" />
-
-        <SwitchPreferenceCompat
-            android:key="access_log"
-            android:summary="@string/settings_access_log_summary"
-            android:title="@string/settings_access_log" />
 
     </PreferenceCategory>
 
@@ -190,10 +194,24 @@
             android:key="use_system_color"
             android:title="@string/settings_use_system_color" />
 
+        <rikka.preference.SimpleMenuPreference
+            android:defaultValue="balanced"
+            android:entries="@array/gold_style"
+            android:entryValues="@array/gold_style_value"
+            android:key="gold_style"
+            android:summary="%s"
+            android:title="@string/settings_gold_style" />
+
         <SwitchPreferenceCompat
             android:defaultValue="true"
             android:key="apps_while_stopped"
             android:title="@string/settings_apps_while_stopped" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="apps_search"
+            android:summary="@string/settings_apps_search_summary"
+            android:title="@string/settings_apps_search" />
 
     </PreferenceCategory>
 
@@ -216,7 +234,6 @@
 
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="24"
-            android:dependency="update_background"
             android:entries="@array/update_interval"
             android:entryValues="@array/update_interval_value"
             android:key="update_interval"
@@ -224,7 +241,6 @@
 
         <SwitchPreferenceCompat
             android:defaultValue="false"
-            android:dependency="update_background"
             android:key="update_auto_install"
             android:summary="@string/settings_update_auto_install_summary"
             android:title="@string/settings_update_auto_install" />
@@ -234,8 +250,46 @@
             android:title="@string/settings_help" />
 
         <Preference
+            android:key="diagnostics"
+            android:summary="@string/diagnostics_summary"
+            android:title="@string/diagnostics_title" />
+
+        <Preference
             android:key="report_bug"
             android:title="@string/settings_report_bug" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_backup"
+        android:title="@string/settings_category_backup">
+
+        <Preference
+            android:key="backup_folder"
+            android:title="@string/settings_backup_folder" />
+
+        <Preference
+            android:key="backup_now"
+            android:title="@string/settings_backup_now" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="0"
+            android:entries="@array/backup_interval"
+            android:entryValues="@array/backup_interval_value"
+            android:key="backup_interval"
+            android:summary="%s"
+            android:title="@string/settings_backup_auto" />
+
+        <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
+            android:defaultValue="5"
+            android:entryValues="@array/backup_keep_value"
+            android:key="backup_keep"
+            android:summary="%s"
+            android:title="@string/settings_backup_keep" />
+
+        <Preference
+            android:key="backup_restore"
+            android:title="@string/settings_backup_restore" />
 
     </PreferenceCategory>
 
@@ -248,6 +302,11 @@
             android:key="activity_log"
             android:summary="@string/settings_activity_log_summary"
             android:title="@string/settings_activity_log" />
+
+        <SwitchPreferenceCompat
+            android:key="access_log"
+            android:summary="@string/settings_access_log_summary"
+            android:title="@string/settings_access_log" />
 
     </PreferenceCategory>
 

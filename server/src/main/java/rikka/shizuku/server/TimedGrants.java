@@ -6,28 +6,68 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Grants that end at a deadline, by UID. Kept in memory only, so they also end with the server.
- * Times are {@code SystemClock.elapsedRealtime()} values.
+ * Grants that end at a deadline, by UID. Times are {@code SystemClock.elapsedRealtime()} values. The
+ * store keeps them for a restart of the server within the same boot.
  */
 final class TimedGrants {
+
+    /** Where the grants are kept for the next start of the server. */
+    interface Store {
+
+        void putTimed(int uid, long deadline);
+
+        void removeTimed(int uid);
+    }
 
     /** The timer does not count the time the device sleeps, so it looks again at least this often. */
     static final long CHECK_INTERVAL = 60 * 1000;
     private static final int MAX_SECONDS = Integer.MAX_VALUE >>> ServerConstants.TIMED_SECONDS_SHIFT;
 
     private final Map<Integer, Long> deadlines = new HashMap<>();
+    private final Store store;
+
+    /** @param restored the grants the last server left, as {@link #restoredDeadline} let them continue */
+    TimedGrants(Store store, Map<Integer, Long> restored) {
+        this.store = store;
+        deadlines.putAll(restored);
+    }
+
+    /**
+     * The deadline a stored grant continues with after a restart of the server, 0 if it does not continue.
+     * Times since boot mean nothing after a reboot, so the grant must be from this boot, and it ends at
+     * the earlier of both clocks: never later than it was given for, whatever happened to the wall clock.
+     *
+     * @param storedBoot the boot id stored with the grant, null if there was none
+     * @param boot       the boot id now, null if it can't be read
+     */
+    static long restoredDeadline(String storedBoot, String boot, long elapsedDeadline, long wallDeadline, long nowElapsed, long nowWall) {
+        if (boot == null || boot.isEmpty() || !boot.equals(storedBoot)) {
+            return 0;
+        }
+        long remaining = Math.min(elapsedDeadline - nowElapsed, wallDeadline - nowWall);
+        return remaining > 0 ? nowElapsed + remaining : 0;
+    }
 
     synchronized void put(int uid, long deadline) {
         deadlines.put(uid, deadline);
+        store.putTimed(uid, deadline);
     }
 
     synchronized void remove(int uid) {
-        deadlines.remove(uid);
+        if (deadlines.remove(uid) != null) {
+            store.removeTimed(uid);
+        }
     }
 
     synchronized boolean isActive(int uid, long now) {
         Long deadline = deadlines.get(uid);
         return deadline != null && now < deadline;
+    }
+
+    /** Whether the UID has a grant whose deadline has passed and that {@link #expire} has not dropped yet. */
+    synchronized boolean isOver(int uid, long now) {
+        Long deadline = deadlines.get(uid);
+        return deadline != null && now >= deadline;
     }
 
     /** The time the grant of the UID still lasts, 0 if there is none. */
@@ -77,6 +117,7 @@ final class TimedGrants {
             return false;
         }
         deadlines.remove(uid);
+        store.removeTimed(uid);
         return true;
     }
 }

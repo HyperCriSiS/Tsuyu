@@ -91,39 +91,6 @@
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 24): `android.Manifest.permission#ACCESS_BACKGROUND_LOCATION`"
-        errorLine1="        if (it[ACCESS_FINE_LOCATION] == true) backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)"
-        errorLine2="                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/settings/SettingsFragment.kt"
-            line="104"
-            column="80"/>
-    </issue>
-
-    <issue
-        id="InlinedApi"
-        message="Field requires API level 29 (current min is 24): `android.Manifest.permission#ACCESS_BACKGROUND_LOCATION`"
-        errorLine1="            for (permission in arrayOf(ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION)) {"
-        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/settings/SettingsFragment.kt"
-            line="530"
-            column="62"/>
-    </issue>
-
-    <issue
-        id="InlinedApi"
-        message="Field requires API level 29 (current min is 24): `android.Manifest.permission#ACCESS_BACKGROUND_LOCATION`"
-        errorLine1="            backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)"
-        errorLine2="                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/settings/SettingsFragment.kt"
-            line="537"
-            column="46"/>
-    </issue>
-
-    <issue
-        id="InlinedApi"
         message="Field requires API level 26 (current min is 24): `android.content.Intent#EXTRA_COMPONENT_NAME`"
         errorLine1="                        Intent.EXTRA_COMPONENT_NAME,"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -633,17 +600,6 @@
             file="src/main/AndroidManifest.xml"
             line="23"
             column="5"/>
-    </issue>
-
-    <issue
-        id="PermissionImpliesUnsupportedHardware"
-        message="Permission exists without corresponding hardware `&lt;uses-feature android:name=&quot;android.hardware.location.gps&quot; required=&quot;false&quot;>` tag"
-        errorLine1="    &lt;uses-permission android:name=&quot;android.permission.ACCESS_FINE_LOCATION&quot; />"
-        errorLine2="     ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/AndroidManifest.xml"
-            line="25"
-            column="6"/>
     </issue>
 
     <issue
@@ -1677,17 +1633,6 @@
 
     <issue
         id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="            ShizukuSettings.getPreferences().edit().putStringSet(KEY_TRUSTED_NETWORKS, networks).apply()"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/settings/SettingsFragment.kt"
-            line="570"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
         message="Use the KTX extension property `Locale.layoutDirection` instead?"
         errorLine1="        val directionMark = if (TextUtils.getLayoutDirectionFromLocale(currentLocale) == View.LAYOUT_DIRECTION_RTL) &quot;\u200F&quot; else &quot;\u200E&quot;"
         errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -1739,28 +1684,6 @@
             file="src/main/java/moe/shizuku/manager/utils/StartReason.kt"
             line="35"
             column="20"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="            ShizukuSettings.getPreferences().edit().remove(KEY_TURNED_OFF).apply()"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/utils/TrustedWifi.kt"
-            line="61"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="            prefs.edit().putBoolean(KEY_TURNED_OFF, !on).apply()"
-        errorLine2="            ~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/utils/TrustedWifi.kt"
-            line="88"
-            column="13"/>
     </issue>
 
     <issue

@@ -6,10 +6,11 @@ import moe.shizuku.server.IShizukuApplication;
 
 public class ShizukuClientManager extends ClientManager<ShizukuConfigManager> {
 
-    final TimedGrants timedGrants = new TimedGrants();
+    final TimedGrants timedGrants;
 
     public ShizukuClientManager(ShizukuConfigManager configManager) {
         super(configManager);
+        timedGrants = new TimedGrants(configManager, configManager.restoreTimedGrants());
     }
 
     @Override

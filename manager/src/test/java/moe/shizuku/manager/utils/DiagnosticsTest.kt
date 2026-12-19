@@ -1,0 +1,128 @@
+package moe.shizuku.manager.utils
+
+import moe.shizuku.manager.utils.Diagnostics.Id
+import moe.shizuku.manager.utils.Diagnostics.Status
+import moe.shizuku.manager.utils.Diagnostics.Transport
+import moe.shizuku.manager.utils.Diagnostics.Vendor
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class DiagnosticsTest {
+
+    private val env = AdbEnvironment(
+        usbDebugging = true, wirelessDebugging = true, tcpMode = false, tcpSetting = 5555,
+        tcpProperty = 0, listeningPort = null, root = false,
+    )
+
+    private val healthy = Diagnostics.Input(
+        developerOptions = true, env = env, wirelessSupported = true, onWifi = true, batteryExempt = true,
+        notifications = true, localNetwork = true, startOnBoot = true, transport = Transport.WIRELESS,
+    )
+
+    private fun status(input: Diagnostics.Input) = Diagnostics.evaluate(input).associate { it.id to it.status }
+
+    @Test
+    fun healthyDeviceIsAllOk() {
+        val result = status(healthy)
+        assertEquals(Id.entries.toSet(), result.keys)
+        assertEquals(setOf(Status.OK), result.values.toSet())
+    }
+
+    @Test
+    fun developerOptionsFollowFromRunningAdb() {
+        val unreadable = healthy.copy(developerOptions = false)
+        assertEquals(Status.OK, status(unreadable)[Id.DEVELOPER_OPTIONS])
+        val adbOff = env.copy(usbDebugging = false, wirelessDebugging = false)
+        assertEquals(Status.OK, status(unreadable.copy(env = adbOff, transport = Transport.TCP))[Id.DEVELOPER_OPTIONS])
+        assertEquals(Status.PROBLEM, status(unreadable.copy(env = adbOff, transport = null))[Id.DEVELOPER_OPTIONS])
+    }
+
+    @Test
+    fun wirelessDebuggingIsNotNeededOverTcp() {
+        val tcp = healthy.copy(env = env.copy(wirelessDebugging = false), transport = Transport.TCP)
+        assertEquals(Status.OK, status(tcp)[Id.WIRELESS_DEBUGGING])
+        assertEquals(Status.WARNING, status(tcp.copy(transport = null))[Id.WIRELESS_DEBUGGING])
+    }
+
+    @Test
+    fun usbOffIsOnlyAWarningWithWirelessDebugging() {
+        val off = env.copy(usbDebugging = false)
+        assertEquals(Status.WARNING, status(healthy.copy(env = off))[Id.USB_DEBUGGING])
+        assertEquals(Status.PROBLEM, status(healthy.copy(env = off, wirelessSupported = false))[Id.USB_DEBUGGING])
+    }
+
+    @Test
+    fun wifiMattersOnlyWhenRequired() {
+        assertEquals(Status.PROBLEM, status(healthy.copy(onWifi = false))[Id.WIFI])
+        val tcp = env.copy(tcpMode = true, tcpProperty = 5555)
+        assertEquals(Status.OK, status(healthy.copy(env = tcp, onWifi = false))[Id.WIFI])
+    }
+
+    @Test
+    fun startOnBootNeedsBatteryAndLocalNetwork() {
+        assertEquals(Status.PROBLEM, status(healthy.copy(batteryExempt = false))[Id.START_ON_BOOT])
+        val noNetwork = status(healthy.copy(localNetwork = false))
+        assertEquals(Status.PROBLEM, noNetwork[Id.START_ON_BOOT])
+        assertEquals(Status.PROBLEM, noNetwork[Id.LOCAL_NETWORK])
+        val off = status(healthy.copy(startOnBoot = false, localNetwork = false, batteryExempt = false))
+        assertEquals(Status.OK, off[Id.START_ON_BOOT])
+        assertEquals(Status.WARNING, off[Id.LOCAL_NETWORK])
+        assertNull(status(healthy.copy(startOnBoot = null))[Id.START_ON_BOOT])
+    }
+
+    @Test
+    fun hiddenWirelessDebuggingIsNotReportedAsOff() {
+        val hidden = healthy.copy(env = env.copy(wirelessDebugging = false), transport = null, wirelessKnown = false)
+        assertNull(status(hidden)[Id.WIRELESS_DEBUGGING])
+        assertEquals(Status.OK, status(hidden.copy(transport = Transport.TCP))[Id.WIRELESS_DEBUGGING])
+    }
+
+    @Test
+    fun startOnBootNeedsWirelessDebuggingWhereAppsCannotTurnItOn() {
+        val needed = healthy.copy(wirelessNeeded = true)
+        assertEquals(Status.PROBLEM, status(needed)[Id.START_ON_BOOT])
+        assertEquals(Status.OK, status(needed.copy(startOnBoot = false))[Id.START_ON_BOOT])
+        assertEquals(Status.OK, status(needed.copy(env = env.copy(root = true)))[Id.START_ON_BOOT])
+    }
+
+    @Test
+    fun rootSkipsAdbChecks() {
+        val result = status(healthy.copy(env = env.copy(root = true), developerOptions = false, localNetwork = false))
+        assertEquals(Status.OK, result[Id.DEVELOPER_OPTIONS])
+        assertNull(result[Id.USB_DEBUGGING])
+        assertNull(result[Id.WIFI])
+        assertNull(result[Id.LOCAL_NETWORK])
+        assertEquals(Status.OK, result[Id.START_ON_BOOT])
+    }
+
+    @Test
+    fun stoppedServiceIsAProblem() {
+        assertEquals(Status.PROBLEM, status(healthy.copy(transport = null))[Id.SERVICE])
+    }
+
+    @Test
+    fun transport() {
+        assertEquals(Transport.ROOT, Diagnostics.transport(env.copy(root = true)))
+        assertEquals(Transport.TCP, Diagnostics.transport(env.copy(tcpMode = true, tcpProperty = 5555)))
+        assertEquals(Transport.WIRELESS, Diagnostics.transport(env))
+        assertEquals(Transport.USB, Diagnostics.transport(env.copy(wirelessDebugging = false)))
+    }
+
+    @Test
+    fun vendor() {
+        assertEquals(Vendor.XIAOMI, Diagnostics.vendor("Xiaomi"))
+        assertEquals(Vendor.XIAOMI, Diagnostics.vendor("POCO"))
+        assertEquals(Vendor.HUAWEI, Diagnostics.vendor("HONOR"))
+        assertEquals(Vendor.OPPO, Diagnostics.vendor("realme"))
+        assertEquals(Vendor.SAMSUNG, Diagnostics.vendor("samsung"))
+        assertEquals(Vendor.VIVO, Diagnostics.vendor("vivo"))
+        assertNull(Diagnostics.vendor("Google"))
+    }
+
+    @Test
+    fun report() {
+        assertEquals("Tsuyu 1\n[OK] A\n[PROBLEM] B",
+            Diagnostics.report(listOf("Tsuyu 1"), listOf(Status.OK to "A", Status.PROBLEM to "B")))
+    }
+}

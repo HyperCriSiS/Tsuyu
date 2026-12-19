@@ -1,0 +1,7 @@
+- Three gold styles: Balanced, Rich and Quiet, tuned for dark and light.
+- Limit per app what an allowed app may use.
+- Timed grants survive a server restart; new 5 minute and custom durations.
+- Backup and restore of settings and grants, diagnostics screen.
+- New Tsuyu API for apps: capabilities, stable operations and events.
+- Faster start on boot, start as soon as Wi-Fi connects, status intent.
+- Security hardening and fixes for pairing, TCP mode and updates.

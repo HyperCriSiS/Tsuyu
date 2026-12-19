@@ -159,6 +159,7 @@ object UpdateHelper {
     }
 
     private const val KEY_LAST_BACKGROUND_VERSION = "update_last_background_version"
+    private const val KEY_PENDING_UPDATE = "update_pending"
 
     const val KEY_AUTO_INSTALL = "update_auto_install"
 
@@ -219,13 +220,17 @@ object UpdateHelper {
 
     fun updateLastPromptedVersion() = ShizukuSettings.setLastPromptedVersion(latestRelease.version.toString())
 
-    private var pendingUpdate = false
+    // Kept on disk: some systems (GrapheneOS) kill the app as soon as the permission is granted.
+    private var pendingUpdate: Boolean
+        get() = ShizukuSettings.getLocalPreferences().getBoolean(KEY_PENDING_UPDATE, false)
+        set(value) = ShizukuSettings.getLocalPreferences().edit().putBoolean(KEY_PENDING_UPDATE, value).apply()
 
     private fun canInstall(): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.O || appContext.packageManager.canRequestPackageInstalls()
 
     // The system drops the install when it has to ask for the "install unknown apps" permission
-    // first. Ask for it before downloading, and continue the update once the user returns.
+    // first. Ask for it before downloading, and continue the update once the user returns, even when
+    // the app was restarted in between.
     fun takePendingUpdate(): Boolean {
         if (!pendingUpdate) return false
         pendingUpdate = false
@@ -263,12 +268,15 @@ object UpdateHelper {
         // Staging copies the whole APK into the installer session, so it stays off the main thread.
         try {
             withContext(Dispatchers.IO) {
-                appContext.installPackage(apk) { isSuccess, _ ->
+                appContext.installPackage(apk) { isSuccess, msg ->
+                    // The toast has no room for Android's reason, so the activity log keeps it.
+                    if (!isSuccess) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, msg.orEmpty())
                     toast(if (isSuccess) R.string.update_success else R.string.update_failed)
                 }
             }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
+            ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
             toast(R.string.update_failed)
         }
     }

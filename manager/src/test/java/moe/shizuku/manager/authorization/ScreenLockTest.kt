@@ -22,3 +22,15 @@ class ScreenLockTest {
         assertFalse(noScreenLock(-1))
     }
 }
+
+class CustomGrantTest {
+
+    @Test
+    fun onlyOneMinuteToADayIsACustomGrant() {
+        org.junit.Assert.assertEquals(1, customGrantMinutes("1"))
+        org.junit.Assert.assertEquals(1440, customGrantMinutes(" 1440 "))
+        for (input in listOf("", "0", "-5", "1441", "99999999999", "1.5", "abc")) {
+            org.junit.Assert.assertNull(input, customGrantMinutes(input))
+        }
+    }
+}

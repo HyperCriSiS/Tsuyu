@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application android:label="Tsuyu API target">
+        <receiver
+            android:name=".TargetReceiver"
+            android:exported="false" />
+    </application>
+
+</manifest>

@@ -14,7 +14,7 @@ import moe.shizuku.manager.utils.UsageInsight
 import rikka.shizuku.server.ServerConstants
 
 /** A sheet with what the app used through Tsuyu since the service started: names, counts and times only. */
-fun showAccessLog(context: Context, label: CharSequence, uid: Int) {
+fun showAccessLog(context: Context, label: CharSequence, uid: Int, packageName: String) {
     val inflater = LayoutInflater.from(context)
     val sheet = HomeSectionBinding.inflate(inflater)
     // The app may use another language than the system, so format with the app's locale.
@@ -33,6 +33,9 @@ fun showAccessLog(context: Context, label: CharSequence, uid: Int) {
             runCatching { UsageInsight.clearAccessLog(uid) }
             bind()
         }
+        sheet.action2.isVisible = true
+        sheet.action2.setText(R.string.scopes_title)
+        sheet.action2.setOnClickListener { showScopes(context, label, uid, packageName) }
         sheet.rows.removeAllViews()
         for (access in accesses) {
             val row = HomeRowBinding.inflate(inflater, sheet.rows, false)

@@ -19,6 +19,8 @@ import moe.shizuku.manager.service.WatchdogService;
 import moe.shizuku.manager.receiver.BootCompleteReceiver;
 import moe.shizuku.manager.receiver.ManualStartReceiver;
 import moe.shizuku.manager.receiver.ManualStopReceiver;
+import moe.shizuku.manager.receiver.ManualStatusReceiver;
+import moe.shizuku.manager.utils.AutomationPins;
 import moe.shizuku.manager.utils.Token;
 import moe.shizuku.manager.utils.EmptySharedPreferencesImpl;
 import moe.shizuku.manager.utils.EnvironmentUtils;
@@ -36,6 +38,9 @@ public class ShizukuSettings {
         public static final String KEY_RESTART_AFTER_UPDATE = "restart_after_update";
         public static final String KEY_IDLE_STOP = "idle_stop";
         public static final String KEY_LIVENESS_PROBE = "liveness_probe";
+        public static final String KEY_LIVENESS_SCREEN_OFF = "liveness_screen_off";
+        public static final String KEY_LIVENESS_INTERVAL = "liveness_interval";
+        public static final String KEY_LIVENESS_INTERVAL_CUSTOM = "liveness_interval_custom";
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
         // Not "close_tcp_port": that was a plain flag, which says nothing about which port to close.
         public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port_at";
@@ -45,6 +50,8 @@ public class ShizukuSettings {
         public static final String KEY_KEEP_WIRELESS_DEBUGGING = "keep_wireless_debugging";
         public static final String KEY_TRUSTED_WIFI_ONLY = "trusted_wifi_only";
         public static final String KEY_TRUSTED_NETWORKS = "trusted_networks";
+        /** The choice on the settings screen. Stored in the two keys above, see TrustedWifi.Mode. */
+        public static final String KEY_WIRELESS_MODE = "wireless_mode";
         public static final String KEY_START_ON_APP = "start_on_app";
         public static final String KEY_START_ON_APP_PACKAGES = "start_on_app_packages";
         public static final String KEY_LANGUAGE = "language";
@@ -54,12 +61,15 @@ public class ShizukuSettings {
         public static final String KEY_NIGHT_MODE = "night_mode";
         public static final String KEY_BLACK_NIGHT_THEME = "black_night_theme";
         public static final String KEY_USE_SYSTEM_COLOR = "use_system_color";
+        public static final String KEY_GOLD_STYLE = "gold_style";
         public static final String KEY_UPDATE_MODE = "update_mode";
         public static final String KEY_HELP = "help";
         public static final String KEY_REPORT_BUG = "report_bug";
         public static final String KEY_LEGACY_PAIRING = "legacy_pairing";
         public static final String KEY_CONFIRM_GRANTS = "confirm_grants";
+        public static final String KEY_BLOCK_REQUESTS = "block_requests";
         public static final String KEY_ANNOUNCE_STATE = "announce_state";
+        public static final String KEY_APPS_SEARCH = "apps_search";
     }
 
     public static class UpdateMode {
@@ -71,6 +81,8 @@ public class ShizukuSettings {
     private static SharedPreferences sPreferences;
     // Stays on this device: the backup rules only name the settings file.
     private static SharedPreferences sLocalPreferences;
+    // Where the backups are. Android's own backup carries it, so a new or reset device finds them again.
+    private static SharedPreferences sBackupPointer;
     private static final String KEY_AUTOMATION_OFF_WITHOUT_TOKEN = "automation_migrated_without_token";
 
     public static SharedPreferences getPreferences() {
@@ -79,6 +91,10 @@ public class ShizukuSettings {
 
     public static SharedPreferences getLocalPreferences() {
         return sLocalPreferences;
+    }
+
+    public static SharedPreferences getBackupPointer() {
+        return sBackupPointer;
     }
 
     @NonNull
@@ -110,6 +126,7 @@ public class ShizukuSettings {
             Context storageContext = getSettingsStorageContext(context);
             sPreferences = storageContext.getSharedPreferences(NAME, Context.MODE_PRIVATE);
             sLocalPreferences = storageContext.getSharedPreferences("local", Context.MODE_PRIVATE);
+            sBackupPointer = storageContext.getSharedPreferences("backup_pointer", Context.MODE_PRIVATE);
             // The token used to be in the settings file, which a backup carries to other devices.
             String token = sPreferences.getString("auth_token", null);
             if (token != null) {
@@ -148,6 +165,24 @@ public class ShizukuSettings {
         return getPreferences().getBoolean(Keys.KEY_KEEP_WIRELESS_DEBUGGING, false);
     }
 
+    /** True only the first time: the home list then tells once that a tap on an app limits its access. */
+    public static boolean takeScopesHint() {
+        if (getPreferences().getBoolean("scopes_hint_shown", false)) return false;
+        getPreferences().edit().putBoolean("scopes_hint_shown", true).apply();
+        return true;
+    }
+
+    // Once ever, after a start, while start on boot is off: offer to turn it on.
+    public static boolean takeStartOnBootOffer(Context context) {
+        if (getStartOnBoot(context) || getPreferences().getBoolean("start_on_boot_offered", false)) return false;
+        getPreferences().edit().putBoolean("start_on_boot_offered", true).apply();
+        return true;
+    }
+
+    public static boolean getAppsSearch() {
+        return getPreferences().getBoolean(Keys.KEY_APPS_SEARCH, false);
+    }
+
     public static boolean getTrustedWifiOnly() {
         return getPreferences().getBoolean(Keys.KEY_TRUSTED_WIFI_ONLY, false);
     }
@@ -183,12 +218,14 @@ public class ShizukuSettings {
     public static String generateAuthToken() {
         String token = Token.generateToken();
         sLocalPreferences.edit().putString("auth_token", token).apply();
+        // The apps that were bound to their signer have to be set up again with the new token.
+        AutomationPins.clear(sLocalPreferences);
         // A token made here is no restored one, so it must not switch the intents on.
         sLocalPreferences.edit().remove(KEY_AUTOMATION_OFF_WITHOUT_TOKEN).apply();
         return token;
     }
 
-    private static final Class<?>[] AUTOMATION_RECEIVERS = {ManualStartReceiver.class, ManualStopReceiver.class};
+    private static final Class<?>[] AUTOMATION_RECEIVERS = {ManualStartReceiver.class, ManualStopReceiver.class, ManualStatusReceiver.class};
 
     public static boolean getAutomationIntents(Context context) {
         ComponentName receiver = new ComponentName(context, AUTOMATION_RECEIVERS[0]);
@@ -217,13 +254,30 @@ public class ShizukuSettings {
         return null;
     }
 
+    /** Whether a receiver is on while the first one is off, or the other way round. */
+    static boolean automationReceiversDiffer(int[] states) {
+        boolean first = states[0] == PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+        for (int state : states) {
+            if ((state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) != first) return true;
+        }
+        return false;
+    }
+
     public static void migrateAutomationIntents(Context context) {
         // Without readable settings the token is unknown; decide on a later start.
         if (getPreferences() instanceof EmptySharedPreferencesImpl) return;
         int state = context.getPackageManager().getComponentEnabledSetting(new ComponentName(context, AUTOMATION_RECEIVERS[0]));
         Boolean enable = automationIntentsAfterUpdate(state, sLocalPreferences.getString("auth_token", null),
             sLocalPreferences.getBoolean(KEY_AUTOMATION_OFF_WITHOUT_TOKEN, false));
-        if (enable == null) return;
+        if (enable == null) {
+            // A receiver added in an update starts off and has to follow the switch the user already set.
+            int[] states = new int[AUTOMATION_RECEIVERS.length];
+            for (int i = 0; i < states.length; i++) {
+                states[i] = context.getPackageManager().getComponentEnabledSetting(new ComponentName(context, AUTOMATION_RECEIVERS[i]));
+            }
+            if (automationReceiversDiffer(states)) setAutomationIntents(context, state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED);
+            return;
+        }
         setAutomationIntents(context, enable);
         if (!enable) sLocalPreferences.edit().putBoolean(KEY_AUTOMATION_OFF_WITHOUT_TOKEN, true).apply();
     }
@@ -274,6 +328,20 @@ public class ShizukuSettings {
 
     public static boolean getLivenessProbe() {
         return getPreferences().getBoolean(Keys.KEY_LIVENESS_PROBE, false);
+    }
+
+    public static boolean getLivenessScreenOff() {
+        return getLivenessProbe() && getPreferences().getBoolean(Keys.KEY_LIVENESS_SCREEN_OFF, false);
+    }
+
+    // The value of the custom entry of the liveness interval list.
+    public static final int LIVENESS_CUSTOM = 0;
+
+    // Minutes between checks while the screen is off.
+    public static int getLivenessIntervalMinutes() {
+        int value = getPreferences().getInt(Keys.KEY_LIVENESS_INTERVAL, 30);
+        if (value == LIVENESS_CUSTOM) value = getPreferences().getInt(Keys.KEY_LIVENESS_INTERVAL_CUSTOM, 30);
+        return Math.max(15, Math.min(value, 24 * 60));
     }
 
     // Minutes without use after which the server stops itself, 0 for never.
@@ -347,6 +415,10 @@ public class ShizukuSettings {
 
     public static boolean getConfirmGrants() {
         return getPreferences().getBoolean(Keys.KEY_CONFIRM_GRANTS, false);
+    }
+
+    public static boolean getBlockRequests() {
+        return getPreferences().getBoolean(Keys.KEY_BLOCK_REQUESTS, false);
     }
 
     public static boolean getAnnounceState() {

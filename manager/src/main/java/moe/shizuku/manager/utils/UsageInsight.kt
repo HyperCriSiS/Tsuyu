@@ -52,18 +52,51 @@ object UsageInsight {
      */
     fun pushOptions() {
         val options = (if (isAccessLogEnabled()) ServerConstants.USAGE_OPTION_ACCESS_LOG else 0) or
-            (if (isIndicatorEnabled()) ServerConstants.USAGE_OPTION_INDICATOR else 0)
+            (if (isIndicatorEnabled()) ServerConstants.USAGE_OPTION_INDICATOR else 0) or
+            (if (ShizukuSettings.getBlockRequests()) ServerConstants.USAGE_OPTION_BLOCK_REQUESTS else 0)
         val days = ShizukuSettings.getPreferences().getInt(KEY_REVOKE_UNUSED, 0)
         runCatching {
             transact(ServerConstants.BINDER_TRANSACTION_setUsageOptions, { it.writeInt(options); it.writeInt(days) }) {}
         }
+        // Kept for the calls of the server that start this app, when it has no binder to ask yet.
+        fetchCallToken()
     }
+
+    private const val KEY_CALL_TOKEN = "server_call_token"
+
+    /** The token of the running server, 0 from a server that is older than this app and has none. Null if it can't be asked. */
+    private fun fetchCallToken(): Long? = runCatching {
+        transact(ServerConstants.BINDER_TRANSACTION_getCallToken, {}) { if (it.dataAvail() < 8) 0L else it.readLong() }
+    }.getOrNull()?.also { ShizukuSettings.getLocalPreferences().edit().putLong(KEY_CALL_TOKEN, it).apply() }
+
+    /**
+     * Whether a call carries the token of the server. The shell UID alone proves nothing: an app that may
+     * call system services does so with the identity of the server, and could report or request anything.
+     *
+     * @param known the token kept from before, 0 for none
+     * @param fetch asks the server, see [fetchCallToken]
+     */
+    internal fun callTokenMatches(token: Long, known: Long, fetch: () -> Long?): Boolean {
+        if (token != 0L && token == known) return true
+        val current = fetch() ?: return false
+        return current == 0L || current == token
+    }
+
+    /** Whether the server itself made the call these extras came with. */
+    fun isFromServer(extras: Bundle?): Boolean = callTokenMatches(
+        extras?.getLong(ServerConstants.EXTRA_CALL_TOKEN) ?: 0,
+        ShizukuSettings.getLocalPreferences().getLong(KEY_CALL_TOKEN, 0),
+        ::fetchCallToken
+    )
 
     /** What the server reports through the provider. */
     fun onServerEvent(extras: Bundle) {
         extras.getStringArrayList(ServerConstants.EXTRA_ACTIVE)?.let { showIndicator(it) }
         extras.getStringArrayList(ServerConstants.EXTRA_REVOKED)?.forEach {
             ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED_UNUSED, label(it))
+        }
+        extras.getStringArrayList(ServerConstants.EXTRA_BLOCKED)?.forEach {
+            ActivityLog.add(ActivityLog.Event.REQUEST_BLOCKED, label(it))
         }
     }
 
@@ -107,4 +140,16 @@ object UsageInsight {
 
     fun clearAccessLog(uid: Int) =
         transact(ServerConstants.BINDER_TRANSACTION_clearAccessLog, { it.writeInt(uid) }) {}
+
+    /**
+     * What the user left to the app: its scopes and the system services it may call, empty for all. Null
+     * from a server that is older than this app and does not know scopes.
+     */
+    fun scopes(uid: Int): Pair<Int, List<String>>? =
+        transact(ServerConstants.BINDER_TRANSACTION_getScopes, { it.writeInt(uid) }) { reply ->
+            if (reply.dataAvail() < 4) null else reply.readInt() to reply.createStringArrayList().orEmpty()
+        }
+
+    fun setScopes(uid: Int, scopes: Int, services: List<String>) =
+        transact(ServerConstants.BINDER_TRANSACTION_setScopes, { it.writeInt(uid); it.writeInt(scopes); it.writeStringList(services) }) {}
 }

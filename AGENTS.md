@@ -35,6 +35,20 @@ A change counts as checked only when:
 2. The debug APK was installed on an emulator or device and every touched
    screen or flow was exercised there.
 
+## Release check from scratch
+
+Before every release, run these steps on an emulator, starting from nothing
+set up. Tests and touched screens alone missed crashes on first use.
+
+1. Uninstall Tsuyu and install the APK of the latest release.
+2. Install the new release build over it as an update. Android must accept it
+   (a lower version code is refused).
+3. First start: pair, start, then turn on Start on boot. In the battery dialog
+   tap Allow once and Deny once. Tsuyu must stay open, and Start on boot must
+   follow the answer.
+4. Make a backup, uninstall, install again, choose the backup folder and
+   restore it.
+
 ## Branches and releases
 
 - Default branch: `master`. Pull requests are squash merged.

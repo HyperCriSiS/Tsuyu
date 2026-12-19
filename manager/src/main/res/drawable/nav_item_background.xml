@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The gold style decides between the gradient fill (Balanced, Rich) and a bare ring (Quiet) -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- The selected tab is gold already, so its focus outline takes the text color of the page -->
+    <!-- The focus outline of the selected tab takes the text color of the page, so it shows on gold -->
     <item android:state_checked="true" android:state_focused="true">
         <inset
             android:insetBottom="6dp"
@@ -11,8 +12,10 @@
                 <corners android:radius="12dp" />
                 <gradient
                     android:angle="315"
-                    android:endColor="?goldColor"
-                    android:startColor="?goldHighlightColor" />
+                    android:centerColor="?goldAccentFillEndColor"
+                    android:centerX="0.85"
+                    android:endColor="?goldAccentFillEndColor"
+                    android:startColor="?goldAccentFillStartColor" />
                 <stroke
                     android:width="2dp"
                     android:color="?colorOnSurface" />
@@ -29,8 +32,13 @@
                 <corners android:radius="12dp" />
                 <gradient
                     android:angle="315"
-                    android:endColor="?goldColor"
-                    android:startColor="?goldHighlightColor" />
+                    android:centerColor="?goldAccentFillEndColor"
+                    android:centerX="0.85"
+                    android:endColor="?goldAccentFillEndColor"
+                    android:startColor="?goldAccentFillStartColor" />
+                <stroke
+                    android:width="1.5dp"
+                    android:color="?goldAccentStrokeColor" />
             </shape>
         </inset>
     </item>

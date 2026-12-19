@@ -29,15 +29,30 @@
         android:textSize="20sp"
         tools:text="@string/permission_warning_template" />
 
+    <!-- Where the app came from, how new it is and who signed it. Shown when the server knows the app. -->
+    <include
+        android:id="@+id/details"
+        layout="@layout/app_details" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@android:id/button1"
         style="@style/GrantPermissionsButtons.Primary"
         android:text="@string/grant_dialog_button_allow_always" />
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_five_minutes"
+        style="@style/GrantPermissionsButtons"
+        android:text="@string/grant_dialog_button_allow_five_minutes" />
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/button_one_hour"
         style="@style/GrantPermissionsButtons"
         android:text="@string/grant_dialog_button_allow_one_hour" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_custom"
+        style="@style/GrantPermissionsButtons"
+        android:text="@string/grant_dialog_button_allow_custom" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/button_one_time"

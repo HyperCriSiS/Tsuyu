@@ -6,28 +6,31 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <LinearLayout
+    <!-- The title keeps its width. When the actions need more room, "Pause active" wraps instead. -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content">
 
         <TextView
             android:textAlignment="viewStart"
             android:textDirection="locale"
             android:id="@android:id/title"
             style="@style/CardTitle"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             tools:text="Apps" />
 
         <TextView
-            android:textAlignment="viewStart"
+            android:textAlignment="viewEnd"
             android:textDirection="locale"
             android:id="@+id/action2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
             android:background="?selectableItemBackground"
             android:focusable="true"
@@ -35,6 +38,12 @@
             android:textAppearance="?textAppearanceLabelLarge"
             android:textColor="?colorPrimary"
             android:visibility="gone"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintHorizontal_bias="1"
+            app:layout_constraintStart_toEndOf="@android:id/title"
+            app:layout_constraintEnd_toStartOf="@id/action"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             tools:text="Pause all" />
 
         <TextView
@@ -49,9 +58,12 @@
             android:textAppearance="?textAppearanceLabelLarge"
             android:textColor="?colorPrimary"
             android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             tools:text="Show all" />
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
             android:textAlignment="viewStart"

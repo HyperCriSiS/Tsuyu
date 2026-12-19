@@ -112,6 +112,7 @@ public class BinderSender {
             LOGGER.d("onUidGone: uid=%d, disabled=%s", uid, Boolean.toString(disabled));
 
             uidGone(uid);
+            sShizukuService.checkApksSoon();
         }
 
         private void uidStarts(int uid) throws RemoteException {

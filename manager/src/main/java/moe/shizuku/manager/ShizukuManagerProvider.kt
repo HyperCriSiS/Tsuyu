@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
 import moe.shizuku.api.BinderContainer
 import moe.shizuku.manager.utils.Logger.LOGGER
+import moe.shizuku.manager.utils.ServerProof
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.utils.UsageInsight
@@ -34,26 +35,36 @@ class ShizukuManagerProvider : ShizukuProvider() {
         return super.onCreate()
     }
 
+    private fun isServer(extras: Bundle): Boolean {
+        val uid = Binder.getCallingUid()
+        return (uid == Process.SHELL_UID || uid == Process.ROOT_UID) && UsageInsight.isFromServer(extras)
+    }
+
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         if (extras == null) return null
 
         if (method == ServerConstants.PROVIDER_METHOD_USAGE) {
-            // Only the server, which runs as shell or root, reports what the apps do.
-            val uid = Binder.getCallingUid()
-            if (uid == Process.SHELL_UID || uid == Process.ROOT_UID) UsageInsight.onServerEvent(extras)
+            // Only the server, which runs as shell or root, reports what the apps do. Without an answer it tries again.
+            if (!isServer(extras)) return null
+            UsageInsight.onServerEvent(extras)
             return Bundle()
         }
         if (method == ServerConstants.PROVIDER_METHOD_IDLE_STOP) {
-            val uid = Binder.getCallingUid()
-            if ((uid == Process.SHELL_UID || uid == Process.ROOT_UID) && ShizukuSettings.getIdleStop() > 0) {
+            if (isServer(extras) && ShizukuSettings.getIdleStop() > 0) {
                 ShizukuStateMachine.onIdleStop(extras.getBoolean(ServerConstants.EXTRA_CANCELED))
             }
             return Bundle()
         }
 
         if (method == ShizukuProvider.METHOD_SEND_BINDER) {
-            val uid = Binder.getCallingUid()
-            if (uid == Process.SHELL_UID || uid == Process.ROOT_UID) StartReason.serverPid = Binder.getCallingPid()
+            extras.classLoader = BinderContainer::class.java.classLoader
+            val binder = extras.getParcelable<BinderContainer>(EXTRA_BINDER)?.binder ?: return null
+            // No answer for a binder that is not the server. The server tries again without one.
+            if (!ServerProof.accepts(context!!, binder, Binder.getCallingUid())) {
+                LOGGER.w("sendBinder with a binder that is not the server")
+                return null
+            }
+            StartReason.serverPid = Binder.getCallingPid()
         }
 
         return if (method == METHOD_SEND_USER_SERVICE) {

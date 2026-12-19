@@ -5,11 +5,15 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.utils.AutomationPins
+import moe.shizuku.manager.utils.Backup
 import java.security.MessageDigest
 
 abstract class AuthenticatedReceiver : BroadcastReceiver() {
@@ -41,9 +45,24 @@ abstract class AuthenticatedReceiver : BroadcastReceiver() {
                 R.string.notification_auth_invalid_title,
                 R.string.notification_auth_invalid_message
             )
+        } else if (!signerAccepted(context)) {
+            context.notify(
+                R.string.notification_auth_signer_title,
+                R.string.notification_auth_signer_message
+            )
         } else {
             onAuthenticated(context, intent)
         }
+    }
+
+    // Android names the sender only from Android 14 on and only if the sender shares its identity. Such an
+    // app is bound to its signer, so another app of the same name does not pass with the token alone.
+    private fun signerAccepted(context: Context): Boolean {
+        val sender = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) sentFromPackage else null) ?: return true
+        val signers = runCatching {
+            Backup.signers(context.packageManager.getPackageInfo(sender, PackageManager.GET_SIGNING_CERTIFICATES))
+        }.getOrDefault(emptyList())
+        return AutomationPins.accept(ShizukuSettings.getLocalPreferences(), sender, signers)
     }
 
     private fun Context.notify(title: Int, message: Int) {

@@ -1,4 +1,4 @@
 [submodule "api"]
 	path = api
 	url = https://github.com/HyperCriSiS/Shizuku-API
-	branch = tsuyu-14-api
+	branch = master

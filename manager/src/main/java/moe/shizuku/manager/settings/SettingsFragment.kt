@@ -1,8 +1,5 @@
 package moe.shizuku.manager.settings
 
-import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
-import android.Manifest.permission.ACCESS_COARSE_LOCATION
-import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.content.pm.PackageManager
 import android.content.ActivityNotFoundException
@@ -27,6 +24,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat.Type
 import androidx.lifecycle.lifecycleScope
@@ -34,7 +32,6 @@ import androidx.preference.*
 import androidx.preference.Preference.SummaryProvider
 import androidx.recyclerview.widget.RecyclerView
 import moe.shizuku.manager.app.AppAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -49,6 +46,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.*
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.confirmWithScreenLock
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.app.ThemeHelper
@@ -60,15 +58,18 @@ import moe.shizuku.manager.receiver.BootReminderReceiver
 import moe.shizuku.manager.receiver.NotifCancelReceiver
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.CustomTabsHelper
+import moe.shizuku.manager.worker.BackupWorker
 import moe.shizuku.manager.worker.UpdateCheckWorker
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import moe.shizuku.manager.utils.Backup
 import android.widget.EditText
+import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
-import moe.shizuku.manager.utils.ShizukuSystemApis
 import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.utils.TrustedWifi
-import moe.shizuku.manager.utils.UserHandleCompat
 import moe.shizuku.manager.utils.UsageInsight
 import rikka.core.util.ResourceUtils
 import rikka.html.text.HtmlCompat
@@ -100,9 +101,42 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
     private var batteryOptimizationContinuation: CancellableContinuation<Boolean>? = null
 
-    private val backgroundLocationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    private val locationRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        if (it[ACCESS_FINE_LOCATION] == true) backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
+    // What to do once the user has chosen a backup folder, or canceled (false).
+    private var afterBackupFolder: ((Boolean) -> Unit)? = null
+    private val backupFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        val then = afterBackupFolder
+        afterBackupFolder = null
+        if (uri != null) {
+            Backup.setFolder(requireContext(), uri)
+            updateBackup()
+        }
+        then?.invoke(uri != null)
+    }
+
+    private fun withBackupFolder(then: (Boolean) -> Unit) {
+        if (Backup.hasAccess(requireContext())) return then(true)
+        afterBackupFolder = then
+        backupFolder.launch(Backup.folderDocument())
+    }
+
+    private fun updateBackup() {
+        findPreference<Preference>("backup_folder")!!.summary =
+            Backup.folder()?.takeIf { Backup.hasAccess(requireContext()) }?.lastPathSegment?.substringAfterLast(':')
+        findPreference<Preference>("backup_now")!!.summary = Backup.lastFile()?.let { getString(R.string.backup_last, Backup.label(it)) }
+    }
+
+    private fun backupNow() {
+        val context = requireContext()
+        if (!ShizukuStateMachine.isRunning()) {
+            SnackbarHelper.show(context, requireView(), getString(R.string.backup_needs_service))
+            return
+        }
+        lifecycleScope.launch {
+            val name = withContext(Dispatchers.IO) { runCatching { Backup.write(context.applicationContext) }.getOrNull() }
+            val message = if (name != null) getString(R.string.backup_saved, name) else getString(R.string.backup_failed)
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+            if (isAdded) updateBackup()
+        }
     }
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
@@ -136,7 +170,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         batteryOptimizationListener = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             val accepted = SettingsHelper.isIgnoringBatteryOptimizations(requireContext())
-            batteryOptimizationContinuation?.resume(accepted)
+            // The wait may have ended already: a second answer crashed the app after "Allow".
+            batteryOptimizationContinuation?.takeIf { it.isActive }?.resume(accepted)
+            batteryOptimizationContinuation = null
         }
 
         startOnBootPreference.apply {
@@ -156,6 +192,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                                     isChecked = ShizukuSettings.getStartOnBoot(context)
                                     syncBootReminder()
                                     if (newValue) (activity as? HomeActivity)?.requestLocalNetwork()
+                                    warnStartOnBoot()
                                 }
                             }
                         }
@@ -222,7 +259,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                             summary = context.getString(R.string.settings_tcp_mode_summary)
                             icon = maybeGetRestartIcon(KEY_TCP_MODE)
                             tcpPortPreference.isVisible = newValue
-                            bootModePreference.isVisible = newValue
                         }
                         
                         if (!newValue && !ShizukuStateMachine.isRunning() && needsRestart(KEY_TCP_MODE, newValue)) {
@@ -240,9 +276,20 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
 
         // Wireless debugging only exists where Shizuku can start over TLS.
-        findPreference<Preference>(ShizukuSettings.Keys.KEY_KEEP_WIRELESS_DEBUGGING)!!.isVisible =
-            EnvironmentUtils.isTlsSupported()
+        findPreference<IntegerSimpleMenuPreference>(KEY_WIRELESS_MODE)!!.apply {
+            isVisible = EnvironmentUtils.isTlsSupported()
+            setOnPreferenceChangeListener { _, newValue ->
+                val mode = TrustedWifi.Mode.entries[newValue as Int]
+                // Without a network it would go off at once, so the choice counts only together with one.
+                if (mode == TrustedWifi.Mode.TRUSTED) chooseTrustedNetworks() else {
+                    TrustedWifi.setMode(mode)
+                    warnStartOnBoot()
+                }
+                mode != TrustedWifi.Mode.TRUSTED
+            }
+        }
 
+        // Without usage access it would never see an app open, so it stays off until access is given.
         findPreference<Preference>(KEY_START_ON_APP)!!.setOnPreferenceChangeListener { _, newValue ->
             if (newValue == true && !StartOnApp.hasUsageAccess(context) && !StartOnApp.allowUsageAccess(context)) {
                 AppAlertDialogBuilder(context)
@@ -252,33 +299,19 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
+                return@setOnPreferenceChangeListener false
             }
             true
         }
+        updateStartOnAppSummary()
         findPreference<Preference>(KEY_START_ON_APP_PACKAGES)!!.setOnPreferenceClickListener {
             showStartOnAppPicker()
             true
         }
 
-        findPreference<Preference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
-            isVisible = EnvironmentUtils.isTlsSupported()
-            setOnPreferenceChangeListener { _, newValue ->
-                // Explains why before Android asks for the location permission.
-                if (newValue == true) AppAlertDialogBuilder(context)
-                    .setTitle(R.string.settings_trusted_wifi)
-                    .setMessage(context.getString(R.string.settings_trusted_wifi_summary) + "\n\n" +
-                        context.getString(R.string.settings_trusted_wifi_background_note))
-                    .setPositiveButton(android.R.string.ok, null)
-                    .setOnDismissListener { if (isAdded) requestLocation() }
-                    .show()
-                true
-            }
-        }
         findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.apply {
-            isVisible = EnvironmentUtils.isTlsSupported()
-            summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString()
             setOnPreferenceClickListener {
-                showTrustedNetworks(it)
+                chooseTrustedNetworks()
                 true
             }
         }
@@ -292,13 +325,55 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         // The prompt needs the device credential option of Android 11.
         findPreference<Preference>(KEY_CONFIRM_GRANTS)!!.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+        // Turning a protection off asks as a grant does. Otherwise whoever wants past it turns it off first.
+        for (key in listOf(KEY_CONFIRM_GRANTS, KEY_BLOCK_REQUESTS)) {
+            findPreference<TwoStatePreference>(key)!!.setOnPreferenceChangeListener { preference, newValue ->
+                if (newValue != false) return@setOnPreferenceChangeListener true
+                requireActivity().confirmWithScreenLock("${preference.title}: ${getString(R.string.off)}") {
+                    (preference as TwoStatePreference).isChecked = false
+                }
+                false
+            }
+        }
 
         findPreference<Preference>(KEY_ANNOUNCE_STATE)!!.summary =
             context.getString(R.string.settings_announce_state_summary, ShizukuStateMachine.ACTION_STATE_CHANGED)
 
-        // Opening the TCP port at boot only makes sense where TCP mode can be chosen and is on.
+        // Without USB debugging adbd stops, and the TCP port with it: say so where TCP mode is on.
+        findPreference<TwoStatePreference>(KEY_AUTO_DISABLE_USB_DEBUGGING)!!.apply {
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != true || !tcpModePreference.isVisible || !tcpModePreference.isChecked) return@setOnPreferenceChangeListener true
+                AppAlertDialogBuilder(context)
+                    .setMessage(R.string.settings_auto_disable_usb_debugging_tcp)
+                    .setPositiveButton(android.R.string.ok) { _, _ -> isChecked = true }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+                false
+            }
+        }
+
+        findPreference<IntegerSimpleMenuPreference>(KEY_LIVENESS_INTERVAL)!!.apply {
+            entries = (intArrayOf(15, 30, 60, 120).map { context.getString(R.string.liveness_interval_minutes, it) } +
+                context.getString(R.string.update_interval_custom)).toTypedArray()
+            fun showSummary(minutes: Int) {
+                summary = context.getString(R.string.liveness_interval_minutes, minutes)
+            }
+            showSummary(ShizukuSettings.getLivenessIntervalMinutes())
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != ShizukuSettings.LIVENESS_CUSTOM) {
+                    showSummary(newValue as Int)
+                    return@setOnPreferenceChangeListener true
+                }
+                askNumber(R.string.liveness_interval_custom_title, ShizukuSettings.getLivenessIntervalMinutes(), 15..24 * 60) {
+                    ShizukuSettings.getPreferences().edit().putInt(KEY_LIVENESS_INTERVAL_CUSTOM, it).apply()
+                    value = ShizukuSettings.LIVENESS_CUSTOM
+                    showSummary(it)
+                }
+                false
+            }
+        }
+
         bootModePreference = findPreference(KEY_BOOT_MODE)!!
-        bootModePreference.isVisible = EnvironmentUtils.isTlsSupported() && tcpModePreference.isChecked
         findPreference<IntegerSimpleMenuPreference>(UsageInsight.KEY_REVOKE_UNUSED)!!.entries = arrayOf<CharSequence>(
             context.getString(R.string.off),
             context.getString(R.string.revoke_unused_after_days, 30),
@@ -375,6 +450,15 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             } else isVisible = false
         }
 
+        // System colors replace the gold, so the gold style has nothing to change then.
+        findPreference<Preference>(KEY_GOLD_STYLE)!!.apply {
+            isEnabled = !ThemeHelper.isUsingSystemColor()
+            setOnPreferenceChangeListener { _, value ->
+                if (value != ThemeHelper.getGoldStyle()) activity?.recreate()
+                true
+            }
+        }
+
         useSystemColorPreference.apply {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 isChecked = ThemeHelper.isUsingSystemColor()
@@ -410,30 +494,68 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     showSummary(newValue as Int)
                     return@setOnPreferenceChangeListener true
                 }
-                val pad = (24 * resources.displayMetrics.density).toInt()
-                val input = EditText(context).apply {
-                    inputType = InputType.TYPE_CLASS_NUMBER
-                    setText(UpdateCheckWorker.intervalHours().toString())
+                askNumber(R.string.update_interval_custom_title, UpdateCheckWorker.intervalHours(), 1..24 * 30) { hours ->
+                    ShizukuSettings.getPreferences().edit()
+                        .putInt(UpdateCheckWorker.KEY_INTERVAL_CUSTOM, hours).apply()
+                    value = UpdateCheckWorker.CUSTOM
+                    showSummary(value)
                 }
-                AppAlertDialogBuilder(context)
-                    .setTitle(R.string.update_interval_custom_title)
-                    .setView(FrameLayout(context).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
-                    .setPositiveButton(android.R.string.ok) { _, _ ->
-                        val hours = input.text.toString().toIntOrNull()?.coerceIn(1, 24 * 30)
-                            ?: return@setPositiveButton
-                        ShizukuSettings.getPreferences().edit()
-                            .putInt(UpdateCheckWorker.KEY_INTERVAL_CUSTOM, hours).apply()
-                        value = UpdateCheckWorker.CUSTOM
+                false
+            }
+        }
+
+        updateBackup()
+        findPreference<Preference>("backup_folder")!!.setOnPreferenceClickListener {
+            backupFolder.launch(Backup.folderDocument())
+            true
+        }
+        findPreference<Preference>("backup_now")!!.setOnPreferenceClickListener {
+            withBackupFolder { if (it) backupNow() }
+            true
+        }
+        findPreference<Preference>("backup_restore")!!.setOnPreferenceClickListener {
+            withBackupFolder { if (it) showRestore(requireActivity()) }
+            true
+        }
+        findPreference<IntegerSimpleMenuPreference>(Backup.KEY_KEEP)!!.entries = arrayOf<CharSequence>("1", "3", "5", "10", "30")
+        findPreference<IntegerSimpleMenuPreference>(Backup.KEY_INTERVAL)!!.apply {
+            fun showSummary(value: Int) {
+                summary = if (value == Backup.CUSTOM)
+                    getString(R.string.backup_interval_custom_title) + ": " + Backup.customDays() else "%s"
+            }
+            showSummary(value)
+            // Automatic backups need a folder: ask for one right away, and without one they stay off.
+            val needFolder = {
+                withBackupFolder { chosen ->
+                    if (!chosen) {
+                        value = 0
                         showSummary(value)
                     }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
+                }
+            }
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != Backup.CUSTOM) {
+                    showSummary(newValue as Int)
+                    if (newValue != 0) needFolder()
+                    return@setOnPreferenceChangeListener true
+                }
+                askNumber(R.string.backup_interval_custom_title, Backup.customDays(), 1..Backup.MAX_DAYS) { days ->
+                    ShizukuSettings.getPreferences().edit().putInt(Backup.KEY_INTERVAL_CUSTOM, days).apply()
+                    value = Backup.CUSTOM
+                    showSummary(value)
+                    needFolder()
+                }
                 false
             }
         }
 
         helpPreference.setOnPreferenceClickListener {
             CustomTabsHelper.launchUrlOrCopy(context, context.getString(R.string.help_url))
+            true
+        }
+
+        findPreference<Preference>("diagnostics")!!.setOnPreferenceClickListener {
+            startActivity(Intent(context, DiagnosticsActivity::class.java))
             true
         }
 
@@ -445,10 +567,17 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         legacyPairingPreference.apply {
             isVisible = !EnvironmentUtils.isTelevision()
         }
+
+        updateDependents()
     }
 
     // Background search needs "Check for updates" to be on.
     // The reminder is for devices without start on boot. The stored value stays, the receiver follows both.
+    /** The same as turning on the switch, with the battery prompt and the local network request. */
+    fun turnOnStartOnBoot() {
+        if (startOnBootPreference.isEnabled) startOnBootPreference.callChangeListener(true)
+    }
+
     private fun syncBootReminder() {
         val context = requireContext()
         val startOnBoot = ShizukuSettings.getStartOnBoot(context)
@@ -470,6 +599,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         super.onResume()
         preferenceScreen.sharedPreferences?.registerOnSharedPreferenceChangeListener(this)
         ShizukuStateMachine.addListener(stateListener)
+        // It is not stored under its own key, so the state a recreated screen brings back may be an old one.
+        findPreference<IntegerSimpleMenuPreference>(KEY_WIRELESS_MODE)!!.value = TrustedWifi.mode().ordinal
     }
 
     override fun onPause() {
@@ -483,9 +614,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             AppsCache.KEY_ENABLED -> if (!sharedPreferences.getBoolean(key, true)) AppsCache.clear()
             KEY_WATCHDOG -> watchdogPreference.isChecked = ShizukuSettings.isWatchdogRunning()
             // The running watchdog picks the change up when it is started again.
-            KEY_START_ON_APP, ShizukuSettings.Keys.KEY_LIVENESS_PROBE -> if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
-            KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING -> TrustedWifi.updateWatch(requireContext())
-            UsageInsight.KEY_ACCESS_LOG, UsageInsight.KEY_REVOKE_UNUSED -> UsageInsight.pushOptions()
+            KEY_START_ON_APP, KEY_LIVENESS_PROBE, KEY_LIVENESS_SCREEN_OFF, KEY_LIVENESS_INTERVAL, KEY_LIVENESS_INTERVAL_CUSTOM ->
+                if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
+            KEY_START_ON_APP_PACKAGES -> updateStartOnAppSummary()
+            KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING, KEY_TRUSTED_NETWORKS -> TrustedWifi.updateWatch(requireContext())
+            UsageInsight.KEY_ACCESS_LOG, UsageInsight.KEY_REVOKE_UNUSED, ShizukuSettings.Keys.KEY_BLOCK_REQUESTS -> UsageInsight.pushOptions()
             ShizukuSettings.Keys.KEY_IDLE_STOP -> ShizukuStateMachine.sendIdleTimeout()
             UsageInsight.KEY_INDICATOR -> {
                 UsageInsight.pushOptions()
@@ -495,12 +628,62 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     }
                 } else UsageInsight.showIndicator(emptyList())
             }
+            Backup.KEY_INTERVAL, Backup.KEY_INTERVAL_CUSTOM -> BackupWorker.schedule(requireContext())
             KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
             UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
                 updateBackgroundState()
                 UpdateCheckWorker.schedule(requireContext())
             }
         }
+        updateDependents()
+    }
+
+    /** Options that only matter while another one is on are hidden while it is off. */
+    private fun updateDependents() {
+        val context = requireContext()
+        fun show(key: String, visible: Boolean) {
+            findPreference<Preference>(key)!!.isVisible = visible
+        }
+        // Opening only the TCP port at boot needs TCP mode, a start over adb, and USB debugging left on.
+        bootModePreference.isVisible = startOnBootPreference.isEnabled && ShizukuSettings.getStartOnBoot(context) &&
+            EnvironmentUtils.isTlsSupported() && ShizukuSettings.getTcpMode() && !ShizukuSettings.getAutoDisableUsbDebugging() &&
+            ShizukuSettings.getLastLaunchMode() != ShizukuSettings.LaunchMethod.ROOT
+        val watchdog = ShizukuSettings.getWatchdog()
+        show(KEY_LIVENESS_PROBE, watchdog)
+        show(KEY_LIVENESS_SCREEN_OFF, watchdog && ShizukuSettings.getLivenessProbe())
+        show(KEY_LIVENESS_INTERVAL, watchdog && ShizukuSettings.getLivenessScreenOff())
+        show(KEY_START_ON_APP_PACKAGES, watchdog && ShizukuSettings.getStartOnApp())
+        show(KEY_TRUSTED_NETWORKS, EnvironmentUtils.isTlsSupported() && TrustedWifi.mode() == TrustedWifi.Mode.TRUSTED)
+        findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString() +
+            "\n" + context.getString(R.string.settings_trusted_wifi_background_note)
+        // Escaped, because the preference formats its summary with the chosen entry.
+        findPreference<Preference>(KEY_WIRELESS_MODE)!!.summary = "%s. " + context.getString(
+            if (TrustedWifi.breaksStartOnBoot(context)) R.string.settings_keep_wireless_debugging_boot
+            else R.string.settings_keep_wireless_debugging_summary
+        ).replace("%", "%%")
+        val updates = findPreference<TwoStatePreference>(UpdateCheckWorker.KEY_ENABLED)!!.let { it.isEnabled && it.isChecked }
+        show(UpdateCheckWorker.KEY_INTERVAL, updates)
+        show("update_auto_install", updates)
+    }
+
+    private fun updateStartOnAppSummary() {
+        findPreference<Preference>(KEY_START_ON_APP_PACKAGES)!!.summary =
+            getString(R.string.settings_start_on_app_apps_count, ShizukuSettings.getStartOnAppPackages().size)
+    }
+
+    private fun askNumber(title: Int, current: Int, range: IntRange, then: (Int) -> Unit) {
+        val context = requireContext()
+        val pad = (24 * resources.displayMetrics.density).toInt()
+        val input = EditText(context).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            setText(current.toString())
+        }
+        AppAlertDialogBuilder(context)
+            .setTitle(title)
+            .setView(FrameLayout(context).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
+            .setPositiveButton(android.R.string.ok) { _, _ -> input.text.toString().toIntOrNull()?.coerceIn(range)?.let(then) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     override fun onCreateRecyclerView(
@@ -509,54 +692,24 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         savedInstanceState: Bundle?
     ): RecyclerView {
         val recyclerView = super.onCreateRecyclerView(inflater, parent, savedInstanceState)
-
-        ViewCompat.setOnApplyWindowInsetsListener(recyclerView) { v, insets ->
-            val systemBarsInsets = insets.getInsets(Type.systemBars() or Type.displayCutout())
-            recyclerView.addItemSpacing(
-                left = systemBarsInsets.left.toFloat(),
-                right = systemBarsInsets.right.toFloat()
-            )
-            recyclerView.setPadding(
-                recyclerView.paddingLeft,
-                recyclerView.paddingTop,
-                recyclerView.paddingRight,
-                systemBarsInsets.bottom
-            )
-            insets
-        }
-
-        recyclerView.fixEdgeEffect()
-
+        recyclerView.applySettingsInsets()
         return recyclerView
     }
 
-    // Android shows the network name only with location access, in the background only with "all the time".
-    private fun requestLocation() {
-        val context = requireContext()
-        // The server grants both without a prompt where adb may do that. Otherwise Android asks.
-        runCatching {
-            for (permission in arrayOf(ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION)) {
-                ShizukuSystemApis.grantRuntimePermission(context.packageName, permission, UserHandleCompat.myUserId())
-            }
-        }
-        if (context.checkSelfPermission(ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            locationRequest.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION))
-        } else if (context.checkSelfPermission(ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
-        }
-    }
-
-    // Only apps that asked for access are offered, and only the running server knows them.
+    // Only apps that asked for access are offered. The running server knows them, otherwise the list of its last run is used.
     private fun showStartOnAppPicker() {
         val context = requireContext()
-        val packages = runCatching { AuthorizationManager.getPackages() }.getOrNull()?.distinctBy { it.packageName }
-        if (packages == null) {
+        val apps = (runCatching { AuthorizationManager.getPackages() }.getOrNull()
+            ?.map { it.packageName to (it.applicationInfo?.loadLabel(context.packageManager)?.toString() ?: it.packageName) }
+            ?: AppsCache.load().map { it.packageName to it.label }.takeIf { it.isNotEmpty() })
+            ?.distinctBy { it.first }
+        if (apps == null) {
             val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
             SnackbarHelper.show(context, requireView(), message)
             return
         }
-        val names = packages.map { it.packageName }
-        val labels = packages.map { it.applicationInfo?.loadLabel(context.packageManager) ?: it.packageName }
+        val names = apps.map { it.first }
+        val labels = apps.map { it.second }
         val chosen = ShizukuSettings.getStartOnAppPackages().toMutableSet()
         AppAlertDialogBuilder(context)
             .setTitle(R.string.settings_start_on_app_apps)
@@ -570,42 +723,86 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             .show()
     }
 
-    private fun showTrustedNetworks(preference: Preference) {
+    /** Offers the saved networks of the device, the connected one first, and turns the mode on with those chosen. */
+    private fun chooseTrustedNetworks() {
         val context = requireContext()
-        val names = ShizukuSettings.getTrustedNetworks().sorted().toTypedArray()
-        val kept = names.toMutableSet()
-        fun save(networks: Set<String>) {
-            ShizukuSettings.getPreferences().edit().putStringSet(KEY_TRUSTED_NETWORKS, networks).apply()
-            preference.summary = networks.sorted().joinToString()
+        lifecycleScope.launch {
+            val (current, saved, wireless) = withContext(Dispatchers.IO) {
+                Triple(TrustedWifi.currentSsid(), TrustedWifi.savedNetworks(), SettingsHelper.isWirelessOn(context) == true)
+            }
+            if (!isAdded) return@launch
+            if (!ShizukuStateMachine.isRunning()) {
+                val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
+                SnackbarHelper.show(context, requireView(), message)
+                return@launch
+            }
+            val trusted = ShizukuSettings.getTrustedNetworks()
+            val names = (listOfNotNull(current) + (trusted + saved).sorted()).distinct()
+            if (names.isEmpty()) {
+                SnackbarHelper.show(context, requireView(), context.getString(R.string.home_check_no_wifi))
+                return@launch
+            }
+            val chosen = (trusted.ifEmpty { setOfNotNull(current) }).toMutableSet()
+            val labels = names.map { if (it == current) context.getString(R.string.settings_trusted_networks_connected, it) else it }
+            lateinit var dialog: AlertDialog
+            fun updateOk() { dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = chosen.isNotEmpty() }
+            dialog = AppAlertDialogBuilder(context)
+                .setTitle(R.string.settings_trusted_networks)
+                .setMultiChoiceItems(labels.toTypedArray(), BooleanArray(names.size) { names[it] in chosen }) { _, which, checked ->
+                    if (checked) chosen += names[which] else chosen -= names[which]
+                    updateOk()
+                }
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    val apply = {
+                        TrustedWifi.setMode(TrustedWifi.Mode.TRUSTED, chosen.toSet())
+                        findPreference<IntegerSimpleMenuPreference>(KEY_WIRELESS_MODE)!!.value = TrustedWifi.Mode.TRUSTED.ordinal
+                    }
+                    if (current == null || current in chosen || !wireless) apply() else warnStop(apply)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            updateOk()
         }
+    }
+
+    private fun warnStartOnBoot() {
+        val context = requireContext()
+        if (!TrustedWifi.breaksStartOnBoot(context)) return
         AppAlertDialogBuilder(context)
-            .setTitle(R.string.settings_trusted_networks)
-            .setMultiChoiceItems(names, BooleanArray(names.size) { true }) { _, which, checked ->
-                if (checked) kept += names[which] else kept -= names[which]
-            }
-            .setPositiveButton(android.R.string.ok) { _, _ -> save(kept) }
-            .setNegativeButton(android.R.string.cancel, null)
-            .setNeutralButton(R.string.settings_trusted_networks_add) { _, _ ->
-                val ssid = TrustedWifi.currentSsid(context)
-                if (ssid != null) save(kept + ssid)
-                else SnackbarHelper.show(context, requireView(), context.getString(R.string.settings_trusted_networks_unknown))
-            }
+            .setTitle(R.string.settings_start_on_boot)
+            .setMessage(R.string.settings_keep_wireless_debugging_boot)
+            .setPositiveButton(android.R.string.ok, null)
             .show()
     }
 
     private fun needsRestart(setting: String, newValue: Any? = null): Boolean {
-        val currentPort = EnvironmentUtils.getAdbTcpPort()
+        val env = AdbEnvironment.read(requireContext())
         return when (setting) {
-            KEY_TCP_MODE -> {
-                val newMode = newValue as? Boolean ?: ShizukuSettings.getTcpMode()
-                (currentPort > 0) != newMode
-            }
-            KEY_TCP_PORT -> {
-                val newPort = newValue as? Int ?: ShizukuSettings.getTcpPort()
-                (currentPort > 0) && (currentPort != newPort)
-            }
+            KEY_TCP_MODE -> env.copy(tcpMode = newValue as? Boolean ?: env.tcpMode).tcpModePending
+            KEY_TCP_PORT -> env.copy(tcpSetting = newValue as? Int ?: env.tcpSetting).tcpPortPending
             else -> false
         }
+    }
+
+    /**
+     * Wireless debugging goes off right now. When nothing else keeps adbd alive, a server started over adb
+     * stops with it: asks first. A yes stops the server on purpose, so the watchdog does not bring it back
+     * against that choice, and then applies the change.
+     */
+    private fun warnStop(apply: () -> Unit) {
+        val context = requireContext()
+        val env = AdbEnvironment.read(context).copy(wirelessDebugging = true)
+        if (!ShizukuStateMachine.isRunning() || !env.stopsAdbServer(env.copy(wirelessDebugging = false))) return apply()
+        AppAlertDialogBuilder(context)
+            .setTitle(android.R.string.dialog_alert_title)
+            .setMessage(R.string.settings_wireless_off_stops_service)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                ShizukuStateMachine.stopByUser()
+                apply()
+                TrustedWifi.leaveTrusted(context)
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun maybeGetRestartIcon(setting: String): Drawable? {
@@ -685,17 +882,19 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         lifecycleScope.launch {
             val result = suspendCancellableCoroutine<Boolean> { continuation ->
                 batteryOptimizationContinuation = continuation
+                // Set by "Fix": from then on the answer of the system dialog decides, not how the snackbar went away.
+                var fixing = false
                 SnackbarHelper.show(
                     context,
                     requireView(),
                     msg = context.getString(R.string.snackbar_battery_optimization_settings),
                     duration = 6000,
                     actionText = context.getString(R.string.snackbar_action_fix),
-                    action = { SettingsHelper.requestIgnoreBatteryOptimizations(context, batteryOptimizationListener) },
-                    onDismiss = { event ->
-                        if (event != Snackbar.Callback.DISMISS_EVENT_ACTION && continuation.isActive)
-                            continuation.resume(false)
-                    }
+                    action = {
+                        // Some devices have no such dialog: then the snackbar ends the wait as for a dismissal.
+                        fixing = runCatching { SettingsHelper.requestIgnoreBatteryOptimizations(context, batteryOptimizationListener) }.isSuccess
+                    },
+                    onDismiss = { if (!fixing && continuation.isActive) continuation.resume(false) }
                 )
             }
             onResult(result)
@@ -768,3 +967,23 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
 // Languages without a name in Android's locale data.
 private val MISSING_LANGUAGE_NAMES = mapOf("cak" to "Kaqchikel")
+
+/** Insets and edge effect shared by the settings screens. */
+internal fun RecyclerView.applySettingsInsets() {
+    ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
+        val systemBarsInsets = insets.getInsets(Type.systemBars() or Type.displayCutout())
+        addItemSpacing(
+            left = systemBarsInsets.left.toFloat(),
+            right = systemBarsInsets.right.toFloat()
+        )
+        setPadding(
+            paddingLeft,
+            paddingTop,
+            paddingRight,
+            systemBarsInsets.bottom
+        )
+        insets
+    }
+
+    fixEdgeEffect()
+}

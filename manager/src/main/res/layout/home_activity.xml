@@ -21,6 +21,26 @@
             app:layoutManager="@string/main_layout_manager"
             app:spanCount="2" />
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/log_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:visibility="gone"
+            app:fitsSystemWindowsInsets="start|end"
+            app:layoutManager="@string/main_layout_manager"
+            app:spanCount="2" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tools_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:visibility="gone"
+            app:fitsSystemWindowsInsets="start|end"
+            app:layoutManager="@string/main_layout_manager"
+            app:spanCount="2" />
+
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/settings_container"
             android:layout_width="match_parent"
@@ -38,6 +58,7 @@
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:backgroundTint="?navBackgroundColor"
         app:itemActiveIndicatorStyle="@null"
         app:itemBackground="@drawable/nav_item_background"
         app:itemIconTint="@color/nav_item_color"

@@ -15,6 +15,8 @@ import moe.shizuku.manager.adb.AdbClient
 import moe.shizuku.manager.adb.AdbKey
 import moe.shizuku.manager.adb.PreferenceAdbKeyStore
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.utils.ActivityLog
+import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -60,6 +62,10 @@ object AdbStarter {
                     }
                 }
                 if (prepareOnly) return@withContext
+                ActivityLog.startPath = when {
+                    port != tcpPort && port != EnvironmentUtils.getAdbTcpPort() -> "wireless"
+                    else -> "tcp"
+                } + ":$port"
         
                 log?.invoke("Connecting on port $activePort...")
 
@@ -73,8 +79,7 @@ object AdbStarter {
             start?.let { ShizukuStateMachine.startEnded(it) }
             throw e
         } finally {
-            if (!ShizukuSettings.getKeepWirelessDebugging() || !TrustedWifi.mayEnable(context))
-                SettingsHelper.putGlobal(context, "adb_wifi_enabled", 0)
+            TrustedWifi.afterStart(context)
         }
         return start
     }

@@ -1,0 +1,22 @@
+Tsuyu lets apps use system APIs directly with ADB or root privileges. It is based on Shizuku and stays compatible with apps that support Shizuku.
+
+Access control
+- Permission dialog with "Allow all the time", "Allow for 1 hour", "Only this time", "Deny" and "Deny and don't ask again".
+- Optional screen-lock confirmation before an app gets access.
+- Pause and resume all apps at once.
+- Only grants made in Tsuyu count, and grants are bound to the app's signing certificate.
+- Optional: revoke access of apps that did not use Tsuyu for 30 or 90 days, a per-app access log and a notification while an app uses Tsuyu.
+
+Starting and running
+- Starts over wireless debugging on Android 17, including QPR3 and Samsung devices.
+- Start on boot works on any Wi-Fi, including hotspots and networks without internet access.
+- Restarts with the new version after an app update, and the status card shows why it last started.
+- Quick Settings tile and launcher shortcuts for start and stop.
+- Optional: wireless debugging stays on only on trusted Wi-Fi, without location access, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
+- Clear hints when the service stops unexpectedly.
+
+Everyday use
+- Golden Times design in dark and light, with the settings grouped by topic.
+- Apps list with search and sort, also visible while Tsuyu is stopped.
+- Remote and keyboard navigation for Android TV.
+- 56 languages.
