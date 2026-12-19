@@ -22,18 +22,41 @@ object SettingsHelper {
             Settings.Global.getInt(context.contentResolver, Settings.Global.ADB_ENABLED, 0) > 0
     }
 
+    private const val WIRELESS_DEBUGGING = "adb_wifi_enabled"
+
+    /** Android 17 reads these as 0 to third-party apps, whatever their value is. */
+    private fun isHidden(name: String): Boolean =
+        Build.VERSION.SDK_INT >= 37 && (name == Settings.Global.ADB_ENABLED || name == WIRELESS_DEBUGGING)
+
+    private const val KEY_DEBUGGING_LOCKED = "debugging_locked"
+
+    /**
+     * Newer versions of Android let only the system and adb switch USB and wireless debugging. The running
+     * server still can, but a start needs them on already. Known once this system has denied it: the
+     * permission it asks for exists on versions that do not enforce it, too.
+     */
+    fun isDebuggingLocked(): Boolean =
+        ShizukuSettings.getLocalPreferences().getString(KEY_DEBUGGING_LOCKED, null) == Build.FINGERPRINT
+
+    /** Whether wireless debugging is on. Null when Android hides it and no server runs to read it. */
+    fun isWirelessOn(context: Context): Boolean? =
+        if (!isHidden(WIRELESS_DEBUGGING)) Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1
+        else ServerShell.run("settings", "get", "global", WIRELESS_DEBUGGING)?.let { it.trim() == "1" }
+
+    fun setWireless(context: Context, on: Boolean): Boolean = putGlobal(context, WIRELESS_DEBUGGING, if (on) 1 else 0)
+
     // Writes a global setting only when it differs, because some ROMs restart adbd on every write.
-    // Android 17 QPR3 requires MANAGE_DEBUGGING for some keys, so a denied write is logged, not thrown.
+    // What Android denies to the app, the running server writes.
     fun putGlobal(context: Context, name: String, value: Long): Boolean {
         val cr = context.contentResolver
-        if (Settings.Global.getLong(cr, name, Long.MIN_VALUE) == value) return true
-        if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED) return false
-        return try {
-            Settings.Global.putLong(cr, name, value)
+        if (!isHidden(name) && Settings.Global.getLong(cr, name, Long.MIN_VALUE) == value) return true
+        if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) try {
+            return Settings.Global.putLong(cr, name, value)
         } catch (e: SecurityException) {
-            Log.w("SettingsHelper", "Cannot write $name", e)
-            false
+            Log.w("SettingsHelper", "Cannot write $name: ${e.message}")
+            if (isHidden(name)) ShizukuSettings.getLocalPreferences().edit().putString(KEY_DEBUGGING_LOCKED, Build.FINGERPRINT).apply()
         }
+        return ServerShell.run("settings", "put", "global", name, value.toString()) != null
     }
 
     fun enableAdb(context: Context) {

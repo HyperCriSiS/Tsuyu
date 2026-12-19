@@ -15,6 +15,8 @@ object Diagnostics {
      * @param wirelessSupported wireless debugging or a TCP port can start Tsuyu without a computer
      * @param localNetwork      whether local network access is granted, null where Android does not ask for it
      * @param startOnBoot       null where the device cannot start on boot
+     * @param wirelessKnown     false where Android hides whether wireless debugging is on
+     * @param wirelessNeeded    start on boot works only if wireless debugging stays on, and it goes off after a start
      * @param transport         how the running service was started, null while it is not running
      */
     data class Input(
@@ -27,6 +29,8 @@ object Diagnostics {
         val localNetwork: Boolean?,
         val startOnBoot: Boolean?,
         val transport: Transport?,
+        val wirelessKnown: Boolean = true,
+        val wirelessNeeded: Boolean = false,
     )
 
     fun evaluate(input: Input): List<Check> = with(input) {
@@ -40,7 +44,7 @@ object Diagnostics {
                     else -> Status.PROBLEM
                 }))
                 if (wirelessSupported) {
-                    add(Check(Id.WIRELESS_DEBUGGING, if (env.wirelessDebugging || transport == Transport.TCP) Status.OK else Status.WARNING))
+                    if (wirelessKnown || transport == Transport.TCP) add(Check(Id.WIRELESS_DEBUGGING, if (env.wirelessDebugging || transport == Transport.TCP) Status.OK else Status.WARNING))
                     add(Check(Id.WIFI, if (onWifi || !env.wifiRequired) Status.OK else Status.PROBLEM))
                 }
             }
@@ -54,7 +58,7 @@ object Diagnostics {
                 }))
             }
             if (startOnBoot != null) {
-                val ready = batteryExempt && (root || localNetwork != false)
+                val ready = batteryExempt && (root || (localNetwork != false && !wirelessNeeded))
                 add(Check(Id.START_ON_BOOT, if (!startOnBoot || ready) Status.OK else Status.PROBLEM))
             }
             add(Check(Id.SERVICE, if (transport != null) Status.OK else Status.PROBLEM))

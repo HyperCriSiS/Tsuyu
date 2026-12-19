@@ -12,7 +12,7 @@ Starting and running
 - Start on boot works on any Wi-Fi, including hotspots and networks without internet access.
 - Restarts with the new version after an app update, and the status card shows why it last started.
 - Quick Settings tile and launcher shortcuts for start and stop.
-- Optional: wireless debugging only on trusted Wi-Fi, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
+- Optional: wireless debugging stays on only on trusted Wi-Fi, without location access, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
 - Clear hints when the service stops unexpectedly.
 
 Everyday use

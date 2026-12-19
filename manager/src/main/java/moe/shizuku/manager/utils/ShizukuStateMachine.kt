@@ -125,6 +125,10 @@ object ShizukuStateMachine {
             return
         }
         set(State.STOPPING)
+        // Where Android denies this to the app, only the server can do it, so before it exits and not in setDead.
+        if (ShizukuSettings.getAutoDisableUsbDebugging() && SettingsHelper.isDebuggingLocked()) {
+            SettingsHelper.putGlobal(appContext, Settings.Global.ADB_ENABLED, 0)
+        }
         runCatching { Shizuku.exit() }
     }
 

@@ -23,7 +23,6 @@ import androidx.core.app.NotificationCompat
 import androidx.lifecycle.asFlow
 import androidx.work.*
 import java.io.EOFException
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
@@ -58,20 +57,8 @@ import moe.shizuku.manager.utils.TrustedWifi
 import rikka.shizuku.Shizuku
 
 class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    // Wireless debugging stays off outside trusted networks. Look again later: once the delay is over,
-    // a new Wi-Fi connection runs the check right away.
-    private fun waitForTrustedWifi(prepareOnly: Boolean, force: Boolean): Result {
-        val unreadable = TrustedWifi.currentSsid(applicationContext) == null
-        if (BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
-            BootLog.add(BootLog.Event.WAITING_WIFI, if (unreadable) "network name unreadable, allow location all the time" else "trusted network")
-        }
-        val state = if (unreadable) WorkerState.AWAITING_WIFI_NAME else WorkerState.AWAITING_TRUSTED_WIFI
-        updateNotification(applicationContext, state, prepareOnly)
-        // Once the old server is gone, a server of any start will do. No new Wi-Fi watch: on a Wi-Fi that is
-        // not the default network it would fire at once and run this check in a loop.
-        enqueue(applicationContext, TRUSTED_WIFI_RECHECK_MINUTES, prepareOnly, force && Shizuku.pingBinder(), watchWifi = false)
-        return Result.success()
-    }
+    /** Android lets only the system and adb switch wireless debugging on, and it is off. */
+    private class WirelessLockedException(message: String) : Exception(message)
 
     override suspend fun doWork(): Result {
         // The attempt may go on in a new process, or as a retry.
@@ -107,25 +94,25 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             // Probe before enabling ADB: a redundant adb_enabled write restarts adbd on some ROMs.
             var env = AdbEnvironment.probe(applicationContext)
-            var step = env.startStep()
-            if (step == AdbEnvironment.Step.ENABLE_ADB) {
+            if (env.startStep() == AdbEnvironment.Step.ENABLE_ADB) {
                 SettingsHelper.putGlobal(applicationContext, Settings.Global.ADB_ENABLED, 1)
                 // adbd needs a moment after being enabled. A port that stays closed is a stale property
                 // left over from before a reboot.
                 env = env.copy(
                     listeningPort = env.tcpProperty.takeIf { it > 0 && isPortListening(it, waitMs = 5_000) },
-                    trustedWifi = TrustedWifi.mayEnable(applicationContext),
                 )
-                step = env.startStep(adbEnsured = true)
             }
-            // Without a TCP port to use, only wireless debugging is left: change no setting while it must stay off.
-            if (step == AdbEnvironment.Step.WAIT_TRUSTED_WIFI) return waitForTrustedWifi(prepareOnly, force)
             env.listeningPort?.let {
                 if (!env.tcpMode && ShizukuSettings.getCloseTcpPort()) AdbStarter.stopTcp(applicationContext, it)
             }
 
             val port = env.tcpPort ?: callbackFlow {
-                val wifiWasOn = Settings.Global.getInt(cr, "adb_wifi_enabled", 0) == 1
+                // Where Android hides the state, it may have been on: a search that finds nothing then leaves it on.
+                val wirelessWas = SettingsHelper.isWirelessOn(applicationContext)
+                val wifiWasOn = wirelessWas ?: true
+                var locked = false
+                fun timeout() = if (locked) WirelessLockedException(applicationContext.getString(R.string.wireless_debugging_locked))
+                    else TimeoutException("Timed out during mDNS port discovery")
                 val found = AtomicBoolean(false)
                 fun newMdns() = AdbMdns(applicationContext, AdbMdns.TLS_CONNECT) { p ->
                     if (p.second > 0) {
@@ -152,16 +139,16 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     timeoutJob?.cancel()
                     timeoutJob = launch {
                         delay(15_000)
-                        if (togglesLeft-- <= 0) {
-                            close(TimeoutException("Timed out during mDNS port discovery"))
+                        if (locked || togglesLeft-- <= 0) {
+                            close(timeout())
                             return@launch
                         }
                         ignoreOff.set(true)
                         adbMdns.stop()
                         // Discovery stops asynchronously, so use a fresh listener next time.
                         adbMdns = newMdns()
-                        if (!SettingsHelper.putGlobal(applicationContext, "adb_wifi_enabled", 0)) {
-                            close(TimeoutException("Timed out during mDNS port discovery"))
+                        if (!SettingsHelper.setWireless(applicationContext, false)) {
+                            close(timeout())
                             return@launch
                         }
                         try {
@@ -170,10 +157,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                             // Any later 0 comes from the system (network not trusted) and must be handled.
                             ignoreOff.set(false)
                             restartPending.set(true)
-                            // A canceled search only gives back what was on before, and nothing goes on outside a trusted network.
-                            if (turnsBackOn(isActive, wifiWasOn, TrustedWifi.mayEnable(applicationContext))) {
-                                SettingsHelper.putGlobal(applicationContext, "adb_wifi_enabled", 1)
-                            } else if (isActive) close(TimeoutException("Left the trusted network during the port search"))
+                            // A canceled search only gives back what was on before.
+                            if (isActive || wifiWasOn) SettingsHelper.setWireless(applicationContext, true)
                         }
                         // The observer restarts discovery on 1; restart here if it did not fire.
                         delay(5_000)
@@ -203,9 +188,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                                 if (intent.action == Intent.ACTION_USER_PRESENT) {
                                     context.unregisterReceiver(this)
                                     unlockReceiver = null
-                                    // The device may have left the trusted network while it was locked.
-                                    if (TrustedWifi.mayEnable(context)) SettingsHelper.putGlobal(context, "adb_wifi_enabled", 1)
-                                    else close(TimeoutException("Left the trusted network while locked"))
+                                    SettingsHelper.setWireless(context, true)
                                 }
                             }
                         }
@@ -222,21 +205,25 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
                 val observer = object : ContentObserver(null) {
                     override fun onChange(selfChange: Boolean) {
-                        when (Settings.Global.getInt(cr, "adb_wifi_enabled", 0)) {
-                            0 -> if (ignoreOff.get()) {
+                        // Unknown where Android hides it: then only the port search and its timeout decide.
+                        when (SettingsHelper.isWirelessOn(applicationContext)) {
+                            false -> if (ignoreOff.get()) {
                                 // Our own toggle; discovery restarts once it is back on.
                             } else if (awaitingAuth) {
                                 close(SecurityException("Network is not authorized for wireless debugging"))
                             } else handleAuth()
-                            1 -> if (!restartPending.get() || restartPending.compareAndSet(true, false)) {
+                            true -> if (!restartPending.get() || restartPending.compareAndSet(true, false)) {
                                 startDiscoveryWithTimeout()
                             }
+                            null -> Unit
                         }
                     }
                 }
 
-                if (!SettingsHelper.putGlobal(applicationContext, "adb_wifi_enabled", 1)) {
-                    close(IllegalStateException("Cannot enable wireless debugging"))
+                if (!SettingsHelper.setWireless(applicationContext, true)) {
+                    // It may be on already, so the search goes on.
+                    if (SettingsHelper.isDebuggingLocked()) locked = true
+                    else close(IllegalStateException("Cannot enable wireless debugging"))
                 }
                 cr.registerContentObserver(Settings.Global.getUriFor("adb_wifi_enabled"), false, observer)
                 startDiscoveryWithTimeout()
@@ -247,7 +234,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     cr.unregisterContentObserver(observer)
                     unlockReceiver?.let { applicationContext.unregisterReceiver(it) }
                     // Without a port the start never comes to switch wireless debugging off again.
-                    if (turnsOffAfterSearch(found.get(), wifiWasOn)) SettingsHelper.putGlobal(applicationContext, "adb_wifi_enabled", 0)
+                    if (turnsOffAfterSearch(found.get(), wifiWasOn)) SettingsHelper.setWireless(applicationContext, false)
                 }
             }.first()
             
@@ -287,7 +274,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val ignored = listOf(
                 EOFException::class,
                 SecurityException::class,
-                TimeoutException::class
+                TimeoutException::class,
+                WirelessLockedException::class
             )
             if (ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
 
@@ -301,7 +289,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 BootLog.add(BootLog.Event.RETRY, e.message ?: e.javaClass.simpleName)
                 updateNotification(
                     applicationContext,
-                    WorkerState.AWAITING_RETRY,
+                    if (e is WirelessLockedException) WorkerState.WIRELESS_LOCKED else WorkerState.AWAITING_RETRY,
                     prepareOnly
                 )
                 return Result.retry()
@@ -338,11 +326,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     companion object {
-        // A delayed request waits behind the running one instead of canceling it.
         // force: restart a running server. Without it the worker leaves a server alone that came up meanwhile.
         // watchWifi: without Wi-Fi, ask the system to call WifiAvailableReceiver once it is there.
         fun enqueue(
-            context: Context, delayMinutes: Long = 0, prepareOnly: Boolean = false, force: Boolean = false,
+            context: Context, prepareOnly: Boolean = false, force: Boolean = false,
             startId: String = ActivityLog.startId, watchWifi: Boolean = true,
         ) {
             val cb = Constraints.Builder()
@@ -371,13 +358,12 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             val request = OneTimeWorkRequestBuilder<AdbStartWorker>()
                 .setConstraints(constraints)
-                .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
                 .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_START_ID to startId))
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(
                 "adb_start_worker",
-                if (delayMinutes > 0) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,
+                ExistingWorkPolicy.REPLACE,
                 request
             )
         }
@@ -392,9 +378,6 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 (it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED) &&
                     it.constraints.requiredNetworkType == NetworkType.UNMETERED
             } && !TrustedWifi.isOnWifi(context)
-
-        /** After the search switched wireless debugging off for a moment. [active]: the search still runs. */
-        internal fun turnsBackOn(active: Boolean, wasOn: Boolean, trusted: Boolean): Boolean = (active || wasOn) && trusted
 
         internal fun turnsOffAfterSearch(found: Boolean, wasOn: Boolean): Boolean = !found && !wasOn
 
@@ -411,7 +394,6 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         private const val BINDER_WAIT_MS = 2_000L
         private const val MAX_WADB_TOGGLES = 2
         private const val AUTH_TIMEOUT_MS = 120_000L
-        private const val TRUSTED_WIFI_RECHECK_MINUTES = 15L
         const val CHANNEL_ID = "AdbStartWorker"
         const val NOTIFICATION_ID = 1448
     }

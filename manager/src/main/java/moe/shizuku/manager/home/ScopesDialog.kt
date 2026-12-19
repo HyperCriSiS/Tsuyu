@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import android.os.ParcelFileDescriptor
 import android.text.InputType
 import android.util.TypedValue
 import android.view.Gravity
@@ -28,8 +27,8 @@ import moe.shizuku.manager.authorization.confirmGrant
 import moe.shizuku.manager.authorization.readAppDetails
 import moe.shizuku.manager.authorization.show
 import moe.shizuku.manager.databinding.AppDetailsBinding
+import moe.shizuku.manager.utils.ServerShell
 import moe.shizuku.manager.utils.UsageInsight
-import moe.shizuku.server.IShizukuService
 import rikka.core.content.asActivity
 import rikka.shizuku.Shizuku
 import rikka.shizuku.TsuyuConstants
@@ -100,10 +99,7 @@ internal fun parseServiceList(output: String): List<String> =
     output.lines().mapNotNull { SERVICE_LINE.find(it.trim())?.groupValues?.get(1) }.distinct().sorted()
 
 // Runs `service list` in the server, which may list and find every system service.
-private fun readServices(): List<String> {
-    val process = IShizukuService.Stub.asInterface(Shizuku.getBinder()).newProcess(arrayOf("service", "list"), null, null)
-    return ParcelFileDescriptor.AutoCloseInputStream(process.inputStream).bufferedReader().use { parseServiceList(it.readText()) }
-}
+private fun readServices(): List<String> = parseServiceList(ServerShell.run("service", "list")!!)
 
 // Lazy, so that the unit tests can load this file without Android.
 private val main by lazy { Handler(Looper.getMainLooper()) }

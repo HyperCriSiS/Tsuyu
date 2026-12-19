@@ -57,7 +57,7 @@ Everything from thedjchi's fork, such as start on boot, TCP mode, the watchdog, 
 - Every start gets a number in the log, with its trigger, path and outcome.
 - Quick Settings tile and launcher shortcuts for start and stop.
 - Start, stop and status intents for Tasker, MacroDroid and other automation apps.
-- Optional: wireless debugging only on trusted Wi-Fi, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
+- Optional: wireless debugging stays on only on trusted Wi-Fi, without location access, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
 - Clear hints when the service stops unexpectedly.
 
 **Everyday use**

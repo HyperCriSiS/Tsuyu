@@ -12,7 +12,7 @@ class DiagnosticsTest {
 
     private val env = AdbEnvironment(
         usbDebugging = true, wirelessDebugging = true, tcpMode = false, tcpSetting = 5555,
-        tcpProperty = 0, listeningPort = null, root = false, trustedWifi = true,
+        tcpProperty = 0, listeningPort = null, root = false,
     )
 
     private val healthy = Diagnostics.Input(
@@ -69,6 +69,21 @@ class DiagnosticsTest {
         assertEquals(Status.OK, off[Id.START_ON_BOOT])
         assertEquals(Status.WARNING, off[Id.LOCAL_NETWORK])
         assertNull(status(healthy.copy(startOnBoot = null))[Id.START_ON_BOOT])
+    }
+
+    @Test
+    fun hiddenWirelessDebuggingIsNotReportedAsOff() {
+        val hidden = healthy.copy(env = env.copy(wirelessDebugging = false), transport = null, wirelessKnown = false)
+        assertNull(status(hidden)[Id.WIRELESS_DEBUGGING])
+        assertEquals(Status.OK, status(hidden.copy(transport = Transport.TCP))[Id.WIRELESS_DEBUGGING])
+    }
+
+    @Test
+    fun startOnBootNeedsWirelessDebuggingWhereAppsCannotTurnItOn() {
+        val needed = healthy.copy(wirelessNeeded = true)
+        assertEquals(Status.PROBLEM, status(needed)[Id.START_ON_BOOT])
+        assertEquals(Status.OK, status(needed.copy(startOnBoot = false))[Id.START_ON_BOOT])
+        assertEquals(Status.OK, status(needed.copy(env = env.copy(root = true)))[Id.START_ON_BOOT])
     }
 
     @Test

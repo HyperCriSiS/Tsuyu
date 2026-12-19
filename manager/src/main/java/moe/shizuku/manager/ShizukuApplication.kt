@@ -68,6 +68,7 @@ class ShizukuApplication : Application() {
                 ShizukuSettings.setLastLaunchMode(if (Shizuku.getUid() == 0) ShizukuSettings.LaunchMethod.ROOT else ShizukuSettings.LaunchMethod.ADB)
             }
         }
+        Shizuku.addBinderReceivedListenerSticky { TrustedWifi.onServerRunning(context) }
         // Loads the state machine: its binder listener replaces a server that an app update left behind.
         ShizukuStateMachine.get()
         // What the usage indicator shows is stale without the server and when this process starts anew.

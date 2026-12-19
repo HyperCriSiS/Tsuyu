@@ -15,7 +15,6 @@ import moe.shizuku.manager.ShizukuSettings
  * @param tcpProperty   the port adbd reports, 0 or less for none. It can be stale, see [staleTcpPort]
  * @param listeningPort the port that accepted a connection, null when none did or none was tried
  * @param root          starts go over root, so nothing here matters to the server
- * @param trustedWifi   wireless debugging may be on in the current network
  */
 data class AdbEnvironment(
     val usbDebugging: Boolean,
@@ -25,10 +24,9 @@ data class AdbEnvironment(
     val tcpProperty: Int,
     val listeningPort: Int?,
     val root: Boolean,
-    val trustedWifi: Boolean,
 ) {
 
-    enum class Step { TCP, ENABLE_ADB, WIRELESS, WAIT_TRUSTED_WIFI }
+    enum class Step { TCP, ENABLE_ADB, WIRELESS }
 
     /** Android runs adbd while one of the two is on. A server started over adb dies with it. */
     val adbdAlive get() = usbDebugging || wirelessDebugging
@@ -51,27 +49,14 @@ data class AdbEnvironment(
     val wifiRequired get() = !tcpMode || (tcpProperty <= 0 && listeningPort == null)
 
     /**
-     * What a start in the background does next. It changes no setting while wireless debugging must stay
-     * off, unless a reported TCP port may still open. [adbEnsured]: USB debugging was switched on already.
+     * What a start in the background does next. [adbEnsured]: USB debugging was switched on already.
      */
     fun startStep(adbEnsured: Boolean = false): Step = when {
         tcpPort != null -> Step.TCP
-        !(tcpMode && tcpProperty > 0) && !trustedWifi -> Step.WAIT_TRUSTED_WIFI
         // adbd may only need to be switched on. Never while it answers: the write restarts it on some ROMs.
         listeningPort == null && !adbEnsured -> Step.ENABLE_ADB
-        !trustedWifi -> Step.WAIT_TRUSTED_WIFI
         else -> Step.WIRELESS
     }
-
-    /** After a start: wireless debugging goes off again unless it is to stay on and may be on here. */
-    fun turnsWirelessOff(keep: Boolean) = !trustedWifi || !keep
-
-    /**
-     * Wireless debugging is limited to trusted networks from now on: outside of one it goes off right away,
-     * if it is kept on at all.
-     */
-    fun limitedToTrustedWifi(trusted: Boolean, keepWireless: Boolean) =
-        copy(trustedWifi = trusted, wirelessDebugging = wirelessDebugging && !(keepWireless && !trusted))
 
     /** Whether going to [after] stops adbd and with it a running server that was started over adb. */
     fun stopsAdbServer(after: AdbEnvironment) = !root && adbdAlive && !after.adbdAlive
@@ -86,7 +71,6 @@ data class AdbEnvironment(
             tcpProperty = EnvironmentUtils.getAdbTcpPort(),
             listeningPort = null,
             root = ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT,
-            trustedWifi = TrustedWifi.mayEnable(context),
         )
 
         /**

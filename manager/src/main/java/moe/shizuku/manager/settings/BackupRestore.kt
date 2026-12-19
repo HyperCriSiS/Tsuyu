@@ -54,7 +54,7 @@ private val SECURITY_TITLES = mapOf(
     "block_requests" to R.string.settings_block_requests,
     "access_log" to R.string.settings_access_log,
     "revoke_unused" to R.string.settings_revoke_unused,
-    "trusted_wifi_only" to R.string.settings_trusted_wifi,
+    "trusted_wifi_only" to R.string.settings_keep_wireless_debugging_trusted,
     "trusted_networks" to R.string.settings_trusted_networks,
     "tcp_mode" to R.string.settings_tcp_mode,
     "keep_wireless_debugging" to R.string.settings_keep_wireless_debugging,

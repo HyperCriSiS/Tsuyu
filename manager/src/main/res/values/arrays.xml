@@ -25,6 +25,19 @@
         <item>quiet</item>
     </string-array>
 
+    <!-- The order of TrustedWifi.Mode. -->
+    <string-array name="wireless_mode">
+        <item>@string/off</item>
+        <item>@string/settings_keep_wireless_debugging_trusted</item>
+        <item>@string/settings_keep_wireless_debugging_always</item>
+    </string-array>
+
+    <integer-array name="wireless_mode_value">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </integer-array>
+
     <string-array name="boot_mode">
         <item>@string/settings_boot_mode_start</item>
         <item>@string/settings_boot_mode_prepare</item>

@@ -1,8 +1,5 @@
 package moe.shizuku.manager.settings
 
-import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
-import android.Manifest.permission.ACCESS_COARSE_LOCATION
-import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.content.pm.PackageManager
 import android.content.ActivityNotFoundException
@@ -27,6 +24,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat.Type
 import androidx.lifecycle.lifecycleScope
@@ -70,10 +68,8 @@ import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
-import moe.shizuku.manager.utils.ShizukuSystemApis
 import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.utils.TrustedWifi
-import moe.shizuku.manager.utils.UserHandleCompat
 import moe.shizuku.manager.utils.UsageInsight
 import rikka.core.util.ResourceUtils
 import rikka.html.text.HtmlCompat
@@ -104,11 +100,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private lateinit var batteryOptimizationListener: ActivityResultLauncher<Intent>
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
     private var batteryOptimizationContinuation: CancellableContinuation<Boolean>? = null
-
-    private val backgroundLocationRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    private val locationRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        if (it[ACCESS_FINE_LOCATION] == true) backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
-    }
 
     // What to do once the user has chosen a backup folder, or canceled (false).
     private var afterBackupFolder: ((Boolean) -> Unit)? = null
@@ -201,6 +192,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                                     isChecked = ShizukuSettings.getStartOnBoot(context)
                                     syncBootReminder()
                                     if (newValue) (activity as? HomeActivity)?.requestLocalNetwork()
+                                    warnStartOnBoot()
                                 }
                             }
                         }
@@ -284,10 +276,17 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
 
         // Wireless debugging only exists where Shizuku can start over TLS.
-        findPreference<TwoStatePreference>(KEY_KEEP_WIRELESS_DEBUGGING)!!.apply {
+        findPreference<IntegerSimpleMenuPreference>(KEY_WIRELESS_MODE)!!.apply {
             isVisible = EnvironmentUtils.isTlsSupported()
+            value = TrustedWifi.mode().ordinal
             setOnPreferenceChangeListener { _, newValue ->
-                newValue != true || !warnStop(this, ShizukuSettings.getTrustedWifiOnly(), true)
+                val mode = TrustedWifi.Mode.entries[newValue as Int]
+                // Without a network it would go off at once, so the choice counts only together with one.
+                if (mode == TrustedWifi.Mode.TRUSTED) chooseTrustedNetworks() else {
+                    TrustedWifi.setMode(mode)
+                    warnStartOnBoot()
+                }
+                mode != TrustedWifi.Mode.TRUSTED
             }
         }
 
@@ -311,30 +310,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             true
         }
 
-        findPreference<TwoStatePreference>(KEY_TRUSTED_WIFI_ONLY)!!.apply {
-            isVisible = EnvironmentUtils.isTlsSupported()
-            // Explains why before Android asks for the location permission.
-            val explain = {
-                AppAlertDialogBuilder(context)
-                    .setTitle(R.string.settings_trusted_wifi)
-                    .setMessage(context.getString(R.string.settings_trusted_wifi_summary) + "\n\n" +
-                        context.getString(R.string.settings_trusted_wifi_background_note))
-                    .setPositiveButton(android.R.string.ok, null)
-                    .setOnDismissListener { if (isAdded) requestLocation() }
-                    .show()
-            }
-            setOnPreferenceChangeListener { _, newValue ->
-                if (newValue == true && warnStop(this, true, ShizukuSettings.getKeepWirelessDebugging()) { explain() }) {
-                    return@setOnPreferenceChangeListener false
-                }
-                if (newValue == true) explain()
-                true
-            }
-        }
         findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.apply {
-            summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString()
             setOnPreferenceClickListener {
-                showTrustedNetworks(it)
+                chooseTrustedNetworks()
                 true
             }
         }
@@ -638,7 +616,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             KEY_START_ON_APP, KEY_LIVENESS_PROBE, KEY_LIVENESS_SCREEN_OFF, KEY_LIVENESS_INTERVAL, KEY_LIVENESS_INTERVAL_CUSTOM ->
                 if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
             KEY_START_ON_APP_PACKAGES -> updateStartOnAppSummary()
-            KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING -> TrustedWifi.updateWatch(requireContext())
+            KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING, KEY_TRUSTED_NETWORKS -> TrustedWifi.updateWatch(requireContext())
             UsageInsight.KEY_ACCESS_LOG, UsageInsight.KEY_REVOKE_UNUSED, ShizukuSettings.Keys.KEY_BLOCK_REQUESTS -> UsageInsight.pushOptions()
             ShizukuSettings.Keys.KEY_IDLE_STOP -> ShizukuStateMachine.sendIdleTimeout()
             UsageInsight.KEY_INDICATOR -> {
@@ -674,7 +652,14 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         show(KEY_LIVENESS_SCREEN_OFF, watchdog && ShizukuSettings.getLivenessProbe())
         show(KEY_LIVENESS_INTERVAL, watchdog && ShizukuSettings.getLivenessScreenOff())
         show(KEY_START_ON_APP_PACKAGES, watchdog && ShizukuSettings.getStartOnApp())
-        show(KEY_TRUSTED_NETWORKS, EnvironmentUtils.isTlsSupported() && ShizukuSettings.getTrustedWifiOnly())
+        show(KEY_TRUSTED_NETWORKS, EnvironmentUtils.isTlsSupported() && TrustedWifi.mode() == TrustedWifi.Mode.TRUSTED)
+        findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString() +
+            "\n" + context.getString(R.string.settings_trusted_wifi_background_note)
+        // Escaped, because the preference formats its summary with the chosen entry.
+        findPreference<Preference>(KEY_WIRELESS_MODE)!!.summary = "%s. " + context.getString(
+            if (TrustedWifi.breaksStartOnBoot(context)) R.string.settings_keep_wireless_debugging_boot
+            else R.string.settings_keep_wireless_debugging_summary
+        ).replace("%", "%%")
         val updates = findPreference<TwoStatePreference>(UpdateCheckWorker.KEY_ENABLED)!!.let { it.isEnabled && it.isChecked }
         show(UpdateCheckWorker.KEY_INTERVAL, updates)
         show("update_auto_install", updates)
@@ -710,22 +695,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         return recyclerView
     }
 
-    // Android shows the network name only with location access, in the background only with "all the time".
-    private fun requestLocation() {
-        val context = requireContext()
-        // The server grants both without a prompt where adb may do that. Otherwise Android asks.
-        runCatching {
-            for (permission in arrayOf(ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION)) {
-                ShizukuSystemApis.grantRuntimePermission(context.packageName, permission, UserHandleCompat.myUserId())
-            }
-        }
-        if (context.checkSelfPermission(ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            locationRequest.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION))
-        } else if (context.checkSelfPermission(ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            backgroundLocationRequest.launch(ACCESS_BACKGROUND_LOCATION)
-        }
-    }
-
     // Only apps that asked for access are offered. The running server knows them, otherwise the list of its last run is used.
     private fun showStartOnAppPicker() {
         val context = requireContext()
@@ -753,26 +722,55 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             .show()
     }
 
-    private fun showTrustedNetworks(preference: Preference) {
+    /** Offers the saved networks of the device, the connected one first, and turns the mode on with those chosen. */
+    private fun chooseTrustedNetworks() {
         val context = requireContext()
-        val names = ShizukuSettings.getTrustedNetworks().sorted().toTypedArray()
-        val kept = names.toMutableSet()
-        fun save(networks: Set<String>) {
-            ShizukuSettings.getPreferences().edit().putStringSet(KEY_TRUSTED_NETWORKS, networks).apply()
-            preference.summary = networks.sorted().joinToString()
+        lifecycleScope.launch {
+            val (current, saved, wireless) = withContext(Dispatchers.IO) {
+                Triple(TrustedWifi.currentSsid(), TrustedWifi.savedNetworks(), SettingsHelper.isWirelessOn(context) == true)
+            }
+            if (!isAdded) return@launch
+            if (!ShizukuStateMachine.isRunning()) {
+                val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
+                SnackbarHelper.show(context, requireView(), message)
+                return@launch
+            }
+            val trusted = ShizukuSettings.getTrustedNetworks()
+            val names = (listOfNotNull(current) + (trusted + saved).sorted()).distinct()
+            if (names.isEmpty()) {
+                SnackbarHelper.show(context, requireView(), context.getString(R.string.home_check_no_wifi))
+                return@launch
+            }
+            val chosen = (trusted.ifEmpty { setOfNotNull(current) }).toMutableSet()
+            val labels = names.map { if (it == current) context.getString(R.string.settings_trusted_networks_connected, it) else it }
+            lateinit var dialog: AlertDialog
+            fun updateOk() { dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = chosen.isNotEmpty() }
+            dialog = AppAlertDialogBuilder(context)
+                .setTitle(R.string.settings_trusted_networks)
+                .setMultiChoiceItems(labels.toTypedArray(), BooleanArray(names.size) { names[it] in chosen }) { _, which, checked ->
+                    if (checked) chosen += names[which] else chosen -= names[which]
+                    updateOk()
+                }
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    val apply = {
+                        TrustedWifi.setMode(TrustedWifi.Mode.TRUSTED, chosen.toSet())
+                        findPreference<IntegerSimpleMenuPreference>(KEY_WIRELESS_MODE)!!.value = TrustedWifi.Mode.TRUSTED.ordinal
+                    }
+                    if (current == null || current in chosen || !wireless) apply() else warnStop(apply)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            updateOk()
         }
+    }
+
+    private fun warnStartOnBoot() {
+        val context = requireContext()
+        if (!TrustedWifi.breaksStartOnBoot(context)) return
         AppAlertDialogBuilder(context)
-            .setTitle(R.string.settings_trusted_networks)
-            .setMultiChoiceItems(names, BooleanArray(names.size) { true }) { _, which, checked ->
-                if (checked) kept += names[which] else kept -= names[which]
-            }
-            .setPositiveButton(android.R.string.ok) { _, _ -> save(kept) }
-            .setNegativeButton(android.R.string.cancel, null)
-            .setNeutralButton(R.string.settings_trusted_networks_add) { _, _ ->
-                val ssid = TrustedWifi.currentSsid(context)
-                if (ssid != null) save(kept + ssid)
-                else SnackbarHelper.show(context, requireView(), context.getString(R.string.settings_trusted_networks_unknown))
-            }
+            .setTitle(R.string.settings_start_on_boot)
+            .setMessage(R.string.settings_keep_wireless_debugging_boot)
+            .setPositiveButton(android.R.string.ok, null)
             .show()
     }
 
@@ -786,28 +784,23 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     }
 
     /**
-     * Switching [preference] on can turn wireless debugging off right now. When nothing else keeps adbd
-     * alive, a server started over adb stops with it: warns first and returns true. A yes stops the server
-     * on purpose, so the watchdog does not bring it back against that choice, and then applies the change.
+     * Wireless debugging goes off right now. When nothing else keeps adbd alive, a server started over adb
+     * stops with it: asks first. A yes stops the server on purpose, so the watchdog does not bring it back
+     * against that choice, and then applies the change.
      */
-    private fun warnStop(preference: TwoStatePreference, trustedOnly: Boolean, keepWireless: Boolean, then: () -> Unit = {}): Boolean {
+    private fun warnStop(apply: () -> Unit) {
         val context = requireContext()
-        if (!ShizukuStateMachine.isRunning()) return false
-        val env = AdbEnvironment.read(context)
-        val trusted = !trustedOnly ||
-            TrustedWifi.mayEnable(true, TrustedWifi.currentSsid(context), ShizukuSettings.getTrustedNetworks())
-        if (!env.stopsAdbServer(env.limitedToTrustedWifi(trusted, keepWireless))) return false
+        val env = AdbEnvironment.read(context).copy(wirelessDebugging = true)
+        if (!ShizukuStateMachine.isRunning() || !env.stopsAdbServer(env.copy(wirelessDebugging = false))) return apply()
         AppAlertDialogBuilder(context)
             .setTitle(android.R.string.dialog_alert_title)
             .setMessage(R.string.settings_wireless_off_stops_service)
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 ShizukuStateMachine.stopByUser()
-                preference.isChecked = true
-                then()
+                apply()
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
-        return true
     }
 
     private fun maybeGetRestartIcon(setting: String): Drawable? {

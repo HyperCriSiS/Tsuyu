@@ -1,61 +1,82 @@
 package moe.shizuku.manager.utils
 
 import moe.shizuku.manager.utils.TrustedWifi.Action
+import moe.shizuku.manager.utils.TrustedWifi.Mode
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TrustedWifiTest {
 
     private val trusted = setOf("Home", "Office")
 
+    private fun onNetworkChange(ssid: String?, wirelessOn: Boolean, turnedOffHere: Boolean = false) =
+        TrustedWifi.onNetworkChange(ssid, trusted, wirelessOn, turnedOffHere)
+
     @Test
-    fun ssidLosesItsQuotes() {
+    fun quotesAreRemoved() {
         assertEquals("Home", TrustedWifi.normalizeSsid("\"Home\""))
         assertEquals("486f6d65", TrustedWifi.normalizeSsid("486f6d65"))
     }
 
     @Test
-    fun hiddenOrMissingSsidIsNull() {
-        assertNull(TrustedWifi.normalizeSsid(null))
-        assertNull(TrustedWifi.normalizeSsid(""))
-        assertNull(TrustedWifi.normalizeSsid("\"\""))
-        assertNull(TrustedWifi.normalizeSsid("<unknown ssid>"))
+    fun hiddenNamesAreNull() {
+        for (raw in listOf(null, "", "\"\"", "<unknown ssid>")) assertNull(TrustedWifi.normalizeSsid(raw))
     }
 
     @Test
-    fun settingOffAllowsEveryNetwork() {
-        assertTrue(TrustedWifi.mayEnable(false, null, emptySet()))
-        assertTrue(TrustedWifi.mayEnable(false, "Cafe", trusted))
+    fun theConnectedNetworkIsRead() {
+        val status = """
+            Wifi is enabled
+            Wifi scanning is only available when wifi is enabled
+            ==== Primary ClientModeManager instance ====
+            Wifi is connected to "My "best" Wi-Fi"
+            WifiInfo: SSID: "Other", RSSI: -50
+        """.trimIndent()
+        assertEquals("My \"best\" Wi-Fi", TrustedWifi.parseConnected(status))
+        assertNull(TrustedWifi.parseConnected("Wifi is enabled\nWifi is not connected"))
+        assertNull(TrustedWifi.parseConnected(""))
     }
 
     @Test
-    fun settingOnAllowsOnlyTrustedNetworks() {
-        assertTrue(TrustedWifi.mayEnable(true, "Home", trusted))
-        assertFalse(TrustedWifi.mayEnable(true, "Cafe", trusted))
-        assertFalse(TrustedWifi.mayEnable(true, "home", trusted))
-        assertFalse(TrustedWifi.mayEnable(true, null, trusted))
-        assertFalse(TrustedWifi.mayEnable(true, "Home", emptySet()))
+    fun theSavedNetworksAreReadOnceEach() {
+        val list = """
+            Network Id      SSID                         Security type
+            0            AndroidWifi                      open
+            0            AndroidWifi                      owe^
+            12           Café 2                           wpa2-psk
+            12           Café 2                           wpa3-sae^
+        """.trimIndent()
+        assertEquals(listOf("AndroidWifi", "Café 2"), TrustedWifi.parseSaved(list))
+        assertEquals(emptyList<String>(), TrustedWifi.parseSaved("No networks"))
     }
 
     @Test
-    fun leavingATrustedNetworkTurnsWirelessDebuggingOff() {
-        assertEquals(Action.TURN_OFF, TrustedWifi.onNetworkChange(active = true, trusted = false, wirelessOn = true, turnedOffHere = false))
-        assertEquals(Action.NONE, TrustedWifi.onNetworkChange(active = true, trusted = false, wirelessOn = false, turnedOffHere = true))
+    fun leavingATrustedNetworkTurnsItOff() {
+        assertEquals(Action.TURN_OFF, onNetworkChange("Cafe", wirelessOn = true))
+        assertEquals(Action.TURN_OFF, onNetworkChange("home", wirelessOn = true))
+        assertEquals(Action.NONE, onNetworkChange("Cafe", wirelessOn = false, turnedOffHere = true))
     }
 
     @Test
-    fun returningTurnsItOnOnlyIfItWasTurnedOffHere() {
-        assertEquals(Action.TURN_ON, TrustedWifi.onNetworkChange(active = true, trusted = true, wirelessOn = false, turnedOffHere = true))
-        assertEquals(Action.NONE, TrustedWifi.onNetworkChange(active = true, trusted = true, wirelessOn = false, turnedOffHere = false))
-        assertEquals(Action.NONE, TrustedWifi.onNetworkChange(active = true, trusted = true, wirelessOn = true, turnedOffHere = false))
+    fun returningTurnsOnOnlyWhatWasTurnedOffHere() {
+        assertEquals(Action.TURN_ON, onNetworkChange("Home", wirelessOn = false, turnedOffHere = true))
+        assertEquals(Action.NONE, onNetworkChange("Home", wirelessOn = false))
+        assertEquals(Action.NONE, onNetworkChange("Home", wirelessOn = true))
     }
 
     @Test
-    fun nothingHappensWhileInactive() {
-        assertEquals(Action.NONE, TrustedWifi.onNetworkChange(active = false, trusted = false, wirelessOn = true, turnedOffHere = false))
-        assertEquals(Action.NONE, TrustedWifi.onNetworkChange(active = false, trusted = true, wirelessOn = false, turnedOffHere = true))
+    fun withoutANetworkNothingChanges() {
+        assertEquals(Action.NONE, onNetworkChange(null, wirelessOn = true))
+        assertEquals(Action.NONE, onNetworkChange(null, wirelessOn = false, turnedOffHere = true))
+    }
+
+    @Test
+    fun theSwitchesOfOlderVersionsBecomeOneChoice() {
+        assertEquals(Mode.OFF, Mode.of(keep = false, trustedOnly = false))
+        assertEquals(Mode.OFF, Mode.of(keep = false, trustedOnly = true))
+        assertEquals(Mode.TRUSTED, Mode.of(keep = true, trustedOnly = true))
+        assertEquals(Mode.ALWAYS, Mode.of(keep = true, trustedOnly = false))
+        for (mode in Mode.entries) assertEquals(mode, Mode.of(mode.keep, mode.trustedOnly))
     }
 }
