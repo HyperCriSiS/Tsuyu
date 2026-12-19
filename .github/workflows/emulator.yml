@@ -47,8 +47,8 @@ jobs:
           jobs='[]'
           # image, group, key to remember a pass with
           add() { jobs=$(jq -c --arg image "$1" --arg group "$2" --arg key "$3" '. + [{image: $image, group: $group, key: $key}]' <<< "$jobs"); }
-          groups='lifecycle lifecycle lifecycle'
-          if [ "$EVENT" = never ]; then
+          groups='access idle recovery lifecycle'
+          if [ "$EVENT" = pull_request ]; then
             add "$PULL_REQUEST_IMAGE" quick ''
           elif [ -n "$INPUT" ]; then
             for group in $groups; do add "$INPUT" "$group" ''; done
