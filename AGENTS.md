@@ -37,16 +37,17 @@ A change counts as checked only when:
 
 ## Emulator tests
 
-`.github/workflows/emulator.yml` runs `.github/scripts/emulator_test.py`: update from the last release, pairing,
-start without TCP mode, start on boot, API check, reboot, uninstall, start from a computer, reinstall.
+`.github/workflows/emulator.yml` runs `.github/scripts/emulator_test.py` (its lists `QUICK` and `FULL` name the steps).
 
-- Pull requests run on the image in `PULL_REQUEST_IMAGE`.
-- Every day it looks for a new final image and a new beta of Android and tests the default branch on them. It
-  stays red until they pass, and repeats each pass after about a week.
-- `workflow_dispatch` takes any image name from `sdkmanager --list`.
-- A bug that a user could hit on this path gets a step of its own. `KNOWN_API_FAILURES` lists the API checks that
-  may fail.
-- Not covered: root, watchdog, backup, work profiles, all other settings, real phones.
+- Pull requests: the quick run, about 10 minutes, on the image in `PULL_REQUEST_IMAGE`. Update from the last
+  release, pairing, start without TCP mode, start on boot, API check, reboot, uninstall, reinstall.
+- Every day: looks for a new final image and a new beta of Android and gives the default branch the full run on
+  them, about an hour. It stays red until they pass, and repeats each pass after about a week. The full run adds
+  access control, terminal, automation, settings, recovery of the server, backup, root, work profile and more.
+- `workflow_dispatch`: the full run on any image name from `sdkmanager --list`. Do this before a release.
+- A bug that a user could hit gets a step of its own. `KNOWN_API_FAILURES` lists the API checks that may fail.
+- Not covered: starting with root from the app (the images have no su for apps), automatic backups, removing
+  unused access, updates by the app itself, TVs, how things look, real phones.
 
 ## Release check from scratch
 

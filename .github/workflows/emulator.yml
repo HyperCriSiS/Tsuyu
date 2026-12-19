@@ -1,6 +1,6 @@
 name: Emulator
 
-# Pull requests run on one fixed image. Every day the newest final image and the newest beta are looked up,
+# Pull requests get the quick run on one fixed image, everything else the full run of about an hour. Every day the newest final image and the newest beta are looked up,
 # and each runs against the default branch until it passed. A pass is remembered as a cache entry, which GitHub
 # drops after a week, so every image is also tested again once a week.
 
@@ -109,7 +109,7 @@ jobs:
   test:
     needs: [images, build]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 130
     strategy:
       fail-fast: false
       matrix:
@@ -140,8 +140,10 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
       - name: Test
-        timeout-minutes: 30
-        run: python3 .github/scripts/emulator_test.py apks/old.apk apks/new.apk apks/checker.apk apks/target.apk output
+        timeout-minutes: ${{ github.event_name == 'pull_request' && 30 || 110 }}
+        run: >
+          python3 .github/scripts/emulator_test.py apks/old.apk apks/new.apk apks/checker.apk apks/target.apk output
+          ${{ github.event_name != 'pull_request' && '--full' || '' }}
 
       - name: Collect the log after a timeout
         if: failure()
