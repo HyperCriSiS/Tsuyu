@@ -168,7 +168,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             public void onApkChanged() {
                 managerApkChangedAt = SystemClock.elapsedRealtime();
                 ApplicationInfo now = getManagerApplicationInfo();
-                if (now == null) {
+                // Another UID is a new installation: this server would refuse it and keep trusting the old UID.
+                if (now == null || now.uid != managerAppId) {
                     LOGGER.w("manager app is uninstalled in user 0, exiting...");
                     System.exit(ServerConstants.MANAGER_APP_NOT_FOUND);
                 }
