@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Sentiasa gelap</string>
     <string name="follow_system">Ikut sistem</string>
     <string name="action_about">Perihal</string>
+    <string name="action_changelog">Log perubahan</string>
     <string name="about_dialog_button_close">Tutup</string>
     <string name="about_view_source_code"><![CDATA[Lihat kod sumber di %s]]></string>
     <string name="buy_me_a_coffee">Belanja saya kopi</string>

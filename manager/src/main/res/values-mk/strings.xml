@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Секогаш темна</string>
     <string name="follow_system">Следи го системот</string>
     <string name="action_about">За апликацијата</string>
+    <string name="action_changelog">Промени</string>
     <string name="about_dialog_button_close">Затвори</string>
     <string name="about_view_source_code"><![CDATA[Погледнете го изворниот код на %s]]></string>
     <string name="buy_me_a_coffee">Купете ми кафе</string>

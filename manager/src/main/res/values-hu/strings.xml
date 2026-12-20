@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Mindig sötét</string>
     <string name="follow_system">Rendszerbeállítás követése</string>
     <string name="action_about">Névjegy</string>
+    <string name="action_changelog">Változásnapló</string>
     <string name="about_dialog_button_close">Bezárás</string>
     <string name="about_view_source_code"><![CDATA[Forráskód: %s]]></string>
     <string name="buy_me_a_coffee">Egy kávé a fejlesztőnek</string>

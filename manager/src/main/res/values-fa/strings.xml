@@ -261,6 +261,7 @@
     <string name="dark_theme_on">همیشه تیره</string>
     <string name="follow_system">مطابق سیستم</string>
     <string name="action_about">درباره</string>
+    <string name="action_changelog">تغییرات</string>
     <string name="about_dialog_button_close">بستن</string>
     <string name="about_view_source_code"><![CDATA[مشاهده کد منبع در %s]]></string>
     <string name="buy_me_a_coffee">یک قهوه به من هدیه بدهید</string>

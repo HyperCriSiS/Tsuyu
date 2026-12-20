@@ -261,6 +261,7 @@
     <string name="dark_theme_on">ყოველთვის მუქი</string>
     <string name="follow_system">სისტემის მიხედვით</string>
     <string name="action_about">შესახებ</string>
+    <string name="action_changelog">ცვლილებები</string>
     <string name="about_dialog_button_close">დახურვა</string>
     <string name="about_view_source_code"><![CDATA[წყაროს კოდი: %s]]></string>
     <string name="buy_me_a_coffee">ყავაზე დამპატიჟეთ</string>

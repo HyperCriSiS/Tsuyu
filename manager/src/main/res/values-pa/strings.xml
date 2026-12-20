@@ -261,6 +261,7 @@
     <string name="dark_theme_on">ਹਮੇਸ਼ਾ ਗੂੜ੍ਹਾ</string>
     <string name="follow_system">ਸਿਸਟਮ ਮੁਤਾਬਕ</string>
     <string name="action_about">ਬਾਰੇ</string>
+    <string name="action_changelog">ਤਬਦੀਲੀਆਂ</string>
     <string name="about_dialog_button_close">ਬੰਦ ਕਰੋ</string>
     <string name="about_view_source_code"><![CDATA[%s ਉੱਤੇ ਸੋਰਸ ਕੋਡ ਦੇਖੋ]]></string>
     <string name="buy_me_a_coffee">ਮੈਨੂੰ ਕੌਫ਼ੀ ਪਿਲਾਓ</string>

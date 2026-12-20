@@ -261,6 +261,7 @@
     <string name="dark_theme_on">มืดเสมอ</string>
     <string name="follow_system">ตามระบบ</string>
     <string name="action_about">เกี่ยวกับ</string>
+    <string name="action_changelog">บันทึกการเปลี่ยนแปลง</string>
     <string name="about_dialog_button_close">ปิด</string>
     <string name="about_view_source_code"><![CDATA[ดูซอร์สโค้ดที่ %s]]></string>
     <string name="buy_me_a_coffee">เลี้ยงกาแฟฉัน</string>

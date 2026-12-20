@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Altyd tsjuster</string>
     <string name="follow_system">Systeem folgje</string>
     <string name="action_about">Oer</string>
+    <string name="action_changelog">Wizigingen</string>
     <string name="about_dialog_button_close">Slute</string>
     <string name="about_view_source_code"><![CDATA[Boarnekoade besjen op %s]]></string>
     <string name="buy_me_a_coffee">Keapje in kofje foar my</string>

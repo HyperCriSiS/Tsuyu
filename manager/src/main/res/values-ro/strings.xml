@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Mereu întunecată</string>
     <string name="follow_system">Ca sistemul</string>
     <string name="action_about">Despre</string>
+    <string name="action_changelog">Jurnal de modificări</string>
     <string name="about_dialog_button_close">Închide</string>
     <string name="about_view_source_code"><![CDATA[Vezi codul sursă la %s]]></string>
     <string name="buy_me_a_coffee">Cumpără-mi o cafea</string>

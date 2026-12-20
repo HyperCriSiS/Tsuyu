@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Πάντα σκούρο</string>
     <string name="follow_system">Ίδιο με το σύστημα</string>
     <string name="action_about">Πληροφορίες</string>
+    <string name="action_changelog">Αλλαγές</string>
     <string name="about_dialog_button_close">Κλείσιμο</string>
     <string name="about_view_source_code"><![CDATA[Προβολή πηγαίου κώδικα στο %s]]></string>
     <string name="buy_me_a_coffee">Κεράστε μου έναν καφέ</string>

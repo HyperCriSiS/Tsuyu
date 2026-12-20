@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Vždy tmavý</string>
     <string name="follow_system">Podľa systému</string>
     <string name="action_about">O aplikácii</string>
+    <string name="action_changelog">Zoznam zmien</string>
     <string name="about_dialog_button_close">Zavrieť</string>
     <string name="about_view_source_code"><![CDATA[Zdrojový kód na %s]]></string>
     <string name="buy_me_a_coffee">Kúpiť mi kávu</string>

@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Alltid mörkt</string>
     <string name="follow_system">Följ systemet</string>
     <string name="action_about">Om</string>
+    <string name="action_changelog">Ändringslogg</string>
     <string name="about_dialog_button_close">Stäng</string>
     <string name="about_view_source_code"><![CDATA[Visa källkoden på %s]]></string>
     <string name="buy_me_a_coffee">Bjud mig på en kaffe</string>

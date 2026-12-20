@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Beti iluna</string>
     <string name="follow_system">Sistemaren araberakoa</string>
     <string name="action_about">Honi buruz</string>
+    <string name="action_changelog">Aldaketen erregistroa</string>
     <string name="about_dialog_button_close">Itxi</string>
     <string name="about_view_source_code"><![CDATA[Ikusi iturburu-kodea hemen: %s]]></string>
     <string name="buy_me_a_coffee">Gonbidatu kafe bat</string>

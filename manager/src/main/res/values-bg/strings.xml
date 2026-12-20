@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Винаги тъмна</string>
     <string name="follow_system">Като системата</string>
     <string name="action_about">Относно</string>
+    <string name="action_changelog">Промени</string>
     <string name="about_dialog_button_close">Затваряне</string>
     <string name="about_view_source_code"><![CDATA[Вижте изходния код на %s]]></string>
     <string name="buy_me_a_coffee">Почерпете ме с кафе</string>

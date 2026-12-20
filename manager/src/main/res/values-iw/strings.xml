@@ -261,6 +261,7 @@
     <string name="dark_theme_on">תמיד כהה</string>
     <string name="follow_system">לפי המערכת</string>
     <string name="action_about">מידע</string>
+    <string name="action_changelog">יומן שינויים</string>
     <string name="about_dialog_button_close">סגירה</string>
     <string name="about_view_source_code"><![CDATA[הצגת קוד המקור ב-%s]]></string>
     <string name="buy_me_a_coffee">לקנות לי קפה</string>

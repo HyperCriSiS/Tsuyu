@@ -261,6 +261,7 @@
     <string name="dark_theme_on">始终为深色</string>
     <string name="follow_system">跟随系统</string>
     <string name="action_about">关于</string>
+    <string name="action_changelog">更新日志</string>
     <string name="about_dialog_button_close">关闭</string>
     <string name="about_view_source_code"><![CDATA[在 %s 查看源代码]]></string>
     <string name="buy_me_a_coffee">请我喝杯咖啡</string>

@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Dorcha i gcónaí</string>
     <string name="follow_system">Lean an córas</string>
     <string name="action_about">Maidir leis</string>
+    <string name="action_changelog">Logán athruithe</string>
     <string name="about_dialog_button_close">Dún</string>
     <string name="about_view_source_code"><![CDATA[Féach ar an bhfoinse-chód ag %s]]></string>
     <string name="buy_me_a_coffee">Ceannaigh caife dom</string>

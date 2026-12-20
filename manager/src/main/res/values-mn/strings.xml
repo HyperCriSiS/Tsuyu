@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Үргэлж харанхуй</string>
     <string name="follow_system">Системийг дагах</string>
     <string name="action_about">Тухай</string>
+    <string name="action_changelog">Өөрчлөлтүүд</string>
     <string name="about_dialog_button_close">Хаах</string>
     <string name="about_view_source_code"><![CDATA[Эх кодыг %s дээр үзэх]]></string>
     <string name="buy_me_a_coffee">Надад кофе авч өгөөрэй</string>

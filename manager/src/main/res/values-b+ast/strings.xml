@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Siempre escuru</string>
     <string name="follow_system">Siguir el sistema</string>
     <string name="action_about">Tocante a</string>
+    <string name="action_changelog">Rexistru de cambeos</string>
     <string name="about_dialog_button_close">Zarrar</string>
     <string name="about_view_source_code"><![CDATA[Ver el códigu fonte en %s]]></string>
     <string name="buy_me_a_coffee">Convidame a un café</string>
