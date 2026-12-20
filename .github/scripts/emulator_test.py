@@ -335,6 +335,12 @@ def api(unsupported=len(UNSUPPORTED_WITHOUT_ROOT)):
     done = re.search("DONE.*", log)
     if unexpected or not done:
         raise Failed("\n".join(unexpected) or log)
+    # The checker has unbound from this user service without removing it, so it has to end with the checker.
+    service = f"pidof {CHECKER}:plain"
+    if not shell(service).strip():
+        raise Failed("the user service that the checker left does not run")
+    shell(f"am force-stop {CHECKER}")
+    wait("end of the user service with its client", lambda: shell(f"{service}; echo asked").strip() == "asked", 20)
     return done[0] + (f", known: {'; '.join(failures)}" if failures else "")
 
 

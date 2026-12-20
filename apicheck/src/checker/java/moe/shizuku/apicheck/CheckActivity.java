@@ -4,8 +4,12 @@ import static rikka.shizuku.TsuyuConstants.*;
 
 import android.app.Activity;
 import android.app.AppOpsManager;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
 import android.os.ParcelFileDescriptor;
 import android.os.Process;
 import android.util.Log;
@@ -15,6 +19,7 @@ import android.widget.TextView;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 import moe.shizuku.server.ITsuyuEventListener;
@@ -40,6 +45,17 @@ public class CheckActivity extends Activity {
     private ArrayList<String> ops = new ArrayList<>();
     private int passed;
     private int failed;
+    private final LinkedBlockingQueue<IBinder> bound = new LinkedBlockingQueue<>();
+    private final ServiceConnection connection = new ServiceConnection() {
+        @Override
+        public void onServiceConnected(ComponentName name, IBinder service) {
+            bound.add(service);
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName name) {
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -195,10 +211,66 @@ public class CheckActivity extends Activity {
             } catch (SecurityException e) {
                 check("other user refused", true, e.getMessage());
             }
+
+            // User services: an unbind without removal ends none of them.
+            Shizuku.UserServiceArgs plain = userService("plain", false);
+            Shizuku.UserServiceArgs daemon = userService("daemon", true);
+            try {
+                IBinder first = bind(plain);
+                int firstPid = pid(first);
+                check("user service bound", firstPid > 0, "process " + firstPid);
+                Shizuku.unbindUserService(plain, connection, false);
+                check("user service outlives its unbind", first != null && !ends(first, 2), "after 2 s");
+                IBinder second = bind(plain);
+                check("user service bound again is the same", firstPid > 0 && pid(second) == firstPid, "process " + pid(second));
+                Shizuku.unbindUserService(plain, connection, true);
+                check("removed user service ends", ends(second, 5), "process " + firstPid);
+                IBinder kept = bind(daemon);
+                check("daemon user service bound", pid(kept) > 0, "process " + pid(kept));
+                Shizuku.unbindUserService(daemon, connection, false);
+                check("daemon user service outlives its unbind", kept != null && !ends(kept, 2), "after 2 s");
+            } finally {
+                Shizuku.unbindUserService(daemon, connection, true);
+            }
+            // Left for the test on the emulator: this service has to end with the process of the checker.
+            check("user service left unbound", pid(bind(plain)) > 0, plain);
+            Shizuku.unbindUserService(plain, connection, false);
         } catch (Throwable tr) {
             check("no exception", false, Log.getStackTraceString(tr));
         }
         log("DONE passed=" + passed + " failed=" + failed);
+    }
+
+    private Shizuku.UserServiceArgs userService(String tag, boolean daemon) {
+        return new Shizuku.UserServiceArgs(new ComponentName(this, CheckUserService.class))
+                .tag(tag).processNameSuffix(tag).daemon(daemon);
+    }
+
+    /** The binder of the user service, or null if it does not come. */
+    private IBinder bind(Shizuku.UserServiceArgs args) throws InterruptedException {
+        bound.clear();
+        Shizuku.bindUserService(args, connection);
+        return bound.poll(30, TimeUnit.SECONDS);
+    }
+
+    private static int pid(IBinder service) {
+        if (service == null) return -1;
+        Parcel data = Parcel.obtain();
+        Parcel reply = Parcel.obtain();
+        try {
+            service.transact(CheckUserService.TRANSACTION_PID, data, reply, 0);
+            return reply.readInt();
+        } catch (Exception e) {
+            return -1;
+        } finally {
+            data.recycle();
+            reply.recycle();
+        }
+    }
+
+    private static boolean ends(IBinder service, int seconds) throws InterruptedException {
+        for (int i = 0; i < seconds * 10 && service != null && service.pingBinder(); i++) Thread.sleep(100);
+        return service == null || !service.pingBinder();
     }
 
     private static ParcelFileDescriptor[] files(File apk) throws Exception {
