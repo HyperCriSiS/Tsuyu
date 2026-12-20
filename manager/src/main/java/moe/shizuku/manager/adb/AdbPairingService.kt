@@ -66,7 +66,8 @@ class AdbPairingService : Service() {
 
     private val observer = Observer<Pair<String, Int>> { (host, port) ->
         Log.i(tag, "Pairing service host: $host, port: $port")
-        if (port <= 0) return@Observer
+        // A resolve that was under way when the search ended must not ask for the code again.
+        if (port <= 0 || !started) return@Observer
 
         // Since the service could be killed before user finishing input,
         // we need to put the host and port into Intent
@@ -75,6 +76,7 @@ class AdbPairingService : Service() {
         getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification)
     }
 
+    @Volatile
     private var started = false
 
     // Ends with the service, so a pairing cut short closes its socket and reports nothing.
@@ -165,6 +167,9 @@ class AdbPairingService : Service() {
     }
 
     private fun onInput(code: String, host: String, port: Int): Notification {
+        // The search has done its part. Left running, it would replace the notification of this attempt.
+        stopSearch()
+
         scope.launch {
             val key = try {
                 AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
@@ -201,8 +206,6 @@ class AdbPairingService : Service() {
 
             title = getString(R.string.notification_adb_pairing_succeed_title)
             text = getString(R.string.notification_adb_pairing_succeed_text)
-
-            stopSearch()
 
             // Start right away where the app can do so on its own; otherwise the notification offers it.
             autoStarted = !ShizukuStateMachine.isRunning() &&
