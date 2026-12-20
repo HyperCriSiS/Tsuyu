@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Přeco ćmowa</string>
     <string name="follow_system">Po systemje</string>
     <string name="action_about">Wo nałožku</string>
+    <string name="action_changelog">Změny</string>
     <string name="about_dialog_button_close">Začinić</string>
     <string name="about_view_source_code"><![CDATA[Žórłowy kod na %s pokazać]]></string>
     <string name="buy_me_a_coffee">Kofej kupić</string>

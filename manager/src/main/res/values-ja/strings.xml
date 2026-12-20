@@ -261,6 +261,7 @@
     <string name="dark_theme_on">常にダーク</string>
     <string name="follow_system">システムに合わせる</string>
     <string name="action_about">アプリについて</string>
+    <string name="action_changelog">変更履歴</string>
     <string name="about_dialog_button_close">閉じる</string>
     <string name="about_view_source_code"><![CDATA[ソースコードは %s で確認できます]]></string>
     <string name="buy_me_a_coffee">コーヒーをおごる</string>

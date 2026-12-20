@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Q\'equ\' junelïk</string>
     <string name="follow_system">Tab\'ana\' achi\'el ri sistema</string>
     <string name="action_about">Rij</string>
+    <string name="action_changelog">Changelog</string>
     <string name="about_dialog_button_close">Titz\'apij</string>
     <string name="about_view_source_code"><![CDATA[Tatzu\' ri código fuente pa %s]]></string>
     <string name="buy_me_a_coffee">Tak\'ayij jun kafe chwe</string>

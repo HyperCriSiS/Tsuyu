@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Vedno temna</string>
     <string name="follow_system">Kot sistem</string>
     <string name="action_about">O aplikaciji</string>
+    <string name="action_changelog">Dnevnik sprememb</string>
     <string name="about_dialog_button_close">Zapri</string>
     <string name="about_view_source_code"><![CDATA[Izvorna koda na %s]]></string>
     <string name="buy_me_a_coffee">Kupi mi kavo</string>

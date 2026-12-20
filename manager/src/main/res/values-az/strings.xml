@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Həmişə tünd</string>
     <string name="follow_system">Sistemə uyğun</string>
     <string name="action_about">Haqqında</string>
+    <string name="action_changelog">Dəyişikliklər</string>
     <string name="about_dialog_button_close">Bağla</string>
     <string name="about_view_source_code"><![CDATA[Mənbə koduna %s ünvanında baxın]]></string>
     <string name="buy_me_a_coffee">Mənə kofe alın</string>

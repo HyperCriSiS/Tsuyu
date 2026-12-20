@@ -25,6 +25,7 @@ import com.google.android.material.appbar.AppBarLayout
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
+import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.AdbPairingService
@@ -42,6 +43,7 @@ import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.ApkSigner
 import moe.shizuku.manager.utils.ApkUtils.signingKeyFilename
 import moe.shizuku.manager.utils.AppIconCache
+import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -348,6 +350,10 @@ abstract class HomeActivity : AppBarActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
+            R.id.action_changelog -> {
+                CustomTabsHelper.launchUrlOrCopy(this, "https://github.com/HyperCriSiS/Tsuyu/releases/tag/v${BuildConfig.VERSION_NAME}")
+                true
+            }
             R.id.action_about -> {
                 val binding = AboutDialogBinding.inflate(LayoutInflater.from(this), null, false)
                 binding.sourceCode.movementMethod = LinkMovementMethod.getInstance()

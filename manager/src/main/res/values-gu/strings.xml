@@ -261,6 +261,7 @@
     <string name="dark_theme_on">હંમેશાં ઘેરી</string>
     <string name="follow_system">સિસ્ટમ મુજબ</string>
     <string name="action_about">વિશે</string>
+    <string name="action_changelog">ફેરફારોની યાદી</string>
     <string name="about_dialog_button_close">બંધ કરો</string>
     <string name="about_view_source_code"><![CDATA[%s પર સોર્સ કોડ જુઓ]]></string>
     <string name="buy_me_a_coffee">મને એક કૉફી અપાવો</string>

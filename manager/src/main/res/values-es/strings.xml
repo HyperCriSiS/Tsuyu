@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Siempre oscuro</string>
     <string name="follow_system">Igual que el sistema</string>
     <string name="action_about">Acerca de</string>
+    <string name="action_changelog">Registro de cambios</string>
     <string name="about_dialog_button_close">Cerrar</string>
     <string name="about_view_source_code"><![CDATA[Ver el código fuente en %s]]></string>
     <string name="buy_me_a_coffee">Invítame a un café</string>

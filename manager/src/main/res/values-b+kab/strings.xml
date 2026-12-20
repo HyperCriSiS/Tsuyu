@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Aberkan yal tikkelt</string>
     <string name="follow_system">Ḍfer unagraw</string>
     <string name="action_about">Ɣef</string>
+    <string name="action_changelog">Aɣmis n yibeddilen</string>
     <string name="about_dialog_button_close">Mdel</string>
     <string name="about_view_source_code"><![CDATA[Wali tangalt n uɣbalu deg %s]]></string>
     <string name="buy_me_a_coffee">Aɣ-d-yesɛeddi aqahwa</string>

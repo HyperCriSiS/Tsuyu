@@ -261,6 +261,7 @@
     <string name="dark_theme_on">ఎల్లప్పుడూ డార్క్</string>
     <string name="follow_system">సిస్టమ్‌ను అనుసరించు</string>
     <string name="action_about">గురించి</string>
+    <string name="action_changelog">మార్పుల జాబితా</string>
     <string name="about_dialog_button_close">మూసివేయి</string>
     <string name="about_view_source_code"><![CDATA[%s వద్ద సోర్స్ కోడ్ చూడండి]]></string>
     <string name="buy_me_a_coffee">నాకు ఒక కాఫీ కొనివ్వండి</string>

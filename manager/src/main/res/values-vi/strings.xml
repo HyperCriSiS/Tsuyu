@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Luôn tối</string>
     <string name="follow_system">Theo hệ thống</string>
     <string name="action_about">Giới thiệu</string>
+    <string name="action_changelog">Nhật ký thay đổi</string>
     <string name="about_dialog_button_close">Đóng</string>
     <string name="about_view_source_code"><![CDATA[Xem mã nguồn tại %s]]></string>
     <string name="buy_me_a_coffee">Mời tôi một ly cà phê</string>

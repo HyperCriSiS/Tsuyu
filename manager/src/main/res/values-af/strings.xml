@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Altyd donker</string>
     <string name="follow_system">Volg stelsel</string>
     <string name="action_about">Oor</string>
+    <string name="action_changelog">Veranderingslog</string>
     <string name="about_dialog_button_close">Maak toe</string>
     <string name="about_view_source_code"><![CDATA[Sien bronkode by %s]]></string>
     <string name="buy_me_a_coffee">Koop vir my \'n koffie</string>

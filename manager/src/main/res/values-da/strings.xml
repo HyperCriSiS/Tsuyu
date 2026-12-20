@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Altid mørkt</string>
     <string name="follow_system">Følg system</string>
     <string name="action_about">Om</string>
+    <string name="action_changelog">Ændringslog</string>
     <string name="about_dialog_button_close">Luk</string>
     <string name="about_view_source_code"><![CDATA[Se kildekoden på %s]]></string>
     <string name="buy_me_a_coffee">Køb en kop kaffe til mig</string>

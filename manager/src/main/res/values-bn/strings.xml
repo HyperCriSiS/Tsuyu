@@ -261,6 +261,7 @@
     <string name="dark_theme_on">সবসময় গাঢ়</string>
     <string name="follow_system">সিস্টেম অনুযায়ী</string>
     <string name="action_about">সম্পর্কে</string>
+    <string name="action_changelog">পরিবর্তনের তালিকা</string>
     <string name="about_dialog_button_close">বন্ধ করুন</string>
     <string name="about_view_source_code"><![CDATA[সোর্স কোড দেখুন: %s]]></string>
     <string name="buy_me_a_coffee">আমাকে এক কাপ কফি কিনে দিন</string>

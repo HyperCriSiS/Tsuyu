@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Sempre fosc</string>
     <string name="follow_system">Segueix el sistema</string>
     <string name="action_about">Quant a</string>
+    <string name="action_changelog">Registre de canvis</string>
     <string name="about_dialog_button_close">Tanca</string>
     <string name="about_view_source_code"><![CDATA[Consulta el codi font a %s]]></string>
     <string name="buy_me_a_coffee">Convida\'m a un cafè</string>

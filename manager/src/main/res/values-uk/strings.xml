@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Завжди темна</string>
     <string name="follow_system">Як у системі</string>
     <string name="action_about">Про застосунок</string>
+    <string name="action_changelog">Список змін</string>
     <string name="about_dialog_button_close">Закрити</string>
     <string name="about_view_source_code"><![CDATA[Переглянути вихідний код: %s]]></string>
     <string name="buy_me_a_coffee">Пригостити кавою</string>

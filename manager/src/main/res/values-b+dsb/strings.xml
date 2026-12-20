@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Pśecej śamna</string>
     <string name="follow_system">Systemowy wuběr</string>
     <string name="action_about">Wó aplikaciji</string>
+    <string name="action_changelog">Pśeměny</string>
     <string name="about_dialog_button_close">Zacyniś</string>
     <string name="about_view_source_code"><![CDATA[Žrědłowy kod na %s]]></string>
     <string name="buy_me_a_coffee">Kafej kupiś</string>

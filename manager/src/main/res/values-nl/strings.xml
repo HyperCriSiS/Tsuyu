@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Altijd donker</string>
     <string name="follow_system">Systeem volgen</string>
     <string name="action_about">Over</string>
+    <string name="action_changelog">Wijzigingen</string>
     <string name="about_dialog_button_close">Sluiten</string>
     <string name="about_view_source_code"><![CDATA[Bekijk de broncode op %s]]></string>
     <string name="buy_me_a_coffee">Trakteer me op een kop koffie</string>

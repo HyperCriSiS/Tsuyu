@@ -261,6 +261,7 @@
     <string name="dark_theme_on">ہمیشہ ڈارک</string>
     <string name="follow_system">سسٹم کے مطابق</string>
     <string name="action_about">تعارف</string>
+    <string name="action_changelog">تبدیلیاں</string>
     <string name="about_dialog_button_close">بند کریں</string>
     <string name="about_view_source_code"><![CDATA[سورس کوڈ %s پر دیکھیں]]></string>
     <string name="buy_me_a_coffee">مجھے ایک کافی پلائیں</string>

@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Aina tumma</string>
     <string name="follow_system">Seuraa järjestelmää</string>
     <string name="action_about">Tietoja</string>
+    <string name="action_changelog">Muutosloki</string>
     <string name="about_dialog_button_close">Sulje</string>
     <string name="about_view_source_code"><![CDATA[Katso lähdekoodi osoitteessa %s]]></string>
     <string name="buy_me_a_coffee">Tarjoa minulle kahvi</string>

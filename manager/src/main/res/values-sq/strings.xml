@@ -261,6 +261,7 @@
     <string name="dark_theme_on">Gjithmonë e errët</string>
     <string name="follow_system">Si sistemi</string>
     <string name="action_about">Rreth aplikacionit</string>
+    <string name="action_changelog">Ndryshimet</string>
     <string name="about_dialog_button_close">Mbyll</string>
     <string name="about_view_source_code"><![CDATA[Shiko kodin burimor te %s]]></string>
     <string name="buy_me_a_coffee">Më blej një kafe</string>
