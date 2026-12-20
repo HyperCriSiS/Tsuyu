@@ -1,0 +1,3 @@
+- Changelog in the menu opens the release notes of the installed version.
+- User services of an app end together with that app.
+- Pairing stops searching as soon as you enter the code.

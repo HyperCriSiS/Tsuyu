@@ -1,0 +1,3 @@
+- „Änderungen“ im Menü öffnet die Versionshinweise der installierten Version.
+- Dienste einer App enden zusammen mit der App.
+- Das Pairing sucht nicht weiter, sobald der Code eingegeben ist.
