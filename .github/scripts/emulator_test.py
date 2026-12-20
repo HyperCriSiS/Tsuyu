@@ -171,6 +171,8 @@ def new_server(old, what, timeout=90):
 def booted():
     adb("wait-for-device", timeout=300, check=True)
     wait("boot", lambda: shell("getprop sys.boot_completed", timeout=10).strip() == "1", 300, 3)
+    # Apps without direct boot support cannot start before this.
+    wait("unlock", lambda: "RUNNING_UNLOCKED" in shell("am get-started-user-state 0", timeout=10), 120, 2)
     shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
 
 
