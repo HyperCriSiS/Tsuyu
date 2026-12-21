@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Frissítések automatikus telepítése</string>
     <string name="settings_update_auto_install_summary">Rákérdezés nélkül telepít, ahol az Android engedi (Android 12-től). Egyébként értesítés jelenik meg.</string>
+    <string name="settings_whats_new">Újdonságok megjelenítése frissítések után</string>
+    <string name="whats_new_title">A(z) %s újdonságai</string>
+    <string name="whats_new_full_notes">Teljes kiadási megjegyzések</string>
     <string name="notification_channel_updates">Frissítések</string>
     <string name="notification_update_title">Elérhető a Tsuyu %1$s</string>
     <string name="notification_update_text">Koppintson a telepítéshez</string>

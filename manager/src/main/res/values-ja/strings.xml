@@ -453,6 +453,9 @@
     </plurals>
     <string name="settings_update_auto_install">アップデートを自動的にインストール</string>
     <string name="settings_update_auto_install_summary">Android が許可する場合 (Android 12 以降)、確認なしでインストールします。それ以外の場合は通知が表示されます。</string>
+    <string name="settings_whats_new">アップデート後に新機能を表示</string>
+    <string name="whats_new_title">%s の新機能</string>
+    <string name="whats_new_full_notes">リリースノート全文</string>
     <string name="notification_channel_updates">アップデート</string>
     <string name="notification_update_title">Tsuyu %1$s を利用できます</string>
     <string name="notification_update_text">タップしてインストール</string>

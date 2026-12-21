@@ -455,6 +455,9 @@
     </plurals>
     <string name="settings_update_auto_install">Instalar actualizaciones automáticamente</string>
     <string name="settings_update_auto_install_summary">Instala sin preguntar donde Android lo permite (Android 12 y posterior). Si no, aparece una notificación.</string>
+    <string name="settings_whats_new">Mostrar las novedades tras las actualizaciones</string>
+    <string name="whats_new_title">Novedades de %s</string>
+    <string name="whats_new_full_notes">Notas de la versión completas</string>
     <string name="notification_channel_updates">Actualizaciones</string>
     <string name="notification_update_title">Tsuyu %1$s está disponible</string>
     <string name="notification_update_text">Toca para instalar</string>

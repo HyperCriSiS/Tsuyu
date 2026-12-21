@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Instalo përditësimet automatikisht</string>
     <string name="settings_update_auto_install_summary">Instalo pa pyetur aty ku e lejon Android (Android 12 e më i ri). Përndryshe shfaqet një njoftim.</string>
+    <string name="settings_whats_new">Shfaq të rejat pas përditësimeve</string>
+    <string name="whats_new_title">Çfarë ka të re në %s</string>
+    <string name="whats_new_full_notes">Shënimet e plota të versionit</string>
     <string name="notification_channel_updates">Përditësimet</string>
     <string name="notification_update_title">Tsuyu %1$s është e disponueshme</string>
     <string name="notification_update_text">Trokitni për ta instaluar</string>

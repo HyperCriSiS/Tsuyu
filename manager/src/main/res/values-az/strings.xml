@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Yeniləmələri avtomatik quraşdır</string>
     <string name="settings_update_auto_install_summary">Android icazə verən yerdə soruşmadan quraşdırır (Android 12 və daha yeni). Əks halda bildiriş görünür.</string>
+    <string name="settings_whats_new">Yeniləmələrdən sonra yenilikləri göstər</string>
+    <string name="whats_new_title">%s versiyasında yeniliklər</string>
+    <string name="whats_new_full_notes">Tam buraxılış qeydləri</string>
     <string name="notification_channel_updates">Yeniləmələr</string>
     <string name="notification_update_title">Tsuyu %1$s mövcuddur</string>
     <string name="notification_update_text">Quraşdırmaq üçün toxunun</string>

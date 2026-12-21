@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Sbedd ileqqmen s wudem awurman</string>
     <string name="settings_update_auto_install_summary">Sbedd war ma yettusuter anda i t-yettaǧǧa Android (Android 12 d wayen i d-yeṭṭfen). Mačči ihi, ad d-yeffeɣ yilɣa.</string>
+    <string name="settings_whats_new">Sken-d ayen yellan d amaynut seld ileqqmen</string>
+    <string name="whats_new_title">D acu i yellan d amaynut deg %s</string>
+    <string name="whats_new_full_notes">Tizmilin n lqem tummidin</string>
     <string name="notification_channel_updates">Ileqqmen</string>
     <string name="notification_update_title">Tsuyu %1$s yella</string>
     <string name="notification_update_text">Sit akken ad tsebdeḍ</string>

@@ -457,6 +457,9 @@
     </plurals>
     <string name="settings_update_auto_install">Suiteáil nuashonruithe go huathoibríoch</string>
     <string name="settings_update_auto_install_summary">Suiteáil gan fiafraí nuair a cheadaíonn Android é (Android 12 agus níos nuaí). Seachas sin, taispeántar fógra.</string>
+    <string name="settings_whats_new">Taispeáin a bhfuil nua tar éis nuashonruithe</string>
+    <string name="whats_new_title">Cad atá nua in %s</string>
+    <string name="whats_new_full_notes">Nótaí eisiúna iomlána</string>
     <string name="notification_channel_updates">Nuashonruithe</string>
     <string name="notification_update_title">Tá Tsuyu %1$s ar fáil</string>
     <string name="notification_update_text">Tapáil chun suiteáil</string>

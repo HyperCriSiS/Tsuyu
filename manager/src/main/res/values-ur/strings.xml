@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">اپ ڈیٹس خود بخود انسٹال کریں</string>
     <string name="settings_update_auto_install_summary">جہاں Android اجازت دے (Android 12 اور نئے ورژن) وہاں بغیر پوچھے انسٹال ہوتی ہیں۔ ورنہ ایک اطلاع آتی ہے۔</string>
+    <string name="settings_whats_new">اپ ڈیٹس کے بعد نیا کیا ہے دکھائیں</string>
+    <string name="whats_new_title">%s میں نیا کیا ہے</string>
+    <string name="whats_new_full_notes">مکمل ریلیز نوٹس</string>
     <string name="notification_channel_updates">اپ ڈیٹس</string>
     <string name="notification_update_title">Tsuyu %1$s دستیاب ہے</string>
     <string name="notification_update_text">انسٹال کرنے کے لیے ٹیپ کریں</string>

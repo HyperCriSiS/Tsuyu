@@ -453,6 +453,9 @@
     </plurals>
     <string name="settings_update_auto_install">Instal pembaruan otomatis</string>
     <string name="settings_update_auto_install_summary">Instal tanpa bertanya jika Android mengizinkan (Android 12 dan yang lebih baru). Jika tidak, notifikasi akan muncul.</string>
+    <string name="settings_whats_new">Tampilkan yang baru setelah pembaruan</string>
+    <string name="whats_new_title">Yang baru di %s</string>
+    <string name="whats_new_full_notes">Catatan rilis lengkap</string>
     <string name="notification_channel_updates">Pembaruan</string>
     <string name="notification_update_title">Tsuyu %1$s tersedia</string>
     <string name="notification_update_text">Ketuk untuk menginstal</string>

@@ -251,6 +251,11 @@
             android:summary="@string/settings_update_auto_install_summary"
             android:title="@string/settings_update_auto_install" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="whats_new"
+            android:title="@string/settings_whats_new" />
+
         <Preference
             android:key="help"
             android:title="@string/settings_help" />

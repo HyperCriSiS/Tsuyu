@@ -63,6 +63,7 @@ public class ShizukuSettings {
         public static final String KEY_USE_SYSTEM_COLOR = "use_system_color";
         public static final String KEY_GOLD_STYLE = "gold_style";
         public static final String KEY_UPDATE_MODE = "update_mode";
+        public static final String KEY_WHATS_NEW = "whats_new";
         public static final String KEY_HELP = "help";
         public static final String KEY_REPORT_BUG = "report_bug";
         public static final String KEY_LEGACY_PAIRING = "legacy_pairing";
@@ -444,5 +445,9 @@ public class ShizukuSettings {
 
     public static int getUpdateMode() {
         return getPreferences().getInt(Keys.KEY_UPDATE_MODE, UpdateMode.STABLE);
+    }
+
+    public static boolean getWhatsNew() {
+        return getPreferences().getBoolean(Keys.KEY_WHATS_NEW, true);
     }
 }

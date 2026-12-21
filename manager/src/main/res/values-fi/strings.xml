@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Asenna päivitykset automaattisesti</string>
     <string name="settings_update_auto_install_summary">Asenna kysymättä, kun Android sallii sen (Android 12 ja uudemmat). Muuten näytetään ilmoitus.</string>
+    <string name="settings_whats_new">Näytä uudet ominaisuudet päivitysten jälkeen</string>
+    <string name="whats_new_title">Uutta versiossa %s</string>
+    <string name="whats_new_full_notes">Täydet julkaisutiedot</string>
     <string name="notification_channel_updates">Päivitykset</string>
     <string name="notification_update_title">Tsuyu %1$s on saatavilla</string>
     <string name="notification_update_text">Napauta asentaaksesi</string>

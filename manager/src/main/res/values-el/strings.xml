@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Αυτόματη εγκατάσταση ενημερώσεων</string>
     <string name="settings_update_auto_install_summary">Εγκατάσταση χωρίς ερώτηση όπου το επιτρέπει το Android (Android 12 και νεότερο). Διαφορετικά εμφανίζεται ειδοποίηση.</string>
+    <string name="settings_whats_new">Εμφάνιση των νέων μετά από ενημερώσεις</string>
+    <string name="whats_new_title">Τι νέο υπάρχει στο %s</string>
+    <string name="whats_new_full_notes">Πλήρεις σημειώσεις έκδοσης</string>
     <string name="notification_channel_updates">Ενημερώσεις</string>
     <string name="notification_update_title">Το Tsuyu %1$s είναι διαθέσιμο</string>
     <string name="notification_update_text">Πατήστε για εγκατάσταση</string>

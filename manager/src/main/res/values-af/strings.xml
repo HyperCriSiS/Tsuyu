@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Installeer opdaterings outomaties</string>
     <string name="settings_update_auto_install_summary">Installeer sonder om te vra waar Android dit toelaat (Android 12 en nuwer). Andersins verskyn \'n kennisgewing.</string>
+    <string name="settings_whats_new">Wys wat nuut is ná opdaterings</string>
+    <string name="whats_new_title">Wat is nuut in %s</string>
+    <string name="whats_new_full_notes">Volledige vrystellingsnotas</string>
     <string name="notification_channel_updates">Opdaterings</string>
     <string name="notification_update_title">Tsuyu %1$s is beskikbaar</string>
     <string name="notification_update_text">Tik om te installeer</string>

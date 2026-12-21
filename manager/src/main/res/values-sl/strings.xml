@@ -456,6 +456,9 @@
     </plurals>
     <string name="settings_update_auto_install">Samodejno namesti posodobitve</string>
     <string name="settings_update_auto_install_summary">Namesti brez vprašanja, kjer Android to dovoljuje (Android 12 in novejši). Sicer se prikaže obvestilo.</string>
+    <string name="settings_whats_new">Pokaži novosti po posodobitvah</string>
+    <string name="whats_new_title">Novosti v %s</string>
+    <string name="whats_new_full_notes">Celotne opombe ob izdaji</string>
     <string name="notification_channel_updates">Posodobitve</string>
     <string name="notification_update_title">Na voljo je Tsuyu %1$s</string>
     <string name="notification_update_text">Tapnite za namestitev</string>

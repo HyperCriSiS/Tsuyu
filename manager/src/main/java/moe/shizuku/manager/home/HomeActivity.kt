@@ -19,6 +19,7 @@ import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.AppBarLayout
@@ -121,6 +122,32 @@ abstract class HomeActivity : AppBarActivity() {
                 supportFragmentManager.executePendingTransactions()
                 (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.turnOnStartOnBoot()
             })
+    }
+
+    // Once after an update. The notes load in the background, so a slow or missing network never holds up the
+    // start: it only costs one of the attempts, and the next start of this screen tries again.
+    private fun showWhatsNew() {
+        val prefs = ShizukuSettings.getLocalPreferences()
+        val version = BuildConfig.VERSION_CODE
+        val attempts = WhatsNew.attempts(version, prefs.getInt(WhatsNew.KEY_ATTEMPTS_VERSION, WhatsNew.NEVER), prefs.getInt(WhatsNew.KEY_ATTEMPTS, 0))
+        val action = WhatsNew.action(prefs.getInt(WhatsNew.KEY_SEEN, WhatsNew.NEVER), version,
+            ShizukuSettings.getWhatsNew(), UpdateHelper.isCheckForUpdatesEnabled(), attempts)
+        if (action == WhatsNew.Action.MARK_SEEN) prefs.edit().putInt(WhatsNew.KEY_SEEN, version).apply()
+        if (action != WhatsNew.Action.FETCH) return
+        prefs.edit().putInt(WhatsNew.KEY_ATTEMPTS_VERSION, version).putInt(WhatsNew.KEY_ATTEMPTS, attempts + 1).apply()
+        lifecycleScope.launch {
+            val notes = UpdateHelper.fetchReleaseNotes() ?: return@launch
+            if (isFinishing || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@launch
+            prefs.edit().putInt(WhatsNew.KEY_SEEN, version).apply()
+            AppAlertDialogBuilder(this@HomeActivity)
+                .setTitle(getString(R.string.whats_new_title, WhatsNew.displayVersion(BuildConfig.VERSION_NAME)))
+                .setMessage(WhatsNew.toHtml(notes).toHtml())
+                .setPositiveButton(R.string.about_dialog_button_close, null)
+                .setNeutralButton(R.string.whats_new_full_notes) { _, _ ->
+                    CustomTabsHelper.launchUrlOrCopy(this@HomeActivity, "https://github.com/HyperCriSiS/Tsuyu/releases/tag/v${BuildConfig.VERSION_NAME}")
+                }
+                .show()
+        }
     }
 
     private val appsModel: AppsViewModel by viewModels()
@@ -258,6 +285,7 @@ abstract class HomeActivity : AppBarActivity() {
         ShizukuStateMachine.addListener(stateListener)
 
         if (fresh) handleIntent(intent)
+        if (savedInstanceState == null) showWhatsNew()
     }
 
     private fun showTab(id: Int) {

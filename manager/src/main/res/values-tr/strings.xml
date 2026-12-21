@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Güncellemeleri otomatik yükle</string>
     <string name="settings_update_auto_install_summary">Android\'in izin verdiği yerlerde (Android 12 ve üzeri) sormadan yükler. Aksi halde bir bildirim görünür.</string>
+    <string name="settings_whats_new">Güncellemelerden sonra yenilikleri göster</string>
+    <string name="whats_new_title">%s sürümündeki yenilikler</string>
+    <string name="whats_new_full_notes">Tüm sürüm notları</string>
     <string name="notification_channel_updates">Güncellemeler</string>
     <string name="notification_update_title">Tsuyu %1$s kullanılabilir</string>
     <string name="notification_update_text">Yüklemek için dokunun</string>

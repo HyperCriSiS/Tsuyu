@@ -65,6 +65,7 @@ object Backup {
         "tcp_mode", "keep_wireless_debugging", "trusted_wifi_only", "auto_disable_usb_debugging",
         "confirm_grants", "block_requests", "usage_indicator", "access_log", "black_night_theme", "use_system_color", "apps_while_stopped",
         "apps_search", "update_background", "update_auto_install", "activity_log", "announce_state", "legacy_pairing",
+        "whats_new",
     )
     private val INTS = setOf(
         "boot_mode", "idle_stop", "revoke_unused", "night_mode", "update_mode", "update_interval", "update_interval_custom",
