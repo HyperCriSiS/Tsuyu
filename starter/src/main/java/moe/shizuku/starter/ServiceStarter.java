@@ -44,27 +44,30 @@ public class ServiceStarter {
     }
 
     /**
-     * Environment variable that carries the record token of a user service process.
+     * Environment variable that carries the record id of a user service process.
      * Unlike the command line, the environment survives the rename to the nice name,
-     * so the server can find the process of a record.
+     * so the server can find the process of a record. The id is no secret: every process
+     * of the same uid can read the environment and the command line of another.
      */
     public static final String TOKEN_ENV = "SHIZUKU_USER_SERVICE_TOKEN";
 
-    private static final String USER_SERVICE_CMD_FORMAT = "(CLASSPATH='%s' " + TOKEN_ENV + "='%s' %s%s /system/bin " +
+    // The token is what attaches a service to its record, so it goes to the standard input of the
+    // process, written by a shell builtin that shows on no command line.
+    private static final String USER_SERVICE_CMD_FORMAT = "echo '%s' | CLASSPATH='%s' " + TOKEN_ENV + "='%s' %s%s /system/bin " +
             "--nice-name='%s' moe.shizuku.starter.ServiceStarter " +
-            "--manager='%s' --token='%s' --package='%s' --class='%s' --uid=%d%s)&";
+            "--manager='%s' --package='%s' --class='%s' --uid=%d%s &";
 
     // DeathRecipient will automatically be unlinked when all references to the
     // binder is dropped, so we hold the reference here.
     @SuppressWarnings("FieldCanBeLocal")
     private static IBinder shizukuBinder;
 
-    public static String commandForUserService(String appProcess, String managerApkPath, String managerPackageName, String token, String packageName, String classname, String processNameSuffix, int callingUid, boolean debug) {
+    public static String commandForUserService(String appProcess, String managerApkPath, String managerPackageName, String id, String token, String packageName, String classname, String processNameSuffix, int callingUid, boolean debug) {
         String processName = String.format("%s:%s", packageName, processNameSuffix);
         return String.format(Locale.ENGLISH, USER_SERVICE_CMD_FORMAT,
-                managerApkPath, token, appProcess, debug ? (" " + DEBUG_ARGS) : "",
+                token, managerApkPath, id, appProcess, debug ? (" " + DEBUG_ARGS) : "",
                 processName,
-                managerPackageName, token, packageName, classname, callingUid, debug ? (" " + "--debug-name=" + processName) : "");
+                managerPackageName, packageName, classname, callingUid, debug ? (" " + "--debug-name=" + processName) : "");
     }
 
     private static String managerPackageName = BuildConfig.MANAGER_APPLICATION_ID;

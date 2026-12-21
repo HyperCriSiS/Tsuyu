@@ -20,6 +20,7 @@ import android.text.InputType
 import android.text.TextUtils
 import androidx.core.text.BidiFormatter
 import android.text.method.LinkMovementMethod
+import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -56,6 +57,14 @@ internal fun customGrantMinutes(text: String): Int? = text.trim().toIntOrNull()?
 private const val MAX_LABEL_LENGTH = 64
 private const val BIDI_CONTROLS = "\u061C\u200E\u200F\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2068\u2069"
 private val WHITESPACE = Regex("[\\s\\p{Z}]+")
+
+private const val TAP_GUARD_MS = 500L
+
+/**
+ * Whether a tap on an answer counts. Not right after the dialog came up, at [shownAt]: an app can
+ * raise the request under a tap that was meant for the app itself.
+ */
+internal fun tapCounts(shownAt: Long?, now: Long) = shownAt != null && now - shownAt >= TAP_GUARD_MS
 
 /** Makes an app label safe to show: it comes from the requesting app and may try to spoof the dialog. */
 internal fun sanitizeLabel(label: CharSequence): String {
@@ -289,19 +298,21 @@ class RequestPermissionActivity : AppActivity() {
             }
             dialog.dismiss()
         }
+        var shownAt: Long? = null
+        fun View.onTap(action: () -> Unit) = setOnClickListener { if (tapCounts(shownAt, SystemClock.uptimeMillis())) action() }
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
-            button1.setOnClickListener {
+            button1.onTap {
                 confirmWithScreenLock(label) {
                     answer(ActivityLog.Event.REQUEST_ALLOWED, label, allowed = true, onetime = false, configOnly = configOnly)
                 }
             }
             // The log names the kind of a limited grant with the text of its button.
-            buttonFiveMinutes.setOnClickListener {
+            buttonFiveMinutes.onTap {
                 confirmWithScreenLock(label) {
                     answer(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonFiveMinutes.text})", allowed = true, onetime = true, expiresIn = 5 * MINUTE_MS)
                 }
             }
-            buttonCustom.setOnClickListener {
+            buttonCustom.onTap {
                 askMinutes { minutes ->
                     val time = MeasureFormat.getInstance(resources.configuration.locales[0], MeasureFormat.FormatWidth.SHORT)
                         .format(Measure(minutes, MeasureUnit.MINUTE))
@@ -310,21 +321,21 @@ class RequestPermissionActivity : AppActivity() {
                     }
                 }
             }
-            buttonOneHour.setOnClickListener {
+            buttonOneHour.onTap {
                 confirmWithScreenLock(label) {
                     answer(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneHour.text})", allowed = true, onetime = true, expiresIn = ONE_HOUR_MS)
                 }
             }
-            buttonOneTime.setOnClickListener {
+            buttonOneTime.onTap {
                 confirmWithScreenLock(label) {
                     answer(ActivityLog.Event.REQUEST_ALLOWED, "$label (${buttonOneTime.text})", allowed = true, onetime = true)
                 }
             }
-            button3.setOnClickListener {
+            button3.onTap {
                 answer(ActivityLog.Event.REQUEST_DENIED, label, allowed = false, onetime = true)
             }
             // Not one-time: the server stores the denial and answers later requests without a dialog.
-            buttonDenyAlways.setOnClickListener {
+            buttonDenyAlways.onTap {
                 answer(ActivityLog.Event.REQUEST_DENIED, "$label (${buttonDenyAlways.text})", allowed = false, onetime = false)
             }
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
@@ -338,6 +349,7 @@ class RequestPermissionActivity : AppActivity() {
                 .setOnDismissListener { finish() }
                 .create()
         dialog.setCanceledOnTouchOutside(false)
+        dialog.setOnShowListener { shownAt = SystemClock.uptimeMillis() }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             dialog.window?.setHideOverlayWindows(true)
         }

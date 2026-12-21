@@ -56,7 +56,7 @@ public class ShizukuUserServiceManager extends UserServiceManager {
         }
         removeUrgently(() -> {
             for (UserServiceRecord record : records) {
-                LOGGER.i("Remove user service %s for uid %d", record.token, uid);
+                LOGGER.i("Remove user service %s for uid %d", record.id, uid);
                 record.removeSelf();
             }
         });
@@ -90,7 +90,7 @@ public class ShizukuUserServiceManager extends UserServiceManager {
                 appProcess,
                 ShizukuService.getManagerApplicationInfo().sourceDir,
                 ShizukuService.MANAGER_APPLICATION_ID,
-                token, packageName, classname, processNameSuffix, callingUid, debug);
+                record.id, token, packageName, classname, processNameSuffix, callingUid, debug);
     }
 
     @Override
@@ -113,10 +113,10 @@ public class ShizukuUserServiceManager extends UserServiceManager {
                 }
 
                 if (newSourceDir == null) {
-                    LOGGER.v("remove record %s because package %s has been removed", record.token, packageName);
+                    LOGGER.v("remove record %s because package %s has been removed", record.id, packageName);
                     removeUrgently(record::removeSelf);
                 } else {
-                    LOGGER.v("update apk listener for record %s since package %s is upgrading", record.token, packageName);
+                    LOGGER.v("update apk listener for record %s since package %s is upgrading", record.id, packageName);
                     ApkChangedObservers.stop(this);
                     ApkChangedObservers.start(newSourceDir, this);
                 }
@@ -133,9 +133,9 @@ public class ShizukuUserServiceManager extends UserServiceManager {
         recordUids.remove(record);
         // The record has asked the service to destroy itself. A service that ignores this, hangs
         // or has not attached yet would keep running with the server's rights, so kill what is left.
-        String token = record.token;
+        String id = record.id;
         HandlerUtil.getMainHandler().postDelayed(
-                () -> UserServiceProcesses.kill(ShizukuService.MANAGER_APPLICATION_ID, token),
+                () -> UserServiceProcesses.kill(ShizukuService.MANAGER_APPLICATION_ID, id),
                 urgent.get() != null ? URGENT_KILL_DELAY_MILLIS : KILL_DELAY_MILLIS);
         ApkChangedListener listener = apkChangedListeners.get(record);
         if (listener != null) {

@@ -42,7 +42,9 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Stream;
 
 import kotlin.collections.ArraysKt;
@@ -1115,12 +1117,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     }
 
     void sendBinderToClient() {
+        Map<Integer, Set<String>> running = RunningPackages.get();
         for (int userId : UsersCompat.getUserIds()) {
-            sendBinderToClient(this, userId);
+            sendBinderToClient(this, userId, running);
         }
     }
 
-    private static void sendBinderToClient(Binder binder, int userId) {
+    /** Only to the apps that run: the call would start the others. They get the binder from BinderSender when they start. */
+    private static void sendBinderToClient(Binder binder, int userId, Map<Integer, Set<String>> running) {
         try {
             Stream<PackageInfo> packages =
                 InstalledPackagesCompat.getInstalledPackagesNoThrow(
@@ -1128,7 +1132,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 )
                 .stream()
                 .filter(pi -> pi != null && pi.requestedPermissions != null)
-                .filter(pi -> ArraysKt.contains(pi.requestedPermissions, PERMISSION));
+                .filter(pi -> ArraysKt.contains(pi.requestedPermissions, PERMISSION))
+                .filter(pi -> RunningPackages.contains(running, pi.packageName, userId));
 
             LOGGER.i("sending binders");
             packages
