@@ -48,6 +48,9 @@ public class HiddenApiTableTest {
             // InstalledPackagesCompat
             {"android.content.pm.PackageManager", "getInstalledPackagesAsUser", "int,int"},
             {"android.content.pm.IPackageManager", "getInstalledPackages", "long,int", "int,int"},
+            // RunningPackages
+            {"android.app.IActivityManager$Stub", "asInterface", "IBinder"},
+            {"android.app.IActivityManager", "getRunningAppProcesses", ""},
             {"android.app.ActivityThread", "currentActivityThread", ""},
             {"android.app.ActivityThread", "systemMain", ""},
             {"android.app.ActivityThread", "getSystemContext", ""},
@@ -68,6 +71,7 @@ public class HiddenApiTableTest {
             "android.app.AppOpsManager.strDebugOpToOp",
             "android.app.AppOpsManager.strOpToOp",
             "android.app.IActivityManager.clearApplicationUserData",
+            "android.app.IActivityManager.getRunningAppProcesses",
             "android.content.pm.IPackageInstaller.createSession",
             "android.content.pm.IPackageInstaller.uninstall",
             "android.content.pm.IPackageManager.deleteApplicationCacheFilesAsUser",

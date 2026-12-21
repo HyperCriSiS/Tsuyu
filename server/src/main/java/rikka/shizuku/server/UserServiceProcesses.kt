@@ -20,7 +20,7 @@ object UserServiceProcesses {
      * that the starter of [managerPackage] launched. Such a process has the manager APK as its
      * CLASSPATH and either still shows the starter command line or, once app_process has
      * replaced that with the nice name, the single argument "package:suffix".
-     * The caller also requires a record token, see [hasToken].
+     * The caller also requires a record id, see [hasToken].
      */
     @JvmStatic
     fun isUserService(cmdline: String, environ: String, managerPackage: String): Boolean {
@@ -31,7 +31,7 @@ object UserServiceProcesses {
         return STARTER_CLASS in args || (args.size == 1 && ':' in args[0])
     }
 
-    /** Whether the environment carries the given record token, or any record token when [token] is null. */
+    /** Whether the environment carries the given record id, or any record id when [token] is null. */
     @JvmStatic
     fun hasToken(environ: String, token: String?): Boolean {
         val prefix = "${ServiceStarter.TOKEN_ENV}="
