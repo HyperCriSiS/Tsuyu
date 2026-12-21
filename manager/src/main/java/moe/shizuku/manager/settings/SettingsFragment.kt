@@ -607,8 +607,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     }
 
     private fun updateBackgroundState() {
-        findPreference<Preference>(UpdateCheckWorker.KEY_ENABLED)!!.isEnabled =
-            ShizukuSettings.getUpdateMode() != ShizukuSettings.UpdateMode.OFF
+        val online = ShizukuSettings.getUpdateMode() != ShizukuSettings.UpdateMode.OFF
+        findPreference<Preference>(UpdateCheckWorker.KEY_ENABLED)!!.isEnabled = online
+        // The notes come from GitHub, like the update check.
+        findPreference<Preference>(ShizukuSettings.Keys.KEY_WHATS_NEW)!!.isEnabled = online
     }
 
     override fun onResume() {

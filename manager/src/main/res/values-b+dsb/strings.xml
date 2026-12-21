@@ -456,6 +456,9 @@
     </plurals>
     <string name="settings_update_auto_install">Aktualizacije awtomatiski instalěrowaś</string>
     <string name="settings_update_auto_install_summary">Bźez pšašanja instalěrowaś, źož Android to dowólujo (Android 12 a nowšy). Howac se powěźeńka pokažo.</string>
+    <string name="settings_whats_new">Nowosći pó aktualizacijach pokazaś</string>
+    <string name="whats_new_title">Nowosći w %s</string>
+    <string name="whats_new_full_notes">Dopołne wersijowe informacije</string>
     <string name="notification_channel_updates">Aktualizacije</string>
     <string name="notification_update_title">Tsuyu %1$s jo k dispoziciji</string>
     <string name="notification_update_text">Tyknuś, aby se instalěrowało</string>

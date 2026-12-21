@@ -1,0 +1,63 @@
+package moe.shizuku.manager.home
+
+import moe.shizuku.manager.home.WhatsNew.Action
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class WhatsNewTest {
+
+    private fun action(seen: Int, updated: Boolean = true, enabled: Boolean = true, online: Boolean = true, attempts: Int = 0) =
+        WhatsNew.action(seen, 20, updated, enabled, online, attempts)
+
+    @Test
+    fun aFreshInstallStoresTheVersionAndShowsNothing() = assertEquals(Action.MARK_SEEN, action(WhatsNew.NEVER, updated = false))
+
+    @Test
+    fun anUpdateFromAVersionWithoutTheNotesLoadsThem() = assertEquals(Action.FETCH, action(WhatsNew.NEVER))
+
+    @Test
+    fun thatUpdateIsGivenUpAfterThreeAttemptsToo() = assertEquals(Action.MARK_SEEN, action(WhatsNew.NEVER, attempts = 3))
+
+    @Test
+    fun anUpdateLoadsTheNotes() = assertEquals(Action.FETCH, action(10))
+
+    @Test
+    fun aSeenVersionIsLeftAlone() = assertEquals(Action.NONE, action(20))
+
+    @Test
+    fun aDowngradeIsLeftAlone() = assertEquals(Action.NONE, action(30))
+
+    @Test
+    fun theSettingTurnedOffSkipsTheVersion() = assertEquals(Action.MARK_SEEN, action(10, enabled = false))
+
+    @Test
+    fun updateChecksTurnedOffSkipTheVersion() = assertEquals(Action.MARK_SEEN, action(10, online = false))
+
+    @Test
+    fun theThirdAttemptStillLoads() = assertEquals(Action.FETCH, action(10, attempts = 2))
+
+    @Test
+    fun afterThreeAttemptsTheVersionIsGivenUp() = assertEquals(Action.MARK_SEEN, action(10, attempts = 3))
+
+    @Test
+    fun attemptsCountForTheirVersionOnly() {
+        assertEquals(2, WhatsNew.attempts(20, 20, 2))
+        assertEquals(0, WhatsNew.attempts(20, 10, 2))
+        assertEquals(0, WhatsNew.attempts(20, -1, 0))
+    }
+
+    @Test
+    fun theTitleDropsTheSuffix() {
+        assertEquals("14.3.3", WhatsNew.displayVersion("14.3.3-tsuyu"))
+        assertEquals("14.3.2-beta", WhatsNew.displayVersion("14.3.2-beta-tsuyu"))
+    }
+
+    @Test
+    fun headingsBulletsBoldAndLinksBecomeSimpleHtml() = assertEquals(
+        "Intro<br><br><b>Fixes</b><br>\u2022 <b>Pairing</b> stops, see the guide<br>\u2022 Second",
+        WhatsNew.toHtml("Intro\r\n\r\n## Fixes\r\n- **Pairing** stops, see [the guide](https://example.com/a)\n  * Second\n"),
+    )
+
+    @Test
+    fun htmlInTheNotesIsShownAsText() = assertEquals("a &lt;b&gt; &amp; c", WhatsNew.toHtml("a <b> & c"))
+}

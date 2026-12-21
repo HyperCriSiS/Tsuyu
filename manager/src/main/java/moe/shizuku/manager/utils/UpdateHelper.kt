@@ -20,13 +20,18 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.decodeFromString
+import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.utils.ApkUtils.*
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import java.io.File
+import java.io.IOException
 
 object UpdateHelper {
     private val app = ShizukuApplication.application
@@ -280,6 +285,37 @@ object UpdateHelper {
             toast(R.string.update_failed)
         }
     }
+
+    @Serializable
+    private data class ReleaseNotes(val body: String? = null)
+
+    /**
+     * The release notes of the installed version as Markdown. Null when GitHub has none for it or did not
+     * answer in time: the wait ends after [RELEASE_NOTES_TIMEOUT] whatever the network is doing.
+     */
+    suspend fun fetchReleaseNotes(): String? = withTimeoutOrNull(RELEASE_NOTES_TIMEOUT) {
+        suspendCancellableCoroutine { cont ->
+            val url = "https://api.github.com/repos/HyperCriSiS/Tsuyu/releases/tags/v${BuildConfig.VERSION_NAME}"
+            val call = client.newCall(Request.Builder().url(url).build())
+            cont.invokeOnCancellation { call.cancel() }
+            call.enqueue(object : Callback {
+                override fun onFailure(call: Call, e: IOException) {
+                    if (cont.isActive) cont.resume(null)
+                }
+
+                override fun onResponse(call: Call, response: Response) {
+                    val notes = runCatching {
+                        response.use {
+                            if (it.isSuccessful) json.decodeFromString<ReleaseNotes>(it.body!!.string()).body else null
+                        }
+                    }.getOrNull()
+                    if (cont.isActive) cont.resume(notes?.takeIf(String::isNotBlank))
+                }
+            })
+        }
+    }
+
+    private const val RELEASE_NOTES_TIMEOUT = 5_000L
 
     private suspend fun fetchLatestRelease(): Release? =
         withContext(Dispatchers.IO) {

@@ -59,8 +59,25 @@ def wait(what, condition, timeout=60, interval=1.0):
 
 # Screen
 
+whats_new_shown = False
+
+
 def nodes():
-    """Everything on the screen with a text: (text, x, y, checked)."""
+    """Everything on the screen with a text: (text, x, y, checked). The release notes that Tsuyu shows after
+    an update load in the background and may cover any screen, so they are closed wherever they turn up."""
+    global whats_new_shown
+    found = dump()
+    if any(node[0].startswith("What's new in") for node in found):
+        whats_new_shown = True
+        close = next((node for node in found if node[0].lower() == "close"), None)
+        if close:
+            shell(f"input tap {close[1]} {close[2]}")
+            time.sleep(1.5)
+        found = dump()
+    return found
+
+
+def dump():
     shell("rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml")
     found = []
     for node in re.findall(r"<node [^>]*>", shell("cat /sdcard/ui.xml")):
@@ -200,7 +217,12 @@ def update():
     adb("install", "-r", NEW, timeout=180, check=True)
     open_tsuyu()
     wait("first screen of the new version", lambda: find("Pair", "Settings"))
-    return f"{old} to {version()}"
+    # Not a failure when they stay away: GitHub may refuse the runner, and an unreleased version has none.
+    try:
+        wait("release notes", lambda: nodes() and whats_new_shown, 8)
+    except Failed:
+        pass
+    return f"{old} to {version()}, release notes {'shown' if whats_new_shown else 'not shown'}"
 
 
 def version():

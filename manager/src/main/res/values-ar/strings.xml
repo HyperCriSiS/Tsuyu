@@ -458,6 +458,9 @@
     </plurals>
     <string name="settings_update_auto_install">تثبيت التحديثات تلقائيًا</string>
     <string name="settings_update_auto_install_summary">التثبيت بدون سؤال حيثما يسمح Android بذلك (Android 12 والإصدارات الأحدث). وإلا يظهر إشعار.</string>
+    <string name="settings_whats_new">عرض ما الجديد بعد التحديثات</string>
+    <string name="whats_new_title">ما الجديد في %s</string>
+    <string name="whats_new_full_notes">ملاحظات الإصدار الكاملة</string>
     <string name="notification_channel_updates">التحديثات</string>
     <string name="notification_update_title">Tsuyu %1$s متوفر</string>
     <string name="notification_update_text">المس للتثبيت</string>

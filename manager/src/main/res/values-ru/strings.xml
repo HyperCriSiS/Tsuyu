@@ -456,6 +456,9 @@
     </plurals>
     <string name="settings_update_auto_install">Устанавливать обновления автоматически</string>
     <string name="settings_update_auto_install_summary">Установка без запроса, если Android это позволяет (Android 12 и новее). Иначе появится уведомление.</string>
+    <string name="settings_whats_new">Показывать новшества после обновлений</string>
+    <string name="whats_new_title">Что нового в %s</string>
+    <string name="whats_new_full_notes">Полные примечания к выпуску</string>
     <string name="notification_channel_updates">Обновления</string>
     <string name="notification_update_title">Доступен Tsuyu %1$s</string>
     <string name="notification_update_text">Нажмите, чтобы установить</string>

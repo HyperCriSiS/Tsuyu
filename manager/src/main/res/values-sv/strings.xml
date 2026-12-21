@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Installera uppdateringar automatiskt</string>
     <string name="settings_update_auto_install_summary">Installera utan att fråga där Android tillåter det (Android 12 och senare). Annars visas en avisering.</string>
+    <string name="settings_whats_new">Visa nyheter efter uppdateringar</string>
+    <string name="whats_new_title">Nyheter i %s</string>
+    <string name="whats_new_full_notes">Fullständiga versionsanteckningar</string>
     <string name="notification_channel_updates">Uppdateringar</string>
     <string name="notification_update_title">Tsuyu %1$s är tillgänglig</string>
     <string name="notification_update_text">Tryck för att installera</string>

@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">અપડેટ આપમેળે ઇન્સ્ટૉલ કરો</string>
     <string name="settings_update_auto_install_summary">Android જ્યાં મંજૂરી આપે ત્યાં પૂછ્યા વિના ઇન્સ્ટૉલ કરો (Android 12 અને નવું). નહીંતર નોટિફિકેશન દેખાશે.</string>
+    <string name="settings_whats_new">અપડેટ પછી નવું શું છે તે બતાવો</string>
+    <string name="whats_new_title">%s માં નવું શું છે</string>
+    <string name="whats_new_full_notes">સંપૂર્ણ રિલીઝ નોંધો</string>
     <string name="notification_channel_updates">અપડેટ</string>
     <string name="notification_update_title">Tsuyu %1$s ઉપલબ્ધ છે</string>
     <string name="notification_update_text">ઇન્સ્ટૉલ કરવા ટૅપ કરો</string>

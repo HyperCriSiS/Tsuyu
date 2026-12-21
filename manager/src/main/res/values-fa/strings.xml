@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">نصب خودکار به‌روزرسانی‌ها</string>
     <string name="settings_update_auto_install_summary">در جاهایی که Android اجازه می‌دهد (Android 12 و جدیدتر) بدون پرسش نصب شود. در غیر این صورت یک اعلان نمایش داده می‌شود.</string>
+    <string name="settings_whats_new">نمایش تازه‌ها پس از به‌روزرسانی</string>
+    <string name="whats_new_title">تازه‌های %s</string>
+    <string name="whats_new_full_notes">یادداشت‌های کامل انتشار</string>
     <string name="notification_channel_updates">به‌روزرسانی‌ها</string>
     <string name="notification_update_title">Tsuyu %1$s در دسترس است</string>
     <string name="notification_update_text">برای نصب ضربه بزنید</string>

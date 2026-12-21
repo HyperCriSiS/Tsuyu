@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">Шинэчлэлтийг автоматаар суулгах</string>
     <string name="settings_update_auto_install_summary">Android зөвшөөрдөг газар асуулгүйгээр суулгана (Android 12 болон түүнээс дээш). Эс бөгөөс мэдэгдэл гарна.</string>
+    <string name="settings_whats_new">Шинэчлэлтийн дараа шинэ зүйлсийг харуулах</string>
+    <string name="whats_new_title">%s хувилбарын шинэ зүйлс</string>
+    <string name="whats_new_full_notes">Хувилбарын бүрэн тэмдэглэл</string>
     <string name="notification_channel_updates">Шинэчлэлт</string>
     <string name="notification_update_title">Tsuyu %1$s бэлэн боллоо</string>
     <string name="notification_update_text">Суулгахын тулд товшино уу</string>

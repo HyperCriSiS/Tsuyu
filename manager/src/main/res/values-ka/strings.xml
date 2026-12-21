@@ -454,6 +454,9 @@
     </plurals>
     <string name="settings_update_auto_install">განახლებების ავტომატურად დაყენება</string>
     <string name="settings_update_auto_install_summary">დაყენება შეკითხვის გარეშე, სადაც Android ამას იძლევა (Android 12 და უფრო ახალი). წინააღმდეგ შემთხვევაში გამოჩნდება შეტყობინება.</string>
+    <string name="settings_whats_new">სიახლეების ჩვენება განახლებების შემდეგ</string>
+    <string name="whats_new_title">რა არის ახალი %s-ში</string>
+    <string name="whats_new_full_notes">გამოშვების სრული შენიშვნები</string>
     <string name="notification_channel_updates">განახლებები</string>
     <string name="notification_update_title">ხელმისაწვდომია Tsuyu %1$s</string>
     <string name="notification_update_text">შეეხეთ დასაყენებლად</string>
