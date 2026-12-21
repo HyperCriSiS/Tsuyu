@@ -76,13 +76,14 @@ object Backup {
     /** The settings that guard the access or open the device to the network. A restore names those it changes. */
     internal val SECURITY = setOf(
         "confirm_grants", "block_requests", "access_log", "revoke_unused", "trusted_wifi_only", "trusted_networks",
-        "tcp_mode", "keep_wireless_debugging", "auto_disable_usb_debugging",
+        "tcp_mode", "keep_wireless_debugging", "auto_disable_usb_debugging", ScopeTemplates.KEY_NEW_APPS,
     )
 
     // What counts while a setting was never changed. TCP mode is the only one that starts turned on.
     private fun default(key: String, value: Any): Any = when (value) {
         is Boolean -> key == "tcp_mode"
         is Int -> 0
+        is String -> ""
         else -> emptySet<String>()
     }
 
@@ -103,6 +104,9 @@ object Backup {
 
     /** What a restore would do: the grants whose app is installed with a signer of the backup, and the others. */
     class Plan(val data: Data, val restore: List<Pair<Grant, Int>>, val skipped: List<Grant>)
+
+    /** Whether a restore of the [backup] templates changes the saved ones. A backup from before them changes nothing. */
+    internal fun replacesTemplates(backup: List<ScopeTemplate>?, current: List<ScopeTemplate>) = backup != null && backup != current
 
     internal fun isSetting(key: String) = key in BOOLEANS || key in INTS || key in STRINGS || key in SETS
 
@@ -198,6 +202,7 @@ object Backup {
         val grants = (root["grants"] as? JsonArray).orEmpty().take(MAX_GRANTS).mapNotNull(::grant)
             .distinctBy { it.packageName to it.userId }
         val templates = (root["templates"] as? JsonArray)?.let(ScopeTemplates::fromJson)
+            ?.map { it.copy(scopes = Scopes.fromBackup(it.scopes)) }
         return Data(root["app_version"].text().orEmpty(), root["created"].number()?.longOrNull ?: 0, settings, grants, templates)
     }
 

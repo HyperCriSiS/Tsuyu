@@ -13,6 +13,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.Job
 import moe.shizuku.manager.Helps
+import android.widget.Toast
 import moe.shizuku.manager.R
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.authorization.confirmGrant
@@ -67,8 +68,8 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
             } else {
                 AuthorizationManager.grant(packageName, uid, template = true)
             }
-        } catch (e: IllegalStateException) {
-            // The template for new apps could not be applied: nothing was granted.
+        } catch (e: AuthorizationManager.TemplateNotAppliedException) {
+            Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
         } catch (e: SecurityException) {
             val uid = try {
                 Shizuku.getUid()

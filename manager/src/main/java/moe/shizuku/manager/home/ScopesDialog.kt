@@ -101,7 +101,7 @@ internal fun widensAccess(scopes: Int, services: Collection<String>, newScopes: 
     newScopes and scopes.inv() != 0 || (services.isNotEmpty() && (newServices.isEmpty() || !services.containsAll(newServices)))
 
 /** An app with access and what it may do now, null if that could not be read. */
-internal class ScopedApp(val label: String, val uid: Int, val access: Pair<Int, List<String>>?)
+internal class ScopedApp(val label: String, val packageName: String, val uid: Int, val access: Pair<Int, List<String>>?)
 
 /** Those of [apps], each with what it may do now, that get more when [scopes] and [services] are written to all of them. */
 internal fun <T> widened(apps: List<Pair<T, Pair<Int, List<String>>?>>, scopes: Int, services: Collection<String>): List<T> =
@@ -125,7 +125,7 @@ private fun readOthers(context: Context, uid: Int): List<ScopedApp> {
     })
     return apps.mapIndexed { index, pi ->
         val other = pi.applicationInfo!!.uid
-        ScopedApp(labels[index], other, runCatching { UsageInsight.scopes(other) }.getOrNull())
+        ScopedApp(labels[index], pi.packageName, other, runCatching { UsageInsight.scopes(other) }.getOrNull())
     }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
 }
 
@@ -152,13 +152,13 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, packageName: Str
         main.post {
             val activity = runCatching { context.asActivity<Activity>() }.getOrNull()
             if (activity != null && !activity.isFinishing && !activity.isDestroyed)
-                showScopes(context, label, uid, scopes, services, appDetails, others, onSaved)
+                showScopes(context, label, uid, packageName, scopes, services, appDetails, others, onSaved)
         }
     }.start()
 }
 
 private fun showScopes(
-    context: Context, label: CharSequence, uid: Int, scopes: Int, services: List<String>, appDetails: AppDetails?,
+    context: Context, label: CharSequence, uid: Int, packageName: String, scopes: Int, services: List<String>, appDetails: AppDetails?,
     others: List<ScopedApp>, onSaved: () -> Unit,
 ) {
     val metrics = context.resources.displayMetrics
@@ -314,7 +314,10 @@ private fun showScopes(
             .setView(LinearLayout(context).apply { setPadding(pad * 3, pad, pad * 3, 0); addView(name, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT) })
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 val typed = name.text.toString().trim()
-                if (typed.isNotEmpty()) ScopeTemplates.save(ScopeTemplates.withSaved(ScopeTemplates.user(), ScopeTemplate(typed, granted, chosen)))
+                if (typed.isEmpty()) return@setPositiveButton
+                ScopeTemplates.save(ScopeTemplates.withSaved(ScopeTemplates.user(), ScopeTemplate(typed, granted, chosen)))
+                // Saved over the template for new apps: what they get has changed.
+                if (ScopeTemplates.isForNewApps(typed)) Toast.makeText(context, ScopeTemplates.newAppsNote(context, typed), Toast.LENGTH_LONG).show()
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
@@ -333,7 +336,10 @@ private fun showScopes(
             if (user.isNotEmpty()) picker.setNeutralButton(R.string.scope_template_delete) { _, _ ->
                 AppAlertDialogBuilder(context)
                     .setTitle(R.string.scope_template_delete)
-                    .setItems(user.map { it.name }.toTypedArray()) { _, which -> ScopeTemplates.save(ScopeTemplates.user() - user[which]) }
+                    .setItems(user.map { it.name }.toTypedArray()) { _, which ->
+                        // New apps no longer get a template that is gone.
+                        if (ScopeTemplates.delete(user[which])) Toast.makeText(context, ScopeTemplates.newAppsNote(context), Toast.LENGTH_LONG).show()
+                    }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
             }
@@ -377,12 +383,14 @@ private fun showScopes(
         WindowManager.LayoutParams.MATCH_PARENT
     // Writes the choice to this app and to the [targets]. Giving any of them more is confirmed once.
     fun save(granted: Int, chosen: List<String>, targets: List<ScopedApp>) {
-        val apps = listOf(ScopedApp(label.toString(), uid, scopes to services)) + targets
+        val apps = listOf(ScopedApp(label.toString(), packageName, uid, scopes to services)) + targets
         val write = {
             Thread {
                 // The server refuses what it can't store, and it may have stopped meanwhile.
                 val saved = apps.map { runCatching { UsageInsight.setScopes(it.uid, granted, chosen) }.isSuccess }
                 main.post {
+                    // The user chose these scopes: the template for new apps must not replace them.
+                    ScopeTemplates.markKnown(apps.filterIndexed { index, _ -> saved[index] }.map { ScopeTemplates.knownKey(it.packageName, it.uid) })
                     val (count, failed) = applyResult(apps.map { it.label }, saved)
                     if (count > 0) onSaved()
                     if (failed.isNotEmpty()) Toast.makeText(context, if (apps.size == 1) context.getString(R.string.scopes_not_saved)

@@ -15,6 +15,7 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.ScopeTemplates
 import moe.shizuku.manager.authorization.confirmGrant
 import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.databinding.HomeAppRowBinding
@@ -140,6 +141,8 @@ class HomeAppsViewHolder(
                 AuthorizationManager.revoke(pi.packageName, ai.uid)
                 if (log) ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
             }
+        } catch (e: AuthorizationManager.TemplateNotAppliedException) {
+            Toast.makeText(itemView.context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
         } catch (ignored: Exception) {
             // adb without the needed permission (the card above explains this), or the service died.
         }
@@ -151,6 +154,8 @@ class HomeAppsViewHolder(
         states.clear()
         apps.forEach { states[entry(it)] = state(it) }
         fun isOn(pi: PackageInfo) = states[entry(pi)]?.on == true
+        // An app that has access is not new: the template for new apps never changes it.
+        ScopeTemplates.markKnown(apps.filter(::isOn).map { ScopeTemplates.knownKey(it.packageName, it.applicationInfo!!.uid) })
         entries = distinctLabels(apps.map { label(it) to it.packageName })
             .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i])) }
         val count = entries.count { it.second.granted }
@@ -219,7 +224,8 @@ class HomeAppsViewHolder(
         if (filterBar.selecting) {
             // Apps that are gone are no longer picked.
             selected.retainAll(apps.map(::entry).toSet())
-            fun picked() = apps.filter { entry(it) in selected }
+            // Only what the search shows: the user does not see the other picked apps.
+            fun picked() = filterBar.apply(entries) { it.second }.map { it.first }.filter { entry(it) in selected }
             binding.action.isVisible = true
             binding.action.setOnClickListener {
                 // An app with a timed grant shows as on and is skipped: it must not become permanent.
@@ -263,10 +269,13 @@ class HomeAppsViewHolder(
         val focused = binding.rows.focusedChild?.tag
         binding.rows.removeAllViews()
         val shown = filterBar.apply(entries) { it.second }
-        if (filterBar.selecting) {
-            binding.action.setText(R.string.button_allow)
-            binding.action2.setText(R.string.apps_revoke)
-        } else {
+        // The number of picked apps the buttons act on.
+        fun showPicked() {
+            val picked = shown.count { entry(it.first) in selected }
+            binding.action.text = String.format(locale, "%s (%d)", context.getString(R.string.button_allow), picked)
+            binding.action2.text = String.format(locale, "%s (%d)", context.getString(R.string.apps_revoke), picked)
+        }
+        if (filterBar.selecting) showPicked() else {
             binding.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
             binding.action2.text = context.getString(action2Label).let {
                 if (action2Label == R.string.home_apps_resume) it else bulkLabel(it, entries.size, shown.size, locale)
@@ -322,6 +331,7 @@ class HomeAppsViewHolder(
                     filterBar.selecting -> {
                         row.checkbox.toggle()
                         if (row.checkbox.isChecked) selected += entry(pi) else selected -= entry(pi)
+                        showPicked()
                     }
                     UsageInsight.isAccessLogEnabled() -> showAccessLog(context, app.label, ai.uid, pi.packageName)
                     on -> showScopes(context, app.label, ai.uid, pi.packageName, onChanged)

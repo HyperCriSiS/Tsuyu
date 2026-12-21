@@ -1,5 +1,6 @@
 package moe.shizuku.manager.authorization
 
+import android.content.Context
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -26,6 +27,7 @@ object ScopeTemplates {
     const val KEY_NEW_APPS = "new_app_template"
     const val MAX_NAME = 50
     private const val KEY = "scope_templates"
+    private const val KEY_KNOWN = "known_apps"
     private const val MAX = 50
     private const val MAX_SERVICES = 32
     private const val MAX_SERVICE_LENGTH = 200
@@ -105,20 +107,69 @@ object ScopeTemplates {
         else -> null
     }
 
-    /** What to store for an app that gets access: the [template], unless the user limited the app before. */
-    internal fun forNewApp(current: Pair<Int, List<String>>, template: Pair<Int, List<String>>?) =
-        template?.takeIf { current == Scopes.ALL to emptyList<String>() && it != current }
+    /** The name of the template that [value] names as the user reads it, null for none. */
+    fun title(context: Context, value: String?): String? = when {
+        value == null -> null
+        value.startsWith(BUILT_IN_PREFIX) -> BUILT_IN.find { it.id == value.removePrefix(BUILT_IN_PREFIX) }?.let { context.getString(it.title) }
+        value.startsWith(USER_PREFIX) -> value.removePrefix(USER_PREFIX)
+        else -> null
+    }
+
+    /** Whether the template of this name is the one for new apps. */
+    fun isForNewApps(name: String) = ShizukuSettings.getPreferences().getString(KEY_NEW_APPS, null) == USER_PREFIX + name
+
+    /** "Template for new apps: Off", or the name of the template. */
+    fun newAppsNote(context: Context, name: String? = null) =
+        context.getString(R.string.settings_new_app_template) + ": " + (name ?: context.getString(R.string.off))
+
+    /** Deletes a template of the user. If it was the one for new apps, that setting goes off, which this returns. */
+    fun delete(template: ScopeTemplate): Boolean {
+        save(user() - template)
+        return isForNewApps(template.name).also { if (it) ShizukuSettings.getPreferences().edit().remove(KEY_NEW_APPS).apply() }
+    }
+
+    internal fun knownKey(packageName: String, uid: Int) = "$packageName:$uid"
+
+    /**
+     * Remembers apps that had access or whose scopes the user set: they are not new anymore. All scopes are
+     * stored like no limit at all, so the scopes alone can't tell an app the user chose everything for from
+     * a new one. A reinstalled app has another UID and is new again.
+     */
+    fun markKnown(keys: Collection<String>) {
+        val prefs = ShizukuSettings.getPreferences()
+        val known = prefs.getStringSet(KEY_KNOWN, emptySet())!!
+        if (!known.containsAll(keys)) prefs.edit().putStringSet(KEY_KNOWN, known + keys).apply()
+    }
+
+    fun markKnown(packageName: String, uid: Int) = markKnown(listOf(knownKey(packageName, uid)))
+
+    /** Marks the apps that have access now. Run when the setting is turned on, so that only later apps are new. */
+    fun markAllowedKnown() {
+        runCatching {
+            markKnown(AuthorizationManager.getPackages().mapNotNull { pi ->
+                val uid = pi.applicationInfo?.uid ?: return@mapNotNull null
+                knownKey(pi.packageName, uid).takeIf { AuthorizationManager.state(pi.packageName, uid).on }
+            })
+        }
+    }
+
+    /** What to store for an app that gets access: the [template], but only for an app that is not [known]. */
+    internal fun forNewApp(known: Boolean, current: Pair<Int, List<String>>, template: Pair<Int, List<String>>?) =
+        template?.takeIf { !known && it != current }
 
     /**
      * Gives an app that is about to get access the template for new apps. Call it before the grant, so the
-     * app never has more than the template. False if the limits could not be stored: then do not grant.
+     * app never has more than the template, and so that the server ends nothing the app runs. False if the
+     * limits could not be stored: then do not grant.
      */
-    fun applyToNewApp(uid: Int): Boolean {
-        val template = resolve(ShizukuSettings.getPreferences().getString(KEY_NEW_APPS, null), user()) ?: return true
+    fun applyToNewApp(packageName: String, uid: Int): Boolean {
+        val prefs = ShizukuSettings.getPreferences()
+        val template = resolve(prefs.getString(KEY_NEW_APPS, null), user()) ?: return true
+        val known = knownKey(packageName, uid) in prefs.getStringSet(KEY_KNOWN, emptySet())!!
         return runCatching {
             // A server from before the scopes limits nothing.
             val current = UsageInsight.scopes(uid) ?: return true
-            forNewApp(current, template)?.let { UsageInsight.setScopes(uid, it.first, it.second) }
+            forNewApp(known, current, template)?.let { UsageInsight.setScopes(uid, it.first, it.second) }
         }.isSuccess
     }
 }

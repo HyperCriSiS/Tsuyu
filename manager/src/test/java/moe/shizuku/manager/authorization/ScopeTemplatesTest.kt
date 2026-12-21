@@ -76,13 +76,16 @@ class ScopeTemplatesTest {
     }
 
     @Test
-    fun `only an app that was never limited gets the template for new apps`() {
+    fun `only an app that never had access or scopes of its own gets the template for new apps`() {
         val template = limited.scopes to limited.services
         val unlimited = Scopes.ALL to emptyList<String>()
-        assertEquals(template, ScopeTemplates.forNewApp(unlimited, template))
-        assertNull(ScopeTemplates.forNewApp(TsuyuConstants.SCOPE_SHELL to emptyList(), template))
-        assertNull(ScopeTemplates.forNewApp(Scopes.ALL to listOf("a"), template))
-        assertNull(ScopeTemplates.forNewApp(unlimited, null))
-        assertNull(ScopeTemplates.forNewApp(unlimited, unlimited))
+        assertEquals(template, ScopeTemplates.forNewApp(false, unlimited, template))
+        // An app the user chose everything for is stored like a new one: only the marker tells them apart.
+        assertNull(ScopeTemplates.forNewApp(true, unlimited, template))
+        assertNull(ScopeTemplates.forNewApp(true, TsuyuConstants.SCOPE_SHELL to emptyList(), template))
+        assertNull(ScopeTemplates.forNewApp(false, unlimited, null))
+        // Nothing to write.
+        assertNull(ScopeTemplates.forNewApp(false, template, template))
+        assertEquals("com.example.app:10123", ScopeTemplates.knownKey("com.example.app", 10123))
     }
 }

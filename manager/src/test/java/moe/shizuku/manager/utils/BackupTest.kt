@@ -45,6 +45,25 @@ class BackupTest {
     }
 
     @Test
+    fun `templates of an old backup that hold every scope of then hold every scope now`() {
+        val text = file().dropLast(1) + ""","templates":[{"name":"All","scopes":511},{"name":"Some","scopes":510}]}"""
+        assertEquals(listOf(ScopeTemplate("All", Scopes.ALL), ScopeTemplate("Some", 510)), Backup.decode(text)!!.templates)
+    }
+
+    @Test
+    fun `a restore that changes the template for new apps or the saved templates is named`() {
+        assertTrue("new_app_template" in Backup.SECURITY)
+        assertEquals(mapOf("new_app_template" to ""), Backup.securityChanges(mapOf("new_app_template" to ""), mapOf("new_app_template" to "builtin:no_shell")))
+        assertEquals(mapOf("new_app_template" to "user:x"), Backup.securityChanges(mapOf("new_app_template" to "user:x"), emptyMap<String, Any>()))
+        assertEquals(emptyMap<String, Any>(), Backup.securityChanges(mapOf("new_app_template" to ""), emptyMap<String, Any>()))
+        val saved = listOf(ScopeTemplate("a", 1))
+        assertFalse(Backup.replacesTemplates(null, saved))
+        assertFalse(Backup.replacesTemplates(saved, saved))
+        assertTrue(Backup.replacesTemplates(emptyList(), saved))
+        assertTrue(Backup.replacesTemplates(listOf(ScopeTemplate("a", 3)), saved))
+    }
+
+    @Test
     fun onlySettingsOfTheRightTypeAreKept() {
         val all = mapOf(
             "watchdog" to true, "idle_stop" to 30, "language" to "de", "trusted_networks" to setOf("Home"),

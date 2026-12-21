@@ -389,6 +389,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             entryValues = (listOf("") + builtIn.map { ScopeTemplates.value(it) } + user.map { ScopeTemplates.value(it) }).toTypedArray()
             // The template it named was deleted.
             if (value !in entryValues) value = ""
+            // Only apps that get access from now on are new.
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != "") ScopeTemplates.markAllowedKnown()
+                true
+            }
         }
 
         tcpPortPreference.apply {
