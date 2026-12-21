@@ -7,7 +7,7 @@ import org.junit.Test
 class TapGuardTest {
 
     @Test
-    fun ignoresTapsUntilTheDialogHasBeenUpForAMoment() {
+    fun ignoresTapsUntilTheDialogHasHadTheFocusForAMoment() {
         assertFalse(tapCounts(null, 1000))
         assertFalse(tapCounts(1000, 1000))
         assertFalse(tapCounts(1000, 1499))
@@ -16,7 +16,7 @@ class TapGuardTest {
     }
 
     @Test
-    fun ignoresATapFromBeforeTheDialogWasShown() {
+    fun ignoresATapFromBeforeTheFocus() {
         assertFalse(tapCounts(1000, 900))
     }
 }

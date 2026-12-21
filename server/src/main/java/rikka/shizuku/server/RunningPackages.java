@@ -30,14 +30,21 @@ final class RunningPackages {
             List<ActivityManager.RunningAppProcessInfo> processes =
                     (List<ActivityManager.RunningAppProcessInfo>) am.getClass().getMethod("getRunningAppProcesses").invoke(am);
             Map<Integer, Set<String>> running = new HashMap<>();
+            boolean complete = false;
             for (ActivityManager.RunningAppProcessInfo process : processes) {
                 add(running, process.uid, process.pkgList);
+                complete |= isApp(process.uid);
             }
-            // No process at all means the list was filtered for this caller.
-            return running.isEmpty() ? null : running;
+            // Without a single app the list was filtered down to the processes of this caller.
+            return complete ? running : null;
         } catch (Throwable tr) {
             return null;
         }
+    }
+
+    /** Whether the uid belongs to an installed app, in any user, and not to the system or the shell. */
+    static boolean isApp(int uid) {
+        return uid % 100000 >= 10000;
     }
 
     static void add(Map<Integer, Set<String>> running, int uid, String[] packages) {

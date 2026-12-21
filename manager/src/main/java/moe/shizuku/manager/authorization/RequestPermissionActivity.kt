@@ -61,8 +61,8 @@ private val WHITESPACE = Regex("[\\s\\p{Z}]+")
 private const val TAP_GUARD_MS = 500L
 
 /**
- * Whether a tap on an answer counts. Not right after the dialog came up, at [shownAt]: an app can
- * raise the request under a tap that was meant for the app itself.
+ * Whether a tap on an answer counts. Not right after the dialog got the focus, at [shownAt], and not
+ * without it: an app can raise the request under a tap that was meant for the app itself.
  */
 internal fun tapCounts(shownAt: Long?, now: Long) = shownAt != null && now - shownAt >= TAP_GUARD_MS
 
@@ -349,7 +349,10 @@ class RequestPermissionActivity : AppActivity() {
                 .setOnDismissListener { finish() }
                 .create()
         dialog.setCanceledOnTouchOutside(false)
-        dialog.setOnShowListener { shownAt = SystemClock.uptimeMillis() }
+        // From the focus on, not from show(): that runs before the window is drawn, or behind the lock screen.
+        dialog.window?.decorView?.viewTreeObserver?.addOnWindowFocusChangeListener { focused ->
+            shownAt = if (focused) SystemClock.uptimeMillis() else null
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             dialog.window?.setHideOverlayWindows(true)
         }
