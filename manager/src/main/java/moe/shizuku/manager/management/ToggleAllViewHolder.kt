@@ -4,6 +4,7 @@ import android.content.pm.PackageInfo
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import moe.shizuku.manager.R
 import moe.shizuku.manager.authorization.AuthorizationManager
@@ -50,6 +51,7 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
 
     private fun setAllEnabled(enabled: Boolean) {
         val items = adapter.getItems()
+        var failed = false
         for (item in items) {
             if (item is PackageInfo) {
                 val pi = item
@@ -57,14 +59,17 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
                     if (enabled) {
                         // A timed grant stays one.
                         if (!AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid).on) {
-                            AuthorizationManager.grant(pi.packageName, pi.applicationInfo!!.uid)
+                            AuthorizationManager.grant(pi.packageName, pi.applicationInfo!!.uid, template = true)
                         }
                     } else {
                         AuthorizationManager.revoke(pi.packageName, pi.applicationInfo!!.uid)
                     }
+                } catch (e: AuthorizationManager.TemplateNotAppliedException) {
+                    failed = true
                 } catch (e: Exception) {}
             }
         }
+        if (failed) Toast.makeText(itemView.context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
         // As a range with a payload: the activity then reads the grants it sorts by again.
         adapter.notifyItemRangeChanged(0, items.size, Any())
     }

@@ -75,6 +75,31 @@ class ScopesDialogTest {
     }
 
     @Test
+    fun `only the apps that get more are named as widened`() {
+        val binder = TsuyuConstants.SCOPE_BINDER
+        val shell = TsuyuConstants.SCOPE_SHELL
+        val apps = listOf(
+            "same" to (binder to emptyList<String>()),
+            "less" to (shell to emptyList()),
+            "named" to (binder to listOf("a")),
+            "more" to (binder or shell to emptyList()),
+            // What it may do now could not be read.
+            "unknown" to null,
+        )
+        assertEquals(listOf("less", "named", "unknown"), widened(apps, binder, emptyList()))
+        assertEquals(listOf("less", "unknown"), widened(apps, binder, listOf("a")))
+        assertEquals(listOf("unknown"), widened(apps, 0, listOf("a")))
+        assertEquals(emptyList<String>(), widened(apps.dropLast(1), 0, listOf("a")))
+    }
+
+    @Test
+    fun `the result names how many writes worked and which apps failed`() {
+        assertEquals(3 to emptyList<String>(), applyResult(listOf("a", "b", "c"), listOf(true, true, true)))
+        assertEquals(1 to listOf("a", "c"), applyResult(listOf("a", "b", "c"), listOf(false, true, false)))
+        assertEquals(0 to listOf("a"), applyResult(listOf("a"), listOf(false)))
+    }
+
+    @Test
     fun noServiceCheckedOnlyForAnEmptyChoiceFromTheList() {
         assertTrue(noServiceChecked(emptyList(), listOf("a", "b")))
         assertFalse(noServiceChecked(listOf("a"), listOf("a", "b")))

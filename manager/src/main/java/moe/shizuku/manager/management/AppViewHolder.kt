@@ -13,6 +13,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.Job
 import moe.shizuku.manager.Helps
+import android.widget.Toast
 import moe.shizuku.manager.R
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.authorization.confirmGrant
@@ -65,8 +66,10 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
             if (!grant) {
                 AuthorizationManager.revoke(packageName, uid)
             } else {
-                AuthorizationManager.grant(packageName, uid)
+                AuthorizationManager.grant(packageName, uid, template = true)
             }
+        } catch (e: AuthorizationManager.TemplateNotAppliedException) {
+            Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
         } catch (e: SecurityException) {
             val uid = try {
                 Shizuku.getUid()
@@ -81,7 +84,7 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
                             .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
                         .setPositiveButton(android.R.string.ok, null)
                         .setNeutralButton(R.string.adb_limited_allow_anyway) { _, _ ->
-                            runCatching { AuthorizationManager.grant(packageName, ai.uid, configOnly = true) }
+                            runCatching { AuthorizationManager.grant(packageName, ai.uid, configOnly = true, template = true) }
                             adapter.notifyItemChanged(adapterPosition, Any())
                             adapter.notifyItemChanged(0)
                         }

@@ -13,6 +13,7 @@ import kotlinx.coroutines.withContext
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppAlertDialogBuilder
+import moe.shizuku.manager.authorization.ScopeTemplates
 import moe.shizuku.manager.authorization.confirmWithScreenLock
 import moe.shizuku.manager.home.scopesSummary
 import moe.shizuku.manager.ktx.setComponentEnabled
@@ -49,6 +50,9 @@ fun showRestore(activity: FragmentActivity) {
     }
 }
 
+// Stands for the saved templates in the list of what a restore changes.
+private const val KEY_TEMPLATES = "scope_templates"
+
 private val SECURITY_TITLES = mapOf(
     "confirm_grants" to R.string.settings_confirm_grants,
     "block_requests" to R.string.settings_block_requests,
@@ -59,6 +63,8 @@ private val SECURITY_TITLES = mapOf(
     "tcp_mode" to R.string.settings_tcp_mode,
     "keep_wireless_debugging" to R.string.settings_keep_wireless_debugging,
     "auto_disable_usb_debugging" to R.string.settings_auto_disable_usb_debugging,
+    ScopeTemplates.KEY_NEW_APPS to R.string.settings_new_app_template,
+    KEY_TEMPLATES to R.string.scope_template,
 )
 
 // Nothing is restored before the user has seen which apps get which access.
@@ -83,10 +89,14 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
             }
             list(R.string.backup_restore_turned_on, changes.filterValues { it == true }) { "" }
             list(R.string.backup_restore_turned_off, changes.filterValues { it == false }) { "" }
-            list(R.string.backup_restore_changed, changes.filterValues { it !is Boolean }) {
+            // The saved templates are replaced: named, because they decide what apps get later.
+            val templates = plan.data.templates.takeIf { Backup.replacesTemplates(it, ScopeTemplates.user()) }
+                ?.let { saved -> mapOf(KEY_TEMPLATES to saved.map { it.name }.toSet()) }.orEmpty()
+            list(R.string.backup_restore_changed, changes.filterValues { it !is Boolean } + templates) {
                 ": " + when (it) {
                     0 -> activity.getString(R.string.off)
                     is Int -> activity.getString(R.string.revoke_unused_after_days, it)
+                    is String -> ScopeTemplates.title(activity, it) ?: activity.getString(R.string.off)
                     else -> (it as Set<*>).joinToString()
                 }
             }

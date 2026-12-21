@@ -18,11 +18,16 @@
         android:textAlignment="viewStart"
         android:visibility="gone" />
 
+    <!-- Wraps "Select" onto its own line where the three chips do not fit. -->
+    <com.google.android.material.chip.ChipGroup
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal">
+
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/sort"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
         android:visibility="gone"
         app:selectionRequired="true"
         app:singleSelection="true">
@@ -40,6 +45,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/apps_sort_allowed_first" />
+
+    </com.google.android.material.chip.ChipGroup>
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/select"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/apps_select"
+            android:visibility="gone" />
 
     </com.google.android.material.chip.ChipGroup>
 

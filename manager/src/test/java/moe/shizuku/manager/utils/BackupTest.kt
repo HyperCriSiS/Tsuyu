@@ -1,5 +1,6 @@
 package moe.shizuku.manager.utils
 
+import moe.shizuku.manager.authorization.ScopeTemplate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -29,6 +30,37 @@ class BackupTest {
             listOf(grant, grant.copy(packageName = "com.example.other", userId = 10, scopes = Scopes.ALL, services = emptyList())),
         )
         assertEquals(data, Backup.decode(Backup.encode(data)))
+    }
+
+    @Test
+    fun `templates are written and read back, and an old backup has none`() {
+        val templates = listOf(ScopeTemplate("Launcher", 9, listOf("android.content.pm.IPackageManager")), ScopeTemplate("Shell", 2))
+        val data = Backup.Data("1.2.3", 1700000000000, mapOf("new_app_template" to "user:Launcher"), listOf(grant), templates)
+        assertEquals(data, Backup.decode(Backup.encode(data)))
+        assertEquals(emptyList<ScopeTemplate>(), Backup.decode(Backup.encode(data.copy(templates = emptyList())))!!.templates)
+        // Null keeps the templates of the device when such a backup is restored.
+        assertNull(Backup.decode(file())!!.templates)
+        assertNull(Backup.decode(file().dropLast(1) + ""","templates":"x"}""")!!.templates)
+        assertEquals(listOf(templates[1]), Backup.decode(file().dropLast(1) + ""","templates":[{"name":"Shell","scopes":2},{"name":"bad"}]}""")!!.templates)
+    }
+
+    @Test
+    fun `templates of an old backup that hold every scope of then hold every scope now`() {
+        val text = file().dropLast(1) + ""","templates":[{"name":"All","scopes":511},{"name":"Some","scopes":510}]}"""
+        assertEquals(listOf(ScopeTemplate("All", Scopes.ALL), ScopeTemplate("Some", 510)), Backup.decode(text)!!.templates)
+    }
+
+    @Test
+    fun `a restore that changes the template for new apps or the saved templates is named`() {
+        assertTrue("new_app_template" in Backup.SECURITY)
+        assertEquals(mapOf("new_app_template" to ""), Backup.securityChanges(mapOf("new_app_template" to ""), mapOf("new_app_template" to "builtin:no_shell")))
+        assertEquals(mapOf("new_app_template" to "user:x"), Backup.securityChanges(mapOf("new_app_template" to "user:x"), emptyMap<String, Any>()))
+        assertEquals(emptyMap<String, Any>(), Backup.securityChanges(mapOf("new_app_template" to ""), emptyMap<String, Any>()))
+        val saved = listOf(ScopeTemplate("a", 1))
+        assertFalse(Backup.replacesTemplates(null, saved))
+        assertFalse(Backup.replacesTemplates(saved, saved))
+        assertTrue(Backup.replacesTemplates(emptyList(), saved))
+        assertTrue(Backup.replacesTemplates(listOf(ScopeTemplate("a", 3)), saved))
     }
 
     @Test

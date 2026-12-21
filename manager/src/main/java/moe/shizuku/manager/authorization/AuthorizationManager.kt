@@ -97,15 +97,24 @@ object AuthorizationManager {
         }
     }
 
-    /** [configOnly]: "Allow anyway" where adb may not grant the runtime permission; the server stores the grant only. */
-    fun grant(packageName: String, uid: Int, configOnly: Boolean = false) {
+    /**
+     * [configOnly]: "Allow anyway" where adb may not grant the runtime permission; the server stores the grant only.
+     * [template]: the user turns the app on in a list, so it first gets the template for new apps. If that
+     * fails, nothing is granted and this throws [TemplateNotAppliedException].
+     */
+    fun grant(packageName: String, uid: Int, configOnly: Boolean = false, template: Boolean = false) {
         if (Shizuku.isPreV11()) {
             ShizukuSystemApis.grantRuntimePermission(packageName, Manifest.permission.API_V23, uid / 100000)
         } else {
+            if (template && !ScopeTemplates.applyToNewApp(packageName, uid)) throw TemplateNotAppliedException()
             val mark = if (configOnly) ServerConstants.FLAG_CONFIG_ONLY else 0
             Shizuku.updateFlagsForUid(uid, MASK_PERMISSION or mark, FLAG_ALLOWED or mark)
+            ScopeTemplates.markKnown(packageName, uid)
         }
     }
+
+    /** The limits of the template for new apps could not be stored, so the app got no access. */
+    class TemplateNotAppliedException : IllegalStateException("The template for new apps could not be applied")
 
     fun revoke(packageName: String, uid: Int) {
         if (Shizuku.isPreV11()) {
