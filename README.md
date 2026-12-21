@@ -124,7 +124,6 @@ All credit goes to the people who built this app:
 
 - [RikkaApps](https://github.com/RikkaApps/Shizuku) for creating Shizuku and its API.
 - [thedjchi](https://github.com/thedjchi/Shizuku) for the fork this build is based on, with start on boot, TCP mode, the watchdog, automation intents and much more.
-- Everyone who translates Shizuku on [Crowdin](https://crowdin.com/project/shizuku).
 
 <details>
 <summary>Pull requests adopted from upstream</summary>
