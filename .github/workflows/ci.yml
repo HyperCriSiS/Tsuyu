@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [master]
+    # Docs alone build nothing. Not on pull requests: "build" is a required check there.
+    paths-ignore: ['**.md', 'docs/**', 'fastlane/**', 'LICENSE']
 
 permissions:
   contents: read
