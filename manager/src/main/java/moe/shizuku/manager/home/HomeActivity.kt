@@ -130,7 +130,8 @@ abstract class HomeActivity : AppBarActivity() {
         val prefs = ShizukuSettings.getLocalPreferences()
         val version = BuildConfig.VERSION_CODE
         val attempts = WhatsNew.attempts(version, prefs.getInt(WhatsNew.KEY_ATTEMPTS_VERSION, WhatsNew.NEVER), prefs.getInt(WhatsNew.KEY_ATTEMPTS, 0))
-        val action = WhatsNew.action(prefs.getInt(WhatsNew.KEY_SEEN, WhatsNew.NEVER), version,
+        val updated = packageManager.getPackageInfo(packageName, 0).let { it.lastUpdateTime > it.firstInstallTime }
+        val action = WhatsNew.action(prefs.getInt(WhatsNew.KEY_SEEN, WhatsNew.NEVER), version, updated,
             ShizukuSettings.getWhatsNew(), UpdateHelper.isCheckForUpdatesEnabled(), attempts)
         if (action == WhatsNew.Action.MARK_SEEN) prefs.edit().putInt(WhatsNew.KEY_SEEN, version).apply()
         if (action != WhatsNew.Action.FETCH) return

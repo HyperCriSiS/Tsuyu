@@ -6,20 +6,21 @@ object WhatsNew {
     const val KEY_ATTEMPTS = "whats_new_attempts"
     const val KEY_ATTEMPTS_VERSION = "whats_new_attempts_version"
 
-    /** No version was seen yet: a fresh install. */
+    /** No version was seen yet: a fresh install, or an update from a version without these notes. */
     const val NEVER = -1
     const val MAX_ATTEMPTS = 3
 
     enum class Action { NONE, MARK_SEEN, FETCH }
 
     /**
-     * What to do for the [current] version code when [seen] is the last one handled. The notes come from the
-     * network, so they are only loaded while the user has the setting ([enabled]) and the update checks
+     * What to do for the [current] version code when [seen] is the last one handled. With nothing seen yet,
+     * [updated] (Android installed the app more than once) tells an update from a fresh install. The notes come
+     * from the network, so they are only loaded while the user has the setting ([enabled]) and the update checks
      * ([online]) on, and a version whose notes did not load in [MAX_ATTEMPTS] starts is given up.
      */
-    fun action(seen: Int, current: Int, enabled: Boolean, online: Boolean, attempts: Int): Action = when {
+    fun action(seen: Int, current: Int, updated: Boolean, enabled: Boolean, online: Boolean, attempts: Int): Action = when {
         seen >= current -> Action.NONE
-        seen == NEVER || !enabled || !online || attempts >= MAX_ATTEMPTS -> Action.MARK_SEEN
+        seen == NEVER && !updated || !enabled || !online || attempts >= MAX_ATTEMPTS -> Action.MARK_SEEN
         else -> Action.FETCH
     }
 

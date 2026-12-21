@@ -6,11 +6,17 @@ import org.junit.Test
 
 class WhatsNewTest {
 
-    private fun action(seen: Int, enabled: Boolean = true, online: Boolean = true, attempts: Int = 0) =
-        WhatsNew.action(seen, 20, enabled, online, attempts)
+    private fun action(seen: Int, updated: Boolean = true, enabled: Boolean = true, online: Boolean = true, attempts: Int = 0) =
+        WhatsNew.action(seen, 20, updated, enabled, online, attempts)
 
     @Test
-    fun aFreshInstallStoresTheVersionAndShowsNothing() = assertEquals(Action.MARK_SEEN, action(WhatsNew.NEVER))
+    fun aFreshInstallStoresTheVersionAndShowsNothing() = assertEquals(Action.MARK_SEEN, action(WhatsNew.NEVER, updated = false))
+
+    @Test
+    fun anUpdateFromAVersionWithoutTheNotesLoadsThem() = assertEquals(Action.FETCH, action(WhatsNew.NEVER))
+
+    @Test
+    fun thatUpdateIsGivenUpAfterThreeAttemptsToo() = assertEquals(Action.MARK_SEEN, action(WhatsNew.NEVER, attempts = 3))
 
     @Test
     fun anUpdateLoadsTheNotes() = assertEquals(Action.FETCH, action(10))
