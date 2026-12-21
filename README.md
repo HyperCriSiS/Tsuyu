@@ -6,6 +6,7 @@
 
 [![CI](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/ci.yml/badge.svg)](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/HyperCriSiS/Tsuyu?label=Release)](https://github.com/HyperCriSiS/Tsuyu/releases/latest)
+[![Android](https://img.shields.io/badge/Android-7%20to%2018%20Beta%202-3DDC84?logo=android&logoColor=white)](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/emulator.yml)
 [![License](https://img.shields.io/github/license/HyperCriSiS/Tsuyu)](LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-56-blue)](manager/src/main/res)
 
