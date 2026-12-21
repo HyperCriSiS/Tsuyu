@@ -11,7 +11,7 @@ public class UserServiceProcessesTest {
     private static final String ENV = "PATH=/system/bin\0CLASSPATH=/data/app/~~a==/" + MANAGER + "-b==/base.apk\0"
             + "SHIZUKU_USER_SERVICE_TOKEN=token-1\0";
     private static final String STARTING = "/system/bin/app_process\0/system/bin\0--nice-name=com.example:sh\0"
-            + "moe.shizuku.starter.ServiceStarter\0--manager=" + MANAGER + "\0--token=token-1\0";
+            + "moe.shizuku.starter.ServiceStarter\0--manager=" + MANAGER + "\0--package=com.example\0";
     private static final String RENAMED = "com.example:sh\0\0\0\0\0\0";
 
     @Test
