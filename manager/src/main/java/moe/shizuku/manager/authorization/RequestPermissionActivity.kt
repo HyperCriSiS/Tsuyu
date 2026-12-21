@@ -291,7 +291,11 @@ class RequestPermissionActivity : AppActivity() {
     private fun showRequest(uid: Int, pid: Int, requestCode: Int, label: String, packageName: String, configOnly: Boolean) {
         // The log gets the answer only if it reached the server: a dead service has granted nothing.
         fun answer(event: ActivityLog.Event, detail: String, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false) {
-            if (setResult(uid, pid, requestCode, allowed, onetime, expiresIn, configOnly)) {
+            // The template for new apps first, so the app never has more. If it can't be stored, the request is denied.
+            if (allowed && !ScopeTemplates.applyToNewApp(uid)) {
+                setResult(uid, pid, requestCode, allowed = false, onetime = true)
+                Toast.makeText(this, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
+            } else if (setResult(uid, pid, requestCode, allowed, onetime, expiresIn, configOnly)) {
                 ActivityLog.add(event, detail)
             } else {
                 Toast.makeText(this, getString(R.string.home_status_service_not_running, getString(R.string.service_name)), Toast.LENGTH_LONG).show()

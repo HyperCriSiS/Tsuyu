@@ -34,6 +34,7 @@ import moe.shizuku.manager.authorization.show
 import moe.shizuku.manager.databinding.AppDetailsBinding
 import moe.shizuku.manager.utils.ServerShell
 import moe.shizuku.manager.utils.UsageInsight
+import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.content.asActivity
 import rikka.shizuku.Shizuku
 import rikka.shizuku.TsuyuConstants
@@ -116,8 +117,11 @@ private fun readOthers(context: Context, uid: Int): List<ScopedApp> {
         val other = pi.applicationInfo?.uid ?: return@filter false
         other != uid && AuthorizationManager.state(pi.packageName, other).on
     }
+    // The same app in another profile has the same name and package: its user tells them apart.
     val labels = distinctLabels(apps.map {
-        sanitizeLabel(it.applicationInfo!!.loadLabel(context.packageManager)).ifEmpty { it.packageName } to it.packageName
+        val label = sanitizeLabel(it.applicationInfo!!.loadLabel(context.packageManager)).ifEmpty { it.packageName }
+        val userId = UserHandleCompat.getUserId(it.applicationInfo!!.uid)
+        (if (userId == UserHandleCompat.myUserId()) label else "$label ($userId)") to it.packageName
     })
     return apps.mapIndexed { index, pi ->
         val other = pi.applicationInfo!!.uid
