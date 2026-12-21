@@ -23,6 +23,8 @@ import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.ScopeTemplate
+import moe.shizuku.manager.authorization.ScopeTemplates
 import rikka.shizuku.server.Scopes
 import java.io.IOException
 import java.security.MessageDigest
@@ -68,7 +70,7 @@ object Backup {
         "boot_mode", "idle_stop", "revoke_unused", "night_mode", "update_mode", "update_interval", "update_interval_custom",
         KEY_INTERVAL, KEY_INTERVAL_CUSTOM, KEY_KEEP, "liveness_interval", "liveness_interval_custom",
     )
-    private val STRINGS = setOf("tcp_port", "language", "gold_style")
+    private val STRINGS = setOf("tcp_port", "language", "gold_style", ScopeTemplates.KEY_NEW_APPS)
     private val SETS = setOf("start_on_app_packages", "trusted_networks")
 
     /** The settings that guard the access or open the device to the network. A restore names those it changes. */
@@ -93,8 +95,11 @@ object Backup {
 
     data class Grant(val packageName: String, val userId: Int, val scopes: Int, val services: List<String>, val signers: List<String>)
 
-    /** [settings] holds Boolean, Int, String and Set<String> values. */
-    data class Data(val appVersion: String, val created: Long, val settings: Map<String, Any>, val grants: List<Grant>)
+    /** [settings] holds Boolean, Int, String and Set<String> values. [templates] is null for a backup from before them. */
+    data class Data(
+        val appVersion: String, val created: Long, val settings: Map<String, Any>, val grants: List<Grant>,
+        val templates: List<ScopeTemplate>? = null,
+    )
 
     /** What a restore would do: the grants whose app is installed with a signer of the backup, and the others. */
     class Plan(val data: Data, val restore: List<Pair<Grant, Int>>, val skipped: List<Grant>)
@@ -158,6 +163,7 @@ object Backup {
                 }
             }
         }
+        data.templates?.let { put("templates", ScopeTemplates.toJson(it)) }
     })
 
     private fun JsonElement?.text(max: Int = MAX_TEXT) = (this as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.length <= max }
@@ -191,7 +197,8 @@ object Backup {
         }.toMap()
         val grants = (root["grants"] as? JsonArray).orEmpty().take(MAX_GRANTS).mapNotNull(::grant)
             .distinctBy { it.packageName to it.userId }
-        return Data(root["app_version"].text().orEmpty(), root["created"].number()?.longOrNull ?: 0, settings, grants)
+        val templates = (root["templates"] as? JsonArray)?.let(ScopeTemplates::fromJson)
+        return Data(root["app_version"].text().orEmpty(), root["created"].number()?.longOrNull ?: 0, settings, grants, templates)
     }
 
     private val pointer get() = ShizukuSettings.getBackupPointer()
@@ -273,7 +280,7 @@ object Backup {
             Grant(pi.packageName, userId, scopes, services, signers)
         }
         val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
-        return Data(version, System.currentTimeMillis(), settings(prefs.all), grants)
+        return Data(version, System.currentTimeMillis(), settings(prefs.all), grants, ScopeTemplates.user())
     }
 
     /** Writes a backup into the folder and removes the oldest ones beyond "Keep backups". Returns the file name. */
@@ -332,6 +339,8 @@ object Backup {
             }
         }
         editor.apply()
+        // A backup from before the templates leaves the ones of this device alone.
+        shown.data.templates?.let(ScopeTemplates::save)
         val confirmed = shown.restore.map { it.first }.toSet()
         return plan(context, shown.data).restore.filter { it.first in confirmed }.mapNotNull { (grant, uid) ->
             runCatching {

@@ -57,7 +57,7 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
                     if (enabled) {
                         // A timed grant stays one.
                         if (!AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid).on) {
-                            AuthorizationManager.grant(pi.packageName, pi.applicationInfo!!.uid)
+                            AuthorizationManager.grant(pi.packageName, pi.applicationInfo!!.uid, template = true)
                         }
                     } else {
                         AuthorizationManager.revoke(pi.packageName, pi.applicationInfo!!.uid)

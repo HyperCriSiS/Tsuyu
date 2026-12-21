@@ -65,8 +65,10 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
             if (!grant) {
                 AuthorizationManager.revoke(packageName, uid)
             } else {
-                AuthorizationManager.grant(packageName, uid)
+                AuthorizationManager.grant(packageName, uid, template = true)
             }
+        } catch (e: IllegalStateException) {
+            // The template for new apps could not be applied: nothing was granted.
         } catch (e: SecurityException) {
             val uid = try {
                 Shizuku.getUid()
@@ -81,7 +83,7 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
                             .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
                         .setPositiveButton(android.R.string.ok, null)
                         .setNeutralButton(R.string.adb_limited_allow_anyway) { _, _ ->
-                            runCatching { AuthorizationManager.grant(packageName, ai.uid, configOnly = true) }
+                            runCatching { AuthorizationManager.grant(packageName, ai.uid, configOnly = true, template = true) }
                             adapter.notifyItemChanged(adapterPosition, Any())
                             adapter.notifyItemChanged(0)
                         }

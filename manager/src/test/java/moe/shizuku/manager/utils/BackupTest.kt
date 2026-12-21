@@ -1,5 +1,6 @@
 package moe.shizuku.manager.utils
 
+import moe.shizuku.manager.authorization.ScopeTemplate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -29,6 +30,18 @@ class BackupTest {
             listOf(grant, grant.copy(packageName = "com.example.other", userId = 10, scopes = Scopes.ALL, services = emptyList())),
         )
         assertEquals(data, Backup.decode(Backup.encode(data)))
+    }
+
+    @Test
+    fun `templates are written and read back, and an old backup has none`() {
+        val templates = listOf(ScopeTemplate("Launcher", 9, listOf("android.content.pm.IPackageManager")), ScopeTemplate("Shell", 2))
+        val data = Backup.Data("1.2.3", 1700000000000, mapOf("new_app_template" to "user:Launcher"), listOf(grant), templates)
+        assertEquals(data, Backup.decode(Backup.encode(data)))
+        assertEquals(emptyList<ScopeTemplate>(), Backup.decode(Backup.encode(data.copy(templates = emptyList())))!!.templates)
+        // Null keeps the templates of the device when such a backup is restored.
+        assertNull(Backup.decode(file())!!.templates)
+        assertNull(Backup.decode(file().dropLast(1) + ""","templates":"x"}""")!!.templates)
+        assertEquals(listOf(templates[1]), Backup.decode(file().dropLast(1) + ""","templates":[{"name":"Shell","scopes":2},{"name":"bad"}]}""")!!.templates)
     }
 
     @Test

@@ -43,6 +43,7 @@ format is meant to be read and written by other backup tools as well.
 | `created` | integer | Creation time in milliseconds since the Unix epoch. Informational. |
 | `settings` | object | The settings of the settings screen by their preference key. Values are booleans, integers, strings or arrays of strings. |
 | `grants` | array | The apps that are allowed all the time. Grants for a limited time are not backed up. |
+| `templates` | array | Optional. The templates the user saved in the "Allowed access" dialog, each with `name` (string, at most 50 characters), `scopes` and `services` as in a grant. Restoring replaces the saved templates. A file without the key leaves them alone. |
 
 A grant:
 

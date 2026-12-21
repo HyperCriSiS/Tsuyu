@@ -150,6 +150,12 @@
             android:summary="%s"
             android:title="@string/settings_revoke_unused" />
 
+        <rikka.preference.SimpleMenuPreference
+            android:defaultValue=""
+            android:key="new_app_template"
+            android:summary="%s"
+            android:title="@string/settings_new_app_template" />
+
         <SwitchPreferenceCompat
             android:key="usage_indicator"
             android:summary="@string/settings_usage_indicator_summary"

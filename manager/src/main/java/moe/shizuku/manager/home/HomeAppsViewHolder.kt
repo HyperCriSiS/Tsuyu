@@ -7,6 +7,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.core.view.isVisible
 import com.google.android.material.snackbar.Snackbar
 import moe.shizuku.manager.R
@@ -25,6 +27,7 @@ import moe.shizuku.manager.utils.AppIconCache
 import moe.shizuku.manager.utils.ShizukuSystemApis
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.UserHandleCompat
+import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
 import java.io.File
 import java.util.Locale
@@ -61,8 +64,31 @@ class HomeAppsViewHolder(
 
     private val filterBar = AppsFilterBar.attach(binding, ::bindRows)
 
+    /** The rows picked while "Select" is on, by [entry]. */
+    private val selected = HashSet<String>()
+
+    private val leaveSelection = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            filterBar.selecting = false
+        }
+    }
+
     init {
         binding.title.setText(R.string.tab_apps)
+        filterBar.onSelecting { on ->
+            selected.clear()
+            leaveSelection.remove()
+            if (on) runCatching { itemView.context.asActivity<ComponentActivity>() }.getOrNull()
+                ?.onBackPressedDispatcher?.addCallback(leaveSelection)
+            onBind()
+        }
+        // Off screen, the back key must not be taken for a selection nobody sees.
+        itemView.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) {}
+            override fun onViewDetachedFromWindow(v: View) {
+                filterBar.selecting = false
+            }
+        })
     }
 
     // Binder calls fail when the service dies while the list is shown; the card hides on the next reload.
@@ -105,7 +131,8 @@ class HomeAppsViewHolder(
         val label = ai.loadLabel(itemView.context.packageManager).toString()
         try {
             if (on) {
-                AuthorizationManager.grant(pi.packageName, ai.uid)
+                // "Resume" turns back on what was on. Any other grant is a new one and gets the template for new apps.
+                AuthorizationManager.grant(pi.packageName, ai.uid, template = log)
                 if (log) ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
                 // Turned on by hand while paused: no longer waiting for "Resume".
                 paused.let { if (entry(pi) in it) paused = it - entry(pi) }
@@ -189,6 +216,30 @@ class HomeAppsViewHolder(
             }
         }
 
+        if (filterBar.selecting) {
+            // Apps that are gone are no longer picked.
+            selected.retainAll(apps.map(::entry).toSet())
+            fun picked() = apps.filter { entry(it) in selected }
+            binding.action.isVisible = true
+            binding.action.setOnClickListener {
+                // An app with a timed grant shows as on and is skipped: it must not become permanent.
+                val off = picked().filterNot(::isOn)
+                val change = {
+                    off.forEach { setGranted(it, true) }
+                    filterBar.selecting = false
+                    onChanged()
+                }
+                if (off.isEmpty()) change() else context.confirmGrant(context.getString(R.string.button_allow), change)
+            }
+            binding.action2.isVisible = true
+            binding.action2.setOnClickListener {
+                // A failed read is not "off": such an app is turned off as well.
+                picked().filter { states[entry(it)]?.on != false }.forEach { setGranted(it, false) }
+                filterBar.selecting = false
+                onChanged()
+            }
+        }
+
         bindRows()
 
         // One call per app: the rows show "Allowed" until the scopes are known.
@@ -212,9 +263,14 @@ class HomeAppsViewHolder(
         val focused = binding.rows.focusedChild?.tag
         binding.rows.removeAllViews()
         val shown = filterBar.apply(entries) { it.second }
-        binding.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
-        binding.action2.text = context.getString(action2Label).let {
-            if (action2Label == R.string.home_apps_resume) it else bulkLabel(it, entries.size, shown.size, locale)
+        if (filterBar.selecting) {
+            binding.action.setText(R.string.button_allow)
+            binding.action2.setText(R.string.apps_revoke)
+        } else {
+            binding.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
+            binding.action2.text = context.getString(action2Label).let {
+                if (action2Label == R.string.home_apps_resume) it else bulkLabel(it, entries.size, shown.size, locale)
+            }
         }
         for ((pi, app) in shown) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
@@ -263,11 +319,18 @@ class HomeAppsViewHolder(
             row.switchWidget.setOnCheckedChangeListener { _, checked -> if (!showing && checked != on) toggle() }
             row.root.setOnClickListener {
                 when {
+                    filterBar.selecting -> {
+                        row.checkbox.toggle()
+                        if (row.checkbox.isChecked) selected += entry(pi) else selected -= entry(pi)
+                    }
                     UsageInsight.isAccessLogEnabled() -> showAccessLog(context, app.label, ai.uid, pi.packageName)
                     on -> showScopes(context, app.label, ai.uid, pi.packageName, onChanged)
                     else -> toggle()
                 }
             }
+            row.switchWidget.isVisible = !filterBar.selecting
+            row.checkbox.isVisible = filterBar.selecting
+            row.checkbox.isChecked = entry(pi) in selected
             row.root.setOnLongClickListener {
                 showScopes(context, app.label, ai.uid, pi.packageName, onChanged)
                 true

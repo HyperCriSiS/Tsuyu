@@ -46,6 +46,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.*
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.ScopeTemplates
 import moe.shizuku.manager.authorization.confirmWithScreenLock
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.app.SnackbarHelper
@@ -379,6 +380,16 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             context.getString(R.string.revoke_unused_after_days, 30),
             context.getString(R.string.revoke_unused_after_days, 90),
         )
+
+        findPreference<ListPreference>(ScopeTemplates.KEY_NEW_APPS)!!.apply {
+            // "Everything" is what an app gets without a template.
+            val builtIn = ScopeTemplates.BUILT_IN.drop(1)
+            val user = ScopeTemplates.user()
+            entries = (listOf(context.getString(R.string.off)) + builtIn.map { context.getString(it.title) } + user.map { it.name }).toTypedArray()
+            entryValues = (listOf("") + builtIn.map { ScopeTemplates.value(it) } + user.map { ScopeTemplates.value(it) }).toTypedArray()
+            // The template it named was deleted.
+            if (value !in entryValues) value = ""
+        }
 
         tcpPortPreference.apply {
             isVisible = tcpModePreference.isVisible && tcpModePreference.isChecked
