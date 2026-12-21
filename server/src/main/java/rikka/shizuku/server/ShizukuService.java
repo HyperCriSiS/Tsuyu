@@ -887,7 +887,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
         boolean stored = configManager.setScopes(uid, packages, (scopes & Scopes.ALL) == Scopes.ALL ? null : scopes,
                 services == null || services.isEmpty() ? null : services);
-        if (reduces) {
+        boolean clientAllowed = false;
+        for (ClientRecord record : clientManager.findClients(uid)) {
+            clientAllowed |= record.allowed;
+        }
+        if (Scopes.endsUse(reduces, entry != null && entry.isAllowed(),
+                clientManager.timedGrants.isActive(uid, SystemClock.elapsedRealtime()), clientAllowed)) {
             // What the app started with the scopes it had ends, as with a revoke.
             tsuyuService.events.removeUid(uid);
             for (String packageName : packages) {

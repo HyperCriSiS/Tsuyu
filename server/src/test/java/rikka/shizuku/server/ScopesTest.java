@@ -67,6 +67,16 @@ public class ScopesTest {
     }
 
     @Test
+    public void limitingAnAppWithoutAccessEndsNothing() {
+        // The template for new apps limits an app that waits for the answer to its request.
+        assertFalse(Scopes.endsUse(true, false, false, false));
+        assertTrue(Scopes.endsUse(true, true, false, false));
+        assertTrue(Scopes.endsUse(true, false, true, false));
+        assertTrue(Scopes.endsUse(true, false, false, true));
+        assertFalse(Scopes.endsUse(false, true, true, true));
+    }
+
+    @Test
     public void namingFewerServicesTakesSomethingAway() {
         String pm = "android.content.pm.IPackageManager";
         String power = "android.os.IPowerManager";

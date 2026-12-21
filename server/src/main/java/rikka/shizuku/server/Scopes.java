@@ -71,6 +71,19 @@ public final class Scopes {
     }
 
     /**
+     * Whether a change of the scopes has to end what the app runs. An app without access runs nothing through
+     * the server: it may be waiting for the answer to its request, which a stop would take from it.
+     *
+     * @param reduces       the change takes a scope or a system service away
+     * @param allowed       the app is allowed all the time
+     * @param timed         the app has a grant for a limited time that still lasts
+     * @param clientAllowed a process of the app is allowed, as after "Only this time"
+     */
+    static boolean endsUse(boolean reduces, boolean allowed, boolean timed, boolean clientAllowed) {
+        return reduces && (allowed || timed || clientAllowed);
+    }
+
+    /**
      * What a transaction of an app uses: the shell, a user service or, as an empty name, a system service.
      * Null if it uses nothing. Setting a system property is something the shell does. Reading one is not
      * limited.
