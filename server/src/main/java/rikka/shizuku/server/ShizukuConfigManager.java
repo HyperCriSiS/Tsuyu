@@ -168,6 +168,7 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             if (packages.isEmpty()) {
                 LOGGER.i("remove config for uid %d since it has gone", entry.uid);
                 config.packages.remove(entry);
+                UserServiceProcesses.killClient(entry.uid);
                 changed = true;
                 continue;
             }
@@ -193,6 +194,7 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             if (packagesChanged) {
                 LOGGER.i("remove config for uid %d since the packages for it changed", entry.uid);
                 config.packages.remove(entry);
+                UserServiceProcesses.killClient(entry.uid);
                 changed = true;
             }
         }
@@ -241,6 +243,10 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
 
                 updateLocked(uid, packages, GrantSync.MASK, values);
                 changed = true;
+                if ((stored & ConfigManager.FLAG_ALLOWED) != 0 && (values & ConfigManager.FLAG_ALLOWED) == 0) {
+                    // Taken away while the server did not run, unlike the commands the app started before.
+                    UserServiceProcesses.killClient(uid);
+                }
             }
         }
 
@@ -288,6 +294,10 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             if (deadline <= 0 || entry.signers == null || !readSigners(entry.uid, current, new LinkedHashSet<>())
                     || SignerCheck.check(entry.signers, current, Collections.emptySet()) != SignerCheck.Result.MATCH) {
                 LOGGER.i("the timed grant for uid %d does not continue", entry.uid);
+                ShizukuConfig.PackageEntry kept = findLocked(entry.uid);
+                if (kept == null || !kept.isAllowed()) {
+                    UserServiceProcesses.killClient(entry.uid);
+                }
                 continue;
             }
             entry.elapsed = deadline;

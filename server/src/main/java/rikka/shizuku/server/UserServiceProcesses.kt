@@ -52,33 +52,46 @@ object UserServiceProcesses {
      * every user service process, which is what a previous server instance left behind.
      */
     @JvmStatic
-    fun kill(managerPackage: String, token: String?) = kill("user service") { dir, environ ->
-        hasToken(environ, token)
-            && (token != null || isUserService(read(File(dir, "cmdline")), environ, managerPackage))
+    fun kill(managerPackage: String, token: String?) {
+        kill("user service") { dir, environ ->
+            hasToken(environ, token)
+                && (token != null || isUserService(read(File(dir, "cmdline")), environ, managerPackage))
+        }
     }
 
     /**
      * Kills the shells and commands of an app that lost access, with everything they started. The end of the
-     * app alone only asks the process it started itself to end.
+     * app alone only asks the process it started itself to end. A process that took the mark out of its
+     * environment is not found.
      */
     @JvmStatic
-    fun killClient(clientUid: Int) = kill("client") { _, environ -> isOfClient(environ, clientUid) }
+    fun killClient(clientUid: Int) {
+        // What a process starts while its turn has not come is found by the next pass.
+        repeat(3) { if (!kill("client", anyUid = true) { _, environ -> isOfClient(environ, clientUid) }) return }
+    }
 
-    private fun kill(what: String, matches: (dir: File, environ: String) -> Boolean) {
+    /**
+     * @param anyUid also processes that gave up the root rights of this one. Without root, others can't be read
+     * @return whether anything matched
+     */
+    private fun kill(what: String, anyUid: Boolean = false, matches: (dir: File, environ: String) -> Boolean): Boolean {
+        var found = false
         val uid = Os.getuid()
         val self = Os.getpid()
         File("/proc").listFiles()?.forEach { dir ->
             val pid = dir.name.toIntOrNull() ?: return@forEach
             if (pid == self) return@forEach
             try {
-                if (Os.stat(dir.path).st_uid != uid) return@forEach
+                if (!(anyUid && uid == 0) && Os.stat(dir.path).st_uid != uid) return@forEach
                 if (matches(dir, read(File(dir, "environ")))) {
                     Log.i("ShizukuServer", "kill $what process $pid")
                     Process.killProcess(pid)
+                    found = true
                 }
             } catch (e: Exception) {
                 // The process is gone or not readable, so it is not ours
             }
         }
+        return found
     }
 }
