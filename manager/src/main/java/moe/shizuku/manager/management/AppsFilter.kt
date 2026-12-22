@@ -52,16 +52,10 @@ class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> U
 
     val query get() = if (binding.search.isVisible) binding.search.text.toString() else ""
 
-    /** Whether the rows are picked for one action on several apps. Only a list that calls [onSelecting] offers it. */
-    var selecting: Boolean
-        get() = binding.select.isChecked
-        set(value) { binding.select.isChecked = value }
-
-    private var selectable = false
-
-    fun onSelecting(listener: (Boolean) -> Unit) {
-        selectable = true
-        binding.select.setOnCheckedChangeListener { _, checked -> listener(checked) }
+    /** Shows the "Templates" chip. Only a list that calls this offers it. */
+    fun onTemplates(listener: () -> Unit) {
+        binding.templates.isVisible = true
+        binding.templates.setOnClickListener { listener() }
     }
 
     init {
@@ -78,8 +72,6 @@ class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> U
         binding.search.isVisible = ShizukuSettings.getAppsSearch()
         if (!binding.search.isVisible && binding.search.length() > 0) binding.search.text?.clear()
         binding.sort.isVisible = count > 1
-        binding.select.isVisible = selectable && count > 1
-        if (!binding.select.isVisible) selecting = false
     }
 
     fun <T> apply(items: List<T>, entry: (T) -> AppEntry) = filterApps(items, query, sort, entry)
