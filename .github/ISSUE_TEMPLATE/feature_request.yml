@@ -10,7 +10,7 @@ body:
       options:
         - label: I searched through all [open/closed issues](https://github.com/HyperCriSiS/Tsuyu/issues) and confirmed that this is a new feature request
           required: true
-        - label: I am using the latest version of Shizuku
+        - label: I am using the latest version of Tsuyu
           required: true
 
   - type: textarea

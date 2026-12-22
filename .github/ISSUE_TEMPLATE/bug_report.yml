@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug of Shizuku
+description: Report a bug of Tsuyu
 labels: bug
 
 body:
@@ -8,13 +8,13 @@ body:
     attributes:
       label: Before You Begin
       options:
-        - label: I am reporting an issue with Shizuku itself, NOT an issue about compatibility with another app
+        - label: I am reporting an issue with Tsuyu itself, NOT an issue about compatibility with another app
           required: true
         - label: I read the [help page](https://github.com/HyperCriSiS/Tsuyu/blob/master/HELP.md#troubleshooting) and followed all relevant troubleshooting steps
           required: true
         - label: I searched through all [issues](https://github.com/HyperCriSiS/Tsuyu/issues) and confirmed that this is a new bug
           required: true
-        - label: I am using the latest version of Shizuku
+        - label: I am using the latest version of Tsuyu
           required: true
 
   - type: checkboxes
@@ -22,9 +22,9 @@ body:
     attributes:
       label: Requirements
       options:
-        - label: Shizuku is not running in a virtual environment or broken ROM (e.g., GrapheneOS)
+        - label: Tsuyu is not running in a virtual environment
           required: true
-        - label: Xposed is not installed/enabled for Shizuku
+        - label: Xposed is not installed/enabled for Tsuyu
           required: true  
 
   - type: dropdown
@@ -41,7 +41,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Shizuku Version
+      label: Tsuyu Version
     validations:
       required: true 
 
