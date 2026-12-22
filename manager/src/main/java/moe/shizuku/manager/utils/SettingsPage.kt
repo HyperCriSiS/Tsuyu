@@ -28,9 +28,7 @@ sealed class SettingsPage(
 
         object WirelessDebugging : Developer() {
             override fun buildIntent(context: Context): Intent {
-                if (Build.BRAND in setOf("xiaomi", "redmi", "poco")) {
-                    HighlightWirelessDebugging.buildIntent(context)
-                }
+                if (Build.BRAND.lowercase() in setOf("xiaomi", "redmi", "poco")) return HighlightWirelessDebugging.buildIntent(context)
 
                 return Intent(TileService.ACTION_QS_TILE_PREFERENCES).apply {
                     val packageName = "com.android.settings"
