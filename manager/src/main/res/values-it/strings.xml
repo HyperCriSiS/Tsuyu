@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">Su MIUI e HyperOS, attiva anche \"Debug USB (Impostazioni di sicurezza)\" e imposta il risparmio batteria di Tsuyu su \"Nessuna restrizione\".</string>
     <string name="diagnostics_vendor_samsung">One UI mette in stop le app inutilizzate. Aggiungi Tsuyu a \"App mai in stop\" nelle impostazioni della batteria.</string>
     <string name="diagnostics_vendor_huawei">EMUI e MagicOS chiudono le app in background. Imposta Tsuyu su \"Gestisci manualmente\" in avvio app e consenti tutto.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS e realme UI fermano le app in background e possono disattivare il debug wireless. Consenti l\'attività in background per Tsuyu nelle sue impostazioni della batteria.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS e realme UI fermano le app in background e possono disattivare il debug wireless. Consenti l\'attività in background per Tsuyu nelle sue impostazioni della batteria. Se le app non riescono a ottenere l\'accesso, attiva \"Disattiva monitoraggio autorizzazioni\" nelle Opzioni sviluppatore e riavvia Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS e OriginOS fermano le app in background. Consenti a Tsuyu un consumo energetico elevato in background.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS e itel OS chiudono le app in background. Consenti l\'avvio automatico di Tsuyu e imposta il suo utilizzo della batteria su \"Senza restrizioni\". Se l\'accoppiamento con la notifica non funziona, attiva \"Accoppiamento classico\" nelle Impostazioni.</string>
     <string name="settings_advanced">Avanzate</string>
     <string name="settings_legacy_pairing">Accoppiamento classico</string>
     <string name="settings_legacy_pairing_summary">Inserisci il codice di accoppiamento in una finestra invece che in una notifica</string>

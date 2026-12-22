@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI болон HyperOS дээр \"USB debugging (Security settings)\"-ийг мөн асааж, Tsuyu-ийн батерей хэмнэгчийг \"Хязгаарлалтгүй\" болгоно уу.</string>
     <string name="diagnostics_vendor_samsung">One UI ашиглаагүй апп-уудыг нойрсуулдаг. Батерейны тохиргооноос Tsuyu-г \"Хэзээ ч нойрсохгүй апп\"-д нэмнэ үү.</string>
     <string name="diagnostics_vendor_huawei">EMUI болон MagicOS далд апп-уудыг хаадаг. Апп эхлүүлэх тохиргоонд Tsuyu-г \"Гараар удирдах\" болгож, бүгдийг зөвшөөрнө үү.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS болон realme UI далд апп-уудыг зогсоож, утасгүй дебагийг унтрааж магадгүй. Батерейны тохиргоонд Tsuyu-д далд үйл ажиллагааг зөвшөөрнө үү.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS болон realme UI далд апп-уудыг зогсоож, утасгүй дебагийг унтрааж магадгүй. Батерейны тохиргоонд Tsuyu-д далд үйл ажиллагааг зөвшөөрнө үү. Хэрэв апп-ууд хандалт авч чадахгүй бол Хөгжүүлэгчийн сонголтууд дотор \"Зөвшөөрлийн хяналтыг идэвхгүй болгох\"-ыг асааж, Tsuyu-г дахин эхлүүлнэ үү.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS болон OriginOS далд апп-уудыг зогсооно. Tsuyu-д далд ажиллах үеийн өндөр цахилгаан хэрэглээг зөвшөөрнө үү.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS болон itel OS далд апп-уудыг хаадаг. Tsuyu-д автоматаар эхлэхийг зөвшөөрч, батерей ашиглалтыг \"Хязгаарлалтгүй\" болгоно уу. Мэдэгдлээр хослуулах боломжгүй бол Тохиргоо хэсгээс \"Хуучин хослуулалт\"-ыг асаана уу.</string>
     <string name="settings_advanced">Нарийвчилсан</string>
     <string name="settings_legacy_pairing">Хуучин хослуулалт</string>
     <string name="settings_legacy_pairing_summary">Хослуулах кодыг мэдэгдлийн оронд цонхонд оруулна</string>

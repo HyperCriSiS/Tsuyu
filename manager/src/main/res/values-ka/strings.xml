@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI-სა და HyperOS-ზე ასევე ჩართეთ \"USB debugging (Security settings)\" და Tsuyu-სთვის ბატარეის დამზოგველი დააყენეთ \"შეზღუდვების გარეშე\".</string>
     <string name="diagnostics_vendor_samsung">One UI იძინებს გამოუყენებელ აპებს. დაამატეთ Tsuyu ბატარეის პარამეტრებში \"არასდროს მძინარე აპებში\".</string>
     <string name="diagnostics_vendor_huawei">EMUI და MagicOS ხურავენ ფონურ აპებს. აპის გაშვების პარამეტრებში Tsuyu-ს დაუყენეთ \"ხელით მართვა\" და ყველაფერი დაუშვით.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS და realme UI აჩერებენ ფონურ აპებს და შეიძლება გამორთონ უსადენო გამართვა. ბატარეის პარამეტრებში Tsuyu-ს ფონური აქტივობა დაუშვით.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS და realme UI აჩერებენ ფონურ აპებს და შეიძლება გამორთონ უსადენო გამართვა. ბატარეის პარამეტრებში Tsuyu-ს ფონური აქტივობა დაუშვით. თუ აპები წვდომას ვერ იღებენ, დეველოპერის პარამეტრებში ჩართეთ \"ნებართვების მონიტორინგის გათიშვა\" და ხელახლა გაუშვით Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS და OriginOS აჩერებენ ფონურ აპებს. Tsuyu-ს დაუშვით ფონზე მაღალი ენერგომოხმარება.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS და itel OS ხურავენ ფონურ აპებს. დაუშვით Tsuyu-ს ავტომატური გაშვება და ბატარეის მოხმარება დააყენეთ \"შეუზღუდავზე\". თუ შეტყობინებით დაწყვილება არ მუშაობს, პარამეტრებში ჩართეთ \"ძველი დაწყვილება\".</string>
     <string name="settings_advanced">დამატებითი</string>
     <string name="settings_legacy_pairing">ძველი დაწყვილება</string>
     <string name="settings_legacy_pairing_summary">დაწყვილების კოდის შეყვანა შეტყობინების ნაცვლად დიალოგში</string>

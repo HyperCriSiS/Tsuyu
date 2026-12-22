@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">Sur MIUI et HyperOS, activez aussi \"Débogage USB (Paramètres de sécurité)\" et réglez l\'économiseur de batterie de Tsuyu sur \"Sans restrictions\".</string>
     <string name="diagnostics_vendor_samsung">One UI met en veille les applications inutilisées. Ajoutez Tsuyu à \"Applications jamais en veille\" dans les paramètres de la batterie.</string>
     <string name="diagnostics_vendor_huawei">EMUI et MagicOS ferment les applications en arrière-plan. Réglez Tsuyu sur \"Gérer manuellement\" dans le lancement des applications et autorisez tout.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS et realme UI arrêtent les applications en arrière-plan et peuvent désactiver le débogage sans fil. Autorisez l\'activité en arrière-plan pour Tsuyu dans ses paramètres de batterie.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS et realme UI arrêtent les applications en arrière-plan et peuvent désactiver le débogage sans fil. Autorisez l\'activité en arrière-plan pour Tsuyu dans ses paramètres de batterie. Si des applications n\'obtiennent pas l\'accès, activez \"Désactiver la surveillance des autorisations\" dans les options pour les développeurs et redémarrez Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS et OriginOS arrêtent les applications en arrière-plan. Autorisez Tsuyu à consommer beaucoup d\'énergie en arrière-plan.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS et itel OS ferment les applications en arrière-plan. Autorisez le démarrage automatique de Tsuyu et réglez son utilisation de la batterie sur \"Sans restriction\". Si l\'association avec la notification ne fonctionne pas, activez \"Association classique\" dans les paramètres.</string>
     <string name="settings_advanced">Avancé</string>
     <string name="settings_legacy_pairing">Association classique</string>
     <string name="settings_legacy_pairing_summary">Saisir le code d\'association dans une boîte de dialogue plutôt que dans une notification</string>

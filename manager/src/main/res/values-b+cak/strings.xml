@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">Pa MIUI chuqa\' HyperOS, tijaq chuqa\' \"USB debugging (Security settings)\" chuqa\' tiya\' ri bateria tzijonem richin Tsuyu pa \"No restrictions\".</string>
     <string name="diagnostics_vendor_samsung">One UI nuk\'ayij ri taq samajib\'äl majun nokisäx. Tatz\'ib\'aj Tsuyu pa \"Never sleeping apps\" pa bateria taq b\'anob\'äl.</string>
     <string name="diagnostics_vendor_huawei">EMUI chuqa\' MagicOS nujaq taq samajib\'äl pa rukamik. Tiya\' Tsuyu pa \"Manage manually\" pa app launch chuqa\' tiya\' ruq\'ij ronojel.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS chuqa\' realme UI nitzaq taq samajib\'äl pa rukamik chuqa\' nitzaq wireless tzukuxïk. Tiya\' ruq\'ij samaj pa rukamik richin Tsuyu pa bateria taq b\'anob\'äl.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS chuqa\' realme UI nitzaq taq samajib\'äl pa rukamik chuqa\' nitzaq wireless tzukuxïk. Tiya\' ruq\'ij samaj pa rukamik richin Tsuyu pa bateria taq b\'anob\'äl. We ri taq chokoy man yetikïr ta ye\'ok, tatzija\' \"Disable permission monitoring\" pa Developer options chuqa\' tatikirisaj chik Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS chuqa\' OriginOS nitzaq taq samajib\'äl pa rukamik. Tiya\' ruq\'ij nimaq\' bateria samaj pa rukamik richin Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS chuqa\' itel OS nikitz\'apij ri taq chokoy pa rukamik. Tiya\' q\'ij chi re Tsuyu richin nutikirisaj ri\' ruyon chuqa\' taya\' ri rokisaxik bateria pa \"Man q\'aton ta\". We ri junamaxik rik\'in ri rutzijol man nisamäj ta, tatzija\' \"Ojer junamaxik\" pa Runuk\'ulem.</string>
     <string name="settings_advanced">Nim chik</string>
     <string name="settings_legacy_pairing">Ojer junamaxik</string>
     <string name="settings_legacy_pairing_summary">Taya\' ri kodigo pa jun ventana pa rubi\' ri rutzijol</string>

@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">На MIUI и HyperOS вклучете го и \"USB debugging (Security settings)\" и поставете го штедачот на батерија за Tsuyu на \"Без ограничувања\".</string>
     <string name="diagnostics_vendor_samsung">One UI ги става неупотребуваните апликации во мирување. Додајте го Tsuyu во \"Апликации што никогаш не мируваат\" во поставките за батерија.</string>
     <string name="diagnostics_vendor_huawei">EMUI и MagicOS ги затвораат апликациите во позадина. Поставете го Tsuyu на \"Рачно управување\" во управувањето со стартување на апликации и дозволете сè.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS и realme UI ги запираат апликациите во позадина и може да го исклучат безжичното дебагирање. Дозволете активност во позадина за Tsuyu во неговите поставки за батерија.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS и realme UI ги запираат апликациите во позадина и може да го исклучат безжичното дебагирање. Дозволете активност во позадина за Tsuyu во неговите поставки за батерија. Ако апликациите не добиваат пристап, вклучете „Оневозможи следење дозволи“ во Опции за програмери и рестартирајте го Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS и OriginOS ги запираат апликациите во позадина. Дозволете му на Tsuyu висока потрошувачка на енергија во позадина.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS и itel OS ги затвораат апликациите во позадина. Дозволете автоматско стартување за Tsuyu и поставете ја потрошувачката на батерија на \"Неограничено\". Ако спарувањето преку известувањето не функционира, вклучете \"Старо спарување\" во Поставки.</string>
     <string name="settings_advanced">Напредно</string>
     <string name="settings_legacy_pairing">Старо спарување</string>
     <string name="settings_legacy_pairing_summary">Внесете го кодот за спарување во дијалог наместо во известување</string>

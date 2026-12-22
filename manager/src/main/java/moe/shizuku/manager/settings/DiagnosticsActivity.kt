@@ -237,5 +237,6 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         Vendor.HUAWEI -> R.string.diagnostics_vendor_huawei
         Vendor.OPPO -> R.string.diagnostics_vendor_oppo
         Vendor.VIVO -> R.string.diagnostics_vendor_vivo
+        Vendor.TRANSSION -> R.string.diagnostics_vendor_transsion
     }
 }

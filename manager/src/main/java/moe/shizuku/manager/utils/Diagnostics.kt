@@ -78,14 +78,15 @@ object Diagnostics {
         else -> Transport.USB
     }
 
-    enum class Vendor { XIAOMI, SAMSUNG, HUAWEI, OPPO, VIVO }
+    enum class Vendor { XIAOMI, SAMSUNG, HUAWEI, OPPO, VIVO, TRANSSION }
 
-    fun vendor(manufacturer: String): Vendor? = when (manufacturer.lowercase()) {
+    fun vendor(manufacturer: String): Vendor? = when (manufacturer.lowercase().substringBefore(' ')) {
         "xiaomi", "redmi", "poco" -> Vendor.XIAOMI
         "samsung" -> Vendor.SAMSUNG
         "huawei", "honor" -> Vendor.HUAWEI
         "oneplus", "oppo", "realme" -> Vendor.OPPO
         "vivo", "iqoo" -> Vendor.VIVO
+        "tecno", "infinix", "itel" -> Vendor.TRANSSION
         else -> null
     }
 

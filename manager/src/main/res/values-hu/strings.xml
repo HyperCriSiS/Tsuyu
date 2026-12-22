@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI és HyperOS rendszeren kapcsolja be az \"USB-hibakeresés (Biztonsági beállítások)\" lehetőséget is, és állítsa a Tsuyu akkumulátorkímélőjét \"Nincs korlátozás\" értékre.</string>
     <string name="diagnostics_vendor_samsung">A One UI alvó módba teszi a nem használt alkalmazásokat. Adja hozzá a Tsuyut a \"Soha nem alvó alkalmazások\" listához az akkumulátor beállításaiban.</string>
     <string name="diagnostics_vendor_huawei">Az EMUI és a MagicOS bezárja a háttéralkalmazásokat. Állítsa a Tsuyut \"Kézi kezelés\" értékre az alkalmazásindításnál, és engedélyezzen mindent.</string>
-    <string name="diagnostics_vendor_oppo">A ColorOS és a realme UI leállítja a háttéralkalmazásokat, és kikapcsolhatja a vezeték nélküli hibakeresést. Engedélyezze a háttértevékenységet a Tsuyunak az akkumulátorbeállításaiban.</string>
+    <string name="diagnostics_vendor_oppo">A ColorOS és a realme UI leállítja a háttéralkalmazásokat, és kikapcsolhatja a vezeték nélküli hibakeresést. Engedélyezze a háttértevékenységet a Tsuyunak az akkumulátorbeállításaiban. Ha az alkalmazások nem kapnak hozzáférést, kapcsolja be az \"Engedélyfigyelés letiltása\" beállítást a Fejlesztői beállításokban, és indítsa újra a Tsuyut.</string>
     <string name="diagnostics_vendor_vivo">A Funtouch OS és az OriginOS leállítja a háttéralkalmazásokat. Engedélyezze a Tsuyunak a magas háttér-energiafelhasználást.</string>
+    <string name="diagnostics_vendor_transsion">A HiOS, az XOS és az itel OS bezárja a háttéralkalmazásokat. Engedélyezze a Tsuyu automatikus indítását, és állítsa az akkumulátorhasználatát \"Korlátlan\" értékre. Ha az értesítéses párosítás nem működik, kapcsolja be a \"Régi típusú párosítás\" lehetőséget a Beállításokban.</string>
     <string name="settings_advanced">Speciális</string>
     <string name="settings_legacy_pairing">Régi típusú párosítás</string>
     <string name="settings_legacy_pairing_summary">A párosítási kód megadása párbeszédpanelen az értesítés helyett</string>

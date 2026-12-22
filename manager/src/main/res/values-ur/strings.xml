@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI اور HyperOS پر \"USB debugging (Security settings)\" بھی آن کریں اور Tsuyu کے لیے بیٹری سیور کو \"کوئی پابندی نہیں\" پر سیٹ کریں۔</string>
     <string name="diagnostics_vendor_samsung">One UI غیر استعمال شدہ ایپس کو سلیپ میں ڈال دیتا ہے۔ بیٹری کی ترتیبات میں Tsuyu کو \"کبھی نہ سونے والی ایپس\" میں شامل کریں۔</string>
     <string name="diagnostics_vendor_huawei">EMUI اور MagicOS بیک گراؤنڈ ایپس کو بند کر دیتے ہیں۔ ایپ لانچ کے تحت Tsuyu کو \"دستی طور پر منظم کریں\" پر سیٹ کریں اور سب کچھ کی اجازت دیں۔</string>
-    <string name="diagnostics_vendor_oppo">ColorOS اور realme UI بیک گراؤنڈ ایپس کو روک دیتے ہیں اور وائرلیس ڈیبگنگ بند کر سکتے ہیں۔ بیٹری کی ترتیبات میں Tsuyu کے لیے بیک گراؤنڈ سرگرمی کی اجازت دیں۔</string>
+    <string name="diagnostics_vendor_oppo">ColorOS اور realme UI بیک گراؤنڈ ایپس کو روک دیتے ہیں اور وائرلیس ڈیبگنگ بند کر سکتے ہیں۔ بیٹری کی ترتیبات میں Tsuyu کے لیے بیک گراؤنڈ سرگرمی کی اجازت دیں۔ اگر ایپس کو رسائی نہ ملے تو \"ڈیولپر کے اختیارات\" میں \"اجازت کی نگرانی غیر فعال کریں\" آن کریں اور Tsuyu کو دوبارہ شروع کریں۔</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS اور OriginOS بیک گراؤنڈ ایپس کو روک دیتے ہیں۔ Tsuyu کے لیے بیک گراؤنڈ میں زیادہ بجلی کے استعمال کی اجازت دیں۔</string>
+    <string name="diagnostics_vendor_transsion">HiOS، XOS اور itel OS بیک گراؤنڈ ایپس کو بند کر دیتے ہیں۔ Tsuyu کو آٹو اسٹارٹ کی اجازت دیں اور اس کا بیٹری استعمال \"غیر محدود\" پر سیٹ کریں۔ اگر اطلاع کے ذریعے جوڑی بنانا کام نہ کرے تو ترتیبات میں \"پرانا طریقۂ جوڑی بنانا\" آن کریں۔</string>
     <string name="settings_advanced">جدید</string>
     <string name="settings_legacy_pairing">پرانا طریقۂ جوڑی بنانا</string>
     <string name="settings_legacy_pairing_summary">جوڑی بنانے کا کوڈ اطلاع کے بجائے ڈائیلاگ میں درج کریں</string>

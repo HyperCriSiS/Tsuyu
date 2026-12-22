@@ -241,8 +241,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI və HyperOS-də həmçinin \"USB sazlama (Təhlükəsizlik ayarları)\" seçimini aktiv edin və Tsuyu üçün batareya qənaətini \"Məhdudiyyət yoxdur\" edin.</string>
     <string name="diagnostics_vendor_samsung">One UI istifadə olunmayan tətbiqləri yuxuya qoyur. Batareya ayarlarında Tsuyu-nu \"Heç vaxt yatmayan tətbiqlər\" siyahısına əlavə edin.</string>
     <string name="diagnostics_vendor_huawei">EMUI və MagicOS arxa plan tətbiqlərini bağlayır. Tətbiq işə salınması bölməsində Tsuyu-nu \"Əl ilə idarə et\" edin və hər şeyə icazə verin.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS və realme UI arxa plan tətbiqlərini dayandırır və simsiz sazlamanı söndürə bilər. Batareya ayarlarında Tsuyu üçün arxa plan fəaliyyətinə icazə verin.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS və realme UI arxa plan tətbiqlərini dayandırır və simsiz sazlamanı söndürə bilər. Batareya ayarlarında Tsuyu üçün arxa plan fəaliyyətinə icazə verin. Tətbiqlər giriş əldə edə bilmirsə, Developer seçimlərində \"İcazə monitorinqini deaktiv et\" seçimini aktiv edin və Tsuyu-nu yenidən başladın.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS və OriginOS arxa plan tətbiqlərini dayandırır. Tsuyu üçün yüksək arxa plan enerji istifadəsinə icazə verin.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS və itel OS arxa plan tətbiqlərini bağlayır. Tsuyu üçün avtomatik başlamağa icazə verin və batareya istifadəsini \"Məhdudiyyətsiz\" edin. Bildirişlə cütləşdirmə alınmırsa, Ayarlarda \"Köhnə cütləşdirmə\" seçimini aktiv edin.</string>
     <string name="settings_advanced">Əlavə</string>
     <string name="settings_legacy_pairing">Köhnə cütləşdirmə</string>
     <string name="settings_legacy_pairing_summary">Cütləşdirmə kodunu bildiriş əvəzinə dialoqda daxil edin</string>
