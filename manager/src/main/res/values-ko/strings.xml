@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu는 페어링 안내와 시작 문제 알림에 알림을 사용합니다.</string>
     <string name="diagnostics_hint_boot">부팅 시 시작을 사용하려면 배터리 최적화를 끄고 로컬 네트워크 접근도 허용해야 합니다.</string>
     <string name="diagnostics_hint_service">홈 화면에서 시작하세요.</string>
+    <string name="diagnostics_usb_default">기본 USB 설정</string>
+    <string name="diagnostics_hint_usb_default">Android는 화면이 잠길 때마다 USB를 전환하며, 이 때문에 Tsuyu가 중지될 수 있습니다. \"데이터 전송 안함\"으로 설정하면 막을 수 있습니다.</string>
+    <string name="usb_default_change_message">\"데이터 전송 안함\"으로 설정할까요? 이렇게 하면 Tsuyu가 중지될 수 있습니다. 저절로 다시 시작되지 않으면 다시 시작하세요.\n\n나중에 USB로 파일을 복사하려면 USB 알림에서 파일 전송을 선택하세요.</string>
+    <string name="usb_default_change">변경</string>
     <string name="diagnostics_copy_report">보고서 복사</string>
     <string name="diagnostics_report_copied">보고서를 복사했습니다</string>
     <string name="diagnostics_device">이 기기의 알려진 문제</string>

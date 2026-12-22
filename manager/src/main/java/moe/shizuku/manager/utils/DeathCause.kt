@@ -19,14 +19,20 @@ enum class DeathCause(val title: Int) {
     USB_CHANGED(R.string.home_check_death_usb_changed),
     SCREEN_OFF(R.string.home_check_death_screen_off);
 
-    /** The one thing to change on this device, or null when the title says it all. */
-    fun fix(manufacturer: String, sdk: Int): Int? = when {
-        // The screen does not touch USB, so this is about wireless debugging and the background.
+    /**
+     * The one thing to change on this device, or null when the title says it all.
+     *
+     * @param usbSwitches see [UsbDefault.switches]. When it is true the home screen has a row of its own for it.
+     */
+    fun fix(manufacturer: String, sdk: Int, usbSwitches: Boolean?): Int? = when {
+        usbSwitches == true && this != USB_DEBUGGING_OFF -> null
+        // USB stays as it is when the screen locks, so this is about wireless debugging and the background.
         this == SCREEN_OFF -> R.string.home_check_death_fix_screen_off
         // Auto Blocker came with One UI 6 (Android 14).
         manufacturer.equals("samsung", true) && sdk >= 34 -> R.string.home_check_death_fix_samsung
         this == USB_DEBUGGING_OFF -> null
         manufacturer.lowercase() in XIAOMI -> R.string.home_check_death_fix_xiaomi
+        usbSwitches == false -> null
         else -> R.string.home_check_death_fix_usb_config
     }
 

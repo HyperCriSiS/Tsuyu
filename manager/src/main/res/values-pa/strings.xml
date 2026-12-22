@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu ਜੋੜਾਬੱਧ ਕਰਨ ਅਤੇ ਸ਼ੁਰੂਆਤੀ ਸਮੱਸਿਆਵਾਂ ਦੱਸਣ ਲਈ ਸੂਚਨਾਵਾਂ ਵਰਤਦਾ ਹੈ।</string>
     <string name="diagnostics_hint_boot">ਬੂਟ ਵੇਲੇ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਬੰਦ ਹੋਣਾ ਅਤੇ ਸਥਾਨਕ ਨੈੱਟਵਰਕ ਪਹੁੰਚ ਵੀ ਲੋੜੀਂਦੀ ਹੈ।</string>
     <string name="diagnostics_hint_service">ਇਸਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ।</string>
+    <string name="diagnostics_usb_default">ਪੂਰਵ-ਨਿਰਧਾਰਤ USB ਸੰਰੂਪਣ</string>
+    <string name="diagnostics_hint_usb_default">Android ਹਰ ਵਾਰ ਸਕ੍ਰੀਨ ਲਾਕ ਹੋਣ ਉੱਤੇ USB ਬਦਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਨਾਲ Tsuyu ਰੁਕ ਸਕਦਾ ਹੈ। \"ਕੋਈ ਡਾਟਾ ਟ੍ਰਾਂਸਫ਼ਰ ਨਹੀਂ\" ਇਸ ਤੋਂ ਬਚਾਉਂਦਾ ਹੈ।</string>
+    <string name="usb_default_change_message">ਇਸਨੂੰ \"ਕੋਈ ਡਾਟਾ ਟ੍ਰਾਂਸਫ਼ਰ ਨਹੀਂ\" ਉੱਤੇ ਸੈੱਟ ਕਰਨਾ ਹੈ? ਇਸ ਨਾਲ Tsuyu ਰੁਕ ਸਕਦਾ ਹੈ। ਜੇ ਇਹ ਆਪਣੇ-ਆਪ ਵਾਪਸ ਨਾ ਆਵੇ, ਤਾਂ ਇਸਨੂੰ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।\n\nਬਾਅਦ ਵਿੱਚ USB ਰਾਹੀਂ ਫ਼ਾਈਲਾਂ ਕਾਪੀ ਕਰਨ ਲਈ, USB ਸੂਚਨਾ ਵਿੱਚ ਫ਼ਾਈਲ ਟ੍ਰਾਂਸਫ਼ਰ ਚੁਣੋ।</string>
+    <string name="usb_default_change">ਬਦਲੋ</string>
     <string name="diagnostics_copy_report">ਰਿਪੋਰਟ ਕਾਪੀ ਕਰੋ</string>
     <string name="diagnostics_report_copied">ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ</string>
     <string name="diagnostics_device">ਇਸ ਡੀਵਾਈਸ ਉੱਤੇ ਜਾਣੀ-ਪਛਾਣੀ ਸਮੱਸਿਆ</string>

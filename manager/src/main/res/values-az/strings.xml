@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu cütləşmə üçün və başlama problemlərini bildirmək üçün bildirişlərdən istifadə edir.</string>
     <string name="diagnostics_hint_boot">Açılışda başlatma üçün həmçinin batareya optimallaşdırması söndürülməli və yerli şəbəkəyə giriş açıq olmalıdır.</string>
     <string name="diagnostics_hint_service">Əsas ekrandan başladın.</string>
+    <string name="diagnostics_usb_default">Defolt USB konfiqurasiyası</string>
+    <string name="diagnostics_hint_usb_default">Android ekran hər kilidləndikdə USB rejimini dəyişir və bu, Tsuyu-nu dayandıra bilər. \"Data ötürülməsi yoxdur\" bunun qarşısını alır.</string>
+    <string name="usb_default_change_message">\"Data ötürülməsi yoxdur\" olaraq təyin edilsin? Bu, Tsuyu-nu dayandıra bilər. Özü yenidən işə düşməsə, onu yenidən başladın.\n\nSonradan USB ilə fayl köçürmək üçün USB bildirişində fayl ötürülməsini seçin.</string>
+    <string name="usb_default_change">Dəyiş</string>
     <string name="diagnostics_copy_report">Hesabatı kopyala</string>
     <string name="diagnostics_report_copied">Hesabat kopyalandı</string>
     <string name="diagnostics_device">Bu cihazda məlum problem</string>

@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu använder aviseringar för parkoppling och för att rapportera startproblem.</string>
     <string name="diagnostics_hint_boot">Start vid uppstart kräver också att batterioptimering är av och åtkomst till lokalt nätverk.</string>
     <string name="diagnostics_hint_service">Starta den på startskärmen.</string>
+    <string name="diagnostics_usb_default">Standardkonfiguration för USB</string>
+    <string name="diagnostics_hint_usb_default">Android växlar USB varje gång skärmen låses, och det kan stoppa Tsuyu. \"Ingen dataöverföring\" förhindrar det.</string>
+    <string name="usb_default_change_message">Ställa in på \"Ingen dataöverföring\"? Det kan stoppa Tsuyu. Om den inte startar igen av sig själv startar du den på nytt.\n\nOm du vill kopiera filer via USB senare väljer du filöverföring i USB-aviseringen.</string>
+    <string name="usb_default_change">Ändra</string>
     <string name="diagnostics_copy_report">Kopiera rapport</string>
     <string name="diagnostics_report_copied">Rapporten kopierades</string>
     <string name="diagnostics_device">Känt problem på den här enheten</string>

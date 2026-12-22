@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu nutzt Benachrichtigungen fürs Koppeln und für Meldungen zu Startproblemen.</string>
     <string name="diagnostics_hint_boot">Start beim Hochfahren braucht außerdem ausgeschaltete Akkuoptimierung und Zugriff auf das lokale Netzwerk.</string>
     <string name="diagnostics_hint_service">Starte es auf dem Startbildschirm.</string>
+    <string name="diagnostics_usb_default">Standard-USB-Konfiguration</string>
+    <string name="diagnostics_hint_usb_default">Android schaltet USB bei jedem Sperren des Bildschirms um, und das kann Tsuyu stoppen. „Keine Datenübertragung“ verhindert das.</string>
+    <string name="usb_default_change_message">Auf „Keine Datenübertragung“ stellen? Das kann Tsuyu stoppen. Falls es nicht von selbst wieder startet, starte es erneut.\n\nUm später Dateien über USB zu kopieren, wähle in der USB-Benachrichtigung die Dateiübertragung.</string>
+    <string name="usb_default_change">Ändern</string>
     <string name="diagnostics_copy_report">Bericht kopieren</string>
     <string name="diagnostics_report_copied">Bericht kopiert</string>
     <string name="diagnostics_device">Bekanntes Problem auf diesem Gerät</string>

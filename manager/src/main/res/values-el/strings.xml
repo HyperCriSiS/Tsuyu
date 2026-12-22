@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Το Tsuyu χρησιμοποιεί ειδοποιήσεις για τη σύζευξη και για να αναφέρει προβλήματα εκκίνησης.</string>
     <string name="diagnostics_hint_boot">Η εκκίνηση κατά την ενεργοποίηση απαιτεί επίσης απενεργοποιημένη βελτιστοποίηση μπαταρίας και πρόσβαση στο τοπικό δίκτυο.</string>
     <string name="diagnostics_hint_service">Ξεκινήστε το από την αρχική οθόνη.</string>
+    <string name="diagnostics_usb_default">Προεπιλεγμένη διαμόρφωση USB</string>
+    <string name="diagnostics_hint_usb_default">Το Android αλλάζει τη λειτουργία USB κάθε φορά που κλειδώνει η οθόνη και αυτό μπορεί να σταματήσει το Tsuyu. Το «Χωρίς μεταφορά δεδομένων» το αποτρέπει.</string>
+    <string name="usb_default_change_message">Να οριστεί σε «Χωρίς μεταφορά δεδομένων»; Αυτό μπορεί να σταματήσει το Tsuyu. Αν δεν επανέλθει από μόνο του, ξεκινήστε το ξανά.\n\nΓια να αντιγράψετε αργότερα αρχεία μέσω USB, επιλέξτε τη μεταφορά αρχείων στην ειδοποίηση USB.</string>
+    <string name="usb_default_change">Αλλαγή</string>
     <string name="diagnostics_copy_report">Αντιγραφή αναφοράς</string>
     <string name="diagnostics_report_copied">Η αναφορά αντιγράφηκε</string>
     <string name="diagnostics_device">Γνωστό πρόβλημα σε αυτήν τη συσκευή</string>

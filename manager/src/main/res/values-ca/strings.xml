@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu utilitza notificacions per a l\'aparellament i per informar de problemes d\'inici.</string>
     <string name="diagnostics_hint_boot">L\'inici en arrencar també requereix desactivar l\'optimització de la bateria i l\'accés a la xarxa local.</string>
     <string name="diagnostics_hint_service">Inicieu-lo a la pantalla d\'inici.</string>
+    <string name="diagnostics_usb_default">Configuració d\'USB predeterminada</string>
+    <string name="diagnostics_hint_usb_default">Android canvia el mode USB cada vegada que es bloqueja la pantalla, i això pot aturar Tsuyu. «Sense transferència de dades» ho evita.</string>
+    <string name="usb_default_change_message">Voleu definir-ho com a «Sense transferència de dades»? Això pot aturar Tsuyu. Si no torna a engegar-se sol, inicieu-lo de nou.\n\nPer copiar fitxers per USB més endavant, trieu la transferència de fitxers a la notificació d\'USB.</string>
+    <string name="usb_default_change">Canvia</string>
     <string name="diagnostics_copy_report">Copia l\'informe</string>
     <string name="diagnostics_report_copied">Informe copiat</string>
     <string name="diagnostics_device">Problema conegut en aquest dispositiu</string>

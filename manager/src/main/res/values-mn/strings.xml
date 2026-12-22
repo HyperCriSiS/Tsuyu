@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu нь хослуулах болон эхлэх үеийн асуудлыг мэдээлэхэд мэдэгдэл ашигладаг.</string>
     <string name="diagnostics_hint_boot">Асахад эхлэх нь батерейн оновчлолыг унтраах болон локал сүлжээний хандалтыг мөн шаарддаг.</string>
     <string name="diagnostics_hint_service">Үүнийг үндсэн дэлгэцээс эхлүүлнэ үү.</string>
+    <string name="diagnostics_usb_default">Өгөгдмөл USB тохиргоо</string>
+    <string name="diagnostics_hint_usb_default">Дэлгэц түгжигдэх бүрд Android USB-г сэлгэдэг бөгөөд энэ нь Tsuyu-г зогсоож магадгүй. \"Өгөгдөл дамжуулахгүй\" сонголт үүнээс сэргийлнэ.</string>
+    <string name="usb_default_change_message">\"Өгөгдөл дамжуулахгүй\" болгож тохируулах уу? Энэ нь Tsuyu-г зогсоож магадгүй. Хэрэв өөрөө дахин ажиллахгүй бол дахин эхлүүлнэ үү.\n\nДараа нь USB-ээр файл хуулахын тулд USB мэдэгдлээс файл дамжуулахыг сонгоно уу.</string>
+    <string name="usb_default_change">Өөрчлөх</string>
     <string name="diagnostics_copy_report">Тайлан хуулах</string>
     <string name="diagnostics_report_copied">Тайланг хууллаа</string>
     <string name="diagnostics_device">Энэ төхөөрөмж дээрх мэдэгдэж буй асуудал</string>

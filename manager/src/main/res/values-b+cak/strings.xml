@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu nrokisaj tzijonem richin ruk\'ulaxik chuqa\' richin nuk\'üt ri k\'ayewal toq nitikir.</string>
     <string name="diagnostics_hint_boot">Tikirisaxïk toq nijaqatäj nrajo\' chi bateria rutzilajsaxïk tzaqom chuqa\' local network ruqaxik jaqom.</string>
     <string name="diagnostics_hint_service">Tatikirisaj pa nab\'ey ruwäch.</string>
+    <string name="diagnostics_usb_default">Configuración de USB predeterminada</string>
+    <string name="diagnostics_hint_usb_default">Android nujäl ri USB jantape\' toq nitz\'apïx ri ruwäch, chuqa\' ri\' nitikïr nutanaba\' Tsuyu. «Sin transferencia de datos» nuq\'ät re\'.</string>
+    <string name="usb_default_change_message">¿La niya\' pa «Sin transferencia de datos»? Re\' nitikïr nuq\'ät ri Tsuyu. We man nitikïr ta chik ruyon, tatikirisaj chik.\n\nRichin ye\'awasaj wuj rik\'in USB chi rij, tacha\' ri rujaloj taq wuj pa ri rutzijol USB.</string>
+    <string name="usb_default_change">Tijal</string>
     <string name="diagnostics_copy_report">Tiwachib\'ëx rub\'anikil</string>
     <string name="diagnostics_report_copied">Xwachib\'ëx rub\'anikil</string>
     <string name="diagnostics_device">Etaman k\'ayewal pa re b\'anöy</string>

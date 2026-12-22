@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu përdor njoftimet për çiftimin dhe për të raportuar probleme gjatë nisjes.</string>
     <string name="diagnostics_hint_boot">Nisja gjatë ndezjes kërkon gjithashtu çaktivizimin e optimizimit të baterisë dhe qasje në rrjetin vendor.</string>
     <string name="diagnostics_hint_service">Nise nga ekrani kryesor.</string>
+    <string name="diagnostics_usb_default">Konfigurimi i parazgjedhur i USB-së</string>
+    <string name="diagnostics_hint_usb_default">Android e ndërron USB-në sa herë që ekrani kyçet dhe kjo mund ta ndalojë Tsuyu. \"Asnjë transferim të dhënash\" e parandalon këtë.</string>
+    <string name="usb_default_change_message">Të caktohet në \"Asnjë transferim të dhënash\"? Kjo mund ta ndalojë Tsuyu. Nëse nuk rikthehet vetë, niseni përsëri.\n\nPër të kopjuar skedarë me USB më vonë, zgjidh transferimin e skedarëve te njoftimi i USB-së.</string>
+    <string name="usb_default_change">Ndrysho</string>
     <string name="diagnostics_copy_report">Kopjo raportin</string>
     <string name="diagnostics_report_copied">Raporti u kopjua</string>
     <string name="diagnostics_device">Problem i njohur në këtë pajisje</string>

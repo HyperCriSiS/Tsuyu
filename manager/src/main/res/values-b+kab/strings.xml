@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu tseqdac ilɣa i usdukkel akked wawal ɣef uguren n usenker.</string>
     <string name="diagnostics_hint_boot">Asenker deg usenker n unagraw yesra daɣen ammeslay n tbaṭri yensa d unekcum ɣer uzeṭṭa adigan yermed.</string>
     <string name="diagnostics_hint_service">Sekker-it seg ugdil agejdan.</string>
+    <string name="diagnostics_usb_default">Tawila USB tamezwert</string>
+    <string name="diagnostics_hint_usb_default">Android ibeddil askar USB yal tikkelt mi ara yettwasekkeṛ ugdil, ayagi yezmer ad yesseḥbes Tsuyu. \"Ulac asiweḍ n yisefka\" ad t-yezzi.</string>
+    <string name="usb_default_change_message">Ad t-terreḍ ɣer \"Ulac asiweḍ n yisefka\"? Aya yezmer ad yesseḥbes Tsuyu. Ma ur d-yuɣal ara weḥd-s, ssenker-it tikkelt-nniḍen.\n\nAkken ad tneɣleḍ ifuyla s USB ticki, fren asiweḍ n yifuyla deg ulɣu USB.</string>
+    <string name="usb_default_change">Beddel</string>
     <string name="diagnostics_copy_report">Nɣel aneqqis</string>
     <string name="diagnostics_report_copied">Aneqqis yettwanɣel</string>
     <string name="diagnostics_device">Ugur yettwasnen deg yibenk-a</string>

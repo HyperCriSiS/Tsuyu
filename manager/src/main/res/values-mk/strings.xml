@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu користи известувања за спарување и за пријавување проблеми при стартување.</string>
     <string name="diagnostics_hint_boot">Стартувањето при подигање бара и исклучена оптимизација на батеријата и пристап до локална мрежа.</string>
     <string name="diagnostics_hint_service">Стартувајте го од почетниот екран.</string>
+    <string name="diagnostics_usb_default">Стандардна USB-конфигурација</string>
+    <string name="diagnostics_hint_usb_default">Android го префрла USB при секое заклучување на екранот, а тоа може да го запре Tsuyu. „Без пренос на податоци“ го спречува тоа.</string>
+    <string name="usb_default_change_message">Да се постави на „Без пренос на податоци“? Тоа може да го запре Tsuyu. Ако не се врати сам, стартувајте го повторно.\n\nЗа подоцна да копирате датотеки преку USB, изберете пренос на датотеки во известувањето за USB.</string>
+    <string name="usb_default_change">Промени</string>
     <string name="diagnostics_copy_report">Копирај извештај</string>
     <string name="diagnostics_report_copied">Извештајот е копиран</string>
     <string name="diagnostics_device">Познат проблем на овој уред</string>

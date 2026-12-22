@@ -18,6 +18,7 @@ class DiagnosticsTest {
     private val healthy = Diagnostics.Input(
         developerOptions = true, env = env, wirelessSupported = true, onWifi = true, batteryExempt = true,
         notifications = true, localNetwork = true, startOnBoot = true, transport = Transport.WIRELESS,
+        usbSwitches = false,
     )
 
     private fun status(input: Diagnostics.Input) = Diagnostics.evaluate(input).associate { it.id to it.status }
@@ -36,6 +37,13 @@ class DiagnosticsTest {
         val adbOff = env.copy(usbDebugging = false, wirelessDebugging = false)
         assertEquals(Status.OK, status(unreadable.copy(env = adbOff, transport = Transport.TCP))[Id.DEVELOPER_OPTIONS])
         assertEquals(Status.PROBLEM, status(unreadable.copy(env = adbOff, transport = null))[Id.DEVELOPER_OPTIONS])
+    }
+
+    @Test
+    fun usbThatSwitchesWithTheLockIsAWarning() {
+        assertEquals(Status.WARNING, status(healthy.copy(usbSwitches = true))[Id.USB_DEFAULT])
+        assertNull(status(healthy.copy(usbSwitches = null))[Id.USB_DEFAULT])
+        assertNull(status(healthy.copy(usbSwitches = true, env = env.copy(root = true)))[Id.USB_DEFAULT])
     }
 
     @Test

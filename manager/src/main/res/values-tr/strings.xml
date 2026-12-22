@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu, eşleştirme ve başlatma sorunlarını bildirmek için bildirimleri kullanır.</string>
     <string name="diagnostics_hint_boot">Açılışta başlatma için pil optimizasyonunun kapalı olması ve yerel ağ erişimi de gerekir.</string>
     <string name="diagnostics_hint_service">Ana ekrandan başlatın.</string>
+    <string name="diagnostics_usb_default">Varsayılan USB yapılandırması</string>
+    <string name="diagnostics_hint_usb_default">Android, ekran her kilitlendiğinde USB\'yi değiştirir ve bu Tsuyu\'yu durdurabilir. \"Veri aktarımı yok\" bunu önler.</string>
+    <string name="usb_default_change_message">\"Veri aktarımı yok\" olarak ayarlansın mı? Bu işlem Tsuyu\'yu durdurabilir. Kendiliğinden geri gelmezse yeniden başlatın.\n\nDaha sonra USB ile dosya kopyalamak için USB bildiriminden dosya aktarımını seçin.</string>
+    <string name="usb_default_change">Değiştir</string>
     <string name="diagnostics_copy_report">Raporu kopyala</string>
     <string name="diagnostics_report_copied">Rapor kopyalandı</string>
     <string name="diagnostics_device">Bu cihazda bilinen sorun</string>
