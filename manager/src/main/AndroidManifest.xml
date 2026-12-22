@@ -78,6 +78,11 @@
 
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
+        <!-- Lets the apps list notice apps that are installed or removed while it is open. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
     </queries>
 
     <application
