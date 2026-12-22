@@ -785,7 +785,9 @@ def work_profile():
         ask_for_access("Allow all the time", user)
         shell(f"am force-stop {TSUYU}")
         open_tab("Status", "Tsuyu is running")
-        wait("the app twice in the list", lambda: sum(node[0].startswith("Tsuyu API check") for node in nodes()) == 2, 30)
+        # Only the switches, which carry the name of the app like the rows do.
+        wait("the app twice in the list", lambda: sum(node[0].startswith("Tsuyu API check") and node[3] is not None
+                                                      for node in nodes()) == 2, 30)
     finally:
         shell(f"pm remove-user {user}", timeout=120)
 

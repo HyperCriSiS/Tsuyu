@@ -364,6 +364,8 @@ class HomeAppsViewHolder(
                     else -> toggle()
                 }
             }
+            // The switch is a stop of its own for screen readers, which would only say "off, switch".
+            row.switchWidget.contentDescription = app.label
             row.switchWidget.isVisible = !selecting
             row.checkbox.isVisible = selecting
             row.checkbox.isChecked = entry(pi) in selected
