@@ -39,6 +39,20 @@ object SettingsHelper {
     fun isDebuggingLocked(): Boolean =
         ShizukuSettings.getLocalPreferences().getString(KEY_DEBUGGING_LOCKED, null) == Build.FINGERPRINT
 
+    /** No start can turn wireless debugging on, so it has to stay on for the next one. */
+    fun needsWirelessOn(context: Context): Boolean = needsWirelessOn(
+        isDebuggingLocked(), context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED,
+        ShizukuSettings.getLastLaunchMode()
+    )
+
+    /** The server grants the permission when it starts. Missing after a start over adb, the manufacturer keeps adb from granting it. */
+    internal fun needsWirelessOn(locked: Boolean, granted: Boolean, launchMode: Int): Boolean =
+        locked || (!granted && launchMode == ShizukuSettings.LaunchMethod.ADB)
+
+    /** False only when wireless debugging is off for sure. Asks no server, so it never blocks. */
+    fun mayBeWireless(context: Context): Boolean =
+        isHidden(WIRELESS_DEBUGGING) || Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1
+
     /** Whether wireless debugging is on. Null when Android hides it and no server runs to read it. */
     fun isWirelessOn(context: Context): Boolean? =
         if (!isHidden(WIRELESS_DEBUGGING)) Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1

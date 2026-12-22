@@ -19,6 +19,8 @@ Tsuyu receives `WRITE_SECURE_SETTINGS` automatically the first time you start it
 adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS
 ```
 
+Some OnePlus, OPPO and realme devices refuse this permission, even from a computer. Tsuyu can start by itself there only while Wireless debugging is on already: set **Keep wireless debugging on** to **Only on trusted Wi-Fi** or **Always**. If a reboot turns Wireless debugging off, a notification asks you to turn it on, and the start goes on from there. With **TCP mode**, Tsuyu also comes back after a crash without Wi-Fi.
+
 On Android 11 and 12, Wireless debugging forgets which networks you allowed. After each reboot, tap **Allow** when Android asks whether to allow debugging on this network.
 
 The **Log** tab, filtered by **Boot**, shows every step of the last start on boot and why it failed.
