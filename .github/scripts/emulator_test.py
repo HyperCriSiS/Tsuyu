@@ -550,6 +550,19 @@ def automation():
     send("Stop")
     wait("end of the server after the stop intent", lambda: not server(), 30)
     expect("stopped")
+
+    # A start that fails has to end as well, or the button to start stays off. The app cannot reach adb here.
+    uid = shell(f"pm list packages -U {TSUYU}").split("uid:")[1].split()[0]
+    refuse = f"OUTPUT -o lo -p tcp -m owner --uid-owner {uid} -j REJECT --reject-with tcp-reset"
+    shell(f"su 0 iptables -I {refuse}")
+    try:
+        send("Start")
+        wait("refused connection", lambda: int(shell("su 0 iptables -L OUTPUT 1 -n -v -x").split()[0]) > 0, 90)
+        # The first one comes before the start itself, which then tries for ten seconds.
+        time.sleep(15)
+        expect("stopped")
+    finally:
+        shell(f"su 0 iptables -D {refuse}")
     send("Start")
     wait_server("server after the start intent")
     expect("running")
