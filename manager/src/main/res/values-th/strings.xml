@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu ใช้การแจ้งเตือนสำหรับการจับคู่และการรายงานปัญหาตอนเริ่มทำงาน</string>
     <string name="diagnostics_hint_boot">การเริ่มทำงานเมื่อเปิดเครื่องต้องปิดการเพิ่มประสิทธิภาพแบตเตอรี่และอนุญาตการเข้าถึงเครือข่ายภายในด้วย</string>
     <string name="diagnostics_hint_service">เริ่มทำงานได้ที่หน้าจอหลัก</string>
+    <string name="diagnostics_usb_default">การกำหนดค่า USB เริ่มต้น</string>
+    <string name="diagnostics_hint_usb_default">Android จะสลับ USB ทุกครั้งที่ล็อกหน้าจอ ซึ่งอาจทำให้ Tsuyu หยุดทำงาน การเลือก \"ไม่มีการโอนข้อมูล\" จะป้องกันปัญหานี้</string>
+    <string name="usb_default_change_message">ตั้งเป็น \"ไม่มีการโอนข้อมูล\" ไหม การทำเช่นนี้อาจทำให้ Tsuyu หยุดทำงาน หากไม่กลับมาเอง ให้เริ่มใหม่อีกครั้ง\n\nหากต้องการคัดลอกไฟล์ผ่าน USB ในภายหลัง ให้เลือกการโอนไฟล์ในการแจ้งเตือน USB</string>
+    <string name="usb_default_change">เปลี่ยน</string>
     <string name="diagnostics_copy_report">คัดลอกรายงาน</string>
     <string name="diagnostics_report_copied">คัดลอกรายงานแล้ว</string>
     <string name="diagnostics_device">ปัญหาที่ทราบในอุปกรณ์นี้</string>

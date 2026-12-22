@@ -11,12 +11,15 @@ import androidx.core.net.toUri
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.provider.Settings
 import android.widget.Toast
 import androidx.core.app.NotificationManagerCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -28,6 +31,7 @@ import com.google.android.material.color.MaterialColors
 import androidx.preference.PreferenceFragmentCompat
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.app.AppBarFragmentActivity
 import moe.shizuku.manager.home.StartActions
 import moe.shizuku.manager.utils.AdbEnvironment
@@ -41,6 +45,7 @@ import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UsbDefault
 import rikka.shizuku.Shizuku
 
 class DiagnosticsActivity : AppBarFragmentActivity() {
@@ -57,14 +62,22 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
     override fun onCreateRecyclerView(inflater: LayoutInflater, parent: ViewGroup, savedInstanceState: Bundle?): RecyclerView =
         super.onCreateRecyclerView(inflater, parent, savedInstanceState).apply { applySettingsInsets() }
 
-    override fun onResume() {
-        super.onResume()
-        // The environment may probe a port, which must not block the main thread.
-        val context = requireContext()
-        lifecycleScope.launch {
-            val (adb, wireless) = withContext(Dispatchers.IO) { AdbEnvironment.readForWifi(context) to SettingsHelper.isWirelessOn(context) }
-            refresh(adb.copy(wirelessDebugging = wireless == true), wirelessKnown = wireless != null)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        // Reads everything again on every return to this screen and when the service starts or stops.
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { ShizukuStateMachine.asFlow().collect { read() } }
         }
+    }
+
+    private suspend fun read() {
+        val context = requireContext()
+        // The environment may probe a port, which must not block the main thread.
+        val (adb, wireless) = withContext(Dispatchers.IO) {
+            UsbDefault.refresh()
+            AdbEnvironment.readForWifi(context) to SettingsHelper.isWirelessOn(context)
+        }
+        refresh(adb.copy(wirelessDebugging = wireless == true), wirelessKnown = wireless != null)
     }
 
     private fun refresh(adb: AdbEnvironment, wirelessKnown: Boolean) {
@@ -132,6 +145,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             startOnBoot = ShizukuSettings.getStartOnBoot(context).takeIf { bootSupported },
             transport = if (running) Diagnostics.transport(env) else null,
             wirelessNeeded = TrustedWifi.breaksStartOnBoot(context),
+            usbSwitches = UsbDefault.switches(),
         )
     }
 
@@ -143,6 +157,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         Id.USB_DEBUGGING -> context.getString(R.string.diagnostics_usb_debugging)
         Id.WIRELESS_DEBUGGING -> context.getString(R.string.diagnostics_wireless_debugging)
         Id.WIFI -> context.getString(if (input.onWifi) R.string.home_check_wifi else R.string.home_check_no_wifi)
+        Id.USB_DEFAULT -> context.getString(R.string.diagnostics_usb_default)
         Id.BATTERY -> context.getString(R.string.diagnostics_battery)
         Id.NOTIFICATIONS -> context.getString(R.string.diagnostics_notifications)
         Id.LOCAL_NETWORK -> context.getString(R.string.diagnostics_local_network)
@@ -163,6 +178,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         Id.USB_DEBUGGING -> R.string.diagnostics_hint_usb
         Id.WIRELESS_DEBUGGING -> R.string.diagnostics_hint_wireless
         Id.WIFI -> R.string.home_check_no_wifi_summary
+        Id.USB_DEFAULT -> R.string.diagnostics_hint_usb_default
         Id.BATTERY -> R.string.diagnostics_hint_battery
         Id.NOTIFICATIONS -> R.string.diagnostics_hint_notifications
         Id.LOCAL_NETWORK -> R.string.home_check_local_network_summary
@@ -178,12 +194,23 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         Id.USB_DEBUGGING -> SettingsPage.Developer.HighlightUsbDebugging::launch
         Id.WIRELESS_DEBUGGING -> SettingsPage.Developer.WirelessDebugging::launch
         Id.WIFI -> SettingsPage.InternetPanel::launch
+        // Only the running server can change it.
+        Id.USB_DEFAULT -> { c -> if (ShizukuStateMachine.isRunning()) confirmUsbDefault(c) else SettingsPage.Developer.HighlightUsbConfiguration.launch(c) }
         Id.BATTERY, Id.START_ON_BOOT -> { c -> runCatching { SettingsHelper.requestIgnoreBatteryOptimizations(c) } }
         Id.NOTIFICATIONS -> SettingsPage.Notifications.NotificationSettings::launch
         Id.LOCAL_NETWORK -> { c ->
             c.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${c.packageName}".toUri()))
         }
         Id.SERVICE -> null
+    }
+
+    private fun confirmUsbDefault(context: Context) {
+        AppAlertDialogBuilder(context)
+            .setTitle(R.string.diagnostics_usb_default)
+            .setMessage(R.string.usb_default_change_message)
+            .setPositiveButton(R.string.usb_default_change) { _, _ -> UsbDefault.turnOff(context.applicationContext) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun vendorHint(vendor: Vendor): Int = when (vendor) {

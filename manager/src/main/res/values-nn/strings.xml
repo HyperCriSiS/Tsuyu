@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu brukar varsel for paring og for å melde frå om startproblem.</string>
     <string name="diagnostics_hint_boot">Start ved oppstart krev også at batterioptimalisering er av og tilgang til lokalt nettverk.</string>
     <string name="diagnostics_hint_service">Start han frå startskjermen.</string>
+    <string name="diagnostics_usb_default">Standard USB-konfigurasjon</string>
+    <string name="diagnostics_hint_usb_default">Android byter USB kvar gong skjermen blir låst, og det kan stoppe Tsuyu. \"Inga dataoverføring\" hindrar det.</string>
+    <string name="usb_default_change_message">Setje han til \"Inga dataoverføring\"? Dette kan stoppe Tsuyu. Viss han ikkje startar att av seg sjølv, må du starte han på nytt.\n\nFor å kopiere filer over USB seinare, vel filoverføring i USB-varselet.</string>
+    <string name="usb_default_change">Endre</string>
     <string name="diagnostics_copy_report">Kopier rapport</string>
     <string name="diagnostics_report_copied">Rapporten er kopiert</string>
     <string name="diagnostics_device">Kjent problem på denne eininga</string>

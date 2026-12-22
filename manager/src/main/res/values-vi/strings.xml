@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu dùng thông báo để ghép nối và báo lỗi khởi động.</string>
     <string name="diagnostics_hint_boot">Tự khởi động khi bật máy cũng cần tắt tối ưu hóa pin và cho phép truy cập mạng cục bộ.</string>
     <string name="diagnostics_hint_service">Hãy khởi động trên màn hình chính.</string>
+    <string name="diagnostics_usb_default">Cấu hình USB mặc định</string>
+    <string name="diagnostics_hint_usb_default">Android chuyển đổi USB mỗi khi màn hình khóa và điều đó có thể làm Tsuyu dừng. \"Không truyền dữ liệu\" sẽ ngăn việc này.</string>
+    <string name="usb_default_change_message">Đặt thành \"Không truyền dữ liệu\"? Việc này có thể làm Tsuyu dừng. Nếu Tsuyu không tự chạy lại, hãy khởi động lại.\n\nĐể sao chép tệp qua USB sau này, hãy chọn truyền tệp trong thông báo USB.</string>
+    <string name="usb_default_change">Thay đổi</string>
     <string name="diagnostics_copy_report">Sao chép báo cáo</string>
     <string name="diagnostics_report_copied">Đã sao chép báo cáo</string>
     <string name="diagnostics_device">Sự cố đã biết trên thiết bị này</string>

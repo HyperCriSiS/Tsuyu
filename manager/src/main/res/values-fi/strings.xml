@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu käyttää ilmoituksia laiteparin muodostamiseen ja käynnistysongelmista kertomiseen.</string>
     <string name="diagnostics_hint_boot">Käynnistys laitteen käynnistyessä vaatii myös akun optimoinnin poiston käytöstä ja paikallisen verkon käytön.</string>
     <string name="diagnostics_hint_service">Käynnistä se aloitusnäytöllä.</string>
+    <string name="diagnostics_usb_default">USB-oletusmääritys</string>
+    <string name="diagnostics_hint_usb_default">Android vaihtaa USB-tilaa aina, kun näyttö lukittuu, ja se voi pysäyttää Tsuyun. \"Ei datansiirtoa\" estää tämän.</string>
+    <string name="usb_default_change_message">Asetetaanko arvoksi \"Ei datansiirtoa\"? Tämä voi pysäyttää Tsuyun. Jos se ei käynnisty itsestään uudelleen, käynnistä se uudelleen.\n\nJos haluat myöhemmin kopioida tiedostoja USB:n kautta, valitse tiedostonsiirto USB-ilmoituksesta.</string>
+    <string name="usb_default_change">Vaihda</string>
     <string name="diagnostics_copy_report">Kopioi raportti</string>
     <string name="diagnostics_report_copied">Raportti kopioitu</string>
     <string name="diagnostics_device">Tunnettu ongelma tällä laitteella</string>

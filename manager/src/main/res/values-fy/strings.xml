@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu brûkt meldingen foar keppelje en om startproblemen te melden.</string>
     <string name="diagnostics_hint_boot">Starte by opstarten hat ek batterijoptimalisaasje út en tagong ta lokaal netwurk nedich.</string>
     <string name="diagnostics_hint_service">Start it op it startskerm.</string>
+    <string name="diagnostics_usb_default">Standert USB-konfiguraasje</string>
+    <string name="diagnostics_hint_usb_default">Android skeakelt USB om elke kear as it skerm beskoattele wurdt, en dat kin Tsuyu stopje. “Gjin gegevensoerdracht” foarkomt dat.</string>
+    <string name="usb_default_change_message">Ynstelle op “Gjin gegevensoerdracht”? Dit kin Tsuyu stopje. As it net út himsels weromkomt, start it dan opnij.\n\nWolle jo letter bestannen fia USB kopiearje, kies dan bestânsoerdracht yn de USB-melding.</string>
+    <string name="usb_default_change">Wizigje</string>
     <string name="diagnostics_copy_report">Rapport kopiearje</string>
     <string name="diagnostics_report_copied">Rapport kopiearre</string>
     <string name="diagnostics_device">Bekend probleem op dit apparaat</string>

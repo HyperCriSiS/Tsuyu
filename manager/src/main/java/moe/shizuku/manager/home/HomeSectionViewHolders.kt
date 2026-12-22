@@ -31,7 +31,9 @@ import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UsbDefault
 import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
@@ -139,12 +141,16 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View, private val s
 
         setHeader(R.string.home_check_title)
         DeathCause.last()?.let { cause ->
-            addRow(Mark.WARN, context.getString(cause.title), cause.fix(Build.MANUFACTURER, Build.VERSION.SDK_INT)
+            addRow(Mark.WARN, context.getString(cause.title), cause.fix(Build.MANUFACTURER, Build.VERSION.SDK_INT, UsbDefault.switches())
                 ?.let { context.getString(it, context.getString(R.string.settings_keep_wireless_debugging)) })
         }
         if (StartActions.isRootPreferred()) {
             addRow(Mark.DONE, context.getString(R.string.home_check_root))
         } else {
+            if (UsbDefault.switches() == true) {
+                addRow(Mark.WARN, context.getString(R.string.diagnostics_usb_default), context.getString(R.string.diagnostics_hint_usb_default),
+                    button = R.string.button_open) { SettingsPage.Developer.HighlightUsbConfiguration.launch(it.context) }
+            }
             addRow(Mark.NONE, context.getString(R.string.development_settings),
                 button = R.string.button_open, onClick = openDeveloperSettings)
             val env = AdbEnvironment.read(context).copy(listeningPort = listeningPort)

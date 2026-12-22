@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu utilise des notifications pour l\'association et pour signaler les problèmes de démarrage.</string>
     <string name="diagnostics_hint_boot">Le démarrage au lancement du système nécessite aussi que l\'optimisation de la batterie soit désactivée et que l\'accès au réseau local soit autorisé.</string>
     <string name="diagnostics_hint_service">Lancez-le depuis l\'écran d\'accueil.</string>
+    <string name="diagnostics_usb_default">Configuration USB par défaut</string>
+    <string name="diagnostics_hint_usb_default">Android change le mode USB à chaque verrouillage de l\'écran, ce qui peut arrêter Tsuyu. « Aucun transfert de données » l\'empêche.</string>
+    <string name="usb_default_change_message">Régler sur « Aucun transfert de données » ? Cela peut arrêter Tsuyu. S\'il ne revient pas de lui-même, redémarrez-le.\n\nPour copier des fichiers par USB plus tard, choisissez le transfert de fichiers dans la notification USB.</string>
+    <string name="usb_default_change">Modifier</string>
     <string name="diagnostics_copy_report">Copier le rapport</string>
     <string name="diagnostics_report_copied">Rapport copié</string>
     <string name="diagnostics_device">Problème connu sur cet appareil</string>

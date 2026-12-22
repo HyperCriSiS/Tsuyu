@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu folosește notificările pentru asociere și pentru a raporta probleme la pornire.</string>
     <string name="diagnostics_hint_boot">Pornirea la boot necesită și optimizarea bateriei dezactivată și acces la rețeaua locală.</string>
     <string name="diagnostics_hint_service">Pornește-l din ecranul principal.</string>
+    <string name="diagnostics_usb_default">Configurația USB prestabilită</string>
+    <string name="diagnostics_hint_usb_default">Android comută USB de fiecare dată când ecranul se blochează, iar asta poate opri Tsuyu. \"Fără transfer de date\" previne acest lucru.</string>
+    <string name="usb_default_change_message">Setezi la \"Fără transfer de date\"? Acest lucru poate opri Tsuyu. Dacă nu revine singur, pornește-l din nou.\n\nCa să copiezi mai târziu fișiere prin USB, alege transferul de fișiere în notificarea USB.</string>
+    <string name="usb_default_change">Schimbă</string>
     <string name="diagnostics_copy_report">Copiază raportul</string>
     <string name="diagnostics_report_copied">Raport copiat</string>
     <string name="diagnostics_device">Problemă cunoscută pe acest dispozitiv</string>

@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyuは、ペア設定の案内と起動時の問題の報告に通知を使用します。</string>
     <string name="diagnostics_hint_boot">起動時の自動開始には、バッテリーの最適化をオフにすることとローカルネットワークへのアクセスも必要です。</string>
     <string name="diagnostics_hint_service">ホーム画面から起動してください。</string>
+    <string name="diagnostics_usb_default">デフォルトの USB 設定</string>
+    <string name="diagnostics_hint_usb_default">画面がロックされるたびにAndroidはUSBを切り替えるため、Tsuyuが停止することがあります。\"データ転送なし\"にすると防げます。</string>
+    <string name="usb_default_change_message">\"データ転送なし\"に設定しますか？これにより Tsuyu が停止することがあります。自動で再開しない場合は、もう一度起動してください。\n\n後でUSB経由でファイルをコピーするには、USBの通知で\"ファイル転送\"を選んでください。</string>
+    <string name="usb_default_change">変更</string>
     <string name="diagnostics_copy_report">レポートをコピー</string>
     <string name="diagnostics_report_copied">レポートをコピーしました</string>
     <string name="diagnostics_device">この端末の既知の問題</string>

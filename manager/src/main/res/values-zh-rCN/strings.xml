@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu 使用通知来进行配对和报告启动问题。</string>
     <string name="diagnostics_hint_boot">开机自启动还需要关闭电池优化并允许本地网络访问。</string>
     <string name="diagnostics_hint_service">请在主屏幕上启动。</string>
+    <string name="diagnostics_usb_default">默认 USB 配置</string>
+    <string name="diagnostics_hint_usb_default">每次锁屏时 Android 都会切换 USB，这可能导致 Tsuyu 停止运行。设为\"不进行数据传输\"可避免此问题。</string>
+    <string name="usb_default_change_message">要设为\"不进行数据传输\"吗？这可能会使 Tsuyu 停止。如果它没有自行恢复，请重新启动它。\n\n以后如需通过 USB 复制文件，请在 USB 通知中选择传输文件。</string>
+    <string name="usb_default_change">更改</string>
     <string name="diagnostics_copy_report">复制报告</string>
     <string name="diagnostics_report_copied">报告已复制</string>
     <string name="diagnostics_device">此设备上的已知问题</string>

@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu 使用通知來進行配對和回報啟動問題。</string>
     <string name="diagnostics_hint_boot">開機自動啟動還需要關閉電池最佳化並允許區域網路存取。</string>
     <string name="diagnostics_hint_service">請在主畫面上啟動。</string>
+    <string name="diagnostics_usb_default">預設 USB 設定</string>
+    <string name="diagnostics_hint_usb_default">每次鎖定螢幕時 Android 都會切換 USB，這可能導致 Tsuyu 停止執行。設為\"不進行資料轉移\"可避免此問題。</string>
+    <string name="usb_default_change_message">要設為\"不進行資料轉移\"嗎？這可能會使 Tsuyu 停止。如果它沒有自行恢復，請重新啟動它。\n\n日後如需透過 USB 複製檔案，請在 USB 通知中選擇檔案傳輸。</string>
+    <string name="usb_default_change">變更</string>
     <string name="diagnostics_copy_report">複製報告</string>
     <string name="diagnostics_report_copied">已複製報告</string>
     <string name="diagnostics_device">此裝置上的已知問題</string>

@@ -24,6 +24,7 @@ sealed class SettingsPage(
         object Start : Developer()
         object HighlightUsbDebugging : Developer(fragmentArg = "enable_adb")
         object HighlightWirelessDebugging : Developer(fragmentArg = "toggle_adb_wireless")
+        object HighlightUsbConfiguration : Developer(fragmentArg = "default_usb_configuration")
 
         object WirelessDebugging : Developer() {
             override fun buildIntent(context: Context): Intent {

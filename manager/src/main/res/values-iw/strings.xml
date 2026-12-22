@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu משתמש בהתראות לצורך צימוד ולדיווח על בעיות הפעלה.</string>
     <string name="diagnostics_hint_boot">הפעלה בעת אתחול דורשת גם אופטימיזציית סוללה כבויה וגישה לרשת מקומית.</string>
     <string name="diagnostics_hint_service">הפעילו אותו במסך הבית.</string>
+    <string name="diagnostics_usb_default">תצורת ברירת המחדל של USB</string>
+    <string name="diagnostics_hint_usb_default">Android מחליף את מצב ה-USB בכל פעם שהמסך ננעל, וזה עלול לעצור את Tsuyu. האפשרות \"ללא העברת נתונים\" מונעת זאת.</string>
+    <string name="usb_default_change_message">להגדיר ל\"ללא העברת נתונים\"? הפעולה עלולה לעצור את Tsuyu. אם הוא לא חוזר לפעול מעצמו, הפעילו אותו שוב.\n\nכדי להעתיק קבצים דרך USB בהמשך, בחרו בהעברת קבצים בהתראת ה-USB.</string>
+    <string name="usb_default_change">שינוי</string>
     <string name="diagnostics_copy_report">העתקת דוח</string>
     <string name="diagnostics_report_copied">הדוח הועתק</string>
     <string name="diagnostics_device">בעיה ידועה במכשיר הזה</string>
