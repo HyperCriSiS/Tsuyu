@@ -382,7 +382,7 @@
     <string name="home_other_computer">Démarrer depuis un ordinateur</string>
     <string name="home_other_computer_summary">Exécutez une commande adb.</string>
     <string name="home_other_guide">Guide pas à pas</string>
-    <string name="home_apps_summary">%1$d sur %2$d autorisées</string>
+    <string name="home_apps_summary">%1$d sur %2$d activées</string>
     <string name="home_apps_empty">Aucune application n\'a encore demandé Tsuyu.</string>
     <string name="home_apps_allow_all">Tout activer</string>
     <string name="home_apps_revoke_all">Tout désactiver</string>

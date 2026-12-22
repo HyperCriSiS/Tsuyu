@@ -382,7 +382,7 @@
     <string name="home_other_computer">Стартиране от компютър</string>
     <string name="home_other_computer_summary">Изпълнете една adb команда.</string>
     <string name="home_other_guide">Ръководство стъпка по стъпка</string>
-    <string name="home_apps_summary">%1$d от %2$d са разрешени</string>
+    <string name="home_apps_summary">%1$d от %2$d са включени</string>
     <string name="home_apps_empty">Още никое приложение не е поискало Tsuyu.</string>
     <string name="home_apps_allow_all">Включване на всички</string>
     <string name="home_apps_revoke_all">Изключване на всички</string>

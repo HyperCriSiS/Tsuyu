@@ -382,7 +382,7 @@
     <string name="home_other_computer">Käynnistä tietokoneelta</string>
     <string name="home_other_computer_summary">Suorita yksi adb-komento.</string>
     <string name="home_other_guide">Vaiheittainen opas</string>
-    <string name="home_apps_summary">%1$d / %2$d sallittu</string>
+    <string name="home_apps_summary">%1$d / %2$d käytössä</string>
     <string name="home_apps_empty">Mikään sovellus ei ole vielä pyytänyt Tsuyua.</string>
     <string name="home_apps_allow_all">Ota kaikki käyttöön</string>
     <string name="home_apps_revoke_all">Poista kaikki käytöstä</string>

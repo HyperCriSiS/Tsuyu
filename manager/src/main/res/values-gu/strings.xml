@@ -382,7 +382,7 @@
     <string name="home_other_computer">કમ્પ્યુટરથી શરૂ કરો</string>
     <string name="home_other_computer_summary">એક adb આદેશ ચલાવો.</string>
     <string name="home_other_guide">પગલાવાર માર્ગદર્શિકા</string>
-    <string name="home_apps_summary">%2$d માંથી %1$d મંજૂર</string>
+    <string name="home_apps_summary">%2$d માંથી %1$d ચાલુ</string>
     <string name="home_apps_empty">હજી સુધી કોઈ ઍપે Tsuyu માગ્યું નથી.</string>
     <string name="home_apps_allow_all">બધું ચાલુ કરો</string>
     <string name="home_apps_revoke_all">બધું બંધ કરો</string>

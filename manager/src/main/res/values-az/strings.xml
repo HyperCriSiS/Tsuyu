@@ -382,7 +382,7 @@
     <string name="home_other_computer">Kompüterdən başlat</string>
     <string name="home_other_computer_summary">Bir adb əmri icra edin.</string>
     <string name="home_other_guide">Addım-addım təlimat</string>
-    <string name="home_apps_summary">%2$d tətbiqdən %1$d icazəlidir</string>
+    <string name="home_apps_summary">%2$d tətbiqdən %1$d aktivdir</string>
     <string name="home_apps_empty">Hələ heç bir tətbiq Tsuyu tələb etməyib.</string>
     <string name="home_apps_allow_all">Hamısını aktiv et</string>
     <string name="home_apps_revoke_all">Hamısını deaktiv et</string>

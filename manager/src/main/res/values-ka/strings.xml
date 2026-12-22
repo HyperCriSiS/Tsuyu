@@ -382,7 +382,7 @@
     <string name="home_other_computer">გაშვება კომპიუტერიდან</string>
     <string name="home_other_computer_summary">გაუშვით ერთი adb ბრძანება.</string>
     <string name="home_other_guide">ეტაპობრივი სახელმძღვანელო</string>
-    <string name="home_apps_summary">დაშვებულია %1$d, სულ %2$d-დან</string>
+    <string name="home_apps_summary">ჩართულია %1$d, სულ %2$d-დან</string>
     <string name="home_apps_empty">ჯერ არც ერთ აპს არ უთხოვია Tsuyu.</string>
     <string name="home_apps_allow_all">ყველას ჩართვა</string>
     <string name="home_apps_revoke_all">ყველას გამორთვა</string>

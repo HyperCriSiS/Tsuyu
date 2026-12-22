@@ -382,7 +382,7 @@
     <string name="home_other_computer">Запуск з комп’ютера</string>
     <string name="home_other_computer_summary">Виконайте одну команду adb.</string>
     <string name="home_other_guide">Покрокова інструкція</string>
-    <string name="home_apps_summary">Дозволено %1$d із %2$d</string>
+    <string name="home_apps_summary">Увімкнено %1$d із %2$d</string>
     <string name="home_apps_empty">Жоден застосунок ще не запитував Tsuyu.</string>
     <string name="home_apps_allow_all">Увімкнути всі</string>
     <string name="home_apps_revoke_all">Вимкнути всі</string>

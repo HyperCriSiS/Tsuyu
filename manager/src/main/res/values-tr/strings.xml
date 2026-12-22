@@ -382,7 +382,7 @@
     <string name="home_other_computer">Bilgisayardan başlat</string>
     <string name="home_other_computer_summary">Tek bir adb komutu çalıştırın.</string>
     <string name="home_other_guide">Adım adım kılavuz</string>
-    <string name="home_apps_summary">%2$d uygulamadan %1$d tanesine izin verildi</string>
+    <string name="home_apps_summary">%2$d uygulamadan %1$d tanesi açık</string>
     <string name="home_apps_empty">Henüz hiçbir uygulama Tsuyu\'yu istemedi.</string>
     <string name="home_apps_allow_all">Tümünü aç</string>
     <string name="home_apps_revoke_all">Tümünü kapat</string>

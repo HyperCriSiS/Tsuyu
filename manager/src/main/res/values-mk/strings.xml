@@ -382,7 +382,7 @@
     <string name="home_other_computer">Стартување од компјутер</string>
     <string name="home_other_computer_summary">Извршете една adb-команда.</string>
     <string name="home_other_guide">Водич чекор по чекор</string>
-    <string name="home_apps_summary">%1$d од %2$d дозволени</string>
+    <string name="home_apps_summary">%1$d од %2$d вклучени</string>
     <string name="home_apps_empty">Ниедна апликација сè уште не го побарала Tsuyu.</string>
     <string name="home_apps_allow_all">Вклучи ги сите</string>
     <string name="home_apps_revoke_all">Исклучи ги сите</string>

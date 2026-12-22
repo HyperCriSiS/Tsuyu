@@ -382,7 +382,7 @@
     <string name="home_other_computer">Starte fan in kompjûter ôf</string>
     <string name="home_other_computer_summary">Ien adb-kommando útfiere.</string>
     <string name="home_other_guide">Stap-foar-stapgids</string>
-    <string name="home_apps_summary">%1$d fan %2$d tastien</string>
+    <string name="home_apps_summary">%1$d fan %2$d ynskeakele</string>
     <string name="home_apps_empty">Gjin app hat noch om Tsuyu frege.</string>
     <string name="home_apps_allow_all">Alles ynskeakelje</string>
     <string name="home_apps_revoke_all">Alles útskeakelje</string>

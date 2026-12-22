@@ -382,7 +382,7 @@
     <string name="home_other_computer">Tosaigh ó ríomhaire</string>
     <string name="home_other_computer_summary">Rith ordú adb amháin.</string>
     <string name="home_other_guide">Treoir céim ar chéim</string>
-    <string name="home_apps_summary">%1$d as %2$d ceadaithe</string>
+    <string name="home_apps_summary">%1$d as %2$d casta air</string>
     <string name="home_apps_empty">Níor iarr aip ar bith Tsuyu go fóill.</string>
     <string name="home_apps_allow_all">Cas gach ceann air</string>
     <string name="home_apps_revoke_all">Cas gach ceann as</string>

@@ -382,7 +382,7 @@
     <string name="home_other_computer">التشغيل من جهاز كمبيوتر</string>
     <string name="home_other_computer_summary">نفّذ أمر adb واحدًا.</string>
     <string name="home_other_guide">دليل خطوة بخطوة</string>
-    <string name="home_apps_summary">%1$d من %2$d مسموح</string>
+    <string name="home_apps_summary">%1$d من %2$d مفعّلة</string>
     <string name="home_apps_empty">لم يطلب أي تطبيق Tsuyu حتى الآن.</string>
     <string name="home_apps_allow_all">تفعيل الكل</string>
     <string name="home_apps_revoke_all">إيقاف الكل</string>

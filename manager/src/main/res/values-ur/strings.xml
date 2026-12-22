@@ -382,7 +382,7 @@
     <string name="home_other_computer">کمپیوٹر سے شروع کریں</string>
     <string name="home_other_computer_summary">ایک adb کمانڈ چلائیں۔</string>
     <string name="home_other_guide">مرحلہ وار گائیڈ</string>
-    <string name="home_apps_summary">%2$d میں سے %1$d کو اجازت ہے</string>
+    <string name="home_apps_summary">%2$d میں سے %1$d آن ہیں</string>
     <string name="home_apps_empty">ابھی تک کسی ایپ نے Tsuyu نہیں مانگا۔</string>
     <string name="home_apps_allow_all">سب آن کریں</string>
     <string name="home_apps_revoke_all">سب بند کریں</string>

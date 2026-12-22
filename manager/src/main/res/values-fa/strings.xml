@@ -382,7 +382,7 @@
     <string name="home_other_computer">شروع از طریق رایانه</string>
     <string name="home_other_computer_summary">یک فرمان adb را اجرا کنید.</string>
     <string name="home_other_guide">راهنمای گام‌به‌گام</string>
-    <string name="home_apps_summary">%1$d از %2$d مجاز</string>
+    <string name="home_apps_summary">%1$d از %2$d روشن</string>
     <string name="home_apps_empty">هنوز هیچ برنامه‌ای Tsuyu را درخواست نکرده است.</string>
     <string name="home_apps_allow_all">روشن کردن همه</string>
     <string name="home_apps_revoke_all">خاموش کردن همه</string>

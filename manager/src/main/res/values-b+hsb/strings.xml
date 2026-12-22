@@ -382,7 +382,7 @@
     <string name="home_other_computer">Z kompjutera startować</string>
     <string name="home_other_computer_summary">Jedyn přikaz adb wuwjesć.</string>
     <string name="home_other_guide">Přewodnik po kročelach</string>
-    <string name="home_apps_summary">%1$d z %2$d dowolenych</string>
+    <string name="home_apps_summary">%1$d z %2$d zapinjenych</string>
     <string name="home_apps_empty">Hišće žadyn nałožk Tsuyu njeje žadał.</string>
     <string name="home_apps_allow_all">Wšě zapinyć</string>
     <string name="home_apps_revoke_all">Wšě wupinyć</string>

@@ -382,7 +382,7 @@
     <string name="home_other_computer">Tikirisaj rik\'in jun kematz\'ib\'</string>
     <string name="home_other_computer_summary">Takanöj jun taqoj adb.</string>
     <string name="home_other_guide">B\'ey jub\'a\' jub\'a\'</string>
-    <string name="home_apps_summary">%1$d chi pa %2$d k\'o b\'ey chike</string>
+    <string name="home_apps_summary">%1$d chi pa %2$d e tzijïl</string>
     <string name="home_apps_empty">Majun app xutz\'onoj chik Tsuyu.</string>
     <string name="home_apps_allow_all">Tayaka\' ronojel</string>
     <string name="home_apps_revoke_all">Tachupu\' ronojel</string>

@@ -382,7 +382,7 @@
     <string name="home_other_computer">Indítás számítógépről</string>
     <string name="home_other_computer_summary">Egyetlen adb-parancs futtatása.</string>
     <string name="home_other_guide">Lépésenkénti útmutató</string>
-    <string name="home_apps_summary">%1$d/%2$d engedélyezve</string>
+    <string name="home_apps_summary">%1$d/%2$d bekapcsolva</string>
     <string name="home_apps_empty">Még egy alkalmazás sem kérte a Tsuyu-t.</string>
     <string name="home_apps_allow_all">Összes bekapcsolása</string>
     <string name="home_apps_revoke_all">Összes kikapcsolása</string>

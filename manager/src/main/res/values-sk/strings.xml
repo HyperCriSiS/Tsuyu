@@ -382,7 +382,7 @@
     <string name="home_other_computer">Spustenie z počítača</string>
     <string name="home_other_computer_summary">Spustite jeden príkaz adb.</string>
     <string name="home_other_guide">Podrobný návod</string>
-    <string name="home_apps_summary">Povolené: %1$d z %2$d</string>
+    <string name="home_apps_summary">Zapnuté: %1$d z %2$d</string>
     <string name="home_apps_empty">Tsuyu zatiaľ nepožiadala žiadna aplikácia.</string>
     <string name="home_apps_allow_all">Zapnúť všetko</string>
     <string name="home_apps_revoke_all">Vypnúť všetko</string>

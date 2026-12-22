@@ -382,7 +382,7 @@
     <string name="home_other_computer">Z licadła zachopiś</string>
     <string name="home_other_computer_summary">Jaden adb-pśikaz wuwjasć.</string>
     <string name="home_other_guide">Wódnik kšace pó kšace</string>
-    <string name="home_apps_summary">%1$d z %2$d dowólone</string>
+    <string name="home_apps_summary">%1$d z %2$d zašaltowane</string>
     <string name="home_apps_empty">Dotychměst njejo žedna aplikacija wó Tsuyu pšosyła.</string>
     <string name="home_apps_allow_all">Wšykne zašaltowaś</string>
     <string name="home_apps_revoke_all">Wšykne wótšaltowaś</string>

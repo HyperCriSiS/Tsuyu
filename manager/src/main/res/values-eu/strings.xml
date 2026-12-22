@@ -382,7 +382,7 @@
     <string name="home_other_computer">Hasi ordenagailu batetik</string>
     <string name="home_other_computer_summary">Exekutatu adb komando bat.</string>
     <string name="home_other_guide">Urratsez urratseko gida</string>
-    <string name="home_apps_summary">%2$d aplikaziotik %1$d baimenduta</string>
+    <string name="home_apps_summary">%2$d aplikaziotik %1$d aktibatuta</string>
     <string name="home_apps_empty">Ez da aplikaziorik Tsuyu eskatzen hasi oraindik.</string>
     <string name="home_apps_allow_all">Aktibatu guztiak</string>
     <string name="home_apps_revoke_all">Desaktibatu guztiak</string>

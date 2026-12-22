@@ -382,7 +382,7 @@
     <string name="home_other_computer">Компьютероос эхлүүлэх</string>
     <string name="home_other_computer_summary">Нэг adb тушаал ажиллуулна.</string>
     <string name="home_other_guide">Алхам алхмаар заавар</string>
-    <string name="home_apps_summary">%2$d-ийн %1$d нь зөвшөөрөгдсөн</string>
+    <string name="home_apps_summary">%2$d-ийн %1$d нь асаалттай</string>
     <string name="home_apps_empty">Одоогоор Tsuyu-г хүссэн апп алга.</string>
     <string name="home_apps_allow_all">Бүгдийг асаах</string>
     <string name="home_apps_revoke_all">Бүгдийг унтраах</string>

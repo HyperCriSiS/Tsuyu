@@ -382,7 +382,7 @@
     <string name="home_other_computer">Pornește de la un computer</string>
     <string name="home_other_computer_summary">Rulează o comandă adb.</string>
     <string name="home_other_guide">Ghid pas cu pas</string>
-    <string name="home_apps_summary">%1$d din %2$d permise</string>
+    <string name="home_apps_summary">%1$d din %2$d activate</string>
     <string name="home_apps_empty">Nicio aplicație nu a solicitat încă Tsuyu.</string>
     <string name="home_apps_allow_all">Activează toate</string>
     <string name="home_apps_revoke_all">Dezactivează toate</string>

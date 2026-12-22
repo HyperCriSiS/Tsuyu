@@ -382,7 +382,7 @@
     <string name="home_other_computer">Start frå ein datamaskin</string>
     <string name="home_other_computer_summary">Køyr éin adb-kommando.</string>
     <string name="home_other_guide">Stegvis rettleiing</string>
-    <string name="home_apps_summary">%1$d av %2$d tillate</string>
+    <string name="home_apps_summary">%1$d av %2$d slått på</string>
     <string name="home_apps_empty">Ingen app har bede om Tsuyu enno.</string>
     <string name="home_apps_allow_all">Slå på alle</string>
     <string name="home_apps_revoke_all">Slå av alle</string>

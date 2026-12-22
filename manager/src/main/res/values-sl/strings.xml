@@ -382,7 +382,7 @@
     <string name="home_other_computer">Zagon z računalnika</string>
     <string name="home_other_computer_summary">Zaženite en ukaz adb.</string>
     <string name="home_other_guide">Podroben vodnik</string>
-    <string name="home_apps_summary">Dovoljeno: %1$d od %2$d</string>
+    <string name="home_apps_summary">Vklopljeno: %1$d od %2$d</string>
     <string name="home_apps_empty">Tsuyu še ni zahtevala nobena aplikacija.</string>
     <string name="home_apps_allow_all">Vklopi vse</string>
     <string name="home_apps_revoke_all">Izklopi vse</string>

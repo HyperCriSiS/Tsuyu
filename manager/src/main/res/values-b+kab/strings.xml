@@ -382,7 +382,7 @@
     <string name="home_other_computer">Bdu seg uselkim</string>
     <string name="home_other_computer_summary">Selkem yiwet n tladna adb.</string>
     <string name="home_other_guide">Amnir n usnas s usnas</string>
-    <string name="home_apps_summary">%1$d seg %2$d ttwasirgen</string>
+    <string name="home_apps_summary">%1$d seg %2$d rmden</string>
     <string name="home_apps_empty">Ulac asnas i yessuteren Tsuyu ar tura.</string>
     <string name="home_apps_allow_all">Rmed akk</string>
     <string name="home_apps_revoke_all">Sens akk</string>

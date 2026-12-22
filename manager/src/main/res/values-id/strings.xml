@@ -382,7 +382,7 @@
     <string name="home_other_computer">Mulai dari komputer</string>
     <string name="home_other_computer_summary">Jalankan satu perintah adb.</string>
     <string name="home_other_guide">Panduan langkah demi langkah</string>
-    <string name="home_apps_summary">%1$d dari %2$d diizinkan</string>
+    <string name="home_apps_summary">%1$d dari %2$d aktif</string>
     <string name="home_apps_empty">Belum ada aplikasi yang meminta Tsuyu.</string>
     <string name="home_apps_allow_all">Aktifkan semua</string>
     <string name="home_apps_revoke_all">Nonaktifkan semua</string>

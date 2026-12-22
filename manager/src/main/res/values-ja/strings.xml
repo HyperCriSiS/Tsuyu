@@ -382,7 +382,7 @@
     <string name="home_other_computer">パソコンから起動</string>
     <string name="home_other_computer_summary">adb コマンドを 1 つ実行します。</string>
     <string name="home_other_guide">ステップバイステップのガイド</string>
-    <string name="home_apps_summary">%2$d 件中 %1$d 件を許可</string>
+    <string name="home_apps_summary">%2$d 件中 %1$d 件がオン</string>
     <string name="home_apps_empty">Tsuyu をリクエストしたアプリはまだありません。</string>
     <string name="home_apps_allow_all">すべてオンにする</string>
     <string name="home_apps_revoke_all">すべてオフにする</string>

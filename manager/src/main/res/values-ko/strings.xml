@@ -382,7 +382,7 @@
     <string name="home_other_computer">컴퓨터에서 시작</string>
     <string name="home_other_computer_summary">adb 명령어를 한 번 실행하세요.</string>
     <string name="home_other_guide">단계별 가이드</string>
-    <string name="home_apps_summary">%2$d개 중 %1$d개 허용됨</string>
+    <string name="home_apps_summary">%2$d개 중 %1$d개 켜짐</string>
     <string name="home_apps_empty">아직 Tsuyu를 요청한 앱이 없어요.</string>
     <string name="home_apps_allow_all">모두 켜기</string>
     <string name="home_apps_revoke_all">모두 끄기</string>

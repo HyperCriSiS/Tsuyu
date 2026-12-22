@@ -382,7 +382,7 @@
     <string name="home_other_computer">Khởi động từ máy tính</string>
     <string name="home_other_computer_summary">Chạy một lệnh adb.</string>
     <string name="home_other_guide">Hướng dẫn từng bước</string>
-    <string name="home_apps_summary">Đã cho phép %1$d trong %2$d</string>
+    <string name="home_apps_summary">Đã bật %1$d trong %2$d</string>
     <string name="home_apps_empty">Chưa có ứng dụng nào yêu cầu Tsuyu.</string>
     <string name="home_apps_allow_all">Bật tất cả</string>
     <string name="home_apps_revoke_all">Tắt tất cả</string>

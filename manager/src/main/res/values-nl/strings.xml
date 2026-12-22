@@ -382,7 +382,7 @@
     <string name="home_other_computer">Starten vanaf een computer</string>
     <string name="home_other_computer_summary">Voer één adb-opdracht uit.</string>
     <string name="home_other_guide">Stapsgewijze handleiding</string>
-    <string name="home_apps_summary">%1$d van %2$d toegestaan</string>
+    <string name="home_apps_summary">%1$d van %2$d ingeschakeld</string>
     <string name="home_apps_empty">Nog geen app heeft Tsuyu aangevraagd.</string>
     <string name="home_apps_allow_all">Alles inschakelen</string>
     <string name="home_apps_revoke_all">Alles uitschakelen</string>

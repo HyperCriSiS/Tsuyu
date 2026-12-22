@@ -382,7 +382,7 @@
     <string name="home_other_computer">Nisja nga një kompjuter</string>
     <string name="home_other_computer_summary">Ekzekutoni një komandë adb.</string>
     <string name="home_other_guide">Udhëzues hap pas hapi</string>
-    <string name="home_apps_summary">%1$d nga %2$d të lejuara</string>
+    <string name="home_apps_summary">%1$d nga %2$d të aktivizuara</string>
     <string name="home_apps_empty">Asnjë aplikacion nuk ka kërkuar ende Tsuyu.</string>
     <string name="home_apps_allow_all">Aktivizo të gjitha</string>
     <string name="home_apps_revoke_all">Çaktivizo të gjitha</string>

@@ -382,7 +382,7 @@
     <string name="home_other_computer">Begin vanaf \'n rekenaar</string>
     <string name="home_other_computer_summary">Voer een adb-opdrag uit.</string>
     <string name="home_other_guide">Stap-vir-stap-gids</string>
-    <string name="home_apps_summary">%1$d van %2$d toegelaat</string>
+    <string name="home_apps_summary">%1$d van %2$d aangeskakel</string>
     <string name="home_apps_empty">Nog geen program het Tsuyu versoek nie.</string>
     <string name="home_apps_allow_all">Skakel almal aan</string>
     <string name="home_apps_revoke_all">Skakel almal af</string>

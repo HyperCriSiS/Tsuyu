@@ -382,7 +382,7 @@
     <string name="home_other_computer">కంప్యూటర్ నుండి ప్రారంభించండి</string>
     <string name="home_other_computer_summary">ఒక adb కమాండ్‌ను రన్ చేయండి.</string>
     <string name="home_other_guide">దశలవారీ గైడ్</string>
-    <string name="home_apps_summary">%2$dలో %1$d అనుమతించబడ్డాయి</string>
+    <string name="home_apps_summary">%2$dలో %1$d ఆన్‌లో ఉన్నాయి</string>
     <string name="home_apps_empty">ఇంకా ఏ యాప్ Tsuyuను అభ్యర్థించలేదు.</string>
     <string name="home_apps_allow_all">అన్నింటినీ ఆన్ చేయి</string>
     <string name="home_apps_revoke_all">అన్నింటినీ ఆఫ్ చేయి</string>

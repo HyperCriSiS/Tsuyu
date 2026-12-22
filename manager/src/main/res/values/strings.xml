@@ -455,7 +455,7 @@
     <string name="home_other_computer">Start from a computer</string>
     <string name="home_other_computer_summary">Run one adb command.</string>
     <string name="home_other_guide">Step-by-step guide</string>
-    <string name="home_apps_summary">%1$d of %2$d allowed</string>
+    <string name="home_apps_summary">%1$d of %2$d enabled</string>
     <string name="home_apps_empty">No app has asked for Tsuyu yet.</string>
     <string name="home_apps_allow_all">Turn all on</string>
     <string name="home_apps_revoke_all">Turn all off</string>

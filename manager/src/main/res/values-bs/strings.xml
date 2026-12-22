@@ -382,7 +382,7 @@
     <string name="home_other_computer">Pokreni s računara</string>
     <string name="home_other_computer_summary">Pokrenite jednu adb naredbu.</string>
     <string name="home_other_guide">Vodič korak po korak</string>
-    <string name="home_apps_summary">Dozvoljeno: %1$d od %2$d</string>
+    <string name="home_apps_summary">Uključeno: %1$d od %2$d</string>
     <string name="home_apps_empty">Nijedna aplikacija još nije zatražila Tsuyu.</string>
     <string name="home_apps_allow_all">Uključi sve</string>
     <string name="home_apps_revoke_all">Isključi sve</string>

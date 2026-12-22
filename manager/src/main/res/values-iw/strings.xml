@@ -382,7 +382,7 @@
     <string name="home_other_computer">הפעלה מתוך מחשב</string>
     <string name="home_other_computer_summary">מריצים פקודת adb אחת.</string>
     <string name="home_other_guide">מדריך שלב אחר שלב</string>
-    <string name="home_apps_summary">%1$d מתוך %2$d מורשות</string>
+    <string name="home_apps_summary">%1$d מתוך %2$d מופעלות</string>
     <string name="home_apps_empty">אף אפליקציה עדיין לא ביקשה את Tsuyu.</string>
     <string name="home_apps_allow_all">הפעלת הכול</string>
     <string name="home_apps_revoke_all">כיבוי הכול</string>

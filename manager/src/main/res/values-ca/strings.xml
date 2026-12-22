@@ -382,7 +382,7 @@
     <string name="home_other_computer">Inicia des d\'un ordinador</string>
     <string name="home_other_computer_summary">Executa una ordre d\'adb.</string>
     <string name="home_other_guide">Guia pas a pas</string>
-    <string name="home_apps_summary">%1$d de %2$d permeses</string>
+    <string name="home_apps_summary">%1$d de %2$d activades</string>
     <string name="home_apps_empty">Cap aplicació ha sol·licitat Tsuyu encara.</string>
     <string name="home_apps_allow_all">Activa-ho tot</string>
     <string name="home_apps_revoke_all">Desactiva-ho tot</string>

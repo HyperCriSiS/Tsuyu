@@ -382,7 +382,7 @@
     <string name="home_other_computer">Starta från en dator</string>
     <string name="home_other_computer_summary">Kör ett adb-kommando.</string>
     <string name="home_other_guide">Steg-för-steg-guide</string>
-    <string name="home_apps_summary">%1$d av %2$d tillåtna</string>
+    <string name="home_apps_summary">%1$d av %2$d aktiverade</string>
     <string name="home_apps_empty">Ingen app har begärt Tsuyu ännu.</string>
     <string name="home_apps_allow_all">Aktivera alla</string>
     <string name="home_apps_revoke_all">Inaktivera alla</string>

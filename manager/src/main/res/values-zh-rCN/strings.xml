@@ -382,7 +382,7 @@
     <string name="home_other_computer">从电脑启动</string>
     <string name="home_other_computer_summary">运行一条 adb 命令。</string>
     <string name="home_other_guide">分步指南</string>
-    <string name="home_apps_summary">已允许 %1$d 个，共 %2$d 个</string>
+    <string name="home_apps_summary">已开启 %1$d 个，共 %2$d 个</string>
     <string name="home_apps_empty">还没有应用请求使用 Tsuyu。</string>
     <string name="home_apps_allow_all">全部开启</string>
     <string name="home_apps_revoke_all">全部关闭</string>
