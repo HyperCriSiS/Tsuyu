@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">এখনও অনুমোদিত: %1$s</string>
     <string name="apps_search_hint">অ্যাপ খুঁজুন</string>
     <string name="apps_sort_name">নাম অনুসারে</string>
-    <string name="apps_sort_allowed_first">অনুমোদিত আগে</string>
+    <string name="apps_sort_allowed_first">চালু থাকা আগে</string>
+    <string name="apps_sort_disabled_first">বন্ধ থাকা আগে</string>
+    <string name="apps_sort">সাজানোর ক্রম</string>
     <string name="apps_templates">টেমপ্লেট</string>
     <string name="apps_revoke">প্রত্যাহার করুন</string>
     <string name="home_apps_stopped">অ্যাক্সেস পরিবর্তন করতে Tsuyu চালু করুন</string>

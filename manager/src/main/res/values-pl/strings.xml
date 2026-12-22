@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Nadal dozwolone: %1$s</string>
     <string name="apps_search_hint">Szukaj aplikacji</string>
     <string name="apps_sort_name">Według nazwy</string>
-    <string name="apps_sort_allowed_first">Najpierw dozwolone</string>
+    <string name="apps_sort_allowed_first">Najpierw włączone</string>
+    <string name="apps_sort_disabled_first">Najpierw wyłączone</string>
+    <string name="apps_sort">Sortowanie</string>
     <string name="apps_templates">Szablony</string>
     <string name="apps_revoke">Cofnij</string>
     <string name="home_apps_stopped">Uruchom Tsuyu, aby zmienić dostęp</string>

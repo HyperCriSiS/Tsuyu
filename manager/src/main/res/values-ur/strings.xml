@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">اب بھی اجازت یافتہ: %1$s</string>
     <string name="apps_search_hint">ایپس تلاش کریں</string>
     <string name="apps_sort_name">نام کے لحاظ سے</string>
-    <string name="apps_sort_allowed_first">اجازت یافتہ پہلے</string>
+    <string name="apps_sort_allowed_first">آن والی پہلے</string>
+    <string name="apps_sort_disabled_first">بند والی پہلے</string>
+    <string name="apps_sort">ترتیب</string>
     <string name="apps_templates">ٹیمپلیٹس</string>
     <string name="apps_revoke">رسائی ختم کریں</string>
     <string name="home_apps_stopped">رسائی تبدیل کرنے کے لیے Tsuyu شروع کریں</string>

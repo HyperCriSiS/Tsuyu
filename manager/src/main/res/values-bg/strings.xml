@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Все още разрешени: %1$s</string>
     <string name="apps_search_hint">Търсене на приложения</string>
     <string name="apps_sort_name">По име</string>
-    <string name="apps_sort_allowed_first">Първо разрешените</string>
+    <string name="apps_sort_allowed_first">Първо включените</string>
+    <string name="apps_sort_disabled_first">Първо изключените</string>
+    <string name="apps_sort">Подреждане</string>
     <string name="apps_templates">Шаблони</string>
     <string name="apps_revoke">Отнемане</string>
     <string name="home_apps_stopped">Стартирайте Tsuyu, за да промените достъпа</string>

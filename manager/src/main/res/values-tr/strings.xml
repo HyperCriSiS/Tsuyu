@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Hâlâ izin verilenler: %1$s</string>
     <string name="apps_search_hint">Uygulamalarda ara</string>
     <string name="apps_sort_name">Ada göre</string>
-    <string name="apps_sort_allowed_first">Önce izin verilenler</string>
+    <string name="apps_sort_allowed_first">Önce açık olanlar</string>
+    <string name="apps_sort_disabled_first">Önce kapalı olanlar</string>
+    <string name="apps_sort">Sıralama</string>
     <string name="apps_templates">Şablonlar</string>
     <string name="apps_revoke">Geri al</string>
     <string name="home_apps_stopped">Erişimi değiştirmek için Tsuyu\'yu başlatın</string>

@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Masih diizinkan: %1$s</string>
     <string name="apps_search_hint">Cari aplikasi</string>
     <string name="apps_sort_name">Menurut nama</string>
-    <string name="apps_sort_allowed_first">Diizinkan lebih dulu</string>
+    <string name="apps_sort_allowed_first">Aktif lebih dulu</string>
+    <string name="apps_sort_disabled_first">Nonaktif lebih dulu</string>
+    <string name="apps_sort">Urutan</string>
     <string name="apps_templates">Templat</string>
     <string name="apps_revoke">Cabut</string>
     <string name="home_apps_stopped">Mulai Tsuyu untuk mengubah akses</string>

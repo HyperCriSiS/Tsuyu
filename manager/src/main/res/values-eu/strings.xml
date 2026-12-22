@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Oraindik baimenduta: %1$s</string>
     <string name="apps_search_hint">Bilatu aplikazioak</string>
     <string name="apps_sort_name">Izenaren arabera</string>
-    <string name="apps_sort_allowed_first">Baimenduak lehenik</string>
+    <string name="apps_sort_allowed_first">Aktibatuak lehenik</string>
+    <string name="apps_sort_disabled_first">Desaktibatuak lehenik</string>
+    <string name="apps_sort">Ordena</string>
     <string name="apps_templates">Txantiloiak</string>
     <string name="apps_revoke">Kendu</string>
     <string name="home_apps_stopped">Abiarazi Tsuyu sarbidea aldatzeko</string>

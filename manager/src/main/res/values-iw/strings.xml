@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">עדיין מורשות: %1$s</string>
     <string name="apps_search_hint">חיפוש אפליקציות</string>
     <string name="apps_sort_name">לפי שם</string>
-    <string name="apps_sort_allowed_first">מורשות תחילה</string>
+    <string name="apps_sort_allowed_first">מופעלות תחילה</string>
+    <string name="apps_sort_disabled_first">כבויות תחילה</string>
+    <string name="apps_sort">סדר המיון</string>
     <string name="apps_templates">תבניות</string>
     <string name="apps_revoke">ביטול גישה</string>
     <string name="home_apps_stopped">יש להפעיל את Tsuyu כדי לשנות גישה</string>

@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">ఇంకా అనుమతించినవి: %1$s</string>
     <string name="apps_search_hint">యాప్‌లను వెతకండి</string>
     <string name="apps_sort_name">పేరు ప్రకారం</string>
-    <string name="apps_sort_allowed_first">అనుమతించినవి ముందు</string>
+    <string name="apps_sort_allowed_first">ఆన్‌లో ఉన్నవి ముందు</string>
+    <string name="apps_sort_disabled_first">ఆఫ్‌లో ఉన్నవి ముందు</string>
+    <string name="apps_sort">క్రమం</string>
     <string name="apps_templates">టెంప్లేట్‌లు</string>
     <string name="apps_revoke">తొలగించు</string>
     <string name="home_apps_stopped">యాక్సెస్ మార్చడానికి Tsuyuను ప్రారంభించండి</string>

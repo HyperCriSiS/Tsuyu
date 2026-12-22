@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Nog steeds toegestaan: %1$s</string>
     <string name="apps_search_hint">Apps zoeken</string>
     <string name="apps_sort_name">Op naam</string>
-    <string name="apps_sort_allowed_first">Toegestane eerst</string>
+    <string name="apps_sort_allowed_first">Ingeschakelde eerst</string>
+    <string name="apps_sort_disabled_first">Uitgeschakelde eerst</string>
+    <string name="apps_sort">Sortering</string>
     <string name="apps_templates">Sjablonen</string>
     <string name="apps_revoke">Intrekken</string>
     <string name="home_apps_stopped">Start Tsuyu om toegang te wijzigen</string>

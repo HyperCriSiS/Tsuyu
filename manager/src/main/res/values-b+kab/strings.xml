@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Mazal yettwasireg: %1$s</string>
     <string name="apps_search_hint">Nadi isnasen</string>
     <string name="apps_sort_name">S yisem</string>
-    <string name="apps_sort_allowed_first">Wid yettwasirgen d imezwura</string>
+    <string name="apps_sort_allowed_first">Wid yermden d imezwura</string>
+    <string name="apps_sort_disabled_first">Wid yensan d imezwura</string>
+    <string name="apps_sort">Asmizzwer</string>
     <string name="apps_templates">Tineɣrufin</string>
     <string name="apps_revoke">Kkes</string>
     <string name="home_apps_stopped">Senker Tsuyu i ubeddel n unekcum</string>

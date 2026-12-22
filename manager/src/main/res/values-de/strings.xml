@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Weiterhin freigegeben: %1$s</string>
     <string name="apps_search_hint">Apps durchsuchen</string>
     <string name="apps_sort_name">Nach Name</string>
-    <string name="apps_sort_allowed_first">Freigegebene zuerst</string>
+    <string name="apps_sort_allowed_first">Aktivierte zuerst</string>
+    <string name="apps_sort_disabled_first">Deaktivierte zuerst</string>
+    <string name="apps_sort">Sortierung</string>
     <string name="apps_templates">Vorlagen</string>
     <string name="apps_revoke">Entziehen</string>
     <string name="home_apps_stopped">Tsuyu starten, um den Zugriff zu ändern</string>

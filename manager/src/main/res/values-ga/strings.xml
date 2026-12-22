@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Ceadaithe fós: %1$s</string>
     <string name="apps_search_hint">Cuardaigh aipeanna</string>
     <string name="apps_sort_name">De réir ainm</string>
-    <string name="apps_sort_allowed_first">Ceadaithe ar dtús</string>
+    <string name="apps_sort_allowed_first">Casta air ar dtús</string>
+    <string name="apps_sort_disabled_first">Casta as ar dtús</string>
+    <string name="apps_sort">Ord sórtála</string>
     <string name="apps_templates">Teimpléid</string>
     <string name="apps_revoke">Cúlghair</string>
     <string name="home_apps_stopped">Tosaigh Tsuyu chun rochtain a athrú</string>

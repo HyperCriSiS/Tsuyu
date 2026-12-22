@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Encara permeses: %1$s</string>
     <string name="apps_search_hint">Cerca aplicacions</string>
     <string name="apps_sort_name">Per nom</string>
-    <string name="apps_sort_allowed_first">Primer les permeses</string>
+    <string name="apps_sort_allowed_first">Primer les activades</string>
+    <string name="apps_sort_disabled_first">Primer les desactivades</string>
+    <string name="apps_sort">Ordre</string>
     <string name="apps_templates">Plantilles</string>
     <string name="apps_revoke">Revoca</string>
     <string name="home_apps_stopped">Inicia Tsuyu per canviar l\'accés</string>

@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">K\'a k\'o na b\'ey chike: %1$s</string>
     <string name="apps_search_hint">Tikanöx app</string>
     <string name="apps_sort_name">Chi rub\'i\'</string>
-    <string name="apps_sort_allowed_first">Nab\'ey ri k\'o b\'ey chike</string>
+    <string name="apps_sort_allowed_first">Nab\'ey ri e tzijïl</string>
+    <string name="apps_sort_disabled_first">Nab\'ey ri e chupül</string>
+    <string name="apps_sort">Rucholajem</string>
     <string name="apps_templates">Taq kematz\'ib\'</string>
     <string name="apps_revoke">Telesäx</string>
     <string name="home_apps_stopped">Titikirisäx Tsuyu richin nijal ri okem</string>

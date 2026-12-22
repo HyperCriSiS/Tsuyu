@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">まだ許可されています: %1$s</string>
     <string name="apps_search_hint">アプリを検索</string>
     <string name="apps_sort_name">名前順</string>
-    <string name="apps_sort_allowed_first">許可済みを先頭に</string>
+    <string name="apps_sort_allowed_first">オンを先頭に</string>
+    <string name="apps_sort_disabled_first">オフを先頭に</string>
+    <string name="apps_sort">並べ替え</string>
     <string name="apps_templates">テンプレート</string>
     <string name="apps_revoke">取り消す</string>
     <string name="home_apps_stopped">アクセスを変更するには Tsuyu を開始してください</string>

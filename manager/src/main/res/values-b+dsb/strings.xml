@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Hyšći dowólone: %1$s</string>
     <string name="apps_search_hint">Aplikacije pytaś</string>
     <string name="apps_sort_name">Pó mjenju</string>
-    <string name="apps_sort_allowed_first">Dowólone nejpjerwjej</string>
+    <string name="apps_sort_allowed_first">Zašaltowane nejpjerwjej</string>
+    <string name="apps_sort_disabled_first">Wótšaltowane nejpjerwjej</string>
+    <string name="apps_sort">Sortěrowański pórěd</string>
     <string name="apps_templates">Pśedłogi</string>
     <string name="apps_revoke">Wótpóraś</string>
     <string name="home_apps_stopped">Startujśo Tsuyu, aby pśistup změnił</string>

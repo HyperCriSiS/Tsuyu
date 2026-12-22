@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Ancora consentite: %1$s</string>
     <string name="apps_search_hint">Cerca app</string>
     <string name="apps_sort_name">Per nome</string>
-    <string name="apps_sort_allowed_first">Prima le consentite</string>
+    <string name="apps_sort_allowed_first">Prima le attive</string>
+    <string name="apps_sort_disabled_first">Prima le disattivate</string>
+    <string name="apps_sort">Ordinamento</string>
     <string name="apps_templates">Modelli</string>
     <string name="apps_revoke">Revoca</string>
     <string name="home_apps_stopped">Avvia Tsuyu per modificare l\'accesso</string>
