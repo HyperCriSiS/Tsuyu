@@ -57,6 +57,8 @@ object ShizukuStateMachine {
                     runCatching { Shizuku.exit() }
                     return@OnBinderReceivedListener
                 }
+                // Not whenever the state gets RUNNING: a failed start gives it back to the server from before.
+                StartReason.onRunning()
                 set(State.RUNNING)
                 if (!starting) thread { UpdateRestart.check(appContext) }
             }
@@ -79,7 +81,6 @@ object ShizukuStateMachine {
         if(oldState != newState) {
             if (newState == State.RUNNING) {
                 ShizukuSettings.setServerExpectedBoot(currentBoot())
-                StartReason.onRunning()
                 // The server forgets the timeout when it stops. A fresh one has none, like the setting when off.
                 if (ShizukuSettings.getIdleStop() > 0) sendIdleTimeout()
                 idleStopAt = 0
@@ -113,7 +114,8 @@ object ShizukuStateMachine {
         if (starts.get() != start) return
         // Its start command is done, so no server of it is left to stop.
         stopStartUntil = 0
-        if (get() == State.STARTING) update()
+        // Not pinged: the server that the start was to replace may hang.
+        if (get() == State.STARTING) set(if (Shizuku.getBinder()?.isBinderAlive == true) State.RUNNING else State.STOPPED)
     }
 
     fun currentBoot(): Int = Settings.Global.getInt(appContext.contentResolver, Settings.Global.BOOT_COUNT, -1)
