@@ -40,19 +40,24 @@ class ShellTutorialActivity : AppBarActivity() {
             // Files from an earlier export are written over in place. Deleting them first would
             // leave the folder without a working pair if a write fails afterwards.
             val existing = HashMap<String, Uri>()
+            val folders = HashSet<String>()
             cr.query(
                 child,
-                arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME),
+                arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                    DocumentsContract.Document.COLUMN_MIME_TYPE),
                 null,
                 null,
                 null
             )?.use {
                 while (it.moveToNext()) {
-                    existing[it.getString(1)] = DocumentsContract.buildDocumentUriUsingTree(tree, it.getString(0))
+                    if (it.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR) folders += it.getString(1)
+                    else existing[it.getString(1)] = DocumentsContract.buildDocumentUriUsingTree(tree, it.getString(0))
                 }
             }
 
             fun writeToDocument(name: String) {
+                // It cannot be written over, and replacing it would delete what is in it.
+                if (name in folders) throw IOException("The selected folder has a folder named $name. Choose another one.")
                 val content = assets.open(name).use { it.readBytes() }.let {
                     if (name == SH_NAME) String(it).replace("MANAGER_PKG", applicationContext.packageName).toByteArray() else it
                 }
