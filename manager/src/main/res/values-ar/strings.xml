@@ -483,7 +483,7 @@
     <string name="access_log_shell">أوامر Shell</string>
     <string name="access_log_user_service">خدمة المستخدم</string>
     <string name="scopes_title">الوصول المسموح به</string>
-    <string name="scopes_note">التطبيق الذي يُسمح له بأوامر الصدفة أو خدمات المستخدم يستطيع فعل كل شيء آخر أيضًا.</string>
+    <string name="scopes_note">التطبيق الذي يُسمح له بأوامر الصدفة أو خدمات المستخدم يستطيع فعل كل شيء آخر أيضًا. تغيير خصائص النظام يُعدّ أمر صدفة. قراءتها مسموحة دائمًا.</string>
     <string name="scope_binder">خدمات النظام</string>
     <string name="scope_packages">تجميد التطبيقات أو أجزائها وإخفاؤها وتعليقها وإيقافها</string>
     <string name="scope_install">تثبيت التطبيقات وإلغاء تثبيتها</string>
@@ -501,7 +501,7 @@
     <string name="scope_services_select_all">تحديد الكل</string>
     <string name="scope_services_select_none">إلغاء تحديد الكل</string>
     <string name="scope_services_too_many">يمكن تحديد %1$d خدمة كحد أقصى. حدد عددًا أقل، أو حدد الكل للسماح بكل الخدمات.</string>
-    <string name="scopes_services_note">قائمة خدمات النظام لا تأثير لها ما دامت أوامر الصدفة أو خدمات المستخدم مسموحًا بها. تغيير خصائص النظام يُعدّ أمر صدفة. قراءتها مسموحة دائمًا.</string>
+    <string name="scopes_services_note">ما دامت أوامر Shell أو خدمات المستخدم مسموحًا بها، يستطيع التطبيق تجاوز هذا التقييد. أوقف كليهما إذا كان لا بد من سريان التقييد. لكن بعض التطبيقات تحتاج إليهما كي تعمل.</string>
     <string name="scopes_not_saved">تعذّر حفظ التغيير.</string>
     <string name="scope_template">قالب</string>
     <string name="scope_template_everything">كل شيء</string>

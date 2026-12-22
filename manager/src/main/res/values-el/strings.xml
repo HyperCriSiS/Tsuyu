@@ -479,7 +479,7 @@
     <string name="access_log_shell">Εντολές shell</string>
     <string name="access_log_user_service">Υπηρεσία χρήστη</string>
     <string name="scopes_title">Επιτρεπόμενη πρόσβαση</string>
-    <string name="scopes_note">Μια εφαρμογή που μπορεί να χρησιμοποιεί εντολές κελύφους ή υπηρεσίες χρήστη μπορεί να κάνει και όλα τα υπόλοιπα.</string>
+    <string name="scopes_note">Μια εφαρμογή που μπορεί να χρησιμοποιεί εντολές κελύφους ή υπηρεσίες χρήστη μπορεί να κάνει και όλα τα υπόλοιπα. Η αλλαγή ιδιοτήτων συστήματος μετρά ως εντολή κελύφους. Η ανάγνωσή τους επιτρέπεται πάντα.</string>
     <string name="scope_binder">Υπηρεσίες συστήματος</string>
     <string name="scope_packages">Πάγωμα, απόκρυψη, αναστολή και διακοπή εφαρμογών ή των τμημάτων τους</string>
     <string name="scope_install">Εγκατάσταση και απεγκατάσταση εφαρμογών</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Επιλογή όλων</string>
     <string name="scope_services_select_none">Καμία επιλογή</string>
     <string name="scope_services_too_many">Μπορείτε να επιλέξετε έως %1$d υπηρεσίες. Επιλέξτε λιγότερες ή επιλέξτε όλες για να επιτρέψετε κάθε υπηρεσία.</string>
-    <string name="scopes_services_note">Η λίστα υπηρεσιών συστήματος δεν έχει καμία επίδραση όσο επιτρέπονται εντολές κελύφους ή υπηρεσίες χρήστη. Η αλλαγή ιδιοτήτων συστήματος μετρά ως εντολή κελύφους. Η ανάγνωσή τους επιτρέπεται πάντα.</string>
+    <string name="scopes_services_note">Όσο επιτρέπονται εντολές shell ή υπηρεσίες χρήστη, μια εφαρμογή μπορεί να παρακάμψει αυτόν τον περιορισμό. Απενεργοποιήστε και τα δύο αν ο περιορισμός πρέπει να ισχύει οπωσδήποτε. Ωστόσο, ορισμένες εφαρμογές τα χρειάζονται για να λειτουργήσουν.</string>
     <string name="scopes_not_saved">Δεν ήταν δυνατή η αποθήκευση της αλλαγής.</string>
     <string name="scope_template">Πρότυπο</string>
     <string name="scope_template_everything">Όλα</string>

@@ -479,7 +479,7 @@
     <string name="access_log_shell">Taq taqoj shell</string>
     <string name="access_log_user_service">Samaj richin okisanel</string>
     <string name="scopes_title">Okem ya\'on q\'ij chi re</string>
-    <string name="scopes_note">Jun app ya\'on q\'ij chi re richin nukusaj taq taqoj shell o samaj richin okisanel, nitikïr nub\'än ronojel ri ch\'aqa\' chik.</string>
+    <string name="scopes_note">Jun app ya\'on q\'ij chi re richin nukusaj taq taqoj shell o samaj richin okisanel, nitikïr nub\'än ronojel ri ch\'aqa\' chik. Ri kijalik taq rub\'anikil ri q\'inoj achi\'el jun taqoj shell. Ri kisik\'ixik jantape\' ya\'on q\'ij.</string>
     <string name="scope_binder">Taq samaj richin ri q\'inoj</string>
     <string name="scope_packages">Tipab\'äx, tiqumuj, tiq\'at chuqa\' tiq\'at taq app o taq rachak</string>
     <string name="scope_install">Tinuk\' chuqa\' tichup taq app</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Kecha\' ronojel</string>
     <string name="scope_services_select_none">Majun nacha\'</string>
     <string name="scope_services_too_many">Xa %1$d samaj yetikïr yecha\'. Ke\'acha\' jub\'a\' chik, o ke\'acha\' ronojel richin nuya\' q\'ij chi ke ronojel samaj.</string>
-    <string name="scopes_services_note">Ri kicholajem taq samaj richin ri q\'inoj majun rejqalem toq ya\'on q\'ij chi ke ri taq taqoj shell o ri samaj richin okisanel. Ri kijalik taq rub\'anikil ri q\'inoj achi\'el jun taqoj shell. Ri kisik\'ixik jantape\' ya\'on q\'ij.</string>
+    <string name="scopes_services_note">Toq ya\'on q\'ij chi ke ri taq taqoj shell o ri samaj richin okisanel, jun app nitikïr nuq\'äx pa ruwi\' re q\'atoj re\'. Tachupu\' chi e ka\'i\' we nawajo\' chi nisamäj ri q\'atoj. Po jujun app nik\'atzin chi ke richin yesamäj.</string>
     <string name="scopes_not_saved">Man xtikïr ta xyak ri jaloj.</string>
     <string name="scope_template">Kematz\'ib\'</string>
     <string name="scope_template_everything">Ronojel</string>

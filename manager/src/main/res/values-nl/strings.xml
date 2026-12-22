@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-opdrachten</string>
     <string name="access_log_user_service">Gebruikersservice</string>
     <string name="scopes_title">Toegestane toegang</string>
-    <string name="scopes_note">Een app die shell-opdrachten of gebruikersservices mag gebruiken, kan ook al het andere.</string>
+    <string name="scopes_note">Een app die shell-opdrachten of gebruikersservices mag gebruiken, kan ook al het andere. Het wijzigen van systeemeigenschappen telt als shell-opdracht. Het lezen ervan is altijd toegestaan.</string>
     <string name="scope_binder">Systeemservices</string>
     <string name="scope_packages">Apps of onderdelen ervan bevriezen, verbergen, opschorten en stoppen</string>
     <string name="scope_install">Apps installeren en verwijderen</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Alles selecteren</string>
     <string name="scope_services_select_none">Niets selecteren</string>
     <string name="scope_services_too_many">Je kunt maximaal %1$d services selecteren. Selecteer er minder, of selecteer alles om elke service toe te staan.</string>
-    <string name="scopes_services_note">De lijst met systeemservices heeft geen effect zolang shell-opdrachten of gebruikersservices zijn toegestaan. Het wijzigen van systeemeigenschappen telt als shell-opdracht. Het lezen ervan is altijd toegestaan.</string>
+    <string name="scopes_services_note">Zolang shell-opdrachten of gebruikersservices zijn toegestaan, kan een app deze beperking omzeilen. Schakel beide uit als de beperking echt moet gelden. Sommige apps hebben ze echter nodig om te werken.</string>
     <string name="scopes_not_saved">De wijziging kon niet worden opgeslagen.</string>
     <string name="scope_template">Sjabloon</string>
     <string name="scope_template_everything">Alles</string>

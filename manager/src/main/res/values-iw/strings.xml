@@ -480,7 +480,7 @@
     <string name="access_log_shell">פקודות Shell</string>
     <string name="access_log_user_service">שירות משתמש</string>
     <string name="scopes_title">גישה מותרת</string>
-    <string name="scopes_note">אפליקציה שמותר לה להשתמש בפקודות מעטפת או בשירותי משתמש יכולה לעשות גם את כל השאר.</string>
+    <string name="scopes_note">אפליקציה שמותר לה להשתמש בפקודות מעטפת או בשירותי משתמש יכולה לעשות גם את כל השאר. שינוי מאפייני מערכת נחשב לפקודת מעטפת. קריאתם מותרת תמיד.</string>
     <string name="scope_binder">שירותי מערכת</string>
     <string name="scope_packages">הקפאה, הסתרה, השהיה ועצירה של אפליקציות או של חלקים מהן</string>
     <string name="scope_install">התקנה והסרה של אפליקציות</string>
@@ -498,7 +498,7 @@
     <string name="scope_services_select_all">בחירת הכול</string>
     <string name="scope_services_select_none">ביטול הבחירה</string>
     <string name="scope_services_too_many">אפשר לבחור עד %1$d שירותים. יש לבחור פחות, או לבחור הכול כדי לאפשר כל שירות.</string>
-    <string name="scopes_services_note">לרשימת שירותי המערכת אין השפעה כל עוד פקודות מעטפת או שירותי משתמש מותרים. שינוי מאפייני מערכת נחשב לפקודת מעטפת. קריאתם מותרת תמיד.</string>
+    <string name="scopes_services_note">כל עוד פקודות Shell או שירותי משתמש מותרים, אפליקציה יכולה לעקוף את ההגבלה הזו. יש לכבות את שניהם אם ההגבלה חייבת לחול. עם זאת, יש אפליקציות שזקוקות להם כדי לפעול.</string>
     <string name="scopes_not_saved">לא ניתן היה לשמור את השינוי.</string>
     <string name="scope_template">תבנית</string>
     <string name="scope_template_everything">הכול</string>

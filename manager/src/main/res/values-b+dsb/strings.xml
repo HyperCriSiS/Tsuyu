@@ -481,7 +481,7 @@
     <string name="access_log_shell">Shell-pśikaze</string>
     <string name="access_log_user_service">Wužywarska słužba</string>
     <string name="scopes_title">Dowólony pśistup</string>
-    <string name="scopes_note">Nałoženje, kótarež smějo shell-pśikaze abo wužywarske słužby wužywaś, móžo teke wšo druge cyniś.</string>
+    <string name="scopes_note">Nałoženje, kótarež smějo shell-pśikaze abo wužywarske słužby wužywaś, móžo teke wšo druge cyniś. Změnjanje systemowych kakosćow płaśi ako shell-pśikaz. Jich cytanje jo pśecej dowólone.</string>
     <string name="scope_binder">Systemowe słužby</string>
     <string name="scope_packages">Nałoženja abo jich źěle zamarznuś, schowaś, pśetergnuś a zastajiś</string>
     <string name="scope_install">Nałoženja instalěrowaś a deinstalěrowaś</string>
@@ -499,7 +499,7 @@
     <string name="scope_services_select_all">Wšykne wubraś</string>
     <string name="scope_services_select_none">Žedne wubraś</string>
     <string name="scope_services_too_many">Móžośo maksimalnje %1$d słužbow wubraś. Wubjeŕśo mjenjej abo wšykne, aby wšykne słužby dowólił.</string>
-    <string name="scopes_services_note">Lisćina systemowych słužbow njama statk, daniž su shell-pśikaze abo wužywarske słužby dowólone. Změnjanje systemowych kakosćow płaśi ako shell-pśikaz. Jich cytanje jo pśecej dowólone.</string>
+    <string name="scopes_services_note">Daniž su shell-pśikaze abo wužywarske słužby dowólone, móžo nałoženje toś to wobgranicowanje wobejś. Wušaltujśo wobej, jolic ma wobgranicowanje wěsće płaśiś. Někotare nałoženja pak je trjebaju, aby funkcioněrowali.</string>
     <string name="scopes_not_saved">Změna njejo se dała składowaś.</string>
     <string name="scope_template">Pśedłoga</string>
     <string name="scope_template_everything">Wšykno</string>

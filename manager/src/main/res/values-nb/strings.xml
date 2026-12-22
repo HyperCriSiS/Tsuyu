@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-kommandoer</string>
     <string name="access_log_user_service">Brukertjeneste</string>
     <string name="scopes_title">Tillatt tilgang</string>
-    <string name="scopes_note">En app som kan bruke skallkommandoer eller brukertjenester, kan også gjøre alt det andre.</string>
+    <string name="scopes_note">En app som kan bruke skallkommandoer eller brukertjenester, kan også gjøre alt det andre. Å endre systemegenskaper regnes som en skallkommando. Å lese dem er alltid tillatt.</string>
     <string name="scope_binder">Systemtjenester</string>
     <string name="scope_packages">Frys, skjul, suspender og stopp apper eller deler av dem</string>
     <string name="scope_install">Installer og avinstaller apper</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Velg alle</string>
     <string name="scope_services_select_none">Velg ingen</string>
     <string name="scope_services_too_many">Du kan velge høyst %1$d tjenester. Velg færre, eller velg alle for å tillate alle tjenester.</string>
-    <string name="scopes_services_note">Listen over systemtjenester har ingen virkning så lenge skallkommandoer eller brukertjenester er tillatt. Å endre systemegenskaper regnes som en skallkommando. Å lese dem er alltid tillatt.</string>
+    <string name="scopes_services_note">Så lenge shell-kommandoer eller brukertjenester er tillatt, kan en app omgå denne begrensningen. Slå av begge hvis begrensningen må holde. Noen apper trenger dem likevel for å fungere.</string>
     <string name="scopes_not_saved">Endringen kunne ikke lagres.</string>
     <string name="scope_template">Mal</string>
     <string name="scope_template_everything">Alt</string>

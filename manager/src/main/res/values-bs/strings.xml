@@ -480,7 +480,7 @@
     <string name="access_log_shell">Shell naredbe</string>
     <string name="access_log_user_service">Korisnička usluga</string>
     <string name="scopes_title">Dozvoljeni pristup</string>
-    <string name="scopes_note">Aplikacija koja smije koristiti shell naredbe ili korisničke usluge može raditi i sve ostalo.</string>
+    <string name="scopes_note">Aplikacija koja smije koristiti shell naredbe ili korisničke usluge može raditi i sve ostalo. Mijenjanje sistemskih svojstava računa se kao shell naredba. Njihovo čitanje je uvijek dozvoljeno.</string>
     <string name="scope_binder">Sistemske usluge</string>
     <string name="scope_packages">Zamrzavanje, skrivanje, obustavljanje i zaustavljanje aplikacija ili njihovih dijelova</string>
     <string name="scope_install">Instaliranje i deinstaliranje aplikacija</string>
@@ -498,7 +498,7 @@
     <string name="scope_services_select_all">Odaberi sve</string>
     <string name="scope_services_select_none">Poništi odabir</string>
     <string name="scope_services_too_many">Možete odabrati najviše %1$d usluga. Odaberite manje ili odaberite sve da dozvolite svaku uslugu.</string>
-    <string name="scopes_services_note">Lista sistemskih usluga nema učinka dok su dozvoljene shell naredbe ili korisničke usluge. Mijenjanje sistemskih svojstava računa se kao shell naredba. Njihovo čitanje je uvijek dozvoljeno.</string>
+    <string name="scopes_services_note">Dok su dozvoljene shell naredbe ili korisničke usluge, aplikacija može zaobići ovo ograničenje. Isključite oboje ako ograničenje mora vrijediti. Ipak, nekim aplikacijama su one potrebne za rad.</string>
     <string name="scopes_not_saved">Promjenu nije bilo moguće sačuvati.</string>
     <string name="scope_template">Predložak</string>
     <string name="scope_template_everything">Sve</string>

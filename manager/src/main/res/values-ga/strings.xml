@@ -482,7 +482,7 @@
     <string name="access_log_shell">Orduithe shell</string>
     <string name="access_log_user_service">Seirbhís úsáideora</string>
     <string name="scopes_title">Rochtain cheadaithe</string>
-    <string name="scopes_note">Is féidir le haip a bhfuil cead aici orduithe blaoisce nó seirbhísí úsáideora a úsáid gach rud eile a dhéanamh freisin.</string>
+    <string name="scopes_note">Is féidir le haip a bhfuil cead aici orduithe blaoisce nó seirbhísí úsáideora a úsáid gach rud eile a dhéanamh freisin. Áirítear athrú airíonna córais mar ordú blaoisce. Ceadaítear iad a léamh i gcónaí.</string>
     <string name="scope_binder">Seirbhísí córais</string>
     <string name="scope_packages">Aipeanna nó codanna díobh a reo, a cheilt, a chur ar fionraí agus a stopadh</string>
     <string name="scope_install">Aipeanna a shuiteáil agus a dhíshuiteáil</string>
@@ -500,7 +500,7 @@
     <string name="scope_services_select_all">Roghnaigh gach ceann</string>
     <string name="scope_services_select_none">Ná roghnaigh aon cheann</string>
     <string name="scope_services_too_many">Is féidir %1$d seirbhís ar a mhéad a roghnú. Roghnaigh níos lú, nó roghnaigh gach ceann chun gach seirbhís a cheadú.</string>
-    <string name="scopes_services_note">Níl aon éifeacht ag liosta na seirbhísí córais fad a cheadaítear orduithe blaoisce nó seirbhísí úsáideora. Áirítear athrú airíonna córais mar ordú blaoisce. Ceadaítear iad a léamh i gcónaí.</string>
+    <string name="scopes_services_note">Fad a cheadaítear orduithe shell nó seirbhísí úsáideora, is féidir le haip an teorainn seo a sheachaint. Cas an dá cheann as más gá don teorainn seasamh. Mar sin féin, teastaíonn siad ó roinnt aipeanna chun oibriú.</string>
     <string name="scopes_not_saved">Níorbh fhéidir an t-athrú a shábháil.</string>
     <string name="scope_template">Teimpléad</string>
     <string name="scope_template_everything">Gach rud</string>

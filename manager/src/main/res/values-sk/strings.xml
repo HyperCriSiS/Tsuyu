@@ -481,7 +481,7 @@
     <string name="access_log_shell">Príkazy shellu</string>
     <string name="access_log_user_service">Používateľská služba</string>
     <string name="scopes_title">Povolený prístup</string>
-    <string name="scopes_note">Aplikácia, ktorá smie používať príkazy shellu alebo používateľské služby, môže robiť aj všetko ostatné.</string>
+    <string name="scopes_note">Aplikácia, ktorá smie používať príkazy shellu alebo používateľské služby, môže robiť aj všetko ostatné. Zmena systémových vlastností sa počíta ako príkaz shellu. Ich čítanie je povolené vždy.</string>
     <string name="scope_binder">Systémové služby</string>
     <string name="scope_packages">Zmraziť, skryť, pozastaviť a zastaviť aplikácie alebo ich časti</string>
     <string name="scope_install">Inštalovať a odinštalovať aplikácie</string>
@@ -499,7 +499,7 @@
     <string name="scope_services_select_all">Vybrať všetko</string>
     <string name="scope_services_select_none">Zrušiť výber</string>
     <string name="scope_services_too_many">Vybrať možno najviac %1$d služieb. Vyberte menej alebo vyberte všetky a povoľte tak každú službu.</string>
-    <string name="scopes_services_note">Zoznam systémových služieb nemá žiadny účinok, kým sú povolené príkazy shellu alebo používateľské služby. Zmena systémových vlastností sa počíta ako príkaz shellu. Ich čítanie je povolené vždy.</string>
+    <string name="scopes_services_note">Kým sú povolené príkazy shellu alebo používateľské služby, môže aplikácia toto obmedzenie obísť. Ak má obmedzenie spoľahlivo platiť, vypnite oboje. Niektoré aplikácie ich však potrebujú na svoje fungovanie.</string>
     <string name="scopes_not_saved">Zmenu sa nepodarilo uložiť.</string>
     <string name="scope_template">Šablóna</string>
     <string name="scope_template_everything">Všetko</string>

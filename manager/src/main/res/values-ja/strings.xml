@@ -478,7 +478,7 @@
     <string name="access_log_shell">シェルコマンド</string>
     <string name="access_log_user_service">ユーザーサービス</string>
     <string name="scopes_title">許可するアクセス</string>
-    <string name="scopes_note">シェルコマンドまたはユーザーサービスを使えるアプリは、ほかのすべても実行できます。</string>
+    <string name="scopes_note">シェルコマンドまたはユーザーサービスを使えるアプリは、ほかのすべても実行できます。システムプロパティの変更はシェルコマンドとして扱われます。読み取りは常に許可されます。</string>
     <string name="scope_binder">システムサービス</string>
     <string name="scope_packages">アプリやその一部の凍結、非表示、一時停止、停止</string>
     <string name="scope_install">アプリのインストールとアンインストール</string>
@@ -496,7 +496,7 @@
     <string name="scope_services_select_all">すべて選択</string>
     <string name="scope_services_select_none">選択を解除</string>
     <string name="scope_services_too_many">選択できるサービスは最大 %1$d 個です。選択を減らすか、すべてのサービスを許可するにはすべて選択してください。</string>
-    <string name="scopes_services_note">シェルコマンドまたはユーザーサービスが許可されている間、システムサービスのリストは効果がありません。システムプロパティの変更はシェルコマンドとして扱われます。読み取りは常に許可されます。</string>
+    <string name="scopes_services_note">シェルコマンドまたはユーザーサービスが許可されている間は、アプリがこの制限を回避できます。制限を確実に効かせたい場合は、両方をオフにしてください。ただし、動作にこれらを必要とするアプリもあります。</string>
     <string name="scopes_not_saved">変更を保存できませんでした。</string>
     <string name="scope_template">テンプレート</string>
     <string name="scope_template_everything">すべて</string>

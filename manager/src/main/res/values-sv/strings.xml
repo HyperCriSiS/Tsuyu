@@ -479,7 +479,7 @@
     <string name="access_log_shell">Skalkommandon</string>
     <string name="access_log_user_service">Användartjänst</string>
     <string name="scopes_title">Tillåten åtkomst</string>
-    <string name="scopes_note">En app som får använda skalkommandon eller användartjänster kan också göra allt annat.</string>
+    <string name="scopes_note">En app som får använda skalkommandon eller användartjänster kan också göra allt annat. Att ändra systemegenskaper räknas som ett skalkommando. Att läsa dem är alltid tillåtet.</string>
     <string name="scope_binder">Systemtjänster</string>
     <string name="scope_packages">Frys, dölj, pausa och stoppa appar eller delar av dem</string>
     <string name="scope_install">Installera och avinstallera appar</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Markera alla</string>
     <string name="scope_services_select_none">Avmarkera alla</string>
     <string name="scope_services_too_many">Högst %1$d tjänster kan väljas. Välj färre, eller välj alla för att tillåta alla tjänster.</string>
-    <string name="scopes_services_note">Listan över systemtjänster har ingen verkan så länge skalkommandon eller användartjänster är tillåtna. Att ändra systemegenskaper räknas som ett skalkommando. Att läsa dem är alltid tillåtet.</string>
+    <string name="scopes_services_note">Så länge skalkommandon eller användartjänster är tillåtna kan en app kringgå den här begränsningen. Stäng av båda om begränsningen måste gälla. Vissa appar behöver dem dock för att fungera.</string>
     <string name="scopes_not_saved">Ändringen kunde inte sparas.</string>
     <string name="scope_template">Mall</string>
     <string name="scope_template_everything">Allt</string>

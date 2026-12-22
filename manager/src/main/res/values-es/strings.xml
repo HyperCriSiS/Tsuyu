@@ -480,7 +480,7 @@
     <string name="access_log_shell">Comandos de shell</string>
     <string name="access_log_user_service">Servicio de usuario</string>
     <string name="scopes_title">Acceso permitido</string>
-    <string name="scopes_note">Una app que puede usar comandos de shell o servicios de usuario también puede hacer todo lo demás.</string>
+    <string name="scopes_note">Una app que puede usar comandos de shell o servicios de usuario también puede hacer todo lo demás. Cambiar propiedades del sistema cuenta como un comando de shell. Leerlas siempre está permitido.</string>
     <string name="scope_binder">Servicios del sistema</string>
     <string name="scope_packages">Congelar, ocultar, suspender y detener apps o sus partes</string>
     <string name="scope_install">Instalar y desinstalar apps</string>
@@ -498,7 +498,7 @@
     <string name="scope_services_select_all">Seleccionar todo</string>
     <string name="scope_services_select_none">No seleccionar ninguno</string>
     <string name="scope_services_too_many">Se pueden seleccionar como máximo %1$d servicios. Selecciona menos o selecciona todos para permitir cualquier servicio.</string>
-    <string name="scopes_services_note">La lista de servicios del sistema no tiene efecto mientras se permitan comandos de shell o servicios de usuario. Cambiar propiedades del sistema cuenta como un comando de shell. Leerlas siempre está permitido.</string>
+    <string name="scopes_services_note">Mientras se permitan comandos de shell o servicios de usuario, una app puede saltarse este límite. Desactiva ambos si el límite debe cumplirse. Aun así, algunas apps los necesitan para funcionar.</string>
     <string name="scopes_not_saved">No se pudo guardar el cambio.</string>
     <string name="scope_template">Plantilla</string>
     <string name="scope_template_everything">Todo</string>

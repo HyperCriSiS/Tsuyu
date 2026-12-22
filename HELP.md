@@ -76,7 +76,7 @@ Tap an allowed app in the list on the home screen to see and limit what it may u
 - **Notice app changes**: be told when apps are installed, updated or removed.
 - **Notice app operation changes**: be told when app ops change.
 
-An app that may run shell commands or a user service can do everything else too. Limit those two first if you want the other limits to matter. Under **System services** you can pick single services from a list; this list has no effect while shell commands or a user service are allowed. Saving with no service selected turns **System services** off.
+An app that may run shell commands or a user service can do everything else too. Limit those two first if you want the other limits to matter. Under **System services** you can pick single services from a list. An app that may also run shell commands or a user service can get around this list. A service that is not in the list, such as one that comes with an Android update, is blocked as soon as you uncheck any. Saving with no service selected turns **System services** off.
 
 ### Access requests
 

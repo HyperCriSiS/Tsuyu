@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-ის ბრძანებები</string>
     <string name="access_log_user_service">მომხმარებლის სერვისი</string>
     <string name="scopes_title">დაშვებული წვდომა</string>
-    <string name="scopes_note">აპს, რომელსაც shell-ის ბრძანებების ან მომხმარებლის სერვისების გამოყენება შეუძლია, სხვა ყველაფრის გაკეთებაც შეუძლია.</string>
+    <string name="scopes_note">აპს, რომელსაც shell-ის ბრძანებების ან მომხმარებლის სერვისების გამოყენება შეუძლია, სხვა ყველაფრის გაკეთებაც შეუძლია. სისტემის თვისებების შეცვლა shell-ის ბრძანებად ითვლება. მათი წაკითხვა ყოველთვის ნებადართულია.</string>
     <string name="scope_binder">სისტემური სერვისები</string>
     <string name="scope_packages">აპების ან მათი ნაწილების გაყინვა, დამალვა, შეჩერება და გათიშვა</string>
     <string name="scope_install">აპების ინსტალაცია და წაშლა</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">ყველას არჩევა</string>
     <string name="scope_services_select_none">არჩევის გაუქმება</string>
     <string name="scope_services_too_many">შეგიძლიათ აირჩიოთ მაქსიმუმ %1$d სერვისი. აირჩიეთ ნაკლები, ან აირჩიეთ ყველა, რომ ყველა სერვისი დაუშვათ.</string>
-    <string name="scopes_services_note">სისტემური სერვისების სიას არ აქვს ეფექტი, სანამ shell-ის ბრძანებები ან მომხმარებლის სერვისები ნებადართულია. სისტემის თვისებების შეცვლა shell-ის ბრძანებად ითვლება. მათი წაკითხვა ყოველთვის ნებადართულია.</string>
+    <string name="scopes_services_note">სანამ shell-ის ბრძანებები ან მომხმარებლის სერვისები ნებადართულია, აპს ამ შეზღუდვის გვერდის ავლა შეუძლია. თუ შეზღუდვა აუცილებლად უნდა მოქმედებდეს, ორივე გამორთეთ. თუმცა ზოგიერთ აპს მუშაობისთვის ისინი სჭირდება.</string>
     <string name="scopes_not_saved">ცვლილების შენახვა ვერ მოხერხდა.</string>
     <string name="scope_template">შაბლონი</string>
     <string name="scope_template_everything">ყველაფერი</string>

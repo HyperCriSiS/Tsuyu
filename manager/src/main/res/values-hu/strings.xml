@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-parancsok</string>
     <string name="access_log_user_service">Felhasználói szolgáltatás</string>
     <string name="scopes_title">Engedélyezett hozzáférés</string>
-    <string name="scopes_note">Az az alkalmazás, amely shell-parancsokat vagy felhasználói szolgáltatásokat használhat, minden mást is megtehet.</string>
+    <string name="scopes_note">Az az alkalmazás, amely shell-parancsokat vagy felhasználói szolgáltatásokat használhat, minden mást is megtehet. A rendszertulajdonságok módosítása shell-parancsnak számít. Az olvasásuk mindig engedélyezett.</string>
     <string name="scope_binder">Rendszerszolgáltatások</string>
     <string name="scope_packages">Alkalmazások vagy részeik fagyasztása, elrejtése, felfüggesztése és leállítása</string>
     <string name="scope_install">Alkalmazások telepítése és eltávolítása</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Összes kijelölése</string>
     <string name="scope_services_select_none">Kijelölés törlése</string>
     <string name="scope_services_too_many">Legfeljebb %1$d szolgáltatás jelölhető ki. Jelölj ki kevesebbet, vagy jelöld ki az összeset, hogy minden szolgáltatás engedélyezve legyen.</string>
-    <string name="scopes_services_note">A rendszerszolgáltatások listájának nincs hatása, amíg a shell-parancsok vagy a felhasználói szolgáltatások engedélyezve vannak. A rendszertulajdonságok módosítása shell-parancsnak számít. Az olvasásuk mindig engedélyezett.</string>
+    <string name="scopes_services_note">Amíg a shell-parancsok vagy a felhasználói szolgáltatások engedélyezve vannak, egy alkalmazás megkerülheti ezt a korlátozást. Ha a korlátozásnak biztosan érvényesülnie kell, mindkettőt ki kell kapcsolni. Egyes alkalmazásoknak azonban szükségük van rájuk a működéshez.</string>
     <string name="scopes_not_saved">A módosítást nem sikerült menteni.</string>
     <string name="scope_template">Sablon</string>
     <string name="scope_template_everything">Minden</string>

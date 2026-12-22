@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-команди</string>
     <string name="access_log_user_service">Корисничка услуга</string>
     <string name="scopes_title">Дозволен пристап</string>
-    <string name="scopes_note">Апликација што смее да користи наредби на школката или кориснички услуги може да прави и сè друго.</string>
+    <string name="scopes_note">Апликација што смее да користи наредби на школката или кориснички услуги може да прави и сè друго. Менувањето системски својства се смета за наредба на школката. Нивното читање е секогаш дозволено.</string>
     <string name="scope_binder">Системски услуги</string>
     <string name="scope_packages">Замрзнување, криење, суспендирање и запирање апликации или нивни делови</string>
     <string name="scope_install">Инсталирање и деинсталирање апликации</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Избери ги сите</string>
     <string name="scope_services_select_none">Не избирај ниту една</string>
     <string name="scope_services_too_many">Може да изберете најмногу %1$d услуги. Изберете помалку или изберете ги сите за да ја дозволите секоја услуга.</string>
-    <string name="scopes_services_note">Списокот со системски услуги нема ефект додека се дозволени наредби на школката или кориснички услуги. Менувањето системски својства се смета за наредба на школката. Нивното читање е секогаш дозволено.</string>
+    <string name="scopes_services_note">Додека се дозволени Shell-команди или кориснички услуги, апликација може да го заобиколи ова ограничување. Исклучете ги и двете ако ограничувањето мора да важи. Сепак, некои апликации имаат потреба од нив за да работат.</string>
     <string name="scopes_not_saved">Промената не можеше да се зачува.</string>
     <string name="scope_template">Шаблон</string>
     <string name="scope_template_everything">Сè</string>

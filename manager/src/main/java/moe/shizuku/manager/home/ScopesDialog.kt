@@ -21,6 +21,7 @@ import androidx.core.widget.NestedScrollView
 import androidx.core.widget.TextViewCompat
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.color.MaterialColors
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.authorization.AppDetails
@@ -186,10 +187,15 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
         isVisible = false
         addView(list)
     }
+    val note = TextView(context).apply { setText(R.string.scopes_services_note) }
+    val noteColors = note.textColors
+    // With these an app gets around a limit on the services.
+    val bypass = boxes.filterIndexed { index, _ ->
+        SCOPES[index].first and (TsuyuConstants.SCOPE_SHELL or TsuyuConstants.SCOPE_USER_SERVICE) != 0
+    }
     val details = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         isVisible = false
-        addView(TextView(context).apply { setText(R.string.scopes_services_note) })
         addView(input)
         addView(search)
         addView(toggle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
@@ -223,8 +229,14 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
     update = {
         val save = servicesToSave(chosen(), listed)
         val count = save?.size ?: chosen().size
+        val none = noServiceChecked(chosen(), listed)
+        // Stands out, also above a closed list, while the limit the user set can be bypassed.
+        val bypassed = !none && count > 0 && bypass.any { it.isChecked }
+        note.isVisible = details.isVisible || bypassed
+        if (bypassed) note.setTextColor(MaterialColors.getColor(note, androidx.appcompat.R.attr.colorError))
+        else note.setTextColor(noteColors)
         summary.text = when {
-            noServiceChecked(chosen(), listed) -> context.getString(R.string.scope_services_none)
+            none -> context.getString(R.string.scope_services_none)
             count == 0 -> context.getString(R.string.scope_services_all)
             else -> context.getString(R.string.scope_services_count, count)
         }
@@ -248,11 +260,13 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
         }
         update()
     }
+    bypass.forEach { it.setOnCheckedChangeListener { _, _ -> update() } }
     update()
     val section = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         isVisible = boxes[0].isChecked
         addView(summary)
+        addView(note)
         addView(details)
     }
     boxes[0].setOnCheckedChangeListener { _, isChecked -> section.isVisible = isChecked }

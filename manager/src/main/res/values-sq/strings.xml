@@ -479,7 +479,7 @@
     <string name="access_log_shell">Komanda shell</string>
     <string name="access_log_user_service">Shërbim përdoruesi</string>
     <string name="scopes_title">Qasja e lejuar</string>
-    <string name="scopes_note">Një aplikacion që mund të përdorë komanda shell ose shërbime përdoruesi mund të bëjë edhe gjithçka tjetër.</string>
+    <string name="scopes_note">Një aplikacion që mund të përdorë komanda shell ose shërbime përdoruesi mund të bëjë edhe gjithçka tjetër. Ndryshimi i vetive të sistemit llogaritet si komandë shell. Leximi i tyre lejohet gjithmonë.</string>
     <string name="scope_binder">Shërbimet e sistemit</string>
     <string name="scope_packages">Ngrij, fshih, pezullo dhe ndalo aplikacione ose pjesë të tyre</string>
     <string name="scope_install">Instalo dhe çinstalo aplikacione</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Zgjidhi të gjitha</string>
     <string name="scope_services_select_none">Mos zgjidh asnjë</string>
     <string name="scope_services_too_many">Mund të zgjidhen deri në %1$d shërbime. Zgjidhni më pak, ose zgjidhini të gjitha për të lejuar çdo shërbim.</string>
-    <string name="scopes_services_note">Lista e shërbimeve të sistemit nuk ka efekt për sa kohë lejohen komandat shell ose shërbimet e përdoruesit. Ndryshimi i vetive të sistemit llogaritet si komandë shell. Leximi i tyre lejohet gjithmonë.</string>
+    <string name="scopes_services_note">Për sa kohë lejohen komandat shell ose shërbimet e përdoruesit, një aplikacion mund ta anashkalojë këtë kufizim. Çaktivizojini të dyja nëse kufizimi duhet të vlejë patjetër. Megjithatë, disa aplikacione kanë nevojë për to që të funksionojnë.</string>
     <string name="scopes_not_saved">Ndryshimi nuk u ruajt dot.</string>
     <string name="scope_template">Shabllon</string>
     <string name="scope_template_everything">Gjithçka</string>

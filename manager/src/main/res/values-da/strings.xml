@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-kommandoer</string>
     <string name="access_log_user_service">Brugertjeneste</string>
     <string name="scopes_title">Tilladt adgang</string>
-    <string name="scopes_note">En app, der må bruge shell-kommandoer eller brugertjenester, kan også alt det andet.</string>
+    <string name="scopes_note">En app, der må bruge shell-kommandoer eller brugertjenester, kan også alt det andet. At ændre systemegenskaber tæller som en shell-kommando. At læse dem er altid tilladt.</string>
     <string name="scope_binder">Systemtjenester</string>
     <string name="scope_packages">Frys, skjul, suspender og stop apps eller dele af dem</string>
     <string name="scope_install">Installer og afinstaller apps</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Vælg alle</string>
     <string name="scope_services_select_none">Fravælg alle</string>
     <string name="scope_services_too_many">Der kan højst vælges %1$d tjenester. Vælg færre, eller vælg alle for at tillade alle tjenester.</string>
-    <string name="scopes_services_note">Listen over systemtjenester har ingen virkning, så længe shell-kommandoer eller brugertjenester er tilladt. At ændre systemegenskaber tæller som en shell-kommando. At læse dem er altid tilladt.</string>
+    <string name="scopes_services_note">Så længe shell-kommandoer eller brugertjenester er tilladt, kan en app omgå denne begrænsning. Slå begge fra, hvis begrænsningen skal holde. Nogle apps har dog brug for dem for at virke.</string>
     <string name="scopes_not_saved">Ændringen kunne ikke gemmes.</string>
     <string name="scope_template">Skabelon</string>
     <string name="scope_template_everything">Alt</string>

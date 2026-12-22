@@ -479,7 +479,7 @@
     <string name="access_log_shell">Ordres de shell</string>
     <string name="access_log_user_service">Servei d\'usuari</string>
     <string name="scopes_title">Accés permès</string>
-    <string name="scopes_note">Una aplicació que pot utilitzar ordres de shell o serveis d\'usuari també pot fer tota la resta.</string>
+    <string name="scopes_note">Una aplicació que pot utilitzar ordres de shell o serveis d\'usuari també pot fer tota la resta. Canviar propietats del sistema compta com una ordre de shell. Llegir-les sempre està permès.</string>
     <string name="scope_binder">Serveis del sistema</string>
     <string name="scope_packages">Congelar, amagar, suspendre i aturar aplicacions o les seves parts</string>
     <string name="scope_install">Instal·lar i desinstal·lar aplicacions</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Selecciona-ho tot</string>
     <string name="scope_services_select_none">No en seleccionis cap</string>
     <string name="scope_services_too_many">Es poden seleccionar com a màxim %1$d serveis. Selecciona\'n menys, o selecciona-ho tot per permetre tots els serveis.</string>
-    <string name="scopes_services_note">La llista de serveis del sistema no té cap efecte mentre es permetin ordres de shell o serveis d\'usuari. Canviar propietats del sistema compta com una ordre de shell. Llegir-les sempre està permès.</string>
+    <string name="scopes_services_note">Mentre es permetin ordres de shell o serveis d\'usuari, una aplicació pot eludir aquest límit. Desactiveu-los tots dos si el límit s\'ha de complir. Tanmateix, algunes aplicacions els necessiten per funcionar.</string>
     <string name="scopes_not_saved">No s\'ha pogut desar el canvi.</string>
     <string name="scope_template">Plantilla</string>
     <string name="scope_template_everything">Tot</string>

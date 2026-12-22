@@ -478,7 +478,7 @@
     <string name="access_log_shell">Shell 命令</string>
     <string name="access_log_user_service">用户服务</string>
     <string name="scopes_title">允许的访问</string>
-    <string name="scopes_note">可以使用 Shell 命令或用户服务的应用也能做其他所有事情。</string>
+    <string name="scopes_note">可以使用 Shell 命令或用户服务的应用也能做其他所有事情。更改系统属性算作 Shell 命令。读取系统属性始终允许。</string>
     <string name="scope_binder">系统服务</string>
     <string name="scope_packages">冻结、隐藏、暂停和停止应用或其组件</string>
     <string name="scope_install">安装和卸载应用</string>
@@ -496,7 +496,7 @@
     <string name="scope_services_select_all">全选</string>
     <string name="scope_services_select_none">全不选</string>
     <string name="scope_services_too_many">最多可选择 %1$d 个服务。请减少选择，或全选以允许所有服务。</string>
-    <string name="scopes_services_note">只要允许 Shell 命令或用户服务，系统服务列表就不起作用。更改系统属性算作 Shell 命令。读取系统属性始终允许。</string>
+    <string name="scopes_services_note">只要允许 Shell 命令或用户服务，应用就能绕过此限制。如果必须确保限制生效，请将两者都关闭。不过，有些应用需要它们才能运行。</string>
     <string name="scopes_not_saved">无法保存更改。</string>
     <string name="scope_template">模板</string>
     <string name="scope_template_everything">全部</string>

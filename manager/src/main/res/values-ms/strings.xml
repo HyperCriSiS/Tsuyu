@@ -478,7 +478,7 @@
     <string name="access_log_shell">Perintah shell</string>
     <string name="access_log_user_service">Perkhidmatan pengguna</string>
     <string name="scopes_title">Akses yang dibenarkan</string>
-    <string name="scopes_note">Apl yang boleh menggunakan perintah shell atau perkhidmatan pengguna juga boleh melakukan semua perkara lain.</string>
+    <string name="scopes_note">Apl yang boleh menggunakan perintah shell atau perkhidmatan pengguna juga boleh melakukan semua perkara lain. Mengubah sifat sistem dikira sebagai perintah shell. Membacanya sentiasa dibenarkan.</string>
     <string name="scope_binder">Perkhidmatan sistem</string>
     <string name="scope_packages">Bekukan, sembunyi, gantung dan hentikan apl atau bahagiannya</string>
     <string name="scope_install">Pasang dan nyahpasang apl</string>
@@ -496,7 +496,7 @@
     <string name="scope_services_select_all">Pilih semua</string>
     <string name="scope_services_select_none">Nyahpilih semua</string>
     <string name="scope_services_too_many">Paling banyak %1$d perkhidmatan boleh dipilih. Pilih lebih sedikit, atau pilih semua untuk membenarkan setiap perkhidmatan.</string>
-    <string name="scopes_services_note">Senarai perkhidmatan sistem tidak berkesan selagi perintah shell atau perkhidmatan pengguna dibenarkan. Mengubah sifat sistem dikira sebagai perintah shell. Membacanya sentiasa dibenarkan.</string>
+    <string name="scopes_services_note">Selagi perintah shell atau perkhidmatan pengguna dibenarkan, apl boleh memintas had ini. Matikan kedua-duanya jika had itu mesti berkuat kuasa. Namun, sesetengah apl memerlukannya untuk berfungsi.</string>
     <string name="scopes_not_saved">Perubahan tidak dapat disimpan.</string>
     <string name="scope_template">Templat</string>
     <string name="scope_template_everything">Semua</string>

@@ -478,7 +478,7 @@
     <string name="access_log_shell">Lệnh shell</string>
     <string name="access_log_user_service">Dịch vụ người dùng</string>
     <string name="scopes_title">Quyền truy cập được phép</string>
-    <string name="scopes_note">Ứng dụng được dùng lệnh shell hoặc dịch vụ người dùng cũng có thể làm mọi việc khác.</string>
+    <string name="scopes_note">Ứng dụng được dùng lệnh shell hoặc dịch vụ người dùng cũng có thể làm mọi việc khác. Thay đổi thuộc tính hệ thống được tính là lệnh shell. Việc đọc chúng luôn được cho phép.</string>
     <string name="scope_binder">Dịch vụ hệ thống</string>
     <string name="scope_packages">Đóng băng, ẩn, tạm ngưng và dừng ứng dụng hoặc các thành phần của ứng dụng</string>
     <string name="scope_install">Cài đặt và gỡ cài đặt ứng dụng</string>
@@ -496,7 +496,7 @@
     <string name="scope_services_select_all">Chọn tất cả</string>
     <string name="scope_services_select_none">Bỏ chọn tất cả</string>
     <string name="scope_services_too_many">Chỉ có thể chọn tối đa %1$d dịch vụ. Hãy chọn ít hơn, hoặc chọn tất cả để cho phép mọi dịch vụ.</string>
-    <string name="scopes_services_note">Danh sách dịch vụ hệ thống không có tác dụng khi lệnh shell hoặc dịch vụ người dùng còn được cho phép. Thay đổi thuộc tính hệ thống được tính là lệnh shell. Việc đọc chúng luôn được cho phép.</string>
+    <string name="scopes_services_note">Khi lệnh shell hoặc dịch vụ người dùng còn được cho phép, ứng dụng có thể vượt qua giới hạn này. Hãy tắt cả hai nếu giới hạn phải có hiệu lực. Tuy nhiên, một số ứng dụng cần chúng để hoạt động.</string>
     <string name="scopes_not_saved">Không thể lưu thay đổi.</string>
     <string name="scope_template">Mẫu</string>
     <string name="scope_template_everything">Tất cả</string>
