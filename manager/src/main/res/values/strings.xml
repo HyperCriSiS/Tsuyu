@@ -207,8 +207,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Only on trusted Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Always</string>
     <string name="settings_trusted_networks_connected">%1$s (connected)</string>
-    <string name="settings_keep_wireless_debugging_boot">On this Android version, apps cannot turn on wireless debugging. Start on boot only works if it stays on.</string>
-    <string name="wireless_debugging_locked">Wireless debugging is off. Turn it on in \"Developer options\". This Android version does not let Tsuyu turn it on.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu cannot turn on wireless debugging on this device. Start on boot only works if it stays on.</string>
+    <string name="wireless_debugging_locked">Wireless debugging is off. Turn it on in \"Developer options\". Tsuyu cannot do that on this device.</string>
     <string name="settings_trusted_networks">Trusted networks</string>
     <string name="settings_boot_mode">Action on boot</string>
     <string name="settings_boot_mode_start">Start Tsuyu</string>

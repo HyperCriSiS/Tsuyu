@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Jenož w dowěrliwych Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Přeco</string>
     <string name="settings_trusted_networks_connected">%1$s (zwjazany)</string>
-    <string name="settings_keep_wireless_debugging_boot">Na tutej wersiji Android aplikacije njemóža bjezdrótne debugowanje zapinać. „Při startowanju grata startować“ funguje jenož, hdyž wostanje zapinjene.</string>
-    <string name="wireless_debugging_locked">Bjezdrótne debugowanje je wupinjene. Zapinće je we „Wuwiwarskich opcijach“. Tuta wersija Android Tsuyu njedowoli, je zapinać.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu njemóže na tutym graće bjezdrótne debugowanje zapinać. „Při startowanju grata startować“ funguje jenož, hdyž wostanje zapinjene.</string>
+    <string name="wireless_debugging_locked">Bjezdrótne debugowanje je wupinjene. Zapinće je we „Wuwiwarskich opcijach“. Tsuyu njemóže to na tutym graće činić.</string>
     <string name="settings_trusted_networks">Dowěrliwe syće</string>
     <string name="settings_boot_mode">Akcija při startowanju grata</string>
     <string name="settings_boot_mode_start">Tsuyu startować</string>

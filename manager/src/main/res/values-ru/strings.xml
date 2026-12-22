@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Только в доверенных сетях Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Всегда</string>
     <string name="settings_trusted_networks_connected">%1$s (подключено)</string>
-    <string name="settings_keep_wireless_debugging_boot">В этой версии Android приложения не могут включить отладку по Wi-Fi. «Запуск при загрузке» работает, только если она остаётся включённой.</string>
-    <string name="wireless_debugging_locked">Отладка по Wi-Fi отключена. Включите её в разделе «Для разработчиков». Эта версия Android не позволяет Tsuyu включить её.</string>
+    <string name="settings_keep_wireless_debugging_boot">На этом устройстве Tsuyu не может включить отладку по Wi-Fi. «Запуск при загрузке» работает, только если она остаётся включённой.</string>
+    <string name="wireless_debugging_locked">Отладка по Wi-Fi отключена. Включите её в разделе «Для разработчиков». На этом устройстве Tsuyu не может это сделать.</string>
     <string name="settings_trusted_networks">Доверенные сети</string>
     <string name="settings_boot_mode">Действие при загрузке</string>
     <string name="settings_boot_mode_start">Запустить Tsuyu</string>

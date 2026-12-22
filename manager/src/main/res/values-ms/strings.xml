@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Hanya pada Wi-Fi dipercayai</string>
     <string name="settings_keep_wireless_debugging_always">Sentiasa</string>
     <string name="settings_trusted_networks_connected">%1$s (disambungkan)</string>
-    <string name="settings_keep_wireless_debugging_boot">Pada versi Android ini, apl tidak boleh menghidupkan penyahpepijatan wayarles. \"Mula semasa but\" hanya berfungsi jika ia kekal hidup.</string>
-    <string name="wireless_debugging_locked">Penyahpepijatan wayarles dimatikan. Hidupkannya dalam \"Pilihan pembangun\". Versi Android ini tidak membenarkan Tsuyu menghidupkannya.</string>
+    <string name="settings_keep_wireless_debugging_boot">Pada peranti ini, Tsuyu tidak dapat menghidupkan penyahpepijatan wayarles. \"Mula semasa but\" hanya berfungsi jika ia kekal hidup.</string>
+    <string name="wireless_debugging_locked">Penyahpepijatan wayarles dimatikan. Hidupkannya dalam \"Pilihan pembangun\". Tsuyu tidak dapat berbuat demikian pada peranti ini.</string>
     <string name="settings_trusted_networks">Rangkaian dipercayai</string>
     <string name="settings_boot_mode">Tindakan semasa but</string>
     <string name="settings_boot_mode_start">Mulakan Tsuyu</string>

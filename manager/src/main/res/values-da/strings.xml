@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Kun på betroede Wi-Fi-netværk</string>
     <string name="settings_keep_wireless_debugging_always">Altid</string>
     <string name="settings_trusted_networks_connected">%1$s (forbundet)</string>
-    <string name="settings_keep_wireless_debugging_boot">På denne Android-version kan apps ikke slå trådløs fejlretning til. Start ved opstart virker kun, hvis den forbliver slået til.</string>
-    <string name="wireless_debugging_locked">Trådløs fejlretning er slået fra. Slå den til under “Udviklerindstillinger”. Denne Android-version tillader ikke, at Tsuyu slår den til.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu kan ikke slå trådløs fejlretning til på denne enhed. Start ved opstart virker kun, hvis den forbliver slået til.</string>
+    <string name="wireless_debugging_locked">Trådløs fejlretning er slået fra. Slå den til under “Udviklerindstillinger”. Det kan Tsuyu ikke gøre på denne enhed.</string>
     <string name="settings_trusted_networks">Betroede netværk</string>
     <string name="settings_boot_mode">Handling ved opstart</string>
     <string name="settings_boot_mode_start">Start Tsuyu</string>

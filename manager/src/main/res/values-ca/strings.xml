@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Només en Wi-Fi de confiança</string>
     <string name="settings_keep_wireless_debugging_always">Sempre</string>
     <string name="settings_trusted_networks_connected">%1$s (connectat)</string>
-    <string name="settings_keep_wireless_debugging_boot">En aquesta versió d\'Android, les aplicacions no poden activar la depuració sense fil. «Inicia en arrencar» només funciona si es manté activada.</string>
-    <string name="wireless_debugging_locked">La depuració sense fil està desactivada. Activa-la a les «Opcions per a desenvolupadors». Aquesta versió d\'Android no permet que Tsuyu l\'activi.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu no pot activar la depuració sense fil en aquest dispositiu. «Inicia en arrencar» només funciona si es manté activada.</string>
+    <string name="wireless_debugging_locked">La depuració sense fil està desactivada. Activa-la a les «Opcions per a desenvolupadors». Tsuyu no ho pot fer en aquest dispositiu.</string>
     <string name="settings_trusted_networks">Xarxes de confiança</string>
     <string name="settings_boot_mode">Acció en arrencar</string>
     <string name="settings_boot_mode_start">Inicia Tsuyu</string>

@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Зөвхөн итгэмжлэгдсэн Wi-Fi дээр</string>
     <string name="settings_keep_wireless_debugging_always">Үргэлж</string>
     <string name="settings_trusted_networks_connected">%1$s (холбогдсон)</string>
-    <string name="settings_keep_wireless_debugging_boot">Android-ын энэ хувилбарт аппууд утасгүй дебагийг асааж чадахгүй. \"Асахад эхлүүлэх\" нь зөвхөн асаалттай хэвээр байвал ажиллана.</string>
-    <string name="wireless_debugging_locked">Утасгүй дебаг унтраалттай байна. Үүнийг \"Хөгжүүлэгчийн сонголтууд\" дотор асаана уу. Android-ын энэ хувилбар Tsuyu-д үүнийг асаахыг зөвшөөрдөггүй.</string>
+    <string name="settings_keep_wireless_debugging_boot">Энэ төхөөрөмж дээр Tsuyu утасгүй дебагийг асааж чадахгүй. \"Асахад эхлүүлэх\" нь зөвхөн асаалттай хэвээр байвал ажиллана.</string>
+    <string name="wireless_debugging_locked">Утасгүй дебаг унтраалттай байна. Үүнийг \"Хөгжүүлэгчийн сонголтууд\" дотор асаана уу. Энэ төхөөрөмж дээр Tsuyu үүнийг хийж чадахгүй.</string>
     <string name="settings_trusted_networks">Итгэмжлэгдсэн сүлжээнүүд</string>
     <string name="settings_boot_mode">Асахад хийх үйлдэл</string>
     <string name="settings_boot_mode_start">Tsuyu эхлүүлэх</string>

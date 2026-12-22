@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ Wi-Fi ਉੱਤੇ</string>
     <string name="settings_keep_wireless_debugging_always">ਹਮੇਸ਼ਾਂ</string>
     <string name="settings_trusted_networks_connected">%1$s (ਕਨੈਕਟ ਹੈ)</string>
-    <string name="settings_keep_wireless_debugging_boot">Android ਦੇ ਇਸ ਵਰਜਨ ਵਿੱਚ ਐਪਾਂ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਨਹੀਂ ਕਰ ਸਕਦੀਆਂ। “ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ” ਤਾਂ ਹੀ ਕੰਮ ਕਰਦਾ ਹੈ ਜੇ ਇਹ ਚਾਲੂ ਰਹੇ।</string>
-    <string name="wireless_debugging_locked">ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਬੰਦ ਹੈ। ਇਸਨੂੰ “ਵਿਕਾਸਕਾਰ ਵਿਕਲਪ” ਵਿੱਚ ਚਾਲੂ ਕਰੋ। Android ਦਾ ਇਹ ਵਰਜਨ Tsuyu ਨੂੰ ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਨਹੀਂ ਦਿੰਦਾ।</string>
+    <string name="settings_keep_wireless_debugging_boot">ਇਸ ਡੀਵਾਈਸ ਉੱਤੇ Tsuyu ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਨਹੀਂ ਕਰ ਸਕਦਾ। “ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ” ਤਾਂ ਹੀ ਕੰਮ ਕਰਦਾ ਹੈ ਜੇ ਇਹ ਚਾਲੂ ਰਹੇ।</string>
+    <string name="wireless_debugging_locked">ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਬੰਦ ਹੈ। ਇਸਨੂੰ “ਵਿਕਾਸਕਾਰ ਵਿਕਲਪ” ਵਿੱਚ ਚਾਲੂ ਕਰੋ। Tsuyu ਇਸ ਡੀਵਾਈਸ ਉੱਤੇ ਅਜਿਹਾ ਨਹੀਂ ਕਰ ਸਕਦਾ।</string>
     <string name="settings_trusted_networks">ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ</string>
     <string name="settings_boot_mode">ਬੂਟ ਹੋਣ ਉੱਤੇ ਕਾਰਵਾਈ</string>
     <string name="settings_boot_mode_start">Tsuyu ਸ਼ੁਰੂ ਕਰੋ</string>

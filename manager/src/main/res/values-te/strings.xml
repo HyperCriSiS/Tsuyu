@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">విశ్వసనీయ Wi-Fiలో మాత్రమే</string>
     <string name="settings_keep_wireless_debugging_always">ఎల్లప్పుడూ</string>
     <string name="settings_trusted_networks_connected">%1$s (కనెక్ట్ అయ్యింది)</string>
-    <string name="settings_keep_wireless_debugging_boot">Android యొక్క ఈ వెర్షన్‌లో యాప్‌లు వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్ చేయలేవు. “బూట్ అయినప్పుడు ప్రారంభించు” అది ఆన్‌లో ఉంటేనే పని చేస్తుంది.</string>
-    <string name="wireless_debugging_locked">వైర్‌లెస్ డీబగ్గింగ్ ఆఫ్‌లో ఉంది. దయచేసి “డెవలపర్ ఎంపికలు”లో దాన్ని ఆన్ చేయండి. Android యొక్క ఈ వెర్షన్ Tsuyuను దాన్ని ఆన్ చేయనివ్వదు.</string>
+    <string name="settings_keep_wireless_debugging_boot">ఈ పరికరంలో Tsuyu వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్ చేయలేదు. “బూట్ అయినప్పుడు ప్రారంభించు” అది ఆన్‌లో ఉంటేనే పని చేస్తుంది.</string>
+    <string name="wireless_debugging_locked">వైర్‌లెస్ డీబగ్గింగ్ ఆఫ్‌లో ఉంది. దయచేసి “డెవలపర్ ఎంపికలు”లో దాన్ని ఆన్ చేయండి. ఈ పరికరంలో Tsuyu ఆ పని చేయలేదు.</string>
     <string name="settings_trusted_networks">విశ్వసనీయ నెట్‌వర్క్‌లు</string>
     <string name="settings_boot_mode">బూట్ సమయంలో చర్య</string>
     <string name="settings_boot_mode_start">Tsuyuను ప్రారంభించు</string>

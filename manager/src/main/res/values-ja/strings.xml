@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">信頼できる Wi-Fi のみ</string>
     <string name="settings_keep_wireless_debugging_always">常に</string>
     <string name="settings_trusted_networks_connected">%1$s (接続中)</string>
-    <string name="settings_keep_wireless_debugging_boot">この Android バージョンでは、アプリがワイヤレス デバッグをオンにできません。「起動時に開始」は、オンのままの場合のみ機能します。</string>
-    <string name="wireless_debugging_locked">ワイヤレス デバッグがオフです。「開発者向けオプション」でオンにしてください。この Android バージョンでは、Tsuyu がオンにすることはできません。</string>
+    <string name="settings_keep_wireless_debugging_boot">この端末では、Tsuyu がワイヤレス デバッグをオンにすることはできません。「起動時に開始」は、オンのままの場合のみ機能します。</string>
+    <string name="wireless_debugging_locked">ワイヤレス デバッグがオフです。「開発者向けオプション」でオンにしてください。この端末では、Tsuyu がオンにすることはできません。</string>
     <string name="settings_trusted_networks">信頼できるネットワーク</string>
     <string name="settings_boot_mode">起動時の動作</string>
     <string name="settings_boot_mode_start">Tsuyu を開始</string>

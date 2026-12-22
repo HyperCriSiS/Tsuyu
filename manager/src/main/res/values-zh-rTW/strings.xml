@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">僅限信任的 Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">一律</string>
     <string name="settings_trusted_networks_connected">%1$s (已連線)</string>
-    <string name="settings_keep_wireless_debugging_boot">在此 Android 版本上，應用程式無法開啟無線偵錯。只有無線偵錯保持開啟時，「開機時啟動」才有效。</string>
-    <string name="wireless_debugging_locked">無線偵錯已關閉。請在「開發人員選項」中開啟。此 Android 版本不允許 Tsuyu 開啟它。</string>
+    <string name="settings_keep_wireless_debugging_boot">在此裝置上，Tsuyu 無法開啟無線偵錯。只有無線偵錯保持開啟時，「開機時啟動」才有效。</string>
+    <string name="wireless_debugging_locked">無線偵錯已關閉。請在「開發人員選項」中開啟。在此裝置上，Tsuyu 無法開啟它。</string>
     <string name="settings_trusted_networks">信任的網路</string>
     <string name="settings_boot_mode">開機時的動作</string>
     <string name="settings_boot_mode_start">啟動 Tsuyu</string>

@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Alleen op vertrouwde wifi</string>
     <string name="settings_keep_wireless_debugging_always">Altijd</string>
     <string name="settings_trusted_networks_connected">%1$s (verbonden)</string>
-    <string name="settings_keep_wireless_debugging_boot">Op deze Android-versie kunnen apps draadloze foutopsporing niet inschakelen. \"Starten bij opstarten\" werkt alleen als het ingeschakeld blijft.</string>
-    <string name="wireless_debugging_locked">Draadloze foutopsporing is uitgeschakeld. Schakel het in bij \"Ontwikkelaarsopties\". Deze Android-versie staat niet toe dat Tsuyu het inschakelt.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu kan draadloze foutopsporing niet inschakelen op dit apparaat. \"Starten bij opstarten\" werkt alleen als het ingeschakeld blijft.</string>
+    <string name="wireless_debugging_locked">Draadloze foutopsporing is uitgeschakeld. Schakel het in bij \"Ontwikkelaarsopties\". Tsuyu kan dat niet op dit apparaat.</string>
     <string name="settings_trusted_networks">Vertrouwde netwerken</string>
     <string name="settings_boot_mode">Actie bij opstarten</string>
     <string name="settings_boot_mode_start">Tsuyu starten</string>

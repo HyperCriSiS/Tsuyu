@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Nur in vertrauenswürdigen WLANs</string>
     <string name="settings_keep_wireless_debugging_always">Immer</string>
     <string name="settings_trusted_networks_connected">%1$s (verbunden)</string>
-    <string name="settings_keep_wireless_debugging_boot">Unter dieser Android-Version können Apps das Debugging über WLAN nicht einschalten. „Beim Booten starten“ funktioniert nur, wenn es eingeschaltet bleibt.</string>
-    <string name="wireless_debugging_locked">Debugging über WLAN ist ausgeschaltet. Bitte in den Entwickleroptionen einschalten. Diese Android-Version erlaubt es Tsuyu nicht, es einzuschalten.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu kann das Debugging über WLAN auf diesem Gerät nicht einschalten. „Beim Booten starten“ funktioniert nur, wenn es eingeschaltet bleibt.</string>
+    <string name="wireless_debugging_locked">Debugging über WLAN ist ausgeschaltet. Bitte in den Entwickleroptionen einschalten. Tsuyu kann das auf diesem Gerät nicht.</string>
     <string name="settings_trusted_networks">Vertrauenswürdige Netzwerke</string>
     <string name="settings_boot_mode">Aktion beim Booten</string>
     <string name="settings_boot_mode_start">Tsuyu starten</string>

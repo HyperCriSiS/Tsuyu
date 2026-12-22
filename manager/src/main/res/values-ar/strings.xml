@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">على شبكات Wi-Fi الموثوقة فقط</string>
     <string name="settings_keep_wireless_debugging_always">دائمًا</string>
     <string name="settings_trusted_networks_connected">%1$s (متصل)</string>
-    <string name="settings_keep_wireless_debugging_boot">في إصدار Android هذا، لا يمكن للتطبيقات تشغيل التصحيح اللاسلكي. لا يعمل \"التشغيل عند بدء النظام\" إلا إذا بقي قيد التشغيل.</string>
-    <string name="wireless_debugging_locked">التصحيح اللاسلكي متوقف. يُرجى تفعيله في \"خيارات المطور\". لا يسمح هذا الإصدار من Android لتطبيق Tsuyu بتفعيله.</string>
+    <string name="settings_keep_wireless_debugging_boot">لا يمكن لتطبيق Tsuyu تشغيل التصحيح اللاسلكي على هذا الجهاز. لا يعمل \"التشغيل عند بدء النظام\" إلا إذا بقي قيد التشغيل.</string>
+    <string name="wireless_debugging_locked">التصحيح اللاسلكي متوقف. يُرجى تفعيله في \"خيارات المطور\". لا يمكن لتطبيق Tsuyu فعل ذلك على هذا الجهاز.</string>
     <string name="settings_trusted_networks">الشبكات الموثوقة</string>
     <string name="settings_boot_mode">الإجراء عند بدء النظام</string>
     <string name="settings_boot_mode_start">تشغيل Tsuyu</string>

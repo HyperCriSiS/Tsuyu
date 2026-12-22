@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Samo v zaupanja vrednih omrežjih Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Vedno</string>
     <string name="settings_trusted_networks_connected">%1$s (povezano)</string>
-    <string name="settings_keep_wireless_debugging_boot">V tej različici sistema Android aplikacije ne morejo vklopiti brezžičnega odpravljanja napak. Zagon ob zagonu naprave deluje le, če ostane vklopljeno.</string>
-    <string name="wireless_debugging_locked">Brezžično odpravljanje napak je izklopljeno. Vklopite ga v možnostih za razvijalce. Ta različica sistema Android ne dovoli, da bi ga Tsuyu vklopil.</string>
+    <string name="settings_keep_wireless_debugging_boot">V tej napravi Tsuyu ne more vklopiti brezžičnega odpravljanja napak. Zagon ob zagonu naprave deluje le, če ostane vklopljeno.</string>
+    <string name="wireless_debugging_locked">Brezžično odpravljanje napak je izklopljeno. Vklopite ga v možnostih za razvijalce. Tsuyu tega v tej napravi ne more storiti.</string>
     <string name="settings_trusted_networks">Zaupanja vredna omrežja</string>
     <string name="settings_boot_mode">Dejanje ob zagonu</string>
     <string name="settings_boot_mode_start">Zaženi Tsuyu</string>

@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">فقط در Wi-Fi مطمئن</string>
     <string name="settings_keep_wireless_debugging_always">همیشه</string>
     <string name="settings_trusted_networks_connected">%1$s (متصل)</string>
-    <string name="settings_keep_wireless_debugging_boot">در این نسخهٔ Android برنامه‌ها نمی‌توانند اشکال‌زدایی بی‌سیم را روشن کنند. «شروع هنگام راه‌اندازی» فقط وقتی کار می‌کند که این گزینه روشن بماند.</string>
-    <string name="wireless_debugging_locked">اشکال‌زدایی بی‌سیم خاموش است. آن را در «گزینه‌های برنامه‌نویس» روشن کنید. این نسخهٔ Android اجازه نمی‌دهد Tsuyu آن را روشن کند.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu نمی‌تواند اشکال‌زدایی بی‌سیم را در این دستگاه روشن کند. «شروع هنگام راه‌اندازی» فقط وقتی کار می‌کند که این گزینه روشن بماند.</string>
+    <string name="wireless_debugging_locked">اشکال‌زدایی بی‌سیم خاموش است. آن را در «گزینه‌های برنامه‌نویس» روشن کنید. Tsuyu نمی‌تواند این کار را در این دستگاه انجام دهد.</string>
     <string name="settings_trusted_networks">شبکه‌های مطمئن</string>
     <string name="settings_boot_mode">عملکرد هنگام راه‌اندازی</string>
     <string name="settings_boot_mode_start">شروع Tsuyu</string>

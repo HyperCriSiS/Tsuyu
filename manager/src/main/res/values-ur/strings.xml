@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">صرف قابلِ اعتماد Wi-Fi پر</string>
     <string name="settings_keep_wireless_debugging_always">ہمیشہ</string>
     <string name="settings_trusted_networks_connected">%1$s (منسلک)</string>
-    <string name="settings_keep_wireless_debugging_boot">Android کے اس ورژن میں ایپس وائرلیس ڈیبگنگ آن نہیں کر سکتیں۔ “بوٹ پر شروع کریں” صرف تب کام کرتا ہے جب یہ آن رہے۔</string>
-    <string name="wireless_debugging_locked">وائرلیس ڈیبگنگ بند ہے۔ اسے “ڈویلپر کے اختیارات” میں آن کریں۔ Android کا یہ ورژن Tsuyu کو اسے آن کرنے نہیں دیتا۔</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu اس آلے پر وائرلیس ڈیبگنگ آن نہیں کر سکتا۔ “بوٹ پر شروع کریں” صرف تب کام کرتا ہے جب یہ آن رہے۔</string>
+    <string name="wireless_debugging_locked">وائرلیس ڈیبگنگ بند ہے۔ اسے “ڈویلپر کے اختیارات” میں آن کریں۔ Tsuyu اس آلے پر ایسا نہیں کر سکتا۔</string>
     <string name="settings_trusted_networks">قابلِ اعتماد نیٹ ورکس</string>
     <string name="settings_boot_mode">بوٹ پر عمل</string>
     <string name="settings_boot_mode_start">Tsuyu شروع کریں</string>
