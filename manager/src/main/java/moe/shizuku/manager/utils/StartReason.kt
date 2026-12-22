@@ -37,6 +37,9 @@ object StartReason {
         }?.let { ActivityLog.add(it) }
     }
 
+    /** The start that named its reason brought up no server, so the reason must not stick to another one. */
+    fun onFailed() = prefs.edit().remove(KEY_PENDING).apply()
+
     /** The server came up: a start that named its reason becomes the entry of this server run. */
     fun onRunning() {
         val pending = prefs.getString(KEY_PENDING, null) ?: return
