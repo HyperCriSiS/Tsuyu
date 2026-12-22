@@ -163,7 +163,7 @@ class HomeAppsViewHolder(
         // An app that has access is not new: the template for new apps never changes it.
         ScopeTemplates.markKnown(apps.filter(::isOn).map { ScopeTemplates.knownKey(it.packageName, it.applicationInfo!!.uid) })
         entries = distinctLabels(apps.map { label(it) to it.packageName })
-            .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i])) }
+            .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i]), uid = apps[i].applicationInfo!!.uid) }
         val count = entries.count { it.second.granted }
         // Once ever, as soon as an app has access: a snackbar needs the row to be on screen.
         if (count > 0) itemView.post {

@@ -1,13 +1,17 @@
 package moe.shizuku.manager.management
 
 import android.view.LayoutInflater
+import androidx.activity.ComponentActivity
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.databinding.AppsFilterBarBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
+import rikka.core.content.asActivity
 
 /** What the apps list knows about an app. The APK path, icon and UID let the stored list show the app without the service. */
 data class AppEntry(
@@ -45,6 +49,21 @@ fun <T> filterApps(items: List<T>, query: String, sort: AppsSort, entry: (T) -> 
         .map { it.first }
 }
 
+/**
+ * Keeps each app where it is while the list is on screen, also when its access changes. A row that jumped
+ * to its new place right after a tap would put another app under the finger.
+ */
+class StableOrder {
+    private val grantedWhenSorted = HashMap<String, Boolean>()
+
+    /** The app as it was when the list was sorted. */
+    fun sortedAs(app: AppEntry) =
+        app.copy(granted = grantedWhenSorted.getOrPut(app.packageName + " " + app.uid) { app.granted })
+
+    /** Sorts by the present access the next time. */
+    fun renew() = grantedWhenSorted.clear()
+}
+
 /** The search field and the sort choice above an apps list. The sort choice is remembered. */
 class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> Unit) {
 
@@ -70,7 +89,12 @@ class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> U
         binding.templates.setOnClickListener { listener() }
     }
 
+    private val order = StableOrder()
+
     init {
+        binding.root.context.asActivity<ComponentActivity>().lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStop(owner: LifecycleOwner) = order.renew()
+        })
         showSort()
         val open = { _: Any ->
             PopupMenu(binding.sort.context, binding.sort).apply {
@@ -79,6 +103,7 @@ class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> U
                 setOnMenuItemClickListener { item ->
                     sort = AppsSort.values()[item.itemId]
                     showSort()
+                    order.renew()
                     onChange()
                     true
                 }
@@ -104,5 +129,5 @@ class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> U
         binding.sort.isVisible = count > 1
     }
 
-    fun <T> apply(items: List<T>, entry: (T) -> AppEntry) = filterApps(items, query, sort, entry)
+    fun <T> apply(items: List<T>, entry: (T) -> AppEntry) = filterApps(items, query, sort) { order.sortedAs(entry(it)) }
 }

@@ -63,7 +63,7 @@ class ApplicationManagementActivity : AppBarActivity() {
                     entries = it.data!!.map { pi ->
                         val ai = pi.applicationInfo!!
                         pi to AppEntry(pi.packageName, ai.loadLabel(packageManager).toString(),
-                            isOn(pi))
+                            isOn(pi), uid = ai.uid)
                     }
                     showApps()
                 }
@@ -88,8 +88,8 @@ class ApplicationManagementActivity : AppBarActivity() {
         adapter.registerAdapterDataObserver(object : AdapterDataObserver() {
             override fun onItemRangeChanged(positionStart: Int, itemCount: Int, payload: Any?) {
                 viewModel.load(true)
-                // The rows read their grant themselves. Sorting and filtering use the entries, so these
-                // follow, or "Allowed first" keeps the old order until the next load.
+                // The rows read their grant themselves. The entries follow for the next time the list is
+                // sorted, which is not while it is on screen.
                 if (payload == null) return
                 val changed = adapter.getItems<Any>().subList(positionStart, positionStart + itemCount)
                 entries = entries.map { (pi, app) ->
