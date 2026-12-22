@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tip: Hvis terminalappens hjemmemappe (~) ligger i dens private filmappe, så læg filerne dér for at køre %1$s uden sti.\n\nEllers opret et alias for %2$s i terminalappens konfigurationsfil %3$s.</string>
     <string name="terminal_tutorial_3">Åbn en shell med denne kommando:</string>
     <string name="rish_description"><![CDATA[Med %1$s kan du køre shell-kommandoer i enhver terminalapp.<p>Tryk for at se, hvordan den bruges.]]></string>
+    <string name="frozen_title">Frosne apps</string>
+    <string name="frozen_description">Find apps, som et værktøj har suspenderet, slået fra eller skjult, selv hvis værktøjet er væk, og få dem tilbage.</string>
+    <string name="frozen_message">Værktøjer har frosset disse apps med rettigheder fra adb eller root. Nogle kan være slået fra med vilje. Vælg, hvilke du vil have tilbage.</string>
+    <string name="frozen_empty">Ingen app er suspenderet, slået fra eller skjult af et værktøj.</string>
+    <string name="frozen_not_read">Tsuyu kunne ikke læse listen over apps. Prøv igen.</string>
+    <string name="frozen_suspended">Suspenderet</string>
+    <string name="frozen_disabled">Slået fra</string>
+    <string name="frozen_hidden">Skjult</string>
+    <string name="frozen_restore">Få tilbage</string>
+    <string name="frozen_restored">Apps fået tilbage: %1$d</string>
+    <string name="frozen_still">Stadig frosne: %1$s</string>
     <string name="stealth_warning_compatibility">Nogle apps, der bruger Shizuku, fungerer muligvis ikke, mens Tsuyu er skjult, fordi de tjekker, om Shizuku er installeret.</string>
     <string name="stealth_warning_compatibility_2">Som en løsning kan du vise Tsuyu et stykke tid. Det installerer en pladsholder-app med det oprindelige pakkenavn. Skjul Tsuyu igen, når du er færdig.</string>
     <string name="stealth_warning_compatibility_3">Tryk på dette kort for at kopiere et kodeeksempel til appens udvikler. Med det virker deres tjek af “Shizuku installeret” også, mens Tsuyu er skjult.</string>

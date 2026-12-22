@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tips: Jika direktori home (~) aplikasi terminal Anda ada di dalam folder file pribadinya, taruh file di sana agar %1$s dapat dijalankan tanpa path.\n\nJika tidak, buat alias untuk %2$s di file konfigurasi %3$s milik aplikasi terminal Anda.</string>
     <string name="terminal_tutorial_3">Buka shell dengan perintah ini:</string>
     <string name="rish_description"><![CDATA[Dengan %1$s, Anda dapat menjalankan perintah shell di aplikasi terminal mana pun.<p>Ketuk untuk mempelajari cara memakainya.]]></string>
+    <string name="frozen_title">Aplikasi yang dibekukan</string>
+    <string name="frozen_description">Temukan aplikasi yang ditangguhkan, dinonaktifkan, atau disembunyikan oleh suatu alat, meskipun alatnya sudah tidak ada, lalu kembalikan.</string>
+    <string name="frozen_message">Alat telah membekukan aplikasi ini dengan hak adb atau root. Beberapa mungkin sengaja dinonaktifkan. Pilih mana yang akan dikembalikan.</string>
+    <string name="frozen_empty">Tidak ada aplikasi yang ditangguhkan, dinonaktifkan, atau disembunyikan oleh alat.</string>
+    <string name="frozen_not_read">Tsuyu tidak dapat membaca daftar aplikasi. Coba lagi.</string>
+    <string name="frozen_suspended">Ditangguhkan</string>
+    <string name="frozen_disabled">Nonaktif</string>
+    <string name="frozen_hidden">Tersembunyi</string>
+    <string name="frozen_restore">Kembalikan</string>
+    <string name="frozen_restored">Aplikasi yang dikembalikan: %1$d</string>
+    <string name="frozen_still">Masih dibekukan: %1$s</string>
     <string name="stealth_warning_compatibility">Beberapa aplikasi yang memakai Shizuku mungkin tidak berfungsi saat Tsuyu disembunyikan, karena aplikasi itu memeriksa apakah Shizuku terinstal.</string>
     <string name="stealth_warning_compatibility_2">Sebagai solusi sementara, tampilkan Tsuyu untuk sementara waktu. Ini menginstal aplikasi pengganti dengan nama paket asli. Sembunyikan Tsuyu lagi setelah selesai.</string>
     <string name="stealth_warning_compatibility_3">Ketuk kartu ini untuk menyalin cuplikan kode bagi developer aplikasi. Dengan kode itu, pemeriksaan \"Shizuku terinstal\" mereka juga berfungsi saat Tsuyu disembunyikan.</string>

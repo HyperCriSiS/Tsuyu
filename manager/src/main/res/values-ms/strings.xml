@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Petua: Jika direktori utama (~) apl terminal anda berada dalam folder fail peribadinya, letakkan fail di sana untuk menjalankan %1$s tanpa laluan.\n\nJika tidak, cipta alias untuk %2$s dalam fail konfigurasi %3$s apl terminal anda.</string>
     <string name="terminal_tutorial_3">Buka shell dengan arahan ini:</string>
     <string name="rish_description"><![CDATA[Dengan %1$s, anda boleh menjalankan arahan shell dalam mana-mana apl terminal.<p>Ketik untuk mengetahui cara menggunakannya.]]></string>
+    <string name="frozen_title">Apl dibekukan</string>
+    <string name="frozen_description">Cari apl yang digantung, dilumpuhkan atau disembunyikan oleh sesuatu alat, walaupun alat itu sudah tiada, dan pulihkannya.</string>
+    <string name="frozen_message">Alat telah membekukan apl ini dengan hak adb atau root. Sesetengahnya mungkin sengaja dimatikan. Pilih yang mana hendak dipulihkan.</string>
+    <string name="frozen_empty">Tiada apl yang digantung, dilumpuhkan atau disembunyikan oleh alat.</string>
+    <string name="frozen_not_read">Tsuyu tidak dapat membaca senarai apl. Cuba lagi.</string>
+    <string name="frozen_suspended">Digantung</string>
+    <string name="frozen_disabled">Dilumpuhkan</string>
+    <string name="frozen_hidden">Tersembunyi</string>
+    <string name="frozen_restore">Pulihkan</string>
+    <string name="frozen_restored">Apl dipulihkan: %1$d</string>
+    <string name="frozen_still">Masih dibekukan: %1$s</string>
     <string name="stealth_warning_compatibility">Sesetengah apl yang menggunakan Shizuku mungkin tidak berfungsi semasa Tsuyu disembunyikan, kerana ia menyemak sama ada Shizuku dipasang.</string>
     <string name="stealth_warning_compatibility_2">Sebagai penyelesaian, nyahsembunyikan Tsuyu seketika. Ini memasang apl ganti dengan nama pakej asal. Sembunyikan Tsuyu semula apabila selesai.</string>
     <string name="stealth_warning_compatibility_3">Ketik kad ini untuk menyalin coretan kod untuk pembangun apl. Dengannya, semakan \"Shizuku dipasang\" turut berfungsi semasa Tsuyu disembunyikan.</string>

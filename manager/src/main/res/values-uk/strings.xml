@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Порада: якщо домашній каталог (~) застосунку терміналу розташовано в його приватній папці файлів, покладіть файли туди, і %1$s запускатиметься без шляху.\n\nІнакше створіть псевдонім для %2$s у файлі конфігурації %3$s застосунку терміналу.</string>
     <string name="terminal_tutorial_3">Відкрийте shell такою командою:</string>
     <string name="rish_description"><![CDATA[За допомогою %1$s можна виконувати команди shell у будь-якому застосунку терміналу.<p>Торкніться, щоб дізнатися, як це робити.]]></string>
+    <string name="frozen_title">Заморожені застосунки</string>
+    <string name="frozen_description">Знайдіть застосунки, які якийсь інструмент призупинив, вимкнув або приховав, навіть якщо самого інструмента вже немає, і поверніть їх.</string>
+    <string name="frozen_message">Інструменти заморозили ці застосунки з правами adb або root. Деякі могли вимкнути навмисно. Виберіть, які повернути.</string>
+    <string name="frozen_empty">Немає застосунків, які інструменти призупинили, вимкнули або приховали.</string>
+    <string name="frozen_not_read">Tsuyu не вдалося прочитати список застосунків. Повторіть спробу.</string>
+    <string name="frozen_suspended">Призупинено</string>
+    <string name="frozen_disabled">Вимкнено</string>
+    <string name="frozen_hidden">Приховано</string>
+    <string name="frozen_restore">Повернути</string>
+    <string name="frozen_restored">Повернуто застосунків: %1$d</string>
+    <string name="frozen_still">Досі заморожені: %1$s</string>
     <string name="stealth_warning_compatibility">Деякі застосунки з Shizuku можуть не працювати, поки Tsuyu приховано, бо вони перевіряють, чи встановлено Shizuku.</string>
     <string name="stealth_warning_compatibility_2">Як обхідний шлях, тимчасово зробіть Tsuyu видимим. Буде встановлено застосунок-заглушку з початковою назвою пакета. Коли закінчите, знову приховайте Tsuyu.</string>
     <string name="stealth_warning_compatibility_3">Торкніться цієї картки, щоб скопіювати фрагмент коду для розробника застосунку. З ним перевірка «Shizuku встановлено» працюватиме і тоді, коли Tsuyu приховано.</string>

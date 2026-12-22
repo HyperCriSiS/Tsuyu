@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Torzuft: Ma yella akaram agejdan (~) n usnas-ik n terminal yella deg usdaw-is uslig, err ifuyla dinna akken ad teddud %1$s war abrid.\n\nMačči ihi, snulfu alias i %2$s deg ufaylu n useggem %3$s n usnas-ik n terminal.</string>
     <string name="terminal_tutorial_3">Ldi shell s tladna-a:</string>
     <string name="rish_description"><![CDATA[S %1$s, tzemreḍ ad tselkmeḍ tiludna n shell deg yal asnas n terminal.<p>Sit akken ad tessneḍ amek ara t-tseqdceḍ.]]></string>
+    <string name="frozen_title">Isnasen yettwasgersen</string>
+    <string name="frozen_description">Af-d isnasen i yesseḥbes, yessens neɣ yeffer wallal, ɣas allal ulac-it tura, sakin err-iten-id.</string>
+    <string name="frozen_message">Allalen ssgersen isnasen-a s yizerfan n adb neɣ root. Kra zemren ad ilin nsan s lebɣi. Fren wid ara d-terreḍ.</string>
+    <string name="frozen_empty">Ulac asnas i yettwaḥebsen, yettwasensen neɣ yettwaffren sɣur wallal.</string>
+    <string name="frozen_not_read">Tsuyu ur yezmir ara ad iɣer tabdart n yisnasen. Ɛreḍ tikkelt-nniḍen.</string>
+    <string name="frozen_suspended">Yettwaḥbes</string>
+    <string name="frozen_disabled">Yensa</string>
+    <string name="frozen_hidden">Yeffer</string>
+    <string name="frozen_restore">Err-d</string>
+    <string name="frozen_restored">Isnasen i d-yettwarran: %1$d</string>
+    <string name="frozen_still">Mazal gersen: %1$s</string>
     <string name="stealth_warning_compatibility">Kra n yisnasen i yesseqdacen Shizuku zemren ur ddun ara mi yettwaffer Tsuyu, acku ssenqaden ma yettwasbedd Shizuku.</string>
     <string name="stealth_warning_compatibility_2">D tifrat, sken Tsuyu kra n wakud. Ayagi ad isbeddi asnas n ubdil s yisem n ujdid anaṣli. Ffer Tsuyu daɣen mi ara tfukkeḍ.</string>
     <string name="stealth_warning_compatibility_3">Sit ɣef tkarḍa-a akken ad tnɣelḍ aḥricet n tengalt i uneflay n usnas. S waya, asenqed-nsen \"Shizuku yettwasbedd\" ad iddu daɣen mi yettwaffer Tsuyu.</string>

@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">చిట్కా: మీ టెర్మినల్ యాప్ హోమ్ డైరెక్టరీ (~) దాని ప్రైవేట్ ఫైల్స్ ఫోల్డర్‌లో ఉంటే, ఫైల్‌లను అక్కడ ఉంచితే %1$sను పాత్ లేకుండా రన్ చేయవచ్చు.\n\nలేదంటే, మీ టెర్మినల్ యాప్ కాన్ఫిగరేషన్ ఫైల్ %3$sలో %2$s కోసం alias సృష్టించండి.</string>
     <string name="terminal_tutorial_3">ఈ కమాండ్‌తో shell తెరవండి:</string>
     <string name="rish_description"><![CDATA[%1$sతో మీరు ఏ టెర్మినల్ యాప్‌లోనైనా shell కమాండ్‌లను రన్ చేయవచ్చు.<p>ఎలా ఉపయోగించాలో తెలుసుకోవడానికి నొక్కండి.]]></string>
+    <string name="frozen_title">ఫ్రీజ్ చేసిన యాప్‌లు</string>
+    <string name="frozen_description">ఏదైనా టూల్ సస్పెండ్ చేసిన, డిజేబుల్ చేసిన లేదా దాచిన యాప్‌లను, ఆ టూల్ ఇప్పుడు లేకపోయినా, కనుగొని తిరిగి తీసుకురండి.</string>
+    <string name="frozen_message">టూల్‌లు ఈ యాప్‌లను adb లేదా root హక్కులతో ఫ్రీజ్ చేశాయి. కొన్ని కావాలనే ఆఫ్ చేసి ఉండవచ్చు. వేటిని తిరిగి తీసుకురావాలో ఎంచుకోండి.</string>
+    <string name="frozen_empty">ఏ టూల్ కూడా ఏ యాప్‌నూ సస్పెండ్ చేయలేదు, డిజేబుల్ చేయలేదు, దాచలేదు.</string>
+    <string name="frozen_not_read">Tsuyu యాప్‌ల జాబితాను చదవలేకపోయింది. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="frozen_suspended">సస్పెండ్ చేయబడింది</string>
+    <string name="frozen_disabled">డిజేబుల్ చేయబడింది</string>
+    <string name="frozen_hidden">దాచబడింది</string>
+    <string name="frozen_restore">తిరిగి తీసుకురా</string>
+    <string name="frozen_restored">తిరిగి తీసుకొచ్చిన యాప్‌లు: %1$d</string>
+    <string name="frozen_still">ఇంకా ఫ్రీజ్‌లో ఉన్నవి: %1$s</string>
     <string name="stealth_warning_compatibility">Tsuyu దాచబడి ఉన్నప్పుడు Shizukuను ఉపయోగించే కొన్ని యాప్‌లు పని చేయకపోవచ్చు, ఎందుకంటే అవి Shizuku ఇన్‌స్టాల్ అయి ఉందో లేదో తనిఖీ చేస్తాయి.</string>
     <string name="stealth_warning_compatibility_2">తాత్కాలిక పరిష్కారంగా, కొంతసేపు Tsuyuను చూపించండి. దీనివల్ల అసలు ప్యాకేజీ పేరుతో ఒక ప్లేస్‌హోల్డర్ యాప్ ఇన్‌స్టాల్ అవుతుంది. పని పూర్తయ్యాక Tsuyuను మళ్లీ దాచండి.</string>
     <string name="stealth_warning_compatibility_3">యాప్ డెవలపర్ కోసం కోడ్ స్నిప్పెట్‌ను కాపీ చేయడానికి ఈ కార్డ్‌ను నొక్కండి. దీనితో, Tsuyu దాచబడి ఉన్నా వారి “Shizuku ఇన్‌స్టాల్ అయింది” తనిఖీ పని చేస్తుంది.</string>

@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Sfat: dacă directorul principal (~) al aplicației de terminal se află în folderul ei privat de fișiere, pune fișierele acolo pentru a rula %1$s fără cale.\n\nAltfel, creează un alias pentru %2$s în fișierul de configurare %3$s al aplicației de terminal.</string>
     <string name="terminal_tutorial_3">Deschide un shell cu această comandă:</string>
     <string name="rish_description"><![CDATA[Cu %1$s poți rula comenzi shell în orice aplicație de terminal.<p>Atinge pentru a afla cum se folosește.]]></string>
+    <string name="frozen_title">Aplicații înghețate</string>
+    <string name="frozen_description">Găsește aplicațiile pe care un instrument le-a suspendat, dezactivat sau ascuns, chiar dacă instrumentul nu mai există, și readu-le.</string>
+    <string name="frozen_message">Instrumentele au înghețat aceste aplicații cu drepturile adb sau root. Unele pot fi oprite intenționat. Alege pe care să le readuci.</string>
+    <string name="frozen_empty">Nicio aplicație nu este suspendată, dezactivată sau ascunsă de un instrument.</string>
+    <string name="frozen_not_read">Tsuyu nu a putut citi lista de aplicații. Încearcă din nou.</string>
+    <string name="frozen_suspended">Suspendată</string>
+    <string name="frozen_disabled">Dezactivată</string>
+    <string name="frozen_hidden">Ascunsă</string>
+    <string name="frozen_restore">Readu</string>
+    <string name="frozen_restored">Aplicații readuse: %1$d</string>
+    <string name="frozen_still">Încă înghețate: %1$s</string>
     <string name="stealth_warning_compatibility">Unele aplicații care folosesc Shizuku pot să nu funcționeze cât timp Tsuyu este ascuns, deoarece verifică dacă Shizuku este instalat.</string>
     <string name="stealth_warning_compatibility_2">Ca soluție, afișează Tsuyu pentru o vreme. Astfel se instalează o aplicație de înlocuire cu numele de pachet original. Ascunde Tsuyu din nou când ai terminat.</string>
     <string name="stealth_warning_compatibility_3">Atinge acest card pentru a copia un fragment de cod pentru dezvoltatorul aplicației. Cu el, verificarea „Shizuku instalat” funcționează și când Tsuyu este ascuns.</string>

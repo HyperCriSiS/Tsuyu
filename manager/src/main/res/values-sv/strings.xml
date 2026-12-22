@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tips: Om terminalappens hemkatalog (~) ligger i dess privata filmapp kan du lägga filerna där och köra %1$s utan sökväg.\n\nAnnars skapar du ett alias för %2$s i terminalappens konfigurationsfil %3$s.</string>
     <string name="terminal_tutorial_3">Öppna ett shell med det här kommandot:</string>
     <string name="rish_description"><![CDATA[Med %1$s kan du köra shell-kommandon i valfri terminalapp.<p>Tryck för att se hur det går till.]]></string>
+    <string name="frozen_title">Frysta appar</string>
+    <string name="frozen_description">Hitta appar som ett verktyg har pausat, inaktiverat eller dolt, även om verktyget är borta, och ta tillbaka dem.</string>
+    <string name="frozen_message">Verktyg har fryst de här apparna med rättigheterna för adb eller root. Vissa kan vara avstängda med flit. Välj vilka du vill ta tillbaka.</string>
+    <string name="frozen_empty">Inga appar har pausats, inaktiverats eller dolts av ett verktyg.</string>
+    <string name="frozen_not_read">Tsuyu kunde inte läsa listan över appar. Försök igen.</string>
+    <string name="frozen_suspended">Pausad</string>
+    <string name="frozen_disabled">Inaktiverad</string>
+    <string name="frozen_hidden">Dold</string>
+    <string name="frozen_restore">Ta tillbaka</string>
+    <string name="frozen_restored">Appar som tagits tillbaka: %1$d</string>
+    <string name="frozen_still">Fortfarande frysta: %1$s</string>
     <string name="stealth_warning_compatibility">Vissa appar som använder Shizuku kanske inte fungerar medan Tsuyu är dold, eftersom de kontrollerar om Shizuku är installerat.</string>
     <string name="stealth_warning_compatibility_2">Som en lösning kan du visa Tsuyu en stund. Då installeras en platshållarapp med det ursprungliga paketnamnet. Dölj Tsuyu igen när du är klar.</string>
     <string name="stealth_warning_compatibility_3">Tryck på det här kortet för att kopiera ett kodavsnitt till appens utvecklare. Med det fungerar deras kontroll ”Shizuku är installerat” även när Tsuyu är dold.</string>

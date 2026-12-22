@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Këshillë: Nëse drejtoria kryesore (~) e aplikacionit terminal është brenda dosjes së tij private, vendosini skedarët aty për të ekzekutuar %1$s pa rrugë.\n\nPërndryshe, krijoni një alias për %2$s në skedarin e konfigurimit %3$s të aplikacionit terminal.</string>
     <string name="terminal_tutorial_3">Hapni një shell me këtë komandë:</string>
     <string name="rish_description"><![CDATA[Me %1$s mund të ekzekutoni komanda shell në çdo aplikacion terminal.<p>Trokitni për të mësuar si ta përdorni.]]></string>
+    <string name="frozen_title">Aplikacionet e ngrira</string>
+    <string name="frozen_description">Gjej aplikacionet që një mjet i ka pezulluar, çaktivizuar ose fshehur, edhe nëse mjeti nuk ekziston më, dhe riktheji.</string>
+    <string name="frozen_message">Mjetet i kanë ngrirë këto aplikacione me të drejtat e adb ose root. Disa mund të jenë çaktivizuar me qëllim. Zgjidh cilat të rikthesh.</string>
+    <string name="frozen_empty">Asnjë aplikacion nuk është pezulluar, çaktivizuar apo fshehur nga një mjet.</string>
+    <string name="frozen_not_read">Tsuyu nuk mundi ta lexonte listën e aplikacioneve. Provo përsëri.</string>
+    <string name="frozen_suspended">I pezulluar</string>
+    <string name="frozen_disabled">I çaktivizuar</string>
+    <string name="frozen_hidden">I fshehur</string>
+    <string name="frozen_restore">Rikthe</string>
+    <string name="frozen_restored">Aplikacione të rikthyera: %1$d</string>
+    <string name="frozen_still">Ende të ngrira: %1$s</string>
     <string name="stealth_warning_compatibility">Disa aplikacione që përdorin Shizuku mund të mos funksionojnë ndërsa Tsuyu është e fshehur, sepse kontrollojnë nëse Shizuku është i instaluar.</string>
     <string name="stealth_warning_compatibility_2">Si zgjidhje, shfaqeni Tsuyu për pak kohë. Kjo instalon një aplikacion zëvendësues me emrin origjinal të paketës. Fshiheni Tsuyu përsëri kur të mbaroni.</string>
     <string name="stealth_warning_compatibility_3">Trokitni te kjo kartë për të kopjuar një pjesë kodi për zhvilluesin e aplikacionit. Me të, kontrolli i tij „Shizuku është i instaluar“ funksionon edhe kur Tsuyu është e fshehur.</string>

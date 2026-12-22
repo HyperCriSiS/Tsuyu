@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">提示：如果終端機應用程式的主目錄 (~) 位於其私有檔案資料夾內，把檔案放在那裡，就能不加路徑直接執行 %1$s。\n\n否則，請在終端機應用程式的 %3$s 設定檔中為 %2$s 建立別名。</string>
     <string name="terminal_tutorial_3">用下列指令開啟 Shell：</string>
     <string name="rish_description"><![CDATA[藉由 %1$s，你可以在任何終端機應用程式中執行 Shell 指令。<p>輕觸即可瞭解用法。]]></string>
+    <string name="frozen_title">已凍結的應用程式</string>
+    <string name="frozen_description">找出被某個工具暫停、停用或隱藏的應用程式並加以恢復，即使該工具已經不在。</string>
+    <string name="frozen_message">這些應用程式是工具以 adb 或 root 權限凍結的。有些可能是刻意關閉的。請選擇要恢復的應用程式。</string>
+    <string name="frozen_empty">沒有任何應用程式被工具暫停、停用或隱藏。</string>
+    <string name="frozen_not_read">Tsuyu 無法讀取應用程式清單。請再試一次。</string>
+    <string name="frozen_suspended">已暫停</string>
+    <string name="frozen_disabled">已停用</string>
+    <string name="frozen_hidden">已隱藏</string>
+    <string name="frozen_restore">恢復</string>
+    <string name="frozen_restored">已恢復的應用程式：%1$d</string>
+    <string name="frozen_still">仍處於凍結狀態：%1$s</string>
     <string name="stealth_warning_compatibility">隱藏 Tsuyu 期間，部分使用 Shizuku 的應用程式可能無法運作，因為它們會檢查是否已安裝 Shizuku。</string>
     <string name="stealth_warning_compatibility_2">變通辦法：暫時取消隱藏 Tsuyu。這會安裝一個使用原始套件名稱的預留位置應用程式。用完後再隱藏 Tsuyu 即可。</string>
     <string name="stealth_warning_compatibility_3">輕觸這張卡片，可複製一段給應用程式開發人員使用的程式碼。有了它，開發人員的「是否已安裝 Shizuku」檢查在 Tsuyu 隱藏時也能正常運作。</string>

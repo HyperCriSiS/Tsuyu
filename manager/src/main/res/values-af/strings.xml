@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Wenk: As die tuisgids (~) van jou terminaalprogram binne sy private lêervouer is, sit die lêers daar om %1$s sonder \'n pad uit te voer.\n\nSkep andersins \'n alias vir %2$s in die %3$s-konfigurasielêer van jou terminaalprogram.</string>
     <string name="terminal_tutorial_3">Maak \'n shell oop met hierdie opdrag:</string>
     <string name="rish_description"><![CDATA[Met %1$s kan jy shell-opdragte in enige terminaalprogram uitvoer.<p>Tik om te leer hoe om dit te gebruik.]]></string>
+    <string name="frozen_title">Gevriesde programme</string>
+    <string name="frozen_description">Vind programme wat ’n nutsding opgeskort, gedeaktiveer of versteek het, selfs al is die nutsding weg, en bring hulle terug.</string>
+    <string name="frozen_message">Nutsdinge het hierdie programme met die regte van adb of root gevries. Sommige is dalk doelbewus af. Kies watter jy wil terugbring.</string>
+    <string name="frozen_empty">Geen program is deur ’n nutsding opgeskort, gedeaktiveer of versteek nie.</string>
+    <string name="frozen_not_read">Tsuyu kon nie die lys programme lees nie. Probeer weer.</string>
+    <string name="frozen_suspended">Opgeskort</string>
+    <string name="frozen_disabled">Gedeaktiveer</string>
+    <string name="frozen_hidden">Versteek</string>
+    <string name="frozen_restore">Bring terug</string>
+    <string name="frozen_restored">Programme teruggebring: %1$d</string>
+    <string name="frozen_still">Steeds gevries: %1$s</string>
     <string name="stealth_warning_compatibility">Sommige programme wat Shizuku gebruik, werk dalk nie terwyl Tsuyu versteek is nie, omdat hulle nagaan of Shizuku geïnstalleer is.</string>
     <string name="stealth_warning_compatibility_2">As oplossing, maak Tsuyu vir \'n rukkie weer sigbaar. Dit installeer \'n plekhouer-program met die oorspronklike pakketnaam. Versteek Tsuyu weer wanneer jy klaar is.</string>
     <string name="stealth_warning_compatibility_3">Tik op hierdie kaart om \'n kodefragment vir die program se ontwikkelaar te kopieer. Daarmee werk hul \"Shizuku geïnstalleer\"-kontrole ook terwyl Tsuyu versteek is.</string>

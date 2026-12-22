@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Dica: se o diretório inicial (~) do seu app de terminal estiver dentro da pasta de arquivos privada dele, coloque os arquivos lá para executar %1$s sem caminho.\n\nCaso contrário, crie um alias para %2$s no arquivo de configuração %3$s do seu app de terminal.</string>
     <string name="terminal_tutorial_3">Abra um shell com este comando:</string>
     <string name="rish_description"><![CDATA[Com o %1$s, você pode executar comandos shell em qualquer app de terminal.<p>Toque para saber como usar.]]></string>
+    <string name="frozen_title">Apps congelados</string>
+    <string name="frozen_description">Encontre apps que uma ferramenta suspendeu, desativou ou ocultou, mesmo que a ferramenta não exista mais, e traga-os de volta.</string>
+    <string name="frozen_message">Ferramentas congelaram estes apps com os direitos de adb ou root. Alguns podem estar desativados de propósito. Escolha quais trazer de volta.</string>
+    <string name="frozen_empty">Nenhum app está suspenso, desativado ou oculto por uma ferramenta.</string>
+    <string name="frozen_not_read">O Tsuyu não conseguiu ler a lista de apps. Tente novamente.</string>
+    <string name="frozen_suspended">Suspenso</string>
+    <string name="frozen_disabled">Desativado</string>
+    <string name="frozen_hidden">Oculto</string>
+    <string name="frozen_restore">Trazer de volta</string>
+    <string name="frozen_restored">Apps trazidos de volta: %1$d</string>
+    <string name="frozen_still">Ainda congelados: %1$s</string>
     <string name="stealth_warning_compatibility">Alguns apps que usam o Shizuku podem não funcionar enquanto o Tsuyu estiver oculto, porque verificam se o Shizuku está instalado.</string>
     <string name="stealth_warning_compatibility_2">Como alternativa, reexiba o Tsuyu por um tempo. Isso instala um app substituto com o nome de pacote original. Oculte o Tsuyu de novo quando terminar.</string>
     <string name="stealth_warning_compatibility_3">Toque neste cartão para copiar um trecho de código para o desenvolvedor do app. Com ele, a verificação de “Shizuku instalado” também funciona com o Tsuyu oculto.</string>

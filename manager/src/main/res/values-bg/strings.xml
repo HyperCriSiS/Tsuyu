@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Съвет: Ако началната директория (~) на приложението Terminal е в личната му папка за файлове, поставете файловете там, за да изпълнявате %1$s без път.\n\nИначе създайте псевдоним за %2$s в конфигурационния файл %3$s на приложението Terminal.</string>
     <string name="terminal_tutorial_3">Отворете Shell с тази команда:</string>
     <string name="rish_description"><![CDATA[С %1$s можете да изпълнявате Shell команди във всяко приложение Terminal.<p>Докоснете, за да научите как се използва.]]></string>
+    <string name="frozen_title">Замразени приложения</string>
+    <string name="frozen_description">Намерете приложенията, които инструмент е преустановил, изключил или скрил, дори инструментът вече да липсва, и ги върнете.</string>
+    <string name="frozen_message">Инструменти са замразили тези приложения с правата на adb или root. Някои може да са изключени нарочно. Изберете кои да върнете.</string>
+    <string name="frozen_empty">Няма приложение, преустановено, изключено или скрито от инструмент.</string>
+    <string name="frozen_not_read">Tsuyu не можа да прочете списъка с приложения. Опитайте отново.</string>
+    <string name="frozen_suspended">Преустановено</string>
+    <string name="frozen_disabled">Изключено</string>
+    <string name="frozen_hidden">Скрито</string>
+    <string name="frozen_restore">Връщане</string>
+    <string name="frozen_restored">Върнати приложения: %1$d</string>
+    <string name="frozen_still">Все още замразени: %1$s</string>
     <string name="stealth_warning_compatibility">Някои приложения, които използват Shizuku, може да не работят, докато Tsuyu е скрито, защото проверяват дали Shizuku е инсталирано.</string>
     <string name="stealth_warning_compatibility_2">Като заобиколно решение покажете Tsuyu за известно време. Така се инсталира приложение-заместител с оригиналното име на пакета. Скрийте Tsuyu отново, когато приключите.</string>
     <string name="stealth_warning_compatibility_3">Докоснете тази карта, за да копирате фрагмент код за разработчика на приложението. С него проверката „Shizuku е инсталирано“ работи и докато Tsuyu е скрито.</string>

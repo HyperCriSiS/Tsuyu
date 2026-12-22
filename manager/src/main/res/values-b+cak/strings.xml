@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tob\'anïk: We ri carpeta ruwä (~) richin ri app de terminal k\'o chupam ri carpeta privada, taya\' ri wuj chi ri\' richin nakanöj %1$s majun b\'ey.\n\nWe man ke ri\', tab\'ana\' jun alias richin %2$s pa ri wuj de configuración %3$s richin ri app de terminal.</string>
     <string name="terminal_tutorial_3">Tajaq jun shell rik\'in re taqoj re\':</string>
     <string name="rish_description"><![CDATA[Rik\'in %1$s, nitikïr nakanöj taqoj shell pa jun app de terminal.<p>Tapitzij richin natzu\' achike nawokisaj.]]></string>
+    <string name="frozen_title">Taq chokoy e q\'aton</string>
+    <string name="frozen_description">Ke\'awila\' ri taq chokoy xeq\'at, xechup o xe\'ewäx ruma jun samajib\'äl, stape\' man k\'o ta chik ri samajib\'äl, chuqa\' ke\'atzolij.</string>
+    <string name="frozen_message">Ri taq samajib\'äl xkiq\'ät re taq chokoy re\' rik\'in ri ya\'oj q\'ij richin adb o root. Jujun rik\'in jub\'a\' ke re\' echupun ruma nrajo\' ri winäq. Ke\'acha\' ri ye\'atzolij.</string>
+    <string name="frozen_empty">Majun chokoy q\'aton, chupun o ewan ruma jun samajib\'äl.</string>
+    <string name="frozen_not_read">Tsuyu man xtikïr ta xusik\'ij ri kicholajem taq chokoy. Tatojtob\'ej chik.</string>
+    <string name="frozen_suspended">Q\'aton</string>
+    <string name="frozen_disabled">Chupül</string>
+    <string name="frozen_hidden">Ewan</string>
+    <string name="frozen_restore">Titzolïx</string>
+    <string name="frozen_restored">Taq chokoy xetzolïx: %1$d</string>
+    <string name="frozen_still">K\'a e q\'aton: %1$s</string>
     <string name="stealth_warning_compatibility">Jujun app chi nikiwokisaj Shizuku qa man nichakun ta toq muqul Tsuyu, rma nikitzukuj we k\'o Shizuku pa ri samajib\'äl.</string>
     <string name="stealth_warning_compatibility_2">Richin nuto\', tak\'üt Tsuyu jub\'a\' q\'ij. Re\' nuyaka\' jun app rik\'in ri b\'i\' paquete ruwä. Tamuqu\' chik Tsuyu toq nak\'is.</string>
     <string name="stealth_warning_compatibility_3">Tapitzij re tarjeta re\' richin natikopiaj jun kodigo richin ri ajb\'anöl re app. Rik\'in re, ri rutzukuxik «Shizuku k\'o» nichakun chuqa\' toq muqul Tsuyu.</string>

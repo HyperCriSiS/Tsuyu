@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Rada: Jeli domjacy zapisk (~) wašeho terminalneho nałožka w jeho priwatnym rjadowaku leži, połožće dataje tam, zo byšće %1$s bjez puća wuwjedł.\n\nHewak wutworće alias za %2$s w konfiguraciskej dataji %3$s wašeho terminalneho nałožka.</string>
     <string name="terminal_tutorial_3">Wočińće Shell z tutym přikazom:</string>
     <string name="rish_description"><![CDATA[Z %1$s móžeće w kóždym terminalnym nałožku přikazy Shell wuwjesć.<p>Tłóčće, zo byšće zhonił, kak so wužiwa.]]></string>
+    <string name="frozen_title">Zamrožene aplikacije</string>
+    <string name="frozen_description">Namakajće aplikacije, kotrež je nastroj wusadźił, wupinył abo schował, tež hdyž nastroj hižo njeje, a wobnowće je.</string>
+    <string name="frozen_message">Nastroje su tute aplikacije z prawami adb abo root zamrozyli. Někotre móhli z wotpohladom wupinjene być. Wubjerće, kotre maja so wobnowić.</string>
+    <string name="frozen_empty">Žana aplikacija njeje wot nastroja wusadźena, wupinjena abo schowana.</string>
+    <string name="frozen_not_read">Tsuyu njemóžeše lisćinu aplikacijow čitać. Spytajće hišće raz.</string>
+    <string name="frozen_suspended">Wusadźena</string>
+    <string name="frozen_disabled">Wupinjena</string>
+    <string name="frozen_hidden">Schowana</string>
+    <string name="frozen_restore">Wobnowić</string>
+    <string name="frozen_restored">Wobnowjene aplikacije: %1$d</string>
+    <string name="frozen_still">Hišće zamrožene: %1$s</string>
     <string name="stealth_warning_compatibility">Někotre nałožki, kotrež Shizuku wužiwaja, njefunguja, mjeztym zo je Tsuyu schowane, dokelž kontroluja, hač je Shizuku instalowany.</string>
     <string name="stealth_warning_compatibility_2">Jako wobchadne rozrisanje Tsuyu na krótki čas zaso pokazajće. To instaluje nałožk město z původnym mjenom paketa. Schowajće Tsuyu zaso, hdyž sće hotowy.</string>
     <string name="stealth_warning_compatibility_3">Tłóčće na tutu kartu, zo byšće kodowy wotrězk za wuwiwarja nałožka kopěrował. Z tym jeho kontrola „Shizuku je instalowany“ tež funguje, hdyž je Tsuyu schowane.</string>

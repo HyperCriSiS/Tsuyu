@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">পরামর্শ: টার্মিনাল অ্যাপের হোম ডিরেক্টরি (~) তার নিজস্ব ফাইল ফোল্ডারের ভেতরে থাকলে ফাইলগুলো সেখানে রাখুন, তাহলে পাথ ছাড়াই %1$s চালানো যাবে।\n\nনইলে টার্মিনাল অ্যাপের %3$s কনফিগারেশন ফাইলে %2$s-এর জন্য একটি alias বানান।</string>
     <string name="terminal_tutorial_3">এই কমান্ড দিয়ে একটি Shell খুলুন:</string>
     <string name="rish_description"><![CDATA[%1$s দিয়ে যেকোনো টার্মিনাল অ্যাপে Shell কমান্ড চালানো যায়।<p>কীভাবে ব্যবহার করবেন জানতে ট্যাপ করুন।]]></string>
+    <string name="frozen_title">ফ্রিজ করা অ্যাপ</string>
+    <string name="frozen_description">কোনও টুল যেসব অ্যাপ স্থগিত, বন্ধ বা লুকিয়ে রেখেছে সেগুলো খুঁজুন, টুলটি আর না থাকলেও, এবং ফিরিয়ে আনুন।</string>
+    <string name="frozen_message">টুলগুলো adb বা root-এর অধিকার দিয়ে এই অ্যাপগুলো ফ্রিজ করেছে। কিছু অ্যাপ হয়তো ইচ্ছা করেই বন্ধ রাখা হয়েছে। কোনগুলো ফিরিয়ে আনবেন তা বেছে নিন।</string>
+    <string name="frozen_empty">কোনও টুল কোনও অ্যাপ স্থগিত, বন্ধ বা লুকিয়ে রাখেনি।</string>
+    <string name="frozen_not_read">Tsuyu অ্যাপের তালিকা পড়তে পারেনি। আবার চেষ্টা করুন।</string>
+    <string name="frozen_suspended">স্থগিত</string>
+    <string name="frozen_disabled">বন্ধ</string>
+    <string name="frozen_hidden">লুকানো</string>
+    <string name="frozen_restore">ফিরিয়ে আনুন</string>
+    <string name="frozen_restored">ফিরিয়ে আনা অ্যাপ: %1$d</string>
+    <string name="frozen_still">এখনও ফ্রিজ করা: %1$s</string>
     <string name="stealth_warning_compatibility">Tsuyu লুকানো থাকলে Shizuku ব্যবহার করে এমন কিছু অ্যাপ কাজ নাও করতে পারে, কারণ সেগুলো Shizuku ইনস্টল করা আছে কিনা যাচাই করে।</string>
     <string name="stealth_warning_compatibility_2">সমাধান হিসেবে কিছুক্ষণের জন্য Tsuyu আবার দৃশ্যমান করুন। এতে মূল প্যাকেজ নামে একটি প্লেসহোল্ডার অ্যাপ ইনস্টল হয়। কাজ শেষ হলে Tsuyu আবার লুকিয়ে ফেলুন।</string>
     <string name="stealth_warning_compatibility_3">অ্যাপের ডেভেলপারের জন্য একটি কোড স্নিপেট কপি করতে এই কার্ডে ট্যাপ করুন। এতে Tsuyu লুকানো থাকলেও তাদের \"Shizuku ইনস্টল করা আছে\" যাচাই কাজ করে।</string>

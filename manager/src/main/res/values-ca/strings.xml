@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Consell: si el directori d\'inici (~) de l\'aplicació de terminal és dins de la seva carpeta privada, hi pots posar els fitxers per executar %1$s sense camí.\n\nSi no, crea un àlies per a %2$s al fitxer de configuració %3$s de l\'aplicació de terminal.</string>
     <string name="terminal_tutorial_3">Obre un shell amb aquesta ordre:</string>
     <string name="rish_description"><![CDATA[Amb %1$s, pots executar ordres de shell a qualsevol aplicació de terminal.<p>Toca per saber com es fa servir.]]></string>
+    <string name="frozen_title">Aplicacions congelades</string>
+    <string name="frozen_description">Trobeu les aplicacions que una eina ha suspès, desactivat o amagat, encara que l\'eina ja no hi sigui, i recupereu-les.</string>
+    <string name="frozen_message">Algunes eines han congelat aquestes aplicacions amb els permisos d\'adb o root. Pot ser que algunes estiguin desactivades expressament. Trieu quines voleu recuperar.</string>
+    <string name="frozen_empty">Cap eina no ha suspès, desactivat ni amagat cap aplicació.</string>
+    <string name="frozen_not_read">Tsuyu no ha pogut llegir la llista d\'aplicacions. Torneu-ho a provar.</string>
+    <string name="frozen_suspended">Suspesa</string>
+    <string name="frozen_disabled">Desactivada</string>
+    <string name="frozen_hidden">Amagada</string>
+    <string name="frozen_restore">Recupera</string>
+    <string name="frozen_restored">Aplicacions recuperades: %1$d</string>
+    <string name="frozen_still">Encara congelades: %1$s</string>
     <string name="stealth_warning_compatibility">Algunes aplicacions que fan servir Shizuku poden no funcionar mentre Tsuyu estigui amagat, perquè comproven si Shizuku està instal·lat.</string>
     <string name="stealth_warning_compatibility_2">Com a solució, mostra Tsuyu durant un temps. Això instal·la una aplicació de reserva amb el nom de paquet original. Torna a amagar Tsuyu quan hagis acabat.</string>
     <string name="stealth_warning_compatibility_3">Toca aquesta targeta per copiar un fragment de codi per al desenvolupador de l\'aplicació. Amb ell, la seva comprovació de «Shizuku instal·lat» també funciona mentre Tsuyu està amagat.</string>

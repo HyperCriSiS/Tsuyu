@@ -507,6 +507,25 @@ def commands_end():
     set_switch("Tsuyu API check", True)
 
 
+def frozen_apps():
+    """Reads who froze an app from a system dump whose format may change with Android."""
+    target = f"{CHECKER}.target"
+    shell(f"pm install /data/local/tmp/target.apk; pm suspend --user 0 {target}; pm disable-user --user 0 {target}", check=True)
+
+    def state():
+        dump = shell(f"dumpsys package {target}")
+        return re.search(r"suspended=(\w+)", dump)[1], re.search(r"User 0:.*?enabled=(\d)", dump)[1]
+
+    if state() != ("true", "3"):
+        raise Failed(f"not frozen: {state()}")
+    open_tab("Tools", "Frozen apps")
+    tap("Frozen apps")
+    tap("Tsuyu API target")
+    tap("Bring back (1)")
+    wait("the app back", lambda: state() == ("false", "1"), 20)
+    adb("uninstall", target)
+
+
 def automation():
     open_tab("Tools", "View intents")
     tap("View intents")
@@ -883,7 +902,7 @@ def root_from_app():
 SETUP = [prepare, update, pair, tls_only, start, start_on_boot]
 GROUPS = {
     "quick": SETUP + [api, reboot, stays_up, uninstall, start_from_computer, boot_offer, reinstall],
-    "access": SETUP + [api, timed_access, block_requests, terminal, commands_end, automation, settings, work_profile, wireless_modes],
+    "access": SETUP + [api, timed_access, block_requests, terminal, commands_end, frozen_apps, automation, settings, work_profile, wireless_modes],
     "idle": SETUP + [idle_stop],
     # The watchdog stays on for the steps after it, which need it.
     "recovery": SETUP + [api, reboot, stays_up, watchdog, start_on_app, hanging_server, tcp_mode],

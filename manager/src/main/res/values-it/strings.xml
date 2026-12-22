@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Suggerimento: se la home directory (~) della tua app terminale si trova nella sua cartella privata, mettici i file per eseguire %1$s senza percorso.\n\nIn alternativa, crea un alias per %2$s nel file di configurazione %3$s della tua app terminale.</string>
     <string name="terminal_tutorial_3">Apri una shell con questo comando:</string>
     <string name="rish_description"><![CDATA[Con %1$s puoi eseguire comandi shell in qualsiasi app terminale.<p>Tocca per scoprire come usarlo.]]></string>
+    <string name="frozen_title">App congelate</string>
+    <string name="frozen_description">Trova le app che uno strumento ha sospeso, disattivato o nascosto, anche se lo strumento non c\'è più, e ripristinale.</string>
+    <string name="frozen_message">Alcuni strumenti hanno congelato queste app con i permessi di adb o root. Alcune potrebbero essere disattivate di proposito. Scegli quali ripristinare.</string>
+    <string name="frozen_empty">Nessuna app è stata sospesa, disattivata o nascosta da uno strumento.</string>
+    <string name="frozen_not_read">Tsuyu non è riuscito a leggere l\'elenco delle app. Riprova.</string>
+    <string name="frozen_suspended">Sospesa</string>
+    <string name="frozen_disabled">Disattivata</string>
+    <string name="frozen_hidden">Nascosta</string>
+    <string name="frozen_restore">Ripristina</string>
+    <string name="frozen_restored">App ripristinate: %1$d</string>
+    <string name="frozen_still">Ancora congelate: %1$s</string>
     <string name="stealth_warning_compatibility">Alcune app che usano Shizuku potrebbero non funzionare mentre Tsuyu è nascosto, perché controllano se Shizuku è installato.</string>
     <string name="stealth_warning_compatibility_2">Come soluzione, mostra di nuovo Tsuyu per un po\'. Viene installata un\'app segnaposto con il nome pacchetto originale. Nascondi Tsuyu di nuovo quando hai finito.</string>
     <string name="stealth_warning_compatibility_3">Tocca questa scheda per copiare uno snippet di codice per lo sviluppatore dell\'app. Con quello, il suo controllo \"Shizuku installato\" funziona anche quando Tsuyu è nascosto.</string>

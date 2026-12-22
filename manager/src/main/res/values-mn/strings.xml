@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Зөвлөмж: Терминал аппын үндсэн директор (~) хувийн файлын хавтас дотор байвал файлуудыг тэнд байрлуулснаар %1$s-г замгүйгээр ажиллуулж болно.\n\nЭс бөгөөс терминал аппын %3$s тохиргооны файлд %2$s-д зориулсан alias үүсгэнэ үү.</string>
     <string name="terminal_tutorial_3">Энэ тушаалаар shell нээнэ үү:</string>
     <string name="rish_description"><![CDATA[%1$s-ээр ямар ч терминал аппад shell тушаал ажиллуулж болно.<p>Хэрхэн ашиглахыг мэдэхийн тулд товшино уу.]]></string>
+    <string name="frozen_title">Хөлдөөсөн аппууд</string>
+    <string name="frozen_description">Ямар нэг хэрэгслийн түр зогсоосон, идэвхгүй болгосон эсвэл нуусан аппуудыг тухайн хэрэгсэл байхгүй болсон ч олж, буцаан сэргээнэ.</string>
+    <string name="frozen_message">Хэрэгслүүд эдгээр аппыг adb эсвэл root эрхээр хөлдөөсөн байна. Заримыг нь зориуд унтраасан байж болно. Аль нэгийг нь сэргээхээ сонгоно уу.</string>
+    <string name="frozen_empty">Хэрэгслээр түр зогсоосон, идэвхгүй болгосон эсвэл нуусан апп алга.</string>
+    <string name="frozen_not_read">Tsuyu аппуудын жагсаалтыг уншиж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="frozen_suspended">Түр зогсоосон</string>
+    <string name="frozen_disabled">Идэвхгүй болгосон</string>
+    <string name="frozen_hidden">Нуусан</string>
+    <string name="frozen_restore">Сэргээх</string>
+    <string name="frozen_restored">Сэргээсэн апп: %1$d</string>
+    <string name="frozen_still">Хөлдөөстэй хэвээр: %1$s</string>
     <string name="stealth_warning_compatibility">Shizuku ашигладаг зарим апп Shizuku суулгагдсан эсэхийг шалгадаг тул Tsuyu нуугдсан үед ажиллахгүй байж магадгүй.</string>
     <string name="stealth_warning_compatibility_2">Түр зуурын арга болгон Tsuyu-г хэсэг хугацаанд харагдуулна уу. Ингэснээр анхны багцын нэртэй орлуулагч апп суулгагдана. Дууссаны дараа Tsuyu-г дахин нууна уу.</string>
     <string name="stealth_warning_compatibility_3">Аппын хөгжүүлэгчид зориулсан кодын хэсгийг хуулахын тулд энэ картыг товшино уу. Үүгээр \"Shizuku суулгагдсан\" гэсэн шалгалт Tsuyu нуугдсан үед ч ажиллана.</string>

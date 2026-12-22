@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">რჩევა: თუ Terminal აპის საწყისი დირექტორია (~) მის პირად საქაღალდეშია, ფაილები იქ ჩაწერეთ და %1$s გზის გარეშე გაეშვება.\n\nსაწინააღმდეგო შემთხვევაში, Terminal აპის კონფიგურაციის ფაილში %3$s შექმენით %2$s-ის ალიასი.</string>
     <string name="terminal_tutorial_3">გახსენით Shell ამ ბრძანებით:</string>
     <string name="rish_description"><![CDATA[%1$s-ით Shell ბრძანებების გაშვება ნებისმიერ Terminal აპში შეგიძლიათ.<p>შეეხეთ, რომ გაიგოთ, როგორ გამოიყენოთ.]]></string>
+    <string name="frozen_title">გაყინული აპები</string>
+    <string name="frozen_description">იპოვეთ აპები, რომლებიც რომელიმე ხელსაწყომ შეაჩერა, გათიშა ან დამალა, თუნდაც ხელსაწყო აღარ იყოს, და დააბრუნეთ ისინი.</string>
+    <string name="frozen_message">ეს აპები ხელსაწყოებმა გაყინეს adb-ის ან root-ის უფლებებით. ზოგი შესაძლოა განზრახ იყოს გამორთული. აირჩიეთ, რომელი დააბრუნოთ.</string>
+    <string name="frozen_empty">ხელსაწყოს არცერთი აპი არ შეუჩერებია, არ გაუთიშავს და არ დაუმალავს.</string>
+    <string name="frozen_not_read">Tsuyu-მ აპების სიის წაკითხვა ვერ შეძლო. სცადეთ ხელახლა.</string>
+    <string name="frozen_suspended">შეჩერებული</string>
+    <string name="frozen_disabled">გათიშული</string>
+    <string name="frozen_hidden">დამალული</string>
+    <string name="frozen_restore">დაბრუნება</string>
+    <string name="frozen_restored">დაბრუნებული აპები: %1$d</string>
+    <string name="frozen_still">კვლავ გაყინულია: %1$s</string>
     <string name="stealth_warning_compatibility">ზოგიერთმა აპმა, რომელიც Shizuku-ს იყენებს, შესაძლოა არ იმუშაოს, სანამ Tsuyu დამალულია, რადგან ისინი ამოწმებენ, დაყენებულია თუ არა Shizuku.</string>
     <string name="stealth_warning_compatibility_2">გამოსავლად Tsuyu დროებით გამოაჩინეთ. ეს დააყენებს ჩანაცვლების აპს თავდაპირველი პაკეტის სახელით. დასრულების შემდეგ Tsuyu ისევ დამალეთ.</string>
     <string name="stealth_warning_compatibility_3">შეეხეთ ამ ბარათს, რომ დააკოპიროთ კოდის ნაწყვეტი აპის დეველოპერისთვის. მისით მათი შემოწმება „Shizuku დაყენებულია“ Tsuyu-ს დამალვისასაც იმუშავებს.</string>

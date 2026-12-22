@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tip: As de thúsmap (~) fan jo terminal-app yn de priveemap leit, set de bestannen dêr dan om %1$s sûnder paad út te fieren.\n\nMeitsje oars in alias foar %2$s yn it konfiguraasjebestân %3$s fan jo terminal-app.</string>
     <string name="terminal_tutorial_3">Iepenje in shell mei dit kommando:</string>
     <string name="rish_description"><![CDATA[Mei %1$s kinne jo shell-kommando\'s útfiere yn elke terminal-app.<p>Tik om te lêzen hoe\'t it wurket.]]></string>
+    <string name="frozen_title">Beferzen apps</string>
+    <string name="frozen_description">Sykje apps dy\'t in ark opskoart, útskeakele of ferburgen hat, sels as it ark fuort is, en helje se werom.</string>
+    <string name="frozen_message">Ark hat dizze apps beferzen mei de rjochten fan adb of root. Guon binne miskien mei opsetsin út. Kies hokker jo werom helje wolle.</string>
+    <string name="frozen_empty">Gjin app is troch in ark opskoart, útskeakele of ferburgen.</string>
+    <string name="frozen_not_read">Tsuyu koe de list mei apps net lêze. Probearje it nochris.</string>
+    <string name="frozen_suspended">Opskoart</string>
+    <string name="frozen_disabled">Útskeakele</string>
+    <string name="frozen_hidden">Ferburgen</string>
+    <string name="frozen_restore">Werom helje</string>
+    <string name="frozen_restored">Weromhelle apps: %1$d</string>
+    <string name="frozen_still">Noch beferzen: %1$s</string>
     <string name="stealth_warning_compatibility">Guon apps dy\'t Shizuku brûke, wurkje mooglik net as Tsuyu ferburgen is, om\'t se kontrolearje oft Shizuku ynstallearre is.</string>
     <string name="stealth_warning_compatibility_2">As oplossing kinne jo Tsuyu in skoftke wer sichtber meitsje. Dat ynstallearret in plakhâlderapp mei de oarspronklike pakketnamme. Ferberch Tsuyu wer as jo klear binne.</string>
     <string name="stealth_warning_compatibility_3">Tik op dizze kaart om in koadefragmint foar de ûntwikkelder fan de app te kopiearjen. Dêrmei wurket syn “Shizuku ynstallearre”-kontrôle ek as Tsuyu ferburgen is.</string>

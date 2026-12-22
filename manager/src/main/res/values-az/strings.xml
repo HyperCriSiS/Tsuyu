@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Məsləhət: Terminal tətbiqinizin ana qovluğu (~) onun şəxsi fayllar qovluğunun içindədirsə, %1$s əmrini yolsuz icra etmək üçün faylları ora qoyun.\n\nƏks halda terminal tətbiqinizin %3$s konfiqurasiya faylında %2$s üçün alias yaradın.</string>
     <string name="terminal_tutorial_3">Bu əmrlə shell açın:</string>
     <string name="rish_description"><![CDATA[%1$s ilə istənilən terminal tətbiqində shell əmrlərini icra edə bilərsiniz.<p>Necə istifadə edildiyini öyrənmək üçün toxunun.]]></string>
+    <string name="frozen_title">Dondurulmuş tətbiqlər</string>
+    <string name="frozen_description">Bir alətin dayandırdığı, deaktiv etdiyi və ya gizlətdiyi tətbiqləri, alət artıq olmasa belə, tapın və geri qaytarın.</string>
+    <string name="frozen_message">Alətlər bu tətbiqləri adb və ya root hüquqları ilə dondurub. Bəziləri qəsdən söndürülmüş ola bilər. Hansıları geri qaytaracağınızı seçin.</string>
+    <string name="frozen_empty">Heç bir tətbiq alət tərəfindən dayandırılmayıb, deaktiv edilməyib və ya gizlədilməyib.</string>
+    <string name="frozen_not_read">Tsuyu tətbiqlərin siyahısını oxuya bilmədi. Yenidən cəhd edin.</string>
+    <string name="frozen_suspended">Dayandırılıb</string>
+    <string name="frozen_disabled">Deaktiv</string>
+    <string name="frozen_hidden">Gizli</string>
+    <string name="frozen_restore">Geri qaytar</string>
+    <string name="frozen_restored">Geri qaytarılan tətbiqlər: %1$d</string>
+    <string name="frozen_still">Hələ də dondurulmuş: %1$s</string>
     <string name="stealth_warning_compatibility">Shizuku istifadə edən bəzi tətbiqlər Tsuyu gizli olduqda işləməyə bilər, çünki onlar Shizuku-nun quraşdırılıb-quraşdırılmadığını yoxlayır.</string>
     <string name="stealth_warning_compatibility_2">Həll yolu olaraq Tsuyu tətbiqini bir müddət üçün göstərin. Bu, orijinal paket adı ilə əvəzedici tətbiq quraşdırır. İşiniz bitəndə Tsuyu tətbiqini yenidən gizlədin.</string>
     <string name="stealth_warning_compatibility_3">Tətbiqin developeri üçün kod parçasını kopyalamaq üçün bu karta toxunun. Bununla onların \"Shizuku quraşdırılıb\" yoxlaması Tsuyu gizli olanda da işləyir.</string>

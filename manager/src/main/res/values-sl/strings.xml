@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Namig: Če je domači imenik (~) terminalske aplikacije v njeni zasebni mapi, datoteki shranite tja in %1$s boste zagnali brez poti.\n\nSicer ustvarite alias za %2$s v konfiguracijski datoteki %3$s terminalske aplikacije.</string>
     <string name="terminal_tutorial_3">Lupino odprite s tem ukazom:</string>
     <string name="rish_description"><![CDATA[Z %1$s lahko ukaze lupine izvajate v kateri koli terminalski aplikaciji.<p>Tapnite, če želite izvedeti, kako.]]></string>
+    <string name="frozen_title">Zamrznjene aplikacije</string>
+    <string name="frozen_description">Poiščite aplikacije, ki jih je neko orodje začasno ustavilo, onemogočilo ali skrilo, tudi če orodja ni več, in jih obnovite.</string>
+    <string name="frozen_message">Orodja so te aplikacije zamrznila s pravicami adb ali root. Nekatere so morda namenoma izklopljene. Izberite, katere želite obnoviti.</string>
+    <string name="frozen_empty">Nobene aplikacije ni orodje začasno ustavilo, onemogočilo ali skrilo.</string>
+    <string name="frozen_not_read">Tsuyu ni mogel prebrati seznama aplikacij. Poskusite znova.</string>
+    <string name="frozen_suspended">Začasno ustavljena</string>
+    <string name="frozen_disabled">Onemogočena</string>
+    <string name="frozen_hidden">Skrita</string>
+    <string name="frozen_restore">Obnovi</string>
+    <string name="frozen_restored">Obnovljene aplikacije: %1$d</string>
+    <string name="frozen_still">Še vedno zamrznjene: %1$s</string>
     <string name="stealth_warning_compatibility">Nekatere aplikacije, ki uporabljajo Shizuku, morda ne delujejo, dokler je Tsuyu skrita, ker preverjajo, ali je Shizuku nameščen.</string>
     <string name="stealth_warning_compatibility_2">Kot rešitev Tsuyu za nekaj časa znova prikažite. Namesti se nadomestna aplikacija z izvirnim imenom paketa. Ko končate, Tsuyu znova skrijte.</string>
     <string name="stealth_warning_compatibility_3">Tapnite to kartico, da kopirate izsek kode za razvijalca aplikacije. Z njim bo njegovo preverjanje »Shizuku je nameščen« delovalo tudi, ko je Tsuyu skrita.</string>

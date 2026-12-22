@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Aholkua: terminal-aplikazioaren hasiera-direktorioa (~) bere fitxategi-karpeta pribatuaren barruan badago, jarri fitxategiak bertan %1$s biderik gabe exekutatzeko.\n\nBestela, sortu %2$s(r)en aliasa terminal-aplikazioaren %3$s konfigurazio-fitxategian.</string>
     <string name="terminal_tutorial_3">Ireki shell bat komando honekin:</string>
     <string name="rish_description"><![CDATA[%1$s erabiliz, shell komandoak exekuta ditzakezu edozein terminal-aplikaziotan.<p>Sakatu nola erabili ikasteko.]]></string>
+    <string name="frozen_title">Izoztutako aplikazioak</string>
+    <string name="frozen_description">Bilatu tresna batek eten, desaktibatu edo ezkutatu dituen aplikazioak, tresna jada ez badago ere, eta berreskuratu.</string>
+    <string name="frozen_message">Tresnek aplikazio hauek izoztu dituzte adb edo root baimenekin. Baliteke batzuk nahita desaktibatuta egotea. Aukeratu zein berreskuratu.</string>
+    <string name="frozen_empty">Ez dago tresna batek etenda, desaktibatuta edo ezkutatuta utzi duen aplikaziorik.</string>
+    <string name="frozen_not_read">Tsuyu-k ezin izan du aplikazioen zerrenda irakurri. Saiatu berriro.</string>
+    <string name="frozen_suspended">Etenda</string>
+    <string name="frozen_disabled">Desaktibatuta</string>
+    <string name="frozen_hidden">Ezkutatuta</string>
+    <string name="frozen_restore">Berreskuratu</string>
+    <string name="frozen_restored">Berreskuratutako aplikazioak: %1$d</string>
+    <string name="frozen_still">Oraindik izoztuta: %1$s</string>
     <string name="stealth_warning_compatibility">Shizuku erabiltzen duten aplikazio batzuek ez dute funtzionatuko Tsuyu ezkutatuta dagoen bitartean, Shizuku instalatuta dagoen egiaztatzen baitute.</string>
     <string name="stealth_warning_compatibility_2">Konponbide gisa, erakutsi Tsuyu une batez. Horrela, jatorrizko pakete-izena duen leku-marka aplikazio bat instalatzen da. Ezkutatu Tsuyu berriro amaitzean.</string>
     <string name="stealth_warning_compatibility_3">Sakatu txartel hau aplikazioaren garatzailearentzako kode-zati bat kopiatzeko. Horrekin, haien \"Shizuku instalatuta\" egiaztapenak Tsuyu ezkutatuta dagoenean ere funtzionatzen du.</string>

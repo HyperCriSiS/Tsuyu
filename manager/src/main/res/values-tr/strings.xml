@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">İpucu: Terminal uygulamanızın ana dizini (~) özel dosyalar klasörünün içindeyse dosyaları oraya koyarak %1$s komutunu yol belirtmeden çalıştırabilirsiniz.\n\nDeğilse terminal uygulamanızın %3$s yapılandırma dosyasında %2$s için bir takma ad (alias) oluşturun.</string>
     <string name="terminal_tutorial_3">Şu komutla bir shell açın:</string>
     <string name="rish_description"><![CDATA[%1$s ile herhangi bir terminal uygulamasında shell komutları çalıştırabilirsiniz.<p>Nasıl kullanılacağını öğrenmek için dokunun.]]></string>
+    <string name="frozen_title">Dondurulmuş uygulamalar</string>
+    <string name="frozen_description">Bir aracın askıya aldığı, devre dışı bıraktığı veya gizlediği uygulamaları, araç artık olmasa bile bulup geri getirin.</string>
+    <string name="frozen_message">Araçlar bu uygulamaları adb veya root haklarıyla dondurmuş. Bazıları bilerek kapatılmış olabilir. Hangilerinin geri getirileceğini seçin.</string>
+    <string name="frozen_empty">Bir araç tarafından askıya alınan, devre dışı bırakılan veya gizlenen uygulama yok.</string>
+    <string name="frozen_not_read">Tsuyu uygulama listesini okuyamadı. Tekrar deneyin.</string>
+    <string name="frozen_suspended">Askıya alındı</string>
+    <string name="frozen_disabled">Devre dışı</string>
+    <string name="frozen_hidden">Gizli</string>
+    <string name="frozen_restore">Geri getir</string>
+    <string name="frozen_restored">Geri getirilen uygulamalar: %1$d</string>
+    <string name="frozen_still">Hâlâ dondurulmuş: %1$s</string>
     <string name="stealth_warning_compatibility">Shizuku kullanan bazı uygulamalar, Shizuku\'nun yüklü olup olmadığını denetlediği için Tsuyu gizliyken çalışmayabilir.</string>
     <string name="stealth_warning_compatibility_2">Geçici çözüm olarak Tsuyu\'yu bir süre görünür yapın. Bu, özgün paket adıyla bir yer tutucu uygulama yükler. İşiniz bitince Tsuyu\'yu yeniden gizleyin.</string>
     <string name="stealth_warning_compatibility_3">Uygulama geliştiricisi için bir kod parçasını kopyalamak üzere bu karta dokunun. Bununla “Shizuku yüklü” denetimi, Tsuyu gizliyken de çalışır.</string>

@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Leid: Má tá eolaire baile (~) d\'aip teirminéil taobh istigh dá fillteán príobháideach, cuir na comhaid ann chun %1$s a rith gan cosán.\n\nMura bhfuil, cruthaigh ailias do %2$s i gcomhad cumraíochta %3$s d\'aip teirminéil.</string>
     <string name="terminal_tutorial_3">Oscail shell leis an ordú seo:</string>
     <string name="rish_description"><![CDATA[Le %1$s, is féidir leat orduithe shell a rith in aon aip teirminéil.<p>Tapáil chun foghlaim conas é a úsáid.]]></string>
+    <string name="frozen_title">Aipeanna reoite</string>
+    <string name="frozen_description">Aimsigh aipeanna a chuir uirlis ar fionraí, a mhúch sí nó a chuir sí i bhfolach, fiú má tá an uirlis imithe, agus tabhair ar ais iad.</string>
+    <string name="frozen_message">Reoigh uirlisí na haipeanna seo le cearta adb nó root. D\'fhéadfadh cuid acu a bheith casta as d\'aon ghnó. Roghnaigh na cinn a thabharfar ar ais.</string>
+    <string name="frozen_empty">Níl aon aip curtha ar fionraí, casta as ná curtha i bhfolach ag uirlis.</string>
+    <string name="frozen_not_read">Níorbh fhéidir le Tsuyu liosta na n-aipeanna a léamh. Bain triail eile as.</string>
+    <string name="frozen_suspended">Ar fionraí</string>
+    <string name="frozen_disabled">Casta as</string>
+    <string name="frozen_hidden">I bhfolach</string>
+    <string name="frozen_restore">Tabhair ar ais</string>
+    <string name="frozen_restored">Aipeanna a tugadh ar ais: %1$d</string>
+    <string name="frozen_still">Reoite fós: %1$s</string>
     <string name="stealth_warning_compatibility">B\'fhéidir nach n-oibreoidh roinnt aipeanna a úsáideann Shizuku agus Tsuyu i bhfolach, toisc go seiceálann siad an bhfuil Shizuku suiteáilte.</string>
     <string name="stealth_warning_compatibility_2">Mar réiteach, nocht Tsuyu ar feadh scathaimh. Suiteálann sé seo aip ionadaí leis an ainm pacáiste bunaidh. Folaigh Tsuyu arís nuair a bheidh tú críochnaithe.</string>
     <string name="stealth_warning_compatibility_3">Tapáil an cárta seo chun giota cóid a chóipeáil d\'fhorbróir na haipe. Leis, oibríonn a sheic “Shizuku suiteáilte” fiú nuair atá Tsuyu i bhfolach.</string>

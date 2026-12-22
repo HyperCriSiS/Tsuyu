@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tip: Ak je domovský adresár (~) aplikácie terminálu v jej súkromnom priečinku, uložte súbory tam a %1$s spustíte bez zadania cesty.\n\nInak vytvorte alias pre %2$s v konfiguračnom súbore %3$s aplikácie terminálu.</string>
     <string name="terminal_tutorial_3">Shell otvoríte týmto príkazom:</string>
     <string name="rish_description"><![CDATA[Pomocou %1$s môžete spúšťať príkazy shellu v ľubovoľnej aplikácii terminálu.<p>Ťuknutím zistíte, ako na to.]]></string>
+    <string name="frozen_title">Zmrazené aplikácie</string>
+    <string name="frozen_description">Nájdite aplikácie, ktoré nejaký nástroj pozastavil, vypol alebo skryl, aj keď ten nástroj už neexistuje, a vráťte ich späť.</string>
+    <string name="frozen_message">Nástroje zmrazili tieto aplikácie s právami adb alebo root. Niektoré môžu byť vypnuté zámerne. Vyberte, ktoré chcete vrátiť späť.</string>
+    <string name="frozen_empty">Žiadny nástroj nepozastavil, nevypol ani neskryl žiadnu aplikáciu.</string>
+    <string name="frozen_not_read">Tsuyu nedokázalo načítať zoznam aplikácií. Skúste to znova.</string>
+    <string name="frozen_suspended">Pozastavená</string>
+    <string name="frozen_disabled">Vypnutá</string>
+    <string name="frozen_hidden">Skrytá</string>
+    <string name="frozen_restore">Vrátiť späť</string>
+    <string name="frozen_restored">Vrátené aplikácie: %1$d</string>
+    <string name="frozen_still">Stále zmrazené: %1$s</string>
     <string name="stealth_warning_compatibility">Niektoré aplikácie používajúce Shizuku nemusia fungovať, kým je Tsuyu skrytá, pretože kontrolujú, či je Shizuku nainštalovaný.</string>
     <string name="stealth_warning_compatibility_2">Ako riešenie Tsuyu na chvíľu zobrazte. Nainštaluje sa zástupná aplikácia s pôvodným názvom balíka. Keď skončíte, Tsuyu opäť skryte.</string>
     <string name="stealth_warning_compatibility_3">Ťuknutím na túto kartu skopírujete úryvok kódu pre vývojára aplikácie. Vďaka nemu bude jeho kontrola „Shizuku je nainštalovaný“ fungovať aj pri skrytej Tsuyu.</string>

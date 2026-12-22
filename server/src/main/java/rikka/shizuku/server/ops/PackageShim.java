@@ -8,7 +8,8 @@ import android.system.Os;
 /** Enabling and suspending apps through the package manager. */
 public final class PackageShim {
 
-    private static final String PACKAGE_MANAGER = "android.content.pm.IPackageManager";
+    public static final String PACKAGE_MANAGER = "android.content.pm.IPackageManager";
+    public static final String SHELL = "com.android.shell";
 
     public static final HiddenMethod SET_ENABLED = new HiddenMethod("package", PACKAGE_MANAGER,
             "setApplicationEnabledSetting", "String,int,int,int,String");
@@ -89,7 +90,7 @@ public final class PackageShim {
 
     /** The names the system knows the shell and root by. */
     static String caller() {
-        return Os.getuid() == 0 ? "root" : "com.android.shell";
+        return Os.getuid() == 0 ? "root" : SHELL;
     }
 
     /** As "pm enable" and "pm disable-user". */
@@ -99,7 +100,7 @@ public final class PackageShim {
     }
 
     /** The arguments of setPackagesSuspendedAsUser for a signature of {@link #SUSPEND_SIGNATURES}. No extras, no dialog. */
-    static Object[] suspendArgs(int variant, String[] packageNames, boolean suspended, String caller, int userId) {
+    public static Object[] suspendArgs(int variant, String[] packageNames, boolean suspended, String caller, int userId) {
         switch (variant) {
             case 0:
                 return new Object[]{packageNames, suspended, null, null, null, 0, caller, 0, userId};

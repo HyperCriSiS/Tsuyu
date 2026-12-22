@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">ヒント: ターミナル アプリのホーム ディレクトリ (~) が専用ファイル フォルダ内にある場合は、そこにファイルを置くと、パスなしで %1$s を実行できます。\n\nそうでない場合は、ターミナル アプリの設定ファイル %3$s に %2$s のエイリアスを作成してください。</string>
     <string name="terminal_tutorial_3">次のコマンドでシェルを開きます:</string>
     <string name="rish_description"><![CDATA[%1$s を使うと、どのターミナル アプリでもシェルコマンドを実行できます。<p>タップして使い方を確認してください。]]></string>
+    <string name="frozen_title">凍結されたアプリ</string>
+    <string name="frozen_description">ツールが一時停止、無効化、非表示にしたアプリを見つけて元に戻します。ツールがもう削除されていても可能です。</string>
+    <string name="frozen_message">これらのアプリは、ツールがadbまたはrootの権限で凍結したものです。意図的にオフにしているものもあるかもしれません。元に戻すアプリを選んでください。</string>
+    <string name="frozen_empty">ツールによって一時停止、無効化、非表示にされたアプリはありません。</string>
+    <string name="frozen_not_read">Tsuyuはアプリのリストを読み取れませんでした。もう一度お試しください。</string>
+    <string name="frozen_suspended">一時停止中</string>
+    <string name="frozen_disabled">無効</string>
+    <string name="frozen_hidden">非表示</string>
+    <string name="frozen_restore">元に戻す</string>
+    <string name="frozen_restored">元に戻したアプリ: %1$d</string>
+    <string name="frozen_still">まだ凍結されています: %1$s</string>
     <string name="stealth_warning_compatibility">Shizuku がインストールされているか確認するアプリでは、Tsuyu を隠している間、正しく動作しないことがあります。</string>
     <string name="stealth_warning_compatibility_2">対処方法として、しばらく Tsuyu を再表示してください。元のパッケージ名のプレースホルダ アプリがインストールされます。用が済んだら、もう一度 Tsuyu を隠してください。</string>
     <string name="stealth_warning_compatibility_3">このカードをタップすると、アプリの開発者向けのコード スニペットをコピーできます。これを使えば、Tsuyu を隠していても「Shizuku がインストール済み」の確認が正しく動作します。</string>

@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">مشورہ: اگر آپ کی ٹرمینل ایپ کی ہوم ڈائریکٹری (~) اس کے نجی فائلز فولڈر کے اندر ہے تو فائلیں وہیں رکھیں تاکہ %1$s بغیر پاتھ کے چلے۔\n\nورنہ اپنی ٹرمینل ایپ کی کنفیگریشن فائل %3$s میں %2$s کے لیے alias بنائیں۔</string>
     <string name="terminal_tutorial_3">اس کمانڈ سے Shell کھولیں:</string>
     <string name="rish_description"><![CDATA[%1$s کے ساتھ آپ کسی بھی ٹرمینل ایپ میں Shell کمانڈز چلا سکتے ہیں۔<p>استعمال کا طریقہ جاننے کے لیے ٹیپ کریں۔]]></string>
+    <string name="frozen_title">منجمد ایپس</string>
+    <string name="frozen_description">وہ ایپس تلاش کریں جنہیں کسی ٹول نے معطل، غیر فعال یا پوشیدہ کیا ہے، چاہے وہ ٹول اب موجود نہ ہو، اور انہیں واپس لائیں۔</string>
+    <string name="frozen_message">ٹولز نے ان ایپس کو adb یا root کے حقوق سے منجمد کیا ہے۔ کچھ شاید جان بوجھ کر بند ہوں۔ منتخب کریں کہ کون سی واپس لانی ہیں۔</string>
+    <string name="frozen_empty">کسی ٹول نے کوئی ایپ معطل، غیر فعال یا پوشیدہ نہیں کی ہے۔</string>
+    <string name="frozen_not_read">Tsuyu ایپس کی فہرست نہیں پڑھ سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="frozen_suspended">معطل</string>
+    <string name="frozen_disabled">غیر فعال</string>
+    <string name="frozen_hidden">پوشیدہ</string>
+    <string name="frozen_restore">واپس لائیں</string>
+    <string name="frozen_restored">واپس لائی گئی ایپس: %1$d</string>
+    <string name="frozen_still">اب بھی منجمد: %1$s</string>
     <string name="stealth_warning_compatibility">Shizuku استعمال کرنے والی کچھ ایپس Tsuyu کے چھپے ہونے پر کام نہیں کریں گی، کیونکہ وہ جانچتی ہیں کہ Shizuku انسٹال ہے یا نہیں۔</string>
     <string name="stealth_warning_compatibility_2">متبادل کے طور پر Tsuyu کو کچھ دیر کے لیے ظاہر کر دیں۔ اس سے اصل پیکیج نام کے ساتھ ایک عارضی ایپ انسٹال ہو جاتی ہے۔ کام ختم ہونے پر Tsuyu کو دوبارہ چھپا دیں۔</string>
     <string name="stealth_warning_compatibility_3">ایپ کے ڈویلپر کے لیے کوڈ کا ایک ٹکڑا کاپی کرنے کی خاطر اس کارڈ پر ٹیپ کریں۔ اس سے ان کی “Shizuku انسٹال ہے” کی جانچ Tsuyu کے چھپے ہونے پر بھی کام کرے گی۔</string>

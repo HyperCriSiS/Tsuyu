@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Savjet: Ako se početni direktorij (~) aplikacije terminala nalazi unutar njene privatne fascikle, stavite datoteke tamo da %1$s pokrećete bez putanje.\n\nU suprotnom napravite alias za %2$s u konfiguracijskoj datoteci %3$s aplikacije terminala.</string>
     <string name="terminal_tutorial_3">Otvorite shell ovom naredbom:</string>
     <string name="rish_description"><![CDATA[Pomoću %1$s možete pokretati shell naredbe u bilo kojoj aplikaciji terminala.<p>Dodirnite da saznate kako se koristi.]]></string>
+    <string name="frozen_title">Zamrznute aplikacije</string>
+    <string name="frozen_description">Pronađite aplikacije koje je neki alat suspendovao, isključio ili sakrio, čak i ako alata više nema, i vratite ih.</string>
+    <string name="frozen_message">Alati su ove aplikacije zamrznuli s pravima adb-a ili root-a. Neke su možda namjerno isključene. Odaberite koje želite vratiti.</string>
+    <string name="frozen_empty">Nijednu aplikaciju alat nije suspendovao, isključio niti sakrio.</string>
+    <string name="frozen_not_read">Tsuyu nije mogao pročitati listu aplikacija. Pokušajte ponovo.</string>
+    <string name="frozen_suspended">Suspendovana</string>
+    <string name="frozen_disabled">Isključena</string>
+    <string name="frozen_hidden">Skrivena</string>
+    <string name="frozen_restore">Vrati</string>
+    <string name="frozen_restored">Vraćene aplikacije: %1$d</string>
+    <string name="frozen_still">Još zamrznute: %1$s</string>
     <string name="stealth_warning_compatibility">Neke aplikacije koje koriste Shizuku možda neće raditi dok je Tsuyu sakriven jer provjeravaju je li Shizuku instaliran.</string>
     <string name="stealth_warning_compatibility_2">Kao zaobilazno rješenje na neko vrijeme prikažite Tsuyu. Time se instalira rezervna aplikacija s originalnim nazivom paketa. Kad završite, ponovo sakrijte Tsuyu.</string>
     <string name="stealth_warning_compatibility_3">Dodirnite ovu karticu da kopirate isječak koda za programera aplikacije. S njim će njegova provjera „Shizuku je instaliran“ raditi i dok je Tsuyu sakriven.</string>

@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">نصيحة: إذا كان المجلد الرئيسي (~) لتطبيق Terminal داخل مجلد الملفات الخاص به، فضع الملفات هناك لتشغيل %1$s بدون مسار.\n\nوإلا فأنشئ اسمًا بديلًا (alias) لـ %2$s في ملف الإعدادات %3$s الخاص بتطبيق Terminal.</string>
     <string name="terminal_tutorial_3">افتح Shell باستخدام هذا الأمر:</string>
     <string name="rish_description"><![CDATA[باستخدام %1$s، يمكنك تنفيذ أوامر Shell في أي تطبيق Terminal.<p>المس لمعرفة كيفية استخدامه.]]></string>
+    <string name="frozen_title">التطبيقات المجمّدة</string>
+    <string name="frozen_description">اعثر على التطبيقات التي علّقتها أداة أو أوقفتها أو أخفتها، حتى لو لم تعد الأداة موجودة، وأعدها.</string>
+    <string name="frozen_message">جمّدت أدوات هذه التطبيقات بصلاحيات adb أو root. قد يكون بعضها متوقفًا عن قصد. اختر ما تريد إعادته.</string>
+    <string name="frozen_empty">لا يوجد أي تطبيق علّقته أداة أو أوقفته أو أخفته.</string>
+    <string name="frozen_not_read">تعذّر على Tsuyu قراءة قائمة التطبيقات. حاول مرة أخرى.</string>
+    <string name="frozen_suspended">معلّق</string>
+    <string name="frozen_disabled">متوقف</string>
+    <string name="frozen_hidden">مخفي</string>
+    <string name="frozen_restore">إعادة</string>
+    <string name="frozen_restored">التطبيقات التي تمت إعادتها: %1$d</string>
+    <string name="frozen_still">ما زالت مجمّدة: %1$s</string>
     <string name="stealth_warning_compatibility">قد لا تعمل بعض التطبيقات التي تستخدم Shizuku أثناء إخفاء Tsuyu، لأنها تتحقق من تثبيت Shizuku.</string>
     <string name="stealth_warning_compatibility_2">كحل بديل، أظهِر Tsuyu لبعض الوقت. يؤدي ذلك إلى تثبيت تطبيق مؤقت باسم الحزمة الأصلي. أخفِ Tsuyu مرة أخرى عند الانتهاء.</string>
     <string name="stealth_warning_compatibility_3">المس هذه البطاقة لنسخ مقتطف برمجي لمطوّر التطبيق. به يعمل التحقق من \"تثبيت Shizuku\" لديه حتى أثناء إخفاء Tsuyu.</string>

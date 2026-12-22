@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">提示：如果终端应用的主目录 (~) 位于其私有文件夹内，把文件放在那里，就可以不带路径直接运行 %1$s。\n\n否则，请在终端应用的 %3$s 配置文件中为 %2$s 创建别名。</string>
     <string name="terminal_tutorial_3">用以下命令打开 Shell：</string>
     <string name="rish_description"><![CDATA[借助 %1$s，你可以在任意终端应用中运行 Shell 命令。<p>点按了解用法。]]></string>
+    <string name="frozen_title">已冻结的应用</string>
+    <string name="frozen_description">查找被某个工具暂停、停用或隐藏的应用并将其恢复，即使该工具已经不在。</string>
+    <string name="frozen_message">这些应用是工具使用 adb 或 root 权限冻结的。有些可能是有意关闭的。请选择要恢复的应用。</string>
+    <string name="frozen_empty">没有应用被工具暂停、停用或隐藏。</string>
+    <string name="frozen_not_read">Tsuyu 无法读取应用列表。请重试。</string>
+    <string name="frozen_suspended">已暂停</string>
+    <string name="frozen_disabled">已停用</string>
+    <string name="frozen_hidden">已隐藏</string>
+    <string name="frozen_restore">恢复</string>
+    <string name="frozen_restored">已恢复的应用：%1$d</string>
+    <string name="frozen_still">仍处于冻结状态：%1$s</string>
     <string name="stealth_warning_compatibility">隐藏 Tsuyu 期间，部分使用 Shizuku 的应用可能无法工作，因为它们会检查是否已安装 Shizuku。</string>
     <string name="stealth_warning_compatibility_2">变通办法：暂时取消隐藏 Tsuyu。这会安装一个使用原包名的占位应用。用完后再次隐藏 Tsuyu 即可。</string>
     <string name="stealth_warning_compatibility_3">点按此卡片，可复制一段供应用开发者使用的代码。有了它，开发者的“是否已安装 Shizuku”检查在 Tsuyu 被隐藏时也能正常工作。</string>

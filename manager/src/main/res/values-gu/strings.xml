@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">ટિપ: જો તમારી ટર્મિનલ ઍપની હોમ ડિરેક્ટરી (~) તેના ખાનગી ફાઇલ ફોલ્ડરની અંદર હોય, તો %1$s ને પાથ વિના ચલાવવા માટે ફાઇલો ત્યાં મૂકો.\n\nનહીંતર તમારી ટર્મિનલ ઍપની %3$s કન્ફિગરેશન ફાઇલમાં %2$s માટે alias બનાવો.</string>
     <string name="terminal_tutorial_3">આ આદેશથી Shell ખોલો:</string>
     <string name="rish_description"><![CDATA[%1$s વડે તમે કોઈપણ ટર્મિનલ ઍપમાં Shell આદેશો ચલાવી શકો છો.<p>તેનો ઉપયોગ કેવી રીતે કરવો તે જાણવા ટૅપ કરો.]]></string>
+    <string name="frozen_title">ફ્રીઝ કરેલી ઍપ</string>
+    <string name="frozen_description">કોઈ ટૂલે સસ્પેન્ડ, બંધ કે છુપાવેલી ઍપ શોધો, ભલે તે ટૂલ હવે ન હોય, અને તેમને પાછી લાવો.</string>
+    <string name="frozen_message">ટૂલ્સે adb અથવા root ના અધિકારો વડે આ ઍપ ફ્રીઝ કરી છે. કેટલીક જાણીજોઈને બંધ રાખેલી હોઈ શકે છે. કઈ પાછી લાવવી તે પસંદ કરો.</string>
+    <string name="frozen_empty">કોઈ ટૂલે કોઈ ઍપ સસ્પેન્ડ, બંધ કે છુપાવી નથી.</string>
+    <string name="frozen_not_read">Tsuyu ઍપની સૂચિ વાંચી શક્યું નહીં. ફરી પ્રયાસ કરો.</string>
+    <string name="frozen_suspended">સસ્પેન્ડ કરેલી</string>
+    <string name="frozen_disabled">બંધ</string>
+    <string name="frozen_hidden">છુપાવેલી</string>
+    <string name="frozen_restore">પાછી લાવો</string>
+    <string name="frozen_restored">પાછી લાવેલી ઍપ: %1$d</string>
+    <string name="frozen_still">હજી ફ્રીઝ: %1$s</string>
     <string name="stealth_warning_compatibility">Tsuyu છુપાવેલું હોય ત્યારે Shizuku વાપરતી કેટલીક ઍપ કામ ન કરે, કારણ કે તે Shizuku ઇન્સ્ટૉલ છે કે નહીં તે તપાસે છે.</string>
     <string name="stealth_warning_compatibility_2">ઉપાય તરીકે Tsuyu ને થોડા સમય માટે ફરી દેખાતું કરો. તેનાથી મૂળ પૅકેજ નામ સાથેની એક પ્લેસહોલ્ડર ઍપ ઇન્સ્ટૉલ થાય છે. કામ પૂરું થાય એટલે Tsuyu ફરી છુપાવો.</string>
     <string name="stealth_warning_compatibility_3">ઍપના ડેવલપર માટે કોડ સ્નિપેટ કૉપિ કરવા આ કાર્ડ પર ટૅપ કરો. તેનાથી તેમની “Shizuku ઇન્સ્ટૉલ છે” તપાસ Tsuyu છુપાવેલું હોય ત્યારે પણ કામ કરે છે.</string>

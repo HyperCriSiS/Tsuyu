@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Pokaz: Jolic domjacy zarědnik (~) terminalneje aplikacije jo we jeje priwatnem zarědniku, połožćo dataje tam, aby %1$s bźez pśepšawy wuwjadł.\n\nHowac załožćo alias za %2$s w konfiguraciskej dataji %3$s terminalneje aplikacije.</string>
     <string name="terminal_tutorial_3">Wócyńśo shell z toś tym pśikazom:</string>
     <string name="rish_description"><![CDATA[Z %1$s mógośo shell-pśikazy w kuždej terminalnej aplikaciji wuwjasć.<p>Tyknjśo, aby zgónił, kak se wužywa.]]></string>
+    <string name="frozen_title">Zamrożone aplikacije</string>
+    <string name="frozen_description">Namakajśo aplikacije, kótarež jo rěd wusajźił, wótšaltował abo schował, teke gaž rěd južo njejo, a wótnowśo je.</string>
+    <string name="frozen_message">Rědy su toś te aplikacije z pšawami adb abo root zamrozyli. Někotare mógli z wótglědanim wótšaltowane byś. Wubjeŕśo, kótare se maju wótnowiś.</string>
+    <string name="frozen_empty">Žedna aplikacija njejo wót rěda wusajźona, wótšaltowana abo schowana.</string>
+    <string name="frozen_not_read">Tsuyu njejo mógł lisćinu aplikacijow cytaś. Wopytajśo hyšći raz.</string>
+    <string name="frozen_suspended">Wusajźona</string>
+    <string name="frozen_disabled">Wótšaltowana</string>
+    <string name="frozen_hidden">Schowana</string>
+    <string name="frozen_restore">Wótnowiś</string>
+    <string name="frozen_restored">Wótnowjone aplikacije: %1$d</string>
+    <string name="frozen_still">Hyšći zamrożone: %1$s</string>
     <string name="stealth_warning_compatibility">Někótare aplikacije, kótarež Shizuku wužywaju, njefunkcioněruju snaź, mjaztym až jo Tsuyu schowany, dokulaž kontrolěruju, lěc Shizuku jo instalěrowany.</string>
     <string name="stealth_warning_compatibility_2">Ako pomoc pokažćo Tsuyu nakrotko znowa. Pśi tom se instalěrujo městodzaržeca aplikacija z originalnym mjenim pakśeta. Gaž sćo gótowy, schowajśo Tsuyu zasej.</string>
     <string name="stealth_warning_compatibility_3">Tyknjśo na toś tu kórtu, aby kopěrował wurězk koda za wuwijarja aplikacije. Z nim funkcioněrujo jogo kontrola „Shizuku instalěrowany“ teke, mjaztym až jo Tsuyu schowany.</string>

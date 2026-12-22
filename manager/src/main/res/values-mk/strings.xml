@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Совет: Ако домашниот директориум (~) на апликацијата за терминал е во нејзината приватна папка, ставете ги датотеките таму за да го извршувате %1$s без патека.\n\nИнаку, создадете алијас за %2$s во конфигурациската датотека %3$s на апликацијата за терминал.</string>
     <string name="terminal_tutorial_3">Отворете shell со оваа команда:</string>
     <string name="rish_description"><![CDATA[Со %1$s можете да извршувате shell-команди во која било апликација за терминал.<p>Допрете за да научите како се користи.]]></string>
+    <string name="frozen_title">Замрзнати апликации</string>
+    <string name="frozen_description">Пронајдете апликации што некоја алатка ги суспендирала, оневозможила или скрила, дури и ако алатката веќе ја нема, и вратете ги.</string>
+    <string name="frozen_message">Алатките ги замрзнале овие апликации со правата на adb или root. Некои можеби се намерно исклучени. Изберете кои да ги вратите.</string>
+    <string name="frozen_empty">Ниту една апликација не е суспендирана, оневозможена или скриена од алатка.</string>
+    <string name="frozen_not_read">Tsuyu не можеше да го прочита списокот со апликации. Обидете се повторно.</string>
+    <string name="frozen_suspended">Суспендирана</string>
+    <string name="frozen_disabled">Оневозможена</string>
+    <string name="frozen_hidden">Скриена</string>
+    <string name="frozen_restore">Врати</string>
+    <string name="frozen_restored">Вратени апликации: %1$d</string>
+    <string name="frozen_still">Сè уште замрзнати: %1$s</string>
     <string name="stealth_warning_compatibility">Некои апликации што користат Shizuku може да не работат додека Tsuyu е скриен, бидејќи проверуваат дали Shizuku е инсталиран.</string>
     <string name="stealth_warning_compatibility_2">Како решение, привремено прикажете го Tsuyu. Така се инсталира привремена апликација со оригиналното име на пакетот. Скријте го Tsuyu повторно кога ќе завршите.</string>
     <string name="stealth_warning_compatibility_3">Допрете ја оваа картичка за да копирате исечок од код за програмерот на апликацијата. Со него, проверката „Shizuku е инсталиран“ работи и додека Tsuyu е скриен.</string>

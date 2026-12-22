@@ -21,6 +21,7 @@ class HomeAdapter(
     private val otherWaysCreator = OtherWaysViewHolder.creator(scope)
     private val checklistCreator = ChecklistViewHolder.creator(scope)
     private val appsCreator = HomeAppsViewHolder.creator { appsModel.load(true) }
+    private val frozenCreator = FrozenAppsViewHolder.creator { appsModel.load() }
 
     init {
         updateData()
@@ -39,6 +40,7 @@ class HomeAdapter(
         private const val ID_AUTOMATION = 8L
         private const val ID_STEALTH = 9L
         private const val ID_APPS_CACHED = 10L
+        private const val ID_FROZEN = 11L
     }
 
     override fun onCreateCreatorPool(): IndexCreatorPool {
@@ -55,6 +57,7 @@ class HomeAdapter(
         } else if (page == R.id.tab_tools) {
             if (status.permission) addItem(TerminalViewHolder.CREATOR, status, ID_TERMINAL)
             addItem(AutomationViewHolder.CREATOR, null, ID_AUTOMATION)
+            if (running) addItem(frozenCreator, null, ID_FROZEN)
             addItem(StealthViewHolder.CREATOR, null, ID_STEALTH)
             addItem(LearnMoreViewHolder.CREATOR, null, ID_LEARN_MORE)
         } else {

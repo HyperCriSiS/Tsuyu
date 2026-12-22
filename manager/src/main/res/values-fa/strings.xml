@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">نکته: اگر دایرکتوری خانه (~) برنامه Terminal شما درون پوشه فایل‌های خصوصی آن است، فایل‌ها را همان‌جا بگذارید تا %1$s را بدون مسیر اجرا کنید.\n\nدر غیر این صورت، در فایل پیکربندی %3$s برنامه Terminal خود یک alias برای %2$s بسازید.</string>
     <string name="terminal_tutorial_3">با این فرمان یک Shell باز کنید:</string>
     <string name="rish_description"><![CDATA[با %1$s می‌توانید فرمان‌های Shell را در هر برنامه Terminal اجرا کنید.<p>برای آموزش استفاده ضربه بزنید.]]></string>
+    <string name="frozen_title">برنامه‌های منجمدشده</string>
+    <string name="frozen_description">برنامه‌هایی را که ابزاری تعلیق، غیرفعال یا پنهان کرده است، حتی اگر آن ابزار دیگر نباشد، پیدا کنید و برگردانید.</string>
+    <string name="frozen_message">ابزارها این برنامه‌ها را با دسترسی adb یا root منجمد کرده‌اند. ممکن است بعضی از آن‌ها عمداً خاموش شده باشند. انتخاب کنید کدام‌ها برگردند.</string>
+    <string name="frozen_empty">هیچ برنامه‌ای را ابزاری تعلیق، غیرفعال یا پنهان نکرده است.</string>
+    <string name="frozen_not_read">Tsuyu نتوانست فهرست برنامه‌ها را بخواند. دوباره تلاش کنید.</string>
+    <string name="frozen_suspended">تعلیق‌شده</string>
+    <string name="frozen_disabled">غیرفعال</string>
+    <string name="frozen_hidden">پنهان</string>
+    <string name="frozen_restore">برگرداندن</string>
+    <string name="frozen_restored">برنامه‌های برگردانده‌شده: %1$d</string>
+    <string name="frozen_still">هنوز منجمد: %1$s</string>
     <string name="stealth_warning_compatibility">برخی برنامه‌هایی که از Shizuku استفاده می‌کنند تا وقتی Tsuyu پنهان است کار نمی‌کنند، چون بررسی می‌کنند Shizuku نصب شده باشد.</string>
     <string name="stealth_warning_compatibility_2">به‌عنوان راه‌حل، Tsuyu را مدتی دوباره نمایان کنید. این کار یک برنامه جایگزین با نام بسته اصلی نصب می‌کند. پس از پایان کار، Tsuyu را دوباره پنهان کنید.</string>
     <string name="stealth_warning_compatibility_3">روی این کارت ضربه بزنید تا یک تکه کد برای توسعه‌دهنده برنامه کپی شود. با آن، بررسی «Shizuku نصب شده است» در برنامه او حتی وقتی Tsuyu پنهان است هم کار می‌کند.</string>

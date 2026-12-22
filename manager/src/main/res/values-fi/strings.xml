@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Vinkki: Jos pääte-sovelluksesi kotihakemisto (~) on sen yksityisen tiedostokansion sisällä, laita tiedostot sinne, niin voit suorittaa %1$s ilman polkua.\n\nMuuten luo %2$s:lle alias pääte-sovelluksesi %3$s-asetustiedostoon.</string>
     <string name="terminal_tutorial_3">Avaa shell tällä komennolla:</string>
     <string name="rish_description"><![CDATA[%1$s:n avulla voit suorittaa shell-komentoja missä tahansa pääte-sovelluksessa.<p>Napauta nähdäksesi käyttöohjeen.]]></string>
+    <string name="frozen_title">Jäädytetyt sovellukset</string>
+    <string name="frozen_description">Etsi sovellukset, jotka jokin työkalu on keskeyttänyt, poistanut käytöstä tai piilottanut, vaikka työkalu olisi jo poissa, ja palauta ne.</string>
+    <string name="frozen_message">Työkalut ovat jäädyttäneet nämä sovellukset adb:n tai rootin oikeuksilla. Jotkin voivat olla poissa käytöstä tarkoituksella. Valitse, mitkä palautetaan.</string>
+    <string name="frozen_empty">Mikään työkalu ei ole keskeyttänyt, poistanut käytöstä tai piilottanut yhtään sovellusta.</string>
+    <string name="frozen_not_read">Tsuyu ei voinut lukea sovellusluetteloa. Yritä uudelleen.</string>
+    <string name="frozen_suspended">Keskeytetty</string>
+    <string name="frozen_disabled">Poistettu käytöstä</string>
+    <string name="frozen_hidden">Piilotettu</string>
+    <string name="frozen_restore">Palauta</string>
+    <string name="frozen_restored">Palautettuja sovelluksia: %1$d</string>
+    <string name="frozen_still">Edelleen jäädytettyinä: %1$s</string>
     <string name="stealth_warning_compatibility">Jotkin Shizukua käyttävät sovellukset eivät välttämättä toimi, kun Tsuyu on piilotettu, koska ne tarkistavat, onko Shizuku asennettu.</string>
     <string name="stealth_warning_compatibility_2">Kiertotienä tuo Tsuyu hetkeksi takaisin näkyviin. Silloin asennetaan paikkamerkkisovellus alkuperäisellä pakettinimellä. Piilota Tsuyu uudelleen, kun olet valmis.</string>
     <string name="stealth_warning_compatibility_3">Napauta tätä korttia kopioidaksesi koodinpätkän sovelluksen kehittäjälle. Sen avulla heidän \"Shizuku asennettu\" -tarkistuksensa toimii myös silloin, kun Tsuyu on piilotettu.</string>

@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Συμβουλή: Αν ο αρχικός κατάλογος (~) της εφαρμογής τερματικού βρίσκεται μέσα στον ιδιωτικό φάκελο αρχείων της, βάλτε εκεί τα αρχεία για να εκτελείτε το %1$s χωρίς διαδρομή.\n\nΔιαφορετικά, δημιουργήστε ένα alias για το %2$s στο αρχείο ρυθμίσεων %3$s της εφαρμογής τερματικού.</string>
     <string name="terminal_tutorial_3">Ανοίξτε ένα shell με αυτή την εντολή:</string>
     <string name="rish_description"><![CDATA[Με το %1$s μπορείτε να εκτελείτε εντολές shell σε οποιαδήποτε εφαρμογή τερματικού.<p>Πατήστε για να μάθετε πώς να το χρησιμοποιείτε.]]></string>
+    <string name="frozen_title">Παγωμένες εφαρμογές</string>
+    <string name="frozen_description">Βρείτε τις εφαρμογές που κάποιο εργαλείο έθεσε σε αναστολή, απενεργοποίησε ή έκρυψε, ακόμη κι αν το εργαλείο δεν υπάρχει πια, και επαναφέρετέ τες.</string>
+    <string name="frozen_message">Εργαλεία πάγωσαν αυτές τις εφαρμογές με δικαιώματα adb ή root. Ορισμένες μπορεί να είναι σκόπιμα ανενεργές. Επιλέξτε ποιες θα επαναφέρετε.</string>
+    <string name="frozen_empty">Καμία εφαρμογή δεν έχει τεθεί σε αναστολή, απενεργοποιηθεί ή κρυφτεί από εργαλείο.</string>
+    <string name="frozen_not_read">Το Tsuyu δεν μπόρεσε να διαβάσει τη λίστα εφαρμογών. Δοκιμάστε ξανά.</string>
+    <string name="frozen_suspended">Σε αναστολή</string>
+    <string name="frozen_disabled">Απενεργοποιημένη</string>
+    <string name="frozen_hidden">Κρυφή</string>
+    <string name="frozen_restore">Επαναφορά</string>
+    <string name="frozen_restored">Εφαρμογές που επαναφέρθηκαν: %1$d</string>
+    <string name="frozen_still">Ακόμη παγωμένες: %1$s</string>
     <string name="stealth_warning_compatibility">Ορισμένες εφαρμογές που χρησιμοποιούν το Shizuku μπορεί να μη λειτουργούν όσο το Tsuyu είναι κρυφό, επειδή ελέγχουν αν είναι εγκατεστημένο το Shizuku.</string>
     <string name="stealth_warning_compatibility_2">Ως λύση, εμφανίστε το Tsuyu για λίγο. Έτσι εγκαθίσταται μια εφαρμογή κράτησης θέσης με το αρχικό όνομα πακέτου. Κρύψτε ξανά το Tsuyu όταν τελειώσετε.</string>
     <string name="stealth_warning_compatibility_3">Πατήστε αυτή την κάρτα για να αντιγράψετε ένα απόσπασμα κώδικα για τον προγραμματιστή της εφαρμογής. Με αυτό, ο έλεγχος «Το Shizuku είναι εγκατεστημένο» λειτουργεί και όταν το Tsuyu είναι κρυφό.</string>

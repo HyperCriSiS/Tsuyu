@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Conseyu: si\'l direutoriu d\'aniciu (~) de la to aplicación de terminal ta dientro la so carpeta privada de ficheros, pon ellí los ficheros p\'executar %1$s ensin ruta.\n\nSi non, crea un alias pa %2$s nel ficheru de configuración %3$s de la to aplicación de terminal.</string>
     <string name="terminal_tutorial_3">Abri un shell con esti comandu:</string>
     <string name="rish_description"><![CDATA[Con %1$s pues executar comandos de shell en cualquier aplicación de terminal.<p>Toca p\'aprender a usalu.]]></string>
+    <string name="frozen_title">Aplicaciones conxelaes</string>
+    <string name="frozen_description">Alcuentra les aplicaciones qu\'una ferramienta suspendió, desactivó o anubrió, anque la ferramienta yá nun tea, y recupérales.</string>
+    <string name="frozen_message">Hai ferramientes que conxelaron estes aplicaciones colos permisos d\'adb o root. Dalgunes puen tar desactivaes adrede. Escueyi les que quies recuperar.</string>
+    <string name="frozen_empty">Nun hai nenguna aplicación suspendida, desactivada o anubrida por una ferramienta.</string>
+    <string name="frozen_not_read">Tsuyu nun pudo lleer la llista d\'aplicaciones. Volvi tentalo.</string>
+    <string name="frozen_suspended">Suspendida</string>
+    <string name="frozen_disabled">Desactivada</string>
+    <string name="frozen_hidden">Anubrida</string>
+    <string name="frozen_restore">Recuperar</string>
+    <string name="frozen_restored">Aplicaciones recuperaes: %1$d</string>
+    <string name="frozen_still">Siguen conxelaes: %1$s</string>
     <string name="stealth_warning_compatibility">Dalgunes aplicaciones que usen Shizuku pue que nun funcionen mentanto Tsuyu tea anubríu, porque comprueben si Shizuku ta instaláu.</string>
     <string name="stealth_warning_compatibility_2">Como solución, desanubri Tsuyu un tiempu. Esto instala una aplicación de reserva col nome de paquete orixinal. Vuelvi anubrir Tsuyu cuando termines.</string>
     <string name="stealth_warning_compatibility_3">Toca esta tarxeta pa copiar un fragmentu de códigu pal desendolcador de l\'aplicación. Con ello, la so comprobación de \"Shizuku instaláu\" tamién funciona mentanto Tsuyu tea anubríu.</string>

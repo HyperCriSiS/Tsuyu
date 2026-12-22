@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tip: Pokud je domovský adresář (~) aplikace terminálu uvnitř její soukromé složky, umístěte soubory tam a spouštějte %1$s bez cesty.\n\nJinak vytvořte alias pro %2$s v konfiguračním souboru %3$s aplikace terminálu.</string>
     <string name="terminal_tutorial_3">Otevřete shell tímto příkazem:</string>
     <string name="rish_description"><![CDATA[Pomocí %1$s můžete spouštět příkazy shellu v libovolné aplikaci terminálu.<p>Klepnutím zjistíte, jak ho používat.]]></string>
+    <string name="frozen_title">Zmrazené aplikace</string>
+    <string name="frozen_description">Najděte aplikace, které nějaký nástroj pozastavil, vypnul nebo skryl, i když už nástroj není nainstalovaný, a obnovte je.</string>
+    <string name="frozen_message">Nástroje tyto aplikace zmrazily s právy adb nebo root. Některé mohou být vypnuté záměrně. Vyberte, které chcete obnovit.</string>
+    <string name="frozen_empty">Žádný nástroj nepozastavil, nevypnul ani neskryl žádnou aplikaci.</string>
+    <string name="frozen_not_read">Tsuyu se nepodařilo načíst seznam aplikací. Zkuste to znovu.</string>
+    <string name="frozen_suspended">Pozastavená</string>
+    <string name="frozen_disabled">Vypnutá</string>
+    <string name="frozen_hidden">Skrytá</string>
+    <string name="frozen_restore">Obnovit</string>
+    <string name="frozen_restored">Obnovené aplikace: %1$d</string>
+    <string name="frozen_still">Stále zmrazené: %1$s</string>
     <string name="stealth_warning_compatibility">Některé aplikace využívající Shizuku nemusí fungovat, dokud je Tsuyu skrytý, protože kontrolují, zda je Shizuku nainstalován.</string>
     <string name="stealth_warning_compatibility_2">Jako řešení na chvíli Tsuyu zobrazte. Nainstaluje se zástupná aplikace s původním názvem balíčku. Až skončíte, Tsuyu opět skryjte.</string>
     <string name="stealth_warning_compatibility_3">Klepnutím na tuto kartu zkopírujete úryvek kódu pro vývojáře aplikace. Díky němu bude jeho kontrola „Shizuku je nainstalován“ fungovat i při skrytém Tsuyu.</string>

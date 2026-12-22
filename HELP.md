@@ -135,6 +135,15 @@ After you confirm once in Tsuyu's own lists, further grants there do not ask aga
 
 The terminal app asks for access the first time, like any other app. What it left running in the background ends when it loses its access.
 
+## Frozen apps
+
+Tools can suspend, disable or hide apps with the rights of adb or root. If you remove such a tool, its apps stay frozen. **Frozen apps** in the **Tools** tab lists them with who froze them, and brings back the ones you choose.
+
+- It leaves out what Android, its settings or another preinstalled app turned off.
+- Hidden apps and apps that a tool with root suspended or disabled come back only while Tsuyu runs with root.
+- Android does not say who hid an app. A work policy can do it too, so **Select all** leaves hidden apps out.
+- A tool that still runs may freeze the app again.
+
 ## Backup and restore
 
 Settings under **Backup** saves Tsuyu's settings and the permanent access of apps as a file:

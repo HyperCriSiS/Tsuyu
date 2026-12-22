@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tipp: Ha a terminálalkalmazás saját könyvtára (~) a privát fájlmappán belül van, tegye oda a fájlokat, és a(z) %1$s elérési út nélkül futtatható.\n\nEllenkező esetben hozzon létre aliast a(z) %2$s parancshoz a terminálalkalmazás %3$s konfigurációs fájljában.</string>
     <string name="terminal_tutorial_3">Nyisson egy shellt ezzel a paranccsal:</string>
     <string name="rish_description"><![CDATA[A(z) %1$s segítségével bármely terminálalkalmazásban futtathat shell-parancsokat.<p>Koppintson a használat megismeréséhez.]]></string>
+    <string name="frozen_title">Lefagyasztott alkalmazások</string>
+    <string name="frozen_description">Keresse meg azokat az alkalmazásokat, amelyeket egy eszköz felfüggesztett, kikapcsolt vagy elrejtett, akkor is, ha az eszköz már nincs meg, és állítsa vissza őket.</string>
+    <string name="frozen_message">Eszközök fagyasztották le ezeket az alkalmazásokat az adb vagy a root jogaival. Egyesek szándékosan lehetnek kikapcsolva. Válassza ki, melyeket állítja vissza.</string>
+    <string name="frozen_empty">Egyetlen alkalmazást sem függesztett fel, kapcsolt ki vagy rejtett el eszköz.</string>
+    <string name="frozen_not_read">A Tsuyu nem tudta beolvasni az alkalmazások listáját. Próbálja újra.</string>
+    <string name="frozen_suspended">Felfüggesztve</string>
+    <string name="frozen_disabled">Kikapcsolva</string>
+    <string name="frozen_hidden">Elrejtve</string>
+    <string name="frozen_restore">Visszaállítás</string>
+    <string name="frozen_restored">Visszaállított alkalmazások: %1$d</string>
+    <string name="frozen_still">Még mindig lefagyasztva: %1$s</string>
     <string name="stealth_warning_compatibility">Egyes Shizuku-t használó alkalmazások nem működnek, amíg a Tsuyu el van rejtve, mert ellenőrzik, hogy a Shizuku telepítve van-e.</string>
     <string name="stealth_warning_compatibility_2">Megoldásként tegye egy időre újra láthatóvá a Tsuyu-t. Ekkor egy helyőrző alkalmazás települ az eredeti csomagnévvel. Ha végzett, rejtse el újra a Tsuyu-t.</string>
     <string name="stealth_warning_compatibility_3">Koppintson erre a kártyára, hogy kódrészletet másoljon az alkalmazás fejlesztőjének. Ezzel a „Shizuku telepítve” ellenőrzés akkor is működik, ha a Tsuyu el van rejtve.</string>

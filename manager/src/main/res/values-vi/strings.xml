@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Mẹo: Nếu thư mục chính (~) của ứng dụng Terminal nằm trong thư mục tệp riêng của nó, hãy đặt các tệp vào đó để chạy %1$s mà không cần đường dẫn.\n\nNếu không, hãy tạo một alias cho %2$s trong tệp cấu hình %3$s của ứng dụng Terminal.</string>
     <string name="terminal_tutorial_3">Mở một Shell bằng lệnh này:</string>
     <string name="rish_description"><![CDATA[Với %1$s, bạn có thể chạy lệnh Shell trong bất kỳ ứng dụng Terminal nào.<p>Nhấn để xem cách sử dụng.]]></string>
+    <string name="frozen_title">Ứng dụng bị đóng băng</string>
+    <string name="frozen_description">Tìm những ứng dụng mà một công cụ đã tạm ngưng, vô hiệu hóa hoặc ẩn, kể cả khi công cụ đó không còn nữa, và khôi phục chúng.</string>
+    <string name="frozen_message">Các công cụ đã đóng băng những ứng dụng này bằng quyền adb hoặc root. Một số có thể được tắt có chủ ý. Hãy chọn ứng dụng cần khôi phục.</string>
+    <string name="frozen_empty">Không có ứng dụng nào bị công cụ tạm ngưng, vô hiệu hóa hoặc ẩn.</string>
+    <string name="frozen_not_read">Tsuyu không đọc được danh sách ứng dụng. Hãy thử lại.</string>
+    <string name="frozen_suspended">Đã tạm ngưng</string>
+    <string name="frozen_disabled">Đã vô hiệu hóa</string>
+    <string name="frozen_hidden">Đã ẩn</string>
+    <string name="frozen_restore">Khôi phục</string>
+    <string name="frozen_restored">Số ứng dụng đã khôi phục: %1$d</string>
+    <string name="frozen_still">Vẫn bị đóng băng: %1$s</string>
     <string name="stealth_warning_compatibility">Một số ứng dụng dùng Shizuku có thể không hoạt động khi Tsuyu bị ẩn, vì chúng kiểm tra xem Shizuku đã được cài đặt hay chưa.</string>
     <string name="stealth_warning_compatibility_2">Để khắc phục, hãy tạm thời hiện lại Tsuyu. Thao tác này cài một ứng dụng giữ chỗ có tên gói gốc. Khi xong, hãy ẩn Tsuyu lần nữa.</string>
     <string name="stealth_warning_compatibility_3">Nhấn vào thẻ này để sao chép một đoạn mã dành cho nhà phát triển ứng dụng. Nhờ đó, bước kiểm tra “đã cài Shizuku” của họ cũng hoạt động khi Tsuyu bị ẩn.</string>

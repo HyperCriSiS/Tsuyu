@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">เคล็ดลับ: หากไดเรกทอรีหลัก (~) ของแอปเทอร์มินัลอยู่ในโฟลเดอร์ไฟล์ส่วนตัว ให้วางไฟล์ไว้ที่นั่นเพื่อเรียกใช้ %1$s โดยไม่ต้องระบุพาธ\n\nหรือสร้าง alias สำหรับ %2$s ในไฟล์กำหนดค่า %3$s ของแอปเทอร์มินัล</string>
     <string name="terminal_tutorial_3">เปิด shell ด้วยคำสั่งนี้:</string>
     <string name="rish_description"><![CDATA[ด้วย %1$s คุณเรียกใช้คำสั่ง shell ในแอปเทอร์มินัลใดก็ได้<p>แตะเพื่อดูวิธีใช้]]></string>
+    <string name="frozen_title">แอปที่ถูกแช่แข็ง</string>
+    <string name="frozen_description">ค้นหาแอปที่เครื่องมือระงับ ปิดใช้ หรือซ่อนไว้ แม้ว่าเครื่องมือนั้นจะไม่อยู่แล้ว และนำกลับมา</string>
+    <string name="frozen_message">เครื่องมือได้แช่แข็งแอปเหล่านี้ด้วยสิทธิ์ของ adb หรือ root บางแอปอาจตั้งใจปิดไว้ เลือกแอปที่ต้องการนำกลับมา</string>
+    <string name="frozen_empty">ไม่มีแอปที่ถูกเครื่องมือระงับ ปิดใช้ หรือซ่อนไว้</string>
+    <string name="frozen_not_read">Tsuyu อ่านรายการแอปไม่ได้ ลองอีกครั้ง</string>
+    <string name="frozen_suspended">ถูกระงับ</string>
+    <string name="frozen_disabled">ปิดใช้อยู่</string>
+    <string name="frozen_hidden">ถูกซ่อน</string>
+    <string name="frozen_restore">นำกลับมา</string>
+    <string name="frozen_restored">แอปที่นำกลับมาแล้ว: %1$d</string>
+    <string name="frozen_still">ยังถูกแช่แข็งอยู่: %1$s</string>
     <string name="stealth_warning_compatibility">แอปบางตัวที่ใช้ Shizuku อาจใช้งานไม่ได้ขณะที่ซ่อน Tsuyu เพราะแอปเหล่านั้นตรวจสอบว่าติดตั้ง Shizuku หรือไม่</string>
     <string name="stealth_warning_compatibility_2">วิธีแก้ชั่วคราวคือยกเลิกการซ่อน Tsuyu สักพัก ซึ่งจะติดตั้งแอปตัวแทนที่ใช้ชื่อแพ็กเกจเดิม เมื่อเสร็จแล้วให้ซ่อน Tsuyu อีกครั้ง</string>
     <string name="stealth_warning_compatibility_3">แตะการ์ดนี้เพื่อคัดลอกตัวอย่างโค้ดสำหรับนักพัฒนาแอป เมื่อใช้โค้ดนี้ การตรวจสอบ “ติดตั้ง Shizuku แล้ว” ของแอปจะทำงานได้แม้ซ่อน Tsuyu อยู่</string>

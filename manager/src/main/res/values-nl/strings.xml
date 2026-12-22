@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tip: als de thuismap (~) van je terminal-app in de privémap staat, zet je de bestanden daar om %1$s zonder pad uit te voeren.\n\nMaak anders een alias voor %2$s in het configuratiebestand %3$s van je terminal-app.</string>
     <string name="terminal_tutorial_3">Open een shell met deze opdracht:</string>
     <string name="rish_description"><![CDATA[Met %1$s kun je shell-opdrachten uitvoeren in elke terminal-app.<p>Tik voor uitleg over het gebruik.]]></string>
+    <string name="frozen_title">Bevroren apps</string>
+    <string name="frozen_description">Vind apps die een tool heeft opgeschort, uitgeschakeld of verborgen, ook als die tool er niet meer is, en haal ze terug.</string>
+    <string name="frozen_message">Tools hebben deze apps bevroren met de rechten van adb of root. Sommige staan misschien bewust uit. Kies welke je wilt terughalen.</string>
+    <string name="frozen_empty">Geen enkele app is door een tool opgeschort, uitgeschakeld of verborgen.</string>
+    <string name="frozen_not_read">Tsuyu kon de lijst met apps niet lezen. Probeer het opnieuw.</string>
+    <string name="frozen_suspended">Opgeschort</string>
+    <string name="frozen_disabled">Uitgeschakeld</string>
+    <string name="frozen_hidden">Verborgen</string>
+    <string name="frozen_restore">Terughalen</string>
+    <string name="frozen_restored">Teruggehaalde apps: %1$d</string>
+    <string name="frozen_still">Nog steeds bevroren: %1$s</string>
     <string name="stealth_warning_compatibility">Sommige apps die Shizuku gebruiken, werken mogelijk niet zolang Tsuyu verborgen is, omdat ze controleren of Shizuku is geïnstalleerd.</string>
     <string name="stealth_warning_compatibility_2">Maak Tsuyu als tijdelijke oplossing een tijdje weer zichtbaar. Dan wordt een tijdelijke app met de oorspronkelijke pakketnaam geïnstalleerd. Verberg Tsuyu daarna weer.</string>
     <string name="stealth_warning_compatibility_3">Tik op deze kaart om een codefragment voor de ontwikkelaar van de app te kopiëren. Daarmee werkt de controle \"Shizuku geïnstalleerd\" ook als Tsuyu verborgen is.</string>

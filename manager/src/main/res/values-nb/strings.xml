@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tips: Hvis hjemmemappen (~) til terminalappen ligger inne i den private filmappen, legger du filene der for å kjøre %1$s uten sti.\n\nEllers oppretter du et alias for %2$s i konfigurasjonsfilen %3$s til terminalappen.</string>
     <string name="terminal_tutorial_3">Åpne en shell med denne kommandoen:</string>
     <string name="rish_description"><![CDATA[Med %1$s kan du kjøre shell-kommandoer i hvilken som helst terminalapp.<p>Trykk for å lære hvordan.]]></string>
+    <string name="frozen_title">Frosne apper</string>
+    <string name="frozen_description">Finn apper som et verktøy har suspendert, deaktivert eller skjult, selv om verktøyet er borte, og hent dem tilbake.</string>
+    <string name="frozen_message">Verktøy har frosset disse appene med rettighetene til adb eller root. Noen kan være slått av med vilje. Velg hvilke du vil hente tilbake.</string>
+    <string name="frozen_empty">Ingen apper er suspendert, deaktivert eller skjult av et verktøy.</string>
+    <string name="frozen_not_read">Tsuyu kunne ikke lese listen over apper. Prøv igjen.</string>
+    <string name="frozen_suspended">Suspendert</string>
+    <string name="frozen_disabled">Deaktivert</string>
+    <string name="frozen_hidden">Skjult</string>
+    <string name="frozen_restore">Hent tilbake</string>
+    <string name="frozen_restored">Apper hentet tilbake: %1$d</string>
+    <string name="frozen_still">Fortsatt frosset: %1$s</string>
     <string name="stealth_warning_compatibility">Noen apper som bruker Shizuku, fungerer kanskje ikke mens Tsuyu er skjult, fordi de sjekker om Shizuku er installert.</string>
     <string name="stealth_warning_compatibility_2">Som løsning kan du vise Tsuyu igjen en stund. Da installeres en plassholderapp med det opprinnelige pakkenavnet. Skjul Tsuyu igjen når du er ferdig.</string>
     <string name="stealth_warning_compatibility_3">Trykk på dette kortet for å kopiere en kodebit til utvikleren av appen. Med den fungerer sjekken «Shizuku er installert» også mens Tsuyu er skjult.</string>

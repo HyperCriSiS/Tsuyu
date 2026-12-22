@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">팁: 터미널 앱의 홈 디렉터리(~)가 비공개 파일 폴더 안에 있다면 거기에 파일을 두면 경로 없이 %1$s을(를) 실행할 수 있어요.\n\n그렇지 않으면 터미널 앱의 설정 파일 %3$s에 %2$s의 별칭을 만드세요.</string>
     <string name="terminal_tutorial_3">다음 명령어로 셸을 여세요:</string>
     <string name="rish_description"><![CDATA[%1$s을(를) 사용하면 어떤 터미널 앱에서든 셸 명령어를 실행할 수 있어요.<p>눌러서 사용법을 알아보세요.]]></string>
+    <string name="frozen_title">동결된 앱</string>
+    <string name="frozen_description">도구가 일시중지, 사용 중지 또는 숨김 처리한 앱을 찾아 되돌립니다. 그 도구가 이미 없어도 됩니다.</string>
+    <string name="frozen_message">도구가 adb 또는 root 권한으로 동결한 앱입니다. 일부는 일부러 꺼 둔 것일 수 있습니다. 되돌릴 앱을 선택하세요.</string>
+    <string name="frozen_empty">도구가 일시중지, 사용 중지 또는 숨김 처리한 앱이 없습니다.</string>
+    <string name="frozen_not_read">Tsuyu가 앱 목록을 읽지 못했습니다. 다시 시도하세요.</string>
+    <string name="frozen_suspended">일시중지됨</string>
+    <string name="frozen_disabled">사용 중지됨</string>
+    <string name="frozen_hidden">숨겨짐</string>
+    <string name="frozen_restore">되돌리기</string>
+    <string name="frozen_restored">되돌린 앱: %1$d</string>
+    <string name="frozen_still">아직 동결됨: %1$s</string>
     <string name="stealth_warning_compatibility">Shizuku가 설치되어 있는지 확인하는 일부 앱은 Tsuyu가 숨겨진 동안 제대로 작동하지 않을 수 있어요.</string>
     <string name="stealth_warning_compatibility_2">해결 방법으로 잠시 Tsuyu를 다시 표시하세요. 원래 패키지 이름의 자리표시자 앱이 설치돼요. 끝나면 Tsuyu를 다시 숨기세요.</string>
     <string name="stealth_warning_compatibility_3">이 카드를 누르면 앱 개발자용 코드 스니펫이 복사돼요. 이 코드를 쓰면 Tsuyu가 숨겨져 있어도 \"Shizuku 설치됨\" 확인이 작동해요.</string>

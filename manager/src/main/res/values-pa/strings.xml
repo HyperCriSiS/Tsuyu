@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">ਸੁਝਾਅ: ਜੇ ਤੁਹਾਡੀ ਟਰਮੀਨਲ ਐਪ ਦੀ ਹੋਮ ਡਾਇਰੈਕਟਰੀ (~) ਉਸਦੇ ਨਿੱਜੀ ਫਾਈਲ ਫੋਲਡਰ ਦੇ ਅੰਦਰ ਹੈ, ਤਾਂ ਫਾਈਲਾਂ ਉੱਥੇ ਰੱਖੋ ਤਾਂ ਜੋ %1$s ਬਿਨਾਂ ਪਾਥ ਦੇ ਚੱਲ ਸਕੇ।\n\nਨਹੀਂ ਤਾਂ, ਆਪਣੀ ਟਰਮੀਨਲ ਐਪ ਦੀ %3$s ਸੰਰਚਨਾ ਫਾਈਲ ਵਿੱਚ %2$s ਲਈ ਇੱਕ alias ਬਣਾਓ।</string>
     <string name="terminal_tutorial_3">ਇਸ ਕਮਾਂਡ ਨਾਲ shell ਖੋਲ੍ਹੋ:</string>
     <string name="rish_description"><![CDATA[%1$s ਨਾਲ ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਟਰਮੀਨਲ ਐਪ ਵਿੱਚ shell ਕਮਾਂਡਾਂ ਚਲਾ ਸਕਦੇ ਹੋ।<p>ਇਸਨੂੰ ਵਰਤਣ ਦਾ ਤਰੀਕਾ ਜਾਣਨ ਲਈ ਟੈਪ ਕਰੋ।]]></string>
+    <string name="frozen_title">ਫ੍ਰੀਜ਼ ਕੀਤੀਆਂ ਐਪਾਂ</string>
+    <string name="frozen_description">ਉਹ ਐਪਾਂ ਲੱਭੋ ਜਿਨ੍ਹਾਂ ਨੂੰ ਕਿਸੇ ਟੂਲ ਨੇ ਮੁਅੱਤਲ, ਅਯੋਗ ਜਾਂ ਲੁਕਾਇਆ ਹੈ, ਭਾਵੇਂ ਟੂਲ ਹੁਣ ਮੌਜੂਦ ਨਾ ਹੋਵੇ, ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਵਾਪਸ ਲਿਆਓ।</string>
+    <string name="frozen_message">ਟੂਲਾਂ ਨੇ ਇਨ੍ਹਾਂ ਐਪਾਂ ਨੂੰ adb ਜਾਂ root ਦੇ ਅਧਿਕਾਰਾਂ ਨਾਲ ਫ੍ਰੀਜ਼ ਕੀਤਾ ਹੈ। ਕੁਝ ਸ਼ਾਇਦ ਜਾਣ-ਬੁੱਝ ਕੇ ਬੰਦ ਹੋਣ। ਚੁਣੋ ਕਿ ਕਿਹੜੀਆਂ ਵਾਪਸ ਲਿਆਉਣੀਆਂ ਹਨ।</string>
+    <string name="frozen_empty">ਕਿਸੇ ਟੂਲ ਨੇ ਕੋਈ ਐਪ ਮੁਅੱਤਲ, ਅਯੋਗ ਜਾਂ ਲੁਕਾਈ ਨਹੀਂ ਹੈ।</string>
+    <string name="frozen_not_read">Tsuyu ਐਪਾਂ ਦੀ ਸੂਚੀ ਨਹੀਂ ਪੜ੍ਹ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="frozen_suspended">ਮੁਅੱਤਲ</string>
+    <string name="frozen_disabled">ਅਯੋਗ ਕੀਤੀ</string>
+    <string name="frozen_hidden">ਲੁਕਾਈ ਹੋਈ</string>
+    <string name="frozen_restore">ਵਾਪਸ ਲਿਆਓ</string>
+    <string name="frozen_restored">ਵਾਪਸ ਲਿਆਂਦੀਆਂ ਐਪਾਂ: %1$d</string>
+    <string name="frozen_still">ਅਜੇ ਵੀ ਫ੍ਰੀਜ਼ ਹਨ: %1$s</string>
     <string name="stealth_warning_compatibility">Tsuyu ਲੁਕਿਆ ਹੋਣ ਦੌਰਾਨ Shizuku ਵਰਤਣ ਵਾਲੀਆਂ ਕੁਝ ਐਪਾਂ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕਦੀਆਂ, ਕਿਉਂਕਿ ਉਹ ਜਾਂਚਦੀਆਂ ਹਨ ਕਿ Shizuku ਇੰਸਟਾਲ ਹੈ ਜਾਂ ਨਹੀਂ।</string>
     <string name="stealth_warning_compatibility_2">ਹੱਲ ਵਜੋਂ, Tsuyu ਨੂੰ ਕੁਝ ਸਮੇਂ ਲਈ ਦੁਬਾਰਾ ਦਿਖਾਓ। ਇਸ ਨਾਲ ਅਸਲ ਪੈਕੇਜ ਨਾਮ ਵਾਲੀ ਇੱਕ ਥਾਂ-ਧਾਰਕ ਐਪ ਇੰਸਟਾਲ ਹੁੰਦੀ ਹੈ। ਕੰਮ ਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ Tsuyu ਨੂੰ ਦੁਬਾਰਾ ਲੁਕਾ ਦਿਓ।</string>
     <string name="stealth_warning_compatibility_3">ਐਪ ਦੇ ਡਿਵੈਲਪਰ ਲਈ ਕੋਡ ਸਨਿੱਪਟ ਕਾਪੀ ਕਰਨ ਲਈ ਇਸ ਕਾਰਡ ਉੱਤੇ ਟੈਪ ਕਰੋ। ਇਸ ਨਾਲ Tsuyu ਲੁਕਿਆ ਹੋਣ ਦੌਰਾਨ ਵੀ ਉਨ੍ਹਾਂ ਦੀ “Shizuku ਇੰਸਟਾਲ ਹੈ” ਜਾਂਚ ਕੰਮ ਕਰਦੀ ਹੈ।</string>

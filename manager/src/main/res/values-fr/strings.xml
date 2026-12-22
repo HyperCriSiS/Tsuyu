@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Astuce : si le répertoire personnel (~) de votre application de terminal se trouve dans son dossier de fichiers privé, placez-y les fichiers pour exécuter %1$s sans chemin.\n\nSinon, créez un alias pour %2$s dans le fichier de configuration %3$s de votre application de terminal.</string>
     <string name="terminal_tutorial_3">Ouvrez un shell avec cette commande :</string>
     <string name="rish_description"><![CDATA[Avec %1$s, vous pouvez exécuter des commandes shell dans n\'importe quelle application de terminal.<p>Appuyez pour savoir comment l\'utiliser.]]></string>
+    <string name="frozen_title">Applications gelées</string>
+    <string name="frozen_description">Trouvez les applications qu\'un outil a suspendues, désactivées ou masquées, même si l\'outil n\'est plus là, et rétablissez-les.</string>
+    <string name="frozen_message">Des outils ont gelé ces applications avec les droits d\'adb ou de root. Certaines sont peut-être désactivées volontairement. Choisissez celles à rétablir.</string>
+    <string name="frozen_empty">Aucune application n\'a été suspendue, désactivée ou masquée par un outil.</string>
+    <string name="frozen_not_read">Tsuyu n\'a pas pu lire la liste des applications. Réessayez.</string>
+    <string name="frozen_suspended">Suspendue</string>
+    <string name="frozen_disabled">Désactivée</string>
+    <string name="frozen_hidden">Masquée</string>
+    <string name="frozen_restore">Rétablir</string>
+    <string name="frozen_restored">Applications rétablies : %1$d</string>
+    <string name="frozen_still">Toujours gelées : %1$s</string>
     <string name="stealth_warning_compatibility">Certaines applications qui utilisent Shizuku peuvent ne pas fonctionner tant que Tsuyu est masqué, car elles vérifient si Shizuku est installé.</string>
     <string name="stealth_warning_compatibility_2">Pour contourner le problème, réaffichez Tsuyu pendant un moment. Une application de remplacement portant le nom de paquet d\'origine est alors installée. Masquez de nouveau Tsuyu ensuite.</string>
     <string name="stealth_warning_compatibility_3">Appuyez sur cette carte pour copier un extrait de code destiné au développeur de l\'application. Avec lui, sa vérification « Shizuku installé » fonctionne aussi quand Tsuyu est masqué.</string>

@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Tipp: Liegt das Home-Verzeichnis (~) der Terminal-App im privaten Ordner, lässt sich %1$s dort ohne Pfad ausführen.\n\nAlternativ einen Alias für %2$s in der Konfigurationsdatei %3$s der Terminal-App anlegen.</string>
     <string name="terminal_tutorial_3">Eine Shell mit diesem Befehl öffnen:</string>
     <string name="rish_description"><![CDATA[Mit %1$s lassen sich Shell-Befehle in jeder Terminal-App ausführen.<p>Tippen, um mehr zu erfahren.]]></string>
+    <string name="frozen_title">Eingefrorene Apps</string>
+    <string name="frozen_description">Finde Apps, die ein Tool pausiert, deaktiviert oder versteckt hat, auch wenn das Tool nicht mehr da ist, und hole sie zurück.</string>
+    <string name="frozen_message">Tools haben diese Apps mit den Rechten von adb oder Root eingefroren. Manche sind vielleicht absichtlich aus. Wähle aus, welche du zurückholen willst.</string>
+    <string name="frozen_empty">Keine App wurde von einem Tool pausiert, deaktiviert oder versteckt.</string>
+    <string name="frozen_not_read">Tsuyu konnte die Liste der Apps nicht lesen. Versuche es noch einmal.</string>
+    <string name="frozen_suspended">Pausiert</string>
+    <string name="frozen_disabled">Deaktiviert</string>
+    <string name="frozen_hidden">Versteckt</string>
+    <string name="frozen_restore">Zurückholen</string>
+    <string name="frozen_restored">Zurückgeholte Apps: %1$d</string>
+    <string name="frozen_still">Noch eingefroren: %1$s</string>
     <string name="stealth_warning_compatibility">Manche Apps mit Shizuku funktionieren nicht, solange Tsuyu verborgen ist, weil sie prüfen, ob Shizuku installiert ist.</string>
     <string name="stealth_warning_compatibility_2">Als Ausweg Tsuyu vorübergehend wieder sichtbar machen. Dabei wird ein Platzhalter mit dem ursprünglichen Paketnamen installiert. Danach lässt sich Tsuyu wieder verbergen.</string>
     <string name="stealth_warning_compatibility_3">Auf diese Karte tippen, um einen Codeausschnitt zu kopieren. Den an die Entwickler der App schicken, damit ihre Prüfung „Shizuku installiert“ auch bei verborgenem Tsuyu funktioniert.</string>

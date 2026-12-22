@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Consejo: Si el directorio de inicio (~) de tu app de terminal está dentro de su carpeta privada de archivos, coloca allí los archivos para ejecutar %1$s sin ruta.\n\nSi no, crea un alias para %2$s en el archivo de configuración %3$s de tu app de terminal.</string>
     <string name="terminal_tutorial_3">Abre un shell con este comando:</string>
     <string name="rish_description"><![CDATA[Con %1$s puedes ejecutar comandos de shell en cualquier app de terminal.<p>Toca para saber cómo usarlo.]]></string>
+    <string name="frozen_title">Aplicaciones congeladas</string>
+    <string name="frozen_description">Encuentra las aplicaciones que una herramienta suspendió, desactivó u ocultó, aunque la herramienta ya no esté, y recupéralas.</string>
+    <string name="frozen_message">Algunas herramientas congelaron estas aplicaciones con los permisos de adb o root. Puede que algunas estén desactivadas a propósito. Elige cuáles quieres recuperar.</string>
+    <string name="frozen_empty">Ninguna herramienta ha suspendido, desactivado ni ocultado ninguna aplicación.</string>
+    <string name="frozen_not_read">Tsuyu no pudo leer la lista de aplicaciones. Inténtalo de nuevo.</string>
+    <string name="frozen_suspended">Suspendida</string>
+    <string name="frozen_disabled">Desactivada</string>
+    <string name="frozen_hidden">Oculta</string>
+    <string name="frozen_restore">Recuperar</string>
+    <string name="frozen_restored">Aplicaciones recuperadas: %1$d</string>
+    <string name="frozen_still">Siguen congeladas: %1$s</string>
     <string name="stealth_warning_compatibility">Algunas apps que usan Shizuku pueden no funcionar mientras Tsuyu esté oculto, porque comprueban si Shizuku está instalado.</string>
     <string name="stealth_warning_compatibility_2">Como solución, muestra Tsuyu durante un rato. Así se instala una app provisional con el nombre de paquete original. Vuelve a ocultar Tsuyu cuando termines.</string>
     <string name="stealth_warning_compatibility_3">Toca esta tarjeta para copiar un fragmento de código para el desarrollador de la app. Con él, su comprobación de \"Shizuku instalado\" también funciona con Tsuyu oculto.</string>

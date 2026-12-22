@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">Совет: если домашний каталог (~) приложения-терминала находится в его личной папке, поместите файлы туда, чтобы запускать %1$s без указания пути.\n\nИначе создайте псевдоним для %2$s в файле конфигурации %3$s приложения-терминала.</string>
     <string name="terminal_tutorial_3">Откройте shell этой командой:</string>
     <string name="rish_description"><![CDATA[С %1$s можно выполнять команды shell в любом приложении-терминале.<p>Нажмите, чтобы узнать, как это использовать.]]></string>
+    <string name="frozen_title">Замороженные приложения</string>
+    <string name="frozen_description">Найдите приложения, которые какой-либо инструмент приостановил, отключил или скрыл, даже если самого инструмента уже нет, и верните их.</string>
+    <string name="frozen_message">Инструменты заморозили эти приложения с правами adb или root. Некоторые могли отключить намеренно. Выберите, какие вернуть.</string>
+    <string name="frozen_empty">Нет приложений, приостановленных, отключённых или скрытых инструментами.</string>
+    <string name="frozen_not_read">Tsuyu не удалось прочитать список приложений. Повторите попытку.</string>
+    <string name="frozen_suspended">Приостановлено</string>
+    <string name="frozen_disabled">Отключено</string>
+    <string name="frozen_hidden">Скрыто</string>
+    <string name="frozen_restore">Вернуть</string>
+    <string name="frozen_restored">Возвращено приложений: %1$d</string>
+    <string name="frozen_still">Всё ещё заморожены: %1$s</string>
     <string name="stealth_warning_compatibility">Некоторые приложения, которые используют Shizuku, могут не работать, пока Tsuyu скрыт: они проверяют, установлен ли Shizuku.</string>
     <string name="stealth_warning_compatibility_2">В качестве обходного пути ненадолго покажите Tsuyu. При этом установится приложение-заглушка с исходным именем пакета. Когда закончите, скройте Tsuyu снова.</string>
     <string name="stealth_warning_compatibility_3">Нажмите на эту карточку, чтобы скопировать фрагмент кода для разработчика приложения. С ним проверка «Shizuku установлен» работает и при скрытом Tsuyu.</string>

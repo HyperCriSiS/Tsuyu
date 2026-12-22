@@ -96,6 +96,17 @@
     <string name="terminal_tutorial_2_description">טיפ: אם ספריית הבית (~) של אפליקציית ה-Terminal נמצאת בתוך תיקיית הקבצים הפרטית שלה, אפשר לשים שם את הקבצים כדי להריץ את %1$s בלי נתיב.\n\nאחרת, יוצרים כינוי (alias) ל-%2$s בקובץ התצורה %3$s של אפליקציית ה-Terminal.</string>
     <string name="terminal_tutorial_3">פותחים Shell באמצעות הפקודה הזו:</string>
     <string name="rish_description"><![CDATA[באמצעות %1$s אפשר להריץ פקודות Shell בכל אפליקציית Terminal.<p>הקשה להסבר על השימוש.]]></string>
+    <string name="frozen_title">אפליקציות מוקפאות</string>
+    <string name="frozen_description">מצאו אפליקציות שכלי כלשהו השהה, כיבה או הסתיר, גם אם הכלי כבר לא קיים, והחזירו אותן.</string>
+    <string name="frozen_message">כלים הקפיאו את האפליקציות האלה עם הרשאות adb או root. ייתכן שחלקן כבויות בכוונה. בחרו אילו להחזיר.</string>
+    <string name="frozen_empty">אין אפליקציה שהושהתה, כובתה או הוסתרה על ידי כלי.</string>
+    <string name="frozen_not_read">Tsuyu לא הצליח לקרוא את רשימת האפליקציות. נסו שוב.</string>
+    <string name="frozen_suspended">מושהית</string>
+    <string name="frozen_disabled">כבויה</string>
+    <string name="frozen_hidden">מוסתרת</string>
+    <string name="frozen_restore">החזרה</string>
+    <string name="frozen_restored">אפליקציות שהוחזרו: %1$d</string>
+    <string name="frozen_still">עדיין מוקפאות: %1$s</string>
     <string name="stealth_warning_compatibility">אפליקציות מסוימות שמשתמשות ב-Shizuku עלולות לא לפעול כש-Tsuyu מוסתר, כי הן בודקות אם Shizuku מותקן.</string>
     <string name="stealth_warning_compatibility_2">כפתרון עוקף, אפשר להציג את Tsuyu לזמן מה. פעולה זו מתקינה אפליקציית מציין מיקום עם שם החבילה המקורי. בסיום יש להסתיר שוב את Tsuyu.</string>
     <string name="stealth_warning_compatibility_3">הקשה על הכרטיס הזה מעתיקה קטע קוד עבור מפתח האפליקציה. בעזרתו הבדיקה \"Shizuku מותקן\" שלו פועלת גם כש-Tsuyu מוסתר.</string>

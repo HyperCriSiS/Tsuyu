@@ -131,7 +131,7 @@ private fun readServices(): List<String> =
     parseServiceList(ServerShell.run("service", "list")!!).let { if (it.isEmpty()) it else (it + HANDED_OUT).distinct().sorted() }
 
 // Lazy, so that the unit tests can load this file without Android.
-private val main by lazy { Handler(Looper.getMainLooper()) }
+internal val main by lazy { Handler(Looper.getMainLooper()) }
 
 /**
  * Lets the user take parts of its access from an app, below where the app came from as in its request. Shows
@@ -146,7 +146,7 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, packageName: Str
     }.start()
 }
 
-private fun isShowing(context: Context) =
+internal fun isShowing(context: Context) =
     runCatching { context.asActivity<Activity>() }.getOrNull()?.let { !it.isFinishing && !it.isDestroyed } == true
 
 /** The scope checkboxes and the services picker in their scrolling [view], as the dialog of an app and the template editor show them. */
