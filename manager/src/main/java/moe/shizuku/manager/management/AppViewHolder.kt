@@ -79,7 +79,7 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
             if (uid != 0) {
                 val dialog = AppAlertDialogBuilder(context)
                         .setTitle(R.string.app_management_dialog_adb_is_limited_title)
-                        .setMessage((context.getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()) +
+                        .setMessage((context.getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB_PERMISSION) +
                             "<p>" + TextUtils.htmlEncode(context.getString(R.string.adb_limited_allow_anyway_note)))
                             .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
                         .setPositiveButton(android.R.string.ok, null)

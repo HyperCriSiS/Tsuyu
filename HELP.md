@@ -2,6 +2,20 @@
 
 The app explains setup and starting on its own screens. This page covers the main settings and the cases the app links to when something goes wrong.
 
+## Set up
+
+Tsuyu needs the rights of adb or root. It gets them in one of three ways:
+
+- **Wireless debugging**, Android 11 or newer, no computer needed. Do this while connected to Wi-Fi:
+  1. Open **Settings > About phone** and tap **Build number** seven times. This unlocks Developer options.
+  2. Tap **Pair** in Tsuyu. It opens Developer options. Turn on **USB debugging** and **Wireless debugging**.
+  3. Tap the text **Wireless debugging**, then **Pair device with pairing code**. Enter the code in the notification from Tsuyu.
+  4. Go back to Tsuyu and tap **Start**. Pairing is needed only once.
+- **A computer**, any Android version. Turn on **USB debugging**, connect the device and allow the computer on its screen. Then run the command that Tsuyu shows under **Start from a computer**. It needs `adb` from the [Android platform tools](https://developer.android.com/tools/releases/platform-tools). Without root, repeat this after each reboot.
+- **Root**. Tap **Start** and allow root access.
+
+If a step fails, see [Troubleshooting](#troubleshooting).
+
 ## Start on boot
 
 Tsuyu can start itself after a reboot. With root, turning on **Start on boot** is enough. Without root, this needs:
@@ -29,9 +43,20 @@ Tsuyu stops when the system ends its service. Common causes:
 
 - **Developer options or USB debugging turned off.** Both must stay on while Tsuyu runs.
 - **Battery optimization.** Set the battery usage of Tsuyu to *Unrestricted*.
-- **Restricted adb permissions.** Some manufacturers limit what adb may do. The app shows a hint when it detects this. Usually an option in Developer options lifts the limit; its name differs between manufacturers.
+- **Restricted adb permissions.** Some manufacturers limit what adb may do. The app shows a hint when it detects this. See [Limited adb permissions](#limited-adb-permissions).
 
 Turn on **Watchdog** in Settings so Tsuyu restarts itself after a crash. **Check that Tsuyu responds** also restarts Tsuyu when it stops responding. It checks every few minutes while the screen is on. With **Also check while the screen is off**, the device wakes briefly for each check. Each crash and restart is listed in the **Log** tab.
+
+## Limited adb permissions
+
+Some manufacturers take rights away from adb. Tsuyu then starts, but apps cannot get access or some of their functions fail. An option in Developer options usually lifts the limit. Restart Tsuyu after changing it.
+
+| Device | Option |
+|---|---|
+| Xiaomi, Redmi, POCO | Turn on **USB debugging (Security settings)** |
+| OPPO, OnePlus, realme | Turn on **Disable permission monitoring** |
+
+Other manufacturers may use other names. On some OnePlus and OPPO devices with Android 17 the option is gone. An app that Tsuyu cannot give the permission to can still be allowed with **Allow anyway**. With root, none of this applies.
 
 ## Start options
 
@@ -95,6 +120,15 @@ With **Block new requests** on, apps without access are denied without being ask
 With **Confirm access with screen lock** on, Tsuyu asks for biometrics or the screen lock before an app gets access. This covers the request dialog, the switches in Tsuyu's app lists, **Allow all**, **Resume** and restoring a backup. Taking access away never asks.
 
 After you confirm once in Tsuyu's own lists, further grants there do not ask again for 30 seconds, so you can allow several apps in a row. A request that an app raises always asks.
+
+## Terminal apps
+
+`rish` runs shell commands in a terminal app with the rights of Tsuyu. **Tools** in Tsuyu exports its two files and shows how to set it up. Afterwards:
+
+- `rish` opens a shell.
+- `rish -c 'ls /data/local/tmp'` runs a single command.
+
+The terminal app asks for access the first time, like any other app. What it left running in the background ends when it loses its access.
 
 ## Backup and restore
 

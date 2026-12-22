@@ -124,7 +124,7 @@ class ShellTutorialActivity : AppBarActivity() {
             command3.text = "sh /path/to/$SH_NAME"
 
             button1.setOnClickListener { openDocumentsTree.launch(null) }
-            button2.setOnClickListener { v: View -> CustomTabsHelper.launchUrlOrCopy(v.context, Helps.RISH.get()) }
+            button2.setOnClickListener { v: View -> CustomTabsHelper.launchUrlOrCopy(v.context, Helps.RISH) }
         }
     }
 }
