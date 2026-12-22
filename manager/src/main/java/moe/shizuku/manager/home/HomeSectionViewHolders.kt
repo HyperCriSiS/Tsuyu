@@ -213,7 +213,7 @@ class OtherWaysViewHolder(binding: HomeSectionBinding, root: View, private val s
         }
         if (EnvironmentUtils.isTlsSupported()) {
             addRow(Mark.NONE, context.getString(R.string.home_other_guide), icon = R.drawable.ic_help_outline_24dp,
-                button = R.string.button_open) { CustomTabsHelper.launchUrlOrCopy(it.context, Helps.ADB_ANDROID11.get()) }
+                button = R.string.button_open) { CustomTabsHelper.launchUrlOrCopy(it.context, Helps.SETUP) }
         }
     }
 }

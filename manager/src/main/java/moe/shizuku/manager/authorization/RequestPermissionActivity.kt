@@ -184,7 +184,7 @@ class RequestPermissionActivity : AppActivity() {
         val dialog = AppAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_logo)
                 .setTitle("${getString(R.string.service_name)}: ${getString(R.string.app_management_dialog_adb_is_limited_title)}")
-                .setMessage((getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB.get()) +
+                .setMessage((getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB_PERMISSION) +
                     "<p>" + TextUtils.htmlEncode(getString(R.string.adb_limited_allow_anyway_note)))
                     .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
                 .setPositiveButton(android.R.string.ok, null)
