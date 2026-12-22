@@ -2,10 +2,12 @@ package moe.shizuku.manager.utils
 
 import android.content.Context
 import android.os.Parcel
+import android.os.SystemClock
 import kotlinx.coroutines.runBlocking
 import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
+import moe.shizuku.manager.starter.Starter
 import rikka.shizuku.Shizuku
 import rikka.shizuku.server.ServerConstants
 
@@ -14,6 +16,7 @@ object UpdateRestart {
 
     private const val KEY = "update_restart_version"
     private const val KEY_RETRIED = "update_restart_retried"
+    private const val SUCCESSOR_WAIT_MS = 20_000L
 
     /**
      * [serverVersion] is the app version the server was built with, null for a server too old to tell.
@@ -60,20 +63,21 @@ object UpdateRestart {
         val launchMode = ShizukuSettings.getLastLaunchMode()
         val tcpMode = launchMode == ShizukuSettings.LaunchMethod.ADB && ShizukuSettings.getTcpMode()
         val hasLiveTcpPort by lazy { tcpMode && runBlocking { findListeningAdbTcpPort() } != null }
-        if (!ShizukuReceiverStarter.canStartInBackground(context) &&
-            (!ShizukuReceiverStarter.canStartInBackground(context, allowConfiguredTcp = tcpMode) || !hasLiveTcpPort)) return
+        val canStart by lazy {
+            ShizukuReceiverStarter.canStartInBackground(context) ||
+                (ShizukuReceiverStarter.canStartInBackground(context, allowConfiguredTcp = tcpMode) && hasLiveTcpPort)
+        }
 
         val state = ShizukuStateMachine.get()
         val serverVersion = when (state) {
             ShizukuStateMachine.State.RUNNING -> try {
-                if (!sameKind(Shizuku.getUid(), launchMode == ShizukuSettings.LaunchMethod.ROOT)) return
                 serverVersion()
             } catch (e: Exception) {
                 return
             }
             ShizukuStateMachine.State.STOPPED, ShizukuStateMachine.State.CRASHED -> {
                 val boot = ShizukuStateMachine.currentBoot()
-                if (!mayRecoverMissingServer(afterPackageReplaced, boot, ShizukuSettings.getServerExpectedBoot(), tcpMode) ||
+                if (!canStart || !mayRecoverMissingServer(afterPackageReplaced, boot, ShizukuSettings.getServerExpectedBoot(), tcpMode) ||
                     !hasLiveTcpPort) return
                 // A manual stop or start may have happened while probing.
                 if (ShizukuStateMachine.get() != state || ShizukuSettings.getServerExpectedBoot() != boot) return
@@ -84,9 +88,35 @@ object UpdateRestart {
         if (!shouldRestart(BuildConfig.VERSION_CODE, serverVersion, restartedFor)) return
 
         prefs.edit().putInt(KEY, BuildConfig.VERSION_CODE).apply()
+        if (state == ShizukuStateMachine.State.RUNNING) {
+            val sameKind = runCatching { sameKind(Shizuku.getUid(), launchMode == ShizukuSettings.LaunchMethod.ROOT) }.getOrDefault(false)
+            StartReason.onStart(StartReason.Reason.UPDATE)
+            if (replaceThroughServer() || !sameKind || !canStart) return
+            // Stopped by the user meanwhile.
+            if (ShizukuSettings.getServerExpectedBoot() != ShizukuStateMachine.currentBoot()) return
+        }
         // The starter kills the old server itself. Both start paths switch to STARTING first,
         // so its death is not taken for a crash.
         ShizukuReceiverStarter.start(context, true, reason = StartReason.Reason.UPDATE)
+    }
+
+    /**
+     * The running server starts its successor, which ends it. Unlike a start over adb this needs no network,
+     * no open port and no permission. False when no new server came.
+     */
+    private fun replaceThroughServer(): Boolean {
+        val old = Shizuku.getBinder() ?: return false
+        val start = ShizukuStateMachine.startBegins()
+        try {
+            // Without output: the server that would pass it on dies in the middle.
+            ServerShell.run("sh", "-c", "exec ${Starter.internalCommand} >/dev/null 2>&1")
+            if (old.pingBinder()) return false
+            val end = SystemClock.elapsedRealtime() + SUCCESSOR_WAIT_MS
+            while (ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING && SystemClock.elapsedRealtime() < end) Thread.sleep(250)
+            return ShizukuStateMachine.isRunning()
+        } finally {
+            ShizukuStateMachine.startEnded(start)
+        }
     }
 
     /** A start failed for good. If it was the restart for this app version, the next binder may try once more. */
