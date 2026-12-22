@@ -52,7 +52,7 @@ A grant:
 | `package` | string | Package name of the app. |
 | `user` | integer | Android user the app is installed for, `0` for the owner. |
 | `scopes` | integer | Bit set of the `SCOPE_` values of `TsuyuConstants`. All known bits set means the app is not limited. |
-| `services` | array of strings | Interface names of the system services the app may call, at most 32. Empty means all. |
+| `services` | array of strings | Interface names of the system services the app may call, at most 512 (32 before Tsuyu 14.4). Empty means all. |
 | `signers` | array of strings | SHA-256 digests of the certificates the app was signed with, 64 lowercase hex digits each. |
 
 ## What is left out
@@ -70,7 +70,7 @@ folder private.
 A file is treated as untrusted input:
 
 - Unknown keys are ignored. A setting with an unknown key or a value of the wrong type is skipped.
-- A grant is dropped if a value is missing or out of range: more than 32 services, scope bits that
+- A grant is dropped if a value is missing or out of range: more than 512 services, scope bits that
   are not known, a digest that is not 64 lowercase hex digits.
 - A grant is restored only if the package is installed for that user and every certificate it is
   signed with now is listed in `signers`. Everything else is shown as skipped.

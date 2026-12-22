@@ -52,7 +52,7 @@ object Backup {
     private const val KEY_FOLDER = "folder"
     private const val KEY_LAST_FILE = "last_file"
     private const val KEY_OFFERED = "backup_restore_offered"
-    private const val MAX_SIZE = 1 shl 20
+    private const val MAX_SIZE = 1 shl 22
     private const val MAX_GRANTS = 1000
     private const val MAX_SIGNERS = 32
     private const val MAX_TEXT = 200

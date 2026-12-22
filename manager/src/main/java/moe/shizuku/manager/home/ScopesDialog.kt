@@ -131,8 +131,16 @@ private fun readOthers(context: Context, uid: Int): List<ScopedApp> {
 internal fun parseServiceList(output: String): List<String> =
     output.lines().mapNotNull { SERVICE_LINE.find(it.trim())?.groupValues?.get(1) }.distinct().sorted()
 
+/** What apps get from a service instead of by name, so `service list` does not know it. The server checks it all the same. */
+private val HANDED_OUT = listOf(
+    "android.content.IContentProvider",
+    "android.content.pm.IPackageInstaller",
+    "android.content.pm.IPackageInstallerSession",
+)
+
 // Runs `service list` in the server, which may list and find every system service.
-private fun readServices(): List<String> = parseServiceList(ServerShell.run("service", "list")!!)
+private fun readServices(): List<String> =
+    parseServiceList(ServerShell.run("service", "list")!!).let { if (it.isEmpty()) it else (it + HANDED_OUT).distinct().sorted() }
 
 // Lazy, so that the unit tests can load this file without Android.
 private val main by lazy { Handler(Looper.getMainLooper()) }

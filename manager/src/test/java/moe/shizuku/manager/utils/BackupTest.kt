@@ -122,7 +122,7 @@ class BackupTest {
         assertNull(Backup.decode("{\"format\":1"))
         assertNull(Backup.decode(file(format = "2")))
         assertNull(Backup.decode(file(format = "\"1\"")))
-        assertNull(Backup.decode(file() + " ".repeat(1 shl 20)))
+        assertNull(Backup.decode(file() + " ".repeat(1 shl 22)))
         // Missing or wrong parts leave an empty backup, unknown keys are ignored.
         assertEquals(Backup.Data("", 0, emptyMap(), emptyList()), Backup.decode("""{"format":1,"grants":{},"settings":[],"more":true}"""))
     }

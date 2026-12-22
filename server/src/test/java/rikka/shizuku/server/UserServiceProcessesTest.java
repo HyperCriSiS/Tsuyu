@@ -69,11 +69,11 @@ public class UserServiceProcessesTest {
 
     @Test
     public void marksWithTheUidOfTheCallerOnly() {
-        assertArrayEquals(new String[]{"A=1", "TSUYU_CLIENT_UID=10123"},
+        assertArrayEquals(new String[]{"TSUYU_CLIENT_UID=10123", "A=1"},
                 ClientEnv.mark(new String[]{"TSUYU_CLIENT_UID=10999", "A=1", "TSUYU_CLIENT_UID="}, 10123));
         // Without an environment of its own, the process gets that of the server, as before.
         List<String> inherited = Arrays.asList(ClientEnv.mark(null, 10123));
         assertEquals(System.getenv().size() + 1, inherited.size());
-        assertEquals("TSUYU_CLIENT_UID=10123", inherited.get(inherited.size() - 1));
+        assertEquals("TSUYU_CLIENT_UID=10123", inherited.get(0));
     }
 }
