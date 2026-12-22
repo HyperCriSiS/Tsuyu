@@ -69,7 +69,9 @@ Tap an allowed app in the list on the home screen, or long-press any app, to see
 - **System services**: call Android's system services directly.
 - **Shell commands**: run commands with adb or root rights.
 - **User service**: run the app's own code in a process with adb or root rights.
-- **Freeze, suspend and stop apps**: change the state of other apps.
+- **Freeze, hide, suspend and stop apps or their parts**: change the state of other apps.
+- **Install and uninstall apps**: install, update and remove other apps.
+- **Clear app data and cache**: delete what other apps stored.
 - **Change app operations**: change what Android's app operations allow other apps to do.
 - **Grant and revoke permissions**: change the permissions of other apps.
 - **Change settings**: change Android's system settings.
