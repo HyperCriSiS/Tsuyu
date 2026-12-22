@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">מחפש ניפוי באגים אלחוטי</string>
     <string name="dialog_adb_discovery_message">יש להפעיל את \"ניפוי באגים אלחוטי\" ב\"אפשרויות מפתחים\". הוא מתכבה מעצמו כשהרשת משתנה.\n\nהערה: אין לכבות את \"אפשרויות מפתחים\" או את \"ניפוי באגים ב-USB\", אחרת Tsuyu ייעצר.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">אם החיפוש לא מסתיים, יש לכבות את \"ניפוי באגים אלחוטי\" ולהפעיל אותו שוב.</string>
+    <string name="search_hint_vpn">‏VPN פועל. הוא עלול למנוע מ-Tsuyu למצוא את ניפוי הבאגים האלחוטי. כבו אותו ונסו שוב.</string>
+    <string name="search_hint_pairing">עדיין לא נמצא דבר. השאירו פתוח את החלון עם קוד ההתאמה. אם זה לא עוזר, כבו והפעילו מחדש את \"ניפוי באגים אלחוטי\".</string>
     <string name="dialog_adb_port">יציאה (Port)</string>
     <string name="dialog_adb_invalid_port">היציאה (Port) חייבת להיות מספר בין 1 ל-65535.</string>
     <string name="adb_pairing">התאמה</string>

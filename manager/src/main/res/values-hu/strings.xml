@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Vezeték nélküli hibakeresés keresése</string>
     <string name="dialog_adb_discovery_message">Kapcsolja be a „Vezeték nélküli hibakeresés” funkciót a „Fejlesztői beállítások” között. A hálózat váltásakor magától kikapcsol.\n\nMegjegyzés: Ne kapcsolja ki a „Fejlesztői beállítások” és az „USB-hibakeresés” funkciót, különben a Tsuyu leáll.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ha a keresés nem fejeződik be, kapcsolja ki, majd be újra a „Vezeték nélküli hibakeresés” funkciót.</string>
+    <string name="search_hint_vpn">Egy VPN be van kapcsolva. Megakadályozhatja, hogy a Tsuyu megtalálja a vezeték nélküli hibakeresést. Kapcsolja ki, és próbálja újra.</string>
+    <string name="search_hint_pairing">Még nincs találat. Hagyja nyitva a párosítási kódot mutató ablakot. Ha ez nem segít, kapcsolja ki, majd be a \"Vezeték nélküli hibakeresés\" funkciót.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">A portnak 1 és 65535 közötti számnak kell lennie.</string>
     <string name="adb_pairing">Párosítás</string>

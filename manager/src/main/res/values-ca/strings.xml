@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">S\'està cercant la depuració sense fil</string>
     <string name="dialog_adb_discovery_message">Activa la «Depuració sense fil» a les «Opcions per a desenvolupadors». Es desactiva sola quan canvia la xarxa.\n\nNota: no desactivis les «Opcions per a desenvolupadors» ni la «Depuració per USB», o Tsuyu s\'aturarà.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si la cerca no acaba, desactiva i torna a activar la «Depuració sense fil».</string>
+    <string name="search_hint_vpn">Hi ha una VPN activada. Pot impedir que Tsuyu trobi la depuració sense fil. Desactiveu-la i torneu-ho a provar.</string>
+    <string name="search_hint_pairing">Encara no s\'ha trobat res. Deixeu oberta la finestra amb el codi de vinculació. Si això no ajuda, desactiveu i torneu a activar la \"Depuració sense fil\".</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">El port ha de ser un número entre 1 i 65535.</string>
     <string name="adb_pairing">Vinculació</string>

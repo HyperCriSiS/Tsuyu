@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Mencari Proses debug nirkabel</string>
     <string name="dialog_adb_discovery_message">Aktifkan \"Proses debug nirkabel\" di \"Opsi developer\". Fitur ini nonaktif sendiri saat jaringan berubah.\n\nCatatan: Jangan nonaktifkan \"Opsi developer\" atau \"Proses debug USB\", atau Tsuyu akan berhenti.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jika pencarian tidak selesai, nonaktifkan lalu aktifkan lagi \"Proses debug nirkabel\".</string>
+    <string name="search_hint_vpn">VPN sedang aktif. VPN dapat menghalangi Tsuyu menemukan Debugging nirkabel. Matikan, lalu coba lagi.</string>
+    <string name="search_hint_pairing">Belum ada yang ditemukan. Biarkan jendela berisi kode penyambungan tetap terbuka. Jika tidak membantu, matikan lalu aktifkan lagi \"Debugging nirkabel\".</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port harus berupa angka dari 1 sampai 65535.</string>
     <string name="adb_pairing">Penyambungan</string>

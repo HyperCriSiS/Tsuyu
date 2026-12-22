@@ -30,6 +30,8 @@
     <string name="dialog_adb_discovery">Searching for Wireless debugging</string>
     <string name="dialog_adb_discovery_message">Please turn on \"Wireless debugging\" in \"Developer options\". It turns itself off when the network changes.\n\nNote: Do not turn off \"Developer options\" or \"USB debugging\", or Tsuyu will stop.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">If the search does not finish, turn \"Wireless debugging\" off and on again.</string>
+    <string name="search_hint_vpn">A VPN is on. It can keep Tsuyu from finding Wireless debugging. Turn it off and try again.</string>
+    <string name="search_hint_pairing">Nothing found yet. Keep the window with the pairing code open. If that does not help, turn \"Wireless debugging\" off and on again.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">The port must be a number from 1 to 65535.</string>
     <string name="adb_pairing">Pairing</string>

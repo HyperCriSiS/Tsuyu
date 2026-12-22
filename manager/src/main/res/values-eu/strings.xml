@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Hari gabeko arazketa bilatzen</string>
     <string name="dialog_adb_discovery_message">Aktibatu \"Hari gabeko arazketa\" \"Garatzaileentzako aukerak\" atalean. Sarea aldatzean, bere kasa desaktibatzen da.\n\nOharra: ez desaktibatu \"Garatzaileentzako aukerak\" edo \"USB bidezko arazketa\", bestela Tsuyu geldituko da.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Bilaketa amaitzen ez bada, desaktibatu \"Hari gabeko arazketa\" eta aktibatu berriro.</string>
+    <string name="search_hint_vpn">VPN bat aktibatuta dago. Baliteke Tsuyu-k hari gabeko arazketa ez aurkitzea haren erruz. Desaktibatu eta saiatu berriro.</string>
+    <string name="search_hint_pairing">Oraindik ez da ezer aurkitu. Utzi irekita parekatze-kodea duen leihoa. Horrek laguntzen ez badu, desaktibatu eta aktibatu berriro \"Hari gabeko arazketa\".</string>
     <string name="dialog_adb_port">Portua</string>
     <string name="dialog_adb_invalid_port">Portua 1 eta 65535 arteko zenbakia izan behar da.</string>
     <string name="adb_pairing">Parekatzea</string>

@@ -27,6 +27,14 @@
             android:textStyle="bold"
             android:text="@string/dialog_adb_discovery_message_toggle_wireless_debugging" />
 
+        <TextView
+            android:id="@+id/hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?textAppearanceBodyMedium"
+            android:textColor="?colorError"
+            android:visibility="gone" />
+
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">در حال جست‌وجوی اشکال‌زدایی بی‌سیم</string>
     <string name="dialog_adb_discovery_message">لطفاً «اشکال‌زدایی بی‌سیم» را در «گزینه‌های برنامه‌نویس» روشن کنید. با تغییر شبکه، خودش خاموش می‌شود.\n\nنکته: «گزینه‌های برنامه‌نویس» یا «اشکال‌زدایی USB» را خاموش نکنید، وگرنه Tsuyu متوقف می‌شود.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">اگر جست‌وجو تمام نشد، «اشکال‌زدایی بی‌سیم» را خاموش و دوباره روشن کنید.</string>
+    <string name="search_hint_vpn">یک VPN روشن است. ممکن است مانع شود Tsuyu اشکال‌زدایی بی‌سیم را پیدا کند. آن را خاموش کنید و دوباره امتحان کنید.</string>
+    <string name="search_hint_pairing">هنوز چیزی پیدا نشده است. پنجرهٔ کد جفت‌سازی را باز نگه دارید. اگر کمکی نکرد، \"اشکال‌زدایی بی‌سیم\" را خاموش و دوباره روشن کنید.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">port باید عددی از 1 تا 65535 باشد.</string>
     <string name="adb_pairing">جفت‌سازی</string>

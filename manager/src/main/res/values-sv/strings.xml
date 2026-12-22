@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Söker efter trådlös felsökning</string>
     <string name="dialog_adb_discovery_message">Aktivera ”Trådlös felsökning” under ”Utvecklaralternativ”. Den stängs av av sig själv när nätverket byts.\n\nObs! Stäng inte av ”Utvecklaralternativ” eller ”USB-felsökning”, då stoppas Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Om sökningen inte slutförs: stäng av trådlös felsökning och aktivera den igen.</string>
+    <string name="search_hint_vpn">En VPN är på. Den kan hindra Tsuyu från att hitta trådlös felsökning. Stäng av den och försök igen.</string>
+    <string name="search_hint_pairing">Inget hittat än. Håll fönstret med parkopplingskoden öppet. Om det inte hjälper stänger du av ”Trådlös felsökning” och slår på det igen.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Porten måste vara ett tal mellan 1 och 65535.</string>
     <string name="adb_pairing">Parkoppling</string>

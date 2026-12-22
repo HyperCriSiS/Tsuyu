@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">جارٍ البحث عن التصحيح اللاسلكي</string>
     <string name="dialog_adb_discovery_message">يُرجى تفعيل \"التصحيح اللاسلكي\" في \"خيارات المطور\". يتوقف تلقائيًا عند تغيّر الشبكة.\n\nملاحظة: لا توقف \"خيارات المطور\" أو \"تصحيح أخطاء USB\"، وإلا سيتوقف Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">إذا لم ينتهِ البحث، أوقف \"التصحيح اللاسلكي\" ثم فعّله مرة أخرى.</string>
+    <string name="search_hint_vpn">هناك VPN قيد التشغيل. قد يمنع Tsuyu من العثور على التصحيح اللاسلكي. أوقفه وحاول مجددًا.</string>
+    <string name="search_hint_pairing">لم يُعثر على شيء بعد. أبقِ النافذة التي تعرض رمز الإقران مفتوحة. إذا لم ينفع ذلك، فأوقف \"تصحيح الأخطاء اللاسلكي\" ثم شغّله من جديد.</string>
     <string name="dialog_adb_port">المنفذ</string>
     <string name="dialog_adb_invalid_port">يجب أن يكون المنفذ رقمًا من 1 إلى 65535.</string>
     <string name="adb_pairing">الإقران</string>

@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">მიმდინარეობს უსადენო გამართვის ძიება</string>
     <string name="dialog_adb_discovery_message">ჩართეთ „უსადენო გამართვა“ „დეველოპერის პარამეტრებში“. ქსელის შეცვლისას ის თავისით გამოირთვება.\n\nშენიშვნა: არ გამორთოთ „დეველოპერის პარამეტრები“ ან „USB გამართვა“, თორემ Tsuyu გაჩერდება.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">თუ ძიება არ სრულდება, გამორთეთ და ისევ ჩართეთ „უსადენო გამართვა“.</string>
+    <string name="search_hint_vpn">VPN ჩართულია. მან შეიძლება ხელი შეუშალოს Tsuyu-ს უსადენო გამართვის პოვნაში. გამორთეთ და ხელახლა სცადეთ.</string>
+    <string name="search_hint_pairing">ჯერ ვერაფერი მოიძებნა. დაწყვილების კოდის ფანჯარა ღია დატოვეთ. თუ ეს არ დაგეხმარათ, გამორთეთ და ისევ ჩართეთ „უსადენო გამართვა“.</string>
     <string name="dialog_adb_port">პორტი</string>
     <string name="dialog_adb_invalid_port">პორტი უნდა იყოს რიცხვი 1-დან 65535-მდე.</string>
     <string name="adb_pairing">დაწყვილება</string>

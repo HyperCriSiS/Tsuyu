@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Hledání bezdrátového ladění</string>
     <string name="dialog_adb_discovery_message">Zapněte „Bezdrátové ladění“ v části „Možnosti pro vývojáře“. Při změně sítě se samo vypne.\n\nPoznámka: Nevypínejte „Možnosti pro vývojáře“ ani „Ladění přes USB“, jinak se Tsuyu zastaví.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Pokud hledání neskončí, vypněte „Bezdrátové ladění“ a znovu je zapněte.</string>
+    <string name="search_hint_vpn">Je zapnutá VPN. Může Tsuyu bránit v nalezení bezdrátového ladění. Vypněte ji a zkuste to znovu.</string>
+    <string name="search_hint_pairing">Zatím nic nenalezeno. Nechte okno s párovacím kódem otevřené. Pokud to nepomůže, vypněte a znovu zapněte \"Bezdrátové ladění\".</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port musí být číslo od 1 do 65535.</string>
     <string name="adb_pairing">Párování</string>

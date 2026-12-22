@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Søkjer etter trådlaus feilsøking</string>
     <string name="dialog_adb_discovery_message">Slå på «Trådlaus feilsøking» i «Utviklaralternativ». Han blir slått av automatisk når nettverket endrar seg.\n\nMerk: Ikkje slå av «Utviklaralternativ» eller «USB-feilsøking», elles stoppar Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Viss søket ikkje blir ferdig, slår du «Trådlaus feilsøking» av og på igjen.</string>
+    <string name="search_hint_vpn">Ein VPN er på. Han kan hindre Tsuyu i å finne trådlaus feilsøking. Slå han av og prøv igjen.</string>
+    <string name="search_hint_pairing">Ingenting funne enno. Hald vindauget med paringskoden ope. Viss det ikkje hjelper, slår du «Trådlaus feilsøking» av og på igjen.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Porten må vere eit tal frå 1 til 65535.</string>
     <string name="adb_pairing">Paring</string>
