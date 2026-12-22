@@ -1,5 +1,7 @@
 package moe.shizuku.manager.utils
 
+import moe.shizuku.manager.ShizukuSettings.Keys
+
 /** The checks on the diagnostics screen, decided from plain values so that they can be tested. */
 object Diagnostics {
 
@@ -87,7 +89,32 @@ object Diagnostics {
         else -> null
     }
 
-    /** Plain text without addresses, serials or accounts: [rows] are the check titles as shown. */
-    fun report(header: List<String>, rows: List<Pair<Status, String>>): String =
-        (header + rows.map { (status, title) -> "[${status.name}] $title" }).joinToString("\n")
+    /** The settings that decide how Tsuyu starts and keeps running. Those with names of networks or apps are not among them. */
+    private val REPORTED_SETTINGS = listOf(
+        Keys.KEY_START_ON_BOOT, Keys.KEY_BOOT_MODE, Keys.KEY_REMIND_AFTER_BOOT, Keys.KEY_WATCHDOG, Keys.KEY_START_ON_APP,
+        Keys.KEY_LIVENESS_PROBE, Keys.KEY_LIVENESS_SCREEN_OFF, Keys.KEY_LIVENESS_INTERVAL, Keys.KEY_LIVENESS_INTERVAL_CUSTOM,
+        Keys.KEY_IDLE_STOP, Keys.KEY_RESTART_AFTER_UPDATE,
+        Keys.KEY_TCP_MODE, Keys.KEY_TCP_PORT, Keys.KEY_AUTO_DISABLE_USB_DEBUGGING, Keys.KEY_KEEP_WIRELESS_DEBUGGING, Keys.KEY_TRUSTED_WIFI_ONLY,
+        Keys.KEY_LEGACY_PAIRING,
+    )
+    private const val REPORTED_ENTRIES = 40
+
+    // IPv4 except for the device itself, then IPv6 and MAC addresses.
+    private val ADDRESS = Regex("\\b(?!127\\.0\\.0\\.1\\b)\\d{1,3}(?:\\.\\d{1,3}){3}\\b|\\b[0-9a-fA-F]{1,4}:[0-9a-fA-F:]*:[0-9a-fA-F:]*")
+
+    /**
+     * The report for a bug report, in English whatever the language of the app. Without names of apps and
+     * networks and without addresses: of [settings] and [log] only what tells how Tsuyu runs.
+     */
+    fun report(header: List<String>, checks: List<Check>, settings: Map<String, *>, log: List<ActivityLog.Entry>, time: (Long) -> String): String {
+        val on = REPORTED_SETTINGS.mapNotNull { key -> settings[key]?.let { "$key=$it" } }
+        val entries = log.filter { it.event.category != ActivityLog.Category.APPS }.takeLast(REPORTED_ENTRIES).map {
+            // What Android says after the error code of an update can name other apps.
+            val detail = if (it.event == ActivityLog.Event.UPDATE_FAILED) it.detail.substringBefore(':') else it.detail
+            listOf(time(it.time), it.event.name, detail.replace(ADDRESS, "(address)"), if (it.start.isEmpty()) "" else "#${it.start}")
+                .filter(String::isNotEmpty).joinToString(" ")
+        }
+        return listOf(header, checks.map { "[${it.status}] ${it.id}" }, on, entries)
+            .filter { it.isNotEmpty() }.joinToString("\n\n") { it.joinToString("\n") }
+    }
 }

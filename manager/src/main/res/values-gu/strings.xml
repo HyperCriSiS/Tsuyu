@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">દર વખતે સ્ક્રીન લૉક થાય ત્યારે Android USB મોડ બદલે છે, અને તેનાથી Tsuyu બંધ થઈ શકે છે. “કોઈ ડેટા ટ્રાન્સફર નહીં” આવું થતું અટકાવે છે.</string>
     <string name="usb_default_change_message">તેને “કોઈ ડેટા ટ્રાન્સફર નહીં” પર સેટ કરીએ? તેનાથી Tsuyu બંધ થઈ શકે છે. જો તે જાતે ફરી શરૂ ન થાય, તો તેને ફરી શરૂ કરો.\n\nપછીથી USB પર ફાઇલો કૉપિ કરવા માટે, USB નોટિફિકેશનમાં ફાઇલ ટ્રાન્સફર પસંદ કરો.</string>
     <string name="usb_default_change">બદલો</string>
-    <string name="diagnostics_copy_report">રિપોર્ટ કૉપિ કરો</string>
+    <string name="diagnostics_report">રિપોર્ટ બતાવો</string>
+    <string name="diagnostics_report_note">મોકલતાં પહેલાં આ વાંચો. તેમાં ઍપ અને નેટવર્કનાં નામ અને કોઈ સરનામાં નથી.</string>
     <string name="diagnostics_report_copied">રિપોર્ટ કૉપિ થયો</string>
     <string name="diagnostics_device">આ ડિવાઇસ પર જાણીતી સમસ્યા</string>
     <string name="diagnostics_vendor_xiaomi">MIUI અને HyperOS પર \"USB ડિબગિંગ (સુરક્ષા સેટિંગ)\" પણ ચાલુ કરો અને Tsuyu માટે બૅટરી સેવર \"કોઈ પ્રતિબંધ નથી\" પર સેટ કરો.</string>

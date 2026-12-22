@@ -1,7 +1,5 @@
 package moe.shizuku.manager.settings
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -20,6 +18,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import java.text.SimpleDateFormat
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -29,11 +29,13 @@ import androidx.preference.PreferenceCategory
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.color.MaterialColors
 import androidx.preference.PreferenceFragmentCompat
+import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.app.AppBarFragmentActivity
 import moe.shizuku.manager.home.StartActions
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AdbEnvironment
 import moe.shizuku.manager.utils.Diagnostics
 import moe.shizuku.manager.utils.Diagnostics.Id
@@ -46,6 +48,7 @@ import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UsbDefault
+import rikka.core.util.ClipboardUtils
 import rikka.shizuku.Shizuku
 
 class DiagnosticsActivity : AppBarFragmentActivity() {
@@ -89,11 +92,10 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             preferenceScreen.addPreference(it)
             it.setTitle(R.string.tab_status)
         }
-        val rows = mutableListOf<Pair<Status, String>>()
         val input = read(context, adb).copy(wirelessKnown = wirelessKnown)
-        for (check in Diagnostics.evaluate(input)) {
+        val checks = Diagnostics.evaluate(input)
+        for (check in checks) {
             val title = title(context, check.id, input)
-            rows += check.status to title
             screen.addPreference(Preference(context).apply {
                 isIconSpaceReserved = true
                 icon = goldIcon(context, if (check.status == Status.OK) R.drawable.ic_check_circle_24 else R.drawable.ic_warning_24)
@@ -111,18 +113,34 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
                 setSummary(vendorHint(vendor))
             })
         }
-        val header = listOf("Tsuyu ${context.packageManager.getPackageInfo(context.packageName, 0).versionName}",
-            "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER}")
         screen.addPreference(Preference(context).apply {
             icon = goldIcon(context, R.drawable.ic_copy)
-            setTitle(R.string.diagnostics_copy_report)
-            setOnPreferenceClickListener {
-                context.getSystemService(ClipboardManager::class.java)
-                    .setPrimaryClip(ClipData.newPlainText("Tsuyu", Diagnostics.report(header, rows)))
-                Toast.makeText(context, R.string.diagnostics_report_copied, Toast.LENGTH_SHORT).show()
-                true
-            }
+            setTitle(R.string.diagnostics_report)
+            setOnPreferenceClickListener { showReport(context, input.transport, checks); true }
         })
+    }
+
+    /** Shows what the report says before it goes anywhere. */
+    private fun showReport(context: Context, transport: Transport?, checks: List<Diagnostics.Check>) {
+        val header = listOf(
+            "Tsuyu ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}), running: ${transport ?: "no"}",
+            "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}), security patch ${Build.VERSION.SECURITY_PATCH}",
+            "${Build.MANUFACTURER} ${Build.MODEL}, ${Build.DISPLAY}",
+        )
+        val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT)
+        val report = Diagnostics.report(header, checks, ShizukuSettings.getPreferences().all, ActivityLog.entries()) { time.format(it) }
+        AppAlertDialogBuilder(context)
+            .setTitle(R.string.diagnostics_title)
+            .setMessage(context.getString(R.string.diagnostics_report_note) + "\n\n" + report)
+            .setPositiveButton(R.string.home_adb_dialog_view_command_copy_button) { _, _ ->
+                if (ClipboardUtils.put(context, report)) Toast.makeText(context, R.string.diagnostics_report_copied, Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton(R.string.home_adb_dialog_view_command_button_send) { _, _ ->
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report)
+                startActivity(Intent.createChooser(send, null))
+            }
+            .show()
     }
 
     private fun read(context: Context, adb: AdbEnvironment): Diagnostics.Input {

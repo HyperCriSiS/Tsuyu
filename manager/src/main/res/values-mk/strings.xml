@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android го префрла USB при секое заклучување на екранот, а тоа може да го запре Tsuyu. „Без пренос на податоци“ го спречува тоа.</string>
     <string name="usb_default_change_message">Да се постави на „Без пренос на податоци“? Тоа може да го запре Tsuyu. Ако не се врати сам, стартувајте го повторно.\n\nЗа подоцна да копирате датотеки преку USB, изберете пренос на датотеки во известувањето за USB.</string>
     <string name="usb_default_change">Промени</string>
-    <string name="diagnostics_copy_report">Копирај извештај</string>
+    <string name="diagnostics_report">Прикажи извештај</string>
+    <string name="diagnostics_report_note">Прочитајте го пред да го испратите. Не ги содржи имињата на апликациите и мрежите, ниту какви било адреси.</string>
     <string name="diagnostics_report_copied">Извештајот е копиран</string>
     <string name="diagnostics_device">Познат проблем на овој уред</string>
     <string name="diagnostics_vendor_xiaomi">На MIUI и HyperOS вклучете го и \"USB debugging (Security settings)\" и поставете го штедачот на батерија за Tsuyu на \"Без ограничувања\".</string>

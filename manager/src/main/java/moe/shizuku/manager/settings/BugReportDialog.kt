@@ -1,6 +1,7 @@
 package moe.shizuku.manager.settings
 
 import android.app.Dialog
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import moe.shizuku.manager.app.AppAlertDialogBuilder
@@ -40,6 +41,8 @@ class BugReportDialog : DialogFragment() {
             .setPositiveButton("GitHub") { _, _ ->
                 CustomTabsHelper.launchUrlOrCopy(context, "https://github.com/HyperCriSiS/Tsuyu/issues")
             }
+            // The report from there answers most questions.
+            .setNegativeButton(R.string.diagnostics_title) { _, _ -> startActivity(Intent(context, DiagnosticsActivity::class.java)) }
             .setNeutralButton(android.R.string.cancel) { dialog, _ ->
                 dialog.cancel()
             }

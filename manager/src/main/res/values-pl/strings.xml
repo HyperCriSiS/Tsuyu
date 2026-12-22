@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android przełącza USB przy każdej blokadzie ekranu, co może zatrzymać Tsuyu. Opcja \"Brak przesyłania danych\" temu zapobiega.</string>
     <string name="usb_default_change_message">Ustawić na \"Brak przesyłania danych\"? Może to zatrzymać Tsuyu. Jeśli nie uruchomi się samo, uruchom je ponownie.\n\nAby później kopiować pliki przez USB, wybierz przesyłanie plików w powiadomieniu USB.</string>
     <string name="usb_default_change">Zmień</string>
-    <string name="diagnostics_copy_report">Kopiuj raport</string>
+    <string name="diagnostics_report">Pokaż raport</string>
+    <string name="diagnostics_report_note">Przeczytaj go przed wysłaniem. Nie zawiera nazw aplikacji i sieci ani żadnych adresów.</string>
     <string name="diagnostics_report_copied">Skopiowano raport</string>
     <string name="diagnostics_device">Znany problem na tym urządzeniu</string>
     <string name="diagnostics_vendor_xiaomi">W MIUI i HyperOS włącz też \"Debugowanie USB (Ustawienia zabezpieczeń)\" i ustaw dla Tsuyu oszczędzanie baterii na \"Bez ograniczeń\".</string>

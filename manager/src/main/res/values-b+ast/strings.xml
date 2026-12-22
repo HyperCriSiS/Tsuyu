@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android camuda\'l mou USB cada vez que se bloquia la pantalla, y eso pue parar Tsuyu. \"Ensin tresferencia de datos\" evítalo.</string>
     <string name="usb_default_change_message">¿Configurar como \"Ensin tresferencia de datos\"? Esto pue parar Tsuyu. Si nun vuelve por sí mesmu, anícialu otra vegada.\n\nPa copiar ficheros per USB más alantre, escueyi la tresferencia de ficheros na notificación d\'USB.</string>
     <string name="usb_default_change">Camudar</string>
-    <string name="diagnostics_copy_report">Copiar informe</string>
+    <string name="diagnostics_report">Amosar l\'informe</string>
+    <string name="diagnostics_report_note">Llei esto enantes d\'unvialo. Nun inclúi los nomes d\'aplicaciones y redes nin nenguna direición.</string>
     <string name="diagnostics_report_copied">Informe copiáu</string>
     <string name="diagnostics_device">Problema conocíu nesti preséu</string>
     <string name="diagnostics_vendor_xiaomi">En MIUI y HyperOS, activa tamién \"Depuración USB (Axustes de seguridá)\" y establez l\'aforrador de batería de Tsuyu en \"Ensin restricciones\".</string>

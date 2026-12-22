@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android přepina USB kóždy raz, hdyž so wobrazowka zawrje, a to móže Tsuyu zastajić. „Žane přenošowanje datow“ to zadźěwa.</string>
     <string name="usb_default_change_message">Na „Žane přenošowanje datow“ stajić? To móže Tsuyu zastajić. Jeli so sam njewróći, startujće jón znowa.\n\nZo byšće pozdźišo dataje přez USB kopěrował, wubjerće w USB-zdźělence přenošowanje datajow.</string>
     <string name="usb_default_change">Změnić</string>
-    <string name="diagnostics_copy_report">Rozprawu kopěrować</string>
+    <string name="diagnostics_report">Rozprawu pokazać</string>
+    <string name="diagnostics_report_note">Přečitaj to, prjedy hač ju pósćeleš. Mjena nałoženjow a syćow a wšě adresy njejsu w njej.</string>
     <string name="diagnostics_report_copied">Rozprawa kopěrowana</string>
     <string name="diagnostics_device">Znaty problem na tutym graće</string>
     <string name="diagnostics_vendor_xiaomi">Na MIUI a HyperOS zapinj tež \"USB-wotstronjenje zmylkow (Wěstotne nastajenja)\" a nastaj spórjenje batorije za Tsuyu na \"Žane wobmjezowanja\".</string>

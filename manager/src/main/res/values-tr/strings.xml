@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android, ekran her kilitlendiğinde USB\'yi değiştirir ve bu Tsuyu\'yu durdurabilir. \"Veri aktarımı yok\" bunu önler.</string>
     <string name="usb_default_change_message">\"Veri aktarımı yok\" olarak ayarlansın mı? Bu işlem Tsuyu\'yu durdurabilir. Kendiliğinden geri gelmezse yeniden başlatın.\n\nDaha sonra USB ile dosya kopyalamak için USB bildiriminden dosya aktarımını seçin.</string>
     <string name="usb_default_change">Değiştir</string>
-    <string name="diagnostics_copy_report">Raporu kopyala</string>
+    <string name="diagnostics_report">Raporu göster</string>
+    <string name="diagnostics_report_note">Göndermeden önce okuyun. Uygulama ve ağ adları ile hiçbir adres rapora eklenmez.</string>
     <string name="diagnostics_report_copied">Rapor kopyalandı</string>
     <string name="diagnostics_device">Bu cihazda bilinen sorun</string>
     <string name="diagnostics_vendor_xiaomi">MIUI ve HyperOS\'ta ayrıca \"USB hata ayıklama (Güvenlik ayarları)\" seçeneğini açın ve Tsuyu için pil tasarrufunu \"Kısıtlama yok\" olarak ayarlayın.</string>

@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android skakel USB oor elke keer as die skerm sluit, en dit kan Tsuyu stop. \"Geen dataoordrag\" voorkom dit.</string>
     <string name="usb_default_change_message">Stel dit op \"Geen dataoordrag\"? Dit kan Tsuyu stop. As dit nie vanself terugkom nie, begin dit weer.\n\nOm later lêers oor USB te kopieer, kies lêeroordrag in die USB-kennisgewing.</string>
     <string name="usb_default_change">Verander</string>
-    <string name="diagnostics_copy_report">Kopieer verslag</string>
+    <string name="diagnostics_report">Wys verslag</string>
+    <string name="diagnostics_report_note">Lees dit voordat jy dit stuur. Die name van programme en netwerke en alle adresse word weggelaat.</string>
     <string name="diagnostics_report_copied">Verslag gekopieer</string>
     <string name="diagnostics_device">Bekende probleem op hierdie toestel</string>
     <string name="diagnostics_vendor_xiaomi">Op MIUI en HyperOS, skakel ook \"USB-ontfouting (Sekuriteitinstellings)\" aan en stel die batterybespaarder vir Tsuyu op \"Geen beperkings\".</string>

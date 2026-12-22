@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android mengganti mode USB setiap kali layar terkunci, dan itu dapat menghentikan Tsuyu. \"Tidak ada transfer data\" mencegahnya.</string>
     <string name="usb_default_change_message">Setel ke \"Tidak ada transfer data\"? Ini dapat menghentikan Tsuyu. Jika tidak berjalan lagi dengan sendirinya, mulai lagi.\n\nUntuk menyalin file lewat USB nanti, pilih transfer file di notifikasi USB.</string>
     <string name="usb_default_change">Ubah</string>
-    <string name="diagnostics_copy_report">Salin laporan</string>
+    <string name="diagnostics_report">Tampilkan laporan</string>
+    <string name="diagnostics_report_note">Baca ini sebelum Anda mengirimnya. Nama aplikasi dan jaringan serta semua alamat tidak disertakan.</string>
     <string name="diagnostics_report_copied">Laporan disalin</string>
     <string name="diagnostics_device">Masalah umum di perangkat ini</string>
     <string name="diagnostics_vendor_xiaomi">Di MIUI dan HyperOS, aktifkan juga \"Debugging USB (Setelan keamanan)\" dan setel penghemat baterai untuk Tsuyu ke \"Tanpa batasan\".</string>

@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android chuyển đổi USB mỗi khi màn hình khóa và điều đó có thể làm Tsuyu dừng. \"Không truyền dữ liệu\" sẽ ngăn việc này.</string>
     <string name="usb_default_change_message">Đặt thành \"Không truyền dữ liệu\"? Việc này có thể làm Tsuyu dừng. Nếu Tsuyu không tự chạy lại, hãy khởi động lại.\n\nĐể sao chép tệp qua USB sau này, hãy chọn truyền tệp trong thông báo USB.</string>
     <string name="usb_default_change">Thay đổi</string>
-    <string name="diagnostics_copy_report">Sao chép báo cáo</string>
+    <string name="diagnostics_report">Hiện báo cáo</string>
+    <string name="diagnostics_report_note">Hãy đọc trước khi gửi. Báo cáo không có tên ứng dụng, tên mạng và bất kỳ địa chỉ nào.</string>
     <string name="diagnostics_report_copied">Đã sao chép báo cáo</string>
     <string name="diagnostics_device">Sự cố đã biết trên thiết bị này</string>
     <string name="diagnostics_vendor_xiaomi">Trên MIUI và HyperOS, hãy bật thêm \"Gỡ lỗi USB (Cài đặt bảo mật)\" và đặt chế độ tiết kiệm pin của Tsuyu thành \"Không hạn chế\".</string>

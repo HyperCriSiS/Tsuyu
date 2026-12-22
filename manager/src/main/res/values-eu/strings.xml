@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android-ek USB modua aldatzen du pantaila blokeatzen den bakoitzean, eta horrek Tsuyu geldi dezake. \"Datu-transferentziarik ez\" aukerak hori saihesten du.</string>
     <string name="usb_default_change_message">\"Datu-transferentziarik ez\" gisa ezarri? Horrek Tsuyu geldiaraz dezake. Bere kabuz itzultzen ez bada, abiarazi berriro.\n\nGeroago USB bidez fitxategiak kopiatzeko, aukeratu fitxategi-transferentzia USB jakinarazpenean.</string>
     <string name="usb_default_change">Aldatu</string>
-    <string name="diagnostics_copy_report">Kopiatu txostena</string>
+    <string name="diagnostics_report">Erakutsi txostena</string>
+    <string name="diagnostics_report_note">Irakurri hau bidali aurretik. Ez ditu aplikazioen eta sareen izenak ez helbiderik jasotzen.</string>
     <string name="diagnostics_report_copied">Txostena kopiatu da</string>
     <string name="diagnostics_device">Gailu honetan ezagutzen den arazoa</string>
     <string name="diagnostics_vendor_xiaomi">MIUI eta HyperOS-en, aktibatu \"USB arazketa (Segurtasun-ezarpenak)\" ere, eta ezarri Tsuyu-ren bateria-aurrezlea \"Murrizketarik ez\" aukeran.</string>

@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android byter USB kvar gong skjermen blir låst, og det kan stoppe Tsuyu. \"Inga dataoverføring\" hindrar det.</string>
     <string name="usb_default_change_message">Setje han til \"Inga dataoverføring\"? Dette kan stoppe Tsuyu. Viss han ikkje startar att av seg sjølv, må du starte han på nytt.\n\nFor å kopiere filer over USB seinare, vel filoverføring i USB-varselet.</string>
     <string name="usb_default_change">Endre</string>
-    <string name="diagnostics_copy_report">Kopier rapport</string>
+    <string name="diagnostics_report">Vis rapport</string>
+    <string name="diagnostics_report_note">Les han før du sender han. Namn på appar og nettverk og alle adresser er utelatne.</string>
     <string name="diagnostics_report_copied">Rapporten er kopiert</string>
     <string name="diagnostics_device">Kjent problem på denne eininga</string>
     <string name="diagnostics_vendor_xiaomi">På MIUI og HyperOS må du også slå på \"USB debugging (Security settings)\" og setje batterisparing for Tsuyu til \"Ingen avgrensingar\".</string>

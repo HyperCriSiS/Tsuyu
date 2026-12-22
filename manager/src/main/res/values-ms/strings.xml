@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android menukar USB setiap kali skrin dikunci, dan itu boleh menghentikan Tsuyu. \"Tiada pemindahan data\" mengelakkannya.</string>
     <string name="usb_default_change_message">Tetapkannya kepada \"Tiada pemindahan data\"? Ini boleh menghentikan Tsuyu. Jika ia tidak kembali sendiri, mulakannya semula.\n\nUntuk menyalin fail melalui USB kemudian, pilih pemindahan fail dalam pemberitahuan USB.</string>
     <string name="usb_default_change">Tukar</string>
-    <string name="diagnostics_copy_report">Salin laporan</string>
+    <string name="diagnostics_report">Tunjukkan laporan</string>
+    <string name="diagnostics_report_note">Baca laporan ini sebelum menghantarnya. Nama apl dan rangkaian serta semua alamat tidak disertakan.</string>
     <string name="diagnostics_report_copied">Laporan disalin</string>
     <string name="diagnostics_device">Isu diketahui pada peranti ini</string>
     <string name="diagnostics_vendor_xiaomi">Pada MIUI dan HyperOS, hidupkan juga \"Penyahpepijatan USB (Tetapan keselamatan)\" dan tetapkan penjimat bateri untuk Tsuyu kepada \"Tiada sekatan\".</string>

@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android هر بار که صفحه قفل می‌شود حالت USB را تغییر می‌دهد و این می‌تواند Tsuyu را متوقف کند. «بدون انتقال داده» از این کار جلوگیری می‌کند.</string>
     <string name="usb_default_change_message">روی «بدون انتقال داده» تنظیم شود؟ این کار ممکن است Tsuyu را متوقف کند. اگر خودش دوباره اجرا نشد، آن را دوباره اجرا کنید.\n\nبرای کپی کردن فایل‌ها از طریق USB در آینده، در اعلان USB انتقال فایل را انتخاب کنید.</string>
     <string name="usb_default_change">تغییر</string>
-    <string name="diagnostics_copy_report">کپی گزارش</string>
+    <string name="diagnostics_report">نمایش گزارش</string>
+    <string name="diagnostics_report_note">پیش از فرستادن، آن را بخوانید. نام برنامه‌ها و شبکه‌ها و همهٔ نشانی‌ها در آن نیامده است.</string>
     <string name="diagnostics_report_copied">گزارش کپی شد</string>
     <string name="diagnostics_device">مشکل شناخته‌شده در این دستگاه</string>
     <string name="diagnostics_vendor_xiaomi">در MIUI و HyperOS، \"اشکال‌زدایی USB (تنظیمات امنیتی)\" را هم روشن کنید و ذخیره باتری Tsuyu را روی \"بدون محدودیت\" بگذارید.</string>

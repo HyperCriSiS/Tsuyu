@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android change le mode USB à chaque verrouillage de l\'écran, ce qui peut arrêter Tsuyu. « Aucun transfert de données » l\'empêche.</string>
     <string name="usb_default_change_message">Régler sur « Aucun transfert de données » ? Cela peut arrêter Tsuyu. S\'il ne revient pas de lui-même, redémarrez-le.\n\nPour copier des fichiers par USB plus tard, choisissez le transfert de fichiers dans la notification USB.</string>
     <string name="usb_default_change">Modifier</string>
-    <string name="diagnostics_copy_report">Copier le rapport</string>
+    <string name="diagnostics_report">Afficher le rapport</string>
+    <string name="diagnostics_report_note">Lisez-le avant de l\'envoyer. Les noms d\'applications et de réseaux ainsi que toutes les adresses n\'y figurent pas.</string>
     <string name="diagnostics_report_copied">Rapport copié</string>
     <string name="diagnostics_device">Problème connu sur cet appareil</string>
     <string name="diagnostics_vendor_xiaomi">Sur MIUI et HyperOS, activez aussi \"Débogage USB (Paramètres de sécurité)\" et réglez l\'économiseur de batterie de Tsuyu sur \"Sans restrictions\".</string>

@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android e ndërron USB-në sa herë që ekrani kyçet dhe kjo mund ta ndalojë Tsuyu. \"Asnjë transferim të dhënash\" e parandalon këtë.</string>
     <string name="usb_default_change_message">Të caktohet në \"Asnjë transferim të dhënash\"? Kjo mund ta ndalojë Tsuyu. Nëse nuk rikthehet vetë, niseni përsëri.\n\nPër të kopjuar skedarë me USB më vonë, zgjidh transferimin e skedarëve te njoftimi i USB-së.</string>
     <string name="usb_default_change">Ndrysho</string>
-    <string name="diagnostics_copy_report">Kopjo raportin</string>
+    <string name="diagnostics_report">Shfaq raportin</string>
+    <string name="diagnostics_report_note">Lexoje para se ta dërgosh. Ai nuk përfshin emrat e aplikacioneve dhe rrjeteve dhe asnjë adresë.</string>
     <string name="diagnostics_report_copied">Raporti u kopjua</string>
     <string name="diagnostics_device">Problem i njohur në këtë pajisje</string>
     <string name="diagnostics_vendor_xiaomi">Në MIUI dhe HyperOS, aktivizo edhe \"Korrigjimi USB (Cilësimet e sigurisë)\" dhe vendose kursyesin e baterisë për Tsuyu në \"Pa kufizime\".</string>

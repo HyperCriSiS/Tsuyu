@@ -186,7 +186,7 @@ App developers can find the API that Tsuyu offers in [docs/developer-api.md](doc
 
 ## Troubleshooting
 
-**Settings > Diagnostics** checks what Tsuyu needs to start and keep running: Developer options, USB debugging, Wireless debugging, battery optimization, notifications, local network access, start on boot and whether the service runs. Tap a failed check to open the matching system screen. Known issues of some manufacturers are shown there too. **Copy report** copies the results with the Tsuyu and Android version, ready to paste into an issue.
+**Settings > Diagnostics** checks what Tsuyu needs to start and keep running: Developer options, USB debugging, Wireless debugging, battery optimization, notifications, local network access, start on boot and whether the service runs. Tap a failed check to open the matching system screen. Known issues of some manufacturers are shown there too. **Show report** puts the results together with the device, the versions, the main settings and the last entries of the log, to read, copy or send. It leaves out the names of apps and networks and all addresses.
 
 Before reporting a bug:
 
@@ -194,4 +194,4 @@ Before reporting a bug:
 2. Check the **Log** tab. It lists starts, stops, crashes, boot attempts and access changes with their reasons.
 3. Search the [existing issues](https://github.com/HyperCriSiS/Tsuyu/issues).
 
-If none of this helps, open an issue with the report from **Diagnostics** and the relevant entries from the **Log** tab.
+If none of this helps, open an issue with the report from **Settings > Diagnostics > Show report**.

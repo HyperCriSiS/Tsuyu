@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android превключва USB при всяко заключване на екрана и това може да спре Tsuyu. „Без прехвърляне на данни“ предотвратява това.</string>
     <string name="usb_default_change_message">Да се зададе ли на „Без прехвърляне на данни“? Това може да спре Tsuyu. Ако не се възстанови от само себе си, стартирайте го отново.\n\nЗа да копирате файлове през USB по-късно, изберете прехвърляне на файлове в известието за USB.</string>
     <string name="usb_default_change">Промяна</string>
-    <string name="diagnostics_copy_report">Копиране на отчета</string>
+    <string name="diagnostics_report">Показване на отчета</string>
+    <string name="diagnostics_report_note">Прочетете това, преди да го изпратите. Имената на приложения и мрежи и всички адреси не са включени.</string>
     <string name="diagnostics_report_copied">Отчетът е копиран</string>
     <string name="diagnostics_device">Известен проблем на това устройство</string>
     <string name="diagnostics_vendor_xiaomi">В MIUI и HyperOS включете също \"USB отстраняване на грешки (Настройки за сигурност)\" и задайте икономията на батерия за Tsuyu на \"Без ограничения\".</string>

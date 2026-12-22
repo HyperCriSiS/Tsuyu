@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android växlar USB varje gång skärmen låses, och det kan stoppa Tsuyu. \"Ingen dataöverföring\" förhindrar det.</string>
     <string name="usb_default_change_message">Ställa in på \"Ingen dataöverföring\"? Det kan stoppa Tsuyu. Om den inte startar igen av sig själv startar du den på nytt.\n\nOm du vill kopiera filer via USB senare väljer du filöverföring i USB-aviseringen.</string>
     <string name="usb_default_change">Ändra</string>
-    <string name="diagnostics_copy_report">Kopiera rapport</string>
+    <string name="diagnostics_report">Visa rapport</string>
+    <string name="diagnostics_report_note">Läs den innan du skickar den. Namn på appar och nätverk och alla adresser är utelämnade.</string>
     <string name="diagnostics_report_copied">Rapporten kopierades</string>
     <string name="diagnostics_device">Känt problem på den här enheten</string>
     <string name="diagnostics_vendor_xiaomi">På MIUI och HyperOS aktiverar du även \"USB-felsökning (Säkerhetsinställningar)\" och ställer in batterisparläget för Tsuyu på \"Inga begränsningar\".</string>

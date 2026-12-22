@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android prepne USB pri každom uzamknutí obrazovky a to môže zastaviť Tsuyu. Možnosť \"Žiadny prenos dát\" tomu zabráni.</string>
     <string name="usb_default_change_message">Nastaviť na \"Žiadny prenos dát\"? Môže to zastaviť Tsuyu. Ak sa samo znova nespustí, spustite ho znova.\n\nAk budete neskôr kopírovať súbory cez USB, v upozornení USB vyberte prenos súborov.</string>
     <string name="usb_default_change">Zmeniť</string>
-    <string name="diagnostics_copy_report">Kopírovať správu</string>
+    <string name="diagnostics_report">Zobraziť správu</string>
+    <string name="diagnostics_report_note">Pred odoslaním si ju prečítajte. Neobsahuje názvy aplikácií a sietí ani žiadne adresy.</string>
     <string name="diagnostics_report_copied">Správa skopírovaná</string>
     <string name="diagnostics_device">Známy problém na tomto zariadení</string>
     <string name="diagnostics_vendor_xiaomi">V MIUI a HyperOS zapnite aj \"Ladenie cez USB (Nastavenia zabezpečenia)\" a pre Tsuyu nastavte šetrič batérie na \"Bez obmedzení\".</string>

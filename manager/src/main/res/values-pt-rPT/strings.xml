@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">O Android alterna o USB sempre que o ecrã é bloqueado, e isso pode parar o Tsuyu. \"Sem transferência de dados\" evita isso.</string>
     <string name="usb_default_change_message">Definir como \"Sem transferência de dados\"? Isto pode parar o Tsuyu. Se não voltar sozinho, inicie-o novamente.\n\nPara copiar ficheiros por USB mais tarde, escolha transferência de ficheiros na notificação USB.</string>
     <string name="usb_default_change">Alterar</string>
-    <string name="diagnostics_copy_report">Copiar relatório</string>
+    <string name="diagnostics_report">Mostrar relatório</string>
+    <string name="diagnostics_report_note">Leia-o antes de o enviar. Não inclui os nomes das aplicações e redes nem quaisquer endereços.</string>
     <string name="diagnostics_report_copied">Relatório copiado</string>
     <string name="diagnostics_device">Problema conhecido neste dispositivo</string>
     <string name="diagnostics_vendor_xiaomi">No MIUI e no HyperOS, ative também \"Depuração USB (Definições de segurança)\" e defina a poupança de bateria do Tsuyu como \"Sem restrições\".</string>

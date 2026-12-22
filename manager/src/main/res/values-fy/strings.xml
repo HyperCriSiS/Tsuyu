@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android skeakelt USB om elke kear as it skerm beskoattele wurdt, en dat kin Tsuyu stopje. “Gjin gegevensoerdracht” foarkomt dat.</string>
     <string name="usb_default_change_message">Ynstelle op “Gjin gegevensoerdracht”? Dit kin Tsuyu stopje. As it net út himsels weromkomt, start it dan opnij.\n\nWolle jo letter bestannen fia USB kopiearje, kies dan bestânsoerdracht yn de USB-melding.</string>
     <string name="usb_default_change">Wizigje</string>
-    <string name="diagnostics_copy_report">Rapport kopiearje</string>
+    <string name="diagnostics_report">Ferslach sjen litte</string>
+    <string name="diagnostics_report_note">Lês dit foardatst it ferstjoerst. Nammen fan apps en netwurken en alle adressen steane der net yn.</string>
     <string name="diagnostics_report_copied">Rapport kopiearre</string>
     <string name="diagnostics_device">Bekend probleem op dit apparaat</string>
     <string name="diagnostics_vendor_xiaomi">Set op MIUI en HyperOS ek \"USB-debugging (Befeiligingsynstellingen)\" oan en stel de batterijbesparing foar Tsuyu yn op \"Gjin beheiningen\".</string>

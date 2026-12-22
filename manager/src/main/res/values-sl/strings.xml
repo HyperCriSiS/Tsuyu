@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android preklopi USB ob vsakem zaklepu zaslona in to lahko ustavi Tsuyu. Možnost \"Brez prenosa podatkov\" to prepreči.</string>
     <string name="usb_default_change_message">Želite nastaviti \"Brez prenosa podatkov\"? To lahko ustavi Tsuyu. Če se ne zažene znova sam, ga zaženite.\n\nČe želite pozneje kopirati datoteke prek USB, v obvestilu USB izberite prenos datotek.</string>
     <string name="usb_default_change">Spremeni</string>
-    <string name="diagnostics_copy_report">Kopiraj poročilo</string>
+    <string name="diagnostics_report">Prikaži poročilo</string>
+    <string name="diagnostics_report_note">Preberite ga, preden ga pošljete. Ne vsebuje imen aplikacij in omrežij ter nobenih naslovov.</string>
     <string name="diagnostics_report_copied">Poročilo kopirano</string>
     <string name="diagnostics_device">Znana težava na tej napravi</string>
     <string name="diagnostics_vendor_xiaomi">V sistemih MIUI in HyperOS vklopite tudi \"Odpravljanje napak prek USB (Varnostne nastavitve)\" in za Tsuyu nastavite varčevanje z baterijo na \"Brez omejitev\".</string>

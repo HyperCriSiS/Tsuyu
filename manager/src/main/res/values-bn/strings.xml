@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">স্ক্রিন লক হলেই Android প্রতিবার USB মোড বদলায়, আর এতে Tsuyu বন্ধ হয়ে যেতে পারে। \"কোনও ডেটা ট্রান্সফার নয়\" এটি আটকায়।</string>
     <string name="usb_default_change_message">এটি \"কোনও ডেটা ট্রান্সফার নয়\"-তে সেট করবেন? এতে Tsuyu বন্ধ হয়ে যেতে পারে। নিজে থেকে আবার চালু না হলে, আবার চালু করুন।\n\nপরে USB দিয়ে ফাইল কপি করতে, USB নোটিফিকেশনে ফাইল ট্রান্সফার বেছে নিন।</string>
     <string name="usb_default_change">পরিবর্তন করুন</string>
-    <string name="diagnostics_copy_report">রিপোর্ট কপি করুন</string>
+    <string name="diagnostics_report">রিপোর্ট দেখান</string>
+    <string name="diagnostics_report_note">পাঠানোর আগে এটি পড়ে নিন। এতে অ্যাপ ও নেটওয়ার্কের নাম এবং কোনো ঠিকানা থাকে না।</string>
     <string name="diagnostics_report_copied">রিপোর্ট কপি হয়েছে</string>
     <string name="diagnostics_device">এই ডিভাইসে পরিচিত সমস্যা</string>
     <string name="diagnostics_vendor_xiaomi">MIUI ও HyperOS-এ \"USB ডিবাগিং (নিরাপত্তা সেটিংস)\"-ও চালু করুন এবং Tsuyu-এর ব্যাটারি সেভার \"কোনো বিধিনিষেধ নেই\"-তে সেট করুন।</string>

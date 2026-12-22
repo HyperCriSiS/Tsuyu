@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android schaltet USB bei jedem Sperren des Bildschirms um, und das kann Tsuyu stoppen. „Keine Datenübertragung“ verhindert das.</string>
     <string name="usb_default_change_message">Auf „Keine Datenübertragung“ stellen? Das kann Tsuyu stoppen. Falls es nicht von selbst wieder startet, starte es erneut.\n\nUm später Dateien über USB zu kopieren, wähle in der USB-Benachrichtigung die Dateiübertragung.</string>
     <string name="usb_default_change">Ändern</string>
-    <string name="diagnostics_copy_report">Bericht kopieren</string>
+    <string name="diagnostics_report">Bericht anzeigen</string>
+    <string name="diagnostics_report_note">Lies ihn, bevor du ihn sendest. Namen von Apps und Netzwerken sowie alle Adressen fehlen darin.</string>
     <string name="diagnostics_report_copied">Bericht kopiert</string>
     <string name="diagnostics_device">Bekanntes Problem auf diesem Gerät</string>
     <string name="diagnostics_vendor_xiaomi">Aktiviere bei MIUI und HyperOS auch \"USB-Debugging (Sicherheitseinstellungen)\" und stelle den Energiesparmodus für Tsuyu auf \"Keine Einschränkungen\".</string>

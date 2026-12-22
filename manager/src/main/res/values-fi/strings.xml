@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Android vaihtaa USB-tilaa aina, kun näyttö lukittuu, ja se voi pysäyttää Tsuyun. \"Ei datansiirtoa\" estää tämän.</string>
     <string name="usb_default_change_message">Asetetaanko arvoksi \"Ei datansiirtoa\"? Tämä voi pysäyttää Tsuyun. Jos se ei käynnisty itsestään uudelleen, käynnistä se uudelleen.\n\nJos haluat myöhemmin kopioida tiedostoja USB:n kautta, valitse tiedostonsiirto USB-ilmoituksesta.</string>
     <string name="usb_default_change">Vaihda</string>
-    <string name="diagnostics_copy_report">Kopioi raportti</string>
+    <string name="diagnostics_report">Näytä raportti</string>
+    <string name="diagnostics_report_note">Lue tämä ennen lähettämistä. Sovellusten ja verkkojen nimet sekä kaikki osoitteet on jätetty pois.</string>
     <string name="diagnostics_report_copied">Raportti kopioitu</string>
     <string name="diagnostics_device">Tunnettu ongelma tällä laitteella</string>
     <string name="diagnostics_vendor_xiaomi">Ota MIUI:ssa ja HyperOS:ssä käyttöön myös \"USB-virheenkorjaus (Suojausasetukset)\" ja aseta Tsuyun akunsäästö tilaan \"Ei rajoituksia\".</string>

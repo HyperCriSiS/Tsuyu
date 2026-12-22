@@ -234,7 +234,8 @@
     <string name="diagnostics_hint_usb_default">Дэлгэц түгжигдэх бүрд Android USB-г сэлгэдэг бөгөөд энэ нь Tsuyu-г зогсоож магадгүй. \"Өгөгдөл дамжуулахгүй\" сонголт үүнээс сэргийлнэ.</string>
     <string name="usb_default_change_message">\"Өгөгдөл дамжуулахгүй\" болгож тохируулах уу? Энэ нь Tsuyu-г зогсоож магадгүй. Хэрэв өөрөө дахин ажиллахгүй бол дахин эхлүүлнэ үү.\n\nДараа нь USB-ээр файл хуулахын тулд USB мэдэгдлээс файл дамжуулахыг сонгоно уу.</string>
     <string name="usb_default_change">Өөрчлөх</string>
-    <string name="diagnostics_copy_report">Тайлан хуулах</string>
+    <string name="diagnostics_report">Тайлан харуулах</string>
+    <string name="diagnostics_report_note">Илгээхээсээ өмнө уншина уу. Апп, сүлжээний нэрс болон ямар ч хаяг тайланд ороогүй.</string>
     <string name="diagnostics_report_copied">Тайланг хууллаа</string>
     <string name="diagnostics_device">Энэ төхөөрөмж дээрх мэдэгдэж буй асуудал</string>
     <string name="diagnostics_vendor_xiaomi">MIUI болон HyperOS дээр \"USB debugging (Security settings)\"-ийг мөн асааж, Tsuyu-ийн батерей хэмнэгчийг \"Хязгаарлалтгүй\" болгоно уу.</string>
