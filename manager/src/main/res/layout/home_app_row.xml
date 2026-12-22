@@ -2,10 +2,13 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/row"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?android:attr/selectableItemBackground"
     android:focusable="true"
+    android:nextFocusLeft="@+id/switch_widget"
+    android:nextFocusRight="@+id/switch_widget"
     android:gravity="center_vertical"
     android:minHeight="56dp"
     android:orientation="horizontal"
@@ -55,9 +58,12 @@
 
     </LinearLayout>
 
+    <!-- Inside the row, a remote or keyboard finds the switch only by name. Both sides, for right-to-left too. -->
     <com.google.android.material.materialswitch.MaterialSwitch
         android:id="@+id/switch_widget"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:nextFocusLeft="@id/row"
+        android:nextFocusRight="@id/row" />
 
 </LinearLayout>
