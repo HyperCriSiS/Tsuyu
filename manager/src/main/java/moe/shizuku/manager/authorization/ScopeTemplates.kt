@@ -101,6 +101,10 @@ object ScopeTemplates {
         else templates.mapIndexedNotNull { i, it -> if (i == index) template else it.takeIf { it.name != template.name } }
     }
 
+    /** Whether another template than the one named [old], which is being changed, has this [name]. */
+    internal fun nameTaken(templates: List<ScopeTemplate>, old: String?, name: String) =
+        name != old && templates.any { it.name == name }
+
     fun user(): List<ScopeTemplate> = decode(ShizukuSettings.getPreferences().getString(KEY, null))
 
     fun save(templates: List<ScopeTemplate>) = ShizukuSettings.getPreferences().edit().putString(KEY, encode(templates)).apply()

@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Сè уште дозволени: %1$s</string>
     <string name="apps_search_hint">Пребарај апликации</string>
     <string name="apps_sort_name">По име</string>
-    <string name="apps_sort_allowed_first">Прво дозволените</string>
+    <string name="apps_sort_allowed_first">Прво вклучените</string>
+    <string name="apps_sort_disabled_first">Прво исклучените</string>
+    <string name="apps_sort">Подредување</string>
     <string name="apps_templates">Шаблони</string>
     <string name="apps_revoke">Одземи</string>
     <string name="home_apps_stopped">Стартувајте го Tsuyu за да го промените пристапот</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Избриши шаблон</string>
     <string name="scope_template_load">Вчитај шаблон</string>
     <string name="scope_template_edit">Уреди шаблон</string>
+    <string name="scope_template_all">Сите права</string>
+    <string name="scope_template_scopes">%1$d од %2$d права</string>
+    <string name="scope_template_name_taken">Името е веќе зафатено</string>
     <string name="apps_apply_template">Примени шаблон</string>
     <string name="scopes_apply_result">Зачувани: %1$d. Незачувани: %2$s</string>
     <string name="settings_usage_indicator">Индикатор за користење</string>

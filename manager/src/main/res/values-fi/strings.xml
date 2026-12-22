@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Edelleen sallitut: %1$s</string>
     <string name="apps_search_hint">Hae sovelluksia</string>
     <string name="apps_sort_name">Nimen mukaan</string>
-    <string name="apps_sort_allowed_first">Sallitut ensin</string>
+    <string name="apps_sort_allowed_first">Käytössä olevat ensin</string>
+    <string name="apps_sort_disabled_first">Käytöstä poistetut ensin</string>
+    <string name="apps_sort">Järjestys</string>
     <string name="apps_templates">Mallit</string>
     <string name="apps_revoke">Peru</string>
     <string name="home_apps_stopped">Käynnistä Tsuyu muuttaaksesi käyttöoikeuksia</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Poista malli</string>
     <string name="scope_template_load">Lataa malli</string>
     <string name="scope_template_edit">Muokkaa mallia</string>
+    <string name="scope_template_all">Kaikki oikeudet</string>
+    <string name="scope_template_scopes">%1$d/%2$d oikeutta</string>
+    <string name="scope_template_name_taken">Nimi on jo käytössä</string>
     <string name="apps_apply_template">Käytä mallia</string>
     <string name="scopes_apply_result">%1$d tallennettu. Ei tallennettu: %2$s</string>
     <string name="settings_usage_indicator">Käytön ilmaisin</string>

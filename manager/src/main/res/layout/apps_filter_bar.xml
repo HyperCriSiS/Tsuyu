@@ -18,35 +18,21 @@
         android:textAlignment="viewStart"
         android:visibility="gone" />
 
-    <!-- Wraps "Templates" onto its own line where the three chips do not fit. -->
+    <!-- Side by side. "Templates" wraps onto its own line where the two chips do not fit. -->
     <com.google.android.material.chip.ChipGroup
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal">
 
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/sort"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:selectionRequired="true"
-        app:singleSelection="true">
-
+        <!-- Shows the sort order and opens the menu to change it. The arrow acts like the chip. -->
         <com.google.android.material.chip.Chip
-            android:id="@+id/sort_name"
-            style="@style/Widget.Material3.Chip.Filter"
+            android:id="@+id/sort"
+            style="@style/Widget.Material3.Chip.Assist"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/apps_sort_name" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/sort_allowed_first"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/apps_sort_allowed_first" />
-
-    </com.google.android.material.chip.ChipGroup>
+            android:visibility="gone"
+            app:closeIcon="@drawable/ic_arrow_drop_down_24"
+            app:closeIconVisible="true" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/templates"

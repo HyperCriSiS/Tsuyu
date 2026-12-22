@@ -68,6 +68,13 @@ fun scopesSummary(context: Context, scopes: Int, services: List<String>): String
     else context.getString(R.string.home_apps_allowed_scopes, allowed, total)
 }
 
+/** What the templates dialog shows for a template: all scopes, or how many of them. */
+fun templateSummary(context: Context, scopes: Int, services: List<String>): String {
+    val (allowed, total) = scopeCount(scopes)
+    return if (allowed == total && services.isEmpty()) context.getString(R.string.scope_template_all)
+    else context.getString(R.string.scope_template_scopes, allowed, total)
+}
+
 /**
  * What to store for the services [checked] out of those [listed]: nothing (all services) when every listed one is
  * checked, null when more are checked than the server keeps.
@@ -310,8 +317,14 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
     return ScopesEditor(scroll, ::choice, ::showTemplate)
 }
 
-/** Shows [editor] on almost the whole screen. [onOk] gets the choice and tells whether the dialog may close. */
-private fun showEditor(context: Context, title: CharSequence, editor: ScopesEditor, onOk: (Int, List<String>) -> Boolean): AlertDialog {
+/**
+ * Shows [editor] on almost the whole screen. [onOk] gets the choice and tells whether the dialog may close.
+ * With [onDelete] there is a button to delete the template, which leaves the dialog open.
+ */
+private fun showEditor(
+    context: Context, title: CharSequence, editor: ScopesEditor, onDelete: ((AlertDialog) -> Unit)? = null,
+    onOk: (Int, List<String>) -> Boolean,
+): AlertDialog {
     val pad = (8 * context.resources.displayMetrics.density).toInt()
     val dialog = AppAlertDialogBuilder(context)
         .setTitle(title)
@@ -322,6 +335,7 @@ private fun showEditor(context: Context, title: CharSequence, editor: ScopesEdit
         .setBackgroundInsetBottom(pad)
         .setPositiveButton(android.R.string.ok, null)
         .setNegativeButton(android.R.string.cancel, null)
+        .apply { if (onDelete != null) setNeutralButton(R.string.scope_template_delete, null) }
         .show()
     // With the buttons at its bottom.
     dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
@@ -332,6 +346,7 @@ private fun showEditor(context: Context, title: CharSequence, editor: ScopesEdit
         val (granted, chosen) = editor.choice() ?: return@setOnClickListener
         if (onOk(granted, chosen)) dialog.dismiss()
     }
+    dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener { onDelete?.invoke(dialog) }
     return dialog
 }
 
@@ -407,12 +422,29 @@ internal fun editTemplate(context: Context, old: ScopeTemplate?, onDone: () -> U
         setText(old?.name)
     }
     val editor = scopesEditor(context, old?.scopes ?: Scopes.ALL, old?.services.orEmpty()) { addView(name) }
-    showEditor(context, old?.name ?: context.getString(R.string.scope_template_new), editor) { scopes, services ->
+    // Asks first. Canceled, the editor is still there with what was typed.
+    val delete = { dialog: AlertDialog ->
+        AppAlertDialogBuilder(context)
+            .setTitle(R.string.scope_template_delete)
+            .setMessage(old!!.name)
+            // New apps no longer get a template that is gone.
+            .setPositiveButton(android.R.string.ok) { _, _ -> ScopeTemplates.delete(old); dialog.dismiss() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+        Unit
+    }
+    showEditor(context, old?.name ?: context.getString(R.string.scope_template_new), editor, delete.takeIf { old != null }) { scopes, services ->
         val typed = name.text.toString().trim()
-        if (typed.isEmpty()) {
-            name.error = context.getString(R.string.scope_template_name)
+        // Saving over another template would replace it without a word.
+        val error = when {
+            typed.isEmpty() -> R.string.scope_template_name
+            ScopeTemplates.nameTaken(ScopeTemplates.user(), old?.name, typed) -> R.string.scope_template_name_taken
+            else -> null
+        }
+        if (error != null) {
+            name.error = context.getString(error)
             name.requestFocus()
         } else ScopeTemplates.store(old?.name, ScopeTemplate(typed, scopes, services))
-        typed.isNotEmpty()
+        error == null
     }.setOnDismissListener { onDone() }
 }

@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Hələ də icazəli: %1$s</string>
     <string name="apps_search_hint">Tətbiqlərdə axtar</string>
     <string name="apps_sort_name">Ada görə</string>
-    <string name="apps_sort_allowed_first">İcazəlilər əvvəl</string>
+    <string name="apps_sort_allowed_first">Aktivlər əvvəl</string>
+    <string name="apps_sort_disabled_first">Deaktivlər əvvəl</string>
+    <string name="apps_sort">Sıralama</string>
     <string name="apps_templates">Şablonlar</string>
     <string name="apps_revoke">Geri al</string>
     <string name="home_apps_stopped">Girişi dəyişmək üçün Tsuyu-nu başladın</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Şablonu sil</string>
     <string name="scope_template_load">Şablonu yüklə</string>
     <string name="scope_template_edit">Şablonu redaktə et</string>
+    <string name="scope_template_all">Bütün icazələr</string>
+    <string name="scope_template_scopes">%2$d icazədən %1$d</string>
+    <string name="scope_template_name_taken">Bu ad artıq istifadə olunur</string>
     <string name="apps_apply_template">Şablonu tətbiq et</string>
     <string name="scopes_apply_result">%1$d saxlanıldı. Saxlanılmadı: %2$s</string>
     <string name="settings_usage_indicator">İstifadə göstəricisi</string>

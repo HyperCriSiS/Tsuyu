@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Nadal dozwolone: %1$s</string>
     <string name="apps_search_hint">Szukaj aplikacji</string>
     <string name="apps_sort_name">Według nazwy</string>
-    <string name="apps_sort_allowed_first">Najpierw dozwolone</string>
+    <string name="apps_sort_allowed_first">Najpierw włączone</string>
+    <string name="apps_sort_disabled_first">Najpierw wyłączone</string>
+    <string name="apps_sort">Sortowanie</string>
     <string name="apps_templates">Szablony</string>
     <string name="apps_revoke">Cofnij</string>
     <string name="home_apps_stopped">Uruchom Tsuyu, aby zmienić dostęp</string>
@@ -508,6 +510,9 @@
     <string name="scope_template_delete">Usuń szablon</string>
     <string name="scope_template_load">Wczytaj szablon</string>
     <string name="scope_template_edit">Edytuj szablon</string>
+    <string name="scope_template_all">Wszystkie uprawnienia</string>
+    <string name="scope_template_scopes">%1$d z %2$d uprawnień</string>
+    <string name="scope_template_name_taken">Nazwa jest już zajęta</string>
     <string name="apps_apply_template">Zastosuj szablon</string>
     <string name="scopes_apply_result">Zapisano: %1$d. Nie zapisano: %2$s</string>
     <string name="settings_usage_indicator">Wskaźnik użycia</string>

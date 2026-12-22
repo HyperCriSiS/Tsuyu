@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Fortsatt tillatt: %1$s</string>
     <string name="apps_search_hint">Søk i apper</string>
     <string name="apps_sort_name">Etter navn</string>
-    <string name="apps_sort_allowed_first">Tillatte først</string>
+    <string name="apps_sort_allowed_first">Påslåtte først</string>
+    <string name="apps_sort_disabled_first">Avslåtte først</string>
+    <string name="apps_sort">Sortering</string>
     <string name="apps_templates">Maler</string>
     <string name="apps_revoke">Trekk tilbake</string>
     <string name="home_apps_stopped">Start Tsuyu for å endre tilgang</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Slett mal</string>
     <string name="scope_template_load">Last inn mal</string>
     <string name="scope_template_edit">Rediger mal</string>
+    <string name="scope_template_all">Alle rettigheter</string>
+    <string name="scope_template_scopes">%1$d av %2$d rettigheter</string>
+    <string name="scope_template_name_taken">Navnet er allerede i bruk</string>
     <string name="apps_apply_template">Bruk mal</string>
     <string name="scopes_apply_result">%1$d lagret. Ikke lagret: %2$s</string>
     <string name="settings_usage_indicator">Bruksindikator</string>

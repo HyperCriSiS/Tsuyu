@@ -465,7 +465,9 @@
     <string name="home_apps_still_allowed">Still allowed: %1$s</string>
     <string name="apps_search_hint">Search apps</string>
     <string name="apps_sort_name">By name</string>
-    <string name="apps_sort_allowed_first">Allowed first</string>
+    <string name="apps_sort_allowed_first">Enabled first</string>
+    <string name="apps_sort_disabled_first">Disabled first</string>
+    <string name="apps_sort">Sort order</string>
     <string name="apps_templates">Templates</string>
     <string name="apps_revoke">Revoke</string>
     <string name="home_apps_stopped">Start Tsuyu to change access</string>
@@ -579,6 +581,9 @@
     <string name="scope_template_delete">Delete template</string>
     <string name="scope_template_load">Load template</string>
     <string name="scope_template_edit">Edit template</string>
+    <string name="scope_template_all">All permissions</string>
+    <string name="scope_template_scopes">%1$d of %2$d permissions</string>
+    <string name="scope_template_name_taken">Name is already taken</string>
     <string name="apps_apply_template">Apply template</string>
     <string name="scopes_apply_result">%1$d saved. Not saved: %2$s</string>
     <string name="settings_usage_indicator">Usage indicator</string>

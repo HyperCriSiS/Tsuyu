@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Ainda permitidos: %1$s</string>
     <string name="apps_search_hint">Pesquisar apps</string>
     <string name="apps_sort_name">Por nome</string>
-    <string name="apps_sort_allowed_first">Permitidos primeiro</string>
+    <string name="apps_sort_allowed_first">Ativados primeiro</string>
+    <string name="apps_sort_disabled_first">Desativados primeiro</string>
+    <string name="apps_sort">Ordenação</string>
     <string name="apps_templates">Modelos</string>
     <string name="apps_revoke">Revogar</string>
     <string name="home_apps_stopped">Inicie o Tsuyu para alterar o acesso</string>
@@ -507,6 +509,9 @@
     <string name="scope_template_delete">Excluir modelo</string>
     <string name="scope_template_load">Carregar modelo</string>
     <string name="scope_template_edit">Editar modelo</string>
+    <string name="scope_template_all">Todas as permissões</string>
+    <string name="scope_template_scopes">%1$d de %2$d permissões</string>
+    <string name="scope_template_name_taken">O nome já está em uso</string>
     <string name="apps_apply_template">Aplicar modelo</string>
     <string name="scopes_apply_result">%1$d salvos. Não salvos: %2$s</string>
     <string name="settings_usage_indicator">Indicador de uso</string>

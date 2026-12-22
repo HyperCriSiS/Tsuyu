@@ -8,7 +8,7 @@
     android:minHeight="56dp"
     android:orientation="horizontal">
 
-    <!-- A tap on a template of the user offers to change or delete it. -->
+    <!-- A tap on a template of the user opens it in the editor, like the pencil. -->
     <LinearLayout
         android:id="@+id/texts"
         android:layout_width="0dp"
@@ -38,6 +38,16 @@
             android:textDirection="locale" />
 
     </LinearLayout>
+
+    <!-- Only on a template of the user. The radio buttons keep their column without it. -->
+    <ImageButton
+        android:id="@+id/edit"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?selectableItemBackgroundBorderless"
+        android:contentDescription="@string/scope_template_edit"
+        android:src="@drawable/ic_edit_24"
+        android:visibility="gone" />
 
     <!-- Checked on the template that new apps get. -->
     <RadioButton

@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Továbbra is engedélyezve: %1$s</string>
     <string name="apps_search_hint">Alkalmazások keresése</string>
     <string name="apps_sort_name">Név szerint</string>
-    <string name="apps_sort_allowed_first">Engedélyezettek elöl</string>
+    <string name="apps_sort_allowed_first">Bekapcsoltak elöl</string>
+    <string name="apps_sort_disabled_first">Kikapcsoltak elöl</string>
+    <string name="apps_sort">Rendezés</string>
     <string name="apps_templates">Sablonok</string>
     <string name="apps_revoke">Visszavonás</string>
     <string name="home_apps_stopped">Indítsa el a Tsuyut a hozzáférés módosításához</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Sablon törlése</string>
     <string name="scope_template_load">Sablon betöltése</string>
     <string name="scope_template_edit">Sablon szerkesztése</string>
+    <string name="scope_template_all">Minden jogosultság</string>
+    <string name="scope_template_scopes">%2$d jogosultságból %1$d</string>
+    <string name="scope_template_name_taken">A név már foglalt</string>
     <string name="apps_apply_template">Sablon alkalmazása</string>
     <string name="scopes_apply_result">%1$d mentve. Nem mentve: %2$s</string>
     <string name="settings_usage_indicator">Használatjelző</string>

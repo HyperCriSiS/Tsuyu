@@ -1,6 +1,7 @@
 package moe.shizuku.manager.authorization
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -61,6 +62,17 @@ class ScopeTemplatesTest {
         assertEquals(listOf(limited, other), ScopeTemplates.withSaved(listOf(limited), other))
         val full = (1..50).map { ScopeTemplate("t$it", 1) }
         assertEquals(full.drop(1) + other, ScopeTemplates.withSaved(full, other))
+    }
+
+    @Test
+    fun `a name is taken only by another template`() {
+        val all = listOf(limited, ScopeTemplate("Other", 3))
+        assertTrue(ScopeTemplates.nameTaken(all, null, "Other"))
+        assertTrue(ScopeTemplates.nameTaken(all, "Launcher", "Other"))
+        // Its own name, a free one, and names differ by case.
+        assertFalse(ScopeTemplates.nameTaken(all, "Other", "Other"))
+        assertFalse(ScopeTemplates.nameTaken(all, null, "New"))
+        assertFalse(ScopeTemplates.nameTaken(all, null, "other"))
     }
 
     @Test

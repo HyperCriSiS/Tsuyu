@@ -1,6 +1,7 @@
 package moe.shizuku.manager.management
 
 import android.view.LayoutInflater
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import moe.shizuku.manager.R
@@ -18,7 +19,12 @@ data class AppEntry(
     val uid: Int = 0,
 )
 
-enum class AppsSort { NAME, ALLOWED_FIRST }
+/** The stored names never change. "Allowed" is what the list shows as on. */
+enum class AppsSort(val title: Int) {
+    NAME(R.string.apps_sort_name),
+    ALLOWED_FIRST(R.string.apps_sort_allowed_first),
+    DISABLED_FIRST(R.string.apps_sort_disabled_first),
+}
 
 /** The items whose label or package contains [query], in the order of [sort]. Equal items go by name. */
 fun <T> filterApps(items: List<T>, query: String, sort: AppsSort, entry: (T) -> AppEntry): List<T> {
@@ -26,7 +32,13 @@ fun <T> filterApps(items: List<T>, query: String, sort: AppsSort, entry: (T) -> 
     return items.map { it to entry(it) }
         .filter { (_, e) -> e.label.contains(q, ignoreCase = true) || e.packageName.contains(q, ignoreCase = true) }
         .sortedWith(
-            compareBy<Pair<T, AppEntry>> { sort == AppsSort.ALLOWED_FIRST && !it.second.granted }
+            compareBy<Pair<T, AppEntry>> {
+                when (sort) {
+                    AppsSort.NAME -> false
+                    AppsSort.ALLOWED_FIRST -> !it.second.granted
+                    AppsSort.DISABLED_FIRST -> it.second.granted
+                }
+            }
                 .thenBy(String.CASE_INSENSITIVE_ORDER) { it.second.label }
                 .thenBy { it.second.packageName }
         )
@@ -59,12 +71,30 @@ class AppsFilterBar(private val binding: AppsFilterBarBinding, onChange: () -> U
     }
 
     init {
-        binding.sort.check(if (sort == AppsSort.NAME) R.id.sort_name else R.id.sort_allowed_first)
-        binding.sort.setOnCheckedStateChangeListener { _, ids ->
-            sort = if (R.id.sort_allowed_first in ids) AppsSort.ALLOWED_FIRST else AppsSort.NAME
-            onChange()
+        showSort()
+        val open = { _: Any ->
+            PopupMenu(binding.sort.context, binding.sort).apply {
+                AppsSort.values().forEach { menu.add(0, it.ordinal, it.ordinal, it.title).isChecked = it == sort }
+                menu.setGroupCheckable(0, true, true)
+                setOnMenuItemClickListener { item ->
+                    sort = AppsSort.values()[item.itemId]
+                    showSort()
+                    onChange()
+                    true
+                }
+            }.show()
         }
+        binding.sort.setOnClickListener(open)
+        binding.sort.setOnCloseIconClickListener(open)
         binding.search.doAfterTextChanged { onChange() }
+    }
+
+    private fun showSort() {
+        val context = binding.sort.context
+        binding.sort.setText(sort.title)
+        // A screen reader says what the chip is for, not only the order.
+        binding.sort.contentDescription = context.getString(R.string.apps_sort) + ": " + context.getString(sort.title)
+        binding.sort.closeIconContentDescription = binding.sort.contentDescription
     }
 
     /** Shows what a list of [count] apps needs. The search field follows its setting; hiding it clears the filter. */

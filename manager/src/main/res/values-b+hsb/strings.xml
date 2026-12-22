@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Hišće dowolene: %1$s</string>
     <string name="apps_search_hint">Nałožki pytać</string>
     <string name="apps_sort_name">Po mjenje</string>
-    <string name="apps_sort_allowed_first">Dowolene najprjedy</string>
+    <string name="apps_sort_allowed_first">Zapinjene najprjedy</string>
+    <string name="apps_sort_disabled_first">Wupinjene najprjedy</string>
+    <string name="apps_sort">Sortěrowanski porjad</string>
     <string name="apps_templates">Předłohi</string>
     <string name="apps_revoke">Zebrać</string>
     <string name="home_apps_stopped">Startujće Tsuyu, zo byšće přistup změnił</string>
@@ -508,6 +510,9 @@
     <string name="scope_template_delete">Předłohu zhašeć</string>
     <string name="scope_template_load">Předłohu začitać</string>
     <string name="scope_template_edit">Předłohu wobdźěłać</string>
+    <string name="scope_template_all">Wšě prawa</string>
+    <string name="scope_template_scopes">%1$d z %2$d prawow</string>
+    <string name="scope_template_name_taken">Mjeno so hižo wužiwa</string>
     <string name="apps_apply_template">Předłohu nałožić</string>
     <string name="scopes_apply_result">%1$d składowane. Njeskładowane: %2$s</string>
     <string name="settings_usage_indicator">Wužiwanski pokazowak</string>

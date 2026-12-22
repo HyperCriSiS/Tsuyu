@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">아직 허용됨: %1$s</string>
     <string name="apps_search_hint">앱 검색</string>
     <string name="apps_sort_name">이름순</string>
-    <string name="apps_sort_allowed_first">허용된 앱 먼저</string>
+    <string name="apps_sort_allowed_first">켜진 앱 먼저</string>
+    <string name="apps_sort_disabled_first">꺼진 앱 먼저</string>
+    <string name="apps_sort">정렬 순서</string>
     <string name="apps_templates">템플릿</string>
     <string name="apps_revoke">취소</string>
     <string name="home_apps_stopped">접근을 변경하려면 Tsuyu를 시작하세요</string>
@@ -505,6 +507,9 @@
     <string name="scope_template_delete">템플릿 삭제</string>
     <string name="scope_template_load">템플릿 불러오기</string>
     <string name="scope_template_edit">템플릿 수정</string>
+    <string name="scope_template_all">모든 권한</string>
+    <string name="scope_template_scopes">권한 %2$d개 중 %1$d개</string>
+    <string name="scope_template_name_taken">이미 사용 중인 이름입니다</string>
     <string name="apps_apply_template">템플릿 적용</string>
     <string name="scopes_apply_result">%1$d개 저장됨. 저장 안 됨: %2$s</string>
     <string name="settings_usage_indicator">사용 표시</string>

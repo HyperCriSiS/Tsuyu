@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Vẫn được cho phép: %1$s</string>
     <string name="apps_search_hint">Tìm ứng dụng</string>
     <string name="apps_sort_name">Theo tên</string>
-    <string name="apps_sort_allowed_first">Đã cho phép trước</string>
+    <string name="apps_sort_allowed_first">Đã bật trước</string>
+    <string name="apps_sort_disabled_first">Đã tắt trước</string>
+    <string name="apps_sort">Thứ tự sắp xếp</string>
     <string name="apps_templates">Mẫu</string>
     <string name="apps_revoke">Thu hồi</string>
     <string name="home_apps_stopped">Khởi động Tsuyu để thay đổi quyền truy cập</string>
@@ -505,6 +507,9 @@
     <string name="scope_template_delete">Xóa mẫu</string>
     <string name="scope_template_load">Tải mẫu</string>
     <string name="scope_template_edit">Sửa mẫu</string>
+    <string name="scope_template_all">Tất cả quyền</string>
+    <string name="scope_template_scopes">%1$d/%2$d quyền</string>
+    <string name="scope_template_name_taken">Tên đã được dùng</string>
     <string name="apps_apply_template">Áp dụng mẫu</string>
     <string name="scopes_apply_result">Đã lưu %1$d. Chưa lưu: %2$s</string>
     <string name="settings_usage_indicator">Chỉ báo sử dụng</string>

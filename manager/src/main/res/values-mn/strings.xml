@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Зөвшөөрсөн хэвээр: %1$s</string>
     <string name="apps_search_hint">Апп хайх</string>
     <string name="apps_sort_name">Нэрээр</string>
-    <string name="apps_sort_allowed_first">Зөвшөөрсөн нь эхэнд</string>
+    <string name="apps_sort_allowed_first">Асаасан нь эхэнд</string>
+    <string name="apps_sort_disabled_first">Унтраасан нь эхэнд</string>
+    <string name="apps_sort">Эрэмбэ</string>
     <string name="apps_templates">Загварууд</string>
     <string name="apps_revoke">Цуцлах</string>
     <string name="home_apps_stopped">Хандалтыг өөрчлөхийн тулд Tsuyu-г эхлүүлнэ үү</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Загвар устгах</string>
     <string name="scope_template_load">Загвар ачаалах</string>
     <string name="scope_template_edit">Загвар засах</string>
+    <string name="scope_template_all">Бүх эрх</string>
+    <string name="scope_template_scopes">%2$d эрхээс %1$d</string>
+    <string name="scope_template_name_taken">Нэр аль хэдийн ашиглагдсан</string>
     <string name="apps_apply_template">Загвар хэрэглэх</string>
     <string name="scopes_apply_result">%1$d хадгалагдлаа. Хадгалагдаагүй: %2$s</string>
     <string name="settings_usage_indicator">Ашиглалтын заагч</string>

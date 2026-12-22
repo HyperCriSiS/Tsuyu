@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">ما زال مسموحًا: %1$s</string>
     <string name="apps_search_hint">البحث في التطبيقات</string>
     <string name="apps_sort_name">حسب الاسم</string>
-    <string name="apps_sort_allowed_first">المسموح أولاً</string>
+    <string name="apps_sort_allowed_first">المفعّلة أولاً</string>
+    <string name="apps_sort_disabled_first">المتوقفة أولاً</string>
+    <string name="apps_sort">ترتيب الفرز</string>
     <string name="apps_templates">القوالب</string>
     <string name="apps_revoke">سحب الوصول</string>
     <string name="home_apps_stopped">شغّل Tsuyu لتغيير الوصول</string>
@@ -510,6 +512,9 @@
     <string name="scope_template_delete">حذف القالب</string>
     <string name="scope_template_load">تحميل قالب</string>
     <string name="scope_template_edit">تعديل القالب</string>
+    <string name="scope_template_all">كل الصلاحيات</string>
+    <string name="scope_template_scopes">%1$d من %2$d صلاحيات</string>
+    <string name="scope_template_name_taken">الاسم مستخدم بالفعل</string>
     <string name="apps_apply_template">تطبيق قالب</string>
     <string name="scopes_apply_result">تم حفظ %1$d. لم يُحفظ: %2$s</string>
     <string name="settings_usage_indicator">مؤشر الاستخدام</string>

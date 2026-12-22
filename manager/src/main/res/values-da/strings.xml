@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Stadig tilladt: %1$s</string>
     <string name="apps_search_hint">Søg i apps</string>
     <string name="apps_sort_name">Efter navn</string>
-    <string name="apps_sort_allowed_first">Tilladte først</string>
+    <string name="apps_sort_allowed_first">Slået til først</string>
+    <string name="apps_sort_disabled_first">Slået fra først</string>
+    <string name="apps_sort">Sortering</string>
     <string name="apps_templates">Skabeloner</string>
     <string name="apps_revoke">Tilbagekald</string>
     <string name="home_apps_stopped">Start Tsuyu for at ændre adgang</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Slet skabelon</string>
     <string name="scope_template_load">Indlæs skabelon</string>
     <string name="scope_template_edit">Rediger skabelon</string>
+    <string name="scope_template_all">Alle rettigheder</string>
+    <string name="scope_template_scopes">%1$d af %2$d rettigheder</string>
+    <string name="scope_template_name_taken">Navnet er allerede i brug</string>
     <string name="apps_apply_template">Anvend skabelon</string>
     <string name="scopes_apply_result">%1$d gemt. Ikke gemt: %2$s</string>
     <string name="settings_usage_indicator">Brugsindikator</string>

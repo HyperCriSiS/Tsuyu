@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Всё ещё разрешено: %1$s</string>
     <string name="apps_search_hint">Поиск приложений</string>
     <string name="apps_sort_name">По названию</string>
-    <string name="apps_sort_allowed_first">Сначала разрешённые</string>
+    <string name="apps_sort_allowed_first">Сначала включённые</string>
+    <string name="apps_sort_disabled_first">Сначала отключённые</string>
+    <string name="apps_sort">Сортировка</string>
     <string name="apps_templates">Шаблоны</string>
     <string name="apps_revoke">Отозвать</string>
     <string name="home_apps_stopped">Запустите Tsuyu, чтобы изменить доступ</string>
@@ -508,6 +510,9 @@
     <string name="scope_template_delete">Удалить шаблон</string>
     <string name="scope_template_load">Загрузить шаблон</string>
     <string name="scope_template_edit">Изменить шаблон</string>
+    <string name="scope_template_all">Все права</string>
+    <string name="scope_template_scopes">%1$d из %2$d прав</string>
+    <string name="scope_template_name_taken">Имя уже занято</string>
     <string name="apps_apply_template">Применить шаблон</string>
     <string name="scopes_apply_result">Сохранено: %1$d. Не сохранено: %2$s</string>
     <string name="settings_usage_indicator">Индикатор использования</string>

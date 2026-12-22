@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Steeds toegelaat: %1$s</string>
     <string name="apps_search_hint">Soek programme</string>
     <string name="apps_sort_name">Volgens naam</string>
-    <string name="apps_sort_allowed_first">Toegelate eerste</string>
+    <string name="apps_sort_allowed_first">Aangeskakeldes eerste</string>
+    <string name="apps_sort_disabled_first">Afgeskakeldes eerste</string>
+    <string name="apps_sort">Sorteervolgorde</string>
     <string name="apps_templates">Sjablone</string>
     <string name="apps_revoke">Trek terug</string>
     <string name="home_apps_stopped">Begin Tsuyu om toegang te verander</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Vee sjabloon uit</string>
     <string name="scope_template_load">Laai sjabloon</string>
     <string name="scope_template_edit">Wysig sjabloon</string>
+    <string name="scope_template_all">Alle regte</string>
+    <string name="scope_template_scopes">%1$d van %2$d regte</string>
+    <string name="scope_template_name_taken">Naam is reeds in gebruik</string>
     <string name="apps_apply_template">Pas sjabloon toe</string>
     <string name="scopes_apply_result">%1$d gestoor. Nie gestoor nie: %2$s</string>
     <string name="settings_usage_indicator">Gebruiksaanwyser</string>

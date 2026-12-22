@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">ยังอนุญาตอยู่: %1$s</string>
     <string name="apps_search_hint">ค้นหาแอป</string>
     <string name="apps_sort_name">ตามชื่อ</string>
-    <string name="apps_sort_allowed_first">ที่อนุญาตก่อน</string>
+    <string name="apps_sort_allowed_first">ที่เปิดก่อน</string>
+    <string name="apps_sort_disabled_first">ที่ปิดก่อน</string>
+    <string name="apps_sort">การเรียงลำดับ</string>
     <string name="apps_templates">เทมเพลต</string>
     <string name="apps_revoke">เพิกถอน</string>
     <string name="home_apps_stopped">เริ่ม Tsuyu เพื่อเปลี่ยนการเข้าถึง</string>
@@ -505,6 +507,9 @@
     <string name="scope_template_delete">ลบเทมเพลต</string>
     <string name="scope_template_load">โหลดเทมเพลต</string>
     <string name="scope_template_edit">แก้ไขเทมเพลต</string>
+    <string name="scope_template_all">สิทธิ์ทั้งหมด</string>
+    <string name="scope_template_scopes">%1$d จาก %2$d สิทธิ์</string>
+    <string name="scope_template_name_taken">ชื่อนี้ถูกใช้แล้ว</string>
     <string name="apps_apply_template">ใช้เทมเพลต</string>
     <string name="scopes_apply_result">บันทึกแล้ว %1$d รายการ ไม่ได้บันทึก: %2$s</string>
     <string name="settings_usage_indicator">ตัวบ่งชี้การใช้งาน</string>

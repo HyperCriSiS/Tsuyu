@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Masih dibenarkan: %1$s</string>
     <string name="apps_search_hint">Cari apl</string>
     <string name="apps_sort_name">Mengikut nama</string>
-    <string name="apps_sort_allowed_first">Dibenarkan dahulu</string>
+    <string name="apps_sort_allowed_first">Dihidupkan dahulu</string>
+    <string name="apps_sort_disabled_first">Dimatikan dahulu</string>
+    <string name="apps_sort">Susunan</string>
     <string name="apps_templates">Templat</string>
     <string name="apps_revoke">Tarik balik</string>
     <string name="home_apps_stopped">Mulakan Tsuyu untuk menukar akses</string>
@@ -505,6 +507,9 @@
     <string name="scope_template_delete">Padam templat</string>
     <string name="scope_template_load">Muat templat</string>
     <string name="scope_template_edit">Edit templat</string>
+    <string name="scope_template_all">Semua kebenaran</string>
+    <string name="scope_template_scopes">%1$d daripada %2$d kebenaran</string>
+    <string name="scope_template_name_taken">Nama sudah digunakan</string>
     <string name="apps_apply_template">Guna templat</string>
     <string name="scopes_apply_result">%1$d disimpan. Tidak disimpan: %2$s</string>
     <string name="settings_usage_indicator">Penunjuk penggunaan</string>

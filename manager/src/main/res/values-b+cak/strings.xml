@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">K\'a k\'o na b\'ey chike: %1$s</string>
     <string name="apps_search_hint">Tikanöx app</string>
     <string name="apps_sort_name">Chi rub\'i\'</string>
-    <string name="apps_sort_allowed_first">Nab\'ey ri k\'o b\'ey chike</string>
+    <string name="apps_sort_allowed_first">Nab\'ey ri e tzijïl</string>
+    <string name="apps_sort_disabled_first">Nab\'ey ri e chupül</string>
+    <string name="apps_sort">Rucholajem</string>
     <string name="apps_templates">Taq kematz\'ib\'</string>
     <string name="apps_revoke">Telesäx</string>
     <string name="home_apps_stopped">Titikirisäx Tsuyu richin nijal ri okem</string>
@@ -506,6 +508,9 @@
     <string name="scope_template_delete">Tiyuj kematz\'ib\'</string>
     <string name="scope_template_load">Tijaq kematz\'ib\'</string>
     <string name="scope_template_edit">Tichojmirisäx kematz\'ib\'</string>
+    <string name="scope_template_all">Ronojel ri taq ya\'oj q\'ij</string>
+    <string name="scope_template_scopes">%1$d chi ke %2$d ya\'oj q\'ij</string>
+    <string name="scope_template_name_taken">Ri b\'i\'aj okisan chik</string>
     <string name="apps_apply_template">Tokisäx kematz\'ib\'</string>
     <string name="scopes_apply_result">%1$d xeyak. Man xeyak ta: %2$s</string>
     <string name="settings_usage_indicator">Retal okisanïk</string>

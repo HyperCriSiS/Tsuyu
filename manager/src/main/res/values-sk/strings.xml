@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Stále povolené: %1$s</string>
     <string name="apps_search_hint">Hľadať aplikácie</string>
     <string name="apps_sort_name">Podľa názvu</string>
-    <string name="apps_sort_allowed_first">Najprv povolené</string>
+    <string name="apps_sort_allowed_first">Najprv zapnuté</string>
+    <string name="apps_sort_disabled_first">Najprv vypnuté</string>
+    <string name="apps_sort">Zoradenie</string>
     <string name="apps_templates">Šablóny</string>
     <string name="apps_revoke">Odobrať</string>
     <string name="home_apps_stopped">Ak chcete zmeniť prístup, spustite Tsuyu</string>
@@ -508,6 +510,9 @@
     <string name="scope_template_delete">Odstrániť šablónu</string>
     <string name="scope_template_load">Načítať šablónu</string>
     <string name="scope_template_edit">Upraviť šablónu</string>
+    <string name="scope_template_all">Všetky oprávnenia</string>
+    <string name="scope_template_scopes">%1$d z %2$d oprávnení</string>
+    <string name="scope_template_name_taken">Názov sa už používa</string>
     <string name="apps_apply_template">Použiť šablónu</string>
     <string name="scopes_apply_result">Uložené: %1$d. Neuložené: %2$s</string>
     <string name="settings_usage_indicator">Indikátor používania</string>

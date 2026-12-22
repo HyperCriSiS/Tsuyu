@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">まだ許可されています: %1$s</string>
     <string name="apps_search_hint">アプリを検索</string>
     <string name="apps_sort_name">名前順</string>
-    <string name="apps_sort_allowed_first">許可済みを先頭に</string>
+    <string name="apps_sort_allowed_first">オンを先頭に</string>
+    <string name="apps_sort_disabled_first">オフを先頭に</string>
+    <string name="apps_sort">並べ替え</string>
     <string name="apps_templates">テンプレート</string>
     <string name="apps_revoke">取り消す</string>
     <string name="home_apps_stopped">アクセスを変更するには Tsuyu を開始してください</string>
@@ -505,6 +507,9 @@
     <string name="scope_template_delete">テンプレートを削除</string>
     <string name="scope_template_load">テンプレートを読み込む</string>
     <string name="scope_template_edit">テンプレートを編集</string>
+    <string name="scope_template_all">すべての権限</string>
+    <string name="scope_template_scopes">%2$d 件中 %1$d 件の権限</string>
+    <string name="scope_template_name_taken">この名前は既に使われています</string>
     <string name="apps_apply_template">テンプレートを適用</string>
     <string name="scopes_apply_result">%1$d 件保存しました。保存できなかったアプリ: %2$s</string>
     <string name="settings_usage_indicator">使用中インジケーター</string>

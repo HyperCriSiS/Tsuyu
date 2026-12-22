@@ -392,7 +392,9 @@
     <string name="home_apps_still_allowed">Încă permise: %1$s</string>
     <string name="apps_search_hint">Caută aplicații</string>
     <string name="apps_sort_name">După nume</string>
-    <string name="apps_sort_allowed_first">Întâi cele permise</string>
+    <string name="apps_sort_allowed_first">Întâi cele activate</string>
+    <string name="apps_sort_disabled_first">Întâi cele dezactivate</string>
+    <string name="apps_sort">Sortare</string>
     <string name="apps_templates">Șabloane</string>
     <string name="apps_revoke">Revocă</string>
     <string name="home_apps_stopped">Pornește Tsuyu pentru a schimba accesul</string>
@@ -507,6 +509,9 @@
     <string name="scope_template_delete">Șterge șablonul</string>
     <string name="scope_template_load">Încarcă un șablon</string>
     <string name="scope_template_edit">Editează șablonul</string>
+    <string name="scope_template_all">Toate permisiunile</string>
+    <string name="scope_template_scopes">%1$d din %2$d permisiuni</string>
+    <string name="scope_template_name_taken">Numele este deja folosit</string>
     <string name="apps_apply_template">Aplică un șablon</string>
     <string name="scopes_apply_result">%1$d salvate. Nesalvate: %2$s</string>
     <string name="settings_usage_indicator">Indicator de utilizare</string>

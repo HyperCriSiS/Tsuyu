@@ -16,8 +16,8 @@ import moe.shizuku.manager.authorization.ScopeTemplates
 import moe.shizuku.manager.databinding.TemplateRowBinding
 
 /**
- * The one place for the templates: which ones there are, which one new apps get, and the user's own to add,
- * change and delete. The built-in ones are fixed.
+ * The one place for the templates: which ones there are, which one new apps get, and the user's own to add
+ * and to open in the editor, which also deletes them. The built-in ones are fixed.
  */
 fun showTemplates(context: Context) {
     val prefs = ShizukuSettings.getPreferences()
@@ -43,7 +43,7 @@ fun showTemplates(context: Context) {
     fun row(title: String, scopes: Int, services: List<String>, value: String, template: ScopeTemplate? = null) {
         val row = TemplateRowBinding.inflate(LayoutInflater.from(context), list, true)
         row.title.text = title
-        row.summary.text = scopesSummary(context, scopes, services)
+        row.summary.text = templateSummary(context, scopes, services)
         radios += row.newApps
         row.newApps.isChecked = value == current
         row.newApps.setOnClickListener { radio ->
@@ -52,23 +52,14 @@ fun showTemplates(context: Context) {
             // Only apps that get access from now on are new.
             if (value.isNotEmpty()) ScopeTemplates.markAllowedKnown()
         }
-        if (template != null) row.texts.setOnClickListener {
-            AppAlertDialogBuilder(context)
-                .setTitle(title)
-                .setItems(arrayOf(context.getString(R.string.scope_template_edit), context.getString(R.string.scope_template_delete))) { _, which ->
-                    dialog.dismiss()
-                    if (which == 0) editTemplate(context, template, reopen)
-                    else AppAlertDialogBuilder(context)
-                        .setTitle(R.string.scope_template_delete)
-                        .setMessage(title)
-                        // New apps no longer get a template that is gone.
-                        .setPositiveButton(android.R.string.ok) { _, _ -> ScopeTemplates.delete(template) }
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .setOnDismissListener { reopen() }
-                        .show()
-                }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
+        if (template != null) {
+            val edit = { _: View ->
+                dialog.dismiss()
+                editTemplate(context, template, reopen)
+            }
+            row.texts.setOnClickListener(edit)
+            row.edit.setOnClickListener(edit)
+            row.edit.visibility = View.VISIBLE
         }
     }
     // Without a template a new app gets everything, so "Everything" stands for none.

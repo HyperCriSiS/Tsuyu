@@ -25,6 +25,17 @@ class AppsFilterTest {
     }
 
     @Test
+    fun disabledFirstKeepsNameOrderInsideEachGroup() {
+        assertEquals(listOf("apple", "Berry", "Mango", "Zebra"), labels("", AppsSort.DISABLED_FIRST))
+        assertEquals(listOf("Berry", "Mango"), labels("org.sample", AppsSort.DISABLED_FIRST))
+    }
+
+    @Test
+    fun storedSortNamesStay() {
+        assertEquals(listOf("NAME", "ALLOWED_FIRST", "DISABLED_FIRST"), AppsSort.values().map { it.name })
+    }
+
+    @Test
     fun searchMatchesLabelAndPackageIgnoringCase() {
         assertEquals(listOf("Mango"), labels("MAN", AppsSort.NAME))
         assertEquals(listOf("Berry", "Mango"), labels("org.sample", AppsSort.NAME))
