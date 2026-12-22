@@ -499,7 +499,7 @@ def commands_end():
     time.sleep(3)
     if shell(left).strip() != "1":
         raise Failed("the command did not outlive the terminal")
-    open_tsuyu()
+    open_tab("Status", "Tsuyu is running")
     set_switch("Tsuyu API check", False)
     wait("end of the command after the revoke", lambda: shell(left).strip() == "0", 10)
     set_switch("Tsuyu API check", True)
