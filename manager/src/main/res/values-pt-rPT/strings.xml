@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">No MIUI e no HyperOS, ative também \"Depuração USB (Definições de segurança)\" e defina a poupança de bateria do Tsuyu como \"Sem restrições\".</string>
     <string name="diagnostics_vendor_samsung">O One UI coloca as aplicações não utilizadas em suspensão. Adicione o Tsuyu a \"Aplicações nunca em suspensão\" nas definições da bateria.</string>
     <string name="diagnostics_vendor_huawei">EMUI e MagicOS fecham as aplicações em segundo plano. Defina o Tsuyu como \"Gerir manualmente\" em arranque de aplicações e permita tudo.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS e realme UI param as aplicações em segundo plano e podem desativar a depuração sem fios. Permita atividade em segundo plano para o Tsuyu nas definições da bateria.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS e realme UI param as aplicações em segundo plano e podem desativar a depuração sem fios. Permita atividade em segundo plano para o Tsuyu nas definições da bateria. Se as aplicações não conseguirem obter acesso, ative \"Desativar monitorização de permissões\" nas Opções de programador e reinicie o Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS e OriginOS param as aplicações em segundo plano. Permita um consumo de energia elevado em segundo plano para o Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS e itel OS fecham as aplicações em segundo plano. Permita o arranque automático do Tsuyu e defina a utilização da bateria como \"Sem restrições\". Se o emparelhamento com a notificação não funcionar, ative \"Sincronização clássico\" nas Definições.</string>
     <string name="settings_advanced">Avançado</string>
     <string name="settings_legacy_pairing">Sincronização clássico</string>
     <string name="settings_legacy_pairing_summary">Introduzir o código de sincronização em uma caixa de diálogo em vez de uma notificação</string>

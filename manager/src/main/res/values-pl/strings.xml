@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">W MIUI i HyperOS włącz też \"Debugowanie USB (Ustawienia zabezpieczeń)\" i ustaw dla Tsuyu oszczędzanie baterii na \"Bez ograniczeń\".</string>
     <string name="diagnostics_vendor_samsung">One UI usypia nieużywane aplikacje. Dodaj Tsuyu do \"Aplikacji, które nigdy nie zasypiają\" w ustawieniach baterii.</string>
     <string name="diagnostics_vendor_huawei">EMUI i MagicOS zamykają aplikacje w tle. Ustaw Tsuyu na \"Zarządzaj ręcznie\" w ustawieniach uruchamiania aplikacji i zezwól na wszystko.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS i realme UI zatrzymują aplikacje w tle i mogą wyłączyć debugowanie bezprzewodowe. Zezwól Tsuyu na aktywność w tle w ustawieniach baterii.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS i realme UI zatrzymują aplikacje w tle i mogą wyłączyć debugowanie bezprzewodowe. Zezwól Tsuyu na aktywność w tle w ustawieniach baterii. Jeśli aplikacje nie mogą uzyskać dostępu, włącz \"Wyłącz monitorowanie uprawnień\" w Opcjach programisty i uruchom Tsuyu ponownie.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS i OriginOS zatrzymują aplikacje w tle. Zezwól Tsuyu na duże zużycie energii w tle.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS i itel OS zamykają aplikacje w tle. Zezwól na autostart Tsuyu i ustaw użycie baterii na \"Bez ograniczeń\". Jeśli parowanie przez powiadomienie nie działa, włącz \"Parowanie w oknie dialogowym\" w Ustawieniach.</string>
     <string name="settings_advanced">Zaawansowane</string>
     <string name="settings_legacy_pairing">Parowanie w oknie dialogowym</string>
     <string name="settings_legacy_pairing_summary">Wpisuj kod parowania w oknie dialogowym zamiast w powiadomieniu</string>

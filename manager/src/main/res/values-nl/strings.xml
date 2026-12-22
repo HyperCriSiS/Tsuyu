@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">Zet op MIUI en HyperOS ook \"USB-foutopsporing (Beveiligingsinstellingen)\" aan en stel de batterijbesparing voor Tsuyu in op \"Geen beperkingen\".</string>
     <string name="diagnostics_vendor_samsung">One UI zet ongebruikte apps in slaapstand. Voeg Tsuyu toe aan \"Apps die nooit slapen\" in de batterij-instellingen.</string>
     <string name="diagnostics_vendor_huawei">EMUI en MagicOS sluiten apps op de achtergrond. Stel Tsuyu in op \"Handmatig beheren\" onder app-start en sta alles toe.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stoppen apps op de achtergrond en kunnen draadloze foutopsporing uitzetten. Sta achtergrondactiviteit voor Tsuyu toe in de batterij-instellingen.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stoppen apps op de achtergrond en kunnen draadloze foutopsporing uitzetten. Sta achtergrondactiviteit voor Tsuyu toe in de batterij-instellingen. Als apps geen toegang krijgen, zet dan \"Toestemmingscontrole uitschakelen\" aan in Ontwikkelaarsopties en start Tsuyu opnieuw.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS en OriginOS stoppen apps op de achtergrond. Sta hoog stroomverbruik op de achtergrond toe voor Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS en itel OS sluiten apps op de achtergrond. Sta automatisch starten toe voor Tsuyu en stel het batterijgebruik in op \"Onbeperkt\". Werkt koppelen via de melding niet, zet dan \"Oude koppelmethode\" aan in Instellingen.</string>
     <string name="settings_advanced">Geavanceerd</string>
     <string name="settings_legacy_pairing">Oude koppelmethode</string>
     <string name="settings_legacy_pairing_summary">Voer de koppelingscode in via een venster in plaats van een melding</string>

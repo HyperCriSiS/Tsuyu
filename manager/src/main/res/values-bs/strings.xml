@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">Na MIUI i HyperOS uključite i \"USB otklanjanje grešaka (Sigurnosne postavke)\" te postavite štednju baterije za Tsuyu na \"Bez ograničenja\".</string>
     <string name="diagnostics_vendor_samsung">One UI uspavljuje nekorištene aplikacije. Dodajte Tsuyu u \"Aplikacije koje nikad ne spavaju\" u postavkama baterije.</string>
     <string name="diagnostics_vendor_huawei">EMUI i MagicOS zatvaraju aplikacije u pozadini. Postavite Tsuyu na \"Upravljaj ručno\" u pokretanju aplikacija i dozvolite sve.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS i realme UI zaustavljaju aplikacije u pozadini i mogu isključiti bežično otklanjanje grešaka. Dozvolite aktivnost u pozadini za Tsuyu u njegovim postavkama baterije.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS i realme UI zaustavljaju aplikacije u pozadini i mogu isključiti bežično otklanjanje grešaka. Dozvolite aktivnost u pozadini za Tsuyu u njegovim postavkama baterije. Ako aplikacije ne mogu dobiti pristup, uključite \"Onemogući praćenje dozvola\" u opcijama za programere i ponovo pokrenite Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS i OriginOS zaustavljaju aplikacije u pozadini. Dozvolite Tsuyu visoku potrošnju energije u pozadini.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS i itel OS zatvaraju aplikacije u pozadini. Dozvolite automatsko pokretanje za Tsuyu i postavite njegovu potrošnju baterije na \"Neograničeno\". Ako uparivanje putem obavještenja ne radi, uključite \"Staro uparivanje\" u Postavkama.</string>
     <string name="settings_advanced">Napredno</string>
     <string name="settings_legacy_pairing">Staro uparivanje</string>
     <string name="settings_legacy_pairing_summary">Unesite kod za uparivanje u dijalogu umjesto u obavještenju</string>

@@ -117,6 +117,8 @@ class DiagnosticsTest {
         assertEquals(Vendor.OPPO, Diagnostics.vendor("realme"))
         assertEquals(Vendor.SAMSUNG, Diagnostics.vendor("samsung"))
         assertEquals(Vendor.VIVO, Diagnostics.vendor("vivo"))
+        assertEquals(Vendor.TRANSSION, Diagnostics.vendor("TECNO"))
+        assertEquals(Vendor.TRANSSION, Diagnostics.vendor("INFINIX MOBILITY LIMITED"))
         assertNull(Diagnostics.vendor("Google"))
     }
 

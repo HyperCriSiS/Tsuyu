@@ -258,8 +258,9 @@
     <string name="diagnostics_vendor_xiaomi">On MIUI and HyperOS, also turn on \"USB debugging (Security settings)\" and set the battery saver for Tsuyu to \"No restrictions\".</string>
     <string name="diagnostics_vendor_samsung">One UI puts unused apps to sleep. Add Tsuyu to \"Never sleeping apps\" in the battery settings.</string>
     <string name="diagnostics_vendor_huawei">EMUI and MagicOS close background apps. Set Tsuyu to \"Manage manually\" under app launch and allow everything.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS and realme UI stop background apps and may turn off wireless debugging. Allow background activity for Tsuyu in its battery settings.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS and realme UI stop background apps and may turn off wireless debugging. Allow background activity for Tsuyu in its battery settings. If apps cannot get access, turn on \"Disable permission monitoring\" in Developer options and restart Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS and OriginOS stop background apps. Allow high background power use for Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS and itel OS close background apps. Allow auto-start for Tsuyu and set its battery usage to \"Unrestricted\". If pairing with the notification does not work, turn on \"Legacy pairing\" in Settings.</string>
     <string name="settings_advanced">Advanced</string>
     <string name="settings_legacy_pairing">Legacy pairing</string>
     <string name="settings_legacy_pairing_summary">Enter the pairing code in a dialog instead of a notification</string>

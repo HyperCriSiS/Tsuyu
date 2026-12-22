@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">No MIUI e no HyperOS, ative também \"Depuração USB (Configurações de segurança)\" e defina a economia de bateria do Tsuyu como \"Sem restrições\".</string>
     <string name="diagnostics_vendor_samsung">A One UI coloca apps não usados em repouso. Adicione o Tsuyu a \"Apps que nunca entram em repouso\" nas configurações da bateria.</string>
     <string name="diagnostics_vendor_huawei">EMUI e MagicOS fecham apps em segundo plano. Defina o Tsuyu como \"Gerenciar manualmente\" em inicialização de apps e permita tudo.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS e realme UI interrompem apps em segundo plano e podem desativar a depuração sem fio. Permita atividade em segundo plano para o Tsuyu nas configurações da bateria.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS e realme UI interrompem apps em segundo plano e podem desativar a depuração sem fio. Permita atividade em segundo plano para o Tsuyu nas configurações da bateria. Se os apps não conseguirem acesso, ative \"Desativar monitoramento de permissões\" nas Opções do desenvolvedor e reinicie o Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS e OriginOS interrompem apps em segundo plano. Permita alto consumo de energia em segundo plano para o Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS e itel OS fecham apps em segundo plano. Permita a inicialização automática do Tsuyu e defina o uso de bateria dele como \"Sem restrições\". Se o pareamento pela notificação não funcionar, ative \"Pareamento clássico\" nas Configurações.</string>
     <string name="settings_advanced">Avançado</string>
     <string name="settings_legacy_pairing">Pareamento clássico</string>
     <string name="settings_legacy_pairing_summary">Digitar o código de pareamento em uma caixa de diálogo em vez de uma notificação</string>

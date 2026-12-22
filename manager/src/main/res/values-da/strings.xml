@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">På MIUI og HyperOS skal du også slå \"USB-fejlfinding (Sikkerhedsindstillinger)\" til og sætte batterisparer for Tsuyu til \"Ingen begrænsninger\".</string>
     <string name="diagnostics_vendor_samsung">One UI sætter ubrugte apps i dvale. Føj Tsuyu til \"Apps, der aldrig sover\" i batteriindstillingerne.</string>
     <string name="diagnostics_vendor_huawei">EMUI og MagicOS lukker apps i baggrunden. Sæt Tsuyu til \"Administrer manuelt\" under appstart, og tillad alt.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS og realme UI stopper apps i baggrunden og kan slå trådløs fejlfinding fra. Tillad baggrundsaktivitet for Tsuyu i dens batteriindstillinger.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS og realme UI stopper apps i baggrunden og kan slå trådløs fejlfinding fra. Tillad baggrundsaktivitet for Tsuyu i dens batteriindstillinger. Hvis apps ikke kan få adgang, så slå \"Deaktiver overvågning af tilladelser\" til i Udviklerindstillinger, og genstart Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS og OriginOS stopper apps i baggrunden. Tillad højt strømforbrug i baggrunden for Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS og itel OS lukker apps i baggrunden. Tillad automatisk start for Tsuyu, og sæt dens batteriforbrug til \"Ubegrænset\". Hvis parring med notifikationen ikke virker, så slå \"Ældre parring\" til i Indstillinger.</string>
     <string name="settings_advanced">Avanceret</string>
     <string name="settings_legacy_pairing">Ældre parring</string>
     <string name="settings_legacy_pairing_summary">Indtast parringskoden i en dialog i stedet for en notifikation</string>

@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">V sistemih MIUI in HyperOS vklopite tudi \"Odpravljanje napak prek USB (Varnostne nastavitve)\" in za Tsuyu nastavite varčevanje z baterijo na \"Brez omejitev\".</string>
     <string name="diagnostics_vendor_samsung">One UI uspava neuporabljene aplikacije. Dodajte Tsuyu med \"Aplikacije, ki nikoli ne spijo\" v nastavitvah baterije.</string>
     <string name="diagnostics_vendor_huawei">EMUI in MagicOS zapirata aplikacije v ozadju. Nastavite Tsuyu na \"Upravljaj ročno\" pri zagonu aplikacij in dovolite vse.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS in realme UI ustavljata aplikacije v ozadju in lahko izklopita brezžično odpravljanje napak. Dovolite dejavnost v ozadju za Tsuyu v nastavitvah baterije.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS in realme UI ustavljata aplikacije v ozadju in lahko izklopita brezžično odpravljanje napak. Dovolite dejavnost v ozadju za Tsuyu v nastavitvah baterije. Če aplikacije ne morejo dobiti dostopa, v možnostih za razvijalce vklopite \"Onemogoči spremljanje dovoljenj\" in znova zaženite Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS in OriginOS ustavljata aplikacije v ozadju. Dovolite Tsuyu visoko porabo energije v ozadju.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS in itel OS zapirajo aplikacije v ozadju. Dovolite samodejni zagon za Tsuyu in porabo baterije nastavite na \"Neomejeno\". Če seznanjanje z obvestilom ne deluje, v Nastavitvah vklopite \"Starejše seznanjanje\".</string>
     <string name="settings_advanced">Napredno</string>
     <string name="settings_legacy_pairing">Starejše seznanjanje</string>
     <string name="settings_legacy_pairing_summary">Kodo za seznanitev vnesi v pogovornem oknu namesto v obvestilu</string>

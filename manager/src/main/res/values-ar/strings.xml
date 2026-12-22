@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">في MIUI وHyperOS، فعّل أيضاً \"تصحيح أخطاء USB (إعدادات الأمان)\" واضبط موفّر البطارية لـ Tsuyu على \"بدون قيود\".</string>
     <string name="diagnostics_vendor_samsung">يضع One UI التطبيقات غير المستخدمة في وضع السكون. أضف Tsuyu إلى \"التطبيقات التي لا تنام أبداً\" في إعدادات البطارية.</string>
     <string name="diagnostics_vendor_huawei">يغلق EMUI وMagicOS تطبيقات الخلفية. اضبط Tsuyu على \"الإدارة يدوياً\" ضمن تشغيل التطبيقات واسمح بكل شيء.</string>
-    <string name="diagnostics_vendor_oppo">يوقف ColorOS وrealme UI تطبيقات الخلفية وقد يوقفان تصحيح الأخطاء اللاسلكي. اسمح بالنشاط في الخلفية لـ Tsuyu في إعدادات البطارية الخاصة به.</string>
+    <string name="diagnostics_vendor_oppo">يوقف ColorOS وrealme UI تطبيقات الخلفية وقد يوقفان تصحيح الأخطاء اللاسلكي. اسمح بالنشاط في الخلفية لـ Tsuyu في إعدادات البطارية الخاصة به. إذا تعذّر على التطبيقات الحصول على الوصول، ففعّل \"إيقاف مراقبة الأذونات\" في خيارات المطور وأعد تشغيل Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">يوقف Funtouch OS وOriginOS تطبيقات الخلفية. اسمح لـ Tsuyu باستهلاك عالٍ للطاقة في الخلفية.</string>
+    <string name="diagnostics_vendor_transsion">تغلق HiOS وXOS وitel OS تطبيقات الخلفية. اسمح بالتشغيل التلقائي لـ Tsuyu واضبط استخدامه للبطارية على \"غير مقيّد\". إذا لم ينجح الإقران عبر الإشعار، ففعّل \"الإقران القديم\" في الإعدادات.</string>
     <string name="settings_advanced">إعدادات متقدمة</string>
     <string name="settings_legacy_pairing">الإقران القديم</string>
     <string name="settings_legacy_pairing_summary">إدخال رمز الإقران في مربع حوار بدلًا من إشعار</string>

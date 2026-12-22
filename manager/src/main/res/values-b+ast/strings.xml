@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">En MIUI y HyperOS, activa tamién \"Depuración USB (Axustes de seguridá)\" y establez l\'aforrador de batería de Tsuyu en \"Ensin restricciones\".</string>
     <string name="diagnostics_vendor_samsung">One UI pon les aplicaciones ensin usu a dormir. Amiesta Tsuyu a \"Aplicaciones que nunca duermen\" nos axustes de batería.</string>
     <string name="diagnostics_vendor_huawei">EMUI y MagicOS zarren les aplicaciones en segundu planu. Establez Tsuyu en \"Xestionar manualmente\" n\'aniciu d\'aplicaciones y permite too.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS y realme UI paren les aplicaciones en segundu planu y puen desactivar la depuración inalámbrica. Permite l\'actividá en segundu planu pa Tsuyu nos sos axustes de batería.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS y realme UI paren les aplicaciones en segundu planu y puen desactivar la depuración inalámbrica. Permite l\'actividá en segundu planu pa Tsuyu nos sos axustes de batería. Si les aplicaciones nun puen consiguir accesu, activa \"Desactivar la supervisión de permisos\" nes opciones de desendolcador y reanicia Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS y OriginOS paren les aplicaciones en segundu planu. Permite un conseumu altu d\'enerxía en segundu planu pa Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS y itel OS zarren les aplicaciones en segundu planu. Permite l\'aniciu automáticu de Tsuyu y pon l\'usu de batería en \"Ensin restricciones\". Si l\'enllaz cola notificación nun funciona, activa \"Enllaz clásicu\" nos axustes.</string>
     <string name="settings_advanced">Avanzao</string>
     <string name="settings_legacy_pairing">Enllaz clásicu</string>
     <string name="settings_legacy_pairing_summary">Introduz el códigu d\'enllaz nun diálogu en cuantes de nuna notificación</string>

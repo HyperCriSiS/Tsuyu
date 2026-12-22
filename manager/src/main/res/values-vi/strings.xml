@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">Trên MIUI và HyperOS, hãy bật thêm \"Gỡ lỗi USB (Cài đặt bảo mật)\" và đặt chế độ tiết kiệm pin của Tsuyu thành \"Không hạn chế\".</string>
     <string name="diagnostics_vendor_samsung">One UI đưa các ứng dụng không dùng vào chế độ ngủ. Hãy thêm Tsuyu vào \"Ứng dụng không bao giờ ngủ\" trong cài đặt pin.</string>
     <string name="diagnostics_vendor_huawei">EMUI và MagicOS đóng các ứng dụng chạy nền. Đặt Tsuyu thành \"Quản lý thủ công\" trong phần khởi chạy ứng dụng và cho phép tất cả.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS và realme UI dừng các ứng dụng chạy nền và có thể tắt gỡ lỗi không dây. Hãy cho phép Tsuyu hoạt động nền trong cài đặt pin.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS và realme UI dừng các ứng dụng chạy nền và có thể tắt gỡ lỗi không dây. Hãy cho phép Tsuyu hoạt động nền trong cài đặt pin. Nếu ứng dụng không được cấp quyền truy cập, hãy bật \"Tắt giám sát quyền\" trong Tùy chọn nhà phát triển rồi khởi động lại Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS và OriginOS dừng các ứng dụng chạy nền. Hãy cho phép Tsuyu tiêu thụ nhiều điện ở chế độ nền.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS và itel OS đóng các ứng dụng chạy nền. Hãy cho phép Tsuyu tự khởi chạy và đặt mức sử dụng pin thành \"Không hạn chế\". Nếu không ghép nối được bằng thông báo, hãy bật \"Ghép nối kiểu cũ\" trong Cài đặt.</string>
     <string name="settings_advanced">Nâng cao</string>
     <string name="settings_legacy_pairing">Ghép nối kiểu cũ</string>
     <string name="settings_legacy_pairing_summary">Nhập mã ghép nối trong hộp thoại thay vì trong thông báo</string>

@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">Na MIUI a HyperOS zapinj tež \"USB-wotstronjenje zmylkow (Wěstotne nastajenja)\" a nastaj spórjenje batorije za Tsuyu na \"Žane wobmjezowanja\".</string>
     <string name="diagnostics_vendor_samsung">One UI połožuje njewužiwane nałoženja spać. Přidaj Tsuyu k \"Nałoženja, kotrež ženje njespja\" w nastajenjach batorije.</string>
     <string name="diagnostics_vendor_huawei">EMUI a MagicOS začinjatej nałoženja w pozadku. Nastaj Tsuyu na \"Manuelnje zrjadować\" pod startowanjom nałoženjow a dowoł wšitko.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS a realme UI zastajitej nałoženja w pozadku a móžetej bjezdrótowe wotstronjenje zmylkow wupinyć. Dowoł aktiwitu w pozadku za Tsuyu w jeho nastajenjach batorije.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS a realme UI zastajitej nałoženja w pozadku a móžetej bjezdrótowe wotstronjenje zmylkow wupinyć. Dowoł aktiwitu w pozadku za Tsuyu w jeho nastajenjach batorije. Jeli nałoženja njedóstanu přistup, zapiń \"Dohladowanje prawow znjemóžnić\" we wuwiwarskich opcijach a startuj Tsuyu znowa.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS a OriginOS zastajitej nałoženja w pozadku. Dowoł wysoke wužiwanje energije w pozadku za Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS a itel OS začinjeja nałoženja w pozadku. Dowol awtomatiski start za Tsuyu a staj wužiwanje batorije na \"Njewobmjezowane\". Jeli zwjazanje ze zdźělenku njefunguje, zapiń \"Stare zwjazanje\" w nastajenjach.</string>
     <string name="settings_advanced">Rozšěrjene</string>
     <string name="settings_legacy_pairing">Stare zwjazanje</string>
     <string name="settings_legacy_pairing_summary">Kod zwjazanja w dialogu město w zdźělence zapisać</string>

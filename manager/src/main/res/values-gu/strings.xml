@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI અને HyperOS પર \"USB ડિબગિંગ (સુરક્ષા સેટિંગ)\" પણ ચાલુ કરો અને Tsuyu માટે બૅટરી સેવર \"કોઈ પ્રતિબંધ નથી\" પર સેટ કરો.</string>
     <string name="diagnostics_vendor_samsung">One UI ન વપરાતી ઍપને ઊંઘમાં મૂકે છે. બૅટરી સેટિંગમાં Tsuyu ને \"ક્યારેય ન ઊંઘતી ઍપ\" માં ઉમેરો.</string>
     <string name="diagnostics_vendor_huawei">EMUI અને MagicOS બૅકગ્રાઉન્ડ ઍપ બંધ કરે છે. ઍપ લૉન્ચ હેઠળ Tsuyu ને \"મેન્યુઅલી મેનેજ કરો\" પર સેટ કરો અને બધું મંજૂર કરો.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS અને realme UI બૅકગ્રાઉન્ડ ઍપ બંધ કરે છે અને વાયરલેસ ડિબગિંગ બંધ કરી શકે છે. Tsuyu ના બૅટરી સેટિંગમાં તેના માટે બૅકગ્રાઉન્ડ પ્રવૃત્તિની મંજૂરી આપો.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS અને realme UI બૅકગ્રાઉન્ડ ઍપ બંધ કરે છે અને વાયરલેસ ડિબગિંગ બંધ કરી શકે છે. Tsuyu ના બૅટરી સેટિંગમાં તેના માટે બૅકગ્રાઉન્ડ પ્રવૃત્તિની મંજૂરી આપો. જો ઍપને ઍક્સેસ ન મળે, તો ડેવલપર વિકલ્પોમાં \"પરવાનગી મોનિટરિંગ બંધ કરો\" ચાલુ કરો અને Tsuyu ફરી શરૂ કરો.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS અને OriginOS બૅકગ્રાઉન્ડ ઍપ બંધ કરે છે. Tsuyu ને બૅકગ્રાઉન્ડમાં વધુ પાવર વપરાશની મંજૂરી આપો.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS અને itel OS બૅકગ્રાઉન્ડ ઍપ બંધ કરે છે. Tsuyu ને ઑટો-સ્ટાર્ટની મંજૂરી આપો અને તેનો બૅટરી વપરાશ \"અપ્રતિબંધિત\" પર સેટ કરો. જો નોટિફિકેશનથી જોડાણ ન થાય, તો સેટિંગમાં \"જૂની રીતે જોડાણ\" ચાલુ કરો.</string>
     <string name="settings_advanced">વિગતવાર</string>
     <string name="settings_legacy_pairing">જૂની રીતે જોડાણ</string>
     <string name="settings_legacy_pairing_summary">નોટિફિકેશનને બદલે ડાયલૉગમાં પેરિંગ કોડ દાખલ કરો</string>

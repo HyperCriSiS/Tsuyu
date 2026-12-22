@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">在 MIUI 和 HyperOS 上，还需开启\"USB 调试（安全设置）\"，并将 Tsuyu 的省电策略设为\"无限制\"。</string>
     <string name="diagnostics_vendor_samsung">One UI 会让未使用的应用进入休眠。请在电池设置中将 Tsuyu 添加到\"永不休眠的应用\"。</string>
     <string name="diagnostics_vendor_huawei">EMUI 和 MagicOS 会关闭后台应用。请在应用启动管理中将 Tsuyu 设为\"手动管理\"并允许全部选项。</string>
-    <string name="diagnostics_vendor_oppo">ColorOS 和 realme UI 会停止后台应用，并可能关闭无线调试。请在电池设置中允许 Tsuyu 后台活动。</string>
+    <string name="diagnostics_vendor_oppo">ColorOS 和 realme UI 会停止后台应用，并可能关闭无线调试。请在电池设置中允许 Tsuyu 后台活动。如果应用无法获得访问权限，请在开发者选项中开启\"禁止权限监控\"，然后重启 Tsuyu。</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS 和 OriginOS 会停止后台应用。请允许 Tsuyu 在后台高耗电运行。</string>
+    <string name="diagnostics_vendor_transsion">HiOS、XOS 和 itel OS 会关闭后台应用。请允许 Tsuyu 自启动，并将其电池用量设为\"无限制\"。如果无法通过通知配对，请在设置中开启\"传统配对\"。</string>
     <string name="settings_advanced">高级</string>
     <string name="settings_legacy_pairing">传统配对</string>
     <string name="settings_legacy_pairing_summary">在对话框而不是通知中输入配对码</string>

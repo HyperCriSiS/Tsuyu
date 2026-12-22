@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUIとHyperOSでは、\"USBデバッグ(セキュリティ設定)\"もオンにし、Tsuyuの省電力設定を\"制限なし\"にしてください。</string>
     <string name="diagnostics_vendor_samsung">One UIは使われていないアプリをスリープ状態にします。バッテリー設定の\"スリープしないアプリ\"にTsuyuを追加してください。</string>
     <string name="diagnostics_vendor_huawei">EMUIとMagicOSはバックグラウンドのアプリを終了します。アプリの起動管理でTsuyuを\"手動で管理\"にし、すべて許可してください。</string>
-    <string name="diagnostics_vendor_oppo">ColorOSとrealme UIはバックグラウンドのアプリを停止し、ワイヤレスデバッグをオフにすることがあります。バッテリー設定でTsuyuのバックグラウンド動作を許可してください。</string>
+    <string name="diagnostics_vendor_oppo">ColorOSとrealme UIはバックグラウンドのアプリを停止し、ワイヤレスデバッグをオフにすることがあります。バッテリー設定でTsuyuのバックグラウンド動作を許可してください。アプリがアクセスできない場合は、開発者向けオプションで\"権限の監視を無効にする\"をオンにして、Tsuyuを再起動してください。</string>
     <string name="diagnostics_vendor_vivo">Funtouch OSとOriginOSはバックグラウンドのアプリを停止します。Tsuyuにバックグラウンドでの高消費電力を許可してください。</string>
+    <string name="diagnostics_vendor_transsion">HiOS、XOS、itel OSはバックグラウンドのアプリを終了します。Tsuyuの自動起動を許可し、バッテリー使用量を\"制限なし\"に設定してください。通知を使ったペア設定ができない場合は、設定で\"従来のペア設定\"をオンにしてください。</string>
     <string name="settings_advanced">詳細設定</string>
     <string name="settings_legacy_pairing">従来のペア設定</string>
     <string name="settings_legacy_pairing_summary">ペア設定コードを通知ではなくダイアログで入力します</string>

@@ -224,8 +224,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI ve HyperOS\'ta ayrıca \"USB hata ayıklama (Güvenlik ayarları)\" seçeneğini açın ve Tsuyu için pil tasarrufunu \"Kısıtlama yok\" olarak ayarlayın.</string>
     <string name="diagnostics_vendor_samsung">One UI, kullanılmayan uygulamaları uyku moduna alır. Pil ayarlarında Tsuyu\'yu \"Hiç uyumayan uygulamalar\"a ekleyin.</string>
     <string name="diagnostics_vendor_huawei">EMUI ve MagicOS arka plandaki uygulamaları kapatır. Uygulama başlatma bölümünde Tsuyu\'yu \"Elle yönet\" olarak ayarlayın ve her şeye izin verin.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS ve realme UI arka plandaki uygulamaları durdurur ve kablosuz hata ayıklamayı kapatabilir. Pil ayarlarında Tsuyu için arka plan etkinliğine izin verin.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS ve realme UI arka plandaki uygulamaları durdurur ve kablosuz hata ayıklamayı kapatabilir. Pil ayarlarında Tsuyu için arka plan etkinliğine izin verin. Uygulamalar erişim alamıyorsa Geliştirici seçenekleri\'nde \"İzin izlemeyi devre dışı bırak\"ı açın ve Tsuyu\'yu yeniden başlatın.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS ve OriginOS arka plandaki uygulamaları durdurur. Tsuyu için arka planda yüksek güç kullanımına izin verin.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS ve itel OS arka plandaki uygulamaları kapatır. Tsuyu için otomatik başlatmaya izin verin ve pil kullanımını \"Kısıtlanmamış\" olarak ayarlayın. Bildirimle eşleme çalışmazsa Ayarlar\'da \"Eski eşleme\"yi açın.</string>
     <string name="settings_advanced">Gelişmiş</string>
     <string name="settings_legacy_pairing">Eski eşleme</string>
     <string name="settings_legacy_pairing_summary">Eşleme kodunu bildirim yerine bir pencerede girin</string>
