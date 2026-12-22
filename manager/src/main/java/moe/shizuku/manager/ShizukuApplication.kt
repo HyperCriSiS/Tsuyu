@@ -8,6 +8,7 @@ import android.os.Build
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import com.topjohnwu.superuser.Shell
+import kotlin.concurrent.thread
 import moe.shizuku.manager.ktx.logd
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootReminderReceiver
@@ -17,6 +18,7 @@ import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UsageInsight
+import moe.shizuku.manager.utils.UsbDefault
 import moe.shizuku.manager.worker.BackupWorker
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.core.util.BuildUtils.atLeast30
@@ -69,6 +71,8 @@ class ShizukuApplication : Application() {
             }
         }
         Shizuku.addBinderReceivedListenerSticky { TrustedWifi.check(context) }
+        // The setting comes back on some devices, so it is read again with every server.
+        Shizuku.addBinderReceivedListenerSticky { thread { UsbDefault.refresh() } }
         // Loads the state machine: its binder listener replaces a server that an app update left behind.
         ShizukuStateMachine.get()
         // What the usage indicator shows is stale without the server and when this process starts anew.

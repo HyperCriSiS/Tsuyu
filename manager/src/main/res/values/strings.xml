@@ -252,6 +252,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu uses notifications for pairing and to report start problems.</string>
     <string name="diagnostics_hint_boot">Start on boot also needs battery optimization off and local network access.</string>
     <string name="diagnostics_hint_service">Start it on the home screen.</string>
+    <string name="diagnostics_usb_default">Default USB configuration</string>
+    <string name="diagnostics_hint_usb_default">Android switches USB each time the screen locks, and that can stop Tsuyu. \"No data transfer\" prevents it.</string>
+    <string name="usb_default_change_message">Set it to \"No data transfer\"? Tsuyu may stop for a moment and then start again.\n\nTo copy files over USB later, choose file transfer in the USB notification.</string>
+    <string name="usb_default_change">Change</string>
     <string name="diagnostics_copy_report">Copy report</string>
     <string name="diagnostics_report_copied">Report copied</string>
     <string name="diagnostics_device">Known issue on this device</string>
