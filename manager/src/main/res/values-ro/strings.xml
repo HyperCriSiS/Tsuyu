@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android comută USB de fiecare dată când ecranul se blochează, iar asta poate opri Tsuyu. \"Fără transfer de date\" previne acest lucru.</string>
     <string name="usb_default_change_message">Setezi la \"Fără transfer de date\"? Acest lucru poate opri Tsuyu. Dacă nu revine singur, pornește-l din nou.\n\nCa să copiezi mai târziu fișiere prin USB, alege transferul de fișiere în notificarea USB.</string>
     <string name="usb_default_change">Schimbă</string>
-    <string name="diagnostics_copy_report">Copiază raportul</string>
+    <string name="diagnostics_report">Afișează raportul</string>
+    <string name="diagnostics_report_note">Citește-l înainte să îl trimiți. Nu conține numele aplicațiilor și rețelelor și nicio adresă.</string>
     <string name="diagnostics_report_copied">Raport copiat</string>
     <string name="diagnostics_device">Problemă cunoscută pe acest dispozitiv</string>
     <string name="diagnostics_vendor_xiaomi">Pe MIUI și HyperOS, activează și \"Depanare USB (Setări de securitate)\" și setează economisirea bateriei pentru Tsuyu la \"Fără restricții\".</string>

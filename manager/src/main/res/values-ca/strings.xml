@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android canvia el mode USB cada vegada que es bloqueja la pantalla, i això pot aturar Tsuyu. «Sense transferència de dades» ho evita.</string>
     <string name="usb_default_change_message">Voleu definir-ho com a «Sense transferència de dades»? Això pot aturar Tsuyu. Si no torna a engegar-se sol, inicieu-lo de nou.\n\nPer copiar fitxers per USB més endavant, trieu la transferència de fitxers a la notificació d\'USB.</string>
     <string name="usb_default_change">Canvia</string>
-    <string name="diagnostics_copy_report">Copia l\'informe</string>
+    <string name="diagnostics_report">Mostra l\'informe</string>
+    <string name="diagnostics_report_note">Llegiu-ho abans d\'enviar-ho. No inclou els noms d\'aplicacions i xarxes ni cap adreça.</string>
     <string name="diagnostics_report_copied">Informe copiat</string>
     <string name="diagnostics_device">Problema conegut en aquest dispositiu</string>
     <string name="diagnostics_vendor_xiaomi">A MIUI i HyperOS, activeu també \"Depuració USB (Configuració de seguretat)\" i definiu l\'estalvi de bateria de Tsuyu com a \"Sense restriccions\".</string>

@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android cambia la modalità USB ogni volta che lo schermo si blocca, e questo può fermare Tsuyu. \"Nessun trasferimento di dati\" lo impedisce.</string>
     <string name="usb_default_change_message">Impostare su \"Nessun trasferimento di dati\"? Questo può arrestare Tsuyu. Se non riparte da solo, avvialo di nuovo.\n\nPer copiare file tramite USB in seguito, scegli il trasferimento file nella notifica USB.</string>
     <string name="usb_default_change">Cambia</string>
-    <string name="diagnostics_copy_report">Copia report</string>
+    <string name="diagnostics_report">Mostra rapporto</string>
+    <string name="diagnostics_report_note">Leggilo prima di inviarlo. Non contiene i nomi di app e reti né alcun indirizzo.</string>
     <string name="diagnostics_report_copied">Report copiato</string>
     <string name="diagnostics_device">Problema noto su questo dispositivo</string>
     <string name="diagnostics_vendor_xiaomi">Su MIUI e HyperOS, attiva anche \"Debug USB (Impostazioni di sicurezza)\" e imposta il risparmio batteria di Tsuyu su \"Nessuna restrizione\".</string>

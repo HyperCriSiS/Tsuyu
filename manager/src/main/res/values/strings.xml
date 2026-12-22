@@ -256,7 +256,8 @@
     <string name="diagnostics_hint_usb_default">Android switches USB each time the screen locks, and that can stop Tsuyu. \"No data transfer\" prevents it.</string>
     <string name="usb_default_change_message">Set it to \"No data transfer\"? This can stop Tsuyu. If it does not come back by itself, start it again.\n\nTo copy files over USB later, choose file transfer in the USB notification.</string>
     <string name="usb_default_change">Change</string>
-    <string name="diagnostics_copy_report">Copy report</string>
+    <string name="diagnostics_report">Show report</string>
+    <string name="diagnostics_report_note">Read this before you send it. It leaves out the names of apps and networks and all addresses.</string>
     <string name="diagnostics_report_copied">Report copied</string>
     <string name="diagnostics_device">Known issue on this device</string>
     <string name="diagnostics_vendor_xiaomi">On MIUI and HyperOS, also turn on \"USB debugging (Security settings)\" and set the battery saver for Tsuyu to \"No restrictions\".</string>

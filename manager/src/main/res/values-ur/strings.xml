@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">اسکرین لاک ہونے پر ہر بار Android ‏USB کو تبدیل کرتا ہے، اور اس سے Tsuyu رک سکتا ہے۔ \"کوئی ڈیٹا منتقلی نہیں\" اس سے بچاتا ہے۔</string>
     <string name="usb_default_change_message">اسے \"کوئی ڈیٹا منتقلی نہیں\" پر سیٹ کریں؟ اس سے Tsuyu رک سکتا ہے۔ اگر یہ خود واپس نہ آئے تو اسے دوبارہ شروع کریں۔\n\nبعد میں USB کے ذریعے فائلیں کاپی کرنے کے لیے، USB اطلاع میں فائل منتقلی منتخب کریں۔</string>
     <string name="usb_default_change">تبدیل کریں</string>
-    <string name="diagnostics_copy_report">رپورٹ کاپی کریں</string>
+    <string name="diagnostics_report">رپورٹ دکھائیں</string>
+    <string name="diagnostics_report_note">بھیجنے سے پہلے اسے پڑھ لیں۔ اس میں ایپس اور نیٹ ورکس کے نام اور کوئی پتہ شامل نہیں۔</string>
     <string name="diagnostics_report_copied">رپورٹ کاپی ہو گئی</string>
     <string name="diagnostics_device">اس آلے پر معلوم مسئلہ</string>
     <string name="diagnostics_vendor_xiaomi">MIUI اور HyperOS پر \"USB debugging (Security settings)\" بھی آن کریں اور Tsuyu کے لیے بیٹری سیور کو \"کوئی پابندی نہیں\" پر سیٹ کریں۔</string>

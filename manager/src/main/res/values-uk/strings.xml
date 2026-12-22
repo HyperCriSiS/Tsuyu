@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android перемикає USB щоразу, коли блокується екран, і це може зупинити Tsuyu. Варіант \"Без передавання даних\" запобігає цьому.</string>
     <string name="usb_default_change_message">Вибрати \"Без передавання даних\"? Це може зупинити Tsuyu. Якщо він не запуститься сам, запустіть його знову.\n\nЩоб пізніше копіювати файли через USB, виберіть передавання файлів у сповіщенні USB.</string>
     <string name="usb_default_change">Змінити</string>
-    <string name="diagnostics_copy_report">Копіювати звіт</string>
+    <string name="diagnostics_report">Показати звіт</string>
+    <string name="diagnostics_report_note">Прочитайте його перед надсиланням. У ньому немає назв застосунків і мереж та жодних адрес.</string>
     <string name="diagnostics_report_copied">Звіт скопійовано</string>
     <string name="diagnostics_device">Відома проблема на цьому пристрої</string>
     <string name="diagnostics_vendor_xiaomi">На MIUI і HyperOS також увімкніть \"Налагодження USB (Налаштування безпеки)\" і встановіть для Tsuyu режим економії заряду \"Без обмежень\".</string>

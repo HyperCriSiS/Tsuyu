@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android prebacuje USB svaki put kada se ekran zaključa, a to može zaustaviti Tsuyu. \"Bez prijenosa podataka\" to sprječava.</string>
     <string name="usb_default_change_message">Postaviti na \"Bez prijenosa podataka\"? Ovo može zaustaviti Tsuyu. Ako se ne pokrene sam, pokrenite ga ponovo.\n\nDa biste kasnije kopirali fajlove preko USB-a, odaberite prijenos fajlova u USB obavještenju.</string>
     <string name="usb_default_change">Promijeni</string>
-    <string name="diagnostics_copy_report">Kopiraj izvještaj</string>
+    <string name="diagnostics_report">Prikaži izvještaj</string>
+    <string name="diagnostics_report_note">Pročitajte ovo prije slanja. Imena aplikacija i mreža te sve adrese su izostavljeni.</string>
     <string name="diagnostics_report_copied">Izvještaj kopiran</string>
     <string name="diagnostics_device">Poznat problem na ovom uređaju</string>
     <string name="diagnostics_vendor_xiaomi">Na MIUI i HyperOS uključite i \"USB otklanjanje grešaka (Sigurnosne postavke)\" te postavite štednju baterije za Tsuyu na \"Bez ograničenja\".</string>

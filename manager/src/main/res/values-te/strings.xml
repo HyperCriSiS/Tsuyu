@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">స్క్రీన్ లాక్ అయ్యే ప్రతిసారి Android USBని మారుస్తుంది, దాని వల్ల Tsuyu ఆగిపోవచ్చు. \"డేటా బదిలీ లేదు\" దీన్ని నివారిస్తుంది.</string>
     <string name="usb_default_change_message">దీన్ని \"డేటా బదిలీ లేదు\"కి సెట్ చేయాలా? దీనివల్ల Tsuyu ఆగిపోవచ్చు. అది దానంతట అదే తిరిగి రాకపోతే, మళ్లీ ప్రారంభించండి.\n\nతర్వాత USB ద్వారా ఫైల్‌లను కాపీ చేయడానికి, USB నోటిఫికేషన్‌లో ఫైల్ బదిలీని ఎంచుకోండి.</string>
     <string name="usb_default_change">మార్చండి</string>
-    <string name="diagnostics_copy_report">నివేదికను కాపీ చేయండి</string>
+    <string name="diagnostics_report">నివేదికను చూపు</string>
+    <string name="diagnostics_report_note">పంపే ముందు దీన్ని చదవండి. ఇందులో యాప్‌లు, నెట్‌వర్క్‌ల పేర్లు, ఏ చిరునామాలూ ఉండవు.</string>
     <string name="diagnostics_report_copied">నివేదిక కాపీ అయింది</string>
     <string name="diagnostics_device">ఈ పరికరంలో తెలిసిన సమస్య</string>
     <string name="diagnostics_vendor_xiaomi">MIUI, HyperOSలో \"USB debugging (Security settings)\"ను కూడా ఆన్ చేసి, Tsuyu కోసం బ్యాటరీ సేవర్‌ను \"పరిమితులు లేవు\"కు సెట్ చేయండి.</string>

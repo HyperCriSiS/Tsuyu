@@ -5,6 +5,7 @@ import moe.shizuku.manager.utils.Diagnostics.Status
 import moe.shizuku.manager.utils.Diagnostics.Transport
 import moe.shizuku.manager.utils.Diagnostics.Vendor
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -132,7 +133,24 @@ class DiagnosticsTest {
 
     @Test
     fun report() {
-        assertEquals("Tsuyu 1\n[OK] A\n[PROBLEM] B",
-            Diagnostics.report(listOf("Tsuyu 1"), listOf(Status.OK to "A", Status.PROBLEM to "B")))
+        assertEquals(
+            "Tsuyu 1\n\n[OK] WIFI\n[PROBLEM] SERVICE\n\nwatchdog=true\ntcp_port=5555\ntrusted_wifi_only=true\n\n" +
+                "1 BOOT_ATTEMPT 2 #7\n2 START_FAILED Failed to connect to /127.0.0.1:5555 #7\n4 PAIRING_FAILED no route to (address)\n5 UPDATE_FAILED INSTALL_FAILED_CONFLICTING_PROVIDER",
+            Diagnostics.report(
+                listOf("Tsuyu 1"),
+                listOf(Diagnostics.Check(Id.WIFI, Status.OK), Diagnostics.Check(Id.SERVICE, Status.PROBLEM)),
+                mapOf("tcp_port" to 5555, "watchdog" to true, "trusted_wifi_only" to true, "trusted_networks" to setOf("Home")),
+                listOf(
+                    ActivityLog.Entry(1, ActivityLog.Event.BOOT_ATTEMPT, "2", "7"),
+                    ActivityLog.Entry(2, ActivityLog.Event.START_FAILED, "Failed to connect to /127.0.0.1:5555", "7"),
+                    ActivityLog.Entry(3, ActivityLog.Event.ACCESS_GRANTED, "Some app"),
+                    ActivityLog.Entry(4, ActivityLog.Event.PAIRING_FAILED, "no route to 10.0.0.20"),
+                    ActivityLog.Entry(5, ActivityLog.Event.UPDATE_FAILED, "INSTALL_FAILED_CONFLICTING_PROVIDER: used by com.example.app"),
+                ),
+                Long::toString,
+            ),
+        )
+        for (address in listOf("fe80::1a2b:3c4d", "00:11:22:33:44:55", "10.0.0.7")) assertFalse(address,
+            address in Diagnostics.report(emptyList(), emptyList(), emptyMap<String, Any>(), listOf(ActivityLog.Entry(1, ActivityLog.Event.START_RETRY, "to $address"))) { "" })
     }
 }
