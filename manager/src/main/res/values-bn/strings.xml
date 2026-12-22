@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">ওয়্যারলেস ডিবাগিং খোঁজা হচ্ছে</string>
     <string name="dialog_adb_discovery_message">\"ডেভেলপার বিকল্প\"-এ \"ওয়্যারলেস ডিবাগিং\" চালু করুন। নেটওয়ার্ক বদলালে এটি নিজে থেকে বন্ধ হয়ে যায়।\n\nঅবগতির জন্য: \"ডেভেলপার বিকল্প\" বা \"USB ডিবাগিং\" বন্ধ করবেন না, নইলে Tsuyu বন্ধ হয়ে যাবে।</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">খোঁজা শেষ না হলে \"ওয়্যারলেস ডিবাগিং\" বন্ধ করে আবার চালু করুন।</string>
+    <string name="search_hint_vpn">একটি VPN চালু আছে। এটি Tsuyu-কে ওয়্যারলেস ডিবাগিং খুঁজে পেতে বাধা দিতে পারে। এটি বন্ধ করে আবার চেষ্টা করুন।</string>
+    <string name="search_hint_pairing">এখনও কিছু পাওয়া যায়নি। পেয়ারিং কোড দেখানো উইন্ডোটি খোলা রাখুন। তাতে কাজ না হলে, \"ওয়্যারলেস ডিবাগিং\" বন্ধ করে আবার চালু করুন।</string>
     <string name="dialog_adb_port">পোর্ট</string>
     <string name="dialog_adb_invalid_port">পোর্ট অবশ্যই 1 থেকে 65535-এর মধ্যে একটি সংখ্যা হতে হবে।</string>
     <string name="adb_pairing">পেয়ারিং</string>

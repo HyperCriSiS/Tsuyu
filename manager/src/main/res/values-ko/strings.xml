@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">무선 디버깅을 검색하는 중</string>
     <string name="dialog_adb_discovery_message">\"개발자 옵션\"에서 \"무선 디버깅\"을 켜세요. 네트워크가 바뀌면 자동으로 꺼져요.\n\n참고: \"개발자 옵션\"이나 \"USB 디버깅\"을 끄면 Tsuyu가 중지돼요.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">검색이 끝나지 않으면 \"무선 디버깅\"을 껐다가 다시 켜세요.</string>
+    <string name="search_hint_vpn">VPN이 켜져 있습니다. Tsuyu가 무선 디버깅을 찾지 못할 수 있습니다. VPN을 끄고 다시 시도하세요.</string>
+    <string name="search_hint_pairing">아직 찾지 못했습니다. 페어링 코드가 표시된 창을 열어 두세요. 그래도 안 되면 \"무선 디버깅\"을 껐다가 다시 켜세요.</string>
     <string name="dialog_adb_port">포트</string>
     <string name="dialog_adb_invalid_port">포트는 1에서 65535 사이의 숫자여야 해요.</string>
     <string name="adb_pairing">페어링</string>

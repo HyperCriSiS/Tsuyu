@@ -13,8 +13,10 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.MainActivity
@@ -71,8 +73,18 @@ class AdbPairingService : Service() {
 
         // Since the service could be killed before user finishing input,
         // we need to put the host and port into Intent
-        val notification = createInputNotification(host, port)
+        update(createInputNotification(host, port), hint = false)
+    }
 
+    // The search has found nothing so far.
+    private var hintDue = false
+    private var hintJob: Job? = null
+
+    /** The hint of a search without result must never replace the field for the code. */
+    @Synchronized
+    private fun update(notification: Notification, hint: Boolean) {
+        if (hint && !hintDue) return
+        hintDue = false
         getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification)
     }
 
@@ -146,12 +158,19 @@ class AdbPairingService : Service() {
     private fun startSearch() {
         if (started) return
         started = true
+        synchronized(this) { hintDue = true }
         adbMdns = AdbMdns(this, AdbMdns.TLS_PAIRING, observer).apply { start() }
+        hintJob = scope.launch {
+            delay(SEARCH_HINT_MS)
+            update(searchNotification(getString(searchHint(this@AdbPairingService) ?: R.string.search_hint_pairing)), hint = true)
+        }
     }
 
     private fun stopSearch() {
         if (!started) return
         started = false
+        hintJob?.cancel()
+        synchronized(this) { hintDue = false }
         adbMdns?.stop()
     }
 
@@ -163,7 +182,7 @@ class AdbPairingService : Service() {
 
     private fun onStart(): Notification {
         startSearch()
-        return searchingNotification
+        return searchNotification()
     }
 
     private fun onInput(code: String, host: String, port: Int): Notification {
@@ -371,14 +390,14 @@ class AdbPairingService : Service() {
         return action
     }
 
-    private val searchingNotification by unsafeLazy {
+    private fun searchNotification(hint: String? = null): Notification =
         Notification.Builder(this, NOTIFICATION_CHANNEL)
             .setColor(getColor(R.color.notification))
             .setSmallIcon(R.drawable.ic_system_icon)
             .setContentTitle(getString(R.string.notification_adb_pairing_searching_for_service_title))
+            .apply { if (hint != null) setContentText(hint).setStyle(Notification.BigTextStyle().bigText(hint)) }
             .addAction(stopNotificationAction)
             .build()
-    }
 
     private fun createInputNotification(host: String, port: Int): Notification {
         return Notification.Builder(this, NOTIFICATION_CHANNEL)

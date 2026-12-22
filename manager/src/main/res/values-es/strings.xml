@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Buscando la depuración inalámbrica</string>
     <string name="dialog_adb_discovery_message">Activa la \"Depuración inalámbrica\" en las \"Opciones de desarrollador\". Se desactiva sola cuando cambia la red.\n\nNota: No desactives las \"Opciones de desarrollador\" ni la \"Depuración por USB\", o Tsuyu se detendrá.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si la búsqueda no termina, desactiva la \"Depuración inalámbrica\" y vuelve a activarla.</string>
+    <string name="search_hint_vpn">Hay una VPN activada. Puede impedir que Tsuyu encuentre la depuración inalámbrica. Desactívala e inténtalo de nuevo.</string>
+    <string name="search_hint_pairing">Todavía no se ha encontrado nada. Mantén abierta la ventana con el código de vinculación. Si eso no ayuda, desactiva y vuelve a activar la \"Depuración inalámbrica\".</string>
     <string name="dialog_adb_port">Puerto</string>
     <string name="dialog_adb_invalid_port">El puerto debe ser un número del 1 al 65535.</string>
     <string name="adb_pairing">Vinculación</string>

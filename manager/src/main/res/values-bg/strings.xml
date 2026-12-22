@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Търсене на безжично отстраняване на грешки</string>
     <string name="dialog_adb_discovery_message">Включете „Безжично отстраняване на грешки“ в „Опции за програмисти“. То се изключва само при смяна на мрежата.\n\nЗабележка: Не изключвайте „Опции за програмисти“ или „USB отстраняване на грешки“, иначе Tsuyu ще спре.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ако търсенето не приключва, изключете и включете отново „Безжично отстраняване на грешки“.</string>
+    <string name="search_hint_vpn">Включена е VPN. Тя може да попречи на Tsuyu да намери безжичното отстраняване на грешки. Изключете я и опитайте отново.</string>
+    <string name="search_hint_pairing">Все още нищо не е намерено. Дръжте отворен прозореца с кода за сдвояване. Ако това не помогне, изключете и отново включете \"Безжично отстраняване на грешки\".</string>
     <string name="dialog_adb_port">Порт</string>
     <string name="dialog_adb_invalid_port">Портът трябва да е число от 1 до 65535.</string>
     <string name="adb_pairing">Сдвояване</string>

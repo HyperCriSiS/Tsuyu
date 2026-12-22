@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">正在尋找無線偵錯</string>
     <string name="dialog_adb_discovery_message">請在「開發人員選項」中開啟「無線偵錯」。網路變更時，它會自動關閉。\n\n注意：請勿關閉「開發人員選項」或「USB 偵錯」，否則 Tsuyu 會停止運作。</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">如果一直找不到，請關閉「無線偵錯」後再重新開啟。</string>
+    <string name="search_hint_vpn">VPN 已開啟。它可能導致 Tsuyu 找不到無線偵錯。請關閉後再試一次。</string>
+    <string name="search_hint_pairing">尚未找到任何內容。請讓顯示配對碼的視窗保持開啟。如果仍然無效，請關閉「無線偵錯」後再重新開啟。</string>
     <string name="dialog_adb_port">通訊埠</string>
     <string name="dialog_adb_invalid_port">通訊埠必須是 1 到 65535 之間的數字。</string>
     <string name="adb_pairing">配對</string>

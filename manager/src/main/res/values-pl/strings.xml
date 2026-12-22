@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Wyszukiwanie debugowania bezprzewodowego</string>
     <string name="dialog_adb_discovery_message">Włącz „Debugowanie bezprzewodowe” w „Opcjach programisty”. Wyłącza się ono samo po zmianie sieci.\n\nUwaga: nie wyłączaj „Opcji programisty” ani „Debugowania USB”, bo Tsuyu przestanie działać.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jeśli wyszukiwanie się nie kończy, wyłącz i ponownie włącz „Debugowanie bezprzewodowe”.</string>
+    <string name="search_hint_vpn">Włączona jest sieć VPN. Może ona uniemożliwiać Tsuyu znalezienie debugowania bezprzewodowego. Wyłącz ją i spróbuj ponownie.</string>
+    <string name="search_hint_pairing">Na razie nic nie znaleziono. Nie zamykaj okna z kodem parowania. Jeśli to nie pomoże, wyłącz i ponownie włącz „Debugowanie bezprzewodowe”.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port musi być liczbą od 1 do 65535.</string>
     <string name="adb_pairing">Parowanie</string>

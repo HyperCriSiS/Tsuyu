@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Recherche du débogage sans fil</string>
     <string name="dialog_adb_discovery_message">Activez le « Débogage sans fil » dans les « Options pour les développeurs ». Il se désactive tout seul quand le réseau change.\n\nRemarque : ne désactivez pas les « Options pour les développeurs » ni le « Débogage USB », sinon Tsuyu s\'arrêtera.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si la recherche ne se termine pas, désactivez puis réactivez le « Débogage sans fil ».</string>
+    <string name="search_hint_vpn">Un VPN est activé. Il peut empêcher Tsuyu de trouver le débogage sans fil. Désactivez-le et réessayez.</string>
+    <string name="search_hint_pairing">Rien trouvé pour l\'instant. Gardez ouverte la fenêtre du code d\'association. Si cela n\'aide pas, désactivez puis réactivez \"Débogage sans fil\".</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Le port doit être un nombre de 1 à 65535.</string>
     <string name="adb_pairing">Association</string>

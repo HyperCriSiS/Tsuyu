@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Pyta so bjezdrótne debugowanje</string>
     <string name="dialog_adb_discovery_message">Zapinće „Bjezdrótne debugowanje“ we „Wuwiwarskich opcijach“. Samo so wupina, hdyž so syć změni.\n\nWotkaz: Njewupinajće „Wuwiwarske opcije“ abo „USB-debugowanje“, hewak so Tsuyu zastaji.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jeli so pytanje njekónči, wupinajće „Bjezdrótne debugowanje“ a zapinće jo zaso.</string>
+    <string name="search_hint_vpn">VPN je zapinjeny. Móže Tsuyu zadźěwać, bjezdrótowe wotstronjenje zmylkow namakać. Wupiń jón a spytaj hišće raz.</string>
+    <string name="search_hint_pairing">Hišće ničo namakane. Wostaj wokno z kodom zwjazanja wočinjene. Jeli to njepomha, wupiń \"Bjezdrótowe wotstronjenje zmylkow\" a zapiń je zaso.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port dyrbi čisło wot 1 do 65535 być.</string>
     <string name="adb_pairing">Zwjazanje</string>

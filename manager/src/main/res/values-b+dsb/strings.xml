@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Pytanje za bźezdrotowym debugowanim</string>
     <string name="dialog_adb_discovery_message">Pšosym zašaltujśo „Bźezdrotowe debugowanje“ w „Wuwijaŕskich opcijach“. Wóno se samo wótšalta, gaž se seś změni.\n\nNowina: Njewótšaltujśo „Wuwijaŕske opcije“ abo „USB-debugowanje“, howac se Tsuyu zastajijo.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jolic pytanje njekóńcujo, wótšaltujśo „Bźezdrotowe debugowanje“ a zašaltujśo jo zasej.</string>
+    <string name="search_hint_vpn">VPN jo zašaltowany. Móžo Tsuyu zawóraś, bźez kabela wótwóźowanje zmólkow namakaś. Wušalt jen a wopytaj hyšći raz.</string>
+    <string name="search_hint_pairing">Hyšći nic namakane. Źarž wokno z kodom za parowanje wócynjone. Jolic to njepomaga, wušalt \"Bźez kabela wótwóźowanje zmólkow\" a zašalt jo zasej.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port musy licba wót 1 do 65535 byś.</string>
     <string name="adb_pairing">Parowanje</string>

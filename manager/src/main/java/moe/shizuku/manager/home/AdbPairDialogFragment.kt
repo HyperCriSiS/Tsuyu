@@ -23,10 +23,12 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -90,6 +92,15 @@ class AdbPairDialogFragment : DialogFragment() {
             SettingsHelper.launchOrHighlightWirelessDebugging(it.context)
         }
 
+        lifecycleScope.launch {
+            delay(SEARCH_HINT_MS)
+            // Without split screen, the dialog says already what to do first.
+            val hint = searchHint(requireContext()) ?: R.string.search_hint_pairing.takeIf { binding.text1.isVisible } ?: return@launch
+            binding.hint.setText(hint)
+            // Not needed once the code is asked for.
+            binding.hint.isVisible = !binding.pairingCode.isVisible
+        }
+
         // Keep the address of the displayed result even if another discovery is pending.
         var displayedHost: String? = null
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
@@ -123,6 +134,7 @@ class AdbPairDialogFragment : DialogFragment() {
             } else {
                 dialog.setTitle(R.string.dialog_adb_pairing_title)
                 binding.text1.isVisible = false
+                binding.hint.isVisible = false
                 binding.pairingCode.isVisible = true
                 binding.port.editText!!.setText(port.toString())
                 dialog.getButton(AlertDialog.BUTTON_POSITIVE).isVisible = true

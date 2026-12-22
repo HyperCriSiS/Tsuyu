@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Etsitään langatonta vianetsintää</string>
     <string name="dialog_adb_discovery_message">Ota \"Langaton vianetsintä\" käyttöön kohdassa \"Kehittäjäasetukset\". Se poistuu käytöstä itsestään, kun verkko vaihtuu.\n\nHuomautus: Älä poista käytöstä kohtia \"Kehittäjäasetukset\" tai \"USB-vianetsintä\", muuten Tsuyu pysähtyy.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jos haku ei pääty, poista \"Langaton vianetsintä\" käytöstä ja ota se uudelleen käyttöön.</string>
+    <string name="search_hint_vpn">VPN on päällä. Se voi estää Tsuyua löytämästä langatonta virheenkorjausta. Kytke se pois ja yritä uudelleen.</string>
+    <string name="search_hint_pairing">Mitään ei vielä löytynyt. Pidä laiteparikoodin ikkuna auki. Jos se ei auta, kytke \"Langaton virheenkorjaus\" pois ja takaisin päälle.</string>
     <string name="dialog_adb_port">Portti</string>
     <string name="dialog_adb_invalid_port">Portin on oltava luku väliltä 1-65535.</string>
     <string name="adb_pairing">Laiteparin muodostus</string>

@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Утасгүй дебаг хайж байна</string>
     <string name="dialog_adb_discovery_message">\"Хөгжүүлэгчийн сонголтууд\" дотор \"Утасгүй дебаг\"-ийг асаана уу. Сүлжээ солигдоход энэ нь өөрөө унтарна.\n\nАнхаар: \"Хөгжүүлэгчийн сонголтууд\" эсвэл \"USB дебаг\"-ийг бүү унтраа, эс бөгөөс Tsuyu зогсоно.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Хайлт дуусахгүй бол \"Утасгүй дебаг\"-ийг унтрааж дахин асаана уу.</string>
+    <string name="search_hint_vpn">VPN асаалттай байна. Энэ нь Tsuyu-г утасгүй дебагийг олоход саад болж магадгүй. Унтраагаад дахин оролдоно уу.</string>
+    <string name="search_hint_pairing">Одоохондоо юу ч олдсонгүй. Хослуулах код бүхий цонхыг нээлттэй байлгана уу. Хэрэв энэ тус болохгүй бол \"Утасгүй дебаг\"-ийг унтрааж дахин асаана уу.</string>
     <string name="dialog_adb_port">Порт</string>
     <string name="dialog_adb_invalid_port">Порт нь 1-ээс 65535 хүртэлх тоо байх ёстой.</string>
     <string name="adb_pairing">Хослуулалт</string>

@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Mencari Penyahpepijatan wayarles</string>
     <string name="dialog_adb_discovery_message">Hidupkan \"Penyahpepijatan wayarles\" dalam \"Pilihan pembangun\". Ia akan mati sendiri apabila rangkaian berubah.\n\nNota: Jangan matikan \"Pilihan pembangun\" atau \"Penyahpepijatan USB\", jika tidak Tsuyu akan berhenti.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jika carian tidak selesai, matikan dan hidupkan semula \"Penyahpepijatan wayarles\".</string>
+    <string name="search_hint_vpn">VPN sedang dihidupkan. Ia boleh menghalang Tsuyu daripada menemukan penyahpepijatan wayarles. Matikannya dan cuba lagi.</string>
+    <string name="search_hint_pairing">Belum ada apa-apa ditemukan. Biarkan tetingkap dengan kod penggandingan terbuka. Jika itu tidak membantu, matikan dan hidupkan semula \"Penyahpepijatan wayarles\".</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port mestilah nombor antara 1 hingga 65535.</string>
     <string name="adb_pairing">Penggandingan</string>

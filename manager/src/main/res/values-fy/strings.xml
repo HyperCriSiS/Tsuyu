@@ -18,6 +18,8 @@
     <string name="dialog_adb_discovery">Sykje nei draadloze debugging</string>
     <string name="dialog_adb_discovery_message">Skeakelje “Draadloze debugging” yn by “Ûntwikkelaarsopsjes”. It skeakelt himsels út as it netwurk feroaret.\n\nTink derom: Skeakelje “Ûntwikkelaarsopsjes” of “USB-debugging” net út, oars stopt Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">As it sykjen net klear komt, skeakelje “Draadloze debugging” út en wer yn.</string>
+    <string name="search_hint_vpn">Der stiet in VPN oan. Dy kin foarkomme dat Tsuyu Draadloze debugging fynt. Set it út en besykje it nochris.</string>
+    <string name="search_hint_pairing">Noch neat fûn. Hâld it finster mei de keppelingskoade iepen. As dat net helpt, set \"Draadloze debugging\" dan út en wer oan.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">De port moat in getal fan 1 oant 65535 wêze.</string>
     <string name="adb_pairing">Keppelje</string>
