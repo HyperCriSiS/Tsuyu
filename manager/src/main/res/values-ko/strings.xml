@@ -382,7 +382,7 @@
     <string name="home_other_computer">컴퓨터에서 시작</string>
     <string name="home_other_computer_summary">adb 명령어를 한 번 실행하세요.</string>
     <string name="home_other_guide">단계별 가이드</string>
-    <string name="home_apps_summary">%2$d개 중 %1$d개 허용됨</string>
+    <string name="home_apps_summary">%2$d개 중 %1$d개 켜짐</string>
     <string name="home_apps_empty">아직 Tsuyu를 요청한 앱이 없어요.</string>
     <string name="home_apps_allow_all">모두 켜기</string>
     <string name="home_apps_revoke_all">모두 끄기</string>
@@ -478,7 +478,7 @@
     <string name="access_log_shell">셸 명령</string>
     <string name="access_log_user_service">사용자 서비스</string>
     <string name="scopes_title">허용된 액세스</string>
-    <string name="scopes_note">셸 명령이나 사용자 서비스를 쓸 수 있는 앱은 나머지도 모두 할 수 있어요.</string>
+    <string name="scopes_note">셸 명령이나 사용자 서비스를 쓸 수 있는 앱은 나머지도 모두 할 수 있어요. 시스템 속성 변경은 셸 명령으로 취급돼요. 읽기는 항상 허용돼요.</string>
     <string name="scope_binder">시스템 서비스</string>
     <string name="scope_packages">앱 또는 앱 구성요소 동결, 숨김, 일시 중지, 중지</string>
     <string name="scope_install">앱 설치 및 삭제</string>
@@ -496,7 +496,7 @@
     <string name="scope_services_select_all">모두 선택</string>
     <string name="scope_services_select_none">모두 선택 해제</string>
     <string name="scope_services_too_many">서비스는 최대 %1$d개까지 선택할 수 있습니다. 더 적게 선택하거나, 모든 서비스를 허용하려면 모두 선택하세요.</string>
-    <string name="scopes_services_note">셸 명령이나 사용자 서비스가 허용되어 있는 동안에는 시스템 서비스 목록이 효과가 없어요. 시스템 속성 변경은 셸 명령으로 취급돼요. 읽기는 항상 허용돼요.</string>
+    <string name="scopes_services_note">셸 명령이나 사용자 서비스가 허용되어 있는 동안에는 앱이 이 제한을 우회할 수 있어요. 제한이 꼭 지켜져야 한다면 둘 다 꺼 주세요. 다만 일부 앱은 작동하려면 이 기능이 필요해요.</string>
     <string name="scopes_not_saved">변경 사항을 저장하지 못했어요.</string>
     <string name="scope_template">템플릿</string>
     <string name="scope_template_everything">모두</string>

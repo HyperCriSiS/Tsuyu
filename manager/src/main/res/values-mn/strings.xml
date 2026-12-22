@@ -382,7 +382,7 @@
     <string name="home_other_computer">Компьютероос эхлүүлэх</string>
     <string name="home_other_computer_summary">Нэг adb тушаал ажиллуулна.</string>
     <string name="home_other_guide">Алхам алхмаар заавар</string>
-    <string name="home_apps_summary">%2$d-ийн %1$d нь зөвшөөрөгдсөн</string>
+    <string name="home_apps_summary">%2$d-ийн %1$d нь асаалттай</string>
     <string name="home_apps_empty">Одоогоор Tsuyu-г хүссэн апп алга.</string>
     <string name="home_apps_allow_all">Бүгдийг асаах</string>
     <string name="home_apps_revoke_all">Бүгдийг унтраах</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell тушаал</string>
     <string name="access_log_user_service">Хэрэглэгчийн үйлчилгээ</string>
     <string name="scopes_title">Зөвшөөрөгдсөн хандалт</string>
-    <string name="scopes_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээ ашиглаж чадах апп бусад бүх зүйлийг ч хийж чадна.</string>
+    <string name="scopes_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээ ашиглаж чадах апп бусад бүх зүйлийг ч хийж чадна. Системийн шинж чанарыг өөрчлөх нь shell тушаалд тооцогдоно. Тэдгээрийг унших нь үргэлж зөвшөөрөгдөнө.</string>
     <string name="scope_binder">Системийн үйлчилгээ</string>
     <string name="scope_packages">Апп эсвэл түүний хэсгийг хөлдөөх, нуух, түр зогсоох, зогсоох</string>
     <string name="scope_install">Апп суулгах ба устгах</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Бүгдийг сонгох</string>
     <string name="scope_services_select_none">Сонголтыг цуцлах</string>
     <string name="scope_services_too_many">Хамгийн ихдээ %1$d үйлчилгээ сонгож болно. Цөөнийг сонгох эсвэл бүх үйлчилгээг зөвшөөрөхийн тулд бүгдийг сонгоно уу.</string>
-    <string name="scopes_services_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээг зөвшөөрсөн үед системийн үйлчилгээний жагсаалт нөлөөгүй. Системийн шинж чанарыг өөрчлөх нь shell тушаалд тооцогдоно. Тэдгээрийг унших нь үргэлж зөвшөөрөгдөнө.</string>
+    <string name="scopes_services_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээг зөвшөөрсөн үед апп энэ хязгаарлалтыг тойрч гарах боломжтой. Хязгаарлалт заавал үйлчлэх ёстой бол хоёуланг нь унтраана уу. Гэхдээ зарим апп ажиллахын тулд тэдгээрийг шаарддаг.</string>
     <string name="scopes_not_saved">Өөрчлөлтийг хадгалж чадсангүй.</string>
     <string name="scope_template">Загвар</string>
     <string name="scope_template_everything">Бүгд</string>

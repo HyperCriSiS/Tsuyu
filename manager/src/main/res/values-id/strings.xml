@@ -382,7 +382,7 @@
     <string name="home_other_computer">Mulai dari komputer</string>
     <string name="home_other_computer_summary">Jalankan satu perintah adb.</string>
     <string name="home_other_guide">Panduan langkah demi langkah</string>
-    <string name="home_apps_summary">%1$d dari %2$d diizinkan</string>
+    <string name="home_apps_summary">%1$d dari %2$d aktif</string>
     <string name="home_apps_empty">Belum ada aplikasi yang meminta Tsuyu.</string>
     <string name="home_apps_allow_all">Aktifkan semua</string>
     <string name="home_apps_revoke_all">Nonaktifkan semua</string>
@@ -478,7 +478,7 @@
     <string name="access_log_shell">Perintah shell</string>
     <string name="access_log_user_service">Layanan pengguna</string>
     <string name="scopes_title">Akses yang diizinkan</string>
-    <string name="scopes_note">Aplikasi yang boleh memakai perintah shell atau layanan pengguna juga dapat melakukan semua hal lainnya.</string>
+    <string name="scopes_note">Aplikasi yang boleh memakai perintah shell atau layanan pengguna juga dapat melakukan semua hal lainnya. Mengubah properti sistem dihitung sebagai perintah shell. Membacanya selalu diizinkan.</string>
     <string name="scope_binder">Layanan sistem</string>
     <string name="scope_packages">Bekukan, sembunyikan, tangguhkan, dan hentikan aplikasi atau bagiannya</string>
     <string name="scope_install">Pasang dan copot aplikasi</string>
@@ -496,7 +496,7 @@
     <string name="scope_services_select_all">Pilih semua</string>
     <string name="scope_services_select_none">Batalkan semua</string>
     <string name="scope_services_too_many">Maksimal %1$d layanan dapat dipilih. Pilih lebih sedikit, atau pilih semua untuk mengizinkan setiap layanan.</string>
-    <string name="scopes_services_note">Daftar layanan sistem tidak berpengaruh selama perintah shell atau layanan pengguna diizinkan. Mengubah properti sistem dihitung sebagai perintah shell. Membacanya selalu diizinkan.</string>
+    <string name="scopes_services_note">Selama perintah shell atau layanan pengguna diizinkan, aplikasi dapat mengakali batasan ini. Matikan keduanya jika batasan harus benar-benar berlaku. Namun, beberapa aplikasi memerlukannya agar dapat berfungsi.</string>
     <string name="scopes_not_saved">Perubahan tidak dapat disimpan.</string>
     <string name="scope_template">Templat</string>
     <string name="scope_template_everything">Semua</string>

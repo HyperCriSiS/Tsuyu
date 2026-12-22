@@ -382,7 +382,7 @@
     <string name="home_other_computer">เริ่มจากคอมพิวเตอร์</string>
     <string name="home_other_computer_summary">เรียกใช้คำสั่ง adb หนึ่งคำสั่ง</string>
     <string name="home_other_guide">คู่มือทีละขั้นตอน</string>
-    <string name="home_apps_summary">อนุญาต %1$d จาก %2$d</string>
+    <string name="home_apps_summary">เปิด %1$d จาก %2$d</string>
     <string name="home_apps_empty">ยังไม่มีแอปที่ขอใช้ Tsuyu</string>
     <string name="home_apps_allow_all">เปิดทั้งหมด</string>
     <string name="home_apps_revoke_all">ปิดทั้งหมด</string>
@@ -478,7 +478,7 @@
     <string name="access_log_shell">คำสั่งเชลล์</string>
     <string name="access_log_user_service">บริการผู้ใช้</string>
     <string name="scopes_title">การเข้าถึงที่อนุญาต</string>
-    <string name="scopes_note">แอปที่ใช้คำสั่งเชลล์หรือบริการผู้ใช้ได้ จะทำอย่างอื่นทั้งหมดได้ด้วย</string>
+    <string name="scopes_note">แอปที่ใช้คำสั่งเชลล์หรือบริการผู้ใช้ได้ จะทำอย่างอื่นทั้งหมดได้ด้วย การเปลี่ยนคุณสมบัติของระบบนับเป็นคำสั่งเชลล์ การอ่านคุณสมบัติเหล่านั้นอนุญาตเสมอ</string>
     <string name="scope_binder">บริการระบบ</string>
     <string name="scope_packages">แช่แข็ง ซ่อน ระงับ และหยุดแอปหรือส่วนประกอบของแอป</string>
     <string name="scope_install">ติดตั้งและถอนการติดตั้งแอป</string>
@@ -496,7 +496,7 @@
     <string name="scope_services_select_all">เลือกทั้งหมด</string>
     <string name="scope_services_select_none">ไม่เลือกเลย</string>
     <string name="scope_services_too_many">เลือกบริการได้สูงสุด %1$d รายการ เลือกให้น้อยลง หรือเลือกทั้งหมดเพื่ออนุญาตทุกบริการ</string>
-    <string name="scopes_services_note">รายการบริการระบบจะไม่มีผลตราบใดที่อนุญาตคำสั่งเชลล์หรือบริการผู้ใช้ การเปลี่ยนคุณสมบัติของระบบนับเป็นคำสั่งเชลล์ การอ่านคุณสมบัติเหล่านั้นอนุญาตเสมอ</string>
+    <string name="scopes_services_note">ตราบใดที่อนุญาตคำสั่งเชลล์หรือบริการผู้ใช้ แอปจะเลี่ยงข้อจำกัดนี้ได้ ปิดทั้งสองอย่างหากต้องการให้ข้อจำกัดมีผลจริง แต่บางแอปจำเป็นต้องใช้สิ่งเหล่านี้จึงจะทำงานได้</string>
     <string name="scopes_not_saved">บันทึกการเปลี่ยนแปลงไม่ได้</string>
     <string name="scope_template">เทมเพลต</string>
     <string name="scope_template_everything">ทั้งหมด</string>

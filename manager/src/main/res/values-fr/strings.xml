@@ -382,7 +382,7 @@
     <string name="home_other_computer">Démarrer depuis un ordinateur</string>
     <string name="home_other_computer_summary">Exécutez une commande adb.</string>
     <string name="home_other_guide">Guide pas à pas</string>
-    <string name="home_apps_summary">%1$d sur %2$d autorisées</string>
+    <string name="home_apps_summary">%1$d sur %2$d activées</string>
     <string name="home_apps_empty">Aucune application n\'a encore demandé Tsuyu.</string>
     <string name="home_apps_allow_all">Tout activer</string>
     <string name="home_apps_revoke_all">Tout désactiver</string>
@@ -480,7 +480,7 @@
     <string name="access_log_shell">Commandes shell</string>
     <string name="access_log_user_service">Service utilisateur</string>
     <string name="scopes_title">Accès autorisé</string>
-    <string name="scopes_note">Une application qui peut utiliser des commandes shell ou des services utilisateur peut aussi faire tout le reste.</string>
+    <string name="scopes_note">Une application qui peut utiliser des commandes shell ou des services utilisateur peut aussi faire tout le reste. Modifier des propriétés système compte comme une commande shell. Les lire est toujours autorisé.</string>
     <string name="scope_binder">Services système</string>
     <string name="scope_packages">Geler, masquer, suspendre et arrêter des applications ou leurs composants</string>
     <string name="scope_install">Installer et désinstaller des applications</string>
@@ -498,7 +498,7 @@
     <string name="scope_services_select_all">Tout sélectionner</string>
     <string name="scope_services_select_none">Ne rien sélectionner</string>
     <string name="scope_services_too_many">Vous pouvez sélectionner au maximum %1$d services. Sélectionnez-en moins, ou sélectionnez-les tous pour autoriser chaque service.</string>
-    <string name="scopes_services_note">La liste des services système n\'a aucun effet tant que les commandes shell ou les services utilisateur sont autorisés. Modifier des propriétés système compte comme une commande shell. Les lire est toujours autorisé.</string>
+    <string name="scopes_services_note">Tant que les commandes shell ou les services utilisateur sont autorisés, une application peut contourner cette limite. Désactivez les deux si la limite doit être respectée. Certaines applications en ont toutefois besoin pour fonctionner.</string>
     <string name="scopes_not_saved">La modification n\'a pas pu être enregistrée.</string>
     <string name="scope_template">Modèle</string>
     <string name="scope_template_everything">Tout</string>

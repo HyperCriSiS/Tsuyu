@@ -382,7 +382,7 @@
     <string name="home_other_computer">從電腦啟動</string>
     <string name="home_other_computer_summary">執行一條 adb 指令。</string>
     <string name="home_other_guide">逐步指南</string>
-    <string name="home_apps_summary">已允許 %1$d 個，共 %2$d 個</string>
+    <string name="home_apps_summary">已開啟 %1$d 個，共 %2$d 個</string>
     <string name="home_apps_empty">還沒有應用程式要求使用 Tsuyu。</string>
     <string name="home_apps_allow_all">全部開啟</string>
     <string name="home_apps_revoke_all">全部關閉</string>
@@ -478,7 +478,7 @@
     <string name="access_log_shell">Shell 指令</string>
     <string name="access_log_user_service">使用者服務</string>
     <string name="scopes_title">允許的存取</string>
-    <string name="scopes_note">可以使用 Shell 指令或使用者服務的應用程式也能做其他所有事情。</string>
+    <string name="scopes_note">可以使用 Shell 指令或使用者服務的應用程式也能做其他所有事情。變更系統屬性算作 Shell 指令。讀取系統屬性一律允許。</string>
     <string name="scope_binder">系統服務</string>
     <string name="scope_packages">凍結、隱藏、暫停和停止應用程式或其元件</string>
     <string name="scope_install">安裝和解除安裝應用程式</string>
@@ -496,7 +496,7 @@
     <string name="scope_services_select_all">全選</string>
     <string name="scope_services_select_none">全不選</string>
     <string name="scope_services_too_many">最多可選擇 %1$d 個服務。請減少選擇，或全選以允許所有服務。</string>
-    <string name="scopes_services_note">只要允許 Shell 指令或使用者服務，系統服務清單就沒有作用。變更系統屬性算作 Shell 指令。讀取系統屬性一律允許。</string>
+    <string name="scopes_services_note">只要允許 Shell 指令或使用者服務，應用程式就能繞過此限制。如果必須確保限制生效，請將兩者都關閉。不過，有些應用程式需要它們才能運作。</string>
     <string name="scopes_not_saved">無法儲存變更。</string>
     <string name="scope_template">範本</string>
     <string name="scope_template_everything">全部</string>

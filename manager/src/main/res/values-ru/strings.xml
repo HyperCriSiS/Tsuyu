@@ -382,7 +382,7 @@
     <string name="home_other_computer">Запуск с компьютера</string>
     <string name="home_other_computer_summary">Выполните одну команду adb.</string>
     <string name="home_other_guide">Пошаговая инструкция</string>
-    <string name="home_apps_summary">Разрешено: %1$d из %2$d</string>
+    <string name="home_apps_summary">Включено: %1$d из %2$d</string>
     <string name="home_apps_empty">Пока ни одно приложение не запрашивало Tsuyu.</string>
     <string name="home_apps_allow_all">Включить все</string>
     <string name="home_apps_revoke_all">Отключить все</string>
@@ -481,7 +481,7 @@
     <string name="access_log_shell">Команды оболочки</string>
     <string name="access_log_user_service">Пользовательская служба</string>
     <string name="scopes_title">Разрешённый доступ</string>
-    <string name="scopes_note">Приложение, которому доступны команды оболочки или пользовательские службы, может делать и всё остальное.</string>
+    <string name="scopes_note">Приложение, которому доступны команды оболочки или пользовательские службы, может делать и всё остальное. Изменение системных свойств считается командой оболочки. Их чтение разрешено всегда.</string>
     <string name="scope_binder">Системные службы</string>
     <string name="scope_packages">Заморозка, скрытие, приостановка и остановка приложений или их компонентов</string>
     <string name="scope_install">Установка и удаление приложений</string>
@@ -499,7 +499,7 @@
     <string name="scope_services_select_all">Выбрать все</string>
     <string name="scope_services_select_none">Снять выбор</string>
     <string name="scope_services_too_many">Можно выбрать не более %1$d служб. Выберите меньше или выберите все, чтобы разрешить любые службы.</string>
-    <string name="scopes_services_note">Список системных служб не действует, пока разрешены команды оболочки или пользовательские службы. Изменение системных свойств считается командой оболочки. Их чтение разрешено всегда.</string>
+    <string name="scopes_services_note">Пока разрешены команды оболочки или пользовательские службы, приложение может обойти это ограничение. Отключите и то и другое, если ограничение должно действовать наверняка. Однако некоторым приложениям они нужны для работы.</string>
     <string name="scopes_not_saved">Не удалось сохранить изменение.</string>
     <string name="scope_template">Шаблон</string>
     <string name="scope_template_everything">Всё</string>

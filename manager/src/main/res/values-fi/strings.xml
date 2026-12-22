@@ -382,7 +382,7 @@
     <string name="home_other_computer">Käynnistä tietokoneelta</string>
     <string name="home_other_computer_summary">Suorita yksi adb-komento.</string>
     <string name="home_other_guide">Vaiheittainen opas</string>
-    <string name="home_apps_summary">%1$d / %2$d sallittu</string>
+    <string name="home_apps_summary">%1$d / %2$d käytössä</string>
     <string name="home_apps_empty">Mikään sovellus ei ole vielä pyytänyt Tsuyua.</string>
     <string name="home_apps_allow_all">Ota kaikki käyttöön</string>
     <string name="home_apps_revoke_all">Poista kaikki käytöstä</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-komennot</string>
     <string name="access_log_user_service">Käyttäjäpalvelu</string>
     <string name="scopes_title">Sallittu käyttö</string>
-    <string name="scopes_note">Sovellus, joka saa käyttää komentotulkin komentoja tai käyttäjäpalveluja, voi tehdä myös kaiken muun.</string>
+    <string name="scopes_note">Sovellus, joka saa käyttää komentotulkin komentoja tai käyttäjäpalveluja, voi tehdä myös kaiken muun. Järjestelmän ominaisuuksien muuttaminen lasketaan komentotulkin komennoksi. Niiden lukeminen on aina sallittua.</string>
     <string name="scope_binder">Järjestelmäpalvelut</string>
     <string name="scope_packages">Sovellusten tai niiden osien jäädytys, piilotus, keskeytys ja pysäytys</string>
     <string name="scope_install">Sovellusten asennus ja poisto</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Valitse kaikki</string>
     <string name="scope_services_select_none">Poista valinnat</string>
     <string name="scope_services_too_many">Voit valita enintään %1$d palvelua. Valitse vähemmän tai valitse kaikki salliaksesi jokaisen palvelun.</string>
-    <string name="scopes_services_note">Järjestelmäpalvelujen luettelolla ei ole vaikutusta, kun komentotulkin komennot tai käyttäjäpalvelut ovat sallittuja. Järjestelmän ominaisuuksien muuttaminen lasketaan komentotulkin komennoksi. Niiden lukeminen on aina sallittua.</string>
+    <string name="scopes_services_note">Niin kauan kuin Shell-komennot tai käyttäjäpalvelut ovat sallittuja, sovellus voi kiertää tämän rajoituksen. Poista molemmat käytöstä, jos rajoituksen on pidettävä. Jotkin sovellukset kuitenkin tarvitsevat niitä toimiakseen.</string>
     <string name="scopes_not_saved">Muutosta ei voitu tallentaa.</string>
     <string name="scope_template">Malli</string>
     <string name="scope_template_everything">Kaikki</string>

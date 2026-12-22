@@ -382,7 +382,7 @@
     <string name="home_other_computer">Spustit z počítače</string>
     <string name="home_other_computer_summary">Spusťte jeden příkaz adb.</string>
     <string name="home_other_guide">Podrobný návod</string>
-    <string name="home_apps_summary">Povoleno %1$d z %2$d</string>
+    <string name="home_apps_summary">Zapnuto %1$d z %2$d</string>
     <string name="home_apps_empty">Zatím o Tsuyu nežádala žádná aplikace.</string>
     <string name="home_apps_allow_all">Zapnout vše</string>
     <string name="home_apps_revoke_all">Vypnout vše</string>
@@ -481,7 +481,7 @@
     <string name="access_log_shell">Příkazy shellu</string>
     <string name="access_log_user_service">Uživatelská služba</string>
     <string name="scopes_title">Povolený přístup</string>
-    <string name="scopes_note">Aplikace, která smí používat příkazy shellu nebo uživatelské služby, může dělat i všechno ostatní.</string>
+    <string name="scopes_note">Aplikace, která smí používat příkazy shellu nebo uživatelské služby, může dělat i všechno ostatní. Změna systémových vlastností se počítá jako příkaz shellu. Jejich čtení je povoleno vždy.</string>
     <string name="scope_binder">Systémové služby</string>
     <string name="scope_packages">Zmrazit, skrýt, pozastavit a zastavit aplikace nebo jejich části</string>
     <string name="scope_install">Instalovat a odinstalovat aplikace</string>
@@ -499,7 +499,7 @@
     <string name="scope_services_select_all">Vybrat vše</string>
     <string name="scope_services_select_none">Zrušit výběr</string>
     <string name="scope_services_too_many">Vybrat lze nejvýše %1$d služeb. Vyberte méně, nebo vyberte vše a povolte tak všechny služby.</string>
-    <string name="scopes_services_note">Seznam systémových služeb nemá žádný účinek, dokud jsou povoleny příkazy shellu nebo uživatelské služby. Změna systémových vlastností se počítá jako příkaz shellu. Jejich čtení je povoleno vždy.</string>
+    <string name="scopes_services_note">Dokud jsou povoleny příkazy shellu nebo uživatelské služby, může aplikace toto omezení obejít. Pokud má omezení spolehlivě platit, vypněte obojí. Některé aplikace je ale ke svému fungování potřebují.</string>
     <string name="scopes_not_saved">Změnu se nepodařilo uložit.</string>
     <string name="scope_template">Šablona</string>
     <string name="scope_template_everything">Vše</string>

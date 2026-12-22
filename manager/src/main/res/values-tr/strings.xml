@@ -382,7 +382,7 @@
     <string name="home_other_computer">Bilgisayardan başlat</string>
     <string name="home_other_computer_summary">Tek bir adb komutu çalıştırın.</string>
     <string name="home_other_guide">Adım adım kılavuz</string>
-    <string name="home_apps_summary">%2$d uygulamadan %1$d tanesine izin verildi</string>
+    <string name="home_apps_summary">%2$d uygulamadan %1$d tanesi açık</string>
     <string name="home_apps_empty">Henüz hiçbir uygulama Tsuyu\'yu istemedi.</string>
     <string name="home_apps_allow_all">Tümünü aç</string>
     <string name="home_apps_revoke_all">Tümünü kapat</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">Kabuk komutları</string>
     <string name="access_log_user_service">Kullanıcı hizmeti</string>
     <string name="scopes_title">İzin verilen erişim</string>
-    <string name="scopes_note">Kabuk komutlarını veya kullanıcı hizmetlerini kullanabilen bir uygulama diğer her şeyi de yapabilir.</string>
+    <string name="scopes_note">Kabuk komutlarını veya kullanıcı hizmetlerini kullanabilen bir uygulama diğer her şeyi de yapabilir. Sistem özelliklerini değiştirmek kabuk komutu sayılır. Bunları okumaya her zaman izin verilir.</string>
     <string name="scope_binder">Sistem hizmetleri</string>
     <string name="scope_packages">Uygulamaları veya parçalarını dondur, gizle, askıya al ve durdur</string>
     <string name="scope_install">Uygulamaları yükle ve kaldır</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Tümünü seç</string>
     <string name="scope_services_select_none">Hiçbirini seçme</string>
     <string name="scope_services_too_many">En fazla %1$d hizmet seçilebilir. Daha az seçin veya her hizmete izin vermek için tümünü seçin.</string>
-    <string name="scopes_services_note">Kabuk komutlarına veya kullanıcı hizmetlerine izin verildiği sürece sistem hizmetleri listesinin etkisi yoktur. Sistem özelliklerini değiştirmek kabuk komutu sayılır. Bunları okumaya her zaman izin verilir.</string>
+    <string name="scopes_services_note">Kabuk komutlarına veya kullanıcı hizmetlerine izin verildiği sürece bir uygulama bu sınırlamayı aşabilir. Sınırlamanın kesin olarak geçerli olması gerekiyorsa ikisini de kapatın. Ancak bazı uygulamaların çalışmak için bunlara ihtiyacı vardır.</string>
     <string name="scopes_not_saved">Değişiklik kaydedilemedi.</string>
     <string name="scope_template">Şablon</string>
     <string name="scope_template_everything">Her şey</string>

@@ -382,7 +382,7 @@
     <string name="home_other_computer">Avvia da un computer</string>
     <string name="home_other_computer_summary">Esegui un solo comando adb.</string>
     <string name="home_other_guide">Guida passo passo</string>
-    <string name="home_apps_summary">%1$d di %2$d consentite</string>
+    <string name="home_apps_summary">%1$d di %2$d attive</string>
     <string name="home_apps_empty">Nessuna app ha ancora richiesto Tsuyu.</string>
     <string name="home_apps_allow_all">Attiva tutto</string>
     <string name="home_apps_revoke_all">Disattiva tutto</string>
@@ -480,7 +480,7 @@
     <string name="access_log_shell">Comandi shell</string>
     <string name="access_log_user_service">Servizio utente</string>
     <string name="scopes_title">Accesso consentito</string>
-    <string name="scopes_note">Un\'app che può usare comandi shell o servizi utente può fare anche tutto il resto.</string>
+    <string name="scopes_note">Un\'app che può usare comandi shell o servizi utente può fare anche tutto il resto. La modifica delle proprietà di sistema conta come comando shell. La loro lettura è sempre consentita.</string>
     <string name="scope_binder">Servizi di sistema</string>
     <string name="scope_packages">Congelare, nascondere, sospendere e arrestare app o loro parti</string>
     <string name="scope_install">Installare e disinstallare app</string>
@@ -498,7 +498,7 @@
     <string name="scope_services_select_all">Seleziona tutto</string>
     <string name="scope_services_select_none">Deseleziona tutto</string>
     <string name="scope_services_too_many">Puoi selezionare al massimo %1$d servizi. Selezionane meno, oppure selezionali tutti per consentire ogni servizio.</string>
-    <string name="scopes_services_note">L\'elenco dei servizi di sistema non ha effetto finché sono consentiti comandi shell o servizi utente. La modifica delle proprietà di sistema conta come comando shell. La loro lettura è sempre consentita.</string>
+    <string name="scopes_services_note">Finché sono consentiti comandi shell o servizi utente, un\'app può aggirare questo limite. Disattiva entrambi se il limite deve valere davvero. Alcune app, però, ne hanno bisogno per funzionare.</string>
     <string name="scopes_not_saved">Impossibile salvare la modifica.</string>
     <string name="scope_template">Modello</string>
     <string name="scope_template_everything">Tutto</string>

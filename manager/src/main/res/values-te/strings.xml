@@ -382,7 +382,7 @@
     <string name="home_other_computer">కంప్యూటర్ నుండి ప్రారంభించండి</string>
     <string name="home_other_computer_summary">ఒక adb కమాండ్‌ను రన్ చేయండి.</string>
     <string name="home_other_guide">దశలవారీ గైడ్</string>
-    <string name="home_apps_summary">%2$dలో %1$d అనుమతించబడ్డాయి</string>
+    <string name="home_apps_summary">%2$dలో %1$d ఆన్‌లో ఉన్నాయి</string>
     <string name="home_apps_empty">ఇంకా ఏ యాప్ Tsuyuను అభ్యర్థించలేదు.</string>
     <string name="home_apps_allow_all">అన్నింటినీ ఆన్ చేయి</string>
     <string name="home_apps_revoke_all">అన్నింటినీ ఆఫ్ చేయి</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">షెల్ కమాండ్‌లు</string>
     <string name="access_log_user_service">యూజర్ సేవ</string>
     <string name="scopes_title">అనుమతించిన యాక్సెస్</string>
-    <string name="scopes_note">షెల్ ఆదేశాలు లేదా యూజర్ సేవలను ఉపయోగించగల యాప్ మిగతా అన్నీ కూడా చేయగలదు.</string>
+    <string name="scopes_note">షెల్ ఆదేశాలు లేదా యూజర్ సేవలను ఉపయోగించగల యాప్ మిగతా అన్నీ కూడా చేయగలదు. సిస్టమ్ ప్రాపర్టీలను మార్చడం షెల్ ఆదేశంగా లెక్కించబడుతుంది. వాటిని చదవడం ఎల్లప్పుడూ అనుమతించబడుతుంది.</string>
     <string name="scope_binder">సిస్టమ్ సేవలు</string>
     <string name="scope_packages">యాప్‌లను లేదా వాటి భాగాలను ఫ్రీజ్ చేయి, దాచు, సస్పెండ్ చేయి, ఆపు</string>
     <string name="scope_install">యాప్‌లను ఇన్‌స్టాల్ చేయి, అన్‌ఇన్‌స్టాల్ చేయి</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">అన్నీ ఎంచుకోండి</string>
     <string name="scope_services_select_none">ఏదీ ఎంచుకోవద్దు</string>
     <string name="scope_services_too_many">గరిష్టంగా %1$d సేవలను ఎంచుకోవచ్చు. తక్కువ ఎంచుకోండి, లేదా ప్రతి సేవను అనుమతించడానికి అన్నీ ఎంచుకోండి.</string>
-    <string name="scopes_services_note">షెల్ ఆదేశాలు లేదా యూజర్ సేవలు అనుమతించబడి ఉన్నంత వరకు సిస్టమ్ సేవల జాబితా ప్రభావం చూపదు. సిస్టమ్ ప్రాపర్టీలను మార్చడం షెల్ ఆదేశంగా లెక్కించబడుతుంది. వాటిని చదవడం ఎల్లప్పుడూ అనుమతించబడుతుంది.</string>
+    <string name="scopes_services_note">షెల్ కమాండ్‌లు లేదా యూజర్ సేవలు అనుమతించబడి ఉన్నంత వరకు, యాప్ ఈ పరిమితిని తప్పించుకోగలదు. పరిమితి తప్పనిసరిగా అమలులో ఉండాలంటే రెండింటినీ ఆఫ్ చేయండి. అయితే, కొన్ని యాప్‌లు పని చేయడానికి అవి అవసరం.</string>
     <string name="scopes_not_saved">మార్పును సేవ్ చేయడం సాధ్యపడలేదు.</string>
     <string name="scope_template">టెంప్లేట్</string>
     <string name="scope_template_everything">అన్నీ</string>

@@ -382,7 +382,7 @@
     <string name="home_other_computer">Pornește de la un computer</string>
     <string name="home_other_computer_summary">Rulează o comandă adb.</string>
     <string name="home_other_guide">Ghid pas cu pas</string>
-    <string name="home_apps_summary">%1$d din %2$d permise</string>
+    <string name="home_apps_summary">%1$d din %2$d activate</string>
     <string name="home_apps_empty">Nicio aplicație nu a solicitat încă Tsuyu.</string>
     <string name="home_apps_allow_all">Activează toate</string>
     <string name="home_apps_revoke_all">Dezactivează toate</string>
@@ -480,7 +480,7 @@
     <string name="access_log_shell">Comenzi shell</string>
     <string name="access_log_user_service">Serviciu de utilizator</string>
     <string name="scopes_title">Acces permis</string>
-    <string name="scopes_note">O aplicație care poate folosi comenzi shell sau servicii de utilizator poate face și orice altceva.</string>
+    <string name="scopes_note">O aplicație care poate folosi comenzi shell sau servicii de utilizator poate face și orice altceva. Modificarea proprietăților de sistem contează drept comandă shell. Citirea lor este permisă întotdeauna.</string>
     <string name="scope_binder">Servicii de sistem</string>
     <string name="scope_packages">Înghețarea, ascunderea, suspendarea și oprirea aplicațiilor sau a componentelor lor</string>
     <string name="scope_install">Instalarea și dezinstalarea aplicațiilor</string>
@@ -498,7 +498,7 @@
     <string name="scope_services_select_all">Selectează tot</string>
     <string name="scope_services_select_none">Deselectează tot</string>
     <string name="scope_services_too_many">Poți selecta cel mult %1$d servicii. Selectează mai puține sau selectează toate pentru a permite orice serviciu.</string>
-    <string name="scopes_services_note">Lista serviciilor de sistem nu are niciun efect cât timp sunt permise comenzile shell sau serviciile de utilizator. Modificarea proprietăților de sistem contează drept comandă shell. Citirea lor este permisă întotdeauna.</string>
+    <string name="scopes_services_note">Cât timp sunt permise comenzile shell sau serviciile de utilizator, o aplicație poate ocoli această limită. Dezactivați-le pe amândouă dacă limita trebuie respectată. Totuși, unele aplicații au nevoie de ele ca să funcționeze.</string>
     <string name="scopes_not_saved">Modificarea nu a putut fi salvată.</string>
     <string name="scope_template">Șablon</string>
     <string name="scope_template_everything">Tot</string>

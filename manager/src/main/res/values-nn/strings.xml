@@ -382,7 +382,7 @@
     <string name="home_other_computer">Start frå ein datamaskin</string>
     <string name="home_other_computer_summary">Køyr éin adb-kommando.</string>
     <string name="home_other_guide">Stegvis rettleiing</string>
-    <string name="home_apps_summary">%1$d av %2$d tillate</string>
+    <string name="home_apps_summary">%1$d av %2$d slått på</string>
     <string name="home_apps_empty">Ingen app har bede om Tsuyu enno.</string>
     <string name="home_apps_allow_all">Slå på alle</string>
     <string name="home_apps_revoke_all">Slå av alle</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-kommandoar</string>
     <string name="access_log_user_service">Brukarteneste</string>
     <string name="scopes_title">Tillaten tilgang</string>
-    <string name="scopes_note">Ein app som kan bruke skalkommandoar eller brukartenester, kan òg gjere alt det andre.</string>
+    <string name="scopes_note">Ein app som kan bruke skalkommandoar eller brukartenester, kan òg gjere alt det andre. Å endre systemeigenskapar tel som ein skalkommando. Å lese dei er alltid tillate.</string>
     <string name="scope_binder">Systemtenester</string>
     <string name="scope_packages">Frys, skjul, suspender og stopp appar eller delar av dei</string>
     <string name="scope_install">Installer og avinstaller appar</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Vel alle</string>
     <string name="scope_services_select_none">Vel ingen</string>
     <string name="scope_services_too_many">Du kan velje høgst %1$d tenester. Vel færre, eller vel alle for å tillate alle tenester.</string>
-    <string name="scopes_services_note">Lista over systemtenester har ingen verknad så lenge skalkommandoar eller brukartenester er tillatne. Å endre systemeigenskapar tel som ein skalkommando. Å lese dei er alltid tillate.</string>
+    <string name="scopes_services_note">Så lenge shell-kommandoar eller brukartenester er tillatne, kan ein app omgå denne avgrensinga. Slå av begge dersom avgrensinga må halde. Nokre appar treng dei likevel for å fungere.</string>
     <string name="scopes_not_saved">Endringa kunne ikkje lagrast.</string>
     <string name="scope_template">Mal</string>
     <string name="scope_template_everything">Alt</string>

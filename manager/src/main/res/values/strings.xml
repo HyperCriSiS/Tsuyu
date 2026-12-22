@@ -455,7 +455,7 @@
     <string name="home_other_computer">Start from a computer</string>
     <string name="home_other_computer_summary">Run one adb command.</string>
     <string name="home_other_guide">Step-by-step guide</string>
-    <string name="home_apps_summary">%1$d of %2$d allowed</string>
+    <string name="home_apps_summary">%1$d of %2$d enabled</string>
     <string name="home_apps_empty">No app has asked for Tsuyu yet.</string>
     <string name="home_apps_allow_all">Turn all on</string>
     <string name="home_apps_revoke_all">Turn all off</string>
@@ -552,7 +552,7 @@
     <string name="access_log_shell">Shell commands</string>
     <string name="access_log_user_service">User service</string>
     <string name="scopes_title">Allowed access</string>
-    <string name="scopes_note">An app that may run shell commands or user services can do everything else too.</string>
+    <string name="scopes_note">An app that may run shell commands or user services can do everything else too. Changing system properties counts as a shell command. Reading them is always allowed.</string>
     <string name="scope_binder">System services</string>
     <string name="scope_packages">Freeze, hide, suspend and stop apps or their parts</string>
     <string name="scope_install">Install and uninstall apps</string>
@@ -570,7 +570,7 @@
     <string name="scope_services_select_all">Select all</string>
     <string name="scope_services_select_none">Select none</string>
     <string name="scope_services_too_many">At most %1$d services can be selected. Select fewer, or select all to allow every service.</string>
-    <string name="scopes_services_note">The list of system services has no effect while shell commands or user services are allowed. Changing system properties counts as a shell command. Reading them is always allowed.</string>
+    <string name="scopes_services_note">While shell commands or user services are allowed, an app can get around this limit. Turn both off if the limit must hold. Some apps need them to work, though.</string>
     <string name="scopes_not_saved">The change could not be saved.</string>
     <string name="scope_template">Template</string>
     <string name="scope_template_everything">Everything</string>

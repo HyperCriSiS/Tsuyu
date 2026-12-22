@@ -382,7 +382,7 @@
     <string name="home_other_computer">Kompüterdən başlat</string>
     <string name="home_other_computer_summary">Bir adb əmri icra edin.</string>
     <string name="home_other_guide">Addım-addım təlimat</string>
-    <string name="home_apps_summary">%2$d tətbiqdən %1$d icazəlidir</string>
+    <string name="home_apps_summary">%2$d tətbiqdən %1$d aktivdir</string>
     <string name="home_apps_empty">Hələ heç bir tətbiq Tsuyu tələb etməyib.</string>
     <string name="home_apps_allow_all">Hamısını aktiv et</string>
     <string name="home_apps_revoke_all">Hamısını deaktiv et</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell əmrləri</string>
     <string name="access_log_user_service">İstifadəçi xidməti</string>
     <string name="scopes_title">İcazə verilən giriş</string>
-    <string name="scopes_note">Shell əmrlərindən və ya istifadəçi xidmətlərindən istifadə edə bilən tətbiq qalan hər şeyi də edə bilər.</string>
+    <string name="scopes_note">Shell əmrlərindən və ya istifadəçi xidmətlərindən istifadə edə bilən tətbiq qalan hər şeyi də edə bilər. Sistem xüsusiyyətlərini dəyişmək shell əmri sayılır. Onları oxumağa həmişə icazə verilir.</string>
     <string name="scope_binder">Sistem xidmətləri</string>
     <string name="scope_packages">Tətbiqləri və ya hissələrini dondur, gizlət, dayandır və bağla</string>
     <string name="scope_install">Tətbiqləri quraşdır və sil</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Hamısını seç</string>
     <string name="scope_services_select_none">Heç birini seçmə</string>
     <string name="scope_services_too_many">Ən çox %1$d xidmət seçilə bilər. Daha az seçin və ya hər xidmətə icazə vermək üçün hamısını seçin.</string>
-    <string name="scopes_services_note">Shell əmrlərinə və ya istifadəçi xidmətlərinə icazə verildiyi müddətdə sistem xidmətləri siyahısının təsiri yoxdur. Sistem xüsusiyyətlərini dəyişmək shell əmri sayılır. Onları oxumağa həmişə icazə verilir.</string>
+    <string name="scopes_services_note">Shell əmrlərinə və ya istifadəçi xidmətlərinə icazə verildiyi müddətdə tətbiq bu məhdudiyyətdən yan keçə bilər. Məhdudiyyət mütləq qüvvədə qalmalıdırsa, hər ikisini söndürün. Lakin bəzi tətbiqlərin işləməsi üçün onlar lazımdır.</string>
     <string name="scopes_not_saved">Dəyişiklik saxlanıla bilmədi.</string>
     <string name="scope_template">Şablon</string>
     <string name="scope_template_everything">Hər şey</string>

@@ -382,7 +382,7 @@
     <string name="home_other_computer">Uruchom z komputera</string>
     <string name="home_other_computer_summary">Wykonaj jedno polecenie adb.</string>
     <string name="home_other_guide">Instrukcja krok po kroku</string>
-    <string name="home_apps_summary">Dozwolone: %1$d z %2$d</string>
+    <string name="home_apps_summary">Włączone: %1$d z %2$d</string>
     <string name="home_apps_empty">Żadna aplikacja nie poprosiła jeszcze o Tsuyu.</string>
     <string name="home_apps_allow_all">Włącz wszystkie</string>
     <string name="home_apps_revoke_all">Wyłącz wszystkie</string>
@@ -481,7 +481,7 @@
     <string name="access_log_shell">Polecenia powłoki</string>
     <string name="access_log_user_service">Usługa użytkownika</string>
     <string name="scopes_title">Dozwolony dostęp</string>
-    <string name="scopes_note">Aplikacja, która może używać poleceń powłoki lub usług użytkownika, może też robić wszystko inne.</string>
+    <string name="scopes_note">Aplikacja, która może używać poleceń powłoki lub usług użytkownika, może też robić wszystko inne. Zmiana właściwości systemowych liczy się jako polecenie powłoki. Ich odczyt jest zawsze dozwolony.</string>
     <string name="scope_binder">Usługi systemowe</string>
     <string name="scope_packages">Zamrażanie, ukrywanie, zawieszanie i zatrzymywanie aplikacji lub ich części</string>
     <string name="scope_install">Instalowanie i odinstalowywanie aplikacji</string>
@@ -499,7 +499,7 @@
     <string name="scope_services_select_all">Zaznacz wszystkie</string>
     <string name="scope_services_select_none">Odznacz wszystkie</string>
     <string name="scope_services_too_many">Można zaznaczyć maksymalnie %1$d usług. Zaznacz mniej lub zaznacz wszystkie, aby zezwolić na każdą usługę.</string>
-    <string name="scopes_services_note">Lista usług systemowych nie ma żadnego skutku, dopóki dozwolone są polecenia powłoki lub usługi użytkownika. Zmiana właściwości systemowych liczy się jako polecenie powłoki. Ich odczyt jest zawsze dozwolony.</string>
+    <string name="scopes_services_note">Dopóki dozwolone są polecenia powłoki lub usługi użytkownika, aplikacja może obejść to ograniczenie. Wyłącz jedno i drugie, jeśli ograniczenie ma na pewno obowiązywać. Niektóre aplikacje potrzebują ich jednak do działania.</string>
     <string name="scopes_not_saved">Nie udało się zapisać zmiany.</string>
     <string name="scope_template">Szablon</string>
     <string name="scope_template_everything">Wszystko</string>

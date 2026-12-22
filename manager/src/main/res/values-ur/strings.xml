@@ -382,7 +382,7 @@
     <string name="home_other_computer">کمپیوٹر سے شروع کریں</string>
     <string name="home_other_computer_summary">ایک adb کمانڈ چلائیں۔</string>
     <string name="home_other_guide">مرحلہ وار گائیڈ</string>
-    <string name="home_apps_summary">%2$d میں سے %1$d کو اجازت ہے</string>
+    <string name="home_apps_summary">%2$d میں سے %1$d آن ہیں</string>
     <string name="home_apps_empty">ابھی تک کسی ایپ نے Tsuyu نہیں مانگا۔</string>
     <string name="home_apps_allow_all">سب آن کریں</string>
     <string name="home_apps_revoke_all">سب بند کریں</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">شیل کمانڈز</string>
     <string name="access_log_user_service">یوزر سروس</string>
     <string name="scopes_title">اجازت یافتہ رسائی</string>
-    <string name="scopes_note">جو ایپ شیل کمانڈز یا یوزر سروسز استعمال کر سکتی ہے، وہ باقی سب کچھ بھی کر سکتی ہے۔</string>
+    <string name="scopes_note">جو ایپ شیل کمانڈز یا یوزر سروسز استعمال کر سکتی ہے، وہ باقی سب کچھ بھی کر سکتی ہے۔ سسٹم پراپرٹیز بدلنا شیل کمانڈ شمار ہوتا ہے۔ انہیں پڑھنے کی ہمیشہ اجازت ہے۔</string>
     <string name="scope_binder">سسٹم سروسز</string>
     <string name="scope_packages">ایپس یا ان کے حصوں کو منجمد، چھپائیں، معطل اور بند کریں</string>
     <string name="scope_install">ایپس انسٹال اور ان انسٹال کریں</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">سب منتخب کریں</string>
     <string name="scope_services_select_none">کوئی منتخب نہ کریں</string>
     <string name="scope_services_too_many">زیادہ سے زیادہ %1$d سروسز منتخب کی جا سکتی ہیں۔ کم منتخب کریں، یا ہر سروس کی اجازت دینے کے لیے سب منتخب کریں۔</string>
-    <string name="scopes_services_note">جب تک شیل کمانڈز یا یوزر سروسز کی اجازت ہے، سسٹم سروسز کی فہرست کا کوئی اثر نہیں ہوتا۔ سسٹم پراپرٹیز بدلنا شیل کمانڈ شمار ہوتا ہے۔ انہیں پڑھنے کی ہمیشہ اجازت ہے۔</string>
+    <string name="scopes_services_note">جب تک شیل کمانڈز یا یوزر سروسز کی اجازت ہے، ایپ اس حد سے بچ سکتی ہے۔ اگر حد کا لازماً برقرار رہنا ضروری ہے تو دونوں بند کریں۔ تاہم کچھ ایپس کو کام کرنے کے لیے ان کی ضرورت ہوتی ہے۔</string>
     <string name="scopes_not_saved">تبدیلی محفوظ نہیں ہو سکی۔</string>
     <string name="scope_template">ٹیمپلیٹ</string>
     <string name="scope_template_everything">سب کچھ</string>

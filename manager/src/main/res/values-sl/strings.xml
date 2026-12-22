@@ -382,7 +382,7 @@
     <string name="home_other_computer">Zagon z računalnika</string>
     <string name="home_other_computer_summary">Zaženite en ukaz adb.</string>
     <string name="home_other_guide">Podroben vodnik</string>
-    <string name="home_apps_summary">Dovoljeno: %1$d od %2$d</string>
+    <string name="home_apps_summary">Vklopljeno: %1$d od %2$d</string>
     <string name="home_apps_empty">Tsuyu še ni zahtevala nobena aplikacija.</string>
     <string name="home_apps_allow_all">Vklopi vse</string>
     <string name="home_apps_revoke_all">Izklopi vse</string>
@@ -481,7 +481,7 @@
     <string name="access_log_shell">Ukazi lupine</string>
     <string name="access_log_user_service">Uporabniška storitev</string>
     <string name="scopes_title">Dovoljen dostop</string>
-    <string name="scopes_note">Aplikacija, ki sme uporabljati ukaze lupine ali uporabniške storitve, lahko počne tudi vse drugo.</string>
+    <string name="scopes_note">Aplikacija, ki sme uporabljati ukaze lupine ali uporabniške storitve, lahko počne tudi vse drugo. Spreminjanje sistemskih lastnosti šteje kot ukaz lupine. Njihovo branje je vedno dovoljeno.</string>
     <string name="scope_binder">Sistemske storitve</string>
     <string name="scope_packages">Zamrznitev, skrivanje, začasna ustavitev in ustavitev aplikacij ali njihovih delov</string>
     <string name="scope_install">Nameščanje in odstranjevanje aplikacij</string>
@@ -499,7 +499,7 @@
     <string name="scope_services_select_all">Izberi vse</string>
     <string name="scope_services_select_none">Prekliči izbiro</string>
     <string name="scope_services_too_many">Izberete lahko največ %1$d storitev. Izberite manj ali izberite vse, da dovolite vse storitve.</string>
-    <string name="scopes_services_note">Seznam sistemskih storitev nima učinka, dokler so dovoljeni ukazi lupine ali uporabniške storitve. Spreminjanje sistemskih lastnosti šteje kot ukaz lupine. Njihovo branje je vedno dovoljeno.</string>
+    <string name="scopes_services_note">Dokler so dovoljeni ukazi lupine ali uporabniške storitve, lahko aplikacija to omejitev zaobide. Če mora omejitev zanesljivo veljati, izklopite oboje. Nekatere aplikacije pa jih potrebujejo za delovanje.</string>
     <string name="scopes_not_saved">Spremembe ni bilo mogoče shraniti.</string>
     <string name="scope_template">Predloga</string>
     <string name="scope_template_everything">Vse</string>

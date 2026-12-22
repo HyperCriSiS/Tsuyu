@@ -382,7 +382,7 @@
     <string name="home_other_computer">Begin vanaf \'n rekenaar</string>
     <string name="home_other_computer_summary">Voer een adb-opdrag uit.</string>
     <string name="home_other_guide">Stap-vir-stap-gids</string>
-    <string name="home_apps_summary">%1$d van %2$d toegelaat</string>
+    <string name="home_apps_summary">%1$d van %2$d aangeskakel</string>
     <string name="home_apps_empty">Nog geen program het Tsuyu versoek nie.</string>
     <string name="home_apps_allow_all">Skakel almal aan</string>
     <string name="home_apps_revoke_all">Skakel almal af</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-opdragte</string>
     <string name="access_log_user_service">Gebruikerdiens</string>
     <string name="scopes_title">Toegelate toegang</string>
-    <string name="scopes_note">\'n Program wat dopopdragte of gebruikerdienste mag gebruik, kan ook alles anders doen.</string>
+    <string name="scopes_note">\'n Program wat dopopdragte of gebruikerdienste mag gebruik, kan ook alles anders doen. Die verander van stelseleienskappe tel as \'n dopopdrag. Om hulle te lees is altyd toegelaat.</string>
     <string name="scope_binder">Stelseldienste</string>
     <string name="scope_packages">Programme of dele daarvan vries, versteek, opskort en stop</string>
     <string name="scope_install">Programme installeer en deïnstalleer</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Kies almal</string>
     <string name="scope_services_select_none">Kies geen</string>
     <string name="scope_services_too_many">Hoogstens %1$d dienste kan gekies word. Kies minder, of kies almal om elke diens toe te laat.</string>
-    <string name="scopes_services_note">Die lys stelseldienste het geen uitwerking solank dopopdragte of gebruikerdienste toegelaat is nie. Die verander van stelseleienskappe tel as \'n dopopdrag. Om hulle te lees is altyd toegelaat.</string>
+    <string name="scopes_services_note">Solank Shell-opdragte of gebruikerdienste toegelaat is, kan \'n program hierdie beperking omseil. Skakel albei af as die beperking moet geld. Sommige programme het hulle egter nodig om te werk.</string>
     <string name="scopes_not_saved">Die verandering kon nie gestoor word nie.</string>
     <string name="scope_template">Sjabloon</string>
     <string name="scope_template_everything">Alles</string>

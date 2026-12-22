@@ -382,7 +382,7 @@
     <string name="home_other_computer">Aniciar dende un ordenador</string>
     <string name="home_other_computer_summary">Executa un comandu adb.</string>
     <string name="home_other_guide">Guía pasu a pasu</string>
-    <string name="home_apps_summary">%1$d de %2$d permitíes</string>
+    <string name="home_apps_summary">%1$d de %2$d activaes</string>
     <string name="home_apps_empty">Inda nenguna aplicación pidió Tsuyu.</string>
     <string name="home_apps_allow_all">Activar too</string>
     <string name="home_apps_revoke_all">Desactivar too</string>
@@ -480,7 +480,7 @@
     <string name="access_log_shell">Comandos de shell</string>
     <string name="access_log_user_service">Serviciu d\'usuariu</string>
     <string name="scopes_title">Accesu permitíu</string>
-    <string name="scopes_note">Una aplicación que pue usar comandos de shell o servicios d\'usuariu pue facer tamién tolo demás.</string>
+    <string name="scopes_note">Una aplicación que pue usar comandos de shell o servicios d\'usuariu pue facer tamién tolo demás. Camudar propiedaes del sistema cunta como comandu de shell. Lleeles ta siempres permitío.</string>
     <string name="scope_binder">Servicios del sistema</string>
     <string name="scope_packages">Conxelar, anubrir, suspender y parar aplicaciones o les sos partes</string>
     <string name="scope_install">Instalar y desinstalar aplicaciones</string>
@@ -498,7 +498,7 @@
     <string name="scope_services_select_all">Esbillar too</string>
     <string name="scope_services_select_none">Nun esbillar nada</string>
     <string name="scope_services_too_many">Pues esbillar %1$d servicios como muncho. Esbilla menos o esbilla too pa permitir tolos servicios.</string>
-    <string name="scopes_services_note">La llista de servicios del sistema nun tien efeutu mentes tean permitíos los comandos de shell o los servicios d\'usuariu. Camudar propiedaes del sistema cunta como comandu de shell. Lleeles ta siempres permitío.</string>
+    <string name="scopes_services_note">Mentes tean permitíos los comandos de shell o los servicios d\'usuariu, una aplicación pue saltase esta llimitación. Desactiva dambos si la llimitación tien de cumplise. Con too, delles aplicaciones precísenlos pa funcionar.</string>
     <string name="scopes_not_saved">Nun se pudo guardar el cambéu.</string>
     <string name="scope_template">Plantía</string>
     <string name="scope_template_everything">Too</string>

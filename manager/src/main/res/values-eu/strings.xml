@@ -382,7 +382,7 @@
     <string name="home_other_computer">Hasi ordenagailu batetik</string>
     <string name="home_other_computer_summary">Exekutatu adb komando bat.</string>
     <string name="home_other_guide">Urratsez urratseko gida</string>
-    <string name="home_apps_summary">%2$d aplikaziotik %1$d baimenduta</string>
+    <string name="home_apps_summary">%2$d aplikaziotik %1$d aktibatuta</string>
     <string name="home_apps_empty">Ez da aplikaziorik Tsuyu eskatzen hasi oraindik.</string>
     <string name="home_apps_allow_all">Aktibatu guztiak</string>
     <string name="home_apps_revoke_all">Desaktibatu guztiak</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell komandoak</string>
     <string name="access_log_user_service">Erabiltzaile-zerbitzua</string>
     <string name="scopes_title">Baimendutako sarbidea</string>
-    <string name="scopes_note">Shell komandoak edo erabiltzaile-zerbitzuak erabil ditzakeen aplikazio batek gainerako guztia ere egin dezake.</string>
+    <string name="scopes_note">Shell komandoak edo erabiltzaile-zerbitzuak erabil ditzakeen aplikazio batek gainerako guztia ere egin dezake. Sistemaren propietateak aldatzea shell komandotzat hartzen da. Haiek irakurtzea beti dago baimenduta.</string>
     <string name="scope_binder">Sistema-zerbitzuak</string>
     <string name="scope_packages">Aplikazioak edo haien atalak izoztu, ezkutatu, eten eta gelditu</string>
     <string name="scope_install">Aplikazioak instalatu eta desinstalatu</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Hautatu guztiak</string>
     <string name="scope_services_select_none">Ez hautatu bat ere</string>
     <string name="scope_services_too_many">Gehienez %1$d zerbitzu hauta daitezke. Hautatu gutxiago, edo hautatu guztiak zerbitzu guztiak baimentzeko.</string>
-    <string name="scopes_services_note">Sistema-zerbitzuen zerrendak ez du eraginik shell komandoak edo erabiltzaile-zerbitzuak baimenduta dauden bitartean. Sistemaren propietateak aldatzea shell komandotzat hartzen da. Haiek irakurtzea beti dago baimenduta.</string>
+    <string name="scopes_services_note">Shell komandoak edo erabiltzaile-zerbitzuak baimenduta dauden bitartean, aplikazio batek muga hau saihestu dezake. Desaktibatu biak, muga bete behar bada. Hala ere, aplikazio batzuek behar dituzte funtzionatzeko.</string>
     <string name="scopes_not_saved">Ezin izan da aldaketa gorde.</string>
     <string name="scope_template">Txantiloia</string>
     <string name="scope_template_everything">Dena</string>

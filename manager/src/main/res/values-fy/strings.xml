@@ -382,7 +382,7 @@
     <string name="home_other_computer">Starte fan in kompjûter ôf</string>
     <string name="home_other_computer_summary">Ien adb-kommando útfiere.</string>
     <string name="home_other_guide">Stap-foar-stapgids</string>
-    <string name="home_apps_summary">%1$d fan %2$d tastien</string>
+    <string name="home_apps_summary">%1$d fan %2$d ynskeakele</string>
     <string name="home_apps_empty">Gjin app hat noch om Tsuyu frege.</string>
     <string name="home_apps_allow_all">Alles ynskeakelje</string>
     <string name="home_apps_revoke_all">Alles útskeakelje</string>
@@ -479,7 +479,7 @@
     <string name="access_log_shell">Shell-kommando\'s</string>
     <string name="access_log_user_service">Brûkerstsjinst</string>
     <string name="scopes_title">Tastiene tagong</string>
-    <string name="scopes_note">In app dy\'t shell-opdrachten of brûkerstsjinsten brûke mei, kin ek al it oare.</string>
+    <string name="scopes_note">In app dy\'t shell-opdrachten of brûkerstsjinsten brûke mei, kin ek al it oare. It wizigjen fan systeemeigenskippen telt as shell-opdracht. It lêzen dêrfan is altyd tastien.</string>
     <string name="scope_binder">Systeemtsjinsten</string>
     <string name="scope_packages">Apps of dielen dêrfan befrieze, ferstopje, opskoarte en stopje</string>
     <string name="scope_install">Apps ynstallearje en deïnstallearje</string>
@@ -497,7 +497,7 @@
     <string name="scope_services_select_all">Alles selektearje</string>
     <string name="scope_services_select_none">Neat selektearje</string>
     <string name="scope_services_too_many">Jo kinne maksimaal %1$d tsjinsten selektearje. Selektearje minder, of selektearje alles om elke tsjinst ta te stean.</string>
-    <string name="scopes_services_note">De list mei systeemtsjinsten hat gjin effekt salang\'t shell-opdrachten of brûkerstsjinsten tastien binne. It wizigjen fan systeemeigenskippen telt as shell-opdracht. It lêzen dêrfan is altyd tastien.</string>
+    <string name="scopes_services_note">Salang\'t shell-kommando\'s of brûkerstsjinsten tastien binne, kin in app dizze beheining omsile. Skeakelje beide út as de beheining wis jilde moat. Guon apps hawwe se lykwols nedich om te wurkjen.</string>
     <string name="scopes_not_saved">De wiziging koe net bewarre wurde.</string>
     <string name="scope_template">Sjabloan</string>
     <string name="scope_template_everything">Alles</string>
