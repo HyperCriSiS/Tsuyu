@@ -210,7 +210,8 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
     fun shown() = (0 until list.childCount).map { list.getChildAt(it) as CheckBox }.filter { it.isVisible }
     lateinit var update: () -> Unit
     fun addService(name: String) = list.addView(row(CheckBox(context)).apply {
-        text = name
+        text = serviceLabel(context, name)
+        tag = name
         isChecked = name in selected
         setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) selected += name else selected -= name
@@ -280,8 +281,8 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
             search.isVisible = true
             toggle.isVisible = true
             listScroll.isVisible = true
-            // Saved services that are not running now stay on top, checked.
-            listed += (stored + names).distinct()
+            // Those with a plain name come first, then saved services that are not running now, checked.
+            listed += (stored + names).distinct().sortedBy { it !in SERVICE_NAMES }
             // No stored service means all of them, so the list starts with every one checked.
             selected.clear()
             selected += initiallyChecked(stored, listed)
@@ -310,7 +311,7 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
         if (listed.isNotEmpty()) {
             names.filter { it !in listed }.forEach { listed += it; addService(it) }
             val checked = initiallyChecked(names, listed)
-            for (i in 0 until list.childCount) (list.getChildAt(i) as CheckBox).let { it.isChecked = it.text.toString() in checked }
+            for (i in 0 until list.childCount) (list.getChildAt(i) as CheckBox).let { it.isChecked = it.tag in checked }
         }
         update()
     }
