@@ -1,9 +1,11 @@
 package moe.shizuku.manager.home
 
 import android.app.NotificationManager
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.Manifest
 import android.net.Uri
@@ -18,6 +20,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -25,6 +28,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.AppBarLayout
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.R
@@ -328,6 +333,32 @@ abstract class HomeActivity : AppBarActivity() {
                 StartActions.startWireless(this, lifecycleScope)
             }
         }
+    }
+
+    // Apps that come or go while the list is on screen. One install or update sends several broadcasts.
+    private val packageReceiver = object : BroadcastReceiver() {
+        private var reload: Job? = null
+        override fun onReceive(context: Context, intent: Intent) {
+            reload?.cancel()
+            reload = lifecycleScope.launch {
+                delay(500)
+                appsModel.load()
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val filter = IntentFilter(Intent.ACTION_PACKAGE_ADDED).apply {
+            addAction(Intent.ACTION_PACKAGE_REMOVED)
+            addDataScheme("package")
+        }
+        ContextCompat.registerReceiver(this, packageReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        unregisterReceiver(packageReceiver)
     }
 
     override fun onResume() {
