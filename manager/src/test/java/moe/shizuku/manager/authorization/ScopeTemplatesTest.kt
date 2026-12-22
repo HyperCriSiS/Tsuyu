@@ -48,7 +48,7 @@ class ScopeTemplatesTest {
             """{"scopes":1}""", """{"name":"","scopes":1}""", """{"name":5,"scopes":1}""", """{"name":"${"x".repeat(51)}","scopes":1}""",
             """{"name":"a"}""", """{"name":"a","scopes":"1"}""", """{"name":"a","scopes":-1}""", """{"name":"a","scopes":${Scopes.ALL + 1}}""",
             """{"name":"a","scopes":1,"services":"x"}""", """{"name":"a","scopes":1,"services":[1]}""", """{"name":"a","scopes":1,"services":[" "]}""",
-            """{"name":"a","scopes":1,"services":[${(1..33).joinToString { "\"s$it\"" }}]}""", "5",
+            """{"name":"a","scopes":1,"services":[${(1..513).joinToString { "\"s$it\"" }}]}""", "5",
         )) assertEquals(bad, listOf(ScopeTemplate("ok", 1)), ScopeTemplates.decode("""[$bad,{"name":" ok ","scopes":1}]"""))
         // The first of a name counts, and there is a limit.
         assertEquals(listOf(ScopeTemplate("a", 1)), ScopeTemplates.decode("""[{"name":"a","scopes":1},{"name":"a","scopes":2}]"""))

@@ -487,6 +487,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             ActivityManagerApis.forceStopPackageNoThrow(packageName, userId);
             onPermissionRevoked(packageName);
         }
+        UserServiceProcesses.killClient(uid);
     }
 
     @Override
@@ -581,6 +582,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             } else {
                 // Also covers daemon user services whose app has no attached process
                 getUserServiceManager().removeUserServicesForUid(uid);
+                UserServiceProcesses.killClient(uid);
             }
         }
 
@@ -899,6 +901,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 ActivityManagerApis.forceStopPackageNoThrow(packageName, UserHandleCompat.getUserId(uid));
             }
             getUserServiceManager().removeUserServicesForUid(uid);
+            UserServiceProcesses.killClient(uid);
         }
         if (!stored) {
             // The manager must not show as saved what the next start of the server forgets.
