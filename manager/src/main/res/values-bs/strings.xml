@@ -507,7 +507,6 @@
     <string name="scope_template_delete">Izbriši predložak</string>
     <string name="scope_template_load">Učitaj predložak</string>
     <string name="scope_template_edit">Uredi predložak</string>
-    <string name="scope_template_none">Bez predloška</string>
     <string name="apps_apply_template">Primijeni predložak</string>
     <string name="scopes_apply_result">Sačuvano: %1$d. Nije sačuvano: %2$s</string>
     <string name="settings_usage_indicator">Indikator korištenja</string>

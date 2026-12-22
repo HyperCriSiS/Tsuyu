@@ -505,7 +505,6 @@
     <string name="scope_template_delete">刪除範本</string>
     <string name="scope_template_load">載入範本</string>
     <string name="scope_template_edit">編輯範本</string>
-    <string name="scope_template_none">無範本</string>
     <string name="apps_apply_template">套用範本</string>
     <string name="scopes_apply_result">已儲存 %1$d 個。未儲存：%2$s</string>
     <string name="settings_usage_indicator">使用指示</string>

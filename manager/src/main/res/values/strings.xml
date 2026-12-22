@@ -579,7 +579,6 @@
     <string name="scope_template_delete">Delete template</string>
     <string name="scope_template_load">Load template</string>
     <string name="scope_template_edit">Edit template</string>
-    <string name="scope_template_none">No template</string>
     <string name="apps_apply_template">Apply template</string>
     <string name="scopes_apply_result">%1$d saved. Not saved: %2$s</string>
     <string name="settings_usage_indicator">Usage indicator</string>

@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Διαγραφή προτύπου</string>
     <string name="scope_template_load">Φόρτωση προτύπου</string>
     <string name="scope_template_edit">Επεξεργασία προτύπου</string>
-    <string name="scope_template_none">Κανένα πρότυπο</string>
     <string name="apps_apply_template">Εφαρμογή προτύπου</string>
     <string name="scopes_apply_result">Αποθηκεύτηκαν %1$d. Δεν αποθηκεύτηκαν: %2$s</string>
     <string name="settings_usage_indicator">Ένδειξη χρήσης</string>

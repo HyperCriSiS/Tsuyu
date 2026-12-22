@@ -508,7 +508,6 @@
     <string name="scope_template_delete">Usuń szablon</string>
     <string name="scope_template_load">Wczytaj szablon</string>
     <string name="scope_template_edit">Edytuj szablon</string>
-    <string name="scope_template_none">Brak szablonu</string>
     <string name="apps_apply_template">Zastosuj szablon</string>
     <string name="scopes_apply_result">Zapisano: %1$d. Nie zapisano: %2$s</string>
     <string name="settings_usage_indicator">Wskaźnik użycia</string>

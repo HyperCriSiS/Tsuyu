@@ -505,7 +505,6 @@
     <string name="scope_template_delete">Xóa mẫu</string>
     <string name="scope_template_load">Tải mẫu</string>
     <string name="scope_template_edit">Sửa mẫu</string>
-    <string name="scope_template_none">Không có mẫu</string>
     <string name="apps_apply_template">Áp dụng mẫu</string>
     <string name="scopes_apply_result">Đã lưu %1$d. Chưa lưu: %2$s</string>
     <string name="settings_usage_indicator">Chỉ báo sử dụng</string>

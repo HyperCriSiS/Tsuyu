@@ -508,7 +508,6 @@
     <string name="scope_template_delete">Odstrániť šablónu</string>
     <string name="scope_template_load">Načítať šablónu</string>
     <string name="scope_template_edit">Upraviť šablónu</string>
-    <string name="scope_template_none">Žiadna šablóna</string>
     <string name="apps_apply_template">Použiť šablónu</string>
     <string name="scopes_apply_result">Uložené: %1$d. Neuložené: %2$s</string>
     <string name="settings_usage_indicator">Indikátor používania</string>

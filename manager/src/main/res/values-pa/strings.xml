@@ -506,7 +506,6 @@
     <string name="scope_template_delete">ਟੈਂਪਲੇਟ ਹਟਾਓ</string>
     <string name="scope_template_load">ਟੈਂਪਲੇਟ ਲੋਡ ਕਰੋ</string>
     <string name="scope_template_edit">ਟੈਂਪਲੇਟ ਸੋਧੋ</string>
-    <string name="scope_template_none">ਕੋਈ ਟੈਂਪਲੇਟ ਨਹੀਂ</string>
     <string name="apps_apply_template">ਟੈਂਪਲੇਟ ਲਾਗੂ ਕਰੋ</string>
     <string name="scopes_apply_result">%1$d ਸੰਭਾਲੇ ਗਏ। ਨਹੀਂ ਸੰਭਾਲੇ ਗਏ: %2$s</string>
     <string name="settings_usage_indicator">ਵਰਤੋਂ ਸੂਚਕ</string>

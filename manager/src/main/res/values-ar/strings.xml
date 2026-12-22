@@ -510,7 +510,6 @@
     <string name="scope_template_delete">حذف القالب</string>
     <string name="scope_template_load">تحميل قالب</string>
     <string name="scope_template_edit">تعديل القالب</string>
-    <string name="scope_template_none">بدون قالب</string>
     <string name="apps_apply_template">تطبيق قالب</string>
     <string name="scopes_apply_result">تم حفظ %1$d. لم يُحفظ: %2$s</string>
     <string name="settings_usage_indicator">مؤشر الاستخدام</string>

@@ -508,7 +508,6 @@
     <string name="scope_template_delete">Předłohu zhašeć</string>
     <string name="scope_template_load">Předłohu začitać</string>
     <string name="scope_template_edit">Předłohu wobdźěłać</string>
-    <string name="scope_template_none">Žana předłoha</string>
     <string name="apps_apply_template">Předłohu nałožić</string>
     <string name="scopes_apply_result">%1$d składowane. Njeskładowane: %2$s</string>
     <string name="settings_usage_indicator">Wužiwanski pokazowak</string>

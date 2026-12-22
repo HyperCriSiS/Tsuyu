@@ -505,7 +505,6 @@
     <string name="scope_template_delete">删除模板</string>
     <string name="scope_template_load">加载模板</string>
     <string name="scope_template_edit">编辑模板</string>
-    <string name="scope_template_none">无模板</string>
     <string name="apps_apply_template">应用模板</string>
     <string name="scopes_apply_result">已保存 %1$d 个。未保存：%2$s</string>
     <string name="settings_usage_indicator">使用指示</string>

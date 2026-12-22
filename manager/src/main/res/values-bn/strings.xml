@@ -506,7 +506,6 @@
     <string name="scope_template_delete">টেমপ্লেট মুছুন</string>
     <string name="scope_template_load">টেমপ্লেট লোড করুন</string>
     <string name="scope_template_edit">টেমপ্লেট সম্পাদনা করুন</string>
-    <string name="scope_template_none">কোনো টেমপ্লেট নেই</string>
     <string name="apps_apply_template">টেমপ্লেট প্রয়োগ করুন</string>
     <string name="scopes_apply_result">%1$dটি সংরক্ষিত। সংরক্ষিত হয়নি: %2$s</string>
     <string name="settings_usage_indicator">ব্যবহারের নির্দেশক</string>

@@ -507,7 +507,6 @@
     <string name="scope_template_delete">Șterge șablonul</string>
     <string name="scope_template_load">Încarcă un șablon</string>
     <string name="scope_template_edit">Editează șablonul</string>
-    <string name="scope_template_none">Niciun șablon</string>
     <string name="apps_apply_template">Aplică un șablon</string>
     <string name="scopes_apply_result">%1$d salvate. Nesalvate: %2$s</string>
     <string name="settings_usage_indicator">Indicator de utilizare</string>

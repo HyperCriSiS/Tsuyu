@@ -14,7 +14,6 @@ import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.authorization.ScopeTemplate
 import moe.shizuku.manager.authorization.ScopeTemplates
 import moe.shizuku.manager.databinding.TemplateRowBinding
-import rikka.shizuku.server.Scopes
 
 /**
  * The one place for the templates: which ones there are, which one new apps get, and the user's own to add,
@@ -24,7 +23,9 @@ fun showTemplates(context: Context) {
     val prefs = ShizukuSettings.getPreferences()
     val user = ScopeTemplates.user()
     // A template that is gone counts as none.
-    val current = prefs.getString(ScopeTemplates.KEY_NEW_APPS, null).takeIf { ScopeTemplates.resolve(it, user) != null }.orEmpty()
+    val everything = ScopeTemplates.value(ScopeTemplates.BUILT_IN.first())
+    val current = prefs.getString(ScopeTemplates.KEY_NEW_APPS, null)
+        .takeIf { it != everything && ScopeTemplates.resolve(it, user) != null }.orEmpty()
     val pad = (8 * context.resources.displayMetrics.density).toInt()
     val reopen = { showTemplates(context) }
     lateinit var dialog: AlertDialog
@@ -70,9 +71,10 @@ fun showTemplates(context: Context) {
                 .show()
         }
     }
-    // Without a template a new app gets everything.
-    row(context.getString(R.string.scope_template_none), Scopes.ALL, emptyList(), "")
-    ScopeTemplates.BUILT_IN.forEach { row(context.getString(it.title), it.scopes, it.services, ScopeTemplates.value(it)) }
+    // Without a template a new app gets everything, so "Everything" stands for none.
+    ScopeTemplates.BUILT_IN.forEach {
+        row(context.getString(it.title), it.scopes, it.services, ScopeTemplates.value(it).takeIf { v -> v != everything }.orEmpty())
+    }
     user.forEach { row(it.name, it.scopes, it.services, ScopeTemplates.value(it), it) }
     dialog = AppAlertDialogBuilder(context)
         .setTitle(R.string.apps_templates)

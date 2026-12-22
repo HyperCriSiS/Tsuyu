@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Ta bort mall</string>
     <string name="scope_template_load">Läs in mall</string>
     <string name="scope_template_edit">Redigera mall</string>
-    <string name="scope_template_none">Ingen mall</string>
     <string name="apps_apply_template">Använd mall</string>
     <string name="scopes_apply_result">%1$d sparade. Inte sparade: %2$s</string>
     <string name="settings_usage_indicator">Användningsindikator</string>

@@ -507,7 +507,6 @@
     <string name="scope_template_delete">Desaniciar la plantía</string>
     <string name="scope_template_load">Cargar una plantía</string>
     <string name="scope_template_edit">Editar la plantía</string>
-    <string name="scope_template_none">Ensin plantía</string>
     <string name="apps_apply_template">Aplicar una plantía</string>
     <string name="scopes_apply_result">%1$d guardaes. Ensin guardar: %2$s</string>
     <string name="settings_usage_indicator">Indicador d\'usu</string>

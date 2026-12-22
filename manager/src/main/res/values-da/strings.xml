@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Slet skabelon</string>
     <string name="scope_template_load">Indlæs skabelon</string>
     <string name="scope_template_edit">Rediger skabelon</string>
-    <string name="scope_template_none">Ingen skabelon</string>
     <string name="apps_apply_template">Anvend skabelon</string>
     <string name="scopes_apply_result">%1$d gemt. Ikke gemt: %2$s</string>
     <string name="settings_usage_indicator">Brugsindikator</string>

@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Kkes taneɣruft</string>
     <string name="scope_template_load">Sali taneɣruft</string>
     <string name="scope_template_edit">Ẓreg taneɣruft</string>
-    <string name="scope_template_none">Ulac taneɣruft</string>
     <string name="apps_apply_template">Snes taneɣruft</string>
     <string name="scopes_apply_result">%1$d ttwaskelsen. Ur ttwaskelsen ara: %2$s</string>
     <string name="settings_usage_indicator">Anamal n useqdec</string>

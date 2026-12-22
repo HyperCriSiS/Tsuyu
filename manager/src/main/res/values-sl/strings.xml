@@ -508,7 +508,6 @@
     <string name="scope_template_delete">Izbriši predlogo</string>
     <string name="scope_template_load">Naloži predlogo</string>
     <string name="scope_template_edit">Uredi predlogo</string>
-    <string name="scope_template_none">Brez predloge</string>
     <string name="apps_apply_template">Uporabi predlogo</string>
     <string name="scopes_apply_result">Shranjeno: %1$d. Ni shranjeno: %2$s</string>
     <string name="settings_usage_indicator">Kazalnik uporabe</string>

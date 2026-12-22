@@ -506,7 +506,6 @@
     <string name="scope_template_delete">టెంప్లేట్‌ను తొలగించు</string>
     <string name="scope_template_load">టెంప్లేట్‌ను లోడ్ చేయి</string>
     <string name="scope_template_edit">టెంప్లేట్‌ను సవరించు</string>
-    <string name="scope_template_none">టెంప్లేట్ లేదు</string>
     <string name="apps_apply_template">టెంప్లేట్‌ను వర్తింపజేయి</string>
     <string name="scopes_apply_result">%1$d సేవ్ అయ్యాయి. సేవ్ కానివి: %2$s</string>
     <string name="settings_usage_indicator">వినియోగ సూచిక</string>

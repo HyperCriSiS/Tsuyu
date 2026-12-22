@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Sjabloan fuortsmite</string>
     <string name="scope_template_load">Sjabloan lade</string>
     <string name="scope_template_edit">Sjabloan bewurkje</string>
-    <string name="scope_template_none">Gjin sjabloan</string>
     <string name="apps_apply_template">Sjabloan tapasse</string>
     <string name="scopes_apply_result">%1$d bewarre. Net bewarre: %2$s</string>
     <string name="settings_usage_indicator">Gebrûksyndikator</string>

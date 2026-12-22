@@ -507,7 +507,6 @@
     <string name="scope_template_delete">מחיקת תבנית</string>
     <string name="scope_template_load">טעינת תבנית</string>
     <string name="scope_template_edit">עריכת תבנית</string>
-    <string name="scope_template_none">ללא תבנית</string>
     <string name="apps_apply_template">החלת תבנית</string>
     <string name="scopes_apply_result">%1$d נשמרו. לא נשמרו: %2$s</string>
     <string name="settings_usage_indicator">מחוון שימוש</string>

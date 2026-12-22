@@ -506,7 +506,6 @@
     <string name="scope_template_delete">ٹیمپلیٹ حذف کریں</string>
     <string name="scope_template_load">ٹیمپلیٹ لوڈ کریں</string>
     <string name="scope_template_edit">ٹیمپلیٹ میں ترمیم کریں</string>
-    <string name="scope_template_none">کوئی ٹیمپلیٹ نہیں</string>
     <string name="apps_apply_template">ٹیمپلیٹ لاگو کریں</string>
     <string name="scopes_apply_result">%1$d محفوظ ہوئیں۔ محفوظ نہیں ہوئیں: %2$s</string>
     <string name="settings_usage_indicator">استعمال کا اشارہ</string>

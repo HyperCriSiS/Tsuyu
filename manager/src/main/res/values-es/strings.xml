@@ -507,7 +507,6 @@
     <string name="scope_template_delete">Eliminar plantilla</string>
     <string name="scope_template_load">Cargar plantilla</string>
     <string name="scope_template_edit">Editar plantilla</string>
-    <string name="scope_template_none">Sin plantilla</string>
     <string name="apps_apply_template">Aplicar plantilla</string>
     <string name="scopes_apply_result">%1$d guardadas. No guardadas: %2$s</string>
     <string name="settings_usage_indicator">Indicador de uso</string>

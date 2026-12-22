@@ -508,7 +508,6 @@
     <string name="scope_template_delete">Smazat šablonu</string>
     <string name="scope_template_load">Načíst šablonu</string>
     <string name="scope_template_edit">Upravit šablonu</string>
-    <string name="scope_template_none">Žádná šablona</string>
     <string name="apps_apply_template">Použít šablonu</string>
     <string name="scopes_apply_result">Uloženo: %1$d. Neuloženo: %2$s</string>
     <string name="settings_usage_indicator">Indikátor používání</string>

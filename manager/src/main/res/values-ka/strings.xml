@@ -506,7 +506,6 @@
     <string name="scope_template_delete">შაბლონის წაშლა</string>
     <string name="scope_template_load">შაბლონის ჩატვირთვა</string>
     <string name="scope_template_edit">შაბლონის ჩასწორება</string>
-    <string name="scope_template_none">შაბლონის გარეშე</string>
     <string name="apps_apply_template">შაბლონის გამოყენება</string>
     <string name="scopes_apply_result">შენახულია %1$d. არ შეინახა: %2$s</string>
     <string name="settings_usage_indicator">გამოყენების ინდიკატორი</string>

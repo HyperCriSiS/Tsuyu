@@ -507,7 +507,6 @@
     <string name="scope_template_delete">Excluir modelo</string>
     <string name="scope_template_load">Carregar modelo</string>
     <string name="scope_template_edit">Editar modelo</string>
-    <string name="scope_template_none">Nenhum modelo</string>
     <string name="apps_apply_template">Aplicar modelo</string>
     <string name="scopes_apply_result">%1$d salvos. Não salvos: %2$s</string>
     <string name="settings_usage_indicator">Indicador de uso</string>

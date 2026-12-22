@@ -505,7 +505,6 @@
     <string name="scope_template_delete">Hapus templat</string>
     <string name="scope_template_load">Muat templat</string>
     <string name="scope_template_edit">Edit templat</string>
-    <string name="scope_template_none">Tanpa templat</string>
     <string name="apps_apply_template">Terapkan templat</string>
     <string name="scopes_apply_result">%1$d disimpan. Tidak disimpan: %2$s</string>
     <string name="settings_usage_indicator">Indikator penggunaan</string>

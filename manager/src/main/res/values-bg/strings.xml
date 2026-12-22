@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Изтриване на шаблон</string>
     <string name="scope_template_load">Зареждане на шаблон</string>
     <string name="scope_template_edit">Редактиране на шаблон</string>
-    <string name="scope_template_none">Без шаблон</string>
     <string name="apps_apply_template">Прилагане на шаблон</string>
     <string name="scopes_apply_result">Запазени: %1$d. Незапазени: %2$s</string>
     <string name="settings_usage_indicator">Индикатор за използване</string>

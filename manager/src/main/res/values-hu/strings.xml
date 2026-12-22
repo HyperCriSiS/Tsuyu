@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Sablon törlése</string>
     <string name="scope_template_load">Sablon betöltése</string>
     <string name="scope_template_edit">Sablon szerkesztése</string>
-    <string name="scope_template_none">Nincs sablon</string>
     <string name="apps_apply_template">Sablon alkalmazása</string>
     <string name="scopes_apply_result">%1$d mentve. Nem mentve: %2$s</string>
     <string name="settings_usage_indicator">Használatjelző</string>

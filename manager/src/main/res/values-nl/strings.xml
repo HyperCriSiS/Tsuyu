@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Sjabloon verwijderen</string>
     <string name="scope_template_load">Sjabloon laden</string>
     <string name="scope_template_edit">Sjabloon bewerken</string>
-    <string name="scope_template_none">Geen sjabloon</string>
     <string name="apps_apply_template">Sjabloon toepassen</string>
     <string name="scopes_apply_result">%1$d opgeslagen. Niet opgeslagen: %2$s</string>
     <string name="settings_usage_indicator">Gebruiksindicator</string>

@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Загвар устгах</string>
     <string name="scope_template_load">Загвар ачаалах</string>
     <string name="scope_template_edit">Загвар засах</string>
-    <string name="scope_template_none">Загваргүй</string>
     <string name="apps_apply_template">Загвар хэрэглэх</string>
     <string name="scopes_apply_result">%1$d хадгалагдлаа. Хадгалагдаагүй: %2$s</string>
     <string name="settings_usage_indicator">Ашиглалтын заагч</string>

@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Fshi shabllonin</string>
     <string name="scope_template_load">Ngarko shabllon</string>
     <string name="scope_template_edit">Përpuno shabllonin</string>
-    <string name="scope_template_none">Pa shabllon</string>
     <string name="apps_apply_template">Zbato shabllon</string>
     <string name="scopes_apply_result">%1$d u ruajtën. Nuk u ruajtën: %2$s</string>
     <string name="settings_usage_indicator">Treguesi i përdorimit</string>

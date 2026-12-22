@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Ezabatu txantiloia</string>
     <string name="scope_template_load">Kargatu txantiloia</string>
     <string name="scope_template_edit">Editatu txantiloia</string>
-    <string name="scope_template_none">Txantiloirik ez</string>
     <string name="apps_apply_template">Aplikatu txantiloia</string>
     <string name="scopes_apply_result">%1$d gordeta. Gorde gabe: %2$s</string>
     <string name="settings_usage_indicator">Erabilera-adierazlea</string>

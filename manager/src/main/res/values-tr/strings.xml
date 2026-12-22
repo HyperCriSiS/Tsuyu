@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Şablonu sil</string>
     <string name="scope_template_load">Şablon yükle</string>
     <string name="scope_template_edit">Şablonu düzenle</string>
-    <string name="scope_template_none">Şablon yok</string>
     <string name="apps_apply_template">Şablon uygula</string>
     <string name="scopes_apply_result">%1$d kaydedildi. Kaydedilmedi: %2$s</string>
     <string name="settings_usage_indicator">Kullanım göstergesi</string>

@@ -506,7 +506,6 @@
     <string name="scope_template_delete">ટેમ્પ્લેટ કાઢી નાખો</string>
     <string name="scope_template_load">ટેમ્પ્લેટ લોડ કરો</string>
     <string name="scope_template_edit">ટેમ્પ્લેટમાં ફેરફાર કરો</string>
-    <string name="scope_template_none">કોઈ ટેમ્પ્લેટ નહીં</string>
     <string name="apps_apply_template">ટેમ્પ્લેટ લાગુ કરો</string>
     <string name="scopes_apply_result">%1$d સાચવ્યા. સાચવી શકાયા નથી: %2$s</string>
     <string name="settings_usage_indicator">વપરાશ સૂચક</string>

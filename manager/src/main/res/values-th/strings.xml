@@ -505,7 +505,6 @@
     <string name="scope_template_delete">ลบเทมเพลต</string>
     <string name="scope_template_load">โหลดเทมเพลต</string>
     <string name="scope_template_edit">แก้ไขเทมเพลต</string>
-    <string name="scope_template_none">ไม่มีเทมเพลต</string>
     <string name="apps_apply_template">ใช้เทมเพลต</string>
     <string name="scopes_apply_result">บันทึกแล้ว %1$d รายการ ไม่ได้บันทึก: %2$s</string>
     <string name="settings_usage_indicator">ตัวบ่งชี้การใช้งาน</string>

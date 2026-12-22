@@ -507,7 +507,6 @@
     <string name="scope_template_delete">Supprimer le modèle</string>
     <string name="scope_template_load">Charger un modèle</string>
     <string name="scope_template_edit">Modifier le modèle</string>
-    <string name="scope_template_none">Aucun modèle</string>
     <string name="apps_apply_template">Appliquer un modèle</string>
     <string name="scopes_apply_result">%1$d enregistrées. Non enregistrées : %2$s</string>
     <string name="settings_usage_indicator">Indicateur d\'utilisation</string>

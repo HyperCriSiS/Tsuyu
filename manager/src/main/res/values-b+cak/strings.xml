@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Tiyuj kematz\'ib\'</string>
     <string name="scope_template_load">Tijaq kematz\'ib\'</string>
     <string name="scope_template_edit">Tichojmirisäx kematz\'ib\'</string>
-    <string name="scope_template_none">Majun kematz\'ib\'</string>
     <string name="apps_apply_template">Tokisäx kematz\'ib\'</string>
     <string name="scopes_apply_result">%1$d xeyak. Man xeyak ta: %2$s</string>
     <string name="settings_usage_indicator">Retal okisanïk</string>

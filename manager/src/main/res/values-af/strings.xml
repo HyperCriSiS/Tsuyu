@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Vee sjabloon uit</string>
     <string name="scope_template_load">Laai sjabloon</string>
     <string name="scope_template_edit">Wysig sjabloon</string>
-    <string name="scope_template_none">Geen sjabloon</string>
     <string name="apps_apply_template">Pas sjabloon toe</string>
     <string name="scopes_apply_result">%1$d gestoor. Nie gestoor nie: %2$s</string>
     <string name="settings_usage_indicator">Gebruiksaanwyser</string>

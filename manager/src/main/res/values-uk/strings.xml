@@ -508,7 +508,6 @@
     <string name="scope_template_delete">Видалити шаблон</string>
     <string name="scope_template_load">Завантажити шаблон</string>
     <string name="scope_template_edit">Редагувати шаблон</string>
-    <string name="scope_template_none">Без шаблону</string>
     <string name="apps_apply_template">Застосувати шаблон</string>
     <string name="scopes_apply_result">Збережено: %1$d. Не збережено: %2$s</string>
     <string name="settings_usage_indicator">Індикатор використання</string>

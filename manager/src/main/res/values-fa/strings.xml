@@ -506,7 +506,6 @@
     <string name="scope_template_delete">حذف الگو</string>
     <string name="scope_template_load">بارگذاری الگو</string>
     <string name="scope_template_edit">ویرایش الگو</string>
-    <string name="scope_template_none">بدون الگو</string>
     <string name="apps_apply_template">اعمال الگو</string>
     <string name="scopes_apply_result">%1$d مورد ذخیره شد. ذخیره نشد: %2$s</string>
     <string name="settings_usage_indicator">نشانگر استفاده</string>

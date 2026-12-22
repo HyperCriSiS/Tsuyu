@@ -509,7 +509,6 @@
     <string name="scope_template_delete">Scrios an teimpléad</string>
     <string name="scope_template_load">Lódáil teimpléad</string>
     <string name="scope_template_edit">Cuir an teimpléad in eagar</string>
-    <string name="scope_template_none">Gan teimpléad</string>
     <string name="apps_apply_template">Cuir teimpléad i bhfeidhm</string>
     <string name="scopes_apply_result">%1$d sábháilte. Gan sábháil: %2$s</string>
     <string name="settings_usage_indicator">Táscaire úsáide</string>

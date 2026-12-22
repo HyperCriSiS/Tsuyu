@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Vorlage löschen</string>
     <string name="scope_template_load">Vorlage laden</string>
     <string name="scope_template_edit">Vorlage bearbeiten</string>
-    <string name="scope_template_none">Keine Vorlage</string>
     <string name="apps_apply_template">Vorlage anwenden</string>
     <string name="scopes_apply_result">%1$d gespeichert. Nicht gespeichert: %2$s</string>
     <string name="settings_usage_indicator">Nutzungsanzeige</string>

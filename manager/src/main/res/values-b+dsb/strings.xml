@@ -508,7 +508,6 @@
     <string name="scope_template_delete">Pśedłogu lašowaś</string>
     <string name="scope_template_load">Pśedłogu zacytaś</string>
     <string name="scope_template_edit">Pśedłogu wobźěłaś</string>
-    <string name="scope_template_none">Žedna pśedłoga</string>
     <string name="apps_apply_template">Pśedłogu nałožyś</string>
     <string name="scopes_apply_result">%1$d składowane. Njeskładowane: %2$s</string>
     <string name="settings_usage_indicator">Wužywański pokazowak</string>

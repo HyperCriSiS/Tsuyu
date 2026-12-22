@@ -506,7 +506,6 @@
     <string name="scope_template_delete">Suprimeix la plantilla</string>
     <string name="scope_template_load">Carrega una plantilla</string>
     <string name="scope_template_edit">Edita la plantilla</string>
-    <string name="scope_template_none">Cap plantilla</string>
     <string name="apps_apply_template">Aplica una plantilla</string>
     <string name="scopes_apply_result">%1$d desades. No desades: %2$s</string>
     <string name="settings_usage_indicator">Indicador d\'ús</string>
