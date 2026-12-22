@@ -320,7 +320,11 @@ def start_on_boot():
 def install_checker():
     adb("install", "-r", CHECKER_APK, timeout=180, check=True)
     adb("push", TARGET_APK, "/data/local/tmp/target.apk", timeout=120, check=True)
-    shell(f"run-as {CHECKER} sh -c 'mkdir -p files; cat > files/target.apk' < /data/local/tmp/target.apk", check=True)
+    give_target()
+
+
+def give_target(user=0):
+    shell(f"run-as {CHECKER} --user {user} sh -c 'mkdir -p files; cat > files/target.apk' < /data/local/tmp/target.apk", check=True)
 
 
 def run_checker(user=0):
@@ -801,6 +805,18 @@ def work_profile():
         # Only the switches, which carry the name of the app like the rows do.
         wait("the app twice in the list", lambda: sum(node[0].startswith("Tsuyu API check") and node[3] is not None
                                                       for node in nodes()) == 2, 30)
+        give_target(user)
+        if not (has_access(user) and has_access()):
+            raise Failed("the app has no access in one of the profiles")
+        services = lambda: len(shell(f"pidof {CHECKER}:plain").split())
+        wait("a user service in each profile", lambda: services() == 2, 10)
+        open_tab("Status", "Tsuyu is running")
+        set_switch("Tsuyu API check", False)
+        wait("end of the user service in the profile without access", lambda: services() < 2, 10)
+        time.sleep(3)
+        if services() != 1:
+            raise Failed("the user service in the profile with access ended too")
+        set_switch("Tsuyu API check", True)
     finally:
         shell(f"pm remove-user {user}", timeout=120)
 

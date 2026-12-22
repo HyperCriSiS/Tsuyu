@@ -484,7 +484,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         int userId = UserHandleCompat.getUserId(uid);
         for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
             ActivityManagerApis.forceStopPackageNoThrow(packageName, userId);
-            onPermissionRevoked(packageName);
+            onPermissionRevoked(packageName, userId);
         }
         endUse(uid);
     }
@@ -551,7 +551,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 if (!allowed) {
                     record.allowed = false;
                     ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
-                    onPermissionRevoked(record.packageName);
+                    onPermissionRevoked(record.packageName, UserHandleCompat.getUserId(record.uid));
                 }
             }
 
@@ -594,9 +594,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
-    private void onPermissionRevoked(String packageName) {
+    private void onPermissionRevoked(String packageName, int userId) {
         // TODO add runtime permission listener
-        getUserServiceManager().removeUserServicesForPackage(packageName);
+        getUserServiceManager().removeUserServicesForPackage(packageName, userId);
     }
 
     private ParcelableListSlice<PackageInfo> getApplications(int userId) {

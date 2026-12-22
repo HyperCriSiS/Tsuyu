@@ -67,8 +67,8 @@ public class ShizukuUserServiceManager extends UserServiceManager {
 
     // Called when the package lost its grant
     @Override
-    public void removeUserServicesForPackage(String packageName) {
-        removeUrgently(() -> super.removeUserServicesForPackage(packageName));
+    public void removeUserServicesForPackage(String packageName, int userId) {
+        removeUrgently(() -> super.removeUserServicesForPackage(packageName, userId));
     }
 
     private void removeUrgently(Runnable removal) {
