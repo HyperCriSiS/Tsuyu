@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Hľadá sa bezdrôtové ladenie</string>
     <string name="dialog_adb_discovery_message">Zapnite v Možnostiach pre vývojárov položku „Bezdrôtové ladenie“. Pri zmene siete sa samo vypne.\n\nUpozornenie: Nevypínajte Možnosti pre vývojárov ani Ladenie cez USB, inak sa Tsuyu zastaví.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ak sa hľadanie neskončí, vypnite bezdrôtové ladenie a znova ho zapnite.</string>
+    <string name="search_hint_vpn">Je zapnutá sieť VPN. Môže brániť Tsuyu nájsť bezdrôtové ladenie. Vypnite ju a skúste to znova.</string>
+    <string name="search_hint_pairing">Zatiaľ sa nič nenašlo. Nechajte okno s párovacím kódom otvorené. Ak to nepomôže, vypnite bezdrôtové ladenie a znova ho zapnite.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port musí byť číslo od 1 do 65535.</string>
     <string name="adb_pairing">Párovanie</string>

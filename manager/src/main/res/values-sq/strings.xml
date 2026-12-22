@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Po kërkohet korrigjimi me valë</string>
     <string name="dialog_adb_discovery_message">Aktivizoni „Korrigjimi me valë“ te „Opsionet e zhvilluesit“. Çaktivizohet vetë kur ndryshon rrjeti.\n\nShënim: Mos çaktivizoni „Opsionet e zhvilluesit“ ose „Korrigjimin e USB-së“, përndryshe Tsuyu do të ndalojë.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Nëse kërkimi nuk përfundon, çaktivizoni korrigjimin me valë dhe aktivizojeni përsëri.</string>
+    <string name="search_hint_vpn">Një VPN është aktive. Ajo mund ta pengojë Tsuyu të gjejë korrigjimin pa tel. Çaktivizoje dhe provo përsëri.</string>
+    <string name="search_hint_pairing">Ende nuk u gjet asgjë. Mbaje hapur dritaren me kodin e çiftimit. Nëse kjo nuk ndihmon, çaktivizo \"Korrigjimi pa tel\" dhe aktivizoje përsëri.</string>
     <string name="dialog_adb_port">Porta</string>
     <string name="dialog_adb_invalid_port">Porta duhet të jetë një numër nga 1 deri në 65535.</string>
     <string name="adb_pairing">Çiftimi</string>

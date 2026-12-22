@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Се бара безжично отстранување грешки</string>
     <string name="dialog_adb_discovery_message">Вклучете „Безжично отстранување грешки“ во „Опции за програмери“. Се исклучува самò кога ќе се промени мрежата.\n\nЗабелешка: Не исклучувајте „Опции за програмери“ или „Отстранување грешки преку USB“, инаку Tsuyu ќе запре.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ако пребарувањето не заврши, исклучете го и повторно вклучете го „Безжично отстранување грешки“.</string>
+    <string name="search_hint_vpn">Вклучен е VPN. Тоа може да му пречи на Tsuyu да го најде безжичното дебагирање. Исклучете го и обидете се повторно.</string>
+    <string name="search_hint_pairing">Сè уште не е пронајдено ништо. Оставете го отворен прозорецот со кодот за спарување. Ако тоа не помогне, исклучете го и повторно вклучете го \"Безжично отстранување грешки\".</string>
     <string name="dialog_adb_port">Порта</string>
     <string name="dialog_adb_invalid_port">Портата мора да биде број од 1 до 65535.</string>
     <string name="adb_pairing">Спарување</string>

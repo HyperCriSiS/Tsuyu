@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Traženje bežičnog otklanjanja grešaka</string>
     <string name="dialog_adb_discovery_message">Uključite „Bežično otklanjanje grešaka“ u opcijama za programere. Isključuje se samo kad se promijeni mreža.\n\nNapomena: Nemojte isključivati opcije za programere ni USB otklanjanje grešaka, inače će se Tsuyu zaustaviti.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ako se traženje ne završi, isključite pa ponovo uključite „Bežično otklanjanje grešaka“.</string>
+    <string name="search_hint_vpn">VPN je uključen. Može spriječiti Tsuyu da pronađe bežično otklanjanje grešaka. Isključite ga i pokušajte ponovo.</string>
+    <string name="search_hint_pairing">Još ništa nije pronađeno. Ostavite otvoren prozor s kodom za uparivanje. Ako to ne pomogne, isključite pa ponovo uključite \"Bežično otklanjanje grešaka\".</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port mora biti broj od 1 do 65535.</string>
     <string name="adb_pairing">Uparivanje</string>

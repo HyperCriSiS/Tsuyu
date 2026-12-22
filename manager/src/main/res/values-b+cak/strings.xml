@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Nitzukux depuración inalámbrica</string>
     <string name="dialog_adb_discovery_message">Tayaka\' ri «Depuración inalámbrica» pa «Opciones para desarrolladores». Rakän nichup rakän toq nijalon ri ch\'akulaj.\n\nTatz\'ët: Man tichupu\' ri «Opciones para desarrolladores» o ri «Depuración por USB», xa ta ke ri\' nitik\'is Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">We man nik\'is ta ri tzukuj, tachupu\' ri «Depuración inalámbrica» y tayaka\' chik.</string>
+    <string name="search_hint_vpn">Tzijon jun VPN. Rik\'in jub\'a\' nuq\'ät Tsuyu richin man nril ta ri Wireless tzukuxïk. Tachupu\' chuqa\' tatojtob\'ej chik.</string>
+    <string name="search_hint_pairing">K\'a majani tilitäj. Tik\'oje\' jaqäl ri ventana rik\'in ri kodigo richin junamaxik. We man nito\'on ta, tachupu\' chuqa\' tatzija\' chik ri \"Wireless tzukuxïk\".</string>
     <string name="dialog_adb_port">Puerto</string>
     <string name="dialog_adb_invalid_port">Ri puerto k\'o chi nuya\' jun cho\' chi pa 1 xa pa 65535.</string>
     <string name="adb_pairing">Junamaxik</string>

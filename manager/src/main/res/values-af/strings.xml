@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Soek tans na draadlose ontfouting</string>
     <string name="dialog_adb_discovery_message">Skakel asseblief \"Draadlose ontfouting\" aan onder \"Ontwikkelaaropsies\". Dit skakel self af wanneer die netwerk verander.\n\nLet wel: Moenie \"Ontwikkelaaropsies\" of \"USB-ontfouting\" afskakel nie, anders hou Tsuyu op.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">As die soektog nie klaar word nie, skakel \"Draadlose ontfouting\" af en weer aan.</string>
+    <string name="search_hint_vpn">\'n VPN is aan. Dit kan verhinder dat Tsuyu Draadlose ontfouting vind. Skakel dit af en probeer weer.</string>
+    <string name="search_hint_pairing">Nog niks gevind nie. Hou die venster met die koppelkode oop. As dit nie help nie, skakel \"Draadlose ontfouting\" af en weer aan.</string>
     <string name="dialog_adb_port">Poort</string>
     <string name="dialog_adb_invalid_port">Die poort moet \'n getal van 1 tot 65535 wees.</string>
     <string name="adb_pairing">Koppeling</string>

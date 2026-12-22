@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">વાયરલેસ ડિબગીંગ શોધી રહ્યાં છીએ</string>
     <string name="dialog_adb_discovery_message">કૃપા કરીને “ડેવલપર વિકલ્પો”માં “વાયરલેસ ડિબગીંગ” ચાલુ કરો. નેટવર્ક બદલાય ત્યારે તે આપમેળે બંધ થઈ જાય છે.\n\nનોંધ: “ડેવલપર વિકલ્પો” કે “USB ડિબગીંગ” બંધ કરશો નહીં, નહીંતર Tsuyu બંધ થઈ જશે.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">જો શોધ પૂરી ન થાય, તો “વાયરલેસ ડિબગીંગ” બંધ કરીને ફરી ચાલુ કરો.</string>
+    <string name="search_hint_vpn">VPN ચાલુ છે. તેના કારણે Tsuyu ને વાયરલેસ ડિબગિંગ ન મળે એવું બને. તેને બંધ કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="search_hint_pairing">હજી કંઈ મળ્યું નથી. પેરિંગ કોડવાળી વિન્ડો ખુલ્લી રાખો. તેનાથી મદદ ન મળે તો, \"વાયરલેસ ડિબગિંગ\" બંધ કરીને ફરી ચાલુ કરો.</string>
     <string name="dialog_adb_port">પોર્ટ</string>
     <string name="dialog_adb_invalid_port">પોર્ટ 1 થી 65535 વચ્ચેનો નંબર હોવો જોઈએ.</string>
     <string name="adb_pairing">જોડાણ</string>

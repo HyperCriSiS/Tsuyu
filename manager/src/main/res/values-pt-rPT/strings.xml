@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">A procurar a depuração sem fios</string>
     <string name="dialog_adb_discovery_message">Ative a “Depuração sem fios” nas “Opções de programador”. Esta desativa-se sozinha quando a rede muda.\n\nNota: não desative as “Opções de programador” nem a “Depuração USB”, ou o Tsuyu será encerrado.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Se a busca não terminar, desative e ative novamente a “Depuração sem fios”.</string>
+    <string name="search_hint_vpn">Está ativada uma VPN. Pode impedir o Tsuyu de encontrar a depuração sem fios. Desative-a e tente novamente.</string>
+    <string name="search_hint_pairing">Ainda nada encontrado. Mantenha aberta a janela com o código de emparelhamento. Se não ajudar, desative e ative novamente a “Depuração sem fios”.</string>
     <string name="dialog_adb_port">Porta</string>
     <string name="dialog_adb_invalid_port">A porta deve ser um número de 1 a 65535.</string>
     <string name="adb_pairing">Sincronização</string>

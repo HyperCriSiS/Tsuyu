@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">正在查找无线调试</string>
     <string name="dialog_adb_discovery_message">请在“开发者选项”中开启“无线调试”。网络变化时，它会自动关闭。\n\n注意：请勿关闭“开发者选项”或“USB 调试”，否则 Tsuyu 会停止运行。</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">如果一直查找不到，请关闭“无线调试”后再重新开启。</string>
+    <string name="search_hint_vpn">VPN 已开启。它可能导致 Tsuyu 找不到无线调试。请将其关闭后重试。</string>
+    <string name="search_hint_pairing">尚未找到任何内容。请保持显示配对码的窗口处于打开状态。如果仍然无效，请关闭“无线调试”后再重新开启。</string>
     <string name="dialog_adb_port">端口</string>
     <string name="dialog_adb_invalid_port">端口必须是 1 到 65535 之间的数字。</string>
     <string name="adb_pairing">配对</string>

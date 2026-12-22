@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Zoeken naar draadloze foutopsporing</string>
     <string name="dialog_adb_discovery_message">Schakel \"Draadloze foutopsporing\" in bij \"Ontwikkelaarsopties\". Het wordt automatisch uitgeschakeld als het netwerk verandert.\n\nLet op: schakel \"Ontwikkelaarsopties\" of \"USB-foutopsporing\" niet uit, anders stopt Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Als het zoeken niet eindigt, schakel \"Draadloze foutopsporing\" dan uit en weer in.</string>
+    <string name="search_hint_vpn">Er staat een VPN aan. Daardoor kan Tsuyu draadloze foutopsporing mogelijk niet vinden. Zet de VPN uit en probeer het opnieuw.</string>
+    <string name="search_hint_pairing">Nog niets gevonden. Houd het venster met de koppelingscode open. Als dat niet helpt, zet je \"Draadloze foutopsporing\" uit en weer aan.</string>
     <string name="dialog_adb_port">Poort</string>
     <string name="dialog_adb_invalid_port">De poort moet een getal van 1 tot 65535 zijn.</string>
     <string name="adb_pairing">Koppelen</string>

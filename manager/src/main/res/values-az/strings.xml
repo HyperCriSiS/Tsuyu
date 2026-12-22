@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Simsiz sazlama axtarılır</string>
     <string name="dialog_adb_discovery_message">\"Developer seçimləri\" bölməsində \"Simsiz sazlama\" funksiyasını aktiv edin. Şəbəkə dəyişəndə o, özü söndürülür.\n\nQeyd: \"Developer seçimləri\" və ya \"USB sazlaması\" funksiyasını söndürməyin, əks halda Tsuyu dayanacaq.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Axtarış bitmirsə, \"Simsiz sazlama\" funksiyasını söndürüb yenidən aktiv edin.</string>
+    <string name="search_hint_vpn">VPN aktivdir. Bu, Tsuyu-nun Simsiz sazlamanı tapmasına mane ola bilər. Onu söndürün və yenidən cəhd edin.</string>
+    <string name="search_hint_pairing">Hələ heç nə tapılmadı. Cütləşdirmə kodu olan pəncərəni açıq saxlayın. Bu kömək etməsə, \"Simsiz sazlama\" funksiyasını söndürüb yenidən aktiv edin.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port 1 ilə 65535 arasında rəqəm olmalıdır.</string>
     <string name="adb_pairing">Cütləşdirmə</string>

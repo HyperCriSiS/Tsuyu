@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਲੱਭੀ ਜਾ ਰਹੀ ਹੈ</string>
     <string name="dialog_adb_discovery_message">ਕਿਰਪਾ ਕਰਕੇ “ਵਿਕਾਸਕਾਰ ਵਿਕਲਪ” ਵਿੱਚ “ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ” ਚਾਲੂ ਕਰੋ। ਨੈੱਟਵਰਕ ਬਦਲਣ ਉੱਤੇ ਇਹ ਆਪਣੇ-ਆਪ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।\n\nਨੋਟ: “ਵਿਕਾਸਕਾਰ ਵਿਕਲਪ” ਜਾਂ “USB ਡੀਬੱਗਿੰਗ” ਬੰਦ ਨਾ ਕਰੋ, ਨਹੀਂ ਤਾਂ Tsuyu ਬੰਦ ਹੋ ਜਾਵੇਗਾ।</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">ਜੇ ਖੋਜ ਪੂਰੀ ਨਹੀਂ ਹੁੰਦੀ, ਤਾਂ “ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ” ਨੂੰ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ।</string>
+    <string name="search_hint_vpn">ਇੱਕ VPN ਚਾਲੂ ਹੈ। ਇਹ Tsuyu ਨੂੰ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਲੱਭਣ ਤੋਂ ਰੋਕ ਸਕਦਾ ਹੈ। ਇਸਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="search_hint_pairing">ਅਜੇ ਕੁਝ ਨਹੀਂ ਲੱਭਿਆ। ਜੋੜਾਬੱਧ ਕੋਡ ਵਾਲੀ ਵਿੰਡੋ ਖੁੱਲ੍ਹੀ ਰੱਖੋ। ਜੇ ਇਸ ਨਾਲ ਮਦਦ ਨਾ ਮਿਲੇ, ਤਾਂ \"ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ\" ਨੂੰ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ।</string>
     <string name="dialog_adb_port">ਪੋਰਟ</string>
     <string name="dialog_adb_invalid_port">ਪੋਰਟ 1 ਤੋਂ 65535 ਦੇ ਵਿਚਕਾਰ ਇੱਕ ਨੰਬਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।</string>
     <string name="adb_pairing">ਜੋੜਾਬੱਧ ਕਰਨਾ</string>

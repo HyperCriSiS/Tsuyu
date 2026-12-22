@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">ワイヤレス デバッグを検索しています</string>
     <string name="dialog_adb_discovery_message">「開発者向けオプション」で「ワイヤレス デバッグ」をオンにしてください。ネットワークが変わると自動的にオフになります。\n\n注: 「開発者向けオプション」や「USB デバッグ」をオフにすると、Tsuyu が停止します。</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">検索が終わらない場合は、「ワイヤレス デバッグ」をオフにしてからもう一度オンにしてください。</string>
+    <string name="search_hint_vpn">VPNがオンになっています。Tsuyuがワイヤレスデバッグを検出できないことがあります。VPNをオフにしてから、もう一度お試しください。</string>
+    <string name="search_hint_pairing">まだ何も見つかりません。ペア設定コードが表示されたウィンドウを開いたままにしてください。それでも解決しない場合は、「ワイヤレス デバッグ」をオフにしてからもう一度オンにしてください。</string>
     <string name="dialog_adb_port">ポート</string>
     <string name="dialog_adb_invalid_port">ポートは 1 から 65535 までの数字で指定してください。</string>
     <string name="adb_pairing">ペア設定</string>

@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Поиск отладки по Wi-Fi</string>
     <string name="dialog_adb_discovery_message">Включите «Отладку по Wi-Fi» в разделе «Для разработчиков». Она сама отключается при смене сети.\n\nПримечание: не отключайте «Для разработчиков» и «Отладку по USB», иначе Tsuyu остановится.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Если поиск не завершается, выключите и снова включите «Отладку по Wi-Fi».</string>
+    <string name="search_hint_vpn">Включён VPN. Из-за него Tsuyu может не найти отладку по Wi-Fi. Выключите его и попробуйте снова.</string>
+    <string name="search_hint_pairing">Пока ничего не найдено. Не закрывайте окно с кодом подключения. Если это не помогает, выключите и снова включите «Отладку по Wi-Fi».</string>
     <string name="dialog_adb_port">Порт</string>
     <string name="dialog_adb_invalid_port">Порт должен быть числом от 1 до 65535.</string>
     <string name="adb_pairing">Подключение</string>

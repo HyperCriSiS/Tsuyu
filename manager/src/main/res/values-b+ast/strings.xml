@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Guetando la depuración inalámbrica</string>
     <string name="dialog_adb_discovery_message">Activa la \"Depuración inalámbrica\" nes \"Opciones de desendolcador\". Desactívase sola cuando camuda la rede.\n\nAvisu: nun desactives les \"Opciones de desendolcador\" nin la \"Depuración USB\", o Tsuyu va parar.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si la gueta nun acaba, desactiva la \"Depuración inalámbrica\" y vuelvi activala.</string>
+    <string name="search_hint_vpn">Hai una VPN activada. Pue torgar que Tsuyu alcuentre la depuración inalámbrica. Desactívala y volvi tentalo.</string>
+    <string name="search_hint_pairing">Entá nun s\'alcontró nada. Caltién abierta la ventana col códigu d\'enllaz. Si eso nun ayuda, desactiva y volvi activar la \"Depuración inalámbrica\".</string>
     <string name="dialog_adb_port">Puertu</string>
     <string name="dialog_adb_invalid_port">El puertu tien de ser un númberu del 1 al 65535.</string>
     <string name="adb_pairing">Enllaz</string>

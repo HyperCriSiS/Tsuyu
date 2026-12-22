@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Iskanje brezžičnega odpravljanja napak</string>
     <string name="dialog_adb_discovery_message">V možnostih za razvijalce vklopite »Brezžično odpravljanje napak«. Ob spremembi omrežja se samo izklopi.\n\nOpomba: Ne izklapljajte možnosti za razvijalce ali odpravljanja napak prek USB, sicer se bo Tsuyu ustavila.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Če se iskanje ne konča, izklopite brezžično odpravljanje napak in ga znova vklopite.</string>
+    <string name="search_hint_vpn">Vklopljen je VPN. Ta lahko prepreči, da bi Tsuyu našel brezžično odpravljanje napak. Izklopite ga in poskusite znova.</string>
+    <string name="search_hint_pairing">Ni še nič najdenega. Okno s kodo za seznanjanje naj ostane odprto. Če to ne pomaga, izklopite brezžično odpravljanje napak in ga znova vklopite.</string>
     <string name="dialog_adb_port">Vrata</string>
     <string name="dialog_adb_invalid_port">Vrata morajo biti število od 1 do 65535.</string>
     <string name="adb_pairing">Seznanjanje</string>

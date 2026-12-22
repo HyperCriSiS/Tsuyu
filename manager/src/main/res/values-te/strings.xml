@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">వైర్‌లెస్ డీబగ్గింగ్ కోసం వెతుకుతోంది</string>
     <string name="dialog_adb_discovery_message">దయచేసి “డెవలపర్ ఎంపికలు”లో “వైర్‌లెస్ డీబగ్గింగ్”ను ఆన్ చేయండి. నెట్‌వర్క్ మారినప్పుడు ఇది దానంతట అదే ఆఫ్ అవుతుంది.\n\nగమనిక: “డెవలపర్ ఎంపికలు” లేదా “USB డీబగ్గింగ్”ను ఆఫ్ చేయవద్దు, లేదంటే Tsuyu ఆగిపోతుంది.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">శోధన పూర్తి కాకపోతే, “వైర్‌లెస్ డీబగ్గింగ్”ను ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి.</string>
+    <string name="search_hint_vpn">VPN ఆన్‌లో ఉంది. దీనివల్ల Tsuyu వైర్‌లెస్ డీబగ్గింగ్‌ను కనుగొనలేకపోవచ్చు. దాన్ని ఆఫ్ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="search_hint_pairing">ఇంకా ఏమీ కనబడలేదు. జత చేసే కోడ్ ఉన్న విండోను తెరిచే ఉంచండి. అది పని చేయకపోతే, \"వైర్‌లెస్ డీబగ్గింగ్\"ను ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి.</string>
     <string name="dialog_adb_port">పోర్ట్</string>
     <string name="dialog_adb_invalid_port">పోర్ట్ 1 నుండి 65535 మధ్య సంఖ్య అయి ఉండాలి.</string>
     <string name="adb_pairing">జత చేయడం</string>

@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Søger efter trådløs fejlretning</string>
     <string name="dialog_adb_discovery_message">Slå “Trådløs fejlretning” til under “Udviklerindstillinger”. Den slås selv fra, når netværket skifter.\n\nBemærk: Slå ikke “Udviklerindstillinger” eller “USB-fejlretning” fra, ellers stopper Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Hvis søgningen ikke afsluttes, så slå “Trådløs fejlretning” fra og til igen.</string>
+    <string name="search_hint_vpn">En VPN er slået til. Den kan forhindre Tsuyu i at finde Trådløs fejlfinding. Slå den fra, og prøv igen.</string>
+    <string name="search_hint_pairing">Intet fundet endnu. Hold vinduet med parringskoden åbent. Hvis det ikke hjælper, så slå \"Trådløs fejlfinding\" fra og til igen.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Porten skal være et tal fra 1 til 65535.</string>
     <string name="adb_pairing">Parring</string>

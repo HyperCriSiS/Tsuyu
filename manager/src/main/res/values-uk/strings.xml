@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Пошук бездротового налагодження</string>
     <string name="dialog_adb_discovery_message">Увімкніть «Бездротове налагодження» в «Параметрах розробника». Воно вимикається саме, коли змінюється мережа.\n\nУвага: не вимикайте «Параметри розробника» і «Налагодження USB», інакше Tsuyu зупиниться.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Якщо пошук не завершується, вимкніть і знову ввімкніть «Бездротове налагодження».</string>
+    <string name="search_hint_vpn">Увімкнено VPN. Він може заважати Tsuyu знайти бездротове налагодження. Вимкніть його та спробуйте ще раз.</string>
+    <string name="search_hint_pairing">Поки нічого не знайдено. Не закривайте вікно з кодом підключення. Якщо це не допоможе, вимкніть і знову ввімкніть «Бездротове налагодження».</string>
     <string name="dialog_adb_port">Порт</string>
     <string name="dialog_adb_invalid_port">Порт має бути числом від 1 до 65535.</string>
     <string name="adb_pairing">Підключення</string>

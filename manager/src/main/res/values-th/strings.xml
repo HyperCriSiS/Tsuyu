@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">กำลังค้นหาการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย</string>
     <string name="dialog_adb_discovery_message">โปรดเปิด “การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย” ใน “ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์” ตัวเลือกนี้จะปิดเองเมื่อเครือข่ายเปลี่ยน\n\nหมายเหตุ: อย่าปิด “ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์” หรือ “การแก้ไขข้อบกพร่องผ่าน USB” มิฉะนั้น Tsuyu จะหยุดทำงาน</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">หากการค้นหาไม่เสร็จสิ้น ให้ปิดแล้วเปิด “การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย” อีกครั้ง</string>
+    <string name="search_hint_vpn">เปิด VPN อยู่ VPN อาจทำให้ Tsuyu หาการแก้ไขข้อบกพร่องผ่านไร้สายไม่พบ ปิด VPN แล้วลองอีกครั้ง</string>
+    <string name="search_hint_pairing">ยังไม่พบอะไร เปิดหน้าต่างที่มีรหัสการจับคู่ค้างไว้ หากยังไม่ได้ผล ให้ปิด \"การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย\" แล้วเปิดอีกครั้ง</string>
     <string name="dialog_adb_port">พอร์ต</string>
     <string name="dialog_adb_invalid_port">พอร์ตต้องเป็นตัวเลข 1 ถึง 65535</string>
     <string name="adb_pairing">การจับคู่</string>

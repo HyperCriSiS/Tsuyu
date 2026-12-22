@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Debugging über WLAN wird gesucht</string>
     <string name="dialog_adb_discovery_message">Bitte „Debugging über WLAN“ in den Entwickleroptionen einschalten. Es schaltet sich automatisch aus, wenn das Netzwerk wechselt.\n\nHinweis: Entwickleroptionen und USB-Debugging nicht ausschalten, sonst wird Tsuyu beendet.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Falls die Suche nicht endet, Debugging über WLAN aus- und wieder einschalten.</string>
+    <string name="search_hint_vpn">Ein VPN ist aktiv. Es kann verhindern, dass Tsuyu das Debugging über WLAN findet. Schalte es aus und versuche es erneut.</string>
+    <string name="search_hint_pairing">Noch nichts gefunden. Lass das Fenster mit dem Kopplungscode offen. Wenn das nicht hilft, schalte \"Debugging über WLAN\" aus und wieder ein.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Der Port ist eine Zahl von 1 bis 65535.</string>
     <string name="adb_pairing">Kopplung</string>

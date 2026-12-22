@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Kablosuz hata ayıklama aranıyor</string>
     <string name="dialog_adb_discovery_message">Lütfen “Geliştirici seçenekleri” içinde “Kablosuz hata ayıklama” özelliğini açın. Ağ değiştiğinde kendiliğinden kapanır.\n\nNot: “Geliştirici seçenekleri” veya “USB hata ayıklama” özelliğini kapatmayın, aksi halde Tsuyu durur.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Arama bitmezse “Kablosuz hata ayıklama” özelliğini kapatıp tekrar açın.</string>
+    <string name="search_hint_vpn">Bir VPN açık. Tsuyu\'nun kablosuz hata ayıklamayı bulmasını engelleyebilir. VPN\'i kapatıp tekrar deneyin.</string>
+    <string name="search_hint_pairing">Henüz bir şey bulunamadı. Eşleme kodunun göründüğü pencereyi açık tutun. Bu işe yaramazsa “Kablosuz hata ayıklama” özelliğini kapatıp tekrar açın.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port, 1 ile 65535 arasında bir sayı olmalıdır.</string>
     <string name="adb_pairing">Eşleme</string>

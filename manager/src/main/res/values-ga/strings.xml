@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Ag cuardach dífhabhtú gan sreang</string>
     <string name="dialog_adb_discovery_message">Cuir “Dífhabhtú gan sreang” air faoi “Roghanna forbróra”. Casann sé as é féin nuair a athraíonn an líonra.\n\nNóta: ná cas as “Roghanna forbróra” ná “Dífhabhtú USB”, nó stopfaidh Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Mura gcríochnaíonn an cuardach, cas “Dífhabhtú gan sreang” as agus air arís.</string>
+    <string name="search_hint_vpn">Tá VPN ar siúl. Féadann sé cosc a chur ar Tsuyu an dífhabhtú gan sreang a aimsiú. Múch é agus bain triail eile as.</string>
+    <string name="search_hint_pairing">Níor aimsíodh aon rud fós. Coinnigh an fhuinneog leis an gcód péireála oscailte. Mura gcabhraíonn sé sin, múch \"Dífhabhtú gan sreang\" agus cuir air arís é.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Ní mór don phort a bheith ina uimhir ó 1 go 65535.</string>
     <string name="adb_pairing">Péireáil</string>

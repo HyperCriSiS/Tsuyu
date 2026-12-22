@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Đang tìm tính năng gỡ lỗi không dây</string>
     <string name="dialog_adb_discovery_message">Hãy bật “Gỡ lỗi không dây” trong “Tùy chọn nhà phát triển”. Tính năng này tự tắt khi mạng thay đổi.\n\nLưu ý: Đừng tắt “Tùy chọn nhà phát triển” hoặc “Gỡ lỗi USB”, nếu không Tsuyu sẽ dừng.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Nếu quá trình tìm không kết thúc, hãy tắt rồi bật lại “Gỡ lỗi không dây”.</string>
+    <string name="search_hint_vpn">VPN đang bật. VPN có thể khiến Tsuyu không tìm thấy tính năng gỡ lỗi không dây. Hãy tắt VPN rồi thử lại.</string>
+    <string name="search_hint_pairing">Chưa tìm thấy gì. Hãy giữ mở cửa sổ có mã ghép nối. Nếu vẫn không được, hãy tắt rồi bật lại “Gỡ lỗi không dây”.</string>
     <string name="dialog_adb_port">Cổng</string>
     <string name="dialog_adb_invalid_port">Cổng phải là số từ 1 đến 65535.</string>
     <string name="adb_pairing">Ghép nối</string>

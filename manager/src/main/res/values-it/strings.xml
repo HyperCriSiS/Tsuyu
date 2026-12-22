@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Ricerca del debug wireless</string>
     <string name="dialog_adb_discovery_message">Attiva \"Debug wireless\" in \"Opzioni sviluppatore\". Si disattiva da solo quando la rete cambia.\n\nNota: non disattivare \"Opzioni sviluppatore\" o \"Debug USB\", altrimenti Tsuyu si arresta.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Se la ricerca non termina, disattiva e riattiva \"Debug wireless\".</string>
+    <string name="search_hint_vpn">È attiva una VPN. Può impedire a Tsuyu di trovare il debug wireless. Disattivala e riprova.</string>
+    <string name="search_hint_pairing">Ancora nessun risultato. Tieni aperta la finestra con il codice di accoppiamento. Se non basta, disattiva e riattiva \"Debug wireless\".</string>
     <string name="dialog_adb_port">Porta</string>
     <string name="dialog_adb_invalid_port">La porta deve essere un numero da 1 a 65535.</string>
     <string name="adb_pairing">Accoppiamento</string>

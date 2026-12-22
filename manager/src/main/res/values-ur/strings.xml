@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">وائرلیس ڈیبگنگ تلاش کی جا رہی ہے</string>
     <string name="dialog_adb_discovery_message">براہ کرم “ڈویلپر کے اختیارات” میں “وائرلیس ڈیبگنگ” آن کریں۔ نیٹ ورک بدلنے پر یہ خود بخود بند ہو جاتی ہے۔\n\nنوٹ: “ڈویلپر کے اختیارات” یا “USB ڈیبگنگ” بند نہ کریں، ورنہ Tsuyu رک جائے گا۔</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">اگر تلاش مکمل نہ ہو تو “وائرلیس ڈیبگنگ” بند کر کے دوبارہ آن کریں۔</string>
+    <string name="search_hint_vpn">ایک VPN آن ہے۔ یہ Tsuyu کو وائرلیس ڈیبگنگ تلاش کرنے سے روک سکتا ہے۔ اسے بند کر کے دوبارہ کوشش کریں۔</string>
+    <string name="search_hint_pairing">ابھی کچھ نہیں ملا۔ پیئرنگ کوڈ والی ونڈو کھلی رکھیں۔ اگر اس سے مدد نہ ملے تو “وائرلیس ڈیبگنگ” بند کر کے دوبارہ آن کریں۔</string>
     <string name="dialog_adb_port">پورٹ</string>
     <string name="dialog_adb_invalid_port">پورٹ 1 سے 65535 کے درمیان ایک نمبر ہونا چاہیے۔</string>
     <string name="adb_pairing">جوڑی بنانا</string>

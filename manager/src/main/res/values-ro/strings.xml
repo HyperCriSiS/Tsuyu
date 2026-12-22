@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Se caută depanarea wireless</string>
     <string name="dialog_adb_discovery_message">Activează „Depanare wireless” în „Opțiuni pentru dezvoltatori”. Se dezactivează singură când se schimbă rețeaua.\n\nNotă: nu dezactiva „Opțiuni pentru dezvoltatori” sau „Depanare USB”, altfel Tsuyu se va opri.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Dacă nu se termină căutarea, dezactivează și reactivează „Depanare wireless”.</string>
+    <string name="search_hint_vpn">Un VPN este activat. Acesta poate împiedica Tsuyu să găsească depanarea wireless. Dezactivează-l și încearcă din nou.</string>
+    <string name="search_hint_pairing">Încă nu s-a găsit nimic. Ține deschisă fereastra cu codul de asociere. Dacă nu ajută, dezactivează și reactivează „Depanare wireless”.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Portul trebuie să fie un număr între 1 și 65535.</string>
     <string name="adb_pairing">Asociere</string>

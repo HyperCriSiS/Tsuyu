@@ -17,6 +17,8 @@
     <string name="dialog_adb_discovery">Anadi n usefsad war ttawil</string>
     <string name="dialog_adb_discovery_message">Rmed \"Asefsad war ttawil\" deg \"Iɣewwaren n uneflay\". Yettwaweḥḥad s yiman-is mi ibeddel uzeṭṭa.\n\nTamawt: Ur sweḥḥed ara \"Iɣewwaren n uneflay\" neɣ \"Asefsad USB\", ma ulac Tsuyu ad yeḥbes.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ma yella anadi ur yekfi ara, sens syen rmed daɣen \"Asefsad war ttawil\".</string>
+    <string name="search_hint_vpn">Yella VPN irmed. Yezmer ad yeǧǧ Tsuyu ur d-yettaf ara asewk war aserdun. Sens-it syen ɛreḍ tikkelt nniḍen.</string>
+    <string name="search_hint_pairing">Ur d-nufi ara kra ar tura. Eǧǧ asfaylu yesɛan tangalt n tzmilt yeldi. Ma ur yenfiɛ ara, sens \"Asewk war aserdun\" syen rmed-it tikkelt nniḍen.</string>
     <string name="dialog_adb_port">Port</string>
     <string name="dialog_adb_invalid_port">Port ilaq ad yili d uṭṭun seg 1 ɣer 65535.</string>
     <string name="adb_pairing">Tazmilt</string>
