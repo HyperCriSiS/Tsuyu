@@ -625,6 +625,7 @@
     <string name="settings_block_requests">Block new requests</string>
     <string name="settings_block_requests_summary">Apps without access are denied without being asked. Apps that already have access keep it.</string>
     <string name="log_request_blocked">%1$s: request blocked</string>
+    <string name="log_user_service_failed">%1$s: its service did not start</string>
     <string name="notification_auth_signer_title">Automation app changed</string>
     <string name="notification_auth_signer_message">The app that sent the intent is signed differently than before. If you trust it, regenerate the token under “View intents”.</string>
 </resources>

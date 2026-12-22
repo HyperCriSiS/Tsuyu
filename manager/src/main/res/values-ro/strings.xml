@@ -560,6 +560,7 @@
     <string name="settings_block_requests">Blochează cererile noi</string>
     <string name="settings_block_requests_summary">Aplicațiile fără acces sunt refuzate fără întrebare. Aplicațiile care au deja acces îl păstrează.</string>
     <string name="log_request_blocked">%1$s: cerere blocată</string>
+    <string name="log_user_service_failed">%1$s: serviciul aplicației nu a pornit</string>
     <string name="notification_auth_signer_title">Aplicația de automatizare s-a schimbat</string>
     <string name="notification_auth_signer_message">Aplicația care a trimis intenția este semnată diferit față de înainte. Dacă ai încredere în ea, generează din nou tokenul la „Afișează intențiile”.</string>
 </resources>

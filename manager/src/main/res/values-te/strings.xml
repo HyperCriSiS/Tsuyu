@@ -559,6 +559,7 @@
     <string name="settings_block_requests">కొత్త అభ్యర్థనలను బ్లాక్ చేయి</string>
     <string name="settings_block_requests_summary">యాక్సెస్ లేని యాప్‌లు అడగకుండానే తిరస్కరించబడతాయి. ఇప్పటికే యాక్సెస్ ఉన్న యాప్‌లకు అది అలాగే ఉంటుంది.</string>
     <string name="log_request_blocked">%1$s: అభ్యర్థన బ్లాక్ చేయబడింది</string>
+    <string name="log_user_service_failed">%1$s: దాని సర్వీస్ ప్రారంభం కాలేదు</string>
     <string name="notification_auth_signer_title">ఆటోమేషన్ యాప్ మారింది</string>
     <string name="notification_auth_signer_message">intentను పంపిన యాప్ ఇంతకు ముందు కంటే వేరే విధంగా సంతకం చేయబడింది. మీరు దానిని విశ్వసిస్తే, “intentలను చూడండి” కింద టోకెన్‌ను మళ్లీ సృష్టించండి.</string>
 </resources>

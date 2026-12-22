@@ -558,6 +558,7 @@
     <string name="settings_block_requests">บล็อกคำขอใหม่</string>
     <string name="settings_block_requests_summary">แอปที่ไม่มีสิทธิ์เข้าถึงจะถูกปฏิเสธโดยไม่ถาม แอปที่มีสิทธิ์เข้าถึงอยู่แล้วจะยังคงมีสิทธิ์ต่อไป</string>
     <string name="log_request_blocked">%1$s: บล็อกคำขอ</string>
+    <string name="log_user_service_failed">%1$s: บริการของแอปไม่เริ่มทำงาน</string>
     <string name="notification_auth_signer_title">แอประบบอัตโนมัติมีการเปลี่ยนแปลง</string>
     <string name="notification_auth_signer_message">แอปที่ส่ง intent มีลายเซ็นต่างจากเดิม หากคุณเชื่อถือแอปนี้ ให้สร้างโทเค็นใหม่ใน “ดู intent”</string>
 </resources>

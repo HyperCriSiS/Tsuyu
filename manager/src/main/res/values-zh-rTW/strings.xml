@@ -558,6 +558,7 @@
     <string name="settings_block_requests">封鎖新要求</string>
     <string name="settings_block_requests_summary">沒有存取權的應用程式會直接遭到拒絕，不再詢問。已有存取權的應用程式不受影響。</string>
     <string name="log_request_blocked">%1$s：已封鎖要求</string>
+    <string name="log_user_service_failed">%1$s：其服務未啟動</string>
     <string name="notification_auth_signer_title">自動化應用程式已變更</string>
     <string name="notification_auth_signer_message">傳送 Intent 的應用程式簽署方式與先前不同。如果信任該應用程式，請在「查看 Intent」中重新產生 Token。</string>
 </resources>

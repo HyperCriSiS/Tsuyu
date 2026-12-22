@@ -558,6 +558,7 @@
     <string name="settings_block_requests">Blokir permintaan baru</string>
     <string name="settings_block_requests_summary">Aplikasi tanpa akses ditolak tanpa bertanya. Aplikasi yang sudah punya akses tetap memilikinya.</string>
     <string name="log_request_blocked">%1$s: permintaan diblokir</string>
+    <string name="log_user_service_failed">%1$s: layanannya tidak dapat dimulai</string>
     <string name="notification_auth_signer_title">Aplikasi otomatisasi berubah</string>
     <string name="notification_auth_signer_message">Aplikasi yang mengirim intent ditandatangani secara berbeda dari sebelumnya. Jika Anda memercayainya, buat ulang token di “Lihat intent”.</string>
 </resources>

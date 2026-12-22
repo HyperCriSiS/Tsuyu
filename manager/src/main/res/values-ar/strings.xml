@@ -563,6 +563,7 @@
     <string name="settings_block_requests">حظر الطلبات الجديدة</string>
     <string name="settings_block_requests_summary">تُرفض التطبيقات التي ليس لها حق الوصول دون سؤالك. التطبيقات التي لديها حق الوصول تحتفظ به.</string>
     <string name="log_request_blocked">%1$s: تم حظر الطلب</string>
+    <string name="log_user_service_failed">%1$s: لم تبدأ خدمته</string>
     <string name="notification_auth_signer_title">تغيّر تطبيق الأتمتة</string>
     <string name="notification_auth_signer_message">التطبيق الذي أرسل Intent موقّع بشكل مختلف عن السابق. إذا كنت تثق به، فأنشئ Token جديدًا ضمن \"عرض Intents\".</string>
 </resources>

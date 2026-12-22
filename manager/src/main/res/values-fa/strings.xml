@@ -559,6 +559,7 @@
     <string name="settings_block_requests">مسدود کردن درخواست‌های جدید</string>
     <string name="settings_block_requests_summary">برنامه‌های بدون دسترسی بدون پرسش رد می‌شوند. برنامه‌هایی که از قبل دسترسی دارند آن را حفظ می‌کنند.</string>
     <string name="log_request_blocked">%1$s: درخواست مسدود شد</string>
+    <string name="log_user_service_failed">%1$s: سرویس آن شروع نشد</string>
     <string name="notification_auth_signer_title">برنامهٔ خودکارسازی تغییر کرده است</string>
     <string name="notification_auth_signer_message">برنامه‌ای که intent را فرستاده با امضایی متفاوت از قبل امضا شده است. اگر به آن اعتماد دارید، token را در «نمایش intentها» دوباره بسازید.</string>
 </resources>

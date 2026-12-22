@@ -306,6 +306,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
                 ActivityLog.Event.ACCESS_REVOKED_UNUSED -> context.getString(R.string.log_access_revoked_unused, e.detail)
                 ActivityLog.Event.APPS_PAUSED -> context.getString(R.string.log_apps_paused)
                 ActivityLog.Event.APPS_RESUMED -> context.getString(R.string.log_apps_resumed)
+                ActivityLog.Event.USER_SERVICE_FAILED -> context.getString(R.string.log_user_service_failed, e.detail)
             }
             // The app may use another language than the system, so format with the app's locale.
             val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
@@ -321,7 +322,7 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
 internal fun logIcon(event: ActivityLog.Event): Int = when (event) {
     ActivityLog.Event.SERVICE_STARTED, ActivityLog.Event.PAIRED -> R.drawable.ic_check_circle_24
     ActivityLog.Event.START_FAILED, ActivityLog.Event.BOOT_FAILED, ActivityLog.Event.SERVICE_CRASHED, ActivityLog.Event.UNRESPONSIVE,
-    ActivityLog.Event.PAIRING_FAILED, ActivityLog.Event.UPDATE_FAILED -> R.drawable.ic_warning_24
+    ActivityLog.Event.PAIRING_FAILED, ActivityLog.Event.UPDATE_FAILED, ActivityLog.Event.USER_SERVICE_FAILED -> R.drawable.ic_warning_24
     ActivityLog.Event.BOOT_ATTEMPT, ActivityLog.Event.BOOT_WAITING_WIFI, ActivityLog.Event.BOOT_PORT, ActivityLog.Event.START_RETRY,
     ActivityLog.Event.WATCHDOG_RESTART, ActivityLog.Event.UPDATE_RESTART -> R.drawable.ic_schedule_24
     ActivityLog.Event.REQUEST_ALLOWED, ActivityLog.Event.ACCESS_GRANTED, ActivityLog.Event.APPS_RESUMED -> R.drawable.ic_lock_open_24

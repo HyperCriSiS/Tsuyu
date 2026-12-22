@@ -1,6 +1,7 @@
 package rikka.shizuku.server;
 
 import android.content.pm.PackageInfo;
+import android.os.SystemClock;
 import android.util.ArrayMap;
 
 import java.io.File;
@@ -27,6 +28,8 @@ public class ShizukuUserServiceManager extends UserServiceManager {
     private final Map<UserServiceRecord, ApkChangedListener> apkChangedListeners = new ArrayMap<>();
     // Owning uid of every live record
     private final Map<UserServiceRecord, Integer> recordUids = Collections.synchronizedMap(new ArrayMap<>());
+    // The app chooses how many services it has, so the log gets one failure per interval.
+    private final BlockedRequests failures = new BlockedRequests();
 
     public ShizukuUserServiceManager() {
         super();
@@ -91,6 +94,13 @@ public class ShizukuUserServiceManager extends UserServiceManager {
                 ShizukuService.getManagerApplicationInfo().sourceDir,
                 ShizukuService.MANAGER_APPLICATION_ID,
                 record.id, token, packageName, classname, processNameSuffix, callingUid, debug);
+    }
+
+    @Override
+    public void onUserServiceStartFailed(PackageInfo packageInfo) {
+        if (failures.report(packageInfo.applicationInfo.uid, SystemClock.elapsedRealtime())) {
+            ShizukuService.reportToManager(ServerConstants.EXTRA_SERVICE_FAILED, packageInfo.packageName);
+        }
     }
 
     @Override
