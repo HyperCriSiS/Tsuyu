@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Csak megbízható Wi-Fi-n</string>
     <string name="settings_keep_wireless_debugging_always">Mindig</string>
     <string name="settings_trusted_networks_connected">%1$s (csatlakoztatva)</string>
-    <string name="settings_keep_wireless_debugging_boot">Az Android ezen verzióján az alkalmazások nem tudják bekapcsolni a vezeték nélküli hibakeresést. Az „Indítás rendszerindításkor” csak akkor működik, ha az bekapcsolva marad.</string>
-    <string name="wireless_debugging_locked">A vezeték nélküli hibakeresés ki van kapcsolva. Kapcsolja be a „Fejlesztői beállítások” között. Az Android ezen verziója nem engedi, hogy a Tsuyu bekapcsolja.</string>
+    <string name="settings_keep_wireless_debugging_boot">A Tsuyu ezen az eszközön nem tudja bekapcsolni a vezeték nélküli hibakeresést. Az „Indítás rendszerindításkor” csak akkor működik, ha az bekapcsolva marad.</string>
+    <string name="wireless_debugging_locked">A vezeték nélküli hibakeresés ki van kapcsolva. Kapcsolja be a „Fejlesztői beállítások” között. A Tsuyu ezt ezen az eszközön nem tudja megtenni.</string>
     <string name="settings_trusted_networks">Megbízható hálózatok</string>
     <string name="settings_boot_mode">Művelet rendszerindításkor</string>
     <string name="settings_boot_mode_start">Tsuyu indítása</string>

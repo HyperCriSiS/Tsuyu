@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Solo su Wi-Fi attendibili</string>
     <string name="settings_keep_wireless_debugging_always">Sempre</string>
     <string name="settings_trusted_networks_connected">%1$s (connesso)</string>
-    <string name="settings_keep_wireless_debugging_boot">Su questa versione di Android le app non possono attivare il debug wireless. \"Avvia all\'accensione\" funziona solo se resta attivo.</string>
-    <string name="wireless_debugging_locked">Il debug wireless è disattivato. Attivalo in \"Opzioni sviluppatore\". Questa versione di Android non permette a Tsuyu di attivarlo.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu non può attivare il debug wireless su questo dispositivo. \"Avvia all\'accensione\" funziona solo se resta attivo.</string>
+    <string name="wireless_debugging_locked">Il debug wireless è disattivato. Attivalo in \"Opzioni sviluppatore\". Tsuyu non può farlo su questo dispositivo.</string>
     <string name="settings_trusted_networks">Reti attendibili</string>
     <string name="settings_boot_mode">Azione all\'accensione</string>
     <string name="settings_boot_mode_start">Avvia Tsuyu</string>

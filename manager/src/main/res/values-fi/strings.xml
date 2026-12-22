@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Vain luotetuissa Wi-Fi-verkoissa</string>
     <string name="settings_keep_wireless_debugging_always">Aina</string>
     <string name="settings_trusted_networks_connected">%1$s (yhdistetty)</string>
-    <string name="settings_keep_wireless_debugging_boot">Tässä Android-versiossa sovellukset eivät voi ottaa langatonta vianetsintää käyttöön. Käynnistä laitteen käynnistyessä toimii vain, jos se pysyy käytössä.</string>
-    <string name="wireless_debugging_locked">Langaton vianetsintä ei ole käytössä. Ota se käyttöön kohdassa \"Kehittäjäasetukset\". Tämä Android-versio ei salli Tsuyun ottaa sitä käyttöön.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu ei voi ottaa langatonta vianetsintää käyttöön tällä laitteella. Käynnistä laitteen käynnistyessä toimii vain, jos se pysyy käytössä.</string>
+    <string name="wireless_debugging_locked">Langaton vianetsintä ei ole käytössä. Ota se käyttöön kohdassa \"Kehittäjäasetukset\". Tsuyu ei voi tehdä sitä tällä laitteella.</string>
     <string name="settings_trusted_networks">Luotetut verkot</string>
     <string name="settings_boot_mode">Toiminto käynnistyksessä</string>
     <string name="settings_boot_mode_start">Käynnistä Tsuyu</string>

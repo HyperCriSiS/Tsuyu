@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Bare på pålitelige Wi-Fi-nettverk</string>
     <string name="settings_keep_wireless_debugging_always">Alltid</string>
     <string name="settings_trusted_networks_connected">%1$s (tilkoblet)</string>
-    <string name="settings_keep_wireless_debugging_boot">På denne Android-versjonen kan ikke apper slå på trådløs feilsøking. «Start ved oppstart» fungerer bare hvis den forblir på.</string>
-    <string name="wireless_debugging_locked">Trådløs feilsøking er av. Slå den på i «Utvikleralternativer». Denne Android-versjonen lar ikke Tsuyu slå den på.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu kan ikke slå på trådløs feilsøking på denne enheten. «Start ved oppstart» fungerer bare hvis den forblir på.</string>
+    <string name="wireless_debugging_locked">Trådløs feilsøking er av. Slå den på i «Utvikleralternativer». Tsuyu kan ikke gjøre det på denne enheten.</string>
     <string name="settings_trusted_networks">Pålitelige nettverk</string>
     <string name="settings_boot_mode">Handling ved oppstart</string>
     <string name="settings_boot_mode_start">Start Tsuyu</string>

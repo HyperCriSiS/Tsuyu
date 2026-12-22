@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Samo na pouzdanim Wi-Fi mrežama</string>
     <string name="settings_keep_wireless_debugging_always">Uvijek</string>
     <string name="settings_trusted_networks_connected">%1$s (povezano)</string>
-    <string name="settings_keep_wireless_debugging_boot">Na ovoj verziji sistema Android aplikacije ne mogu uključiti bežično otklanjanje grešaka. Pokretanje pri podizanju sistema radi samo ako ostane uključeno.</string>
-    <string name="wireless_debugging_locked">Bežično otklanjanje grešaka je isključeno. Uključite ga u opcijama za programere. Ova verzija sistema Android ne dozvoljava Tsuyu da ga uključi.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu ne može uključiti bežično otklanjanje grešaka na ovom uređaju. Pokretanje pri podizanju sistema radi samo ako ostane uključeno.</string>
+    <string name="wireless_debugging_locked">Bežično otklanjanje grešaka je isključeno. Uključite ga u opcijama za programere. Tsuyu to ne može uraditi na ovom uređaju.</string>
     <string name="settings_trusted_networks">Pouzdane mreže</string>
     <string name="settings_boot_mode">Radnja pri podizanju sistema</string>
     <string name="settings_boot_mode_start">Pokreni Tsuyu</string>

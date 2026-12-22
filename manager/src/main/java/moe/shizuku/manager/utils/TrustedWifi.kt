@@ -58,7 +58,7 @@ object TrustedWifi {
 
     /** Start on boot is on, but wireless debugging goes off after each start, and Android lets no app turn it on again. */
     fun breaksStartOnBoot(context: Context): Boolean = mode() == Mode.OFF && ShizukuSettings.getStartOnBoot(context) &&
-        ShizukuSettings.getLastLaunchMode() != ShizukuSettings.LaunchMethod.ROOT && SettingsHelper.isDebuggingLocked()
+        ShizukuSettings.getLastLaunchMode() != ShizukuSettings.LaunchMethod.ROOT && SettingsHelper.needsWirelessOn(context)
 
     /** The network name as stored: without the quotes Android adds. Null when Android hides it or has none. */
     fun normalizeSsid(raw: String?): String? =
@@ -159,7 +159,7 @@ object TrustedWifi {
     fun check(context: Context) = worker.execute {
         val wasOn = ShizukuSettings.getPreferences().getBoolean(KEY_RESTORE, false)
         // Where no later start could turn it on, it goes on as soon as a server runs.
-        val restore = wasOn || SettingsHelper.isDebuggingLocked()
+        val restore = wasOn || SettingsHelper.needsWirelessOn(context)
         when (mode()) {
             Mode.OFF -> if (wasOn) setRestore(false)
             Mode.ALWAYS -> if (restore && SettingsHelper.isWirelessOn(context) == false) {

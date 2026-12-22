@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">רק ב-Wi-Fi מהימן</string>
     <string name="settings_keep_wireless_debugging_always">תמיד</string>
     <string name="settings_trusted_networks_connected">%1$s (מחובר)</string>
-    <string name="settings_keep_wireless_debugging_boot">בגרסה הזו של Android אפליקציות לא יכולות להפעיל ניפוי באגים אלחוטי. \"הפעלה באתחול\" עובד רק אם הוא נשאר מופעל.</string>
-    <string name="wireless_debugging_locked">ניפוי באגים אלחוטי כבוי. יש להפעיל אותו ב\"אפשרויות מפתחים\". הגרסה הזו של Android לא מאפשרת ל-Tsuyu להפעיל אותו.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu לא יכול להפעיל ניפוי באגים אלחוטי במכשיר הזה. \"הפעלה באתחול\" עובד רק אם הוא נשאר מופעל.</string>
+    <string name="wireless_debugging_locked">ניפוי באגים אלחוטי כבוי. יש להפעיל אותו ב\"אפשרויות מפתחים\". Tsuyu לא יכול לעשות זאת במכשיר הזה.</string>
     <string name="settings_trusted_networks">רשתות מהימנות</string>
     <string name="settings_boot_mode">פעולה באתחול</string>
     <string name="settings_boot_mode_start">הפעלת Tsuyu</string>

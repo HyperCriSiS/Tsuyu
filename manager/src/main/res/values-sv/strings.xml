@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Bara på betrodda Wi-Fi-nätverk</string>
     <string name="settings_keep_wireless_debugging_always">Alltid</string>
     <string name="settings_trusted_networks_connected">%1$s (ansluten)</string>
-    <string name="settings_keep_wireless_debugging_boot">I den här Android-versionen kan appar inte aktivera trådlös felsökning. ”Starta vid uppstart” fungerar bara om den förblir aktiverad.</string>
-    <string name="wireless_debugging_locked">Trådlös felsökning är avstängd. Aktivera den under ”Utvecklaralternativ”. Den här Android-versionen låter inte Tsuyu aktivera den.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu kan inte aktivera trådlös felsökning på den här enheten. ”Starta vid uppstart” fungerar bara om den förblir aktiverad.</string>
+    <string name="wireless_debugging_locked">Trådlös felsökning är avstängd. Aktivera den under ”Utvecklaralternativ”. Tsuyu kan inte göra det på den här enheten.</string>
     <string name="settings_trusted_networks">Betrodda nätverk</string>
     <string name="settings_boot_mode">Åtgärd vid uppstart</string>
     <string name="settings_boot_mode_start">Starta Tsuyu</string>

@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Μόνο σε αξιόπιστα Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Πάντα</string>
     <string name="settings_trusted_networks_connected">%1$s (συνδεδεμένο)</string>
-    <string name="settings_keep_wireless_debugging_boot">Σε αυτήν την έκδοση του Android οι εφαρμογές δεν μπορούν να ενεργοποιήσουν τον ασύρματο εντοπισμό σφαλμάτων. Η «Έναρξη κατά την εκκίνηση» λειτουργεί μόνο αν παραμένει ενεργοποιημένος.</string>
-    <string name="wireless_debugging_locked">Ο ασύρματος εντοπισμός σφαλμάτων είναι απενεργοποιημένος. Ενεργοποιήστε τον στις «Επιλογές προγραμματιστή». Αυτή η έκδοση του Android δεν επιτρέπει στο Tsuyu να τον ενεργοποιήσει.</string>
+    <string name="settings_keep_wireless_debugging_boot">Το Tsuyu δεν μπορεί να ενεργοποιήσει τον ασύρματο εντοπισμό σφαλμάτων σε αυτήν τη συσκευή. Η «Έναρξη κατά την εκκίνηση» λειτουργεί μόνο αν παραμένει ενεργοποιημένος.</string>
+    <string name="wireless_debugging_locked">Ο ασύρματος εντοπισμός σφαλμάτων είναι απενεργοποιημένος. Ενεργοποιήστε τον στις «Επιλογές προγραμματιστή». Το Tsuyu δεν μπορεί να το κάνει αυτό σε αυτήν τη συσκευή.</string>
     <string name="settings_trusted_networks">Αξιόπιστα δίκτυα</string>
     <string name="settings_boot_mode">Ενέργεια κατά την εκκίνηση</string>
     <string name="settings_boot_mode_start">Έναρξη του Tsuyu</string>

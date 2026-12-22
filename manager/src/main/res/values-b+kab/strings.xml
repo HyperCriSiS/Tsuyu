@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Deg Wi-Fi yettwattkalen kan</string>
     <string name="settings_keep_wireless_debugging_always">Dima</string>
     <string name="settings_trusted_networks_connected">%1$s (yeqqen)</string>
-    <string name="settings_keep_wireless_debugging_boot">Deg lqem-agi n Android, isnasen ur zmirent ara ad rmden asefsad war ttawil. \"Bdu deg uselkem\" ur iteddu ara ala ma yeqqim yermed.</string>
-    <string name="wireless_debugging_locked">Asefsad war ttawil yensa. Rmed-it deg \"Iɣewwaren n uneflay\". Lqem-agi n Android ur yettaǧǧa ara Tsuyu ad t-rmed.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu ur yezmir ara ad yermed asefsad war ttawil deg yibenk-a. \"Bdu deg uselkem\" ur iteddu ara ala ma yeqqim yermed.</string>
+    <string name="wireless_debugging_locked">Asefsad war ttawil yensa. Rmed-it deg \"Iɣewwaren n uneflay\". Tsuyu ur yezmir ara ad yeg aya deg yibenk-a.</string>
     <string name="settings_trusted_networks">Izeṭṭa yettwattkalen</string>
     <string name="settings_boot_mode">Tigawt deg uselkem</string>
     <string name="settings_boot_mode_start">Bdu Tsuyu</string>

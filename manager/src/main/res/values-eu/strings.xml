@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Wi-Fi fidagarrietan soilik</string>
     <string name="settings_keep_wireless_debugging_always">Beti</string>
     <string name="settings_trusted_networks_connected">%1$s (konektatuta)</string>
-    <string name="settings_keep_wireless_debugging_boot">Android bertsio honetan, aplikazioek ezin dute hari gabeko arazketa aktibatu. \"Hasi abiaraztean\" aukerak aktibatuta jarraitzen badu bakarrik funtzionatzen du.</string>
-    <string name="wireless_debugging_locked">Hari gabeko arazketa desaktibatuta dago. Aktibatu \"Garatzaileentzako aukerak\" atalean. Android bertsio honek ez dio Tsuyu-ri hura aktibatzen uzten.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu-k ezin du hari gabeko arazketa aktibatu gailu honetan. \"Hasi abiaraztean\" aukerak aktibatuta jarraitzen badu bakarrik funtzionatzen du.</string>
+    <string name="wireless_debugging_locked">Hari gabeko arazketa desaktibatuta dago. Aktibatu \"Garatzaileentzako aukerak\" atalean. Tsuyu-k ezin du hori egin gailu honetan.</string>
     <string name="settings_trusted_networks">Sare fidagarriak</string>
     <string name="settings_boot_mode">Abiaraztean egingo dena</string>
     <string name="settings_boot_mode_start">Hasi Tsuyu</string>

@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">მხოლოდ სანდო Wi-Fi-ზე</string>
     <string name="settings_keep_wireless_debugging_always">ყოველთვის</string>
     <string name="settings_trusted_networks_connected">%1$s (დაკავშირებულია)</string>
-    <string name="settings_keep_wireless_debugging_boot">Android-ის ამ ვერსიაში აპებს უსადენო გამართვის ჩართვა არ შეუძლიათ. „გაშვება ჩატვირთვისას“ მხოლოდ მაშინ მუშაობს, თუ ის ჩართული რჩება.</string>
-    <string name="wireless_debugging_locked">უსადენო გამართვა გამორთულია. ჩართეთ ის „დეველოპერის პარამეტრებში“. Android-ის ეს ვერსია Tsuyu-ს მის ჩართვას არ აძლევს.</string>
+    <string name="settings_keep_wireless_debugging_boot">ამ მოწყობილობაზე Tsuyu ვერ ჩართავს უსადენო გამართვას. „გაშვება ჩატვირთვისას“ მხოლოდ მაშინ მუშაობს, თუ ის ჩართული რჩება.</string>
+    <string name="wireless_debugging_locked">უსადენო გამართვა გამორთულია. ჩართეთ ის „დეველოპერის პარამეტრებში“. ამ მოწყობილობაზე Tsuyu ამას ვერ გააკეთებს.</string>
     <string name="settings_trusted_networks">სანდო ქსელები</string>
     <string name="settings_boot_mode">ქმედება ჩატვირთვისას</string>
     <string name="settings_boot_mode_start">Tsuyu-ს გაშვება</string>

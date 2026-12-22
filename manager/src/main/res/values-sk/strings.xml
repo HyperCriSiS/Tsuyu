@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Iba v dôveryhodných sieťach Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Vždy</string>
     <string name="settings_trusted_networks_connected">%1$s (pripojené)</string>
-    <string name="settings_keep_wireless_debugging_boot">V tejto verzii systému Android aplikácie nemôžu zapnúť bezdrôtové ladenie. Spustenie pri štarte zariadenia funguje, len keď zostane zapnuté.</string>
-    <string name="wireless_debugging_locked">Bezdrôtové ladenie je vypnuté. Zapnite ho v Možnostiach pre vývojárov. Táto verzia systému Android nedovoľuje aplikácii Tsuyu ho zapnúť.</string>
+    <string name="settings_keep_wireless_debugging_boot">V tomto zariadení Tsuyu nedokáže zapnúť bezdrôtové ladenie. Spustenie pri štarte zariadenia funguje, len keď zostane zapnuté.</string>
+    <string name="wireless_debugging_locked">Bezdrôtové ladenie je vypnuté. Zapnite ho v Možnostiach pre vývojárov. Aplikácia Tsuyu to v tomto zariadení nedokáže.</string>
     <string name="settings_trusted_networks">Dôveryhodné siete</string>
     <string name="settings_boot_mode">Akcia pri štarte</string>
     <string name="settings_boot_mode_start">Spustiť Tsuyu</string>

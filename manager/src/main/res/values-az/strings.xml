@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Yalnız etibarlı Wi-Fi şəbəkələrində</string>
     <string name="settings_keep_wireless_debugging_always">Həmişə</string>
     <string name="settings_trusted_networks_connected">%1$s (qoşulub)</string>
-    <string name="settings_keep_wireless_debugging_boot">Bu Android versiyasında tətbiqlər simsiz sazlamanı aktiv edə bilmir. Yükləmə zamanı başlat yalnız simsiz sazlama aktiv qaldıqda işləyir.</string>
-    <string name="wireless_debugging_locked">Simsiz sazlama söndürülüb. Onu \"Developer seçimləri\" bölməsində aktiv edin. Bu Android versiyası Tsuyu-ya onu aktiv etməyə icazə vermir.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu bu cihazda simsiz sazlamanı aktiv edə bilmir. Yükləmə zamanı başlat yalnız simsiz sazlama aktiv qaldıqda işləyir.</string>
+    <string name="wireless_debugging_locked">Simsiz sazlama söndürülüb. Onu \"Developer seçimləri\" bölməsində aktiv edin. Tsuyu bunu bu cihazda edə bilmir.</string>
     <string name="settings_trusted_networks">Etibarlı şəbəkələr</string>
     <string name="settings_boot_mode">Yükləmə zamanı əməliyyat</string>
     <string name="settings_boot_mode_start">Tsuyu-nu başlat</string>

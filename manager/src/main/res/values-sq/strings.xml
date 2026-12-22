@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Vetëm në Wi-Fi të besuar</string>
     <string name="settings_keep_wireless_debugging_always">Gjithmonë</string>
     <string name="settings_trusted_networks_connected">%1$s (e lidhur)</string>
-    <string name="settings_keep_wireless_debugging_boot">Në këtë version të Android, aplikacionet nuk mund ta aktivizojnë korrigjimin me valë. „Nise gjatë ndezjes“ funksionon vetëm nëse mbetet i aktivizuar.</string>
-    <string name="wireless_debugging_locked">Korrigjimi me valë është i çaktivizuar. Aktivizojeni te „Opsionet e zhvilluesit“. Ky version i Android nuk e lejon Tsuyu ta aktivizojë.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu nuk mund ta aktivizojë korrigjimin me valë në këtë pajisje. „Nise gjatë ndezjes“ funksionon vetëm nëse mbetet i aktivizuar.</string>
+    <string name="wireless_debugging_locked">Korrigjimi me valë është i çaktivizuar. Aktivizojeni te „Opsionet e zhvilluesit“. Tsuyu nuk mund ta bëjë këtë në këtë pajisje.</string>
     <string name="settings_trusted_networks">Rrjete të besuara</string>
     <string name="settings_boot_mode">Veprimi gjatë ndezjes</string>
     <string name="settings_boot_mode_start">Nise Tsuyu</string>

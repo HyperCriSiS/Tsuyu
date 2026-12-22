@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">ફક્ત વિશ્વાસપાત્ર Wi-Fi પર</string>
     <string name="settings_keep_wireless_debugging_always">હંમેશાં</string>
     <string name="settings_trusted_networks_connected">%1$s (કનેક્ટ કરેલું)</string>
-    <string name="settings_keep_wireless_debugging_boot">Androidના આ વર્ઝનમાં ઍપ વાયરલેસ ડિબગીંગ ચાલુ કરી શકતી નથી. “બૂટ વખતે શરૂ કરો” ત્યારે જ કામ કરે છે, જ્યારે તે ચાલુ રહે.</string>
-    <string name="wireless_debugging_locked">વાયરલેસ ડિબગીંગ બંધ છે. તેને “ડેવલપર વિકલ્પો”માં ચાલુ કરો. Androidનું આ વર્ઝન Tsuyuને તે ચાલુ કરવા દેતું નથી.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu આ ડિવાઇસ પર વાયરલેસ ડિબગીંગ ચાલુ કરી શકતું નથી. “બૂટ વખતે શરૂ કરો” ત્યારે જ કામ કરે છે, જ્યારે તે ચાલુ રહે.</string>
+    <string name="wireless_debugging_locked">વાયરલેસ ડિબગીંગ બંધ છે. તેને “ડેવલપર વિકલ્પો”માં ચાલુ કરો. Tsuyu આ ડિવાઇસ પર તે કરી શકતું નથી.</string>
     <string name="settings_trusted_networks">વિશ્વાસપાત્ર નેટવર્ક</string>
     <string name="settings_boot_mode">બૂટ વખતે ક્રિયા</string>
     <string name="settings_boot_mode_start">Tsuyu શરૂ કરો</string>

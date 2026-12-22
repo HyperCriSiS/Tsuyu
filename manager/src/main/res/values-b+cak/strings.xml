@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Xa xe pa taq Wi-Fi confiable</string>
     <string name="settings_keep_wireless_debugging_always">Junelïk</string>
     <string name="settings_trusted_networks_connected">%1$s (junamatäl)</string>
-    <string name="settings_keep_wireless_debugging_boot">Pa re versión re\' re Android, ri taq chokoy man nikitikïr ta nikiyäk ri depuración inalámbrica. Ri «Tikirisaj toq nikirisäx ri samajib\'äl» xa xe nisamajij we nikanöx tajin.</string>
-    <string name="wireless_debugging_locked">Ri depuración inalámbrica majun nitzij. Tayaka\' pa «Opciones para desarrolladores». Re versión re\' re Android man nuya\' ta q\'ij chi ri Tsuyu nuyäk.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu man nitikïr ta nutzïj ri depuración inalámbrica pa re okisab\'äl re\'. Ri «Tikirisaj toq nikirisäx ri samajib\'äl» xa xe nisamajij we nikanöx tajin.</string>
+    <string name="wireless_debugging_locked">Ri depuración inalámbrica majun nitzij. Tayaka\' pa «Opciones para desarrolladores». Tsuyu man nitikïr ta nub\'än ri\' pa re okisab\'äl re\'.</string>
     <string name="settings_trusted_networks">Taq chokoy confiable</string>
     <string name="settings_boot_mode">Samaj toq nikirisäx ri samajib\'äl</string>
     <string name="settings_boot_mode_start">Tikirisaj Tsuyu</string>

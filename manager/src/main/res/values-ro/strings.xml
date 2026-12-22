@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Doar pe Wi-Fi de încredere</string>
     <string name="settings_keep_wireless_debugging_always">Întotdeauna</string>
     <string name="settings_trusted_networks_connected">%1$s (conectat)</string>
-    <string name="settings_keep_wireless_debugging_boot">Pe această versiune de Android, aplicațiile nu pot activa depanarea wireless. „Pornire la boot” funcționează doar dacă rămâne activată.</string>
-    <string name="wireless_debugging_locked">Depanarea wireless este dezactivată. Activeaz-o în „Opțiuni pentru dezvoltatori”. Această versiune de Android nu îi permite lui Tsuyu să o activeze.</string>
+    <string name="settings_keep_wireless_debugging_boot">Pe acest dispozitiv, Tsuyu nu poate activa depanarea wireless. „Pornire la boot” funcționează doar dacă rămâne activată.</string>
+    <string name="wireless_debugging_locked">Depanarea wireless este dezactivată. Activeaz-o în „Opțiuni pentru dezvoltatori”. Tsuyu nu poate face asta pe acest dispozitiv.</string>
     <string name="settings_trusted_networks">Rețele de încredere</string>
     <string name="settings_boot_mode">Acțiune la boot</string>
     <string name="settings_boot_mode_start">Pornește Tsuyu</string>

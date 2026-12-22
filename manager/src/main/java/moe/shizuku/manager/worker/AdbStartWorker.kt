@@ -58,7 +58,7 @@ import moe.shizuku.manager.utils.TrustedWifi
 import rikka.shizuku.Shizuku
 
 class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    /** Android lets only the system and adb switch wireless debugging on, and it is off. */
+    /** Wireless debugging is off, and only the user can turn it on, see [SettingsHelper.needsWirelessOn]. */
     private class WirelessLockedException(message: String) : Exception(message)
 
     override suspend fun doWork(): Result {
@@ -141,7 +141,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     timeoutJob = launch {
                         delay(15_000)
                         // Off through a server that this start replaces could not be taken back.
-                        if (locked || SettingsHelper.isDebuggingLocked() || togglesLeft-- <= 0) {
+                        if (locked || SettingsHelper.needsWirelessOn(applicationContext) || togglesLeft-- <= 0) {
                             close(timeout())
                             return@launch
                         }
@@ -190,7 +190,11 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                                 if (intent.action == Intent.ACTION_USER_PRESENT) {
                                     context.unregisterReceiver(this)
                                     unlockReceiver = null
-                                    SettingsHelper.setWireless(context, true)
+                                    if (!SettingsHelper.setWireless(context, true)) {
+                                        // Nothing would end the wait: only the user can turn it on.
+                                        locked = SettingsHelper.needsWirelessOn(context)
+                                        close(timeout())
+                                    }
                                 }
                             }
                         }
@@ -224,7 +228,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
                 if (!SettingsHelper.setWireless(applicationContext, true)) {
                     // It may be on already, so the search goes on.
-                    if (SettingsHelper.isDebuggingLocked()) locked = true
+                    if (SettingsHelper.needsWirelessOn(applicationContext)) locked = true
                     else close(IllegalStateException("Cannot enable wireless debugging"))
                 }
                 cr.registerContentObserver(Settings.Global.getUriFor("adb_wifi_enabled"), false, observer)

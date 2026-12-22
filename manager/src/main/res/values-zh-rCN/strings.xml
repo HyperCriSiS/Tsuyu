@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">仅限受信任的 WLAN</string>
     <string name="settings_keep_wireless_debugging_always">始终</string>
     <string name="settings_trusted_networks_connected">%1$s (已连接)</string>
-    <string name="settings_keep_wireless_debugging_boot">在此 Android 版本上，应用无法开启无线调试。仅当无线调试保持开启时，“开机启动”才有效。</string>
-    <string name="wireless_debugging_locked">无线调试已关闭。请在“开发者选项”中开启。此 Android 版本不允许 Tsuyu 开启它。</string>
+    <string name="settings_keep_wireless_debugging_boot">在此设备上，Tsuyu 无法开启无线调试。仅当无线调试保持开启时，“开机启动”才有效。</string>
+    <string name="wireless_debugging_locked">无线调试已关闭。请在“开发者选项”中开启。在此设备上，Tsuyu 无法开启它。</string>
     <string name="settings_trusted_networks">受信任的网络</string>
     <string name="settings_boot_mode">开机时的操作</string>
     <string name="settings_boot_mode_start">启动 Tsuyu</string>

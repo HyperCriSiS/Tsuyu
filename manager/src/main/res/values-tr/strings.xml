@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Yalnızca güvenilir Wi-Fi\'de</string>
     <string name="settings_keep_wireless_debugging_always">Her zaman</string>
     <string name="settings_trusted_networks_connected">%1$s (bağlı)</string>
-    <string name="settings_keep_wireless_debugging_boot">Bu Android sürümünde uygulamalar kablosuz hata ayıklamayı açamaz. “Açılışta başlat” yalnızca açık kalırsa çalışır.</string>
-    <string name="wireless_debugging_locked">Kablosuz hata ayıklama kapalı. “Geliştirici seçenekleri” içinden açın. Bu Android sürümü Tsuyu\'nun bunu açmasına izin vermez.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu bu cihazda kablosuz hata ayıklamayı açamaz. “Açılışta başlat” yalnızca açık kalırsa çalışır.</string>
+    <string name="wireless_debugging_locked">Kablosuz hata ayıklama kapalı. “Geliştirici seçenekleri” içinden açın. Tsuyu bunu bu cihazda yapamaz.</string>
     <string name="settings_trusted_networks">Güvenilir ağlar</string>
     <string name="settings_boot_mode">Açılışta yapılacak işlem</string>
     <string name="settings_boot_mode_start">Tsuyu uygulamasını başlat</string>

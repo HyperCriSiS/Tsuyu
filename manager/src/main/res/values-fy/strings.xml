@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Allinnich op fertroude wifi</string>
     <string name="settings_keep_wireless_debugging_always">Altyd</string>
     <string name="settings_trusted_networks_connected">%1$s (ferbûn)</string>
-    <string name="settings_keep_wireless_debugging_boot">Op dizze Android-ferzje kinne apps draadloze debugging net ynskeakelje. “Starte by opstarten” wurket allinnich as it oan bliuwt.</string>
-    <string name="wireless_debugging_locked">Draadloze debugging is út. Skeakelje it yn by “Ûntwikkelaarsopsjes”. Dizze Android-ferzje lit Tsuyu it net ynskeakelje.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu kin draadloze debugging op dit apparaat net ynskeakelje. “Starte by opstarten” wurket allinnich as it oan bliuwt.</string>
+    <string name="wireless_debugging_locked">Draadloze debugging is út. Skeakelje it yn by “Ûntwikkelaarsopsjes”. Tsuyu kin dat op dit apparaat net dwaan.</string>
     <string name="settings_trusted_networks">Fertroude netwurken</string>
     <string name="settings_boot_mode">Aksje by opstarten</string>
     <string name="settings_boot_mode_start">Tsuyu starte</string>

@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Jen v důvěryhodných sítích Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Vždy</string>
     <string name="settings_trusted_networks_connected">%1$s (připojeno)</string>
-    <string name="settings_keep_wireless_debugging_boot">V této verzi systému Android nemohou aplikace zapnout bezdrátové ladění. Spuštění při startu systému funguje, jen když zůstane zapnuté.</string>
-    <string name="wireless_debugging_locked">Bezdrátové ladění je vypnuté. Zapněte ho v části „Možnosti pro vývojáře“. Tato verze systému Android nedovoluje aplikaci Tsuyu ho zapnout.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu na tomto zařízení nemůže zapnout bezdrátové ladění. Spuštění při startu systému funguje, jen když zůstane zapnuté.</string>
+    <string name="wireless_debugging_locked">Bezdrátové ladění je vypnuté. Zapněte ho v části „Možnosti pro vývojáře“. Tsuyu to na tomto zařízení udělat nemůže.</string>
     <string name="settings_trusted_networks">Důvěryhodné sítě</string>
     <string name="settings_boot_mode">Akce při startu systému</string>
     <string name="settings_boot_mode_start">Spustit Tsuyu</string>
