@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">每次鎖定螢幕時 Android 都會切換 USB，這可能導致 Tsuyu 停止執行。設為\"不進行資料轉移\"可避免此問題。</string>
     <string name="usb_default_change_message">要設為\"不進行資料轉移\"嗎？這可能會使 Tsuyu 停止。如果它沒有自行恢復，請重新啟動它。\n\n日後如需透過 USB 複製檔案，請在 USB 通知中選擇檔案傳輸。</string>
     <string name="usb_default_change">變更</string>
-    <string name="diagnostics_copy_report">複製報告</string>
+    <string name="diagnostics_report">顯示報告</string>
+    <string name="diagnostics_report_note">傳送前請先閱讀。報告不含應用程式名稱、網路名稱和任何位址。</string>
     <string name="diagnostics_report_copied">已複製報告</string>
     <string name="diagnostics_device">此裝置上的已知問題</string>
     <string name="diagnostics_vendor_xiaomi">在 MIUI 和 HyperOS 上，還需開啟\"USB 偵錯（安全性設定）\"，並將 Tsuyu 的省電模式設為\"無限制\"。</string>

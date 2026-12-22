@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android ekran hər kilidləndikdə USB rejimini dəyişir və bu, Tsuyu-nu dayandıra bilər. \"Data ötürülməsi yoxdur\" bunun qarşısını alır.</string>
     <string name="usb_default_change_message">\"Data ötürülməsi yoxdur\" olaraq təyin edilsin? Bu, Tsuyu-nu dayandıra bilər. Özü yenidən işə düşməsə, onu yenidən başladın.\n\nSonradan USB ilə fayl köçürmək üçün USB bildirişində fayl ötürülməsini seçin.</string>
     <string name="usb_default_change">Dəyiş</string>
-    <string name="diagnostics_copy_report">Hesabatı kopyala</string>
+    <string name="diagnostics_report">Hesabatı göstər</string>
+    <string name="diagnostics_report_note">Göndərməzdən əvvəl bunu oxuyun. Tətbiqlərin və şəbəkələrin adları və bütün ünvanlar daxil edilmir.</string>
     <string name="diagnostics_report_copied">Hesabat kopyalandı</string>
     <string name="diagnostics_device">Bu cihazda məlum problem</string>
     <string name="diagnostics_vendor_xiaomi">MIUI və HyperOS-də həmçinin \"USB sazlama (Təhlükəsizlik ayarları)\" seçimini aktiv edin və Tsuyu üçün batareya qənaətini \"Məhdudiyyət yoxdur\" edin.</string>

@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android ibeddil askar USB yal tikkelt mi ara yettwasekkeṛ ugdil, ayagi yezmer ad yesseḥbes Tsuyu. \"Ulac asiweḍ n yisefka\" ad t-yezzi.</string>
     <string name="usb_default_change_message">Ad t-terreḍ ɣer \"Ulac asiweḍ n yisefka\"? Aya yezmer ad yesseḥbes Tsuyu. Ma ur d-yuɣal ara weḥd-s, ssenker-it tikkelt-nniḍen.\n\nAkken ad tneɣleḍ ifuyla s USB ticki, fren asiweḍ n yifuyla deg ulɣu USB.</string>
     <string name="usb_default_change">Beddel</string>
-    <string name="diagnostics_copy_report">Nɣel aneqqis</string>
+    <string name="diagnostics_report">Sken aneqqis</string>
+    <string name="diagnostics_report_note">Ɣeṛ aya send ad t-tazneḍ. Ur d-yeddi ara yisem n yisnasen d yiẓeḍwan akked meṛṛa tansiwin.</string>
     <string name="diagnostics_report_copied">Aneqqis yettwanɣel</string>
     <string name="diagnostics_device">Ugur yettwasnen deg yibenk-a</string>
     <string name="diagnostics_vendor_xiaomi">Deg MIUI d HyperOS, rmed daɣen \"Asewk USB (Iɣewwaṛen n tɣellist)\" sakin sbadu asekles n tbaṭri n Tsuyu ɣer \"Ulac tilisa\".</string>

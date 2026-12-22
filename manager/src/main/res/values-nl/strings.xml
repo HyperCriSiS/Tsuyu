@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android schakelt USB om telkens als het scherm wordt vergrendeld, en daardoor kan Tsuyu stoppen. \"Geen gegevensoverdracht\" voorkomt dat.</string>
     <string name="usb_default_change_message">Instellen op \"Geen gegevensoverdracht\"? Hierdoor kan Tsuyu stoppen. Start Tsuyu opnieuw als de app niet vanzelf terugkomt.\n\nWil je later bestanden via USB kopiëren, kies dan bestandsoverdracht in de USB-melding.</string>
     <string name="usb_default_change">Wijzigen</string>
-    <string name="diagnostics_copy_report">Rapport kopiëren</string>
+    <string name="diagnostics_report">Rapport tonen</string>
+    <string name="diagnostics_report_note">Lees het voordat je het verstuurt. Namen van apps en netwerken en alle adressen zijn weggelaten.</string>
     <string name="diagnostics_report_copied">Rapport gekopieerd</string>
     <string name="diagnostics_device">Bekend probleem op dit apparaat</string>
     <string name="diagnostics_vendor_xiaomi">Zet op MIUI en HyperOS ook \"USB-foutopsporing (Beveiligingsinstellingen)\" aan en stel de batterijbesparing voor Tsuyu in op \"Geen beperkingen\".</string>

@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">يبدّل Android وضع USB في كل مرة تُقفل فيها الشاشة، وقد يؤدي ذلك إلى إيقاف Tsuyu. خيار \"بدون نقل بيانات\" يمنع ذلك.</string>
     <string name="usb_default_change_message">هل تريد ضبطه على \"بدون نقل بيانات\"؟ قد يؤدي ذلك إلى إيقاف Tsuyu. إذا لم يعد للعمل من تلقاء نفسه، فشغّله مرة أخرى.\n\nلنسخ الملفات عبر USB لاحقًا، اختر نقل الملفات من إشعار USB.</string>
     <string name="usb_default_change">تغيير</string>
-    <string name="diagnostics_copy_report">نسخ التقرير</string>
+    <string name="diagnostics_report">عرض التقرير</string>
+    <string name="diagnostics_report_note">اقرأ هذا قبل إرساله. لا يتضمن أسماء التطبيقات والشبكات ولا أي عناوين.</string>
     <string name="diagnostics_report_copied">تم نسخ التقرير</string>
     <string name="diagnostics_device">مشكلة معروفة على هذا الجهاز</string>
     <string name="diagnostics_vendor_xiaomi">في MIUI وHyperOS، فعّل أيضاً \"تصحيح أخطاء USB (إعدادات الأمان)\" واضبط موفّر البطارية لـ Tsuyu على \"بدون قيود\".</string>

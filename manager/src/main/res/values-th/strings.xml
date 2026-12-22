@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android จะสลับ USB ทุกครั้งที่ล็อกหน้าจอ ซึ่งอาจทำให้ Tsuyu หยุดทำงาน การเลือก \"ไม่มีการโอนข้อมูล\" จะป้องกันปัญหานี้</string>
     <string name="usb_default_change_message">ตั้งเป็น \"ไม่มีการโอนข้อมูล\" ไหม การทำเช่นนี้อาจทำให้ Tsuyu หยุดทำงาน หากไม่กลับมาเอง ให้เริ่มใหม่อีกครั้ง\n\nหากต้องการคัดลอกไฟล์ผ่าน USB ในภายหลัง ให้เลือกการโอนไฟล์ในการแจ้งเตือน USB</string>
     <string name="usb_default_change">เปลี่ยน</string>
-    <string name="diagnostics_copy_report">คัดลอกรายงาน</string>
+    <string name="diagnostics_report">แสดงรายงาน</string>
+    <string name="diagnostics_report_note">อ่านรายงานก่อนส่ง รายงานไม่มีชื่อแอป ชื่อเครือข่าย และที่อยู่ใดๆ</string>
     <string name="diagnostics_report_copied">คัดลอกรายงานแล้ว</string>
     <string name="diagnostics_device">ปัญหาที่ทราบในอุปกรณ์นี้</string>
     <string name="diagnostics_vendor_xiaomi">บน MIUI และ HyperOS ให้เปิด \"การแก้ไขข้อบกพร่อง USB (การตั้งค่าความปลอดภัย)\" ด้วย และตั้งค่าตัวประหยัดแบตเตอรี่ของ Tsuyu เป็น \"ไม่มีข้อจำกัด\"</string>

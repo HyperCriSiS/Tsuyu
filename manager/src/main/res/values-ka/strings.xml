@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android USB-ს ეკრანის ყოველ დაბლოკვაზე გადართავს და ამან შეიძლება Tsuyu გააჩეროს. „მონაცემთა გადაცემის გარეშე“ ამას თავიდან აგაცილებთ.</string>
     <string name="usb_default_change_message">დაყენდეს „მონაცემთა გადაცემის გარეშე“? ამან შეიძლება Tsuyu გააჩეროს. თუ ის თავისით არ აღდგება, ხელახლა გაუშვით.\n\nმოგვიანებით USB-ით ფაილების დასაკოპირებლად USB-ის შეტყობინებაში აირჩიეთ ფაილების გადაცემა.</string>
     <string name="usb_default_change">შეცვლა</string>
-    <string name="diagnostics_copy_report">ანგარიშის კოპირება</string>
+    <string name="diagnostics_report">ანგარიშის ჩვენება</string>
+    <string name="diagnostics_report_note">გაგზავნამდე წაიკითხეთ. ის არ შეიცავს აპებისა და ქსელების სახელებს და არცერთ მისამართს.</string>
     <string name="diagnostics_report_copied">ანგარიში დაკოპირდა</string>
     <string name="diagnostics_device">ამ მოწყობილობის ცნობილი პრობლემა</string>
     <string name="diagnostics_vendor_xiaomi">MIUI-სა და HyperOS-ზე ასევე ჩართეთ \"USB debugging (Security settings)\" და Tsuyu-სთვის ბატარეის დამზოგველი დააყენეთ \"შეზღუდვების გარეშე\".</string>

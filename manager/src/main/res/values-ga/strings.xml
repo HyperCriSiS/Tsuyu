@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Athraíonn Android mód USB gach uair a ghlasálann an scáileán, agus is féidir leis sin Tsuyu a stopadh. Cuireann “Gan aistriú sonraí” cosc air sin.</string>
     <string name="usb_default_change_message">É a shocrú go “Gan aistriú sonraí”? D\'fhéadfadh sé seo Tsuyu a stopadh. Mura dtagann sé ar ais uaidh féin, tosaigh arís é.\n\nChun comhaid a chóipeáil thar USB níos déanaí, roghnaigh aistriú comhad san fhógra USB.</string>
     <string name="usb_default_change">Athraigh</string>
-    <string name="diagnostics_copy_report">Cóipeáil tuarascáil</string>
+    <string name="diagnostics_report">Taispeáin an tuarascáil</string>
+    <string name="diagnostics_report_note">Léigh é seo sula seolann tú é. Fágtar ainmneacha aipeanna agus líonraí agus gach seoladh ar lár.</string>
     <string name="diagnostics_report_copied">Cóipeáladh an tuarascáil</string>
     <string name="diagnostics_device">Fadhb aitheanta ar an ngléas seo</string>
     <string name="diagnostics_vendor_xiaomi">Ar MIUI agus HyperOS, cuir \"Dífhabhtú USB (Socruithe slándála)\" air freisin agus socraigh sábhálaí ceallraí Tsuyu go \"Gan srianta\".</string>

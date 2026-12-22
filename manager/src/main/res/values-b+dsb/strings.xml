@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android pśešaltujo USB kuždy raz, gaž se wobrazowka zastajijo, a to móžo Tsuyu zastajiś. „Žedno pśenosowanje datow“ to zajźujo.</string>
     <string name="usb_default_change_message">Na „Žedno pśenosowanje datow“ stajiś? To móžo Tsuyu zastajiś. Jolic se sam njewrośijo, startujśo jen znowa.\n\nAby pózdźej dataje pśez USB kopěrował, wubjeŕśo w USB-powěźeńce pśenosowanje datajow.</string>
     <string name="usb_default_change">Změniś</string>
-    <string name="diagnostics_copy_report">Rozpšawu kopěrowaś</string>
+    <string name="diagnostics_report">Rozpšawu pokazaś</string>
+    <string name="diagnostics_report_note">Pśecytaj to, nježli až ju sćelośo. Mjenja nałoženjow a seśow a wšykne adrese njejsu w njej.</string>
     <string name="diagnostics_report_copied">Rozpšawa kopěrowana</string>
     <string name="diagnostics_device">Znata problema na toś tom rěźe</string>
     <string name="diagnostics_vendor_xiaomi">Na MIUI a HyperOS zašalt teke \"USB-wótwóźowanje zmólkow (Wěstotne nastajenja)\" a nastaj šparanje batarije za Tsuyu na \"Žedne wobgranicowanja\".</string>

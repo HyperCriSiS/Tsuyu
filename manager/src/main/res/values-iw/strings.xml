@@ -222,7 +222,8 @@
     <string name="diagnostics_hint_usb_default">Android מחליף את מצב ה-USB בכל פעם שהמסך ננעל, וזה עלול לעצור את Tsuyu. האפשרות \"ללא העברת נתונים\" מונעת זאת.</string>
     <string name="usb_default_change_message">להגדיר ל\"ללא העברת נתונים\"? הפעולה עלולה לעצור את Tsuyu. אם הוא לא חוזר לפעול מעצמו, הפעילו אותו שוב.\n\nכדי להעתיק קבצים דרך USB בהמשך, בחרו בהעברת קבצים בהתראת ה-USB.</string>
     <string name="usb_default_change">שינוי</string>
-    <string name="diagnostics_copy_report">העתקת דוח</string>
+    <string name="diagnostics_report">הצגת הדוח</string>
+    <string name="diagnostics_report_note">קראו אותו לפני השליחה. שמות של אפליקציות ורשתות וכל הכתובות לא נכללים בו.</string>
     <string name="diagnostics_report_copied">הדוח הועתק</string>
     <string name="diagnostics_device">בעיה ידועה במכשיר הזה</string>
     <string name="diagnostics_vendor_xiaomi">ב-MIUI וב-HyperOS, הפעילו גם את \"ניפוי באגים ב-USB (הגדרות אבטחה)\" והגדירו את חיסכון הסוללה של Tsuyu ל\"ללא הגבלות\".</string>
