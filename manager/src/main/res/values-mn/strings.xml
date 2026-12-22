@@ -511,6 +511,8 @@
     <string name="scope_template_all">Бүх эрх</string>
     <string name="scope_template_scopes">%2$d эрхээс %1$d</string>
     <string name="scope_template_name_taken">Нэр аль хэдийн ашиглагдсан</string>
+    <string name="scope_template_name_missing">Нэр оруулна уу</string>
+    <string name="scope_templates_full">Дээд тал нь %1$d загвар хадгалах боломжтой. Эхлээд нэгийг устгана уу.</string>
     <string name="apps_apply_template">Загвар хэрэглэх</string>
     <string name="scopes_apply_result">%1$d хадгалагдлаа. Хадгалагдаагүй: %2$s</string>
     <string name="settings_usage_indicator">Ашиглалтын заагч</string>

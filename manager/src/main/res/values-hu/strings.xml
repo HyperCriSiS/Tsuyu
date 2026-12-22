@@ -511,6 +511,8 @@
     <string name="scope_template_all">Minden jogosultság</string>
     <string name="scope_template_scopes">%2$d jogosultságból %1$d</string>
     <string name="scope_template_name_taken">A név már foglalt</string>
+    <string name="scope_template_name_missing">Adjon meg egy nevet</string>
+    <string name="scope_templates_full">Legfeljebb %1$d sablon menthető. Előbb töröljön egyet.</string>
     <string name="apps_apply_template">Sablon alkalmazása</string>
     <string name="scopes_apply_result">%1$d mentve. Nem mentve: %2$s</string>
     <string name="settings_usage_indicator">Használatjelző</string>

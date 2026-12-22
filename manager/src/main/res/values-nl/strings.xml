@@ -511,6 +511,8 @@
     <string name="scope_template_all">Alle rechten</string>
     <string name="scope_template_scopes">%1$d van %2$d rechten</string>
     <string name="scope_template_name_taken">Naam is al in gebruik</string>
+    <string name="scope_template_name_missing">Voer een naam in</string>
+    <string name="scope_templates_full">Er kunnen maximaal %1$d sjablonen worden opgeslagen. Verwijder er eerst een.</string>
     <string name="apps_apply_template">Sjabloon toepassen</string>
     <string name="scopes_apply_result">%1$d opgeslagen. Niet opgeslagen: %2$s</string>
     <string name="settings_usage_indicator">Gebruiksindicator</string>

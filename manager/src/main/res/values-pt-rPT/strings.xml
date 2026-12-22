@@ -512,6 +512,8 @@
     <string name="scope_template_all">Todas as permissões</string>
     <string name="scope_template_scopes">%1$d de %2$d permissões</string>
     <string name="scope_template_name_taken">O nome já está em uso</string>
+    <string name="scope_template_name_missing">Introduza um nome</string>
+    <string name="scope_templates_full">É possível guardar no máximo %1$d modelos. Elimine um primeiro.</string>
     <string name="apps_apply_template">Aplicar modelo</string>
     <string name="scopes_apply_result">%1$d guardadas. Não guardadas: %2$s</string>
     <string name="settings_usage_indicator">Indicador de utilização</string>

@@ -511,6 +511,8 @@
     <string name="scope_template_all">Bütün icazələr</string>
     <string name="scope_template_scopes">%2$d icazədən %1$d</string>
     <string name="scope_template_name_taken">Bu ad artıq istifadə olunur</string>
+    <string name="scope_template_name_missing">Ad daxil edin</string>
+    <string name="scope_templates_full">Ən çox %1$d şablon saxlanıla bilər. Əvvəlcə birini silin.</string>
     <string name="apps_apply_template">Şablonu tətbiq et</string>
     <string name="scopes_apply_result">%1$d saxlanıldı. Saxlanılmadı: %2$s</string>
     <string name="settings_usage_indicator">İstifadə göstəricisi</string>

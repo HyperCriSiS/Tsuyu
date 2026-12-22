@@ -510,6 +510,8 @@
     <string name="scope_template_all">全部权限</string>
     <string name="scope_template_scopes">%1$d/%2$d 项权限</string>
     <string name="scope_template_name_taken">名称已被使用</string>
+    <string name="scope_template_name_missing">请输入名称</string>
+    <string name="scope_templates_full">最多可保存 %1$d 个模板。请先删除一个。</string>
     <string name="apps_apply_template">应用模板</string>
     <string name="scopes_apply_result">已保存 %1$d 个。未保存：%2$s</string>
     <string name="settings_usage_indicator">使用指示</string>

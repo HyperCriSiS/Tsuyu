@@ -511,6 +511,8 @@
     <string name="scope_template_all">Akk tisirag</string>
     <string name="scope_template_scopes">%1$d seg %2$d tisirag</string>
     <string name="scope_template_name_taken">Isem yettwaseqdec yakan</string>
+    <string name="scope_template_name_missing">Sekcem isem</string>
+    <string name="scope_templates_full">Ugar n %1$d n tneɣrufin i izemren ad ttwaskelsent. Kkes yiwet d tamezwarut.</string>
     <string name="apps_apply_template">Snes taneɣruft</string>
     <string name="scopes_apply_result">%1$d ttwaskelsen. Ur ttwaskelsen ara: %2$s</string>
     <string name="settings_usage_indicator">Anamal n useqdec</string>

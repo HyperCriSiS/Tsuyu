@@ -511,6 +511,8 @@
     <string name="scope_template_all">تمام اجازتیں</string>
     <string name="scope_template_scopes">%2$d میں سے %1$d اجازتیں</string>
     <string name="scope_template_name_taken">نام پہلے سے استعمال میں ہے</string>
+    <string name="scope_template_name_missing">ایک نام درج کریں</string>
+    <string name="scope_templates_full">زیادہ سے زیادہ %1$d ٹیمپلیٹس محفوظ کیے جا سکتے ہیں۔ پہلے ایک حذف کریں۔</string>
     <string name="apps_apply_template">ٹیمپلیٹ لاگو کریں</string>
     <string name="scopes_apply_result">%1$d محفوظ ہوئیں۔ محفوظ نہیں ہوئیں: %2$s</string>
     <string name="settings_usage_indicator">استعمال کا اشارہ</string>

@@ -584,6 +584,8 @@
     <string name="scope_template_all">All permissions</string>
     <string name="scope_template_scopes">%1$d of %2$d permissions</string>
     <string name="scope_template_name_taken">Name is already taken</string>
+    <string name="scope_template_name_missing">Enter a name</string>
+    <string name="scope_templates_full">At most %1$d templates can be saved. Delete one first.</string>
     <string name="apps_apply_template">Apply template</string>
     <string name="scopes_apply_result">%1$d saved. Not saved: %2$s</string>
     <string name="settings_usage_indicator">Usage indicator</string>

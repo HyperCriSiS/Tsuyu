@@ -511,6 +511,8 @@
     <string name="scope_template_all">সব অনুমতি</string>
     <string name="scope_template_scopes">%2$d টির মধ্যে %1$d টি অনুমতি</string>
     <string name="scope_template_name_taken">নামটি ইতিমধ্যে ব্যবহৃত হয়েছে</string>
+    <string name="scope_template_name_missing">একটি নাম লিখুন</string>
+    <string name="scope_templates_full">সর্বাধিক %1$dটি টেমপ্লেট সংরক্ষণ করা যায়। আগে একটি মুছুন।</string>
     <string name="apps_apply_template">টেমপ্লেট প্রয়োগ করুন</string>
     <string name="scopes_apply_result">%1$dটি সংরক্ষিত। সংরক্ষিত হয়নি: %2$s</string>
     <string name="settings_usage_indicator">ব্যবহারের নির্দেশক</string>

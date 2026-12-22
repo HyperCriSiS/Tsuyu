@@ -511,6 +511,8 @@
     <string name="scope_template_all">Alle rettigheter</string>
     <string name="scope_template_scopes">%1$d av %2$d rettigheter</string>
     <string name="scope_template_name_taken">Navnet er allerede i bruk</string>
+    <string name="scope_template_name_missing">Skriv inn et navn</string>
+    <string name="scope_templates_full">Høyst %1$d maler kan lagres. Slett en først.</string>
     <string name="apps_apply_template">Bruk mal</string>
     <string name="scopes_apply_result">%1$d lagret. Ikke lagret: %2$s</string>
     <string name="settings_usage_indicator">Bruksindikator</string>

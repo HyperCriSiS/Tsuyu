@@ -511,6 +511,8 @@
     <string name="scope_template_all">Tots els permisos</string>
     <string name="scope_template_scopes">%1$d de %2$d permisos</string>
     <string name="scope_template_name_taken">El nom ja s\'utilitza</string>
+    <string name="scope_template_name_missing">Introduïu un nom</string>
+    <string name="scope_templates_full">Es poden desar com a màxim %1$d plantilles. Primer suprimiu-ne una.</string>
     <string name="apps_apply_template">Aplica una plantilla</string>
     <string name="scopes_apply_result">%1$d desades. No desades: %2$s</string>
     <string name="settings_usage_indicator">Indicador d\'ús</string>

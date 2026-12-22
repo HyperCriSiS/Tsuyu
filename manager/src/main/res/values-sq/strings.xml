@@ -511,6 +511,8 @@
     <string name="scope_template_all">Të gjitha lejet</string>
     <string name="scope_template_scopes">%1$d nga %2$d leje</string>
     <string name="scope_template_name_taken">Emri është tashmë në përdorim</string>
+    <string name="scope_template_name_missing">Jepni një emër</string>
+    <string name="scope_templates_full">Mund të ruhen e shumta %1$d modele. Fshini një më parë.</string>
     <string name="apps_apply_template">Zbato shabllon</string>
     <string name="scopes_apply_result">%1$d u ruajtën. Nuk u ruajtën: %2$s</string>
     <string name="settings_usage_indicator">Treguesi i përdorimit</string>

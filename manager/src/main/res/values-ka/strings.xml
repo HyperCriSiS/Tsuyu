@@ -511,6 +511,8 @@
     <string name="scope_template_all">Ყველა უფლება</string>
     <string name="scope_template_scopes">%2$d-დან %1$d უფლება</string>
     <string name="scope_template_name_taken">სახელი უკვე გამოიყენება</string>
+    <string name="scope_template_name_missing">შეიყვანეთ სახელი</string>
+    <string name="scope_templates_full">შესაძლებელია მაქსიმუმ %1$d შაბლონის შენახვა. ჯერ წაშალეთ ერთი.</string>
     <string name="apps_apply_template">შაბლონის გამოყენება</string>
     <string name="scopes_apply_result">შენახულია %1$d. არ შეინახა: %2$s</string>
     <string name="settings_usage_indicator">გამოყენების ინდიკატორი</string>

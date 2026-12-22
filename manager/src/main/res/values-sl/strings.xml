@@ -513,6 +513,8 @@
     <string name="scope_template_all">Vse pravice</string>
     <string name="scope_template_scopes">%1$d od %2$d pravic</string>
     <string name="scope_template_name_taken">Ime je že zasedeno</string>
+    <string name="scope_template_name_missing">Vnesite ime</string>
+    <string name="scope_templates_full">Shraniti je mogoče največ %1$d predlog. Najprej izbrišite eno.</string>
     <string name="apps_apply_template">Uporabi predlogo</string>
     <string name="scopes_apply_result">Shranjeno: %1$d. Ni shranjeno: %2$s</string>
     <string name="settings_usage_indicator">Kazalnik uporabe</string>

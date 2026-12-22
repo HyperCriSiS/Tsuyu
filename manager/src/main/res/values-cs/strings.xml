@@ -513,6 +513,8 @@
     <string name="scope_template_all">Všechna oprávnění</string>
     <string name="scope_template_scopes">%1$d z %2$d oprávnění</string>
     <string name="scope_template_name_taken">Název je už použitý</string>
+    <string name="scope_template_name_missing">Zadejte název</string>
+    <string name="scope_templates_full">Uložit lze nejvýše %1$d šablon. Nejprve některou smažte.</string>
     <string name="apps_apply_template">Použít šablonu</string>
     <string name="scopes_apply_result">Uloženo: %1$d. Neuloženo: %2$s</string>
     <string name="settings_usage_indicator">Indikátor používání</string>

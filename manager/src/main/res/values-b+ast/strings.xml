@@ -512,6 +512,8 @@
     <string name="scope_template_all">Tolos permisos</string>
     <string name="scope_template_scopes">%1$d de %2$d permisos</string>
     <string name="scope_template_name_taken">El nome yá ta n\'usu</string>
+    <string name="scope_template_name_missing">Escribi un nome</string>
+    <string name="scope_templates_full">Puen guardase %1$d plantíes como muncho. Desanicia una primero.</string>
     <string name="apps_apply_template">Aplicar una plantía</string>
     <string name="scopes_apply_result">%1$d guardaes. Ensin guardar: %2$s</string>
     <string name="settings_usage_indicator">Indicador d\'usu</string>

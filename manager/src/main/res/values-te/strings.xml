@@ -511,6 +511,8 @@
     <string name="scope_template_all">అన్ని అనుమతులు</string>
     <string name="scope_template_scopes">%2$d లో %1$d అనుమతులు</string>
     <string name="scope_template_name_taken">పేరు ఇప్పటికే వాడుకలో ఉంది</string>
+    <string name="scope_template_name_missing">పేరును నమోదు చేయండి</string>
+    <string name="scope_templates_full">గరిష్ఠంగా %1$d టెంప్లేట్‌లను సేవ్ చేయవచ్చు. ముందుగా ఒకదాన్ని తొలగించండి.</string>
     <string name="apps_apply_template">టెంప్లేట్‌ను వర్తింపజేయి</string>
     <string name="scopes_apply_result">%1$d సేవ్ అయ్యాయి. సేవ్ కానివి: %2$s</string>
     <string name="settings_usage_indicator">వినియోగ సూచిక</string>

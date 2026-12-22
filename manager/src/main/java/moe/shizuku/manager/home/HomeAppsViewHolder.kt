@@ -71,8 +71,15 @@ class HomeAppsViewHolder(
     /** The rows picked while [selecting], by [entry]. With none left the selection ends. */
     private val selected = HashSet<String>()
 
+    private fun activity() = runCatching { itemView.context.asActivity<ComponentActivity>() }.getOrNull()
+
     private val leaveSelection = object : OnBackPressedCallback(true) {
-        override fun handleOnBackPressed() = endSelection()
+        override fun handleOnBackPressed() {
+            // On another tab nobody sees the selection, so the back key also does what it does without one.
+            val seen = itemView.isShown
+            endSelection()
+            if (!seen) activity()?.onBackPressedDispatcher?.onBackPressed()
+        }
     }
 
     private fun endSelection() {
@@ -84,7 +91,7 @@ class HomeAppsViewHolder(
     init {
         binding.title.setText(R.string.tab_apps)
         filterBar.onTemplates { showTemplates(itemView.context) }
-        // Off screen, the back key must not be taken for a selection nobody sees.
+        // Scrolled off screen, the back key must not be taken for a selection nobody sees.
         itemView.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(v: View) {}
             override fun onViewDetachedFromWindow(v: View) = endSelection()
@@ -272,6 +279,11 @@ class HomeAppsViewHolder(
         }.start()
     }
 
+    private fun enableActions(enabled: Boolean) = listOf(binding.action, binding.action2, binding.action3).forEach {
+        it.isEnabled = enabled
+        it.alpha = if (enabled) 1f else 0.38f
+    }
+
     private fun bindRows() {
         val context = itemView.context
         val locale = context.resources.configuration.locales[0]
@@ -285,8 +297,11 @@ class HomeAppsViewHolder(
             binding.action.text = String.format(locale, "%s (%d)", context.getString(R.string.button_allow), picked)
             binding.action2.text = String.format(locale, "%s (%d)", context.getString(R.string.apps_revoke), picked)
             binding.action3.text = String.format(locale, "%s (%d)", context.getString(R.string.apps_apply_template), picked)
+            // A search may hide every picked app.
+            enableActions(picked > 0)
         }
         if (selecting) showPicked() else {
+            enableActions(true)
             binding.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
             binding.action2.text = context.getString(action2Label).let {
                 if (action2Label == R.string.home_apps_resume) it else bulkLabel(it, entries.size, shown.size, locale)
@@ -357,8 +372,7 @@ class HomeAppsViewHolder(
                 if (selecting) row.root.performClick() else {
                     selected += entry(pi)
                     selecting = true
-                    runCatching { context.asActivity<ComponentActivity>() }.getOrNull()
-                        ?.onBackPressedDispatcher?.addCallback(leaveSelection)
+                    activity()?.onBackPressedDispatcher?.addCallback(leaveSelection)
                     onBind()
                 }
                 true

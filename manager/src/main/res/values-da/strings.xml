@@ -511,6 +511,8 @@
     <string name="scope_template_all">Alle rettigheder</string>
     <string name="scope_template_scopes">%1$d af %2$d rettigheder</string>
     <string name="scope_template_name_taken">Navnet er allerede i brug</string>
+    <string name="scope_template_name_missing">Angiv et navn</string>
+    <string name="scope_templates_full">Der kan højst gemmes %1$d skabeloner. Slet en først.</string>
     <string name="apps_apply_template">Anvend skabelon</string>
     <string name="scopes_apply_result">%1$d gemt. Ikke gemt: %2$s</string>
     <string name="settings_usage_indicator">Brugsindikator</string>

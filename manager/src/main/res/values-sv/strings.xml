@@ -511,6 +511,8 @@
     <string name="scope_template_all">Alla rättigheter</string>
     <string name="scope_template_scopes">%1$d av %2$d rättigheter</string>
     <string name="scope_template_name_taken">Namnet används redan</string>
+    <string name="scope_template_name_missing">Ange ett namn</string>
+    <string name="scope_templates_full">Högst %1$d mallar kan sparas. Ta bort en först.</string>
     <string name="apps_apply_template">Använd mall</string>
     <string name="scopes_apply_result">%1$d sparade. Inte sparade: %2$s</string>
     <string name="settings_usage_indicator">Användningsindikator</string>

@@ -511,6 +511,8 @@
     <string name="scope_template_all">Tüm izinler</string>
     <string name="scope_template_scopes">%2$d izinden %1$d tanesi</string>
     <string name="scope_template_name_taken">Bu ad zaten kullanılıyor</string>
+    <string name="scope_template_name_missing">Bir ad girin</string>
+    <string name="scope_templates_full">En fazla %1$d şablon kaydedilebilir. Önce birini silin.</string>
     <string name="apps_apply_template">Şablon uygula</string>
     <string name="scopes_apply_result">%1$d kaydedildi. Kaydedilmedi: %2$s</string>
     <string name="settings_usage_indicator">Kullanım göstergesi</string>

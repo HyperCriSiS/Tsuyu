@@ -511,6 +511,8 @@
     <string name="scope_template_all">Alle rjochten</string>
     <string name="scope_template_scopes">%1$d fan %2$d rjochten</string>
     <string name="scope_template_name_taken">Namme is al yn gebrûk</string>
+    <string name="scope_template_name_missing">Fier in namme yn</string>
+    <string name="scope_templates_full">Der kinne maksimaal %1$d sjabloanen bewarre wurde. Wiskje earst ien.</string>
     <string name="apps_apply_template">Sjabloan tapasse</string>
     <string name="scopes_apply_result">%1$d bewarre. Net bewarre: %2$s</string>
     <string name="settings_usage_indicator">Gebrûksyndikator</string>

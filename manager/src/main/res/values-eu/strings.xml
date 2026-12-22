@@ -511,6 +511,8 @@
     <string name="scope_template_all">Baimen guztiak</string>
     <string name="scope_template_scopes">%2$d baimenetatik %1$d</string>
     <string name="scope_template_name_taken">Izena erabilita dago</string>
+    <string name="scope_template_name_missing">Idatzi izen bat</string>
+    <string name="scope_templates_full">Gehienez %1$d txantiloi gorde daitezke. Ezabatu bat lehenik.</string>
     <string name="apps_apply_template">Aplikatu txantiloia</string>
     <string name="scopes_apply_result">%1$d gordeta. Gorde gabe: %2$s</string>
     <string name="settings_usage_indicator">Erabilera-adierazlea</string>

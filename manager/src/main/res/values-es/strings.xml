@@ -512,6 +512,8 @@
     <string name="scope_template_all">Todos los permisos</string>
     <string name="scope_template_scopes">%1$d de %2$d permisos</string>
     <string name="scope_template_name_taken">El nombre ya está en uso</string>
+    <string name="scope_template_name_missing">Introduce un nombre</string>
+    <string name="scope_templates_full">Se pueden guardar como máximo %1$d plantillas. Elimina una primero.</string>
     <string name="apps_apply_template">Aplicar plantilla</string>
     <string name="scopes_apply_result">%1$d guardadas. No guardadas: %2$s</string>
     <string name="settings_usage_indicator">Indicador de uso</string>

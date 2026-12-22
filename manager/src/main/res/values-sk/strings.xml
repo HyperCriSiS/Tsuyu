@@ -513,6 +513,8 @@
     <string name="scope_template_all">Všetky oprávnenia</string>
     <string name="scope_template_scopes">%1$d z %2$d oprávnení</string>
     <string name="scope_template_name_taken">Názov sa už používa</string>
+    <string name="scope_template_name_missing">Zadajte názov</string>
+    <string name="scope_templates_full">Uložiť možno najviac %1$d šablón. Najprv niektorú odstráňte.</string>
     <string name="apps_apply_template">Použiť šablónu</string>
     <string name="scopes_apply_result">Uložené: %1$d. Neuložené: %2$s</string>
     <string name="settings_usage_indicator">Indikátor používania</string>

@@ -511,6 +511,8 @@
     <string name="scope_template_all">همه مجوزها</string>
     <string name="scope_template_scopes">%1$d از %2$d مجوز</string>
     <string name="scope_template_name_taken">این نام قبلاً استفاده شده است</string>
+    <string name="scope_template_name_missing">یک نام وارد کنید</string>
+    <string name="scope_templates_full">حداکثر %1$d الگو را می‌توان ذخیره کرد. ابتدا یکی را حذف کنید.</string>
     <string name="apps_apply_template">اعمال الگو</string>
     <string name="scopes_apply_result">%1$d مورد ذخیره شد. ذخیره نشد: %2$s</string>
     <string name="settings_usage_indicator">نشانگر استفاده</string>

@@ -510,6 +510,8 @@
     <string name="scope_template_all">สิทธิ์ทั้งหมด</string>
     <string name="scope_template_scopes">%1$d จาก %2$d สิทธิ์</string>
     <string name="scope_template_name_taken">ชื่อนี้ถูกใช้แล้ว</string>
+    <string name="scope_template_name_missing">ป้อนชื่อ</string>
+    <string name="scope_templates_full">บันทึกเทมเพลตได้ไม่เกิน %1$d รายการ โปรดลบออกหนึ่งรายการก่อน</string>
     <string name="apps_apply_template">ใช้เทมเพลต</string>
     <string name="scopes_apply_result">บันทึกแล้ว %1$d รายการ ไม่ได้บันทึก: %2$s</string>
     <string name="settings_usage_indicator">ตัวบ่งชี้การใช้งาน</string>

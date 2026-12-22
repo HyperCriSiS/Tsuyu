@@ -511,6 +511,8 @@
     <string name="scope_template_all">બધી પરવાનગીઓ</string>
     <string name="scope_template_scopes">%2$d માંથી %1$d પરવાનગીઓ</string>
     <string name="scope_template_name_taken">નામ પહેલેથી વપરાયેલું છે</string>
+    <string name="scope_template_name_missing">નામ દાખલ કરો</string>
+    <string name="scope_templates_full">વધુમાં વધુ %1$d ટેમ્પલેટ સાચવી શકાય છે. પહેલા એક કાઢી નાખો.</string>
     <string name="apps_apply_template">ટેમ્પ્લેટ લાગુ કરો</string>
     <string name="scopes_apply_result">%1$d સાચવ્યા. સાચવી શકાયા નથી: %2$s</string>
     <string name="settings_usage_indicator">વપરાશ સૂચક</string>

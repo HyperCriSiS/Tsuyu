@@ -513,6 +513,8 @@
     <string name="scope_template_all">Wšykne pšawa</string>
     <string name="scope_template_scopes">%1$d z %2$d pšawow</string>
     <string name="scope_template_name_taken">Mě se južo wužywa</string>
+    <string name="scope_template_name_missing">Zapódajśo mě</string>
+    <string name="scope_templates_full">Maksimalnje %1$d pśedłogow dajo se składowaś. Lašujśo nejpjerwjej jadnu.</string>
     <string name="apps_apply_template">Pśedłogu nałožyś</string>
     <string name="scopes_apply_result">%1$d składowane. Njeskładowane: %2$s</string>
     <string name="settings_usage_indicator">Wužywański pokazowak</string>

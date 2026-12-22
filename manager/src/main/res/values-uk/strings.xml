@@ -513,6 +513,8 @@
     <string name="scope_template_all">Усі права</string>
     <string name="scope_template_scopes">%1$d з %2$d прав</string>
     <string name="scope_template_name_taken">Назва вже зайнята</string>
+    <string name="scope_template_name_missing">Введіть назву</string>
+    <string name="scope_templates_full">Можна зберегти щонайбільше %1$d шаблонів. Спершу видаліть один.</string>
     <string name="apps_apply_template">Застосувати шаблон</string>
     <string name="scopes_apply_result">Збережено: %1$d. Не збережено: %2$s</string>
     <string name="settings_usage_indicator">Індикатор використання</string>

@@ -511,6 +511,8 @@
     <string name="scope_template_all">Сите права</string>
     <string name="scope_template_scopes">%1$d од %2$d права</string>
     <string name="scope_template_name_taken">Името е веќе зафатено</string>
+    <string name="scope_template_name_missing">Внесете име</string>
+    <string name="scope_templates_full">Може да се зачуваат најмногу %1$d шаблони. Прво избришете еден.</string>
     <string name="apps_apply_template">Примени шаблон</string>
     <string name="scopes_apply_result">Зачувани: %1$d. Незачувани: %2$s</string>
     <string name="settings_usage_indicator">Индикатор за користење</string>

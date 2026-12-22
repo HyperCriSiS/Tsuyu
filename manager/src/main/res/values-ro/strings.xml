@@ -512,6 +512,8 @@
     <string name="scope_template_all">Toate permisiunile</string>
     <string name="scope_template_scopes">%1$d din %2$d permisiuni</string>
     <string name="scope_template_name_taken">Numele este deja folosit</string>
+    <string name="scope_template_name_missing">Introduceți un nume</string>
+    <string name="scope_templates_full">Se pot salva cel mult %1$d șabloane. Ștergeți mai întâi unul.</string>
     <string name="apps_apply_template">Aplică un șablon</string>
     <string name="scopes_apply_result">%1$d salvate. Nesalvate: %2$s</string>
     <string name="settings_usage_indicator">Indicator de utilizare</string>

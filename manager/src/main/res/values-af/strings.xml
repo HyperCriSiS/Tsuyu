@@ -511,6 +511,8 @@
     <string name="scope_template_all">Alle regte</string>
     <string name="scope_template_scopes">%1$d van %2$d regte</string>
     <string name="scope_template_name_taken">Naam is reeds in gebruik</string>
+    <string name="scope_template_name_missing">Voer \'n naam in</string>
+    <string name="scope_templates_full">Hoogstens %1$d sjablone kan gestoor word. Vee eers een uit.</string>
     <string name="apps_apply_template">Pas sjabloon toe</string>
     <string name="scopes_apply_result">%1$d gestoor. Nie gestoor nie: %2$s</string>
     <string name="settings_usage_indicator">Gebruiksaanwyser</string>

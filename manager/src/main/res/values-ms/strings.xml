@@ -510,6 +510,8 @@
     <string name="scope_template_all">Semua kebenaran</string>
     <string name="scope_template_scopes">%1$d daripada %2$d kebenaran</string>
     <string name="scope_template_name_taken">Nama sudah digunakan</string>
+    <string name="scope_template_name_missing">Masukkan nama</string>
+    <string name="scope_templates_full">Paling banyak %1$d templat boleh disimpan. Padamkan satu dahulu.</string>
     <string name="apps_apply_template">Guna templat</string>
     <string name="scopes_apply_result">%1$d disimpan. Tidak disimpan: %2$s</string>
     <string name="settings_usage_indicator">Penunjuk penggunaan</string>

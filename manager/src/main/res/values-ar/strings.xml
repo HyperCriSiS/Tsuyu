@@ -515,6 +515,8 @@
     <string name="scope_template_all">كل الصلاحيات</string>
     <string name="scope_template_scopes">%1$d من %2$d صلاحيات</string>
     <string name="scope_template_name_taken">الاسم مستخدم بالفعل</string>
+    <string name="scope_template_name_missing">أدخل اسمًا</string>
+    <string name="scope_templates_full">يمكن حفظ %1$d قالبًا كحد أقصى. احذف أحدها أولاً.</string>
     <string name="apps_apply_template">تطبيق قالب</string>
     <string name="scopes_apply_result">تم حفظ %1$d. لم يُحفظ: %2$s</string>
     <string name="settings_usage_indicator">مؤشر الاستخدام</string>

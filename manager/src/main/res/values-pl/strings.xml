@@ -513,6 +513,8 @@
     <string name="scope_template_all">Wszystkie uprawnienia</string>
     <string name="scope_template_scopes">%1$d z %2$d uprawnień</string>
     <string name="scope_template_name_taken">Nazwa jest już zajęta</string>
+    <string name="scope_template_name_missing">Wpisz nazwę</string>
+    <string name="scope_templates_full">Można zapisać najwyżej %1$d szablonów. Najpierw usuń jeden.</string>
     <string name="apps_apply_template">Zastosuj szablon</string>
     <string name="scopes_apply_result">Zapisano: %1$d. Nie zapisano: %2$s</string>
     <string name="settings_usage_indicator">Wskaźnik użycia</string>

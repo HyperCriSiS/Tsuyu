@@ -511,6 +511,8 @@
     <string name="scope_template_all">ਸਾਰੀਆਂ ਇਜਾਜ਼ਤਾਂ</string>
     <string name="scope_template_scopes">%2$d ਵਿੱਚੋਂ %1$d ਇਜਾਜ਼ਤਾਂ</string>
     <string name="scope_template_name_taken">ਨਾਮ ਪਹਿਲਾਂ ਹੀ ਵਰਤੋਂ ਵਿੱਚ ਹੈ</string>
+    <string name="scope_template_name_missing">ਇੱਕ ਨਾਮ ਦਾਖਲ ਕਰੋ</string>
+    <string name="scope_templates_full">ਵੱਧ ਤੋਂ ਵੱਧ %1$d ਟੈਂਪਲੇਟ ਸੰਭਾਲੇ ਜਾ ਸਕਦੇ ਹਨ। ਪਹਿਲਾਂ ਇੱਕ ਮਿਟਾਓ।</string>
     <string name="apps_apply_template">ਟੈਂਪਲੇਟ ਲਾਗੂ ਕਰੋ</string>
     <string name="scopes_apply_result">%1$d ਸੰਭਾਲੇ ਗਏ। ਨਹੀਂ ਸੰਭਾਲੇ ਗਏ: %2$s</string>
     <string name="settings_usage_indicator">ਵਰਤੋਂ ਸੂਚਕ</string>

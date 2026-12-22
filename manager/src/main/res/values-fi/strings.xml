@@ -511,6 +511,8 @@
     <string name="scope_template_all">Kaikki oikeudet</string>
     <string name="scope_template_scopes">%1$d/%2$d oikeutta</string>
     <string name="scope_template_name_taken">Nimi on jo käytössä</string>
+    <string name="scope_template_name_missing">Anna nimi</string>
+    <string name="scope_templates_full">Enintään %1$d mallia voidaan tallentaa. Poista ensin yksi.</string>
     <string name="apps_apply_template">Käytä mallia</string>
     <string name="scopes_apply_result">%1$d tallennettu. Ei tallennettu: %2$s</string>
     <string name="settings_usage_indicator">Käytön ilmaisin</string>

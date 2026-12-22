@@ -510,6 +510,8 @@
     <string name="scope_template_all">Tất cả quyền</string>
     <string name="scope_template_scopes">%1$d/%2$d quyền</string>
     <string name="scope_template_name_taken">Tên đã được dùng</string>
+    <string name="scope_template_name_missing">Nhập tên</string>
+    <string name="scope_templates_full">Có thể lưu tối đa %1$d mẫu. Hãy xóa bớt một mẫu trước.</string>
     <string name="apps_apply_template">Áp dụng mẫu</string>
     <string name="scopes_apply_result">Đã lưu %1$d. Chưa lưu: %2$s</string>
     <string name="settings_usage_indicator">Chỉ báo sử dụng</string>

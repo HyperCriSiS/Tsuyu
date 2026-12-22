@@ -512,6 +512,8 @@
     <string name="scope_template_all">כל ההרשאות</string>
     <string name="scope_template_scopes">%1$d מתוך %2$d הרשאות</string>
     <string name="scope_template_name_taken">השם כבר בשימוש</string>
+    <string name="scope_template_name_missing">יש להזין שם</string>
+    <string name="scope_templates_full">אפשר לשמור עד %1$d תבניות. יש למחוק אחת קודם.</string>
     <string name="apps_apply_template">החלת תבנית</string>
     <string name="scopes_apply_result">%1$d נשמרו. לא נשמרו: %2$s</string>
     <string name="settings_usage_indicator">מחוון שימוש</string>

@@ -513,6 +513,8 @@
     <string name="scope_template_all">Wšě prawa</string>
     <string name="scope_template_scopes">%1$d z %2$d prawow</string>
     <string name="scope_template_name_taken">Mjeno so hižo wužiwa</string>
+    <string name="scope_template_name_missing">Zapodajće mjeno</string>
+    <string name="scope_templates_full">Maksimalnje %1$d předłohow da so składować. Zhašejće najprjedy jednu.</string>
     <string name="apps_apply_template">Předłohu nałožić</string>
     <string name="scopes_apply_result">%1$d składowane. Njeskładowane: %2$s</string>
     <string name="settings_usage_indicator">Wužiwanski pokazowak</string>

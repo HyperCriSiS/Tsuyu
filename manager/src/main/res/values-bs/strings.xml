@@ -512,6 +512,8 @@
     <string name="scope_template_all">Sva prava</string>
     <string name="scope_template_scopes">%1$d od %2$d prava</string>
     <string name="scope_template_name_taken">Naziv je već zauzet</string>
+    <string name="scope_template_name_missing">Unesite naziv</string>
+    <string name="scope_templates_full">Može se sačuvati najviše %1$d predložaka. Prvo izbrišite jedan.</string>
     <string name="apps_apply_template">Primijeni predložak</string>
     <string name="scopes_apply_result">Sačuvano: %1$d. Nije sačuvano: %2$s</string>
     <string name="settings_usage_indicator">Indikator korištenja</string>

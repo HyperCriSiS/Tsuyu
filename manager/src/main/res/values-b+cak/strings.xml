@@ -511,6 +511,8 @@
     <string name="scope_template_all">Ronojel ri taq ya\'oj q\'ij</string>
     <string name="scope_template_scopes">%1$d chi ke %2$d ya\'oj q\'ij</string>
     <string name="scope_template_name_taken">Ri b\'i\'aj okisan chik</string>
+    <string name="scope_template_name_missing">Tatz\'ib\'aj jun b\'i\'aj</string>
+    <string name="scope_templates_full">Xa xe %1$d taq wachib\'äl yetikïr yeyak. Tayuju\' na jun.</string>
     <string name="apps_apply_template">Tokisäx kematz\'ib\'</string>
     <string name="scopes_apply_result">%1$d xeyak. Man xeyak ta: %2$s</string>
     <string name="settings_usage_indicator">Retal okisanïk</string>

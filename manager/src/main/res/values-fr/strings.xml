@@ -512,6 +512,8 @@
     <string name="scope_template_all">Toutes les autorisations</string>
     <string name="scope_template_scopes">%1$d autorisations sur %2$d</string>
     <string name="scope_template_name_taken">Ce nom est déjà utilisé</string>
+    <string name="scope_template_name_missing">Saisissez un nom</string>
+    <string name="scope_templates_full">%1$d modèles au maximum peuvent être enregistrés. Supprimez-en un d\'abord.</string>
     <string name="apps_apply_template">Appliquer un modèle</string>
     <string name="scopes_apply_result">%1$d enregistrées. Non enregistrées : %2$s</string>
     <string name="settings_usage_indicator">Indicateur d\'utilisation</string>

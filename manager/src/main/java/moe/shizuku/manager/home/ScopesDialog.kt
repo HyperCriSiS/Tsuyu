@@ -438,18 +438,22 @@ internal fun editTemplate(context: Context, old: ScopeTemplate?, onDone: () -> U
         AppAlertDialogBuilder(context)
             .setTitle(R.string.scope_template_delete)
             .setMessage(old!!.name)
-            // New apps no longer get a template that is gone.
-            .setPositiveButton(android.R.string.ok) { _, _ -> ScopeTemplates.delete(old); dialog.dismiss() }
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                // New apps no longer get a template that is gone, but everything.
+                if (ScopeTemplates.delete(old)) Toast.makeText(context, context.getString(R.string.settings_new_app_template) + ": " +
+                    context.getString(R.string.scope_template_everything), Toast.LENGTH_LONG).show()
+                dialog.dismiss()
+            }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
         Unit
     }
     showEditor(context, old?.name ?: context.getString(R.string.scope_template_new), editor, delete.takeIf { old != null }) { scopes, services ->
-        val typed = name.text.toString().trim()
+        val typed = ScopeTemplates.cleanName(name.text.toString())
         // Saving over another template would replace it without a word.
         val error = when {
-            typed.isEmpty() -> R.string.scope_template_name
-            ScopeTemplates.nameTaken(ScopeTemplates.user(), old?.name, typed) -> R.string.scope_template_name_taken
+            typed.isEmpty() -> R.string.scope_template_name_missing
+            ScopeTemplates.nameTaken(ScopeTemplates.user(), old?.name, typed, ScopeTemplates.BUILT_IN.map { context.getString(it.title) }) -> R.string.scope_template_name_taken
             else -> null
         }
         if (error != null) {

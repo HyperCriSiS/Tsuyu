@@ -28,7 +28,7 @@ object ScopeTemplates {
     const val MAX_NAME = 50
     private const val KEY = "scope_templates"
     private const val KEY_KNOWN = "known_apps"
-    private const val MAX = 50
+    const val MAX = 50
     private const val BUILT_IN_PREFIX = "builtin:"
     private const val USER_PREFIX = "user:"
 
@@ -85,9 +85,12 @@ object ScopeTemplates {
     internal fun decode(text: String?): List<ScopeTemplate> =
         fromJson(text?.let { runCatching { Json.parseToJsonElement(it) }.getOrNull() })
 
-    /** [templates] with [template] added. One of the same name is replaced; beyond the limit the oldest goes. */
+    /** Whether there is no room for a new one. Nothing is dropped to make room. */
+    fun isFull(templates: List<ScopeTemplate>) = templates.size >= MAX
+
+    /** [templates] with [template] added. One of the same name is replaced. */
     internal fun withSaved(templates: List<ScopeTemplate>, template: ScopeTemplate) =
-        (templates.filter { it.name != template.name } + template).takeLast(MAX)
+        templates.filter { it.name != template.name } + template
 
     /**
      * [templates] with [template] in the place of the one named [old], or added if there is none. Another one of
@@ -99,9 +102,15 @@ object ScopeTemplates {
         else templates.mapIndexedNotNull { i, it -> if (i == index) template else it.takeIf { it.name != template.name } }
     }
 
-    /** Whether another template than the one named [old], which is being changed, has this [name]. */
-    internal fun nameTaken(templates: List<ScopeTemplate>, old: String?, name: String) =
-        name != old && templates.any { it.name == name }
+    /** A typed or pasted name on one line. */
+    internal fun cleanName(typed: String) = typed.trim().replace(Regex("\\s+"), " ")
+
+    /**
+     * Whether another template than the one named [old], which is being changed, has this [name] or one that
+     * only differs by case. The [builtIn] names count too. A name that is not changed stays valid.
+     */
+    internal fun nameTaken(templates: List<ScopeTemplate>, old: String?, name: String, builtIn: List<String>) =
+        name != old && (templates.map { it.name } - setOfNotNull(old) + builtIn).any { it.equals(name, ignoreCase = true) }
 
     fun user(): List<ScopeTemplate> = decode(ShizukuSettings.getPreferences().getString(KEY, null))
 
@@ -150,6 +159,7 @@ object ScopeTemplates {
      * stored like no limit at all, so the scopes alone can't tell an app the user chose everything for from
      * a new one. A reinstalled app has another UID and is new again.
      */
+    @Synchronized
     fun markKnown(keys: Collection<String>) {
         val prefs = ShizukuSettings.getPreferences()
         val known = prefs.getStringSet(KEY_KNOWN, emptySet())!!
@@ -158,7 +168,7 @@ object ScopeTemplates {
 
     fun markKnown(packageName: String, uid: Int) = markKnown(listOf(knownKey(packageName, uid)))
 
-    /** Marks the apps that have access now. Run when the setting is turned on, so that only later apps are new. */
+    /** Marks the apps that have access now. Run when the setting is turned on, so that only later apps are new. Asks the server, so not on the main thread. */
     fun markAllowedKnown() {
         runCatching {
             markKnown(AuthorizationManager.getPackages().mapNotNull { pi ->

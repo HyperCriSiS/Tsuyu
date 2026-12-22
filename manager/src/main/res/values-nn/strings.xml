@@ -511,6 +511,8 @@
     <string name="scope_template_all">Alle rettar</string>
     <string name="scope_template_scopes">%1$d av %2$d rettar</string>
     <string name="scope_template_name_taken">Namnet er alt i bruk</string>
+    <string name="scope_template_name_missing">Skriv inn eit namn</string>
+    <string name="scope_templates_full">Høgst %1$d malar kan lagrast. Slett ein først.</string>
     <string name="apps_apply_template">Bruk mal</string>
     <string name="scopes_apply_result">%1$d lagra. Ikkje lagra: %2$s</string>
     <string name="settings_usage_indicator">Bruksindikator</string>

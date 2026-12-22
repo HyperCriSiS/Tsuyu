@@ -511,6 +511,8 @@
     <string name="scope_template_all">Alle Rechte</string>
     <string name="scope_template_scopes">%1$d von %2$d Rechten</string>
     <string name="scope_template_name_taken">Name ist schon vergeben</string>
+    <string name="scope_template_name_missing">Namen eingeben</string>
+    <string name="scope_templates_full">Es lassen sich höchstens %1$d Vorlagen speichern. Lösche zuerst eine.</string>
     <string name="apps_apply_template">Vorlage anwenden</string>
     <string name="scopes_apply_result">%1$d gespeichert. Nicht gespeichert: %2$s</string>
     <string name="settings_usage_indicator">Nutzungsanzeige</string>

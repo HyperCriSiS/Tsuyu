@@ -514,6 +514,8 @@
     <string name="scope_template_all">Gach cead</string>
     <string name="scope_template_scopes">%1$d as %2$d cead</string>
     <string name="scope_template_name_taken">Tá an t-ainm in úsáid cheana</string>
+    <string name="scope_template_name_missing">Cuir isteach ainm</string>
+    <string name="scope_templates_full">Is féidir %1$d teimpléad ar a mhéad a shábháil. Scrios ceann ar dtús.</string>
     <string name="apps_apply_template">Cuir teimpléad i bhfeidhm</string>
     <string name="scopes_apply_result">%1$d sábháilte. Gan sábháil: %2$s</string>
     <string name="settings_usage_indicator">Táscaire úsáide</string>

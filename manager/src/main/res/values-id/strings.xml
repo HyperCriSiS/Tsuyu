@@ -510,6 +510,8 @@
     <string name="scope_template_all">Semua izin</string>
     <string name="scope_template_scopes">%1$d dari %2$d izin</string>
     <string name="scope_template_name_taken">Nama sudah dipakai</string>
+    <string name="scope_template_name_missing">Masukkan nama</string>
+    <string name="scope_templates_full">Paling banyak %1$d templat dapat disimpan. Hapus satu terlebih dahulu.</string>
     <string name="apps_apply_template">Terapkan templat</string>
     <string name="scopes_apply_result">%1$d disimpan. Tidak disimpan: %2$s</string>
     <string name="settings_usage_indicator">Indikator penggunaan</string>
