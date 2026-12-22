@@ -85,8 +85,10 @@ def dump():
             match = re.search(rf' {key}="([^"]*)"', node)
             return html.unescape(match[1]) if match else ""
         left, top, right, bottom = map(int, re.findall(r"\d+", get("bounds")))
+        # The cards call themselves checkable too, but are no switches.
+        switch = get("checkable") == "true" and "CardView" not in get("class")
         found.append((get("text") or get("content-desc"), (left + right) // 2, (top + bottom) // 2,
-                      get("checked") == "true" if get("checkable") == "true" else None))
+                      get("checked") == "true" if switch else None))
     return found
 
 
