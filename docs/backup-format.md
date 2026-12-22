@@ -5,10 +5,10 @@ format is meant to be read and written by other backup tools as well.
 
 ## File
 
-- Name: `moe.shizuku.privileged.api.backup-YYYYMMDD-HHMMSS.json`, local time of the device. The name
-  is the same for a hidden copy of the app.
-- Encoding: UTF-8, at most 1 MiB.
-- Tsuyu only lists, restores and deletes files with exactly this name pattern. With "Keep backups"
+- Name: `Tsuyu-Backup-YYYY.MM.DD-HH.MM.SS.json`, local time of the device. The name is the same for a
+  hidden copy of the app. Older versions wrote `moe.shizuku.privileged.api.backup-YYYYMMDD-HHMMSS.json`.
+- Encoding: UTF-8, at most 4 MiB.
+- Tsuyu only lists, restores and deletes files with exactly these two name patterns. With "Keep backups"
   set to N it deletes its own oldest files beyond the newest N and never touches other files.
 
 ## Content
