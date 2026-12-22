@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Jano w dowěrjonych Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Pśecej</string>
     <string name="settings_trusted_networks_connected">%1$s (zwězany)</string>
-    <string name="settings_keep_wireless_debugging_boot">Na toś tej wersiji Android aplikacije njamógu bźezdrotowe debugowanje zašaltowaś. „Pśi startowanju systema zachopiś“ jano funkcioněrujo, jolic wóstanjo zašaltowane.</string>
-    <string name="wireless_debugging_locked">Bźezdrotowe debugowanje jo wótšaltowane. Zašaltujśo jo w „Wuwijaŕskich opcijach“. Toś ta wersija Android njedowóli Tsuyu, jo zašaltowaś.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu njamóžo na toś tom rěźe bźezdrotowe debugowanje zašaltowaś. „Pśi startowanju systema zachopiś“ jano funkcioněrujo, jolic wóstanjo zašaltowane.</string>
+    <string name="wireless_debugging_locked">Bźezdrotowe debugowanje jo wótšaltowane. Zašaltujśo jo w „Wuwijaŕskich opcijach“. Tsuyu njamóžo to na toś tom rěźe cyniś.</string>
     <string name="settings_trusted_networks">Dowěrjone seśe</string>
     <string name="settings_boot_mode">Akcija pśi startowanju systema</string>
     <string name="settings_boot_mode_start">Tsuyu startowaś</string>

@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">เฉพาะ Wi-Fi ที่เชื่อถือได้</string>
     <string name="settings_keep_wireless_debugging_always">เสมอ</string>
     <string name="settings_trusted_networks_connected">%1$s (เชื่อมต่ออยู่)</string>
-    <string name="settings_keep_wireless_debugging_boot">ใน Android เวอร์ชันนี้ แอปไม่สามารถเปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายได้ “เริ่มเมื่อเปิดเครื่อง” จะทำงานก็ต่อเมื่อเปิดค้างไว้เท่านั้น</string>
-    <string name="wireless_debugging_locked">การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายปิดอยู่ โปรดเปิดใน “ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์” Android เวอร์ชันนี้ไม่อนุญาตให้ Tsuyu เปิดให้</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu เปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายบนอุปกรณ์นี้ไม่ได้ “เริ่มเมื่อเปิดเครื่อง” จะทำงานก็ต่อเมื่อเปิดค้างไว้เท่านั้น</string>
+    <string name="wireless_debugging_locked">การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายปิดอยู่ โปรดเปิดใน “ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์” Tsuyu ทำเช่นนั้นบนอุปกรณ์นี้ไม่ได้</string>
     <string name="settings_trusted_networks">เครือข่ายที่เชื่อถือได้</string>
     <string name="settings_boot_mode">การดำเนินการเมื่อเปิดเครื่อง</string>
     <string name="settings_boot_mode_start">เริ่ม Tsuyu</string>

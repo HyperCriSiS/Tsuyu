@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Chỉ trên Wi-Fi tin cậy</string>
     <string name="settings_keep_wireless_debugging_always">Luôn luôn</string>
     <string name="settings_trusted_networks_connected">%1$s (đã kết nối)</string>
-    <string name="settings_keep_wireless_debugging_boot">Trên phiên bản Android này, ứng dụng không thể bật gỡ lỗi không dây. “Khởi động cùng thiết bị” chỉ hoạt động nếu gỡ lỗi không dây vẫn bật.</string>
-    <string name="wireless_debugging_locked">Gỡ lỗi không dây đang tắt. Hãy bật nó trong “Tùy chọn nhà phát triển”. Phiên bản Android này không cho phép Tsuyu bật tính năng này.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu không thể bật gỡ lỗi không dây trên thiết bị này. “Khởi động cùng thiết bị” chỉ hoạt động nếu gỡ lỗi không dây vẫn bật.</string>
+    <string name="wireless_debugging_locked">Gỡ lỗi không dây đang tắt. Hãy bật nó trong “Tùy chọn nhà phát triển”. Tsuyu không thể làm việc đó trên thiết bị này.</string>
     <string name="settings_trusted_networks">Mạng tin cậy</string>
     <string name="settings_boot_mode">Hành động khi khởi động</string>
     <string name="settings_boot_mode_start">Khởi động Tsuyu</string>

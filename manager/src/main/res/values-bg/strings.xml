@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Само в надеждни Wi-Fi мрежи</string>
     <string name="settings_keep_wireless_debugging_always">Винаги</string>
     <string name="settings_trusted_networks_connected">%1$s (свързано)</string>
-    <string name="settings_keep_wireless_debugging_boot">В тази версия на Android приложенията не могат да включват безжичното отстраняване на грешки. „Стартиране при включване“ работи само ако то остава включено.</string>
-    <string name="wireless_debugging_locked">Безжичното отстраняване на грешки е изключено. Включете го в „Опции за програмисти“. Тази версия на Android не позволява на Tsuyu да го включи.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu не може да включи безжичното отстраняване на грешки на това устройство. „Стартиране при включване“ работи само ако то остава включено.</string>
+    <string name="wireless_debugging_locked">Безжичното отстраняване на грешки е изключено. Включете го в „Опции за програмисти“. Tsuyu не може да направи това на това устройство.</string>
     <string name="settings_trusted_networks">Надеждни мрежи</string>
     <string name="settings_boot_mode">Действие при включване</string>
     <string name="settings_boot_mode_start">Стартиране на Tsuyu</string>

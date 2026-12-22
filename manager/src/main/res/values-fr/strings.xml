@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Uniquement sur les Wi-Fi de confiance</string>
     <string name="settings_keep_wireless_debugging_always">Toujours</string>
     <string name="settings_trusted_networks_connected">%1$s (connecté)</string>
-    <string name="settings_keep_wireless_debugging_boot">Sur cette version d\'Android, les applications ne peuvent pas activer le débogage sans fil. « Démarrer au lancement de l\'appareil » ne fonctionne que s\'il reste activé.</string>
-    <string name="wireless_debugging_locked">Le débogage sans fil est désactivé. Activez-le dans les « Options pour les développeurs ». Cette version d\'Android ne permet pas à Tsuyu de l\'activer.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu ne peut pas activer le débogage sans fil sur cet appareil. « Démarrer au lancement de l\'appareil » ne fonctionne que s\'il reste activé.</string>
+    <string name="wireless_debugging_locked">Le débogage sans fil est désactivé. Activez-le dans les « Options pour les développeurs ». Tsuyu ne peut pas le faire sur cet appareil.</string>
     <string name="settings_trusted_networks">Réseaux de confiance</string>
     <string name="settings_boot_mode">Action au démarrage</string>
     <string name="settings_boot_mode_start">Démarrer Tsuyu</string>

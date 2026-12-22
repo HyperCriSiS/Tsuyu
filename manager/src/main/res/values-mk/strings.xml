@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Само на доверливи Wi-Fi мрежи</string>
     <string name="settings_keep_wireless_debugging_always">Секогаш</string>
     <string name="settings_trusted_networks_connected">%1$s (поврзано)</string>
-    <string name="settings_keep_wireless_debugging_boot">Во оваа верзија на Android апликациите не можат да го вклучат безжичното отстранување грешки. „Стартувај при вклучување“ работи само ако останува вклучено.</string>
-    <string name="wireless_debugging_locked">Безжичното отстранување грешки е исклучено. Вклучете го во „Опции за програмери“. Оваа верзија на Android не му дозволува на Tsuyu да го вклучи.</string>
+    <string name="settings_keep_wireless_debugging_boot">На овој уред Tsuyu не може да го вклучи безжичното отстранување грешки. „Стартувај при вклучување“ работи само ако останува вклучено.</string>
+    <string name="wireless_debugging_locked">Безжичното отстранување грешки е исклучено. Вклучете го во „Опции за програмери“. Tsuyu не може да го стори тоа на овој уред.</string>
     <string name="settings_trusted_networks">Доверливи мрежи</string>
     <string name="settings_boot_mode">Дејство при вклучување</string>
     <string name="settings_boot_mode_start">Стартувај го Tsuyu</string>

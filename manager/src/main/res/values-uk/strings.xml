@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Лише в довірених мережах Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Завжди</string>
     <string name="settings_trusted_networks_connected">%1$s (підключено)</string>
-    <string name="settings_keep_wireless_debugging_boot">У цій версії Android додатки не можуть увімкнути бездротове налагодження. «Запуск під час завантаження» працює, лише якщо воно залишається ввімкненим.</string>
-    <string name="wireless_debugging_locked">Бездротове налагодження вимкнено. Увімкніть його в «Параметрах розробника». Ця версія Android не дозволяє Tsuyu його вмикати.</string>
+    <string name="settings_keep_wireless_debugging_boot">На цьому пристрої Tsuyu не може ввімкнути бездротове налагодження. «Запуск під час завантаження» працює, лише якщо воно залишається ввімкненим.</string>
+    <string name="wireless_debugging_locked">Бездротове налагодження вимкнено. Увімкніть його в «Параметрах розробника». На цьому пристрої Tsuyu не може цього зробити.</string>
     <string name="settings_trusted_networks">Довірені мережі</string>
     <string name="settings_boot_mode">Дія під час завантаження</string>
     <string name="settings_boot_mode_start">Запустити Tsuyu</string>

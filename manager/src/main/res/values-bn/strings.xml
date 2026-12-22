@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">শুধু বিশ্বস্ত Wi-Fi-তে</string>
     <string name="settings_keep_wireless_debugging_always">সবসময়</string>
     <string name="settings_trusted_networks_connected">%1$s (কানেক্ট করা আছে)</string>
-    <string name="settings_keep_wireless_debugging_boot">Android-এর এই সংস্করণে অ্যাপ ওয়্যারলেস ডিবাগিং চালু করতে পারে না। \"বুটের সময় চালু করুন\" তখনই কাজ করে, যখন এটি চালু থাকে।</string>
-    <string name="wireless_debugging_locked">ওয়্যারলেস ডিবাগিং বন্ধ আছে। \"ডেভেলপার বিকল্প\"-এ গিয়ে এটি চালু করুন। Android-এর এই সংস্করণ Tsuyu-কে এটি চালু করতে দেয় না।</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu এই ডিভাইসে ওয়্যারলেস ডিবাগিং চালু করতে পারে না। \"বুটের সময় চালু করুন\" তখনই কাজ করে, যখন এটি চালু থাকে।</string>
+    <string name="wireless_debugging_locked">ওয়্যারলেস ডিবাগিং বন্ধ আছে। \"ডেভেলপার বিকল্প\"-এ গিয়ে এটি চালু করুন। Tsuyu এই ডিভাইসে তা করতে পারে না।</string>
     <string name="settings_trusted_networks">বিশ্বস্ত নেটওয়ার্ক</string>
     <string name="settings_boot_mode">বুটের সময় পদক্ষেপ</string>
     <string name="settings_boot_mode_start">Tsuyu চালু করুন</string>

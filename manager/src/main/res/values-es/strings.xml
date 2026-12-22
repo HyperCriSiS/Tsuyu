@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Solo en redes Wi-Fi de confianza</string>
     <string name="settings_keep_wireless_debugging_always">Siempre</string>
     <string name="settings_trusted_networks_connected">%1$s (conectada)</string>
-    <string name="settings_keep_wireless_debugging_boot">En esta versión de Android, las aplicaciones no pueden activar la depuración inalámbrica. \"Iniciar al arrancar\" solo funciona si se mantiene activada.</string>
-    <string name="wireless_debugging_locked">La depuración inalámbrica está desactivada. Actívala en las \"Opciones de desarrollador\". Esta versión de Android no permite que Tsuyu la active.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu no puede activar la depuración inalámbrica en este dispositivo. \"Iniciar al arrancar\" solo funciona si se mantiene activada.</string>
+    <string name="wireless_debugging_locked">La depuración inalámbrica está desactivada. Actívala en las \"Opciones de desarrollador\". Tsuyu no puede hacerlo en este dispositivo.</string>
     <string name="settings_trusted_networks">Redes de confianza</string>
     <string name="settings_boot_mode">Acción al arrancar</string>
     <string name="settings_boot_mode_start">Iniciar Tsuyu</string>

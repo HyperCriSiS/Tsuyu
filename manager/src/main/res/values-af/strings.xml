@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Net op vertroude Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Altyd</string>
     <string name="settings_trusted_networks_connected">%1$s (gekoppel)</string>
-    <string name="settings_keep_wireless_debugging_boot">Op hierdie Android-weergawe kan programme nie draadlose ontfouting aanskakel nie. Begin by selflaai werk net as dit aan bly.</string>
-    <string name="wireless_debugging_locked">Draadlose ontfouting is af. Skakel dit aan onder \"Ontwikkelaaropsies\". Hierdie Android-weergawe laat Tsuyu nie toe om dit aan te skakel nie.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu kan nie draadlose ontfouting op hierdie toestel aanskakel nie. Begin by selflaai werk net as dit aan bly.</string>
+    <string name="wireless_debugging_locked">Draadlose ontfouting is af. Skakel dit aan onder \"Ontwikkelaaropsies\". Tsuyu kan dit nie op hierdie toestel doen nie.</string>
     <string name="settings_trusted_networks">Vertroude netwerke</string>
     <string name="settings_boot_mode">Aksie by selflaai</string>
     <string name="settings_boot_mode_start">Begin Tsuyu</string>

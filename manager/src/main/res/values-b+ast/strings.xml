@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Namás nes redes Wi-Fi de confianza</string>
     <string name="settings_keep_wireless_debugging_always">Siempre</string>
     <string name="settings_trusted_networks_connected">%1$s (conectáu)</string>
-    <string name="settings_keep_wireless_debugging_boot">Nesta versión d\'Android, les aplicaciones nun puen activar la depuración inalámbrica. Aniciar al arrancar namás furrula si ta queda activada.</string>
-    <string name="wireless_debugging_locked">La depuración inalámbrica ta desactivada. Activa la nes \"Opciones de desendolcador\". Esta versión d\'Android nun-y dexa a Tsuyu activala.</string>
+    <string name="settings_keep_wireless_debugging_boot">Tsuyu nun pue activar la depuración inalámbrica nesti preséu. Aniciar al arrancar namás furrula si ta queda activada.</string>
+    <string name="wireless_debugging_locked">La depuración inalámbrica ta desactivada. Activa la nes \"Opciones de desendolcador\". Tsuyu nun pue facelo nesti preséu.</string>
     <string name="settings_trusted_networks">Redes de confianza</string>
     <string name="settings_boot_mode">Aición al arrancar</string>
     <string name="settings_boot_mode_start">Aniciar Tsuyu</string>

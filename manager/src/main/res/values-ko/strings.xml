@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">신뢰할 수 있는 Wi-Fi에서만</string>
     <string name="settings_keep_wireless_debugging_always">항상</string>
     <string name="settings_trusted_networks_connected">%1$s (연결됨)</string>
-    <string name="settings_keep_wireless_debugging_boot">이 Android 버전에서는 앱이 무선 디버깅을 켤 수 없어요. \"부팅 시 시작\"은 무선 디버깅이 켜진 상태로 유지될 때만 작동해요.</string>
-    <string name="wireless_debugging_locked">무선 디버깅이 꺼져 있어요. \"개발자 옵션\"에서 켜세요. 이 Android 버전에서는 Tsuyu가 무선 디버깅을 켤 수 없어요.</string>
+    <string name="settings_keep_wireless_debugging_boot">이 기기에서는 Tsuyu가 무선 디버깅을 켤 수 없어요. \"부팅 시 시작\"은 무선 디버깅이 켜진 상태로 유지될 때만 작동해요.</string>
+    <string name="wireless_debugging_locked">무선 디버깅이 꺼져 있어요. \"개발자 옵션\"에서 켜세요. 이 기기에서는 Tsuyu가 켤 수 없어요.</string>
     <string name="settings_trusted_networks">신뢰할 수 있는 네트워크</string>
     <string name="settings_boot_mode">부팅 시 동작</string>
     <string name="settings_boot_mode_start">Tsuyu 시작</string>

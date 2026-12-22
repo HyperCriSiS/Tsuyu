@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Tylko w zaufanych sieciach Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Zawsze</string>
     <string name="settings_trusted_networks_connected">%1$s (połączono)</string>
-    <string name="settings_keep_wireless_debugging_boot">W tej wersji systemu Android aplikacje nie mogą włączyć debugowania bezprzewodowego. „Uruchamiaj przy starcie systemu” działa tylko wtedy, gdy pozostaje ono włączone.</string>
-    <string name="wireless_debugging_locked">Debugowanie bezprzewodowe jest wyłączone. Włącz je w „Opcjach programisty”. Ta wersja systemu Android nie pozwala aplikacji Tsuyu go włączyć.</string>
+    <string name="settings_keep_wireless_debugging_boot">Na tym urządzeniu Tsuyu nie może włączyć debugowania bezprzewodowego. „Uruchamiaj przy starcie systemu” działa tylko wtedy, gdy pozostaje ono włączone.</string>
+    <string name="wireless_debugging_locked">Debugowanie bezprzewodowe jest wyłączone. Włącz je w „Opcjach programisty”. Na tym urządzeniu Tsuyu nie może tego zrobić.</string>
     <string name="settings_trusted_networks">Zaufane sieci</string>
     <string name="settings_boot_mode">Działanie przy uruchamianiu systemu</string>
     <string name="settings_boot_mode_start">Uruchom Tsuyu</string>

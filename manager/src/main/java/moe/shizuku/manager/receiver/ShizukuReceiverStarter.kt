@@ -29,6 +29,7 @@ import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.BootLog
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartReason
@@ -63,10 +64,17 @@ object ShizukuReceiverStarter {
     fun canStartInBackground(context: Context, allowConfiguredTcp: Boolean = false): Boolean = when (ShizukuSettings.getLastLaunchMode()) {
         LaunchMethod.ROOT -> true
         LaunchMethod.ADB ->
-            context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED &&
+            (canSwitchDebugging(context) || canConnectNow(context)) &&
                 (allowConfiguredTcp || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
         else -> false
     }
+
+    private fun canSwitchDebugging(context: Context) =
+        context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
+
+    // Some manufacturers keep adb from granting the permission. What is on already can still be used.
+    private fun canConnectNow(context: Context) = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+        (SettingsHelper.mayBeWireless(context) || (ShizukuSettings.getTcpMode() && EnvironmentUtils.getAdbTcpPort() > 0))
 
     // prepareOnly: open the TCP port and leave the server down. Root has no port to prepare and starts as usual.
     // reason: why an automatic start happens, null for a start by the user.
@@ -83,7 +91,8 @@ object ShizukuReceiverStarter {
             if (Looper.myLooper() == Looper.getMainLooper()) thread { rootStart(context) } else rootStart(context)
         } else if ((preferTcp || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
             && ShizukuSettings.getLastLaunchMode() == LaunchMethod.ADB) {
-                if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
+                // Without the permission the worker uses what is on, and otherwise asks to turn wireless debugging on.
+                if (canSwitchDebugging(context) || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     AdbStartWorker.enqueue(context, prepareOnly = prepareOnly, force = forceStart)
                     updateNotification(context, WorkerState.AWAITING_WIFI, prepareOnly)
                 } else {

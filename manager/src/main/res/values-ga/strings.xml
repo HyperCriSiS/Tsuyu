@@ -173,8 +173,8 @@
     <string name="settings_keep_wireless_debugging_trusted">Ar Wi-Fi iontaofa amháin</string>
     <string name="settings_keep_wireless_debugging_always">I gcónaí</string>
     <string name="settings_trusted_networks_connected">%1$s (ceangailte)</string>
-    <string name="settings_keep_wireless_debugging_boot">Ar an leagan seo d\'Android, ní féidir le haipeanna dífhabhtú gan sreang a chur air. Ní oibríonn “Tosaigh ag an tosú” ach má fhanann sé air.</string>
-    <string name="wireless_debugging_locked">Tá dífhabhtú gan sreang as. Cuir air é faoi “Roghanna forbróra”. Ní ligeann an leagan seo d\'Android do Tsuyu é a chur air.</string>
+    <string name="settings_keep_wireless_debugging_boot">Ní féidir le Tsuyu dífhabhtú gan sreang a chur air ar an ngléas seo. Ní oibríonn “Tosaigh ag an tosú” ach má fhanann sé air.</string>
+    <string name="wireless_debugging_locked">Tá dífhabhtú gan sreang as. Cuir air é faoi “Roghanna forbróra”. Ní féidir le Tsuyu é sin a dhéanamh ar an ngléas seo.</string>
     <string name="settings_trusted_networks">Líonraí iontaofa</string>
     <string name="settings_boot_mode">Gníomh ag an tosú</string>
     <string name="settings_boot_mode_start">Tosaigh Tsuyu</string>

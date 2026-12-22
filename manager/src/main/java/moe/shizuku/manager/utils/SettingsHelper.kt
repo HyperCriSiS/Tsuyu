@@ -39,6 +39,20 @@ object SettingsHelper {
     fun isDebuggingLocked(): Boolean =
         ShizukuSettings.getLocalPreferences().getString(KEY_DEBUGGING_LOCKED, null) == Build.FINGERPRINT
 
+    /** No start can turn wireless debugging on, so it has to stay on for the next one. */
+    fun needsWirelessOn(context: Context): Boolean = needsWirelessOn(
+        isDebuggingLocked(), context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED,
+        ShizukuSettings.getLastLaunchMode()
+    )
+
+    /** The server grants the permission when it starts. Missing after a start over adb, the manufacturer keeps adb from granting it. */
+    internal fun needsWirelessOn(locked: Boolean, granted: Boolean, launchMode: Int): Boolean =
+        locked || (!granted && launchMode == ShizukuSettings.LaunchMethod.ADB)
+
+    /** False only when wireless debugging is off for sure. Asks no server, so it never blocks. */
+    fun mayBeWireless(context: Context): Boolean =
+        isHidden(WIRELESS_DEBUGGING) || Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1
+
     /** Whether wireless debugging is on. Null when Android hides it and no server runs to read it. */
     fun isWirelessOn(context: Context): Boolean? =
         if (!isHidden(WIRELESS_DEBUGGING)) Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1
@@ -46,10 +60,10 @@ object SettingsHelper {
 
     /**
      * Switching it off never takes a running server along: adbd, and a server started over adb with it, ends
-     * when USB debugging is off as well, so that goes on first. Older versions make sure of it before a start.
+     * when USB debugging is off as well, so that goes on first. Where the app may do it, a start makes sure of it.
      */
     fun setWireless(context: Context, on: Boolean): Boolean {
-        if (!on && Build.VERSION.SDK_INT >= 37 && runCatching { Shizuku.getUid() != 0 }.getOrDefault(false)) {
+        if (!on && (Build.VERSION.SDK_INT >= 37 || needsWirelessOn(context)) && runCatching { Shizuku.getUid() != 0 }.getOrDefault(false)) {
             val usb = ServerShell.run("settings", "get", "global", Settings.Global.ADB_ENABLED)?.trim()
             if (usb != "1" && !putGlobal(context, Settings.Global.ADB_ENABLED, 1)) return false
         }
