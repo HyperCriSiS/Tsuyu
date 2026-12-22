@@ -552,6 +552,7 @@
     <string name="settings_block_requests">新しいリクエストをブロック</string>
     <string name="settings_block_requests_summary">アクセス権のないアプリのリクエストは、確認なしで拒否されます。すでにアクセス権のあるアプリには影響しません。</string>
     <string name="log_request_blocked">%1$s: リクエストをブロック</string>
+    <string name="log_user_service_failed">%1$s: サービスを開始できませんでした</string>
     <string name="notification_auth_signer_title">自動化アプリが変更されました</string>
     <string name="notification_auth_signer_message">インテントを送信したアプリの署名が以前と異なります。信頼できる場合は、「インテントを表示」でトークンを再生成してください。</string>
 </resources>

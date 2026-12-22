@@ -98,6 +98,9 @@ object UsageInsight {
         extras.getStringArrayList(ServerConstants.EXTRA_BLOCKED)?.forEach {
             ActivityLog.add(ActivityLog.Event.REQUEST_BLOCKED, label(it))
         }
+        extras.getStringArrayList(ServerConstants.EXTRA_SERVICE_FAILED)?.forEach {
+            ActivityLog.add(ActivityLog.Event.USER_SERVICE_FAILED, label(it))
+        }
     }
 
     // An app of another user is not visible here and is shown by its package name.

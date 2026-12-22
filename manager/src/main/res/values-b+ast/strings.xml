@@ -554,6 +554,7 @@
     <string name="settings_block_requests">Bloquiar les solicitúes nueves</string>
     <string name="settings_block_requests_summary">Les aplicaciones ensin accesu refúguense ensin entrugar. Les que yá tienen accesu calténenlu.</string>
     <string name="log_request_blocked">%1$s: solicitú bloquiada</string>
+    <string name="log_user_service_failed">%1$s: el so serviciu nun s\'anició</string>
     <string name="notification_auth_signer_title">L\'aplicación d\'automatización camudó</string>
     <string name="notification_auth_signer_message">L\'aplicación qu\'unvió l\'intent ta roblada d\'otra manera qu\'enantes. Si t\'enfotes nella, xenera\'l token otra vez en \"Ver los intents\".</string>
 </resources>

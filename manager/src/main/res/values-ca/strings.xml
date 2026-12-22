@@ -553,6 +553,7 @@
     <string name="settings_block_requests">Bloqueja les sol·licituds noves</string>
     <string name="settings_block_requests_summary">Les aplicacions sense accés es deneguen sense preguntar. Les que ja tenen accés el conserven.</string>
     <string name="log_request_blocked">%1$s: sol·licitud bloquejada</string>
+    <string name="log_user_service_failed">%1$s: el seu servei no s\'ha iniciat</string>
     <string name="notification_auth_signer_title">L\'aplicació d\'automatització ha canviat</string>
     <string name="notification_auth_signer_message">L\'aplicació que ha enviat l\'intent està signada de manera diferent que abans. Si hi confies, torna a generar el token a «Mostra els intents».</string>
 </resources>

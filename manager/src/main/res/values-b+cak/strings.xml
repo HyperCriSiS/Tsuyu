@@ -553,6 +553,7 @@
     <string name="settings_block_requests">Keq\'at ri k\'ak\'a\' taq tz\'onoj</string>
     <string name="settings_block_requests_summary">Ri app majun kib\'ey chi nok man niya\' ta b\'ey chi ke, man nik\'utüx ta. Ri app k\'o chik kib\'ey chi nok nikik\'waj na.</string>
     <string name="log_request_blocked">%1$s: xq\'at ri tz\'onoj</string>
+    <string name="log_user_service_failed">%1$s: ri rusamaj man xtikïr ta</string>
     <string name="notification_auth_signer_title">Xjalatäj ri app richin automatización</string>
     <string name="notification_auth_signer_message">Ri app xutäq ri intent jun wi rufirma wakami. We nakuqub\'a\' ak\'u\'x chi rij, tab\'ana\' chik ri token pa «Tanaj ri intents».</string>
 </resources>

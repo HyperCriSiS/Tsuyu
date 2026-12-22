@@ -325,9 +325,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         if ((usageOptions & ServerConstants.USAGE_OPTION_BLOCK_REQUESTS) != 0) {
             clientRecord.dispatchRequestPermissionResult(requestCode, false);
             if (blockedRequests.report(callingUid, SystemClock.elapsedRealtime())) {
-                Bundle extras = new Bundle();
-                extras.putStringArrayList(ServerConstants.EXTRA_BLOCKED, new ArrayList<>(Collections.singletonList(clientRecord.packageName)));
-                HandlerKt.getWorkerHandler().post(() -> sendUsageToManager(extras));
+                reportToManager(ServerConstants.EXTRA_BLOCKED, clientRecord.packageName);
             }
             return;
         }
@@ -1006,6 +1004,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         shownUids = null;
         usageIndicatorCheck.run();
     };
+
+    static void reportToManager(String extra, String packageName) {
+        Bundle extras = new Bundle();
+        extras.putStringArrayList(extra, new ArrayList<>(Collections.singletonList(packageName)));
+        HandlerKt.getWorkerHandler().post(() -> sendUsageToManager(extras));
+    }
 
     /**
      * Calls the provider of the manager in the main user, which also starts the app if it does not run.

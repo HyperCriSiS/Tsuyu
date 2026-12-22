@@ -555,6 +555,7 @@
     <string name="settings_block_requests">Nowe napšašowanja blokěrowaś</string>
     <string name="settings_block_requests_summary">Nałoženja bźez pśistupa se bźez pšašanja wótpokazuju. Nałoženja, kótarež južo pśistup maju, jen wobchowaju.</string>
     <string name="log_request_blocked">%1$s: napšašowanje zablokěrowane</string>
+    <string name="log_user_service_failed">%1$s: jogo słužba njejo se startowała</string>
     <string name="notification_auth_signer_title">Nałoženje za awtomatizaciju jo se změniło</string>
     <string name="notification_auth_signer_message">Nałoženje, kótarež jo Intent pósłało, jo hynac signěrowane ako pjerwjej. Jolic jomu dowěriśo, napórajśo Token znowa pód „Intenty pokazaś“.</string>
 </resources>

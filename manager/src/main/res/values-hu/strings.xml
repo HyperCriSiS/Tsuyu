@@ -553,6 +553,7 @@
     <string name="settings_block_requests">Új kérések tiltása</string>
     <string name="settings_block_requests_summary">A hozzáférés nélküli alkalmazások kérdés nélkül elutasításra kerülnek. A már hozzáféréssel rendelkező alkalmazások megtartják azt.</string>
     <string name="log_request_blocked">%1$s: kérés letiltva</string>
+    <string name="log_user_service_failed">%1$s: a szolgáltatása nem indult el</string>
     <string name="notification_auth_signer_title">Az automatizáló alkalmazás megváltozott</string>
     <string name="notification_auth_signer_message">Az intentet küldő alkalmazásnak más az aláírása, mint korábban. Ha megbízik benne, generáljon új tokent itt: „Intentek megjelenítése”.</string>
 </resources>

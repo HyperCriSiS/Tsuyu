@@ -555,6 +555,7 @@
     <string name="settings_block_requests">Blokovať nové žiadosti</string>
     <string name="settings_block_requests_summary">Aplikácie bez prístupu sú zamietnuté bez opýtania. Aplikácie, ktoré už prístup majú, si ho ponechajú.</string>
     <string name="log_request_blocked">%1$s: žiadosť zablokovaná</string>
+    <string name="log_user_service_failed">%1$s: služba aplikácie sa nespustila</string>
     <string name="notification_auth_signer_title">Automatizačná aplikácia sa zmenila</string>
     <string name="notification_auth_signer_message">Aplikácia, ktorá intent odoslala, je podpísaná inak než predtým. Ak jej dôverujete, vygenerujte token znova v časti „Zobraziť intenty“.</string>
 </resources>

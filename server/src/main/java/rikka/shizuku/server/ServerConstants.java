@@ -70,6 +70,8 @@ public class ServerConstants {
     public static final String EXTRA_REVOKED = "revoked";
     /** ArrayList of String: the package name of an app whose request was just denied by {@link #USAGE_OPTION_BLOCK_REQUESTS}. */
     public static final String EXTRA_BLOCKED = "blocked";
+    /** ArrayList of String: the package name of an app whose user service did not start. */
+    public static final String EXTRA_SERVICE_FAILED = "service_failed";
 
     /** Names in the access log that are no system service. */
     public static final String ACCESS_SHELL = "shell";

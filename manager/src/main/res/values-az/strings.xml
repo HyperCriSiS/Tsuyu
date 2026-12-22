@@ -553,6 +553,7 @@
     <string name="settings_block_requests">Yeni sorğuları blokla</string>
     <string name="settings_block_requests_summary">Girişi olmayan tətbiqlər soruşulmadan rədd edilir. Artıq girişi olan tətbiqlər onu saxlayır.</string>
     <string name="log_request_blocked">%1$s: sorğu bloklandı</string>
+    <string name="log_user_service_failed">%1$s: xidməti başlamadı</string>
     <string name="notification_auth_signer_title">Avtomatlaşdırma tətbiqi dəyişib</string>
     <string name="notification_auth_signer_message">Intenti göndərən tətbiq əvvəlkindən başqa cür imzalanıb. Ona etibar edirsinizsə, \"Intentlərə bax\" altında tokeni yenidən yaradın.</string>
 </resources>

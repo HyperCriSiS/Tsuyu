@@ -553,6 +553,7 @@
     <string name="settings_block_requests">Blloko kërkesat e reja</string>
     <string name="settings_block_requests_summary">Aplikacionet pa qasje refuzohen pa u pyetur. Aplikacionet që kanë tashmë qasje e ruajnë atë.</string>
     <string name="log_request_blocked">%1$s: kërkesa u bllokua</string>
+    <string name="log_user_service_failed">%1$s: shërbimi i tij nuk u nis</string>
     <string name="notification_auth_signer_title">Aplikacioni i automatizimit ka ndryshuar</string>
     <string name="notification_auth_signer_message">Aplikacioni që dërgoi intentin është nënshkruar ndryshe nga më parë. Nëse i besoni, gjenerojeni përsëri tokenin te „Shiko intentet“.</string>
 </resources>

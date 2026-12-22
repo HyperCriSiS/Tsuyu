@@ -553,6 +553,7 @@
     <string name="settings_block_requests">Шинэ хүсэлтийг хориглох</string>
     <string name="settings_block_requests_summary">Хандалтгүй аппын хүсэлтээс асуулгүйгээр татгалзана. Аль хэдийн хандалттай аппууд хандалтаа хадгална.</string>
     <string name="log_request_blocked">%1$s: хүсэлтийг хориглосон</string>
+    <string name="log_user_service_failed">%1$s: үйлчилгээ нь эхэлсэнгүй</string>
     <string name="notification_auth_signer_title">Автоматжуулалтын апп өөрчлөгдсөн</string>
     <string name="notification_auth_signer_message">Intent илгээсэн апп өмнөхөөс өөрөөр гарын үсэг зурсан байна. Хэрэв та түүнд итгэж байвал \"Intent харах\" хэсэгт token-г дахин үүсгэнэ үү.</string>
 </resources>

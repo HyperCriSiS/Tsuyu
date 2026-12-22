@@ -554,6 +554,7 @@
     <string name="settings_block_requests">Bloquear solicitudes nuevas</string>
     <string name="settings_block_requests_summary">Las aplicaciones sin acceso se deniegan sin preguntar. Las que ya tienen acceso lo conservan.</string>
     <string name="log_request_blocked">%1$s: solicitud bloqueada</string>
+    <string name="log_user_service_failed">%1$s: su servicio no se inició</string>
     <string name="notification_auth_signer_title">La aplicación de automatización ha cambiado</string>
     <string name="notification_auth_signer_message">La aplicación que envió el intent está firmada de otra forma que antes. Si confías en ella, regenera el token en “Ver intents”.</string>
 </resources>
