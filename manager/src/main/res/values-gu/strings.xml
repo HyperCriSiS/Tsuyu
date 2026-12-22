@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[કમ્પ્યુટર સાથે જોડીને શરૂ કરો]]></string>
     <string name="home_adb_description"><![CDATA[root વિના Tsuyu કમ્પ્યુટરથી adb વડે શરૂ થાય છે. ઉપકરણ દર વખતે રીબૂટ થાય પછી ફરી આ કરવું પડે છે. વિગતો માટે <b><a href="%1$s">સહાય</a></b> જુઓ.]]></string>
     <string name="home_adb_button_view_help">સહાય વાંચો</string>
-    <string name="home_adb_button_view_command">આદેશ જુઓ</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* પહેલાં સહાય વાંચો, તેમાં વધુ વિગતો છે.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"ડેવલપર વિકલ્પો\" માં \"USB ડિબગિંગ\" ચાલુ કરો.<br>2. આ ડિવાઇસને USB કેબલ વડે કમ્પ્યુટર સાથે જોડો અને આ સ્ક્રીન પર કમ્પ્યુટરને મંજૂરી આપો.<br>3. કમ્પ્યુટરના ટર્મિનલમાં આ કમાન્ડ ચલાવો. તેના માટે <a href=\"%2$s\">adb</a> જરૂરી છે.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu ચાલુ થતાં જ આ વિન્ડો બંધ થઈ જશે.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">કૉપિ કરો</string>
     <string name="home_adb_dialog_view_command_button_send">મોકલો</string>
     <string name="home_wireless_adb_title"><![CDATA[વાયરલેસ ડિબગીંગ વડે શરૂ કરો]]></string>

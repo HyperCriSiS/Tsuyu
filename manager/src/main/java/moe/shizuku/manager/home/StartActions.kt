@@ -5,10 +5,16 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.text.method.LinkMovementMethod
+import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.lifecycleScope
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.dropWhile
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -16,6 +22,7 @@ import moe.shizuku.manager.adb.AdbPairingTutorialActivity
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.receiver.NotifCancelReceiver
 import moe.shizuku.manager.starter.Starter
+import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.starter.StarterActivity
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.findListeningAdbTcpPort
@@ -25,17 +32,17 @@ import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import rikka.core.content.asActivity
 import rikka.core.util.ClipboardUtils
-import rikka.html.text.HtmlCompat
 
 /** The ways to start the service, shared by the status card and the "Other ways" card. */
 object StartActions {
+
+    private const val ADB_DOWNLOAD = "https://developer.android.com/tools/releases/platform-tools"
 
     fun isWirelessSupported(): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.R ||
             EnvironmentUtils.isTelevision() ||
             EnvironmentUtils.getAdbTcpPort() > 0
 
-    /** Root unless the user started with adb before on a device that supports wireless debugging. */
     /**
      * Android 17 shows a prompt for every local network search without this permission, so a start
      * after a reboot would wait for the user. Not needed with root.
@@ -44,6 +51,7 @@ object StartActions {
         Build.VERSION.SDK_INT >= 37 && !isRootPreferred() && isWirelessSupported() &&
             context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
 
+    /** Root unless the user started with adb before on a device that supports wireless debugging. */
     fun isRootPreferred(): Boolean =
         EnvironmentUtils.isRooted() &&
             (ShizukuSettings.getLastLaunchMode() != ShizukuSettings.LaunchMethod.ADB || !isWirelessSupported())
@@ -138,18 +146,10 @@ object StartActions {
     }
 
     fun showAdbCommand(context: Context) {
-        AppAlertDialogBuilder(context)
-            .setTitle(R.string.home_adb_button_view_command)
-            .setMessage(
-                HtmlCompat.fromHtml(
-                    context.getString(R.string.home_adb_dialog_view_command_message, Starter.adbCommand)
-                )
-            )
-            .setPositiveButton(R.string.home_adb_dialog_view_command_copy_button) { _, _ ->
-                if (ClipboardUtils.put(context, Starter.adbCommand)) {
-                    Toast.makeText(context, context.getString(R.string.toast_copied_to_clipboard), Toast.LENGTH_SHORT).show()
-                }
-            }
+        val dialog = AppAlertDialogBuilder(context)
+            .setTitle(R.string.home_other_computer)
+            .setMessage(context.getString(R.string.start_computer_steps, Starter.adbCommand, ADB_DOWNLOAD).toHtml())
+            .setPositiveButton(R.string.home_adb_dialog_view_command_copy_button, null)
             .setNegativeButton(android.R.string.cancel, null)
             .setNeutralButton(R.string.home_adb_dialog_view_command_button_send) { _, _ ->
                 val send = Intent(Intent.ACTION_SEND).apply {
@@ -159,6 +159,19 @@ object StartActions {
                 context.startActivity(Intent.createChooser(send, context.getString(R.string.home_adb_dialog_view_command_button_send)))
             }
             .show()
+        dialog.findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
+        // Copying leaves the steps on the screen. They go away once the service runs.
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (ClipboardUtils.put(context, Starter.adbCommand)) {
+                Toast.makeText(context, context.getString(R.string.toast_copied_to_clipboard), Toast.LENGTH_SHORT).show()
+            }
+        }
+        val started = context.asActivity<FragmentActivity>().lifecycleScope.launch {
+            ShizukuStateMachine.asFlow().dropWhile { it == ShizukuStateMachine.State.RUNNING }
+                .first { it == ShizukuStateMachine.State.RUNNING }
+            dialog.dismiss()
+        }
+        dialog.setOnDismissListener { started.cancel() }
     }
 
     fun confirmStop(context: Context) {

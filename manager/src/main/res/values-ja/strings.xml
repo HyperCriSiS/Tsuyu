@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[パソコンに接続して起動]]></string>
     <string name="home_adb_description"><![CDATA[root なしの場合、Tsuyu はパソコンから adb で起動します。デバイスを再起動するたびに、この操作が必要です。詳しくは<b><a href="%1$s">ヘルプ</a></b>をご覧ください。]]></string>
     <string name="home_adb_button_view_help">ヘルプを読む</string>
-    <string name="home_adb_button_view_command">コマンドを表示</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* 詳細はヘルプに記載されていますので、先にお読みください。]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"開発者向けオプション\"で\"USBデバッグ\"をオンにします。<br>2. このデバイスをUSBケーブルでパソコンに接続し、この画面でパソコンを許可します。<br>3. パソコンのターミナルで次のコマンドを実行します。<a href=\"%2$s\">adb</a>が必要です。<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyuが起動すると、このウィンドウは閉じます。]]></string>
     <string name="home_adb_dialog_view_command_copy_button">コピー</string>
     <string name="home_adb_dialog_view_command_button_send">送信</string>
     <string name="home_wireless_adb_title"><![CDATA[ワイヤレス デバッグで起動]]></string>

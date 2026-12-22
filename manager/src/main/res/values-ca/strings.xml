@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Inicia des d\'un ordinador]]></string>
     <string name="home_adb_description"><![CDATA[Sense root, Tsuyu s\'inicia amb adb des d\'un ordinador. Això cal fer-ho de nou cada cop que es reinicia el dispositiu. Consulta l\'<b><a href="%1$s">ajuda</a></b> per a més detalls.]]></string>
     <string name="home_adb_button_view_help">Llegeix l\'ajuda</string>
-    <string name="home_adb_button_view_command">Mostra l\'ordre</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Llegeix primer l\'ajuda, hi ha més detalls.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Activeu la \"Depuració USB\" a \"Opcions per a desenvolupadors\".<br>2. Connecteu aquest dispositiu a l\'ordinador amb un cable USB i permeteu l\'ordinador en aquesta pantalla.<br>3. Executeu aquesta ordre en un terminal a l\'ordinador. Cal <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Aquesta finestra es tanca quan Tsuyu s\'estigui executant.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copia</string>
     <string name="home_adb_dialog_view_command_button_send">Envia</string>
     <string name="home_wireless_adb_title"><![CDATA[Inicia amb la depuració sense fil]]></string>

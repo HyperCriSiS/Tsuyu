@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Käynnistä tietokoneelta]]></string>
     <string name="home_adb_description"><![CDATA[Ilman rootia Tsuyu käynnistetään adb:llä tietokoneelta. Tämä on tehtävä uudelleen aina laitteen uudelleenkäynnistyksen jälkeen. Lisätietoja on <b><a href="%1$s">ohjeessa</a></b>.]]></string>
     <string name="home_adb_button_view_help">Lue ohje</string>
-    <string name="home_adb_button_view_command">Näytä komento</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Lue ensin ohje, siinä on lisätietoja.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Ota \"USB-virheenkorjaus\" käyttöön kohdassa \"Kehittäjäasetukset\".<br>2. Liitä tämä laite tietokoneeseen USB-kaapelilla ja salli tietokone tällä näytöllä.<br>3. Suorita tämä komento tietokoneen päätteessä. Se vaatii <a href=\"%2$s\">adb</a>-työkalun.<br><br><font face=\"monospace\">%1$s</font><br><br>Tämä ikkuna sulkeutuu, kun Tsuyu on käynnissä.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopioi</string>
     <string name="home_adb_dialog_view_command_button_send">Lähetä</string>
     <string name="home_wireless_adb_title"><![CDATA[Käynnistä langattomalla vianetsinnällä]]></string>

@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Έναρξη μέσω υπολογιστή]]></string>
     <string name="home_adb_description"><![CDATA[Χωρίς root, το Tsuyu ξεκινά με adb από έναν υπολογιστή. Αυτό χρειάζεται ξανά μετά από κάθε επανεκκίνηση της συσκευής. Δείτε τη <b><a href="%1$s">βοήθεια</a></b> για λεπτομέρειες.]]></string>
     <string name="home_adb_button_view_help">Ανάγνωση βοήθειας</string>
-    <string name="home_adb_button_view_command">Προβολή εντολής</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Διαβάστε πρώτα τη βοήθεια, περιέχει περισσότερες λεπτομέρειες.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Ενεργοποιήστε τον \"Εντοπισμό σφαλμάτων USB\" στις \"Επιλογές προγραμματιστή\".<br>2. Συνδέστε αυτή τη συσκευή στον υπολογιστή με καλώδιο USB και επιτρέψτε τον υπολογιστή σε αυτή την οθόνη.<br>3. Εκτελέστε αυτή την εντολή σε ένα τερματικό στον υπολογιστή. Χρειάζεται το <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Αυτό το παράθυρο κλείνει μόλις τρέξει το Tsuyu.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Αντιγραφή</string>
     <string name="home_adb_dialog_view_command_button_send">Αποστολή</string>
     <string name="home_wireless_adb_title"><![CDATA[Έναρξη μέσω ασύρματου εντοπισμού σφαλμάτων]]></string>

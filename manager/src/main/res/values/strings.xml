@@ -15,8 +15,7 @@
     <string name="home_adb_title"><![CDATA[Start by connecting to a computer]]></string>
     <string name="home_adb_description"><![CDATA[Without root, Tsuyu is started with adb from a computer. This is needed again after every reboot of the device. See the <b><a href=\"%1$s\">help</a></b> for details.]]></string>
     <string name="home_adb_button_view_help">Read help</string>
-    <string name="home_adb_button_view_command">View command</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Please read the help first, it covers further details.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Turn on \"USB debugging\" in \"Developer options\".<br>2. Connect this device to the computer with a USB cable and allow the computer on this screen.<br>3. Run this command in a terminal on the computer. It needs <a href=\"%2$s\">adb</a>.<br><br><font face="monospace">%1$s</font><br><br>This window closes once Tsuyu runs.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copy</string>
     <string name="home_adb_dialog_view_command_button_send">Send</string>
 

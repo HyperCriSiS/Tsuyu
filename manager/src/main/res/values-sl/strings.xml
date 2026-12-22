@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Zagon z računalnika]]></string>
     <string name="home_adb_description"><![CDATA[Brez root se Tsuyu zažene z adb iz računalnika. To je treba ponoviti po vsakem vnovičnem zagonu naprave. Podrobnosti so v <b><a href="%1$s">pomoči</a></b>.]]></string>
     <string name="home_adb_button_view_help">Preberi pomoč</string>
-    <string name="home_adb_button_view_command">Prikaži ukaz</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Najprej preberite pomoč, kjer so dodatne podrobnosti.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. V \"Možnosti za razvijalce\" vklopite \"Odpravljanje napak prek USB\".<br>2. To napravo s kablom USB povežite z računalnikom in na tem zaslonu dovolite računalnik.<br>3. Ta ukaz zaženite v terminalu na računalniku. Zanj potrebujete <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>To okno se zapre, ko se Tsuyu zažene.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiraj</string>
     <string name="home_adb_dialog_view_command_button_send">Pošlji</string>
     <string name="home_wireless_adb_title"><![CDATA[Zagon prek brezžičnega odpravljanja napak]]></string>

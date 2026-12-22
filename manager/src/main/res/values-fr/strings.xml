@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Démarrer depuis un ordinateur]]></string>
     <string name="home_adb_description"><![CDATA[Sans root, Tsuyu se lance avec adb depuis un ordinateur. Il faut le refaire après chaque redémarrage de l\'appareil. Consultez l\'<b><a href="%1$s">aide</a></b> pour plus de détails.]]></string>
     <string name="home_adb_button_view_help">Lire l\'aide</string>
-    <string name="home_adb_button_view_command">Afficher la commande</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Lisez d\'abord l\'aide, elle contient plus de détails.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Activez \"Débogage USB\" dans \"Options pour les développeurs\".<br>2. Reliez cet appareil à l\'ordinateur avec un câble USB et autorisez l\'ordinateur sur cet écran.<br>3. Exécutez cette commande dans un terminal sur l\'ordinateur. Elle nécessite <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Cette fenêtre se ferme dès que Tsuyu fonctionne.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copier</string>
     <string name="home_adb_dialog_view_command_button_send">Envoyer</string>
     <string name="home_wireless_adb_title"><![CDATA[Démarrer avec le débogage sans fil]]></string>

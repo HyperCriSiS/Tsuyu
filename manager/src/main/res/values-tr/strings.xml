@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Bilgisayarla başlat]]></string>
     <string name="home_adb_description"><![CDATA[Root olmadan Tsuyu, bir bilgisayardan adb ile başlatılır. Bu işlem cihaz her yeniden başladığında tekrar gerekir. Ayrıntılar için <b><a href=\"%1$s\">yardıma</a></b> bakın.]]></string>
     <string name="home_adb_button_view_help">Yardımı oku</string>
-    <string name="home_adb_button_view_command">Komutu göster</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Lütfen önce yardımı okuyun, ayrıntılar orada.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"Geliştirici seçenekleri\"nde \"USB hata ayıklama\"yı açın.<br>2. Bu cihazı USB kablosuyla bilgisayara bağlayın ve bu ekranda bilgisayara izin verin.<br>3. Bu komutu bilgisayardaki bir terminalde çalıştırın. <a href=\"%2$s\">adb</a> gerektirir.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu çalışmaya başlayınca bu pencere kapanır.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopyala</string>
     <string name="home_adb_dialog_view_command_button_send">Gönder</string>
     <string name="home_wireless_adb_title"><![CDATA[Kablosuz hata ayıklama ile başlat]]></string>

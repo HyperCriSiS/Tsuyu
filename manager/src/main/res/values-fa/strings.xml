@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[شروع از طریق رایانه]]></string>
     <string name="home_adb_description"><![CDATA[بدون root، Tsuyu با adb از یک رایانه شروع می‌شود. این کار پس از هر راه‌اندازی مجدد دستگاه دوباره لازم است. برای جزئیات، <b><a href="%1$s">راهنما</a></b> را ببینید.]]></string>
     <string name="home_adb_button_view_help">خواندن راهنما</string>
-    <string name="home_adb_button_view_command">نمایش فرمان</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* لطفاً ابتدا راهنما را بخوانید، جزئیات بیشتری دارد.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"اشکال‌زدایی USB\" را در \"گزینه‌های توسعه‌دهنده\" روشن کنید.<br>2. این دستگاه را با کابل USB به رایانه وصل کنید و در همین صفحه به رایانه اجازه دهید.<br>3. این فرمان را در پایانهٔ رایانه اجرا کنید. برای آن <a href=\"%2$s\">adb</a> لازم است.<br><br><font face=\"monospace\">%1$s</font><br><br>وقتی Tsuyu اجرا شود، این پنجره بسته می‌شود.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">کپی</string>
     <string name="home_adb_dialog_view_command_button_send">ارسال</string>
     <string name="home_wireless_adb_title"><![CDATA[شروع با اشکال‌زدایی بی‌سیم]]></string>

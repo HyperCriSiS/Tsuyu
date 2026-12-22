@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Tikirisaj rik\'in jun kematz\'ib\']]></string>
     <string name="home_adb_description"><![CDATA[Majun root, Tsuyu nikirisäx rik\'in adb pa jun kematz\'ib\'. Re\' nrajo\' chi nib\'än chik chi kijujun mul ruk\'ayisäx ri samajib\'äl. Chaqilaj ri <b><a href="%1$s">tob\'anïk</a></b> richin ye\'okisäx chik rutzijol.]]></string>
     <string name="home_adb_button_view_help">Tawilaj ri tob\'anïk</string>
-    <string name="home_adb_button_view_command">Tanaj ri taqoj</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Nab\'ey tawilaj ri tob\'anïk, k\'o chik rutzijol chi ri\'.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Tatzija\' ri \"USB tzukuxïk\" pa \"Developer options\".<br>2. Taximon re okisaxel re\' rik\'in ri kematz\'ib\' rik\'in jun USB q\'aläm chuqa\' tiya\' q\'ij chi re ri kematz\'ib\' pa re ruwäch re\'.<br>3. Tab\'ana\' re taqoj re\' pa jun terminal pa ri kematz\'ib\'. Nrajo\' <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Re ventana re\' nitz\'apïx toq Tsuyu nisamäj.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Tikopiaj</string>
     <string name="home_adb_dialog_view_command_button_send">Titaq</string>
     <string name="home_wireless_adb_title"><![CDATA[Tikirisaj rik\'in depuración inalámbrica]]></string>
