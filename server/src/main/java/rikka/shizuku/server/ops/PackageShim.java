@@ -200,8 +200,16 @@ public final class PackageShim {
         return (Integer) INSTALL_EXISTING.call(installExistingArgs(INSTALL_EXISTING.variant(), packageName, userId)) == INSTALL_SUCCEEDED;
     }
 
-    /** @return the packages the system refused */
+    /**
+     * The system keeps a suspension for each name that made it, and only the same name lifts it. With root,
+     * those that were made with the rights of adb are lifted as well.
+     *
+     * @return the packages the system refused
+     */
     public static String[] setSuspended(String[] packageNames, boolean suspended, int userId) throws Exception {
+        if (!suspended && Os.getuid() == 0) {
+            SET_SUSPENDED.call(suspendArgs(SET_SUSPENDED.variant(), packageNames, false, SHELL, userId));
+        }
         String[] refused = (String[]) SET_SUSPENDED.call(suspendArgs(SET_SUSPENDED.variant(), packageNames, suspended, caller(), userId));
         return refused == null ? new String[0] : refused;
     }
