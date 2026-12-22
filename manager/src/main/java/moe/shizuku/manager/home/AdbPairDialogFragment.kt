@@ -36,6 +36,7 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.SettingsPage
 import java.net.ConnectException
+import java.net.SocketTimeoutException
 
 @RequiresApi(VERSION_CODES.R)
 class AdbPairDialogFragment : DialogFragment() {
@@ -140,6 +141,8 @@ class AdbPairDialogFragment : DialogFragment() {
 
         binding.text1.isVisible = inMultiScreenOrDisplay
         binding.text2.isVisible = !inMultiScreenOrDisplay
+        // The last step is about the notification. Here the field for the code appears in this dialog.
+        binding.text1.text = getString(R.string.dialog_adb_pairing_message).substringBeforeLast('\n')
 
         if (inMultiScreenOrDisplay) {
             dialog?.setTitle(R.string.dialog_adb_pairing_discovery)
@@ -152,8 +155,9 @@ class AdbPairDialogFragment : DialogFragment() {
                 dismissAllowingStateLoss()
             } else {
                 when (it) {
-                    is ConnectException -> {
-                        binding.port.error = context.getString(R.string.cannot_connect_port)
+                    is ConnectException, is SocketTimeoutException -> {
+                        // The port field is hidden while its value is fine.
+                        binding.pairingCode.error = context.getString(R.string.cannot_connect_port)
                     }
                     is AdbInvalidPairingCodeException -> {
                         binding.pairingCode.error = context.getString(R.string.paring_code_is_wrong)
