@@ -95,7 +95,8 @@ is the Android user, `0` for the main user.
 
 Which operations work depends on how Tsuyu was started. On Android 16 with adb, `setAppHidden`,
 `setComponentEnabled` and `clearAppCache` are not allowed to the shell and answer `RESULT_UNSUPPORTED`;
-with root all of them work. `CAPABILITY_OPS` always tells the truth for the running server.
+with root all of them work. `CAPABILITY_OPS` lists what the running server
+can do. A manufacturer may still refuse a call, which then answers `RESULT_FAILED`.
 
 ### Enable or disable an app
 
@@ -285,8 +286,7 @@ The extension is optional. On a server without it:
 - `addEventListener` returns null.
 
 Nothing throws for a missing extension, so you can call the helpers on any server and fall back to
-your own code, for example a shell command through `Shizuku.newProcess` or a binder call through
-`ShizukuBinderWrapper`.
+your own code, for example a user service or a binder call through `ShizukuBinderWrapper`.
 
 ## Compatibility
 
