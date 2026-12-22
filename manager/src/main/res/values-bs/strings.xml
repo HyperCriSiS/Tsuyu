@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Pokretanje s računara]]></string>
     <string name="home_adb_description"><![CDATA[Bez roota Tsuyu se pokreće pomoću adb-a s računara. To je potrebno nakon svakog ponovnog pokretanja uređaja. Više u <b><a href="%1$s">pomoći</a></b>.]]></string>
     <string name="home_adb_button_view_help">Pročitaj pomoć</string>
-    <string name="home_adb_button_view_command">Prikaži naredbu</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Prvo pročitajte pomoć, tamo su dodatne napomene.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Uključite \"USB otklanjanje grešaka\" u \"Opcije za programere\".<br>2. Povežite ovaj uređaj s računarom pomoću USB kabla i dozvolite računar na ovom ekranu.<br>3. Pokrenite ovu naredbu u terminalu na računaru. Potreban je <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Ovaj prozor se zatvara kada se Tsuyu pokrene.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiraj</string>
     <string name="home_adb_dialog_view_command_button_send">Pošalji</string>
     <string name="home_wireless_adb_title"><![CDATA[Pokretanje putem bežičnog otklanjanja grešaka]]></string>

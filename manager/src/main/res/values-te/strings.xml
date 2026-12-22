@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[కంప్యూటర్ నుండి ప్రారంభించండి]]></string>
     <string name="home_adb_description"><![CDATA[Root లేకుండా, Tsuyuని కంప్యూటర్ నుండి adbతో ప్రారంభిస్తారు. పరికరం రీబూట్ అయిన ప్రతిసారీ ఇది మళ్లీ అవసరం. వివరాల కోసం <b><a href="%1$s">సహాయం</a></b> చూడండి.]]></string>
     <string name="home_adb_button_view_help">సహాయం చదవండి</string>
-    <string name="home_adb_button_view_command">కమాండ్ చూడండి</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* ముందుగా సహాయం చదవండి, మరిన్ని వివరాలు అందులో ఉన్నాయి.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"డెవలపర్ ఎంపికలు\"లో \"USB డీబగ్గింగ్\"ను ఆన్ చేయండి.<br>2. ఈ పరికరాన్ని USB కేబుల్‌తో కంప్యూటర్‌కు కనెక్ట్ చేసి, ఈ స్క్రీన్‌పై కంప్యూటర్‌ను అనుమతించండి.<br>3. కంప్యూటర్‌లోని టెర్మినల్‌లో ఈ కమాండ్‌ను అమలు చేయండి. దీనికి <a href=\"%2$s\">adb</a> అవసరం.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu నడవడం మొదలైన వెంటనే ఈ విండో మూసుకుపోతుంది.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">కాపీ చేయి</string>
     <string name="home_adb_dialog_view_command_button_send">పంపు</string>
     <string name="home_wireless_adb_title"><![CDATA[వైర్‌లెస్ డీబగ్గింగ్‌తో ప్రారంభించండి]]></string>

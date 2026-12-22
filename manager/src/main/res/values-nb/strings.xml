@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Start fra en datamaskin]]></string>
     <string name="home_adb_description"><![CDATA[Uten root startes Tsuyu med adb fra en datamaskin. Dette må gjøres på nytt etter hver omstart av enheten. Se <b><a href="%1$s">hjelpen</a></b> for mer informasjon.]]></string>
     <string name="home_adb_button_view_help">Les hjelpen</string>
-    <string name="home_adb_button_view_command">Vis kommando</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Les hjelpen først, der står det mer.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Slå på \"USB-feilsøking\" i \"Utvikleralternativer\".<br>2. Koble denne enheten til datamaskinen med en USB-kabel, og tillat datamaskinen på denne skjermen.<br>3. Kjør denne kommandoen i en terminal på datamaskinen. Den krever <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Dette vinduet lukkes når Tsuyu kjører.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiér</string>
     <string name="home_adb_dialog_view_command_button_send">Send</string>
     <string name="home_wireless_adb_title"><![CDATA[Start via trådløs feilsøking]]></string>

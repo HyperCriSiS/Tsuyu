@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Z kompjutera startować]]></string>
     <string name="home_adb_description"><![CDATA[Bjez roota so Tsuyu přez adb z kompjutera startuje. To je po kóždym znowastartowanju grata zaso trěbne. Hlejće <b><a href="%1$s">pomoc</a></b> za podrobnosće.]]></string>
     <string name="home_adb_button_view_help">Pomoc čitać</string>
-    <string name="home_adb_button_view_command">Přikaz pokazać</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Čitajće prjedy pomoc, tam su dalše informacije.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Zapiń \"USB-wotstronjenje zmylkow\" w \"Wuwiwarske opcije\".<br>2. Zwjaž tutón grat z USB-kablom z kompjuterom a dowol kompjuter na tutej wobrazowce.<br>3. Wuwjedź tutu přikaznju w terminalu na kompjuteru. Trjeba <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Tute wokno so začini, hdyž Tsuyu běži.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopěrować</string>
     <string name="home_adb_dialog_view_command_button_send">Pósłać</string>
     <string name="home_wireless_adb_title"><![CDATA[Z bjezdrótnym debugowanjom startować]]></string>

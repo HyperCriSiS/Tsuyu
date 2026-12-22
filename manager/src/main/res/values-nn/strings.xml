@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Start frå ein datamaskin]]></string>
     <string name="home_adb_description"><![CDATA[Utan root blir Tsuyu starta med adb frå ein datamaskin. Dette må gjerast på nytt etter kvar omstart av eininga. Sjå <b><a href="%1$s">hjelpa</a></b> for meir informasjon.]]></string>
     <string name="home_adb_button_view_help">Les hjelpa</string>
-    <string name="home_adb_button_view_command">Vis kommando</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Les hjelpa først, der står det meir.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Slå på \"USB-feilsøking\" i \"Utviklaralternativ\".<br>2. Kople denne eininga til datamaskina med ein USB-kabel, og tillat datamaskina på denne skjermen.<br>3. Køyr denne kommandoen i ein terminal på datamaskina. Han krev <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Dette vindauget blir lukka når Tsuyu køyrer.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopier</string>
     <string name="home_adb_dialog_view_command_button_send">Send</string>
     <string name="home_wireless_adb_title"><![CDATA[Start via trådlaus feilsøking]]></string>

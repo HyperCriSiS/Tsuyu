@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Компьютерээр эхлүүлэх]]></string>
     <string name="home_adb_description"><![CDATA[Root-гүй үед Tsuyu-г компьютероос adb-ээр эхлүүлнэ. Төхөөрөмжийг дахин асаах бүрд үүнийг давтах шаардлагатай. Дэлгэрэнгүйг <b><a href="%1$s">тусламж</a></b> хэсгээс үзнэ үү.]]></string>
     <string name="home_adb_button_view_help">Тусламж унших</string>
-    <string name="home_adb_button_view_command">Тушаал харах</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Эхлээд тусламжийг уншина уу, тэнд нэмэлт мэдээлэл бий.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"Хөгжүүлэгчийн сонголтууд\" дотор \"USB дебаг\"-ийг асаана уу.<br>2. Энэ төхөөрөмжийг USB кабелиар компьютерт холбож, энэ дэлгэц дээр компьютерийг зөвшөөрнө үү.<br>3. Компьютерийн терминалд энэ командыг ажиллуулна уу. Үүнд <a href=\"%2$s\">adb</a> хэрэгтэй.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu ажиллаж эхэлмэгц энэ цонх хаагдана.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Хуулах</string>
     <string name="home_adb_dialog_view_command_button_send">Илгээх</string>
     <string name="home_wireless_adb_title"><![CDATA[Утасгүй дебагаар эхлүүлэх]]></string>

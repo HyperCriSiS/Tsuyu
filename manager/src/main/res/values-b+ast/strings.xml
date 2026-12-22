@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Aniciar conectándose a un ordenador]]></string>
     <string name="home_adb_description"><![CDATA[Ensin root, Tsuyu anícia con adb dende un ordenador. Esto vuelve ser necesario tres cada reaniciu del preséu. Consulta l\'<b><a href="%1$s">ayuda</a></b> pa más detalles.]]></string>
     <string name="home_adb_button_view_help">Lleer l\'ayuda</string>
-    <string name="home_adb_button_view_command">Ver el comandu</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Llee primero l\'ayuda, ellí hai más detalles.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Activa la \"Depuración USB\" nes \"Opciones de desendolcador\".<br>2. Conecta esti preséu al ordenador con un cable USB y permite l\'ordenador nesta pantalla.<br>3. Executa esti comandu nuna terminal nel ordenador. Fai falta <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Esta ventana zarra namás que Tsuyu tea executándose.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copiar</string>
     <string name="home_adb_dialog_view_command_button_send">Unviar</string>
     <string name="home_wireless_adb_title"><![CDATA[Aniciar per aciu de la depuración inalámbrica]]></string>

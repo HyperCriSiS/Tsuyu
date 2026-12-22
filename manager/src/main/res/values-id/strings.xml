@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Mulai dengan menyambungkan ke komputer]]></string>
     <string name="home_adb_description"><![CDATA[Tanpa root, Tsuyu dimulai dengan adb dari komputer. Langkah ini perlu diulang setiap kali perangkat dihidupkan ulang. Lihat <b><a href="%1$s">bantuan</a></b> untuk detailnya.]]></string>
     <string name="home_adb_button_view_help">Baca bantuan</string>
-    <string name="home_adb_button_view_command">Lihat perintah</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Baca bantuan terlebih dahulu, di sana ada keterangan lebih lanjut.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Aktifkan \"Debugging USB\" di \"Opsi pengembang\".<br>2. Sambungkan perangkat ini ke komputer dengan kabel USB dan izinkan komputer tersebut di layar ini.<br>3. Jalankan perintah ini di terminal pada komputer. Diperlukan <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Jendela ini tertutup setelah Tsuyu berjalan.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Salin</string>
     <string name="home_adb_dialog_view_command_button_send">Kirim</string>
     <string name="home_wireless_adb_title"><![CDATA[Mulai lewat Proses debug nirkabel]]></string>

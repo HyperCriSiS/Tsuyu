@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Avvia collegandoti a un computer]]></string>
     <string name="home_adb_description"><![CDATA[Senza root, Tsuyu si avvia con adb da un computer. Questo passaggio serve di nuovo dopo ogni riavvio del dispositivo. Per i dettagli consulta la <b><a href="%1$s">guida</a></b>.]]></string>
     <string name="home_adb_button_view_help">Leggi la guida</string>
-    <string name="home_adb_button_view_command">Mostra comando</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Leggi prima la guida, contiene altre informazioni.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Attiva \"Debug USB\" in \"Opzioni sviluppatore\".<br>2. Collega questo dispositivo al computer con un cavo USB e autorizza il computer su questo schermo.<br>3. Esegui questo comando in un terminale sul computer. Serve <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Questa finestra si chiude quando Tsuyu è in esecuzione.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copia</string>
     <string name="home_adb_dialog_view_command_button_send">Invia</string>
     <string name="home_wireless_adb_title"><![CDATA[Avvia con il debug wireless]]></string>

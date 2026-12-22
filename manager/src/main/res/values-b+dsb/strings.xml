@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Z licadła zachopiś]]></string>
     <string name="home_adb_description"><![CDATA[Bźez roota se Tsuyu z adb z licadła zachopjo. To jo pó kuždem znowazachopjeńku rěda trěbne. Dalšne informacije we <b><a href="%1$s">pomocy</a></b>.]]></string>
     <string name="home_adb_button_view_help">Pomoc cytaś</string>
-    <string name="home_adb_button_view_command">Pśikaz pokazaś</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Pšosym cytajśo nejprědk pomoc, tam stoje dalšne informacije.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Zašalt \"USB-wótwóźowanje zmólkow\" w \"Wuwijaŕske opcije\".<br>2. Zwěž toś ten rěd z USB-kablom z licadłom a dowól licadło na toś tej wobrazowce.<br>3. Wuwjeź toś tu pśikaznju w terminalu na licadle. Trjeba <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Toś to wokno se zacynijo, gaž Tsuyu běžy.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopěrowaś</string>
     <string name="home_adb_dialog_view_command_button_send">Pósłaś</string>
     <string name="home_wireless_adb_title"><![CDATA[Pśez bźezdrotowe debugowanje zachopiś]]></string>

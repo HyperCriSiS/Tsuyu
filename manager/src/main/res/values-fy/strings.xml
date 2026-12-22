@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Starte fan in kompjûter ôf]]></string>
     <string name="home_adb_description"><![CDATA[Sûnder root wurdt Tsuyu mei adb fan in kompjûter ôf start. Dat is nei elke werstart fan it apparaat wer nedich. Sjoch de <b><a href="%1$s">help</a></b> foar details.]]></string>
     <string name="home_adb_button_view_help">Help lêze</string>
-    <string name="home_adb_button_view_command">Kommando toane</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Lês earst de help, dêr stean mear details yn.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Set \"USB-debugging\" oan yn \"Untwikkelersopsjes\".<br>2. Ferbyn dit apparaat mei in USB-kabel mei de kompjûter en lit de kompjûter op dit skerm ta.<br>3. Fier dit kommando út yn in terminal op de kompjûter. Dêr is <a href=\"%2$s\">adb</a> foar nedich.<br><br><font face=\"monospace\">%1$s</font><br><br>Dit finster slút sadree\'t Tsuyu draait.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiearje</string>
     <string name="home_adb_dialog_view_command_button_send">Ferstjoere</string>
     <string name="home_wireless_adb_title"><![CDATA[Starte mei draadloze debugging]]></string>

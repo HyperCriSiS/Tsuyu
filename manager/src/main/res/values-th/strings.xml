@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[เริ่มจากคอมพิวเตอร์]]></string>
     <string name="home_adb_description"><![CDATA[หากไม่มี root จะเริ่ม Tsuyu ด้วย adb จากคอมพิวเตอร์ ต้องทำอีกครั้งทุกครั้งที่รีบูตอุปกรณ์ ดูรายละเอียดได้ใน<b><a href="%1$s">ความช่วยเหลือ</a></b>]]></string>
     <string name="home_adb_button_view_help">อ่านความช่วยเหลือ</string>
-    <string name="home_adb_button_view_command">ดูคำสั่ง</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* โปรดอ่านความช่วยเหลือก่อน มีรายละเอียดเพิ่มเติมอยู่ที่นั่น]]></string>
+    <string name="start_computer_steps"><![CDATA[1. เปิด \"การแก้ไขข้อบกพร่อง USB\" ใน \"ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์\"<br>2. เชื่อมต่ออุปกรณ์นี้กับคอมพิวเตอร์ด้วยสาย USB แล้วอนุญาตคอมพิวเตอร์บนหน้าจอนี้<br>3. เรียกใช้คำสั่งนี้ในเทอร์มินัลบนคอมพิวเตอร์ ต้องมี <a href=\"%2$s\">adb</a><br><br><font face=\"monospace\">%1$s</font><br><br>หน้าต่างนี้จะปิดเมื่อ Tsuyu ทำงานแล้ว]]></string>
     <string name="home_adb_dialog_view_command_copy_button">คัดลอก</string>
     <string name="home_adb_dialog_view_command_button_send">ส่ง</string>
     <string name="home_wireless_adb_title"><![CDATA[เริ่มผ่านการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย]]></string>
