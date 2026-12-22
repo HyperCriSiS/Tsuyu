@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Indítás állapota</string>
     <string name="notification_service_starting">A Tsuyu indul…</string>
     <string name="notification_service_start_failed">A Tsuyu nem tudott elindulni.</string>
+    <string name="start_failed_no_binder">A szolgáltatás elindult, de egy percen belül nem válaszolt. Próbálja újra. Ha ez minden alkalommal megtörténik, a Diagnosztika megmutatja, mire van szüksége az eszközének.</string>
+    <string name="start_failed_no_binder_oppo">A szolgáltatás elindult, de nem válaszolt. A ColorOS, az OxygenOS és a realme UI blokkolja, amíg a fejlesztői beállítások között be nem kapcsolja az „Engedélyfigyelés letiltása” lehetőséget. Kapcsolja be, majd indítsa el újra.</string>
+    <string name="start_failed_other">A Diagnosztika megmutatja, mi hiányzik. A technikai részletek a naplóban vannak.</string>
     <string name="notification_service_start_no_root">A root hozzáférés nem lett megadva.</string>
     <string name="notification_working">Folyamatban…</string>
     <string name="notification_channel_adb_pairing">Vezeték nélküli hibakeresés párosítása</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">A Tsuyu indul…</string>
     <string name="wadb_notification_wifi_required">Várakozás a Wi-Fi-re</string>
     <string name="wadb_notification_retry">Várakozás a következő próbálkozásra</string>
-    <string name="wadb_error_title">Az indítás rendszerindításkor sikertelen</string>
-    <string name="wadb_error_notify_dev">Koppintson a fejlesztőnek való jelentéshez.</string>
     <string name="wadb_permission_error_notification_title">Hiányzó engedély</string>
     <string name="wadb_permission_error_notification_content">Az indításhoz rendszerindításkor a WRITE_SECURE_SETTINGS engedély szükséges. Koppintson, hogy megtudja, hogyan adható meg.</string>
     <string name="wadb_notification_channel">Automatikus indítás ADB-n keresztül</string>

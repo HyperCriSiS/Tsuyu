@@ -21,10 +21,12 @@ import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.home.HomeActivity
+import moe.shizuku.manager.settings.DiagnosticsActivity
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import rikka.core.ktx.unsafeLazy
 import java.net.ConnectException
+import java.net.SocketTimeoutException
 
 @TargetApi(Build.VERSION_CODES.R)
 class AdbPairingService : Service() {
@@ -41,6 +43,7 @@ class AdbPairingService : Service() {
         private const val retryRequestId = 3
         private const val launchRequestId = 4
         private const val startRequestId = 5
+        private const val diagnosticsRequestId = 6
         private const val startAction = "start"
         private const val stopAction = "stop"
         private const val replyAction = "reply"
@@ -197,7 +200,7 @@ class AdbPairingService : Service() {
         stopForeground(STOP_FOREGROUND_DETACH)
 
         val title: String
-        val text: String?
+        val text: String
 
         var autoStarted = false
         if (success) {
@@ -217,7 +220,7 @@ class AdbPairingService : Service() {
             ActivityLog.add(ActivityLog.Event.PAIRING_FAILED, exception?.message ?: exception?.javaClass?.simpleName ?: "")
 
             text = when (exception) {
-                is ConnectException -> {
+                is ConnectException, is SocketTimeoutException -> {
                     getString(R.string.cannot_connect_port)
                 }
                 is AdbInvalidPairingCodeException -> {
@@ -227,7 +230,8 @@ class AdbPairingService : Service() {
                     getString(R.string.adb_error_key_store)
                 }
                 else -> {
-                    exception?.let { Log.getStackTraceString(it) }
+                    // The technical text is in the log of the app.
+                    getString(R.string.start_failed_other)
                 }
             }
 
@@ -245,8 +249,10 @@ class AdbPairingService : Service() {
                 .setSmallIcon(R.drawable.ic_system_icon)
                 .setContentTitle(title)
                 .setContentText(text)
+                .setStyle(Notification.BigTextStyle().bigText(text))
                 .apply {
                     if (!success) {
+                        setContentIntent(diagnosticsPendingIntent)
                         addAction(retryNotificationAction)
                     } else {
                         setContentIntent(launchPendingIntent)
@@ -272,6 +278,13 @@ class AdbPairingService : Service() {
     private val launchPendingIntent by unsafeLazy {
         PendingIntent.getActivity(
             this, launchRequestId, launchIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private val diagnosticsPendingIntent by unsafeLazy {
+        PendingIntent.getActivity(
+            this, diagnosticsRequestId, Intent(this, DiagnosticsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_IMMUTABLE
         )
     }
 

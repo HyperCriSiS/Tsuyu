@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Status startowanja</string>
     <string name="notification_service_starting">Tsuyu se zachopijo…</string>
     <string name="notification_service_start_failed">Tsuyu njejo se zachopiś mógł.</string>
+    <string name="start_failed_no_binder">Słužba jo se startowała, ale njejo w běgu jadneje minuty wótegroniła. Wopytajśo hyšći raz. Jolic se to kuždy raz stanjo, pokazujo Diagnostika, co waš rěd trjeba.</string>
+    <string name="start_failed_no_binder_oppo">Słužba jo se startowała, ale njejo wótegroniła. ColorOS, OxygenOS a realme UI ju blokěruju, daniž „Kontrolu dowólnosćow znjemóžniś“ we wuwijaŕskich opcijach njejo zašaltowane. Zašaltujśo to a startujśo pótom znowa.</string>
+    <string name="start_failed_other">Diagnostika pokazujo, co felujo. Techniske drobnostki su w protokolu.</string>
     <string name="notification_service_start_no_root">Root-pśistup njejo se dał.</string>
     <string name="notification_working">Źěłajo se…</string>
     <string name="notification_channel_adb_pairing">Parowanje bźezdrotowego debugowanja</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu se zachopijo…</string>
     <string name="wadb_notification_wifi_required">Cakanje na Wi-Fi</string>
     <string name="wadb_notification_retry">Cakanje na pśiducy wopyt</string>
-    <string name="wadb_error_title">Startowanje pśi startowanju systema njejo se raźiło</string>
-    <string name="wadb_error_notify_dev">Tyknjśo, aby to wuwijarjeju k wěsći dał.</string>
     <string name="wadb_permission_error_notification_title">Dowólnosć felujo</string>
     <string name="wadb_permission_error_notification_content">Startowanje pśi startowanju systema trjeba dowólnosć WRITE_SECURE_SETTINGS. Tyknjśo, aby wiźeł, kak se dajo.</string>
     <string name="wadb_notification_channel">Awtomatiske startowanje pśez ADB</string>

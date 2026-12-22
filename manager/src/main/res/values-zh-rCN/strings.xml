@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">启动状态</string>
     <string name="notification_service_starting">Tsuyu 正在启动…</string>
     <string name="notification_service_start_failed">Tsuyu 无法启动。</string>
+    <string name="start_failed_no_binder">服务已启动，但一分钟内没有响应。请重试。如果每次都这样，\"诊断\"会显示您的设备需要什么。</string>
+    <string name="start_failed_no_binder_oppo">服务已启动，但没有响应。在\"开发者选项\"中开启\"禁止权限监控\"之前，ColorOS、OxygenOS 和 realme UI 会阻止该服务。请开启后重新启动。</string>
+    <string name="start_failed_other">\"诊断\"会显示缺少什么。技术细节在日志中。</string>
     <string name="notification_service_start_no_root">未获得 root 权限。</string>
     <string name="notification_working">正在处理…</string>
     <string name="notification_channel_adb_pairing">无线调试配对</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">正在启动 Tsuyu…</string>
     <string name="wadb_notification_wifi_required">正在等待 WLAN</string>
     <string name="wadb_notification_retry">正在等待下一次尝试</string>
-    <string name="wadb_error_title">开机启动失败</string>
-    <string name="wadb_error_notify_dev">点按以向开发者反馈。</string>
     <string name="wadb_permission_error_notification_title">缺少权限</string>
     <string name="wadb_permission_error_notification_content">开机启动需要 WRITE_SECURE_SETTINGS 权限。点按查看授权方法。</string>
     <string name="wadb_notification_channel">通过 ADB 自动启动</string>

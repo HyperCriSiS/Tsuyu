@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">État du démarrage</string>
     <string name="notification_service_starting">Démarrage de Tsuyu…</string>
     <string name="notification_service_start_failed">Tsuyu n\'a pas pu démarrer.</string>
+    <string name="start_failed_no_binder">Le service a été lancé mais n\'a pas répondu en une minute. Réessayez. Si cela se produit à chaque fois, Diagnostic indique ce dont votre appareil a besoin.</string>
+    <string name="start_failed_no_binder_oppo">Le service a été lancé mais n\'a pas répondu. ColorOS, OxygenOS et realme UI le bloquent tant que « Désactiver la surveillance des autorisations » n\'est pas activé dans les Options pour les développeurs. Activez cette option, puis relancez.</string>
+    <string name="start_failed_other">Diagnostic indique ce qui manque. Les détails techniques se trouvent dans le journal.</string>
     <string name="notification_service_start_no_root">L\'accès root n\'a pas été accordé.</string>
     <string name="notification_working">En cours…</string>
     <string name="notification_channel_adb_pairing">Association du débogage sans fil</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Démarrage de Tsuyu…</string>
     <string name="wadb_notification_wifi_required">En attente du Wi-Fi</string>
     <string name="wadb_notification_retry">En attente de la prochaine tentative</string>
-    <string name="wadb_error_title">Échec du démarrage au lancement de l\'appareil</string>
-    <string name="wadb_error_notify_dev">Appuyez pour le signaler au développeur.</string>
     <string name="wadb_permission_error_notification_title">Autorisation manquante</string>
     <string name="wadb_permission_error_notification_content">Le démarrage au lancement de l\'appareil nécessite l\'autorisation WRITE_SECURE_SETTINGS. Appuyez pour voir comment l\'accorder.</string>
     <string name="wadb_notification_channel">Démarrage automatique via ADB</string>

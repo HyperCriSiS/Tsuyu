@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Starea pornirii</string>
     <string name="notification_service_starting">Tsuyu pornește…</string>
     <string name="notification_service_start_failed">Tsuyu nu a putut porni.</string>
+    <string name="start_failed_no_binder">Serviciul a fost pornit, dar nu a răspuns într-un minut. Încearcă din nou. Dacă se întâmplă de fiecare dată, \"Diagnosticare\" arată de ce are nevoie dispozitivul tău.</string>
+    <string name="start_failed_no_binder_oppo">Serviciul a fost pornit, dar nu a răspuns. ColorOS, OxygenOS și realme UI îl blochează până când \"Dezactivează monitorizarea permisiunilor\" este activată în \"Opțiuni dezvoltator\". Activeaz-o, apoi pornește din nou.</string>
+    <string name="start_failed_other">\"Diagnosticare\" arată ce lipsește. Detaliile tehnice sunt în jurnal.</string>
     <string name="notification_service_start_no_root">Accesul root nu a fost acordat.</string>
     <string name="notification_working">Se lucrează…</string>
     <string name="notification_channel_adb_pairing">Asocierea depanării wireless</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu pornește…</string>
     <string name="wadb_notification_wifi_required">Se așteaptă Wi-Fi</string>
     <string name="wadb_notification_retry">Se așteaptă următoarea încercare</string>
-    <string name="wadb_error_title">Pornirea la boot a eșuat</string>
-    <string name="wadb_error_notify_dev">Atinge pentru a raporta dezvoltatorului.</string>
     <string name="wadb_permission_error_notification_title">Lipsește o permisiune</string>
     <string name="wadb_permission_error_notification_content">Pornirea la boot necesită permisiunea WRITE_SECURE_SETTINGS. Atinge pentru a vedea cum se acordă.</string>
     <string name="wadb_notification_channel">Pornire automată prin ADB</string>

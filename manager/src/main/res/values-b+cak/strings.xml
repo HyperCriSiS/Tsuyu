@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Rub\'anik ri kirisaj</string>
     <string name="notification_service_starting">Tsuyu nikirisäx…</string>
     <string name="notification_service_start_failed">Man xtikïr ta xkirisäx Tsuyu.</string>
+    <string name="start_failed_no_binder">Xtikirisäx ri samaj, po man xtzolin ta tzij pa jun minuto. Tatojtob\'ej chik. We jantape\' nib\'anatäj re\', Retaqïk nuk\'üt achike nrajo\' ri awokisab\'al.</string>
+    <string name="start_failed_no_binder_oppo">Xtikirisäx ri samaj, po man xtzolin ta tzij. ColorOS, OxygenOS chuqa\' realme UI nikiq\'ät k\'a toq «Disable permission monitoring» tzijïl pa Opciones para desarrolladores. Tatzija\', k\'a ri\' tatikirisaj chik.</string>
+    <string name="start_failed_other">Retaqïk nuk\'üt achike najin ni\'ajo\'. Ri rutzijol tecnico k\'o pa ri Tz\'ib\'anïk.</string>
     <string name="notification_service_start_no_root">Man xya\' ta ri b\'ey richin root.</string>
     <string name="notification_working">Nichakun…</string>
     <string name="notification_channel_adb_pairing">Junamaxik richin depuración inalámbrica</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Nikirisäx Tsuyu…</string>
     <string name="wadb_notification_wifi_required">Nijoyob\'a\' ri Wi-Fi</string>
     <string name="wadb_notification_retry">Nijoyob\'a\' ri jun chik tojtob\'enïk</string>
-    <string name="wadb_error_title">Man xkirisäx ta toq xkirisäx ri samajib\'äl</string>
-    <string name="wadb_error_notify_dev">Tapitzij richin natzijoj chike ri ajb\'anöl.</string>
     <string name="wadb_permission_error_notification_title">Man k\'o ta ri permiso</string>
     <string name="wadb_permission_error_notification_content">Ri kirisaj toq nikirisäx ri samajib\'äl nrajo\' ri permiso WRITE_SECURE_SETTINGS. Tapitzij richin natzu\' achike nab\'än richin naya\'.</string>
     <string name="wadb_notification_channel">Kirisaj rakän rik\'in ADB</string>

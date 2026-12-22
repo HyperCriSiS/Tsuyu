@@ -152,13 +152,6 @@
             android:name=".starter.StarterActivity"
             android:label="@string/wadb_notification_title" />
         <activity
-            android:name=".settings.BugReportDialogActivity"
-            android:theme="@style/Theme.App.DialogHost"
-            android:taskAffinity=""
-            android:excludeFromRecents="true"
-            android:launchMode="singleTask"
-            android:exported="false" />
-        <activity
             android:name=".authorization.RequestPermissionActivity"
             android:directBootAware="true"
             android:excludeFromRecents="true"

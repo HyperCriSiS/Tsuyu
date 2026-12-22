@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Estat d\'inici</string>
     <string name="notification_service_starting">Tsuyu s\'està iniciant…</string>
     <string name="notification_service_start_failed">Tsuyu no s\'ha pogut iniciar.</string>
+    <string name="start_failed_no_binder">El servei s\'ha iniciat, però no ha respost en un minut. Torneu-ho a provar. Si passa cada vegada, Diagnòstic mostra què necessita el vostre dispositiu.</string>
+    <string name="start_failed_no_binder_oppo">El servei s\'ha iniciat, però no ha respost. ColorOS, OxygenOS i realme UI el bloquegen fins que «Desactiva la supervisió de permisos» estigui activat a les Opcions per a desenvolupadors. Activeu-ho i torneu a iniciar.</string>
+    <string name="start_failed_other">Diagnòstic mostra què falta. Els detalls tècnics són al registre.</string>
     <string name="notification_service_start_no_root">No s\'ha concedit l\'accés root.</string>
     <string name="notification_working">Treballant…</string>
     <string name="notification_channel_adb_pairing">Vinculació de la depuració sense fil</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu s\'està iniciant…</string>
     <string name="wadb_notification_wifi_required">Esperant el Wi-Fi</string>
     <string name="wadb_notification_retry">Esperant el pròxim intent</string>
-    <string name="wadb_error_title">Ha fallat l\'inici en arrencar</string>
-    <string name="wadb_error_notify_dev">Toca per informar-ne el desenvolupador.</string>
     <string name="wadb_permission_error_notification_title">Falta un permís</string>
     <string name="wadb_permission_error_notification_content">L\'inici en arrencar necessita el permís WRITE_SECURE_SETTINGS. Toca per veure com concedir-lo.</string>
     <string name="wadb_notification_channel">Inici automàtic per ADB</string>
