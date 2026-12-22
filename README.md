@@ -72,19 +72,6 @@ Everything from thedjchi's fork, such as start on boot, TCP mode, the watchdog, 
 **For app developers**
 - An optional Tsuyu API on top of the Shizuku API: ask what Tsuyu supports, use stable operations such as enabling, suspending or force-stopping apps and setting app ops and permissions, and get events for package and app op changes. Apps keep working on plain Shizuku. See the [developer docs](docs/developer-api.md).
 
-## 🎨 Gold styles
-
-Settings > Appearance > Gold style picks how much gold Tsuyu shows. Balanced is the default. The choice is grayed out while "Use system colors" is on.
-
-| | Balanced | Rich | Quiet |
-|---|---|---|---|
-| Dark | <img src="docs/screenshot-dark.png" alt="Balanced, dark" width="200"> | <img src="docs/screens/gold-rich-dark.png" alt="Rich, dark" width="200"> | <img src="docs/screens/gold-quiet-dark.png" alt="Quiet, dark" width="200"> |
-| Light | <img src="docs/screenshot-light.png" alt="Balanced, light" width="200"> | <img src="docs/screens/gold-rich-light.png" alt="Rich, light" width="200"> | <img src="docs/screens/gold-quiet-light.png" alt="Quiet, light" width="200"> |
-
-- **Balanced:** filled gold badge and tab, switches with a gold knob.
-- **Rich:** like Balanced, with solid gold switches and a dark knob.
-- **Quiet:** a gold outline instead of a filled badge and tab.
-
 ## 📦 Installation
 
 [<img src="docs/badge_obtainium.png" alt="Get it on Obtainium" height="48">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22moe.shizuku.privileged.api%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FHyperCriSiS%2FTsuyu%22%2C%22author%22%3A%22HyperCriSiS%22%2C%22name%22%3A%22Tsuyu%22%7D)
