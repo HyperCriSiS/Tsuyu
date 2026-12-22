@@ -393,7 +393,7 @@
     <string name="apps_search_hint">యాప్‌లను వెతకండి</string>
     <string name="apps_sort_name">పేరు ప్రకారం</string>
     <string name="apps_sort_allowed_first">అనుమతించినవి ముందు</string>
-    <string name="apps_select">ఎంచుకోండి</string>
+    <string name="apps_templates">టెంప్లేట్‌లు</string>
     <string name="apps_revoke">తొలగించు</string>
     <string name="home_apps_stopped">యాక్సెస్ మార్చడానికి Tsuyuను ప్రారంభించండి</string>
     <string name="settings_apps_while_stopped">ఆపివేసినప్పుడు యాప్‌ల జాబితాను చూపు</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">అనుమతించినవి</string>
     <string name="home_apps_allowed_all">అనుమతించినవి · అన్ని అనుమతులు</string>
     <string name="home_apps_allowed_scopes">అనుమతించినవి · %2$d లో %1$d అనుమతులు</string>
-    <string name="home_apps_scopes_hint">అనుమతించిన యాప్ అనుమతులను పరిమితం చేయడానికి దానిపై నొక్కండి లేదా నొక్కి పట్టుకోండి</string>
-    <string name="home_apps_scopes_hint_log">యాప్ అనుమతులను పరిమితం చేయడానికి దానిని నొక్కి పట్టుకోండి</string>
+    <string name="home_apps_scopes_hint">అనుమతించిన యాప్ అనుమతులను పరిమితం చేయడానికి దానిపై నొక్కండి. అనేక యాప్‌లను ఎంచుకోవడానికి నొక్కి పట్టుకోండి.</string>
     <string name="home_apps_allowed_until">%1$s వరకు అనుమతించినవి</string>
     <string name="home_apps_wants_access">యాక్సెస్ కోరుతున్నవి</string>
     <string name="home_apps_denied">తిరస్కరించినవి</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">అన్నీ</string>
     <string name="scope_template_no_shell">షెల్ లేకుండా</string>
     <string name="scope_template_app_management">యాప్ నిర్వహణ</string>
-    <string name="scope_template_save">టెంప్లేట్‌గా సేవ్ చేయి</string>
+    <string name="scope_template_new">కొత్త టెంప్లేట్</string>
     <string name="scope_template_name">టెంప్లేట్ పేరు</string>
     <string name="scope_template_delete">టెంప్లేట్‌ను తొలగించు</string>
-    <string name="scopes_apply_others">ఇతర యాప్‌లకు వర్తింపజేయి</string>
+    <string name="scope_template_load">టెంప్లేట్‌ను లోడ్ చేయి</string>
+    <string name="scope_template_edit">టెంప్లేట్‌ను సవరించు</string>
+    <string name="scope_template_none">టెంప్లేట్ లేదు</string>
+    <string name="apps_apply_template">టెంప్లేట్‌ను వర్తింపజేయి</string>
     <string name="scopes_apply_result">%1$d సేవ్ అయ్యాయి. సేవ్ కానివి: %2$s</string>
     <string name="settings_usage_indicator">వినియోగ సూచిక</string>
     <string name="settings_usage_indicator_summary">ఏదైనా యాప్ Tsuyuను ఉపయోగిస్తున్నప్పుడు నోటిఫికేషన్ చూపించు</string>

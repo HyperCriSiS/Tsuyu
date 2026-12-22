@@ -64,6 +64,19 @@ class ScopeTemplatesTest {
     }
 
     @Test
+    fun `an edited template keeps its place and a new name replaces another of that name`() {
+        val other = ScopeTemplate("Other", 3)
+        val third = ScopeTemplate("Third", 5)
+        val all = listOf(limited, other, third)
+        assertEquals(listOf(limited, other.copy(scopes = 1), third), ScopeTemplates.withEdited(all, "Other", other.copy(scopes = 1)))
+        assertEquals(listOf(limited, ScopeTemplate("Renamed", 3), third), ScopeTemplates.withEdited(all, "Other", ScopeTemplate("Renamed", 3)))
+        assertEquals(listOf(limited, ScopeTemplate("Third", 3)), ScopeTemplates.withEdited(all, "Other", ScopeTemplate("Third", 3)))
+        // A new one, or one that is gone meanwhile, is added like a saved one.
+        assertEquals(all + ScopeTemplate("New", 1), ScopeTemplates.withEdited(all, null, ScopeTemplate("New", 1)))
+        assertEquals(listOf(limited, third, other.copy(scopes = 1)), ScopeTemplates.withEdited(all, "Gone", other.copy(scopes = 1)))
+    }
+
+    @Test
     fun `the setting for new apps names a template`() {
         val noShell = builtIn("no_shell")
         assertEquals(noShell.scopes to noShell.services, ScopeTemplates.resolve(ScopeTemplates.value(noShell), emptyList()))

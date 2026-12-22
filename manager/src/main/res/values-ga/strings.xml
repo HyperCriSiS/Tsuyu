@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Cuardaigh aipeanna</string>
     <string name="apps_sort_name">De réir ainm</string>
     <string name="apps_sort_allowed_first">Ceadaithe ar dtús</string>
-    <string name="apps_select">Roghnaigh</string>
+    <string name="apps_templates">Teimpléid</string>
     <string name="apps_revoke">Cúlghair</string>
     <string name="home_apps_stopped">Tosaigh Tsuyu chun rochtain a athrú</string>
     <string name="settings_apps_while_stopped">Taispeáin liosta na n-aipeanna agus é stoptha</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Ceadaithe</string>
     <string name="home_apps_allowed_all">Ceadaithe · gach cead</string>
     <string name="home_apps_allowed_scopes">Ceadaithe · %1$d as %2$d cead</string>
-    <string name="home_apps_scopes_hint">Tapáil nó brúigh go fada ar aip cheadaithe chun a ceadanna a theorannú</string>
-    <string name="home_apps_scopes_hint_log">Brúigh go fada ar aip chun a ceadanna a theorannú</string>
+    <string name="home_apps_scopes_hint">Tapáil ar aip cheadaithe chun a ceadanna a theorannú. Brúigh go fada chun roinnt aipeanna a roghnú.</string>
     <string name="home_apps_allowed_until">Ceadaithe go dtí %1$s</string>
     <string name="home_apps_wants_access">Ag iarraidh rochtana</string>
     <string name="home_apps_denied">Diúltaithe</string>
@@ -505,10 +504,13 @@
     <string name="scope_template_everything">Gach rud</string>
     <string name="scope_template_no_shell">Gan shell</string>
     <string name="scope_template_app_management">Bainistíocht aipeanna</string>
-    <string name="scope_template_save">Sábháil mar theimpléad</string>
+    <string name="scope_template_new">Teimpléad nua</string>
     <string name="scope_template_name">Ainm an teimpléid</string>
     <string name="scope_template_delete">Scrios an teimpléad</string>
-    <string name="scopes_apply_others">Cuir i bhfeidhm ar aipeanna eile</string>
+    <string name="scope_template_load">Lódáil teimpléad</string>
+    <string name="scope_template_edit">Cuir an teimpléad in eagar</string>
+    <string name="scope_template_none">Gan teimpléad</string>
+    <string name="apps_apply_template">Cuir teimpléad i bhfeidhm</string>
     <string name="scopes_apply_result">%1$d sábháilte. Gan sábháil: %2$s</string>
     <string name="settings_usage_indicator">Táscaire úsáide</string>
     <string name="settings_usage_indicator_summary">Taispeáin fógra fad is atá aip ag úsáid Tsuyu</string>

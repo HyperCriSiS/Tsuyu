@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Tìm ứng dụng</string>
     <string name="apps_sort_name">Theo tên</string>
     <string name="apps_sort_allowed_first">Đã cho phép trước</string>
-    <string name="apps_select">Chọn</string>
+    <string name="apps_templates">Mẫu</string>
     <string name="apps_revoke">Thu hồi</string>
     <string name="home_apps_stopped">Khởi động Tsuyu để thay đổi quyền truy cập</string>
     <string name="settings_apps_while_stopped">Hiện danh sách ứng dụng khi đã dừng</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Đã cho phép</string>
     <string name="home_apps_allowed_all">Đã cho phép · tất cả quyền</string>
     <string name="home_apps_allowed_scopes">Đã cho phép · %1$d/%2$d quyền</string>
-    <string name="home_apps_scopes_hint">Nhấn hoặc nhấn giữ vào một ứng dụng được phép để giới hạn quyền của nó</string>
-    <string name="home_apps_scopes_hint_log">Nhấn giữ vào một ứng dụng để giới hạn quyền của nó</string>
+    <string name="home_apps_scopes_hint">Nhấn vào một ứng dụng được phép để giới hạn quyền của nó. Nhấn giữ để chọn nhiều ứng dụng.</string>
     <string name="home_apps_allowed_until">Đã cho phép đến %1$s</string>
     <string name="home_apps_wants_access">Yêu cầu truy cập</string>
     <string name="home_apps_denied">Đã từ chối</string>
@@ -501,10 +500,13 @@
     <string name="scope_template_everything">Tất cả</string>
     <string name="scope_template_no_shell">Không có shell</string>
     <string name="scope_template_app_management">Quản lý ứng dụng</string>
-    <string name="scope_template_save">Lưu thành mẫu</string>
+    <string name="scope_template_new">Mẫu mới</string>
     <string name="scope_template_name">Tên mẫu</string>
     <string name="scope_template_delete">Xóa mẫu</string>
-    <string name="scopes_apply_others">Áp dụng cho ứng dụng khác</string>
+    <string name="scope_template_load">Tải mẫu</string>
+    <string name="scope_template_edit">Sửa mẫu</string>
+    <string name="scope_template_none">Không có mẫu</string>
+    <string name="apps_apply_template">Áp dụng mẫu</string>
     <string name="scopes_apply_result">Đã lưu %1$d. Chưa lưu: %2$s</string>
     <string name="settings_usage_indicator">Chỉ báo sử dụng</string>
     <string name="settings_usage_indicator_summary">Hiện thông báo khi có ứng dụng đang dùng Tsuyu</string>

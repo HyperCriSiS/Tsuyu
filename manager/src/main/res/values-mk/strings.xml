@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Пребарај апликации</string>
     <string name="apps_sort_name">По име</string>
     <string name="apps_sort_allowed_first">Прво дозволените</string>
-    <string name="apps_select">Избери</string>
+    <string name="apps_templates">Шаблони</string>
     <string name="apps_revoke">Одземи</string>
     <string name="home_apps_stopped">Стартувајте го Tsuyu за да го промените пристапот</string>
     <string name="settings_apps_while_stopped">Прикажи список на апликации додека е запрено</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Дозволени</string>
     <string name="home_apps_allowed_all">Дозволени · сите права</string>
     <string name="home_apps_allowed_scopes">Дозволени · %1$d од %2$d права</string>
-    <string name="home_apps_scopes_hint">Допрете или долго притиснете дозволена апликација за да ги ограничите нејзините права</string>
-    <string name="home_apps_scopes_hint_log">Долго притиснете апликација за да ги ограничите нејзините права</string>
+    <string name="home_apps_scopes_hint">Допрете дозволена апликација за да ги ограничите нејзините права. Долго притиснете за да изберете повеќе апликации.</string>
     <string name="home_apps_allowed_until">Дозволени до %1$s</string>
     <string name="home_apps_wants_access">Бара пристап</string>
     <string name="home_apps_denied">Одбиени</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">Сè</string>
     <string name="scope_template_no_shell">Без shell</string>
     <string name="scope_template_app_management">Управување со апликации</string>
-    <string name="scope_template_save">Зачувај како шаблон</string>
+    <string name="scope_template_new">Нов шаблон</string>
     <string name="scope_template_name">Име на шаблонот</string>
     <string name="scope_template_delete">Избриши шаблон</string>
-    <string name="scopes_apply_others">Примени на други апликации</string>
+    <string name="scope_template_load">Вчитај шаблон</string>
+    <string name="scope_template_edit">Уреди шаблон</string>
+    <string name="scope_template_none">Без шаблон</string>
+    <string name="apps_apply_template">Примени шаблон</string>
     <string name="scopes_apply_result">Зачувани: %1$d. Незачувани: %2$s</string>
     <string name="settings_usage_indicator">Индикатор за користење</string>
     <string name="settings_usage_indicator_summary">Прикажи известување додека апликација го користи Tsuyu</string>

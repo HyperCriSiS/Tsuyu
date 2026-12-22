@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Pesquisar apps</string>
     <string name="apps_sort_name">Por nome</string>
     <string name="apps_sort_allowed_first">Permitidos primeiro</string>
-    <string name="apps_select">Selecionar</string>
+    <string name="apps_templates">Modelos</string>
     <string name="apps_revoke">Revogar</string>
     <string name="home_apps_stopped">Inicie o Tsuyu para alterar o acesso</string>
     <string name="settings_apps_while_stopped">Mostrar a lista de apps enquanto parado</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Permitido</string>
     <string name="home_apps_allowed_all">Permitido · todas as permissões</string>
     <string name="home_apps_allowed_scopes">Permitido · %1$d de %2$d permissões</string>
-    <string name="home_apps_scopes_hint">Toque ou toque e segure em um app permitido para limitar as permissões dele</string>
-    <string name="home_apps_scopes_hint_log">Toque e segure em um app para limitar as permissões dele</string>
+    <string name="home_apps_scopes_hint">Toque em um app permitido para limitar as permissões dele. Toque e segure para selecionar vários apps.</string>
     <string name="home_apps_allowed_until">Permitido até %1$s</string>
     <string name="home_apps_wants_access">Quer acesso</string>
     <string name="home_apps_denied">Negado</string>
@@ -503,10 +502,13 @@
     <string name="scope_template_everything">Tudo</string>
     <string name="scope_template_no_shell">Sem shell</string>
     <string name="scope_template_app_management">Gerenciamento de apps</string>
-    <string name="scope_template_save">Salvar como modelo</string>
+    <string name="scope_template_new">Novo modelo</string>
     <string name="scope_template_name">Nome do modelo</string>
     <string name="scope_template_delete">Excluir modelo</string>
-    <string name="scopes_apply_others">Aplicar a outros apps</string>
+    <string name="scope_template_load">Carregar modelo</string>
+    <string name="scope_template_edit">Editar modelo</string>
+    <string name="scope_template_none">Nenhum modelo</string>
+    <string name="apps_apply_template">Aplicar modelo</string>
     <string name="scopes_apply_result">%1$d salvos. Não salvos: %2$s</string>
     <string name="settings_usage_indicator">Indicador de uso</string>
     <string name="settings_usage_indicator_summary">Mostrar uma notificação enquanto um app usa o Tsuyu</string>

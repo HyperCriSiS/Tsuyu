@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Išči aplikacije</string>
     <string name="apps_sort_name">Po imenu</string>
     <string name="apps_sort_allowed_first">Najprej dovoljene</string>
-    <string name="apps_select">Izberi</string>
+    <string name="apps_templates">Predloge</string>
     <string name="apps_revoke">Prekliči</string>
     <string name="home_apps_stopped">Zaženite Tsuyu za spremembo dostopa</string>
     <string name="settings_apps_while_stopped">Pokaži seznam aplikacij, ko je ustavljeno</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Dovoljeno</string>
     <string name="home_apps_allowed_all">Dovoljeno · vse pravice</string>
     <string name="home_apps_allowed_scopes">Dovoljeno · %1$d od %2$d pravic</string>
-    <string name="home_apps_scopes_hint">Dotaknite se dovoljene aplikacije ali jo pridržite, da omejite njene pravice</string>
-    <string name="home_apps_scopes_hint_log">Pridržite aplikacijo, da omejite njene pravice</string>
+    <string name="home_apps_scopes_hint">Dotaknite se dovoljene aplikacije, da omejite njene pravice. Pridržite, da izberete več aplikacij.</string>
     <string name="home_apps_allowed_until">Dovoljeno do %1$s</string>
     <string name="home_apps_wants_access">Zahteva dostop</string>
     <string name="home_apps_denied">Zavrnjeno</string>
@@ -504,10 +503,13 @@
     <string name="scope_template_everything">Vse</string>
     <string name="scope_template_no_shell">Brez lupine</string>
     <string name="scope_template_app_management">Upravljanje aplikacij</string>
-    <string name="scope_template_save">Shrani kot predlogo</string>
+    <string name="scope_template_new">Nova predloga</string>
     <string name="scope_template_name">Ime predloge</string>
     <string name="scope_template_delete">Izbriši predlogo</string>
-    <string name="scopes_apply_others">Uporabi za druge aplikacije</string>
+    <string name="scope_template_load">Naloži predlogo</string>
+    <string name="scope_template_edit">Uredi predlogo</string>
+    <string name="scope_template_none">Brez predloge</string>
+    <string name="apps_apply_template">Uporabi predlogo</string>
     <string name="scopes_apply_result">Shranjeno: %1$d. Ni shranjeno: %2$s</string>
     <string name="settings_usage_indicator">Kazalnik uporabe</string>
     <string name="settings_usage_indicator_summary">Prikaži obvestilo, medtem ko aplikacija uporablja Tsuyu</string>

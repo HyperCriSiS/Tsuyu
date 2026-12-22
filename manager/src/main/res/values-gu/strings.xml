@@ -393,7 +393,7 @@
     <string name="apps_search_hint">ઍપ શોધો</string>
     <string name="apps_sort_name">નામ પ્રમાણે</string>
     <string name="apps_sort_allowed_first">મંજૂર પહેલા</string>
-    <string name="apps_select">પસંદ કરો</string>
+    <string name="apps_templates">ટેમ્પ્લેટ</string>
     <string name="apps_revoke">રદ કરો</string>
     <string name="home_apps_stopped">ઍક્સેસ બદલવા માટે Tsuyu શરૂ કરો</string>
     <string name="settings_apps_while_stopped">બંધ હોય ત્યારે ઍપની સૂચિ બતાવો</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">મંજૂર</string>
     <string name="home_apps_allowed_all">મંજૂર · બધી પરવાનગીઓ</string>
     <string name="home_apps_allowed_scopes">મંજૂર · %2$d માંથી %1$d પરવાનગીઓ</string>
-    <string name="home_apps_scopes_hint">મંજૂર ઍપની પરવાનગીઓ મર્યાદિત કરવા તેના પર ટૅપ કરો અથવા લાંબું દબાવો</string>
-    <string name="home_apps_scopes_hint_log">કોઈ ઍપની પરવાનગીઓ મર્યાદિત કરવા તેને લાંબું દબાવો</string>
+    <string name="home_apps_scopes_hint">મંજૂર ઍપની પરવાનગીઓ મર્યાદિત કરવા તેના પર ટૅપ કરો. એકથી વધુ ઍપ પસંદ કરવા લાંબું દબાવો.</string>
     <string name="home_apps_allowed_until">%1$s સુધી મંજૂર</string>
     <string name="home_apps_wants_access">ઍક્સેસ માગે છે</string>
     <string name="home_apps_denied">નકારેલ</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">બધું</string>
     <string name="scope_template_no_shell">શેલ વિના</string>
     <string name="scope_template_app_management">ઍપ મેનેજમેન્ટ</string>
-    <string name="scope_template_save">ટેમ્પ્લેટ તરીકે સાચવો</string>
+    <string name="scope_template_new">નવું ટેમ્પ્લેટ</string>
     <string name="scope_template_name">ટેમ્પ્લેટનું નામ</string>
     <string name="scope_template_delete">ટેમ્પ્લેટ કાઢી નાખો</string>
-    <string name="scopes_apply_others">અન્ય ઍપ પર લાગુ કરો</string>
+    <string name="scope_template_load">ટેમ્પ્લેટ લોડ કરો</string>
+    <string name="scope_template_edit">ટેમ્પ્લેટમાં ફેરફાર કરો</string>
+    <string name="scope_template_none">કોઈ ટેમ્પ્લેટ નહીં</string>
+    <string name="apps_apply_template">ટેમ્પ્લેટ લાગુ કરો</string>
     <string name="scopes_apply_result">%1$d સાચવ્યા. સાચવી શકાયા નથી: %2$s</string>
     <string name="settings_usage_indicator">વપરાશ સૂચક</string>
     <string name="settings_usage_indicator_summary">કોઈ ઍપ Tsuyu વાપરતી હોય ત્યારે નોટિફિકેશન બતાવો</string>

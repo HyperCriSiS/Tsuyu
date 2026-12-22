@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Cari aplikasi</string>
     <string name="apps_sort_name">Menurut nama</string>
     <string name="apps_sort_allowed_first">Diizinkan lebih dulu</string>
-    <string name="apps_select">Pilih</string>
+    <string name="apps_templates">Templat</string>
     <string name="apps_revoke">Cabut</string>
     <string name="home_apps_stopped">Mulai Tsuyu untuk mengubah akses</string>
     <string name="settings_apps_while_stopped">Tampilkan daftar aplikasi saat berhenti</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Diizinkan</string>
     <string name="home_apps_allowed_all">Diizinkan · semua izin</string>
     <string name="home_apps_allowed_scopes">Diizinkan · %1$d dari %2$d izin</string>
-    <string name="home_apps_scopes_hint">Ketuk atau tekan lama aplikasi yang diizinkan untuk membatasi izinnya</string>
-    <string name="home_apps_scopes_hint_log">Tekan lama aplikasi untuk membatasi izinnya</string>
+    <string name="home_apps_scopes_hint">Ketuk aplikasi yang diizinkan untuk membatasi izinnya. Tekan lama untuk memilih beberapa aplikasi.</string>
     <string name="home_apps_allowed_until">Diizinkan hingga %1$s</string>
     <string name="home_apps_wants_access">Meminta akses</string>
     <string name="home_apps_denied">Ditolak</string>
@@ -501,10 +500,13 @@
     <string name="scope_template_everything">Semua</string>
     <string name="scope_template_no_shell">Tanpa shell</string>
     <string name="scope_template_app_management">Pengelolaan aplikasi</string>
-    <string name="scope_template_save">Simpan sebagai templat</string>
+    <string name="scope_template_new">Templat baru</string>
     <string name="scope_template_name">Nama templat</string>
     <string name="scope_template_delete">Hapus templat</string>
-    <string name="scopes_apply_others">Terapkan ke aplikasi lain</string>
+    <string name="scope_template_load">Muat templat</string>
+    <string name="scope_template_edit">Edit templat</string>
+    <string name="scope_template_none">Tanpa templat</string>
+    <string name="apps_apply_template">Terapkan templat</string>
     <string name="scopes_apply_result">%1$d disimpan. Tidak disimpan: %2$s</string>
     <string name="settings_usage_indicator">Indikator penggunaan</string>
     <string name="settings_usage_indicator_summary">Tampilkan notifikasi selama aplikasi menggunakan Tsuyu</string>

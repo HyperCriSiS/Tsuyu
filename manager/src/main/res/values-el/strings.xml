@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Αναζήτηση εφαρμογών</string>
     <string name="apps_sort_name">Κατά όνομα</string>
     <string name="apps_sort_allowed_first">Πρώτα οι επιτρεπόμενες</string>
-    <string name="apps_select">Επιλογή</string>
+    <string name="apps_templates">Πρότυπα</string>
     <string name="apps_revoke">Ανάκληση</string>
     <string name="home_apps_stopped">Εκκινήστε το Tsuyu για αλλαγή πρόσβασης</string>
     <string name="settings_apps_while_stopped">Εμφάνιση λίστας εφαρμογών όταν είναι σταματημένο</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Επιτρέπεται</string>
     <string name="home_apps_allowed_all">Επιτρέπεται · όλα τα δικαιώματα</string>
     <string name="home_apps_allowed_scopes">Επιτρέπεται · %1$d από %2$d δικαιώματα</string>
-    <string name="home_apps_scopes_hint">Πατήστε ή πατήστε παρατεταμένα μια επιτρεπόμενη εφαρμογή για να περιορίσετε τα δικαιώματά της</string>
-    <string name="home_apps_scopes_hint_log">Πατήστε παρατεταμένα μια εφαρμογή για να περιορίσετε τα δικαιώματά της</string>
+    <string name="home_apps_scopes_hint">Πατήστε μια επιτρεπόμενη εφαρμογή για να περιορίσετε τα δικαιώματά της. Πατήστε παρατεταμένα για να επιλέξετε πολλές εφαρμογές.</string>
     <string name="home_apps_allowed_until">Επιτρέπεται έως %1$s</string>
     <string name="home_apps_wants_access">Ζητά πρόσβαση</string>
     <string name="home_apps_denied">Απορρίφθηκε</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">Όλα</string>
     <string name="scope_template_no_shell">Χωρίς shell</string>
     <string name="scope_template_app_management">Διαχείριση εφαρμογών</string>
-    <string name="scope_template_save">Αποθήκευση ως πρότυπο</string>
+    <string name="scope_template_new">Νέο πρότυπο</string>
     <string name="scope_template_name">Όνομα προτύπου</string>
     <string name="scope_template_delete">Διαγραφή προτύπου</string>
-    <string name="scopes_apply_others">Εφαρμογή σε άλλες εφαρμογές</string>
+    <string name="scope_template_load">Φόρτωση προτύπου</string>
+    <string name="scope_template_edit">Επεξεργασία προτύπου</string>
+    <string name="scope_template_none">Κανένα πρότυπο</string>
+    <string name="apps_apply_template">Εφαρμογή προτύπου</string>
     <string name="scopes_apply_result">Αποθηκεύτηκαν %1$d. Δεν αποθηκεύτηκαν: %2$s</string>
     <string name="settings_usage_indicator">Ένδειξη χρήσης</string>
     <string name="settings_usage_indicator_summary">Εμφάνιση ειδοποίησης όσο μια εφαρμογή χρησιμοποιεί το Tsuyu</string>

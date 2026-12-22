@@ -29,15 +29,14 @@ import moe.shizuku.manager.authorization.ScopeTemplate
 import moe.shizuku.manager.authorization.ScopeTemplates
 import moe.shizuku.manager.authorization.confirmGrant
 import moe.shizuku.manager.authorization.readAppDetails
-import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.authorization.show
 import moe.shizuku.manager.databinding.AppDetailsBinding
 import moe.shizuku.manager.utils.ServerShell
 import moe.shizuku.manager.utils.UsageInsight
-import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.content.asActivity
 import rikka.shizuku.Shizuku
 import rikka.shizuku.TsuyuConstants
+import rikka.shizuku.server.Scopes
 
 private val SCOPES = listOf(
     TsuyuConstants.SCOPE_BINDER to R.string.scope_binder,
@@ -111,24 +110,6 @@ internal fun <T> widened(apps: List<Pair<T, Pair<Int, List<String>>?>>, scopes: 
 internal fun applyResult(labels: List<String>, saved: List<Boolean>) =
     saved.count { it } to labels.filterIndexed { index, _ -> !saved[index] }
 
-// The other apps that have access now, by name.
-private fun readOthers(context: Context, uid: Int): List<ScopedApp> {
-    val apps = AuthorizationManager.getPackages().filter { pi ->
-        val other = pi.applicationInfo?.uid ?: return@filter false
-        other != uid && AuthorizationManager.state(pi.packageName, other).on
-    }
-    // The same app in another profile has the same name and package: its user tells them apart.
-    val labels = distinctLabels(apps.map {
-        val label = sanitizeLabel(it.applicationInfo!!.loadLabel(context.packageManager)).ifEmpty { it.packageName }
-        val userId = UserHandleCompat.getUserId(it.applicationInfo!!.uid)
-        (if (userId == UserHandleCompat.myUserId()) label else "$label ($userId)") to it.packageName
-    })
-    return apps.mapIndexed { index, pi ->
-        val other = pi.applicationInfo!!.uid
-        ScopedApp(labels[index], pi.packageName, other, runCatching { UsageInsight.scopes(other) }.getOrNull())
-    }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
-}
-
 /** The interfaces named in the output of `service list`, sorted. */
 internal fun parseServiceList(output: String): List<String> =
     output.lines().mapNotNull { SERVICE_LINE.find(it.trim())?.groupValues?.get(1) }.distinct().sorted()
@@ -148,19 +129,24 @@ fun showScopes(context: Context, label: CharSequence, uid: Int, packageName: Str
     Thread {
         val (scopes, services) = runCatching { UsageInsight.scopes(uid) }.getOrNull() ?: return@Thread
         val appDetails = runCatching { readAppDetails(context, packageName, uid / 100000) }.getOrNull()
-        val others = runCatching { readOthers(context, uid) }.getOrDefault(emptyList())
-        main.post {
-            val activity = runCatching { context.asActivity<Activity>() }.getOrNull()
-            if (activity != null && !activity.isFinishing && !activity.isDestroyed)
-                showScopes(context, label, uid, packageName, scopes, services, appDetails, others, onSaved)
-        }
+        main.post { if (isShowing(context)) showScopes(context, label, uid, packageName, scopes, services, appDetails, onSaved) }
     }.start()
 }
 
-private fun showScopes(
-    context: Context, label: CharSequence, uid: Int, packageName: String, scopes: Int, services: List<String>, appDetails: AppDetails?,
-    others: List<ScopedApp>, onSaved: () -> Unit,
-) {
+private fun isShowing(context: Context) =
+    runCatching { context.asActivity<Activity>() }.getOrNull()?.let { !it.isFinishing && !it.isDestroyed } == true
+
+/** The scope checkboxes and the services picker in their scrolling [view], as the dialog of an app and the template editor show them. */
+private class ScopesEditor(
+    val view: NestedScrollView,
+    /** Null, with a note, when more services are chosen than the server keeps. */
+    val choice: () -> Pair<Int, List<String>>?,
+    /** Sets the boxes. Nothing is stored before the user saves. */
+    val show: (Int, List<String>) -> Unit,
+)
+
+/** Builds the editor for [scopes] and [services]. [header] adds what stands above the checkboxes. */
+private fun scopesEditor(context: Context, scopes: Int, services: List<String>, header: LinearLayout.() -> Unit): ScopesEditor {
     val metrics = context.resources.displayMetrics
     val pad = (8 * metrics.density).toInt()
     fun row(box: CheckBox) = box.apply {
@@ -302,55 +288,10 @@ private fun showScopes(
         }
         update()
     }
-    fun saveTemplate() {
-        val (granted, chosen) = choice() ?: return
-        val name = EditText(context).apply {
-            setHint(R.string.scope_template_name)
-            isSingleLine = true
-            filters = arrayOf(InputFilter.LengthFilter(ScopeTemplates.MAX_NAME))
-        }
-        AppAlertDialogBuilder(context)
-            .setTitle(R.string.scope_template_save)
-            .setView(LinearLayout(context).apply { setPadding(pad * 3, pad, pad * 3, 0); addView(name, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT) })
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                val typed = name.text.toString().trim()
-                if (typed.isEmpty()) return@setPositiveButton
-                ScopeTemplates.save(ScopeTemplates.withSaved(ScopeTemplates.user(), ScopeTemplate(typed, granted, chosen)))
-                // Saved over the template for new apps: what they get has changed.
-                if (ScopeTemplates.isForNewApps(typed)) Toast.makeText(context, ScopeTemplates.newAppsNote(context, typed), Toast.LENGTH_LONG).show()
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
-    }
-    val template = MaterialButton(context, null, androidx.appcompat.R.attr.borderlessButtonStyle).apply {
-        setText(R.string.scope_template)
-        setOnClickListener {
-            val user = ScopeTemplates.user()
-            val all = ScopeTemplates.BUILT_IN.map { Triple(context.getString(it.title), it.scopes, it.services) } +
-                user.map { Triple(it.name, it.scopes, it.services) }
-            val picker = AppAlertDialogBuilder(context)
-                .setTitle(R.string.scope_template)
-                .setItems(all.map { it.first }.toTypedArray()) { _, which -> showTemplate(all[which].second, all[which].third) }
-                .setPositiveButton(R.string.scope_template_save) { _, _ -> saveTemplate() }
-            // Only the templates of the user can go.
-            if (user.isNotEmpty()) picker.setNeutralButton(R.string.scope_template_delete) { _, _ ->
-                AppAlertDialogBuilder(context)
-                    .setTitle(R.string.scope_template_delete)
-                    .setItems(user.map { it.name }.toTypedArray()) { _, which ->
-                        // New apps no longer get a template that is gone.
-                        if (ScopeTemplates.delete(user[which])) Toast.makeText(context, ScopeTemplates.newAppsNote(context), Toast.LENGTH_LONG).show()
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
-            }
-            picker.show()
-        }
-    }
     val content = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(pad * 2, pad, pad * 2, 0)
-        if (appDetails != null) addView(AppDetailsBinding.inflate(LayoutInflater.from(context), this, false).also { it.show(appDetails) }.root)
-        addView(template, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        header()
         boxes.forEachIndexed { index, box ->
             addView(box)
             if (index == 0) addView(section)
@@ -366,55 +307,112 @@ private fun showScopes(
             listScroll.requestLayout()
         }
     }
-    val builder = AppAlertDialogBuilder(context)
-        .setTitle(label)
-        .setView(scroll)
+    return ScopesEditor(scroll, ::choice, ::showTemplate)
+}
+
+/** Shows [editor] on almost the whole screen. [onOk] gets the choice and tells whether the dialog may close. */
+private fun showEditor(context: Context, title: CharSequence, editor: ScopesEditor, onOk: (Int, List<String>) -> Boolean): AlertDialog {
+    val pad = (8 * context.resources.displayMetrics.density).toInt()
+    val dialog = AppAlertDialogBuilder(context)
+        .setTitle(title)
+        .setView(editor.view)
         .setBackgroundInsetStart(pad)
         .setBackgroundInsetEnd(pad)
         .setBackgroundInsetTop(pad)
         .setBackgroundInsetBottom(pad)
         .setPositiveButton(android.R.string.ok, null)
         .setNegativeButton(android.R.string.cancel, null)
-    if (others.isNotEmpty()) builder.setNeutralButton(R.string.scopes_apply_others, null)
-    val dialog = builder.show()
-    // Almost the whole screen, with the buttons at its bottom.
+        .show()
+    // With the buttons at its bottom.
     dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
     dialog.findViewById<android.view.View>(androidx.appcompat.R.id.parentPanel)?.layoutParams?.height =
         WindowManager.LayoutParams.MATCH_PARENT
-    // Writes the choice to this app and to the [targets]. Giving any of them more is confirmed once.
-    fun save(granted: Int, chosen: List<String>, targets: List<ScopedApp>) {
-        val apps = listOf(ScopedApp(label.toString(), packageName, uid, scopes to services)) + targets
-        val write = {
-            Thread {
-                // The server refuses what it can't store, and it may have stopped meanwhile.
-                val saved = apps.map { runCatching { UsageInsight.setScopes(it.uid, granted, chosen) }.isSuccess }
-                main.post {
-                    // The user chose these scopes: the template for new apps must not replace them.
-                    ScopeTemplates.markKnown(apps.filterIndexed { index, _ -> saved[index] }.map { ScopeTemplates.knownKey(it.packageName, it.uid) })
-                    val (count, failed) = applyResult(apps.map { it.label }, saved)
-                    if (count > 0) onSaved()
-                    if (failed.isNotEmpty()) Toast.makeText(context, if (apps.size == 1) context.getString(R.string.scopes_not_saved)
-                        else context.getString(R.string.scopes_apply_result, count, failed.joinToString()), Toast.LENGTH_LONG).show()
-                }
-            }.start()
-        }
-        if (widened(apps.map { it to it.access }, granted, chosen).isEmpty()) write()
-        else context.confirmGrant(if (targets.isEmpty()) label.toString() else context.getString(R.string.scopes_apply_others), write)
-        dialog.dismiss()
-    }
     // Set here, so the dialog stays open when there are too many services.
     dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-        val (granted, chosen) = choice() ?: return@setOnClickListener
-        save(granted, chosen, emptyList())
+        val (granted, chosen) = editor.choice() ?: return@setOnClickListener
+        if (onOk(granted, chosen)) dialog.dismiss()
     }
-    dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
-        val (granted, chosen) = choice() ?: return@setOnClickListener
-        val picked = BooleanArray(others.size)
-        AppAlertDialogBuilder(context)
-            .setTitle(R.string.scopes_apply_others)
-            .setMultiChoiceItems(others.map { it.label }.toTypedArray(), picked) { _, which, checked -> picked[which] = checked }
-            .setPositiveButton(android.R.string.ok) { _, _ -> save(granted, chosen, others.filterIndexed { index, _ -> picked[index] }) }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+    return dialog
+}
+
+/** Lets the user pick one of the templates, the built-in ones first. */
+private fun pickTemplate(context: Context, title: Int, onPicked: (Int, List<String>) -> Unit) {
+    val all = ScopeTemplates.BUILT_IN.map { Triple(context.getString(it.title), it.scopes, it.services) } +
+        ScopeTemplates.user().map { Triple(it.name, it.scopes, it.services) }
+    AppAlertDialogBuilder(context)
+        .setTitle(title)
+        .setItems(all.map { it.first }.toTypedArray()) { _, which -> onPicked(all[which].second, all[which].third) }
+        .setNegativeButton(android.R.string.cancel, null)
+        .show()
+}
+
+/** Writes [scopes] and [services] to [apps]. Giving any of them more is confirmed once, under [title]. */
+private fun applyScopes(context: Context, title: String, apps: List<ScopedApp>, scopes: Int, services: List<String>, onSaved: () -> Unit) {
+    val write = {
+        Thread {
+            // The server refuses what it can't store, and it may have stopped meanwhile.
+            val saved = apps.map { runCatching { UsageInsight.setScopes(it.uid, scopes, services) }.isSuccess }
+            main.post {
+                // The user chose these scopes: the template for new apps must not replace them.
+                ScopeTemplates.markKnown(apps.filterIndexed { index, _ -> saved[index] }.map { ScopeTemplates.knownKey(it.packageName, it.uid) })
+                val (count, failed) = applyResult(apps.map { it.label }, saved)
+                if (count > 0) onSaved()
+                if (failed.isNotEmpty()) Toast.makeText(context, if (apps.size == 1) context.getString(R.string.scopes_not_saved)
+                    else context.getString(R.string.scopes_apply_result, count, failed.joinToString()), Toast.LENGTH_LONG).show()
+            }
+        }.start()
     }
+    if (widened(apps.map { it to it.access }, scopes, services).isEmpty()) write() else context.confirmGrant(title, write)
+}
+
+/**
+ * Lets the user pick a template and writes it to [apps], each given as label, package and UID. An app without
+ * access keeps the scopes for when it is allowed.
+ */
+fun applyTemplate(context: Context, apps: List<Triple<String, String, Int>>, onSaved: () -> Unit) {
+    pickTemplate(context, R.string.apps_apply_template) { scopes, services ->
+        Thread {
+            val scoped = apps.map { (label, packageName, uid) ->
+                ScopedApp(label, packageName, uid, runCatching { UsageInsight.scopes(uid) }.getOrNull())
+            }
+            main.post {
+                if (isShowing(context)) applyScopes(context, context.getString(R.string.apps_apply_template), scoped, scopes, services, onSaved)
+            }
+        }.start()
+    }
+}
+
+private fun showScopes(
+    context: Context, label: CharSequence, uid: Int, packageName: String, scopes: Int, services: List<String>, appDetails: AppDetails?,
+    onSaved: () -> Unit,
+) {
+    val load = MaterialButton(context, null, androidx.appcompat.R.attr.borderlessButtonStyle).apply { setText(R.string.scope_template_load) }
+    val editor = scopesEditor(context, scopes, services) {
+        if (appDetails != null) addView(AppDetailsBinding.inflate(LayoutInflater.from(context), this, false).also { it.show(appDetails) }.root)
+        addView(load, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    }
+    load.setOnClickListener { pickTemplate(context, R.string.scope_template_load, editor.show) }
+    showEditor(context, label, editor) { granted, chosen ->
+        applyScopes(context, label.toString(), listOf(ScopedApp(label.toString(), packageName, uid, scopes to services)), granted, chosen, onSaved)
+        true
+    }
+}
+
+/** The editor of a template of the user: [old] to change, or a new one that starts with everything. [onDone] runs when it closes. */
+internal fun editTemplate(context: Context, old: ScopeTemplate?, onDone: () -> Unit) {
+    val name = EditText(context).apply {
+        setHint(R.string.scope_template_name)
+        isSingleLine = true
+        filters = arrayOf(InputFilter.LengthFilter(ScopeTemplates.MAX_NAME))
+        setText(old?.name)
+    }
+    val editor = scopesEditor(context, old?.scopes ?: Scopes.ALL, old?.services.orEmpty()) { addView(name) }
+    showEditor(context, old?.name ?: context.getString(R.string.scope_template_new), editor) { scopes, services ->
+        val typed = name.text.toString().trim()
+        if (typed.isEmpty()) {
+            name.error = context.getString(R.string.scope_template_name)
+            name.requestFocus()
+        } else ScopeTemplates.store(old?.name, ScopeTemplate(typed, scopes, services))
+        typed.isNotEmpty()
+    }.setOnDismissListener { onDone() }
 }

@@ -21,7 +21,7 @@ import rikka.shizuku.server.Scopes
 /** A named choice of scopes and system services (empty for all) that the user made. */
 data class ScopeTemplate(val name: String, val scopes: Int, val services: List<String> = emptyList())
 
-/** The built-in templates and the ones the user saved from the scopes dialog. */
+/** The built-in templates and the ones the user made in the templates dialog. */
 object ScopeTemplates {
 
     const val KEY_NEW_APPS = "new_app_template"
@@ -91,6 +91,16 @@ object ScopeTemplates {
     internal fun withSaved(templates: List<ScopeTemplate>, template: ScopeTemplate) =
         (templates.filter { it.name != template.name } + template).takeLast(MAX)
 
+    /**
+     * [templates] with [template] in the place of the one named [old], or added if there is none. Another one of
+     * the new name is replaced.
+     */
+    internal fun withEdited(templates: List<ScopeTemplate>, old: String?, template: ScopeTemplate): List<ScopeTemplate> {
+        val index = templates.indexOfFirst { it.name == old }
+        return if (index < 0) withSaved(templates, template)
+        else templates.mapIndexedNotNull { i, it -> if (i == index) template else it.takeIf { it.name != template.name } }
+    }
+
     fun user(): List<ScopeTemplate> = decode(ShizukuSettings.getPreferences().getString(KEY, null))
 
     fun save(templates: List<ScopeTemplate>) = ShizukuSettings.getPreferences().edit().putString(KEY, encode(templates)).apply()
@@ -118,9 +128,12 @@ object ScopeTemplates {
     /** Whether the template of this name is the one for new apps. */
     fun isForNewApps(name: String) = ShizukuSettings.getPreferences().getString(KEY_NEW_APPS, null) == USER_PREFIX + name
 
-    /** "Template for new apps: Off", or the name of the template. */
-    fun newAppsNote(context: Context, name: String? = null) =
-        context.getString(R.string.settings_new_app_template) + ": " + (name ?: context.getString(R.string.off))
+    /** Saves [template] over the one named [old], null for a new one. The setting for new apps follows a new name. */
+    fun store(old: String?, template: ScopeTemplate) {
+        val forNewApps = old != null && isForNewApps(old)
+        save(withEdited(user(), old, template))
+        if (forNewApps) ShizukuSettings.getPreferences().edit().putString(KEY_NEW_APPS, value(template)).apply()
+    }
 
     /** Deletes a template of the user. If it was the one for new apps, that setting goes off, which this returns. */
     fun delete(template: ScopeTemplate): Boolean {

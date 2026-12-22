@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Hae sovelluksia</string>
     <string name="apps_sort_name">Nimen mukaan</string>
     <string name="apps_sort_allowed_first">Sallitut ensin</string>
-    <string name="apps_select">Valitse</string>
+    <string name="apps_templates">Mallit</string>
     <string name="apps_revoke">Peru</string>
     <string name="home_apps_stopped">Käynnistä Tsuyu muuttaaksesi käyttöoikeuksia</string>
     <string name="settings_apps_while_stopped">Näytä sovellusluettelo, kun palvelu on pysäytetty</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Sallitut</string>
     <string name="home_apps_allowed_all">Sallitut · kaikki oikeudet</string>
     <string name="home_apps_allowed_scopes">Sallitut · %1$d/%2$d oikeutta</string>
-    <string name="home_apps_scopes_hint">Rajoita sallitun sovelluksen oikeuksia napauttamalla sitä tai painamalla sitä pitkään</string>
-    <string name="home_apps_scopes_hint_log">Rajoita sovelluksen oikeuksia painamalla sitä pitkään</string>
+    <string name="home_apps_scopes_hint">Rajoita sallitun sovelluksen oikeuksia napauttamalla sitä. Valitse useita sovelluksia painamalla pitkään.</string>
     <string name="home_apps_allowed_until">Sallitut %1$s asti</string>
     <string name="home_apps_wants_access">Pyytää käyttöoikeutta</string>
     <string name="home_apps_denied">Estetyt</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">Kaikki</string>
     <string name="scope_template_no_shell">Ei shelliä</string>
     <string name="scope_template_app_management">Sovellusten hallinta</string>
-    <string name="scope_template_save">Tallenna mallina</string>
+    <string name="scope_template_new">Uusi malli</string>
     <string name="scope_template_name">Mallin nimi</string>
     <string name="scope_template_delete">Poista malli</string>
-    <string name="scopes_apply_others">Käytä muihin sovelluksiin</string>
+    <string name="scope_template_load">Lataa malli</string>
+    <string name="scope_template_edit">Muokkaa mallia</string>
+    <string name="scope_template_none">Ei mallia</string>
+    <string name="apps_apply_template">Käytä mallia</string>
     <string name="scopes_apply_result">%1$d tallennettu. Ei tallennettu: %2$s</string>
     <string name="settings_usage_indicator">Käytön ilmaisin</string>
     <string name="settings_usage_indicator_summary">Näytä ilmoitus, kun sovellus käyttää Tsuyua</string>

@@ -18,7 +18,7 @@
         android:textAlignment="viewStart"
         android:visibility="gone" />
 
-    <!-- Wraps "Select" onto its own line where the three chips do not fit. -->
+    <!-- Wraps "Templates" onto its own line where the three chips do not fit. -->
     <com.google.android.material.chip.ChipGroup
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -49,11 +49,11 @@
     </com.google.android.material.chip.ChipGroup>
 
         <com.google.android.material.chip.Chip
-            android:id="@+id/select"
-            style="@style/Widget.Material3.Chip.Filter"
+            android:id="@+id/templates"
+            style="@style/Widget.Material3.Chip.Assist"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/apps_select"
+            android:text="@string/apps_templates"
             android:visibility="gone" />
 
     </com.google.android.material.chip.ChipGroup>

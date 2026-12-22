@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Apps zoeken</string>
     <string name="apps_sort_name">Op naam</string>
     <string name="apps_sort_allowed_first">Toegestane eerst</string>
-    <string name="apps_select">Selecteren</string>
+    <string name="apps_templates">Sjablonen</string>
     <string name="apps_revoke">Intrekken</string>
     <string name="home_apps_stopped">Start Tsuyu om toegang te wijzigen</string>
     <string name="settings_apps_while_stopped">Applijst tonen terwijl gestopt</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Toegestaan</string>
     <string name="home_apps_allowed_all">Toegestaan · alle rechten</string>
     <string name="home_apps_allowed_scopes">Toegestaan · %1$d van %2$d rechten</string>
-    <string name="home_apps_scopes_hint">Tik op een toegestane app of houd deze ingedrukt om de rechten ervan te beperken</string>
-    <string name="home_apps_scopes_hint_log">Houd een app ingedrukt om de rechten ervan te beperken</string>
+    <string name="home_apps_scopes_hint">Tik op een toegestane app om de rechten ervan te beperken. Houd ingedrukt om meerdere apps te selecteren.</string>
     <string name="home_apps_allowed_until">Toegestaan tot %1$s</string>
     <string name="home_apps_wants_access">Wil toegang</string>
     <string name="home_apps_denied">Geweigerd</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">Alles</string>
     <string name="scope_template_no_shell">Geen shell</string>
     <string name="scope_template_app_management">App-beheer</string>
-    <string name="scope_template_save">Opslaan als sjabloon</string>
+    <string name="scope_template_new">Nieuw sjabloon</string>
     <string name="scope_template_name">Naam van sjabloon</string>
     <string name="scope_template_delete">Sjabloon verwijderen</string>
-    <string name="scopes_apply_others">Toepassen op andere apps</string>
+    <string name="scope_template_load">Sjabloon laden</string>
+    <string name="scope_template_edit">Sjabloon bewerken</string>
+    <string name="scope_template_none">Geen sjabloon</string>
+    <string name="apps_apply_template">Sjabloon toepassen</string>
     <string name="scopes_apply_result">%1$d opgeslagen. Niet opgeslagen: %2$s</string>
     <string name="settings_usage_indicator">Gebruiksindicator</string>
     <string name="settings_usage_indicator_summary">Een melding tonen terwijl een app Tsuyu gebruikt</string>

@@ -393,7 +393,7 @@
     <string name="apps_search_hint">აპების ძიება</string>
     <string name="apps_sort_name">სახელით</string>
     <string name="apps_sort_allowed_first">ჯერ დაშვებული</string>
-    <string name="apps_select">არჩევა</string>
+    <string name="apps_templates">შაბლონები</string>
     <string name="apps_revoke">გაუქმება</string>
     <string name="home_apps_stopped">წვდომის შესაცვლელად გაუშვით Tsuyu</string>
     <string name="settings_apps_while_stopped">აპების სიის ჩვენება გაჩერებისას</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">დაშვებული</string>
     <string name="home_apps_allowed_all">დაშვებული · ყველა უფლება</string>
     <string name="home_apps_allowed_scopes">დაშვებული · %2$d-დან %1$d უფლება</string>
-    <string name="home_apps_scopes_hint">შეეხეთ ან ხანგრძლივად დააჭირეთ დაშვებულ აპს მისი უფლებების შესაზღუდად</string>
-    <string name="home_apps_scopes_hint_log">ხანგრძლივად დააჭირეთ აპს მისი უფლებების შესაზღუდად</string>
+    <string name="home_apps_scopes_hint">შეეხეთ დაშვებულ აპს მისი უფლებების შესაზღუდად. ხანგრძლივად დააჭირეთ რამდენიმე აპის ასარჩევად.</string>
     <string name="home_apps_allowed_until">დაშვებულია %1$s-მდე</string>
     <string name="home_apps_wants_access">ითხოვს წვდომას</string>
     <string name="home_apps_denied">უარყოფილი</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">ყველაფერი</string>
     <string name="scope_template_no_shell">Shell-ის გარეშე</string>
     <string name="scope_template_app_management">აპების მართვა</string>
-    <string name="scope_template_save">შაბლონად შენახვა</string>
+    <string name="scope_template_new">ახალი შაბლონი</string>
     <string name="scope_template_name">შაბლონის სახელი</string>
     <string name="scope_template_delete">შაბლონის წაშლა</string>
-    <string name="scopes_apply_others">სხვა აპებზე გამოყენება</string>
+    <string name="scope_template_load">შაბლონის ჩატვირთვა</string>
+    <string name="scope_template_edit">შაბლონის ჩასწორება</string>
+    <string name="scope_template_none">შაბლონის გარეშე</string>
+    <string name="apps_apply_template">შაბლონის გამოყენება</string>
     <string name="scopes_apply_result">შენახულია %1$d. არ შეინახა: %2$s</string>
     <string name="settings_usage_indicator">გამოყენების ინდიკატორი</string>
     <string name="settings_usage_indicator_summary">შეტყობინების ჩვენება, სანამ აპი იყენებს Tsuyu-ს</string>

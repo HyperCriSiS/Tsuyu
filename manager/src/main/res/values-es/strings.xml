@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Buscar apps</string>
     <string name="apps_sort_name">Por nombre</string>
     <string name="apps_sort_allowed_first">Permitidas primero</string>
-    <string name="apps_select">Seleccionar</string>
+    <string name="apps_templates">Plantillas</string>
     <string name="apps_revoke">Revocar</string>
     <string name="home_apps_stopped">Inicia Tsuyu para cambiar el acceso</string>
     <string name="settings_apps_while_stopped">Mostrar la lista de apps mientras está detenido</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Permitidas</string>
     <string name="home_apps_allowed_all">Permitidas · todos los permisos</string>
     <string name="home_apps_allowed_scopes">Permitidas · %1$d de %2$d permisos</string>
-    <string name="home_apps_scopes_hint">Toca o mantén pulsada una aplicación permitida para limitar sus permisos</string>
-    <string name="home_apps_scopes_hint_log">Mantén pulsada una aplicación para limitar sus permisos</string>
+    <string name="home_apps_scopes_hint">Toca una aplicación permitida para limitar sus permisos. Mantén pulsado para seleccionar varias aplicaciones.</string>
     <string name="home_apps_allowed_until">Permitidas hasta %1$s</string>
     <string name="home_apps_wants_access">Solicitan acceso</string>
     <string name="home_apps_denied">Denegadas</string>
@@ -503,10 +502,13 @@
     <string name="scope_template_everything">Todo</string>
     <string name="scope_template_no_shell">Sin shell</string>
     <string name="scope_template_app_management">Gestión de aplicaciones</string>
-    <string name="scope_template_save">Guardar como plantilla</string>
+    <string name="scope_template_new">Nueva plantilla</string>
     <string name="scope_template_name">Nombre de la plantilla</string>
     <string name="scope_template_delete">Eliminar plantilla</string>
-    <string name="scopes_apply_others">Aplicar a otras aplicaciones</string>
+    <string name="scope_template_load">Cargar plantilla</string>
+    <string name="scope_template_edit">Editar plantilla</string>
+    <string name="scope_template_none">Sin plantilla</string>
+    <string name="apps_apply_template">Aplicar plantilla</string>
     <string name="scopes_apply_result">%1$d guardadas. No guardadas: %2$s</string>
     <string name="settings_usage_indicator">Indicador de uso</string>
     <string name="settings_usage_indicator_summary">Mostrar una notificación mientras una app usa Tsuyu</string>

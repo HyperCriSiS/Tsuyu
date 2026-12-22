@@ -65,6 +65,20 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- A third action on a line of its own, so that the two above keep their room on a small screen. -->
+    <TextView
+        android:id="@+id/action3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:background="?selectableItemBackground"
+        android:focusable="true"
+        android:padding="4dp"
+        android:textAppearance="?textAppearanceLabelLarge"
+        android:textColor="?colorPrimary"
+        android:visibility="gone"
+        tools:text="Apply template (2)" />
+
     <TextView
             android:textAlignment="viewStart"
             android:textDirection="locale"

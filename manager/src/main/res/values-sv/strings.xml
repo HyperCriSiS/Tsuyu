@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Sök appar</string>
     <string name="apps_sort_name">Efter namn</string>
     <string name="apps_sort_allowed_first">Tillåtna först</string>
-    <string name="apps_select">Välj</string>
+    <string name="apps_templates">Mallar</string>
     <string name="apps_revoke">Återkalla</string>
     <string name="home_apps_stopped">Starta Tsuyu för att ändra åtkomst</string>
     <string name="settings_apps_while_stopped">Visa applistan när tjänsten är stoppad</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Tillåtna</string>
     <string name="home_apps_allowed_all">Tillåtna · alla rättigheter</string>
     <string name="home_apps_allowed_scopes">Tillåtna · %1$d av %2$d rättigheter</string>
-    <string name="home_apps_scopes_hint">Tryck eller tryck länge på en tillåten app för att begränsa dess rättigheter</string>
-    <string name="home_apps_scopes_hint_log">Tryck länge på en app för att begränsa dess rättigheter</string>
+    <string name="home_apps_scopes_hint">Tryck på en tillåten app för att begränsa dess rättigheter. Tryck länge för att välja flera appar.</string>
     <string name="home_apps_allowed_until">Tillåtna till %1$s</string>
     <string name="home_apps_wants_access">Vill ha åtkomst</string>
     <string name="home_apps_denied">Nekade</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">Allt</string>
     <string name="scope_template_no_shell">Ingen shell</string>
     <string name="scope_template_app_management">Apphantering</string>
-    <string name="scope_template_save">Spara som mall</string>
+    <string name="scope_template_new">Ny mall</string>
     <string name="scope_template_name">Mallens namn</string>
     <string name="scope_template_delete">Ta bort mall</string>
-    <string name="scopes_apply_others">Använd på andra appar</string>
+    <string name="scope_template_load">Läs in mall</string>
+    <string name="scope_template_edit">Redigera mall</string>
+    <string name="scope_template_none">Ingen mall</string>
+    <string name="apps_apply_template">Använd mall</string>
     <string name="scopes_apply_result">%1$d sparade. Inte sparade: %2$s</string>
     <string name="settings_usage_indicator">Användningsindikator</string>
     <string name="settings_usage_indicator_summary">Visa en avisering medan en app använder Tsuyu</string>

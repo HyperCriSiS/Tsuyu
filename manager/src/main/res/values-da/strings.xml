@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Søg i apps</string>
     <string name="apps_sort_name">Efter navn</string>
     <string name="apps_sort_allowed_first">Tilladte først</string>
-    <string name="apps_select">Vælg</string>
+    <string name="apps_templates">Skabeloner</string>
     <string name="apps_revoke">Tilbagekald</string>
     <string name="home_apps_stopped">Start Tsuyu for at ændre adgang</string>
     <string name="settings_apps_while_stopped">Vis applisten, mens tjenesten er stoppet</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Tilladt</string>
     <string name="home_apps_allowed_all">Tilladt · alle rettigheder</string>
     <string name="home_apps_allowed_scopes">Tilladt · %1$d af %2$d rettigheder</string>
-    <string name="home_apps_scopes_hint">Tryk eller tryk længe på en tilladt app for at begrænse dens rettigheder</string>
-    <string name="home_apps_scopes_hint_log">Tryk længe på en app for at begrænse dens rettigheder</string>
+    <string name="home_apps_scopes_hint">Tryk på en tilladt app for at begrænse dens rettigheder. Tryk længe for at vælge flere apps.</string>
     <string name="home_apps_allowed_until">Tilladt indtil %1$s</string>
     <string name="home_apps_wants_access">Ønsker adgang</string>
     <string name="home_apps_denied">Afvist</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">Alt</string>
     <string name="scope_template_no_shell">Ingen shell</string>
     <string name="scope_template_app_management">Appadministration</string>
-    <string name="scope_template_save">Gem som skabelon</string>
+    <string name="scope_template_new">Ny skabelon</string>
     <string name="scope_template_name">Skabelonnavn</string>
     <string name="scope_template_delete">Slet skabelon</string>
-    <string name="scopes_apply_others">Anvend på andre apps</string>
+    <string name="scope_template_load">Indlæs skabelon</string>
+    <string name="scope_template_edit">Rediger skabelon</string>
+    <string name="scope_template_none">Ingen skabelon</string>
+    <string name="apps_apply_template">Anvend skabelon</string>
     <string name="scopes_apply_result">%1$d gemt. Ikke gemt: %2$s</string>
     <string name="settings_usage_indicator">Brugsindikator</string>
     <string name="settings_usage_indicator_summary">Vis en notifikation, mens en app bruger Tsuyu</string>

@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Hledat aplikace</string>
     <string name="apps_sort_name">Podle názvu</string>
     <string name="apps_sort_allowed_first">Nejdřív povolené</string>
-    <string name="apps_select">Vybrat</string>
+    <string name="apps_templates">Šablony</string>
     <string name="apps_revoke">Odebrat</string>
     <string name="home_apps_stopped">Pro změnu přístupu spusťte Tsuyu</string>
     <string name="settings_apps_while_stopped">Zobrazit seznam aplikací, i když neběží</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Povoleno</string>
     <string name="home_apps_allowed_all">Povoleno · všechna oprávnění</string>
     <string name="home_apps_allowed_scopes">Povoleno · %1$d z %2$d oprávnění</string>
-    <string name="home_apps_scopes_hint">Klepnutím nebo dlouhým stisknutím povolené aplikace omezíte její oprávnění</string>
-    <string name="home_apps_scopes_hint_log">Dlouhým stisknutím aplikace omezíte její oprávnění</string>
+    <string name="home_apps_scopes_hint">Klepnutím na povolenou aplikaci omezíte její oprávnění. Dlouhým stisknutím vyberete více aplikací.</string>
     <string name="home_apps_allowed_until">Povoleno do %1$s</string>
     <string name="home_apps_wants_access">Žádá o přístup</string>
     <string name="home_apps_denied">Zamítnuto</string>
@@ -504,10 +503,13 @@
     <string name="scope_template_everything">Vše</string>
     <string name="scope_template_no_shell">Bez shellu</string>
     <string name="scope_template_app_management">Správa aplikací</string>
-    <string name="scope_template_save">Uložit jako šablonu</string>
+    <string name="scope_template_new">Nová šablona</string>
     <string name="scope_template_name">Název šablony</string>
     <string name="scope_template_delete">Smazat šablonu</string>
-    <string name="scopes_apply_others">Použít na další aplikace</string>
+    <string name="scope_template_load">Načíst šablonu</string>
+    <string name="scope_template_edit">Upravit šablonu</string>
+    <string name="scope_template_none">Žádná šablona</string>
+    <string name="apps_apply_template">Použít šablonu</string>
     <string name="scopes_apply_result">Uloženo: %1$d. Neuloženo: %2$s</string>
     <string name="settings_usage_indicator">Indikátor používání</string>
     <string name="settings_usage_indicator_summary">Zobrazit oznámení, když aplikace používá Tsuyu</string>

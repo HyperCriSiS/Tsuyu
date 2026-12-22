@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Søk i appar</string>
     <string name="apps_sort_name">Etter namn</string>
     <string name="apps_sort_allowed_first">Tillatne først</string>
-    <string name="apps_select">Vel</string>
+    <string name="apps_templates">Malar</string>
     <string name="apps_revoke">Trekk tilbake</string>
     <string name="home_apps_stopped">Start Tsuyu for å endre tilgang</string>
     <string name="settings_apps_while_stopped">Vis applista medan tenesta er stoppa</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Tillate</string>
     <string name="home_apps_allowed_all">Tillate · alle rettar</string>
     <string name="home_apps_allowed_scopes">Tillate · %1$d av %2$d rettar</string>
-    <string name="home_apps_scopes_hint">Trykk eller trykk lenge på ein tillaten app for å avgrensa rettane hennar</string>
-    <string name="home_apps_scopes_hint_log">Trykk lenge på ein app for å avgrensa rettane hennar</string>
+    <string name="home_apps_scopes_hint">Trykk på ein tillaten app for å avgrensa rettane hennar. Trykk lenge for å velja fleire appar.</string>
     <string name="home_apps_allowed_until">Tillate til %1$s</string>
     <string name="home_apps_wants_access">Ber om tilgang</string>
     <string name="home_apps_denied">Avslått</string>
@@ -502,10 +501,13 @@
     <string name="scope_template_everything">Alt</string>
     <string name="scope_template_no_shell">Ingen shell</string>
     <string name="scope_template_app_management">Appadministrasjon</string>
-    <string name="scope_template_save">Lagre som mal</string>
+    <string name="scope_template_new">Ny mal</string>
     <string name="scope_template_name">Namn på mal</string>
     <string name="scope_template_delete">Slett mal</string>
-    <string name="scopes_apply_others">Bruk på andre appar</string>
+    <string name="scope_template_load">Last inn mal</string>
+    <string name="scope_template_edit">Rediger mal</string>
+    <string name="scope_template_none">Ingen mal</string>
+    <string name="apps_apply_template">Bruk mal</string>
     <string name="scopes_apply_result">%1$d lagra. Ikkje lagra: %2$s</string>
     <string name="settings_usage_indicator">Bruksindikator</string>
     <string name="settings_usage_indicator_summary">Vis eit varsel medan ein app brukar Tsuyu</string>

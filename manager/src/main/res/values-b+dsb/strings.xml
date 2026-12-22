@@ -393,7 +393,7 @@
     <string name="apps_search_hint">Aplikacije pytaś</string>
     <string name="apps_sort_name">Pó mjenju</string>
     <string name="apps_sort_allowed_first">Dowólone nejpjerwjej</string>
-    <string name="apps_select">Wubraś</string>
+    <string name="apps_templates">Pśedłogi</string>
     <string name="apps_revoke">Wótpóraś</string>
     <string name="home_apps_stopped">Startujśo Tsuyu, aby pśistup změnił</string>
     <string name="settings_apps_while_stopped">Lisćinu aplikacijow pokazaś, gaž jo zastajony</string>
@@ -402,8 +402,7 @@
     <string name="home_apps_allowed">Dowólone</string>
     <string name="home_apps_allowed_all">Dowólone · wšykne pšawa</string>
     <string name="home_apps_allowed_scopes">Dowólone · %1$d z %2$d pšawow</string>
-    <string name="home_apps_scopes_hint">Tusni dowólone nałoženje abo źarž jo dlej tłocone, aby jogo pšawa wobgranicował</string>
-    <string name="home_apps_scopes_hint_log">Źarž nałoženje dlej tłocone, aby jogo pšawa wobgranicował</string>
+    <string name="home_apps_scopes_hint">Tusni dowólone nałoženje, aby jogo pšawa wobgranicował. Źarž dlej tłocone, aby wěcej nałoženjow wubrał.</string>
     <string name="home_apps_allowed_until">Dowólone až do %1$s</string>
     <string name="home_apps_wants_access">Žada sebje pśistup</string>
     <string name="home_apps_denied">Wótpokazane</string>
@@ -504,10 +503,13 @@
     <string name="scope_template_everything">Wšykno</string>
     <string name="scope_template_no_shell">Bźez shell</string>
     <string name="scope_template_app_management">Zastojanje nałoženjow</string>
-    <string name="scope_template_save">Ako pśedłogu składowaś</string>
+    <string name="scope_template_new">Nowa pśedłoga</string>
     <string name="scope_template_name">Mě pśedłogi</string>
     <string name="scope_template_delete">Pśedłogu lašowaś</string>
-    <string name="scopes_apply_others">Na druge nałoženja nałožyś</string>
+    <string name="scope_template_load">Pśedłogu zacytaś</string>
+    <string name="scope_template_edit">Pśedłogu wobźěłaś</string>
+    <string name="scope_template_none">Žedna pśedłoga</string>
+    <string name="apps_apply_template">Pśedłogu nałožyś</string>
     <string name="scopes_apply_result">%1$d składowane. Njeskładowane: %2$s</string>
     <string name="settings_usage_indicator">Wužywański pokazowak</string>
     <string name="settings_usage_indicator_summary">Powěźeńku pokazaś, mjaztym až nałoženje Tsuyu wužywa</string>
