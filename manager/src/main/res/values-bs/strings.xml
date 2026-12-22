@@ -547,6 +547,7 @@
     <string name="settings_block_requests">Blokiraj nove zahtjeve</string>
     <string name="settings_block_requests_summary">Aplikacije bez pristupa odbijaju se bez pitanja. Aplikacije koje već imaju pristup zadržavaju ga.</string>
     <string name="log_request_blocked">%1$s: zahtjev je blokiran</string>
+    <string name="log_user_service_failed">%1$s: njena usluga se nije pokrenula</string>
     <string name="notification_auth_signer_title">Aplikacija za automatizaciju je promijenjena</string>
     <string name="notification_auth_signer_message">Aplikacija koja je poslala intent potpisana je drugačije nego prije. Ako joj vjerujete, ponovo generirajte token pod „Prikaži intente“.</string>
 </resources>

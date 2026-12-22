@@ -3,7 +3,7 @@ package rikka.shizuku.server;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Which blocked requests the log of the manager gets: an app that keeps asking is noted once per interval. */
+/** Which reports about an app the log of the manager gets: one that keeps asking or failing is noted once per interval. */
 final class BlockedRequests {
 
     static final long INTERVAL = 60 * 1000;

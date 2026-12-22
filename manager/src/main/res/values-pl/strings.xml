@@ -548,6 +548,7 @@
     <string name="settings_block_requests">Blokuj nowe żądania</string>
     <string name="settings_block_requests_summary">Aplikacje bez dostępu są odrzucane bez pytania. Aplikacje, które już mają dostęp, zachowują go.</string>
     <string name="log_request_blocked">%1$s: żądanie zablokowane</string>
+    <string name="log_user_service_failed">%1$s: usługa aplikacji nie uruchomiła się</string>
     <string name="notification_auth_signer_title">Aplikacja do automatyzacji uległa zmianie</string>
     <string name="notification_auth_signer_message">Aplikacja, która wysłała intencję, jest podpisana inaczej niż wcześniej. Jeśli jej ufasz, wygeneruj token ponownie w sekcji „Pokaż intencje”.</string>
 </resources>

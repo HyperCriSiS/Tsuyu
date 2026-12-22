@@ -232,6 +232,27 @@ public class CheckActivity extends Activity {
             } finally {
                 Shizuku.unbindUserService(daemon, connection, true);
             }
+            // One that cannot start is reported, once the server gives up on it.
+            bound.clear();
+            CountDownLatch gone = new CountDownLatch(1);
+            Shizuku.UserServiceArgs broken = new Shizuku.UserServiceArgs(new ComponentName(this, BrokenUserService.class))
+                    .processNameSuffix("broken").daemon(false);
+            // Given up by the client before its time is over, a start is no failure and does not use up the reports.
+            for (int i = 0; i < 3; i++) {
+                Shizuku.bindUserService(broken, connection);
+                Shizuku.unbindUserService(broken, connection, true);
+            }
+            Shizuku.bindUserService(broken, new ServiceConnection() {
+                @Override
+                public void onServiceConnected(ComponentName name, IBinder service) {
+                }
+
+                @Override
+                public void onServiceDisconnected(ComponentName name) {
+                    gone.countDown();
+                }
+            });
+            check("user service that fails is reported", gone.await(40, TimeUnit.SECONDS), "within 40 s");
             // Left for the test on the emulator: this service has to end with the process of the checker.
             check("user service left unbound", pid(bind(plain)) > 0, plain);
             Shizuku.unbindUserService(plain, connection, false);

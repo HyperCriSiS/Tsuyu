@@ -546,6 +546,7 @@
     <string name="settings_block_requests">Blokeatu eskaera berriak</string>
     <string name="settings_block_requests_summary">Sarbiderik gabeko aplikazioak galdetu gabe ukatzen dira. Dagoeneko sarbidea dutenek mantendu egiten dute.</string>
     <string name="log_request_blocked">%1$s: eskaera blokeatu da</string>
+    <string name="log_user_service_failed">%1$s: bere zerbitzua ez da abiarazi</string>
     <string name="notification_auth_signer_title">Automatizazio-aplikazioa aldatu da</string>
     <string name="notification_auth_signer_message">Intent-a bidali duen aplikazioa lehen ez bezala sinatuta dago. Fidatzen bazara, sortu token-a berriro \"Ikusi intent-ak\" atalean.</string>
 </resources>

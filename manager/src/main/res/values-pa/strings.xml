@@ -546,6 +546,7 @@
     <string name="settings_block_requests">ਨਵੀਆਂ ਬੇਨਤੀਆਂ ਬਲੌਕ ਕਰੋ</string>
     <string name="settings_block_requests_summary">ਬਿਨਾਂ ਪਹੁੰਚ ਵਾਲੀਆਂ ਐਪਾਂ ਨੂੰ ਪੁੱਛੇ ਬਿਨਾਂ ਰੱਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਜਿਨ੍ਹਾਂ ਐਪਾਂ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਪਹੁੰਚ ਹੈ, ਉਹ ਬਣੀ ਰਹਿੰਦੀ ਹੈ।</string>
     <string name="log_request_blocked">%1$s: ਬੇਨਤੀ ਬਲੌਕ ਕੀਤੀ ਗਈ</string>
+    <string name="log_user_service_failed">%1$s: ਇਸਦੀ ਸੇਵਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਈ</string>
     <string name="notification_auth_signer_title">ਆਟੋਮੇਸ਼ਨ ਐਪ ਬਦਲ ਗਈ ਹੈ</string>
     <string name="notification_auth_signer_message">Intent ਭੇਜਣ ਵਾਲੀ ਐਪ ਪਹਿਲਾਂ ਨਾਲੋਂ ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਸਾਈਨ ਕੀਤੀ ਗਈ ਹੈ। ਜੇ ਤੁਹਾਨੂੰ ਇਸ ਉੱਤੇ ਭਰੋਸਾ ਹੈ, ਤਾਂ “Intents ਦੇਖੋ” ਹੇਠ ਟੋਕਨ ਦੁਬਾਰਾ ਬਣਾਓ।</string>
 </resources>

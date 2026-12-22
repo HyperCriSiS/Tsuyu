@@ -548,6 +548,7 @@
     <string name="settings_block_requests">Блокировать новые запросы</string>
     <string name="settings_block_requests_summary">Запросы приложений без доступа отклоняются без вопроса. Приложения, у которых уже есть доступ, сохраняют его.</string>
     <string name="log_request_blocked">%1$s: запрос заблокирован</string>
+    <string name="log_user_service_failed">%1$s: служба приложения не запустилась</string>
     <string name="notification_auth_signer_title">Приложение автоматизации изменилось</string>
     <string name="notification_auth_signer_message">Приложение, отправившее intent, подписано иначе, чем раньше. Если вы ему доверяете, создайте токен заново в пункте «Показать intent».</string>
 </resources>

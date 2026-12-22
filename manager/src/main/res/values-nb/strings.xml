@@ -546,6 +546,7 @@
     <string name="settings_block_requests">Blokker nye forespørsler</string>
     <string name="settings_block_requests_summary">Apper uten tilgang avslås uten at du blir spurt. Apper som allerede har tilgang, beholder den.</string>
     <string name="log_request_blocked">%1$s: forespørsel blokkert</string>
+    <string name="log_user_service_failed">%1$s: tjenesten startet ikke</string>
     <string name="notification_auth_signer_title">Automatiseringsappen er endret</string>
     <string name="notification_auth_signer_message">Appen som sendte intenten, er signert annerledes enn før. Hvis du stoler på den, oppretter du tokenet på nytt under «Vis intents».</string>
 </resources>

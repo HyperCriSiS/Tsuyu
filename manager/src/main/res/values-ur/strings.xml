@@ -546,6 +546,7 @@
     <string name="settings_block_requests">نئی درخواستیں بلاک کریں</string>
     <string name="settings_block_requests_summary">بغیر رسائی والی ایپس کو پوچھے بغیر مسترد کر دیا جاتا ہے۔ جن ایپس کے پاس پہلے سے رسائی ہے وہ برقرار رہتی ہے۔</string>
     <string name="log_request_blocked">%1$s: درخواست بلاک ہوئی</string>
+    <string name="log_user_service_failed">%1$s: اس کی سروس شروع نہیں ہوئی</string>
     <string name="notification_auth_signer_title">آٹومیشن ایپ بدل گئی ہے</string>
     <string name="notification_auth_signer_message">Intent بھیجنے والی ایپ پہلے سے مختلف طریقے سے دستخط شدہ ہے۔ اگر آپ کو اس پر بھروسا ہے تو “Intents دیکھیں” کے تحت Token دوبارہ بنائیں۔</string>
 </resources>

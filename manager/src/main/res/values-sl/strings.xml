@@ -548,6 +548,7 @@
     <string name="settings_block_requests">Blokiraj nove zahteve</string>
     <string name="settings_block_requests_summary">Aplikacije brez dostopa so zavrnjene brez vprašanja. Aplikacije, ki dostop že imajo, ga obdržijo.</string>
     <string name="log_request_blocked">%1$s: zahteva blokirana</string>
+    <string name="log_user_service_failed">%1$s: storitev aplikacije se ni zagnala</string>
     <string name="notification_auth_signer_title">Aplikacija za avtomatizacijo se je spremenila</string>
     <string name="notification_auth_signer_message">Aplikacija, ki je poslala intent, je podpisana drugače kot prej. Če ji zaupate, znova ustvarite žeton pod »Prikaži intente«.</string>
 </resources>

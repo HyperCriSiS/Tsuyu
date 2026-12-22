@@ -545,6 +545,7 @@
     <string name="settings_block_requests">Sekat permintaan baharu</string>
     <string name="settings_block_requests_summary">Apl tanpa akses ditolak tanpa bertanya. Apl yang sudah mempunyai akses mengekalkannya.</string>
     <string name="log_request_blocked">%1$s: permintaan disekat</string>
+    <string name="log_user_service_failed">%1$s: perkhidmatannya tidak dapat dimulakan</string>
     <string name="notification_auth_signer_title">Apl automasi telah berubah</string>
     <string name="notification_auth_signer_message">Apl yang menghantar intent ditandatangani secara berbeza daripada sebelum ini. Jika anda mempercayainya, jana semula token di bawah \"Lihat intent\".</string>
 </resources>

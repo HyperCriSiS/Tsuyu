@@ -546,6 +546,7 @@
     <string name="settings_block_requests">Nije fersiken blokkearje</string>
     <string name="settings_block_requests_summary">Apps sûnder tagong wurde sûnder freegjen wegere. Apps dy\'t al tagong hawwe, hâlde dy.</string>
     <string name="log_request_blocked">%1$s: fersyk blokkearre</string>
+    <string name="log_user_service_failed">%1$s: de tsjinst fan de app is net start</string>
     <string name="notification_auth_signer_title">Automatisearrings-app is feroare</string>
     <string name="notification_auth_signer_message">De app dy\'t de intent ferstjoerd hat, is oars ûndertekene as earder. As jo de app fertrouwe, meitsje it token dan opnij oan ûnder “Intents toane”.</string>
 </resources>

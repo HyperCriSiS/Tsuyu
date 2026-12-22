@@ -549,6 +549,7 @@
     <string name="settings_block_requests">Cuir bac ar iarratais nua</string>
     <string name="settings_block_requests_summary">Diúltaítear d\'aipeanna gan rochtain gan cheist a chur. Coinníonn aipeanna a bhfuil rochtain acu cheana í.</string>
     <string name="log_request_blocked">%1$s: iarratas bactha</string>
+    <string name="log_user_service_failed">%1$s: níor thosaigh a seirbhís</string>
     <string name="notification_auth_signer_title">D\'athraigh an aip uathoibrithe</string>
     <string name="notification_auth_signer_message">Tá síniú difriúil ar an aip a sheol an intinn ná mar a bhí roimhe. Má tá muinín agat aisti, gin an comhartha arís faoi “Taispeáin intinní”.</string>
 </resources>
