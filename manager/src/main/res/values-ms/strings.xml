@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Mulakan dengan komputer]]></string>
     <string name="home_adb_description"><![CDATA[Tanpa root, Tsuyu dimulakan dengan adb dari komputer. Ini perlu dilakukan lagi selepas setiap mula semula peranti. Lihat <b><a href="%1$s">bantuan</a></b> untuk butiran.]]></string>
     <string name="home_adb_button_view_help">Baca bantuan</string>
-    <string name="home_adb_button_view_command">Lihat arahan</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Baca bantuan dahulu, ia mengandungi butiran lanjut.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Hidupkan \"Penyahpepijatan USB\" dalam \"Pilihan pembangun\".<br>2. Sambungkan peranti ini ke komputer dengan kabel USB dan benarkan komputer pada skrin ini.<br>3. Jalankan arahan ini dalam terminal pada komputer. Ia memerlukan <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Tetingkap ini ditutup sebaik sahaja Tsuyu berjalan.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Salin</string>
     <string name="home_adb_dialog_view_command_button_send">Hantar</string>
     <string name="home_wireless_adb_title"><![CDATA[Mulakan melalui Penyahpepijatan wayarles]]></string>

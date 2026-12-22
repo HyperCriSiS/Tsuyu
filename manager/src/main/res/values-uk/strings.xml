@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Запуск через комп’ютер]]></string>
     <string name="home_adb_description"><![CDATA[Без root Tsuyu запускається через adb з комп’ютера. Це потрібно робити знову після кожного перезавантаження пристрою. Докладніше в <b><a href=\"%1$s\">довідці</a></b>.]]></string>
     <string name="home_adb_button_view_help">Читати довідку</string>
-    <string name="home_adb_button_view_command">Показати команду</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Спершу прочитайте довідку, там є додаткові відомості.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Увімкніть \"Налагодження USB\" в \"Параметрах розробника\".<br>2. Під’єднайте цей пристрій до комп’ютера кабелем USB і дозвольте доступ комп’ютеру на цьому екрані.<br>3. Виконайте цю команду в терміналі на комп’ютері. Для неї потрібен <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Це вікно закриється, щойно Tsuyu запрацює.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Копіювати</string>
     <string name="home_adb_dialog_view_command_button_send">Надіслати</string>
     <string name="home_wireless_adb_title"><![CDATA[Запуск через бездротове налагодження]]></string>

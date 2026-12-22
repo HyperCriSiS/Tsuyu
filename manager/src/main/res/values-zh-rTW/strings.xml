@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[透過電腦啟動]]></string>
     <string name="home_adb_description"><![CDATA[沒有 root 時，需要在電腦上透過 adb 啟動 Tsuyu。每次裝置重新開機後都必須再操作一次。詳情請參閱<b><a href=\"%1$s\">說明</a></b>。]]></string>
     <string name="home_adb_button_view_help">閱讀說明</string>
-    <string name="home_adb_button_view_command">查看指令</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* 請先閱讀說明，裡面有更多細節。]]></string>
+    <string name="start_computer_steps"><![CDATA[1. 在\"開發人員選項\"中開啟\"USB 偵錯\"。<br>2. 用 USB 傳輸線將本裝置連接到電腦，並在此畫面上允許該電腦。<br>3. 在電腦的終端機中執行此指令。需要 <a href=\"%2$s\">adb</a>。<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu 執行後，此視窗就會關閉。]]></string>
     <string name="home_adb_dialog_view_command_copy_button">複製</string>
     <string name="home_adb_dialog_view_command_button_send">傳送</string>
     <string name="home_wireless_adb_title"><![CDATA[透過無線偵錯啟動]]></string>

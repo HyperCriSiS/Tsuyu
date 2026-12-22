@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[გაშვება კომპიუტერთან დაკავშირებით]]></string>
     <string name="home_adb_description"><![CDATA[root-ის გარეშე Tsuyu კომპიუტერიდან adb-ით ეშვება. მოწყობილობის ყოველი გადატვირთვის შემდეგ ეს თავიდან არის საჭირო. დეტალებისთვის იხილეთ <b><a href="%1$s">დახმარება</a></b>.]]></string>
     <string name="home_adb_button_view_help">დახმარების წაკითხვა</string>
-    <string name="home_adb_button_view_command">ბრძანების ჩვენება</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* ჯერ წაიკითხეთ დახმარება, იქ მეტი დეტალია.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"დეველოპერის პარამეტრებში\" ჩართეთ \"USB გამართვა\".<br>2. დააკავშირეთ ეს მოწყობილობა კომპიუტერთან USB კაბელით და ამ ეკრანზე დაუშვით კომპიუტერი.<br>3. გაუშვით ეს ბრძანება კომპიუტერის ტერმინალში. მას სჭირდება <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>ეს ფანჯარა დაიხურება, როცა Tsuyu ამუშავდება.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">კოპირება</string>
     <string name="home_adb_dialog_view_command_button_send">გაგზავნა</string>
     <string name="home_wireless_adb_title"><![CDATA[გაშვება უსადენო გამართვით]]></string>

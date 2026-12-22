@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Uruchom przez komputer]]></string>
     <string name="home_adb_description"><![CDATA[Bez roota Tsuyu uruchamia się przez adb z komputera. Trzeba to powtórzyć po każdym ponownym uruchomieniu urządzenia. Szczegóły znajdziesz w <b><a href="%1$s">pomocy</a></b>.]]></string>
     <string name="home_adb_button_view_help">Czytaj pomoc</string>
-    <string name="home_adb_button_view_command">Pokaż polecenie</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Najpierw przeczytaj pomoc, zawiera dodatkowe informacje.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Włącz \"Debugowanie USB\" w \"Opcjach programisty\".<br>2. Podłącz to urządzenie do komputera kablem USB i zezwól na ten komputer na tym ekranie.<br>3. Uruchom to polecenie w terminalu na komputerze. Wymaga ono <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>To okno zamknie się, gdy Tsuyu zacznie działać.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiuj</string>
     <string name="home_adb_dialog_view_command_button_send">Wyślij</string>
     <string name="home_wireless_adb_title"><![CDATA[Uruchom przez debugowanie bezprzewodowe]]></string>

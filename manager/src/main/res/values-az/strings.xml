@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Kompüterə qoşulmaqla başlayın]]></string>
     <string name="home_adb_description"><![CDATA[Root olmadan Tsuyu kompüterdən adb ilə başladılır. Bu, cihaz hər dəfə yenidən yükləndikdən sonra təkrar lazımdır. Ətraflı məlumat üçün <b><a href="%1$s">kömək</a></b> bölməsinə baxın.]]></string>
     <string name="home_adb_button_view_help">Köməyi oxu</string>
-    <string name="home_adb_button_view_command">Əmrə bax</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Əvvəlcə köməyi oxuyun, orada əlavə məlumat var.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"Developer seçimləri\" bölməsində \"USB sazlama\" funksiyasını aktiv edin.<br>2. Bu cihazı USB kabeli ilə kompüterə qoşun və bu ekranda kompüterə icazə verin.<br>3. Bu əmri kompüterdəki terminalda icra edin. Bunun üçün <a href=\"%2$s\">adb</a> lazımdır.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu işə düşən kimi bu pəncərə bağlanır.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopyala</string>
     <string name="home_adb_dialog_view_command_button_send">Göndər</string>
     <string name="home_wireless_adb_title"><![CDATA[Simsiz sazlama ilə başladın]]></string>

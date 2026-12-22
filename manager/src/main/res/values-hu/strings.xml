@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Indítás számítógépről]]></string>
     <string name="home_adb_description"><![CDATA[Root nélkül a Tsuyu-t számítógépről, adb-vel lehet elindítani. Ezt az eszköz minden újraindítása után meg kell ismételni. Részletek a <b><a href="%1$s">súgóban</a></b>.]]></string>
     <string name="home_adb_button_view_help">Súgó megnyitása</string>
-    <string name="home_adb_button_view_command">Parancs megjelenítése</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Előbb olvassa el a súgót, további tudnivalók ott találhatók.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Kapcsolja be az \"USB-hibakeresés\" funkciót a \"Fejlesztői beállítások\" között.<br>2. Csatlakoztassa ezt az eszközt USB-kábellel a számítógéphez, és engedélyezze a számítógépet ezen a képernyőn.<br>3. Futtassa ezt a parancsot a számítógép termináljában. Ehhez <a href=\"%2$s\">adb</a> szükséges.<br><br><font face=\"monospace\">%1$s</font><br><br>Ez az ablak bezárul, amint a Tsuyu fut.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Másolás</string>
     <string name="home_adb_dialog_view_command_button_send">Küldés</string>
     <string name="home_wireless_adb_title"><![CDATA[Indítás vezeték nélküli hibakereséssel]]></string>

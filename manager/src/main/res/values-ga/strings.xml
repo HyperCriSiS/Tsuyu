@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Tosaigh ó ríomhaire]]></string>
     <string name="home_adb_description"><![CDATA[Gan root, tosaítear Tsuyu le adb ó ríomhaire. Tá sé seo riachtanach arís tar éis gach atosaithe den ghléas. Féach an <b><a href="%1$s">chabhair</a></b> le haghaidh sonraí.]]></string>
     <string name="home_adb_button_view_help">Léigh an chabhair</string>
-    <string name="home_adb_button_view_command">Taispeáin an t-ordú</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Léigh an chabhair ar dtús, tá tuilleadh sonraí ann.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Cuir \"Dífhabhtú USB\" air in \"Roghanna forbróra\".<br>2. Ceangail an gléas seo leis an ríomhaire le cábla USB agus ceadaigh an ríomhaire ar an scáileán seo.<br>3. Rith an t-ordú seo i dteirminéal ar an ríomhaire. Tá <a href=\"%2$s\">adb</a> ag teastáil uaidh.<br><br><font face=\"monospace\">%1$s</font><br><br>Dúnann an fhuinneog seo a luaithe a bhíonn Tsuyu ar siúl.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Cóipeáil</string>
     <string name="home_adb_dialog_view_command_button_send">Seol</string>
     <string name="home_wireless_adb_title"><![CDATA[Tosaigh trí dhífhabhtú gan sreang]]></string>

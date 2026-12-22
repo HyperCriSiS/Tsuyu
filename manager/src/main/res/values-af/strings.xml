@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Begin deur aan \'n rekenaar te koppel]]></string>
     <string name="home_adb_description"><![CDATA[Sonder root word Tsuyu met adb vanaf \'n rekenaar begin. Dit is ná elke herbegin van die toestel weer nodig. Kyk in die <b><a href="%1$s">hulp</a></b> vir besonderhede.]]></string>
     <string name="home_adb_button_view_help">Lees hulp</string>
-    <string name="home_adb_button_view_command">Wys opdrag</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Lees asseblief eers die hulp, dit bevat meer besonderhede.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Skakel \"USB-ontfouting\" aan in \"Ontwikkelaaropsies\".<br>2. Koppel hierdie toestel met \'n USB-kabel aan die rekenaar en laat die rekenaar op hierdie skerm toe.<br>3. Voer hierdie opdrag in \'n terminaal op die rekenaar uit. Dit benodig <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Hierdie venster sluit sodra Tsuyu loop.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopieer</string>
     <string name="home_adb_dialog_view_command_button_send">Stuur</string>
     <string name="home_wireless_adb_title"><![CDATA[Begin via draadlose ontfouting]]></string>

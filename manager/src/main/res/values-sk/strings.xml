@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Spustenie z počítača]]></string>
     <string name="home_adb_description"><![CDATA[Bez rootu sa Tsuyu spúšťa pomocou adb z počítača. Po každom reštarte zariadenia to treba urobiť znova. Podrobnosti nájdete v <b><a href="%1$s">pomocníkovi</a></b>.]]></string>
     <string name="home_adb_button_view_help">Čítať pomocníka</string>
-    <string name="home_adb_button_view_command">Zobraziť príkaz</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Najprv si prečítajte pomocníka, nájdete tam ďalšie podrobnosti.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Zapnite \"Ladenie cez USB\" v \"Možnostiach pre vývojárov\".<br>2. Pripojte toto zariadenie k počítaču káblom USB a na tejto obrazovke povoľte počítač.<br>3. Spustite tento príkaz v termináli na počítači. Vyžaduje <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Toto okno sa zavrie, keď bude Tsuyu spustené.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopírovať</string>
     <string name="home_adb_dialog_view_command_button_send">Odoslať</string>
     <string name="home_wireless_adb_title"><![CDATA[Spustenie cez bezdrôtové ladenie]]></string>

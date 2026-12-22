@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Стартување преку компјутер]]></string>
     <string name="home_adb_description"><![CDATA[Без root, Tsuyu се стартува со adb од компјутер. Тоа е потребно повторно по секое рестартирање на уредот. Погледнете ја <b><a href="%1$s">помошта</a></b> за детали.]]></string>
     <string name="home_adb_button_view_help">Прочитај ја помошта</string>
-    <string name="home_adb_button_view_command">Прикажи команда</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Прво прочитајте ја помошта, таму има повеќе детали.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Вклучете \"Отстранување грешки преку USB\" во \"Опции за програмери\".<br>2. Поврзете го уредов со компјутерот со USB кабел и дозволете го компјутерот на овој екран.<br>3. Извршете ја оваа команда во терминал на компјутерот. Потребен е <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Овој прозорец се затвора штом Tsuyu ќе се стартува.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Копирај</string>
     <string name="home_adb_dialog_view_command_button_send">Испрати</string>
     <string name="home_wireless_adb_title"><![CDATA[Стартување преку безжично отстранување грешки]]></string>

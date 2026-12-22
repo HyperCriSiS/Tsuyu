@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Iniciar por um computador]]></string>
     <string name="home_adb_description"><![CDATA[Sem root, o Tsuyu é iniciado com o adb a partir de um computador. Isso é necessário de novo após cada reinicialização do dispositivo. Veja os detalhes na <b><a href="%1$s">ajuda</a></b>.]]></string>
     <string name="home_adb_button_view_help">Ler a ajuda</string>
-    <string name="home_adb_button_view_command">Ver comando</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Leia a ajuda antes, ela traz mais detalhes.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Ative a \"Depuração USB\" nas \"Opções do desenvolvedor\".<br>2. Conecte este dispositivo ao computador com um cabo USB e permita o computador nesta tela.<br>3. Execute este comando em um terminal no computador. Ele precisa do <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Esta janela fecha quando o Tsuyu estiver em execução.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copiar</string>
     <string name="home_adb_dialog_view_command_button_send">Enviar</string>
     <string name="home_wireless_adb_title"><![CDATA[Iniciar pela depuração sem fio]]></string>

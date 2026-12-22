@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Hasi ordenagailu batetik]]></string>
     <string name="home_adb_description"><![CDATA[Root gabe, Tsuyu adb bidez hasten da ordenagailu batetik. Gailua berrabiarazten den bakoitzean egin behar da berriro. Xehetasunak <b><a href="%1$s">laguntzan</a></b>.]]></string>
     <string name="home_adb_button_view_help">Irakurri laguntza</string>
-    <string name="home_adb_button_view_command">Ikusi komandoa</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Irakurri lehenik laguntza, xehetasun gehiago ditu.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Aktibatu \"USB arazketa\" \"Garatzaileentzako aukerak\" atalean.<br>2. Konektatu gailu hau ordenagailura USB kable batekin eta baimendu ordenagailua pantaila honetan.<br>3. Exekutatu komando hau ordenagailuko terminal batean. <a href=\"%2$s\">adb</a> behar du.<br><br><font face=\"monospace\">%1$s</font><br><br>Leiho hau Tsuyu martxan dagoenean ixten da.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiatu</string>
     <string name="home_adb_dialog_view_command_button_send">Bidali</string>
     <string name="home_wireless_adb_title"><![CDATA[Hasi hari gabeko arazketarekin]]></string>

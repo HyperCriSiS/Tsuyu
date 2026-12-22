@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[کمپیوٹر کے ذریعے شروع کریں]]></string>
     <string name="home_adb_description"><![CDATA[Root کے بغیر Tsuyu کو کمپیوٹر سے adb کے ذریعے شروع کیا جاتا ہے۔ ڈیوائس کے ہر ری بوٹ کے بعد یہ دوبارہ کرنا پڑتا ہے۔ تفصیل کے لیے <b><a href=\"%1$s\">مدد</a></b> دیکھیں۔]]></string>
     <string name="home_adb_button_view_help">مدد پڑھیں</string>
-    <string name="home_adb_button_view_command">کمانڈ دکھائیں</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* براہ کرم پہلے مدد پڑھیں، اس میں مزید تفصیل موجود ہے۔]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"ڈیولپر کے اختیارات\" میں \"USB ڈیبگنگ\" آن کریں۔<br>2. اس آلے کو USB کیبل سے کمپیوٹر سے جوڑیں اور اس اسکرین پر کمپیوٹر کو اجازت دیں۔<br>3. کمپیوٹر کے ٹرمینل میں یہ کمانڈ چلائیں۔ اس کے لیے <a href=\"%2$s\">adb</a> درکار ہے۔<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu کے چلتے ہی یہ ونڈو بند ہو جاتی ہے۔]]></string>
     <string name="home_adb_dialog_view_command_copy_button">کاپی کریں</string>
     <string name="home_adb_dialog_view_command_button_send">بھیجیں</string>
     <string name="home_wireless_adb_title"><![CDATA[وائرلیس ڈیبگنگ کے ذریعے شروع کریں]]></string>

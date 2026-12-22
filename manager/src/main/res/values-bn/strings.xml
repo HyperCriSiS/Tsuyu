@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[কম্পিউটারে কানেক্ট করে শুরু করুন]]></string>
     <string name="home_adb_description"><![CDATA[root ছাড়া Tsuyu কম্পিউটার থেকে adb দিয়ে চালু করতে হয়। ডিভাইস প্রতিবার রিবুট হওয়ার পর এটি আবার করতে হবে। বিস্তারিত জানতে <b><a href="%1$s">সহায়তা</a></b> দেখুন।]]></string>
     <string name="home_adb_button_view_help">সহায়তা পড়ুন</string>
-    <string name="home_adb_button_view_command">কমান্ড দেখুন</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* আগে সহায়তা পড়ে নিন, সেখানে আরও বিস্তারিত আছে।]]></string>
+    <string name="start_computer_steps"><![CDATA[1. \"ডেভেলপার বিকল্প\"-এ \"USB ডিবাগিং\" চালু করুন।<br>2. USB কেবল দিয়ে এই ডিভাইসটি কম্পিউটারে যুক্ত করুন এবং এই স্ক্রিনে কম্পিউটারটিকে অনুমতি দিন।<br>3. কম্পিউটারের টার্মিনালে এই কমান্ডটি চালান। এর জন্য <a href=\"%2$s\">adb</a> লাগবে।<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu চালু হলেই এই উইন্ডো বন্ধ হয়ে যাবে।]]></string>
     <string name="home_adb_dialog_view_command_copy_button">কপি করুন</string>
     <string name="home_adb_dialog_view_command_button_send">পাঠান</string>
     <string name="home_wireless_adb_title"><![CDATA[ওয়্যারলেস ডিবাগিং দিয়ে চালু করুন]]></string>

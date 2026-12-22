@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Khởi động bằng máy tính]]></string>
     <string name="home_adb_description"><![CDATA[Nếu không có root, Tsuyu được khởi động bằng adb từ máy tính. Bạn cần làm lại sau mỗi lần khởi động lại thiết bị. Xem chi tiết trong <b><a href=\"%1$s\">phần trợ giúp</a></b>.]]></string>
     <string name="home_adb_button_view_help">Đọc trợ giúp</string>
-    <string name="home_adb_button_view_command">Xem lệnh</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Hãy đọc phần trợ giúp trước, trong đó có thêm chi tiết.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Bật \"Gỡ lỗi USB\" trong \"Tùy chọn nhà phát triển\".<br>2. Kết nối thiết bị này với máy tính bằng cáp USB và cho phép máy tính trên màn hình này.<br>3. Chạy lệnh này trong terminal trên máy tính. Lệnh này cần <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Cửa sổ này sẽ đóng khi Tsuyu đã chạy.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Sao chép</string>
     <string name="home_adb_dialog_view_command_button_send">Gửi</string>
     <string name="home_wireless_adb_title"><![CDATA[Khởi động bằng tính năng gỡ lỗi không dây]]></string>

@@ -7,8 +7,7 @@
     <string name="home_adb_title"><![CDATA[Bdu s tuqqna ɣer uselkim]]></string>
     <string name="home_adb_description"><![CDATA[War root, Tsuyu ibda s adb seg uselkim. Ayagi yettwasra i tikkelt nniḍen ɣer yal tikelt anda i tt-id-tessenqeḍ yibenk. Wali <b><a href="%1$s">tallalt</a></b> i wugar n tfaylin.]]></string>
     <string name="home_adb_button_view_help">Ɣer tallalt</string>
-    <string name="home_adb_button_view_command">Sken taladna</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Ɣer tallalt qbel, deg-s wugar n tmagit.]]></string>
+    <string name="start_computer_steps"><![CDATA[1. Rmed \"Asewk USB\" deg \"Iwellihen n uneflay\".<br>2. Qqen ibenk-a ɣer uselkim s usewlif USB, syen sireg aselkim deg ugdil-a.<br>3. Selkem taladna-a deg terminal ɣef uselkim. Yesra <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Asfaylu-a ad imdel akken kan ara iddu Tsuyu.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Nɣel</string>
     <string name="home_adb_dialog_view_command_button_send">Azen</string>
     <string name="home_wireless_adb_title"><![CDATA[Bdu s wudem n wayes n war ttawil]]></string>
