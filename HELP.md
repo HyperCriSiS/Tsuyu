@@ -66,6 +66,8 @@ adb tcpip 5555
 
 Tap an allowed app in the list on the home screen to see and limit what it may use. With the access log on, a tap opens the log instead, which leads to the permissions. Long-press apps to select several of them and allow them, revoke their access or apply a template to all of them at once. The top of the dialog shows where the app was installed from, when, and the start of its signing certificate, as in an access request.
 
+When an app loses its access or gets fewer rights, everything it started through Tsuyu ends, also commands that run in the background of a terminal. Allowing it again does not start them again.
+
 - **System services**: call Android's system services directly.
 - **Shell commands**: run commands with adb or root rights.
 - **User service**: run the app's own code in a process with adb or root rights.
