@@ -469,7 +469,7 @@
         <item quantity="other">Mỗi %1$d giờ</item>
     </plurals>
     <string name="settings_update_auto_install">Tự động cài bản cập nhật</string>
-    <string name="settings_update_auto_install_summary">Cài mà không hỏi ở nơi Android cho phép (Android 12 trở lên). Nếu không, một thông báo sẽ hiện ra.</string>
+    <string name="settings_update_auto_install_summary">Cài mà không hỏi khi Tsuyu đang chạy hoặc ở nơi Android cho phép (Android 12 trở lên). Nếu không, một thông báo sẽ hiện ra.</string>
     <string name="settings_whats_new">Hiển thị điểm mới sau khi cập nhật</string>
     <string name="whats_new_title">Có gì mới trong %s</string>
     <string name="whats_new_full_notes">Ghi chú phát hành đầy đủ</string>

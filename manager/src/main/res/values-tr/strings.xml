@@ -470,7 +470,7 @@
         <item quantity="other">%1$d saatte bir</item>
     </plurals>
     <string name="settings_update_auto_install">Güncellemeleri otomatik yükle</string>
-    <string name="settings_update_auto_install_summary">Android\'in izin verdiği yerlerde (Android 12 ve üzeri) sormadan yükler. Aksi halde bir bildirim görünür.</string>
+    <string name="settings_update_auto_install_summary">Tsuyu çalışırken veya Android\'in izin verdiği yerlerde (Android 12 ve üzeri) sormadan yükler. Aksi halde bir bildirim görünür.</string>
     <string name="settings_whats_new">Güncellemelerden sonra yenilikleri göster</string>
     <string name="whats_new_title">%s sürümündeki yenilikler</string>
     <string name="whats_new_full_notes">Tüm sürüm notları</string>

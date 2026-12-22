@@ -470,7 +470,7 @@
         <item quantity="other">ყოველ %1$d საათში</item>
     </plurals>
     <string name="settings_update_auto_install">განახლებების ავტომატურად დაყენება</string>
-    <string name="settings_update_auto_install_summary">დაყენება შეკითხვის გარეშე, სადაც Android ამას იძლევა (Android 12 და უფრო ახალი). წინააღმდეგ შემთხვევაში გამოჩნდება შეტყობინება.</string>
+    <string name="settings_update_auto_install_summary">დაყენება შეკითხვის გარეშე, სანამ Tsuyu გაშვებულია, ან სადაც Android ამას იძლევა (Android 12 და უფრო ახალი). წინააღმდეგ შემთხვევაში გამოჩნდება შეტყობინება.</string>
     <string name="settings_whats_new">სიახლეების ჩვენება განახლებების შემდეგ</string>
     <string name="whats_new_title">რა არის ახალი %s-ში</string>
     <string name="whats_new_full_notes">გამოშვების სრული შენიშვნები</string>

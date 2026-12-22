@@ -4,15 +4,18 @@ import android.content.Context
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import android.app.ActivityManager
 import android.app.PendingIntent
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.util.Log
 import android.widget.Toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 import moe.shizuku.manager.MainActivity
@@ -159,7 +162,8 @@ object UpdateHelper {
         if (version <= handled) return
         prefs.edit().putString(KEY_LAST_BACKGROUND_VERSION, version.toString()).apply()
         ActivityLog.add(ActivityLog.Event.UPDATE_FOUND, version.toString())
-        if (prefs.getBoolean(KEY_AUTO_INSTALL, false) && canInstall() && !needsSigningKey() && installQuietly()) return
+        if (prefs.getBoolean(KEY_AUTO_INSTALL, false) && (canInstall() || ShizukuStateMachine.isRunning()) &&
+            !needsSigningKey() && installQuietly()) return
         notifyUpdate(version.toString())
     }
 
@@ -171,9 +175,12 @@ object UpdateHelper {
     // Returns false when the install failed or needs the user. On success Android replaces
     // this process, so the call usually never returns.
     private suspend fun installQuietly(): Boolean {
+        // The user is updating right now.
+        if (!installing.tryLock()) return true
         // Any failure returns false, so the caller still posts the notification for this version.
         return try {
             val apk = downloadApk()
+            installThroughServer(apk, reopen = false).let { if (it != false || !canInstall()) return it == true }
             withTimeoutOrNull(120_000) {
                 suspendCancellableCoroutine { cont ->
                     appContext.installPackage(apk, onUserAction = { if (cont.isActive) cont.resume(false) }) { ok, msg ->
@@ -186,8 +193,39 @@ object UpdateHelper {
             if (e is CancellationException) throw e
             ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
             false
+        } finally {
+            installing.unlock()
         }
     }
+
+    // One at a time: another download would overwrite the file that is being installed.
+    private val installing = Mutex()
+
+    /**
+     * The running server installs the update, as "adb install" does. That needs no confirmation and no
+     * permission to install unknown apps. On success Android ends this process, so what is left to do is part
+     * of the command, in the background where it outlives the shell that the server ends with its client.
+     * False when no server answers or the manufacturer does not let adb install: then Android has to ask. Null
+     * when there was no answer in time: it may still install, so nothing else should.
+     */
+    private suspend fun installThroughServer(apk: File, reopen: Boolean): Boolean? = withContext(Dispatchers.IO) {
+        // One that hangs would take the whole time.
+        if (ServerShell.run("true") == null) return@withContext false
+        val user = UserHandleCompat.myUserId()
+        val install = "cmd package install -r -i ${app.packageName} --user $user -S ${apk.length()} <&3"
+        val open = if (reopen) " && am start --user $user -n ${app.packageName}/${MainActivity::class.java.name}" else ""
+        val output = ServerShell.run("sh", "-c", "exec 3<&0; { $install$open; } 2>&1 & wait",
+            input = apk, timeoutSeconds = SERVER_INSTALL_TIMEOUT)
+        if (output == null) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, "no answer from the server")
+        else if ("Success" !in output) Log.w("UpdateHelper", "install through the server: $output")
+        output?.contains("Success")
+    }
+
+    private const val SERVER_INSTALL_TIMEOUT = 120L
+
+    /** Whether the user is looking at the app right now, and not only its service runs. */
+    private fun isOnScreen() = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
+        .importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
 
     private fun notifyUpdate(version: String) {
         val nm = NotificationManagerCompat.from(appContext)
@@ -242,17 +280,18 @@ object UpdateHelper {
         return canInstall()
     }
 
+    private fun askToInstall() {
+        pendingUpdate = true
+        appContext.startActivity(
+            Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+    }
+
     suspend fun update() {
         if (!::latestRelease.isInitialized && !isUpdateAvailable()) return
 
-        if (!canInstall()) {
-            pendingUpdate = true
-            appContext.startActivity(
-                Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}"))
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            )
-            return
-        }
+        if (!canInstall() && !ShizukuStateMachine.isRunning()) return askToInstall()
 
         if (needsSigningKey()) {
             signingKeyRequest?.invoke()
@@ -261,7 +300,16 @@ object UpdateHelper {
         }
 
         toast(R.string.update_downloading)
+        // A second tap only shows again what is going on.
+        if (!installing.tryLock()) return
+        try {
+            downloadAndInstall()
+        } finally {
+            installing.unlock()
+        }
+    }
 
+    private suspend fun downloadAndInstall() {
         val apk = try {
             downloadApk()
         } catch (e: Exception) {
@@ -269,6 +317,14 @@ object UpdateHelper {
             toast(R.string.update_download_failed)
             return
         }
+
+        // The user asked for the update here, so the new version shows up again in place of the old one.
+        when (installThroughServer(apk, reopen = isOnScreen())) {
+            true -> return
+            null -> return toast(R.string.update_failed)
+            false -> Unit
+        }
+        if (!canInstall()) return askToInstall()
 
         // Staging copies the whole APK into the installer session, so it stays off the main thread.
         try {

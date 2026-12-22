@@ -470,7 +470,7 @@
         <item quantity="other">Kijujun %1$d ramaj</item>
     </plurals>
     <string name="settings_update_auto_install">Tik\'ak\'arisaj rakän ri b\'anoj</string>
-    <string name="settings_update_auto_install_summary">Nok majun nitz\'onox pa ri Android nuya\' b\'ey (Android 12 o k\'ak\'a\' chik). We man ke ri\', nik\'üt jun rutzijol.</string>
+    <string name="settings_update_auto_install_summary">Nok majun nitz\'onox toq ri Tsuyu nisamäj, o akuchi\' ri Android nuya\' b\'ey (Android 12 o k\'ak\'a\' chik). We man ke ri\', nik\'üt jun rutzijol.</string>
     <string name="settings_whats_new">Tik\'ut ri k\'ak\'a\' taq b\'anoj chi rij ri k\'ak\'arisanïk</string>
     <string name="whats_new_title">K\'ak\'a\' taq b\'anoj pa %s</string>
     <string name="whats_new_full_notes">Ronojel ri k\'exoj</string>

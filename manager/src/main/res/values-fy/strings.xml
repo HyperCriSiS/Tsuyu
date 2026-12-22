@@ -470,7 +470,7 @@
         <item quantity="other">Elke %1$d oeren</item>
     </plurals>
     <string name="settings_update_auto_install">Updates automatysk ynstallearje</string>
-    <string name="settings_update_auto_install_summary">Ynstallearje sûnder te freegjen wêr\'t Android it tastiet (Android 12 en nijer). Oars ferskynt in melding.</string>
+    <string name="settings_update_auto_install_summary">Ynstallearje sûnder te freegjen wylst Tsuyu rint, of wêr\'t Android it tastiet (Android 12 en nijer). Oars ferskynt in melding.</string>
     <string name="settings_whats_new">Nijs nei updates toane</string>
     <string name="whats_new_title">Nij yn %s</string>
     <string name="whats_new_full_notes">Folsleine útjefte-opmerkingen</string>

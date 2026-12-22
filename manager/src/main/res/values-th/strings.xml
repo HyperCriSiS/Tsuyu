@@ -469,7 +469,7 @@
         <item quantity="other">ทุก %1$d ชั่วโมง</item>
     </plurals>
     <string name="settings_update_auto_install">ติดตั้งการอัปเดตโดยอัตโนมัติ</string>
-    <string name="settings_update_auto_install_summary">ติดตั้งโดยไม่ถามในที่ที่ Android อนุญาต (Android 12 ขึ้นไป) มิฉะนั้นจะมีการแจ้งเตือน</string>
+    <string name="settings_update_auto_install_summary">ติดตั้งโดยไม่ถามขณะที่ Tsuyu ทำงานอยู่ หรือในที่ที่ Android อนุญาต (Android 12 ขึ้นไป) มิฉะนั้นจะมีการแจ้งเตือน</string>
     <string name="settings_whats_new">แสดงสิ่งใหม่หลังการอัปเดต</string>
     <string name="whats_new_title">มีอะไรใหม่ใน %s</string>
     <string name="whats_new_full_notes">บันทึกประจำรุ่นฉบับเต็ม</string>

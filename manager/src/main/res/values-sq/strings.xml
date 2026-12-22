@@ -470,7 +470,7 @@
         <item quantity="other">Çdo %1$d orë</item>
     </plurals>
     <string name="settings_update_auto_install">Instalo përditësimet automatikisht</string>
-    <string name="settings_update_auto_install_summary">Instalo pa pyetur aty ku e lejon Android (Android 12 e më i ri). Përndryshe shfaqet një njoftim.</string>
+    <string name="settings_update_auto_install_summary">Instalo pa pyetur ndërsa Tsuyu është në punë, ose aty ku e lejon Android (Android 12 e më i ri). Përndryshe shfaqet një njoftim.</string>
     <string name="settings_whats_new">Shfaq të rejat pas përditësimeve</string>
     <string name="whats_new_title">Çfarë ka të re në %s</string>
     <string name="whats_new_full_notes">Shënimet e plota të versionit</string>

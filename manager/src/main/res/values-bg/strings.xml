@@ -470,7 +470,7 @@
         <item quantity="other">На всеки %1$d часа</item>
     </plurals>
     <string name="settings_update_auto_install">Автоматично инсталиране на актуализациите</string>
-    <string name="settings_update_auto_install_summary">Инсталира без въпрос, където Android го позволява (Android 12 и по-нов). Иначе се показва известие.</string>
+    <string name="settings_update_auto_install_summary">Инсталира без въпрос, докато Tsuyu работи, или където Android го позволява (Android 12 и по-нов). Иначе се показва известие.</string>
     <string name="settings_whats_new">Показване на новостите след актуализации</string>
     <string name="whats_new_title">Какво е новото в %s</string>
     <string name="whats_new_full_notes">Пълни бележки за изданието</string>

@@ -470,7 +470,7 @@
         <item quantity="other">هر %1$d ساعت</item>
     </plurals>
     <string name="settings_update_auto_install">نصب خودکار به‌روزرسانی‌ها</string>
-    <string name="settings_update_auto_install_summary">در جاهایی که Android اجازه می‌دهد (Android 12 و جدیدتر) بدون پرسش نصب شود. در غیر این صورت یک اعلان نمایش داده می‌شود.</string>
+    <string name="settings_update_auto_install_summary">تا وقتی Tsuyu در حال اجراست، یا در جاهایی که Android اجازه می‌دهد (Android 12 و جدیدتر)، بدون پرسش نصب شود. در غیر این صورت یک اعلان نمایش داده می‌شود.</string>
     <string name="settings_whats_new">نمایش تازه‌ها پس از به‌روزرسانی</string>
     <string name="whats_new_title">تازه‌های %s</string>
     <string name="whats_new_full_notes">یادداشت‌های کامل انتشار</string>

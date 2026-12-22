@@ -469,7 +469,7 @@
         <item quantity="other">每 %1$d 小時</item>
     </plurals>
     <string name="settings_update_auto_install">自動安裝更新</string>
-    <string name="settings_update_auto_install_summary">在 Android 允許的情況下（Android 12 以上版本）不經詢問直接安裝，否則會顯示通知。</string>
+    <string name="settings_update_auto_install_summary">在 Tsuyu 執行時，或在 Android 允許的情況下（Android 12 以上版本），不經詢問直接安裝，否則會顯示通知。</string>
     <string name="settings_whats_new">更新後顯示新功能</string>
     <string name="whats_new_title">%s 的新功能</string>
     <string name="whats_new_full_notes">完整版本資訊</string>

@@ -472,7 +472,7 @@
         <item quantity="other">Každých %1$d hodín</item>
     </plurals>
     <string name="settings_update_auto_install">Inštalovať aktualizácie automaticky</string>
-    <string name="settings_update_auto_install_summary">Inštalovať bez opýtania, ak to Android umožňuje (Android 12 a novší). Inak sa zobrazí upozornenie.</string>
+    <string name="settings_update_auto_install_summary">Inštalovať bez opýtania, kým je Tsuyu spustené, alebo ak to Android umožňuje (Android 12 a novší). Inak sa zobrazí upozornenie.</string>
     <string name="settings_whats_new">Zobraziť novinky po aktualizáciách</string>
     <string name="whats_new_title">Čo je nové v %s</string>
     <string name="whats_new_full_notes">Úplné poznámky k vydaniu</string>

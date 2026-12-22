@@ -472,7 +472,7 @@
         <item quantity="other">Kóžde %1$d hodźin</item>
     </plurals>
     <string name="settings_update_auto_install">Aktualizacije awtomatisce instalować</string>
-    <string name="settings_update_auto_install_summary">Bjez prašenja instalować, hdźež Android to dowola (Android 12 a nowši). Hewak so zdźělenka pokazuje.</string>
+    <string name="settings_update_auto_install_summary">Bjez prašenja instalować, mjeztym zo Tsuyu běži, abo hdźež Android to dowola (Android 12 a nowši). Hewak so zdźělenka pokazuje.</string>
     <string name="settings_whats_new">Nowosće po aktualizacijach pokazać</string>
     <string name="whats_new_title">Nowosće w %s</string>
     <string name="whats_new_full_notes">Dospołne wersijowe informacije</string>

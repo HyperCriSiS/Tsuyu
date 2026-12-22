@@ -472,7 +472,7 @@
         <item quantity="other">Vsakih %1$d ur</item>
     </plurals>
     <string name="settings_update_auto_install">Samodejno namesti posodobitve</string>
-    <string name="settings_update_auto_install_summary">Namesti brez vprašanja, kjer Android to dovoljuje (Android 12 in novejši). Sicer se prikaže obvestilo.</string>
+    <string name="settings_update_auto_install_summary">Namesti brez vprašanja, medtem ko se Tsuyu izvaja, ali kjer Android to dovoljuje (Android 12 in novejši). Sicer se prikaže obvestilo.</string>
     <string name="settings_whats_new">Pokaži novosti po posodobitvah</string>
     <string name="whats_new_title">Novosti v %s</string>
     <string name="whats_new_full_notes">Celotne opombe ob izdaji</string>

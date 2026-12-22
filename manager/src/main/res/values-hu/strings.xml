@@ -470,7 +470,7 @@
         <item quantity="other">%1$d óránként</item>
     </plurals>
     <string name="settings_update_auto_install">Frissítések automatikus telepítése</string>
-    <string name="settings_update_auto_install_summary">Rákérdezés nélkül telepít, ahol az Android engedi (Android 12-től). Egyébként értesítés jelenik meg.</string>
+    <string name="settings_update_auto_install_summary">Rákérdezés nélkül telepít, amíg a Tsuyu fut, vagy ahol az Android engedi (Android 12-től). Egyébként értesítés jelenik meg.</string>
     <string name="settings_whats_new">Újdonságok megjelenítése frissítések után</string>
     <string name="whats_new_title">A(z) %s újdonságai</string>
     <string name="whats_new_full_notes">Teljes kiadási megjegyzések</string>

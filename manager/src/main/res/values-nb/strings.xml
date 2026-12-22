@@ -470,7 +470,7 @@
         <item quantity="other">Hver %1$d. time</item>
     </plurals>
     <string name="settings_update_auto_install">Installer oppdateringer automatisk</string>
-    <string name="settings_update_auto_install_summary">Installer uten å spørre der Android tillater det (Android 12 og nyere). Ellers vises et varsel.</string>
+    <string name="settings_update_auto_install_summary">Installer uten å spørre mens Tsuyu kjører, eller der Android tillater det (Android 12 og nyere). Ellers vises et varsel.</string>
     <string name="settings_whats_new">Vis nyheter etter oppdateringer</string>
     <string name="whats_new_title">Nytt i %s</string>
     <string name="whats_new_full_notes">Fullstendige versjonsmerknader</string>

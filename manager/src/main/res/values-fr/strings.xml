@@ -471,7 +471,7 @@
         <item quantity="other">Toutes les %1$d heures</item>
     </plurals>
     <string name="settings_update_auto_install">Installer les mises à jour automatiquement</string>
-    <string name="settings_update_auto_install_summary">Installe sans demander là où Android le permet (Android 12 et versions ultérieures). Sinon, une notification s\'affiche.</string>
+    <string name="settings_update_auto_install_summary">Installe sans demander tant que Tsuyu est en cours d\'exécution, ou là où Android le permet (Android 12 et versions ultérieures). Sinon, une notification s\'affiche.</string>
     <string name="settings_whats_new">Afficher les nouveautés après les mises à jour</string>
     <string name="whats_new_title">Nouveautés de %s</string>
     <string name="whats_new_full_notes">Notes de version complètes</string>

@@ -473,7 +473,7 @@
         <item quantity="other">Gach %1$d uair an chloig</item>
     </plurals>
     <string name="settings_update_auto_install">Suiteáil nuashonruithe go huathoibríoch</string>
-    <string name="settings_update_auto_install_summary">Suiteáil gan fiafraí nuair a cheadaíonn Android é (Android 12 agus níos nuaí). Seachas sin, taispeántar fógra.</string>
+    <string name="settings_update_auto_install_summary">Suiteáil gan fiafraí fad atá Tsuyu ar siúl, nó nuair a cheadaíonn Android é (Android 12 agus níos nuaí). Seachas sin, taispeántar fógra.</string>
     <string name="settings_whats_new">Taispeáin a bhfuil nua tar éis nuashonruithe</string>
     <string name="whats_new_title">Cad atá nua in %s</string>
     <string name="whats_new_full_notes">Nótaí eisiúna iomlána</string>

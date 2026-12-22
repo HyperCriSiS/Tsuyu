@@ -471,7 +471,7 @@
         <item quantity="other">Svakih %1$d sati</item>
     </plurals>
     <string name="settings_update_auto_install">Automatski instaliraj ažuriranja</string>
-    <string name="settings_update_auto_install_summary">Instalira bez pitanja gdje Android to dozvoljava (Android 12 i noviji). Inače se prikazuje obavještenje.</string>
+    <string name="settings_update_auto_install_summary">Instalira bez pitanja dok je Tsuyu pokrenut ili gdje Android to dozvoljava (Android 12 i noviji). Inače se prikazuje obavještenje.</string>
     <string name="settings_whats_new">Prikaži novosti nakon ažuriranja</string>
     <string name="whats_new_title">Šta je novo u %s</string>
     <string name="whats_new_full_notes">Potpune napomene o izdanju</string>

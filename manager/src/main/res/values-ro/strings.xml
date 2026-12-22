@@ -471,7 +471,7 @@
         <item quantity="other">La fiecare %1$d de ore</item>
     </plurals>
     <string name="settings_update_auto_install">Instalează automat actualizările</string>
-    <string name="settings_update_auto_install_summary">Instalează fără să întrebe acolo unde Android permite (Android 12 sau mai nou). Altfel apare o notificare.</string>
+    <string name="settings_update_auto_install_summary">Instalează fără să întrebe cât timp Tsuyu rulează sau acolo unde Android permite (Android 12 sau mai nou). Altfel apare o notificare.</string>
     <string name="settings_whats_new">Afișează noutățile după actualizări</string>
     <string name="whats_new_title">Noutăți în %s</string>
     <string name="whats_new_full_notes">Note de lansare complete</string>

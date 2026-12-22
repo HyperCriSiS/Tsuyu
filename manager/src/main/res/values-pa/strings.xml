@@ -470,7 +470,7 @@
         <item quantity="other">ਹਰ %1$d ਘੰਟੇ ਬਾਅਦ</item>
     </plurals>
     <string name="settings_update_auto_install">ਅੱਪਡੇਟ ਆਪਣੇ-ਆਪ ਇੰਸਟਾਲ ਕਰੋ</string>
-    <string name="settings_update_auto_install_summary">ਜਿੱਥੇ Android ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ (Android 12 ਅਤੇ ਨਵਾਂ), ਉੱਥੇ ਬਿਨਾਂ ਪੁੱਛੇ ਇੰਸਟਾਲ ਕਰੋ। ਨਹੀਂ ਤਾਂ ਇੱਕ ਸੂਚਨਾ ਆਉਂਦੀ ਹੈ।</string>
+    <string name="settings_update_auto_install_summary">ਜਦੋਂ Tsuyu ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਜਾਂ ਜਿੱਥੇ Android ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ (Android 12 ਅਤੇ ਨਵਾਂ), ਉੱਥੇ ਬਿਨਾਂ ਪੁੱਛੇ ਇੰਸਟਾਲ ਕਰੋ। ਨਹੀਂ ਤਾਂ ਇੱਕ ਸੂਚਨਾ ਆਉਂਦੀ ਹੈ।</string>
     <string name="settings_whats_new">ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਨਵਾਂ ਕੀ ਹੈ ਦਿਖਾਓ</string>
     <string name="whats_new_title">%s ਵਿੱਚ ਨਵਾਂ ਕੀ ਹੈ</string>
     <string name="whats_new_full_notes">ਪੂਰੇ ਰਿਲੀਜ਼ ਨੋਟ</string>

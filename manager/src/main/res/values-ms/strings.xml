@@ -469,7 +469,7 @@
         <item quantity="other">Setiap %1$d jam</item>
     </plurals>
     <string name="settings_update_auto_install">Pasang kemas kini secara automatik</string>
-    <string name="settings_update_auto_install_summary">Pasang tanpa bertanya jika Android membenarkannya (Android 12 dan lebih baharu). Jika tidak, pemberitahuan dipaparkan.</string>
+    <string name="settings_update_auto_install_summary">Pasang tanpa bertanya semasa Tsuyu berjalan, atau jika Android membenarkannya (Android 12 dan lebih baharu). Jika tidak, pemberitahuan dipaparkan.</string>
     <string name="settings_whats_new">Tunjukkan apa yang baharu selepas kemas kini</string>
     <string name="whats_new_title">Apa yang baharu dalam %s</string>
     <string name="whats_new_full_notes">Nota keluaran penuh</string>

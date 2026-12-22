@@ -472,7 +472,7 @@
         <item quantity="other">Kužde %1$d goźin</item>
     </plurals>
     <string name="settings_update_auto_install">Aktualizacije awtomatiski instalěrowaś</string>
-    <string name="settings_update_auto_install_summary">Bźez pšašanja instalěrowaś, źož Android to dowólujo (Android 12 a nowšy). Howac se powěźeńka pokažo.</string>
+    <string name="settings_update_auto_install_summary">Bźez pšašanja instalěrowaś, mjaztym až Tsuyu běžy, abo źož Android to dowólujo (Android 12 a nowšy). Howac se powěźeńka pokažo.</string>
     <string name="settings_whats_new">Nowosći pó aktualizacijach pokazaś</string>
     <string name="whats_new_title">Nowosći w %s</string>
     <string name="whats_new_full_notes">Dopołne wersijowe informacije</string>

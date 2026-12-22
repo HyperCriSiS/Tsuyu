@@ -470,7 +470,7 @@
         <item quantity="other">%1$d tunnin välein</item>
     </plurals>
     <string name="settings_update_auto_install">Asenna päivitykset automaattisesti</string>
-    <string name="settings_update_auto_install_summary">Asenna kysymättä, kun Android sallii sen (Android 12 ja uudemmat). Muuten näytetään ilmoitus.</string>
+    <string name="settings_update_auto_install_summary">Asenna kysymättä, kun Tsuyu on käynnissä tai kun Android sallii sen (Android 12 ja uudemmat). Muuten näytetään ilmoitus.</string>
     <string name="settings_whats_new">Näytä uudet ominaisuudet päivitysten jälkeen</string>
     <string name="whats_new_title">Uutta versiossa %s</string>
     <string name="whats_new_full_notes">Täydet julkaisutiedot</string>

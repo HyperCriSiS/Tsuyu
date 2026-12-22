@@ -470,7 +470,7 @@
         <item quantity="other">%1$d orduro</item>
     </plurals>
     <string name="settings_update_auto_install">Instalatu eguneratzeak automatikoki</string>
-    <string name="settings_update_auto_install_summary">Instalatu galdetu gabe Androidek onartzen duen lekuetan (Android 12 eta berriagoa). Bestela, jakinarazpen bat agertzen da.</string>
+    <string name="settings_update_auto_install_summary">Instalatu galdetu gabe Tsuyu martxan dagoenean, edo Androidek onartzen duen lekuetan (Android 12 eta berriagoa). Bestela, jakinarazpen bat agertzen da.</string>
     <string name="settings_whats_new">Erakutsi berritasunak eguneratzeen ondoren</string>
     <string name="whats_new_title">%s bertsioaren berritasunak</string>
     <string name="whats_new_full_notes">Bertsio-ohar osoak</string>

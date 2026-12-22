@@ -469,7 +469,7 @@
         <item quantity="other">%1$d 時間ごと</item>
     </plurals>
     <string name="settings_update_auto_install">アップデートを自動的にインストール</string>
-    <string name="settings_update_auto_install_summary">Android が許可する場合 (Android 12 以降)、確認なしでインストールします。それ以外の場合は通知が表示されます。</string>
+    <string name="settings_update_auto_install_summary">Tsuyu の実行中、または Android が許可する場合 (Android 12 以降) は、確認なしでインストールします。それ以外の場合は通知が表示されます。</string>
     <string name="settings_whats_new">アップデート後に新機能を表示</string>
     <string name="whats_new_title">%s の新機能</string>
     <string name="whats_new_full_notes">リリースノート全文</string>

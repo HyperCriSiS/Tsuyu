@@ -470,7 +470,7 @@
         <item quantity="other">Κάθε %1$d ώρες</item>
     </plurals>
     <string name="settings_update_auto_install">Αυτόματη εγκατάσταση ενημερώσεων</string>
-    <string name="settings_update_auto_install_summary">Εγκατάσταση χωρίς ερώτηση όπου το επιτρέπει το Android (Android 12 και νεότερο). Διαφορετικά εμφανίζεται ειδοποίηση.</string>
+    <string name="settings_update_auto_install_summary">Εγκατάσταση χωρίς ερώτηση όσο εκτελείται το Tsuyu ή όπου το επιτρέπει το Android (Android 12 και νεότερο). Διαφορετικά εμφανίζεται ειδοποίηση.</string>
     <string name="settings_whats_new">Εμφάνιση των νέων μετά από ενημερώσεις</string>
     <string name="whats_new_title">Τι νέο υπάρχει στο %s</string>
     <string name="whats_new_full_notes">Πλήρεις σημειώσεις έκδοσης</string>

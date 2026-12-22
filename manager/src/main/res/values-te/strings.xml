@@ -470,7 +470,7 @@
         <item quantity="other">ప్రతి %1$d గంటలకు</item>
     </plurals>
     <string name="settings_update_auto_install">అప్‌డేట్‌లను ఆటోమేటిక్‌గా ఇన్‌స్టాల్ చేయి</string>
-    <string name="settings_update_auto_install_summary">Android అనుమతించే చోట అడగకుండా ఇన్‌స్టాల్ చేస్తుంది (Android 12 మరియు ఆపై). లేదంటే నోటిఫికేషన్ వస్తుంది.</string>
+    <string name="settings_update_auto_install_summary">Tsuyu రన్ అవుతున్నప్పుడు, లేదా Android అనుమతించే చోట (Android 12 మరియు ఆపై) అడగకుండా ఇన్‌స్టాల్ చేస్తుంది. లేదంటే నోటిఫికేషన్ వస్తుంది.</string>
     <string name="settings_whats_new">అప్‌డేట్‌ల తర్వాత కొత్తవి చూపించు</string>
     <string name="whats_new_title">%sలో కొత్తవి</string>
     <string name="whats_new_full_notes">పూర్తి విడుదల గమనికలు</string>

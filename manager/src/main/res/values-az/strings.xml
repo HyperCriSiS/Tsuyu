@@ -470,7 +470,7 @@
         <item quantity="other">Hər %1$d saatdan bir</item>
     </plurals>
     <string name="settings_update_auto_install">Yeniləmələri avtomatik quraşdır</string>
-    <string name="settings_update_auto_install_summary">Android icazə verən yerdə soruşmadan quraşdırır (Android 12 və daha yeni). Əks halda bildiriş görünür.</string>
+    <string name="settings_update_auto_install_summary">Tsuyu işləyərkən və ya Android icazə verən yerdə (Android 12 və daha yeni) soruşmadan quraşdırır. Əks halda bildiriş görünür.</string>
     <string name="settings_whats_new">Yeniləmələrdən sonra yenilikləri göstər</string>
     <string name="whats_new_title">%s versiyasında yeniliklər</string>
     <string name="whats_new_full_notes">Tam buraxılış qeydləri</string>
