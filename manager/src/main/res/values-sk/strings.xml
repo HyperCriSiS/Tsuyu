@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu používa upozornenia na párovanie a na hlásenie problémov so spustením.</string>
     <string name="diagnostics_hint_boot">Spustenie pri štarte systému vyžaduje aj vypnutú optimalizáciu batérie a prístup k lokálnej sieti.</string>
     <string name="diagnostics_hint_service">Spustite ho na domovskej obrazovke.</string>
+    <string name="diagnostics_usb_default">Predvolená konfigurácia USB</string>
+    <string name="diagnostics_hint_usb_default">Android prepne USB pri každom uzamknutí obrazovky a to môže zastaviť Tsuyu. Možnosť \"Žiadny prenos dát\" tomu zabráni.</string>
+    <string name="usb_default_change_message">Nastaviť na \"Žiadny prenos dát\"? Môže to zastaviť Tsuyu. Ak sa samo znova nespustí, spustite ho znova.\n\nAk budete neskôr kopírovať súbory cez USB, v upozornení USB vyberte prenos súborov.</string>
+    <string name="usb_default_change">Zmeniť</string>
     <string name="diagnostics_copy_report">Kopírovať správu</string>
     <string name="diagnostics_report_copied">Správa skopírovaná</string>
     <string name="diagnostics_device">Známy problém na tomto zariadení</string>

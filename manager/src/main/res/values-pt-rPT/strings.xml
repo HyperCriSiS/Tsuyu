@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">O Tsuyu usa notificações para o emparelhamento e para comunicar problemas ao arrancar.</string>
     <string name="diagnostics_hint_boot">Iniciar no arranque também requer a otimização da bateria desativada e o acesso à rede local.</string>
     <string name="diagnostics_hint_service">Inicie no ecrã principal.</string>
+    <string name="diagnostics_usb_default">Configuração USB predefinida</string>
+    <string name="diagnostics_hint_usb_default">O Android alterna o USB sempre que o ecrã é bloqueado, e isso pode parar o Tsuyu. \"Sem transferência de dados\" evita isso.</string>
+    <string name="usb_default_change_message">Definir como \"Sem transferência de dados\"? Isto pode parar o Tsuyu. Se não voltar sozinho, inicie-o novamente.\n\nPara copiar ficheiros por USB mais tarde, escolha transferência de ficheiros na notificação USB.</string>
+    <string name="usb_default_change">Alterar</string>
     <string name="diagnostics_copy_report">Copiar relatório</string>
     <string name="diagnostics_report_copied">Relatório copiado</string>
     <string name="diagnostics_device">Problema conhecido neste dispositivo</string>

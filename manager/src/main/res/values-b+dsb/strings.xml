@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu wužywa powěsće za zwězanje a za rozpšawjanje startowych problemow.</string>
     <string name="diagnostics_hint_boot">Start pśi zachopjeńku systema trjeba teke wušaltowane optiměrowanje batarije a pśistup k lokalnej seśi.</string>
     <string name="diagnostics_hint_service">Startuj jen na startowem wobrazowce.</string>
+    <string name="diagnostics_usb_default">Standardna USB-konfiguracija</string>
+    <string name="diagnostics_hint_usb_default">Android pśešaltujo USB kuždy raz, gaž se wobrazowka zastajijo, a to móžo Tsuyu zastajiś. „Žedno pśenosowanje datow“ to zajźujo.</string>
+    <string name="usb_default_change_message">Na „Žedno pśenosowanje datow“ stajiś? To móžo Tsuyu zastajiś. Jolic se sam njewrośijo, startujśo jen znowa.\n\nAby pózdźej dataje pśez USB kopěrował, wubjeŕśo w USB-powěźeńce pśenosowanje datajow.</string>
+    <string name="usb_default_change">Změniś</string>
     <string name="diagnostics_copy_report">Rozpšawu kopěrowaś</string>
     <string name="diagnostics_report_copied">Rozpšawa kopěrowana</string>
     <string name="diagnostics_device">Znata problema na toś tom rěźe</string>

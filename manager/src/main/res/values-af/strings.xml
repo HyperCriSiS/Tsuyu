@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu gebruik kennisgewings vir paring en om beginprobleme te meld.</string>
     <string name="diagnostics_hint_boot">Begin by selflaai vereis ook dat batteryoptimering af is en plaaslike netwerktoegang aan is.</string>
     <string name="diagnostics_hint_service">Begin dit op die tuisskerm.</string>
+    <string name="diagnostics_usb_default">Verstek-USB-opstelling</string>
+    <string name="diagnostics_hint_usb_default">Android skakel USB oor elke keer as die skerm sluit, en dit kan Tsuyu stop. \"Geen dataoordrag\" voorkom dit.</string>
+    <string name="usb_default_change_message">Stel dit op \"Geen dataoordrag\"? Dit kan Tsuyu stop. As dit nie vanself terugkom nie, begin dit weer.\n\nOm later lêers oor USB te kopieer, kies lêeroordrag in die USB-kennisgewing.</string>
+    <string name="usb_default_change">Verander</string>
     <string name="diagnostics_copy_report">Kopieer verslag</string>
     <string name="diagnostics_report_copied">Verslag gekopieer</string>
     <string name="diagnostics_device">Bekende probleem op hierdie toestel</string>

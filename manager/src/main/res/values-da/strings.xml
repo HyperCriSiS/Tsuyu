@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu bruger notifikationer til parring og til at melde startproblemer.</string>
     <string name="diagnostics_hint_boot">Start ved opstart kræver også, at batterioptimering er slået fra, og at adgang til lokalt netværk er givet.</string>
     <string name="diagnostics_hint_service">Start den på startskærmen.</string>
+    <string name="diagnostics_usb_default">Standardkonfiguration for USB</string>
+    <string name="diagnostics_hint_usb_default">Android skifter USB-tilstand, hver gang skærmen låses, og det kan stoppe Tsuyu. “Ingen dataoverførsel” forhindrer det.</string>
+    <string name="usb_default_change_message">Vil du indstille den til “Ingen dataoverførsel”? Det kan stoppe Tsuyu. Hvis den ikke starter igen af sig selv, skal du starte den igen.\n\nHvis du senere vil kopiere filer via USB, skal du vælge filoverførsel i USB-notifikationen.</string>
+    <string name="usb_default_change">Skift</string>
     <string name="diagnostics_copy_report">Kopiér rapport</string>
     <string name="diagnostics_report_copied">Rapport kopieret</string>
     <string name="diagnostics_device">Kendt problem på denne enhed</string>

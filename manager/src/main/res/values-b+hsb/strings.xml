@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu wužiwa zdźělenki za zwjazanje a za zdźělenje startowych problemow.</string>
     <string name="diagnostics_hint_boot">Start při startowanju systema trjeba tež wupinjene optimowanje batorije a přistup k lokalnej syći.</string>
     <string name="diagnostics_hint_service">Startuj jón na startowej wobrazowce.</string>
+    <string name="diagnostics_usb_default">Standardna USB-konfiguracija</string>
+    <string name="diagnostics_hint_usb_default">Android přepina USB kóždy raz, hdyž so wobrazowka zawrje, a to móže Tsuyu zastajić. „Žane přenošowanje datow“ to zadźěwa.</string>
+    <string name="usb_default_change_message">Na „Žane přenošowanje datow“ stajić? To móže Tsuyu zastajić. Jeli so sam njewróći, startujće jón znowa.\n\nZo byšće pozdźišo dataje přez USB kopěrował, wubjerće w USB-zdźělence přenošowanje datajow.</string>
+    <string name="usb_default_change">Změnić</string>
     <string name="diagnostics_copy_report">Rozprawu kopěrować</string>
     <string name="diagnostics_report_copied">Rozprawa kopěrowana</string>
     <string name="diagnostics_device">Znaty problem na tutym graće</string>

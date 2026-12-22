@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu gebruikt meldingen voor het koppelen en om opstartproblemen te melden.</string>
     <string name="diagnostics_hint_boot">Starten bij opstarten vereist ook dat batterijoptimalisatie uit staat en toegang tot het lokale netwerk.</string>
     <string name="diagnostics_hint_service">Start het op het startscherm.</string>
+    <string name="diagnostics_usb_default">Standaard USB-configuratie</string>
+    <string name="diagnostics_hint_usb_default">Android schakelt USB om telkens als het scherm wordt vergrendeld, en daardoor kan Tsuyu stoppen. \"Geen gegevensoverdracht\" voorkomt dat.</string>
+    <string name="usb_default_change_message">Instellen op \"Geen gegevensoverdracht\"? Hierdoor kan Tsuyu stoppen. Start Tsuyu opnieuw als de app niet vanzelf terugkomt.\n\nWil je later bestanden via USB kopiëren, kies dan bestandsoverdracht in de USB-melding.</string>
+    <string name="usb_default_change">Wijzigen</string>
     <string name="diagnostics_copy_report">Rapport kopiëren</string>
     <string name="diagnostics_report_copied">Rapport gekopieerd</string>
     <string name="diagnostics_device">Bekend probleem op dit apparaat</string>

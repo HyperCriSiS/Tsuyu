@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu використовує сповіщення для з\'єднання та повідомлень про проблеми із запуском.</string>
     <string name="diagnostics_hint_boot">Для запуску під час завантаження також потрібно вимкнути оптимізацію батареї та дозволити доступ до локальної мережі.</string>
     <string name="diagnostics_hint_service">Запустіть його на головному екрані.</string>
+    <string name="diagnostics_usb_default">Конфігурація USB за умовчанням</string>
+    <string name="diagnostics_hint_usb_default">Android перемикає USB щоразу, коли блокується екран, і це може зупинити Tsuyu. Варіант \"Без передавання даних\" запобігає цьому.</string>
+    <string name="usb_default_change_message">Вибрати \"Без передавання даних\"? Це може зупинити Tsuyu. Якщо він не запуститься сам, запустіть його знову.\n\nЩоб пізніше копіювати файли через USB, виберіть передавання файлів у сповіщенні USB.</string>
+    <string name="usb_default_change">Змінити</string>
     <string name="diagnostics_copy_report">Копіювати звіт</string>
     <string name="diagnostics_report_copied">Звіт скопійовано</string>
     <string name="diagnostics_device">Відома проблема на цьому пристрої</string>

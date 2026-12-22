@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu იყენებს შეტყობინებებს დასაწყვილებლად და გაშვების პრობლემების შესახებ შესატყობინებლად.</string>
     <string name="diagnostics_hint_boot">ჩატვირთვისას გაშვებას სჭირდება ბატარეის ოპტიმიზაციის გამორთვა და ლოკალურ ქსელზე წვდომაც.</string>
     <string name="diagnostics_hint_service">გაუშვით მთავარ ეკრანზე.</string>
+    <string name="diagnostics_usb_default">USB-ის ნაგულისხმევი კონფიგურაცია</string>
+    <string name="diagnostics_hint_usb_default">Android USB-ს ეკრანის ყოველ დაბლოკვაზე გადართავს და ამან შეიძლება Tsuyu გააჩეროს. „მონაცემთა გადაცემის გარეშე“ ამას თავიდან აგაცილებთ.</string>
+    <string name="usb_default_change_message">დაყენდეს „მონაცემთა გადაცემის გარეშე“? ამან შეიძლება Tsuyu გააჩეროს. თუ ის თავისით არ აღდგება, ხელახლა გაუშვით.\n\nმოგვიანებით USB-ით ფაილების დასაკოპირებლად USB-ის შეტყობინებაში აირჩიეთ ფაილების გადაცემა.</string>
+    <string name="usb_default_change">შეცვლა</string>
     <string name="diagnostics_copy_report">ანგარიშის კოპირება</string>
     <string name="diagnostics_report_copied">ანგარიში დაკოპირდა</string>
     <string name="diagnostics_device">ამ მოწყობილობის ცნობილი პრობლემა</string>

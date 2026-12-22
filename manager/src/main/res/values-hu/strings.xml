@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">A Tsuyu értesítéseket használ a párosításhoz és az indítási problémák jelzéséhez.</string>
     <string name="diagnostics_hint_boot">Az indítás rendszerindításkor kikapcsolt akkumulátoroptimalizálást és helyi hálózati hozzáférést is igényel.</string>
     <string name="diagnostics_hint_service">Indítsa el a kezdőképernyőn.</string>
+    <string name="diagnostics_usb_default">Alapértelmezett USB-konfiguráció</string>
+    <string name="diagnostics_hint_usb_default">Az Android a képernyő minden lezárásakor átkapcsolja az USB-t, és ez leállíthatja a Tsuyut. A „Nincs adatátvitel” beállítás ezt megakadályozza.</string>
+    <string name="usb_default_change_message">Beállítja „Nincs adatátvitel” értékre? Ez leállíthatja a Tsuyut. Ha nem indul újra magától, indítsa el ismét.\n\nHa később USB-n keresztül szeretne fájlokat másolni, válassza a fájlátvitelt az USB-értesítésben.</string>
+    <string name="usb_default_change">Módosítás</string>
     <string name="diagnostics_copy_report">Jelentés másolása</string>
     <string name="diagnostics_report_copied">Jelentés másolva</string>
     <string name="diagnostics_device">Ismert probléma ezen az eszközön</string>

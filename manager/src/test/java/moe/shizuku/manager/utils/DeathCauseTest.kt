@@ -40,19 +40,29 @@ class DeathCauseTest {
 
     @Test
     fun fixFitsTheDevice() {
-        assertEquals(R.string.home_check_death_fix_samsung, DeathCause.USB_DEBUGGING_OFF.fix("samsung", 34))
-        assertEquals(R.string.home_check_death_fix_samsung, DeathCause.USB_CHANGED.fix("Samsung", 36))
-        assertEquals(R.string.home_check_death_fix_usb_config, DeathCause.USB_CHANGED.fix("samsung", 33))
-        assertNull(DeathCause.USB_DEBUGGING_OFF.fix("samsung", 33))
-        assertEquals(R.string.home_check_death_fix_xiaomi, DeathCause.USB_CHANGED.fix("Xiaomi", 35))
-        assertEquals(R.string.home_check_death_fix_usb_config, DeathCause.USB_CHANGED.fix("Google", 35))
-        assertNull(DeathCause.USB_DEBUGGING_OFF.fix("Xiaomi", 35))
+        assertEquals(R.string.home_check_death_fix_samsung, DeathCause.USB_DEBUGGING_OFF.fix("samsung", 34, null))
+        assertEquals(R.string.home_check_death_fix_samsung, DeathCause.USB_CHANGED.fix("Samsung", 36, null))
+        assertEquals(R.string.home_check_death_fix_usb_config, DeathCause.USB_CHANGED.fix("samsung", 33, null))
+        assertNull(DeathCause.USB_DEBUGGING_OFF.fix("samsung", 33, null))
+        assertEquals(R.string.home_check_death_fix_xiaomi, DeathCause.USB_CHANGED.fix("Xiaomi", 35, null))
+        assertEquals(R.string.home_check_death_fix_usb_config, DeathCause.USB_CHANGED.fix("Google", 35, null))
+        assertNull(DeathCause.USB_DEBUGGING_OFF.fix("Xiaomi", 35, null))
+    }
+
+    @Test
+    fun measuredUsbSettingReplacesTheGuess() {
+        for (cause in listOf(DeathCause.SCREEN_OFF, DeathCause.USB_CHANGED)) {
+            assertNull(cause.fix("samsung", 36, true))
+        }
+        assertNull(DeathCause.USB_CHANGED.fix("Google", 36, false))
+        assertEquals(R.string.home_check_death_fix_screen_off, DeathCause.SCREEN_OFF.fix("Google", 36, false))
+        assertNull(DeathCause.USB_DEBUGGING_OFF.fix("Google", 36, true))
     }
 
     @Test
     fun screenOffGetsTheWirelessFixEverywhere() {
         for (maker in listOf("samsung", "Xiaomi", "Google")) {
-            assertEquals(R.string.home_check_death_fix_screen_off, DeathCause.SCREEN_OFF.fix(maker, 35))
+            assertEquals(R.string.home_check_death_fix_screen_off, DeathCause.SCREEN_OFF.fix(maker, 35, null))
         }
     }
 

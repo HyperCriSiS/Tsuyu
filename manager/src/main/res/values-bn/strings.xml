@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu পেয়ারিংয়ের জন্য এবং চালু হওয়ার সমস্যা জানাতে বিজ্ঞপ্তি ব্যবহার করে।</string>
     <string name="diagnostics_hint_boot">বুটের সময় চালু করার জন্য ব্যাটারি অপ্টিমাইজেশন বন্ধ এবং লোকাল নেটওয়ার্ক অ্যাক্সেস চালু থাকা দরকার।</string>
     <string name="diagnostics_hint_service">হোম স্ক্রিন থেকে এটি চালু করুন।</string>
+    <string name="diagnostics_usb_default">ডিফল্ট USB কনফিগারেশন</string>
+    <string name="diagnostics_hint_usb_default">স্ক্রিন লক হলেই Android প্রতিবার USB মোড বদলায়, আর এতে Tsuyu বন্ধ হয়ে যেতে পারে। \"কোনও ডেটা ট্রান্সফার নয়\" এটি আটকায়।</string>
+    <string name="usb_default_change_message">এটি \"কোনও ডেটা ট্রান্সফার নয়\"-তে সেট করবেন? এতে Tsuyu বন্ধ হয়ে যেতে পারে। নিজে থেকে আবার চালু না হলে, আবার চালু করুন।\n\nপরে USB দিয়ে ফাইল কপি করতে, USB নোটিফিকেশনে ফাইল ট্রান্সফার বেছে নিন।</string>
+    <string name="usb_default_change">পরিবর্তন করুন</string>
     <string name="diagnostics_copy_report">রিপোর্ট কপি করুন</string>
     <string name="diagnostics_report_copied">রিপোর্ট কপি হয়েছে</string>
     <string name="diagnostics_device">এই ডিভাইসে পরিচিত সমস্যা</string>

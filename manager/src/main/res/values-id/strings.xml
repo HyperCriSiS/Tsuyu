@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu menggunakan notifikasi untuk pemasangan dan untuk melaporkan masalah saat memulai.</string>
     <string name="diagnostics_hint_boot">Mulai saat boot juga memerlukan optimalisasi baterai dinonaktifkan dan akses jaringan lokal.</string>
     <string name="diagnostics_hint_service">Mulai dari layar utama.</string>
+    <string name="diagnostics_usb_default">Konfigurasi USB default</string>
+    <string name="diagnostics_hint_usb_default">Android mengganti mode USB setiap kali layar terkunci, dan itu dapat menghentikan Tsuyu. \"Tidak ada transfer data\" mencegahnya.</string>
+    <string name="usb_default_change_message">Setel ke \"Tidak ada transfer data\"? Ini dapat menghentikan Tsuyu. Jika tidak berjalan lagi dengan sendirinya, mulai lagi.\n\nUntuk menyalin file lewat USB nanti, pilih transfer file di notifikasi USB.</string>
+    <string name="usb_default_change">Ubah</string>
     <string name="diagnostics_copy_report">Salin laporan</string>
     <string name="diagnostics_report_copied">Laporan disalin</string>
     <string name="diagnostics_device">Masalah umum di perangkat ini</string>

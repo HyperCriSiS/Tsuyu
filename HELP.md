@@ -28,6 +28,7 @@ The **Log** tab, filtered by **Boot**, shows every step of the last start on boo
 Tsuyu stops when the system ends its service. Common causes:
 
 - **Developer options or USB debugging turned off.** Both must stay on while Tsuyu runs.
+- **USB switches when the screen locks.** With any other **Default USB configuration** in Developer options than *No data transfer*, Android restarts adb each time the screen locks. **Diagnostics** in Settings shows this and can change it.
 - **Battery optimization.** Set the battery usage of Tsuyu to *Unrestricted*.
 - **Restricted adb permissions.** Some manufacturers limit what adb may do. The app shows a hint when it detects this. Usually an option in Developer options lifts the limit; its name differs between manufacturers.
 

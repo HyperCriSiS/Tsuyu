@@ -218,6 +218,10 @@
     <string name="diagnostics_hint_notifications">Tsuyu uporablja obvestila za seznanjanje in za poročanje o težavah pri zagonu.</string>
     <string name="diagnostics_hint_boot">Zagon ob vklopu zahteva tudi izklopljeno optimizacijo baterije in dostop do lokalnega omrežja.</string>
     <string name="diagnostics_hint_service">Zaženite ga na začetnem zaslonu.</string>
+    <string name="diagnostics_usb_default">Privzeta konfiguracija USB</string>
+    <string name="diagnostics_hint_usb_default">Android preklopi USB ob vsakem zaklepu zaslona in to lahko ustavi Tsuyu. Možnost \"Brez prenosa podatkov\" to prepreči.</string>
+    <string name="usb_default_change_message">Želite nastaviti \"Brez prenosa podatkov\"? To lahko ustavi Tsuyu. Če se ne zažene znova sam, ga zaženite.\n\nČe želite pozneje kopirati datoteke prek USB, v obvestilu USB izberite prenos datotek.</string>
+    <string name="usb_default_change">Spremeni</string>
     <string name="diagnostics_copy_report">Kopiraj poročilo</string>
     <string name="diagnostics_report_copied">Poročilo kopirano</string>
     <string name="diagnostics_device">Znana težava na tej napravi</string>
