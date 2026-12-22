@@ -45,9 +45,9 @@ public final class Scopes {
         return UserHandleCompat.getUserId(callingUid) == userId;
     }
 
-    /** As many names as the manager lets the user choose. */
-    static final int MAX_SERVICES = 32;
-    static final int MAX_SERVICE_LENGTH = 200;
+    /** Enough to take only a few of the system services from an app: a device has about 240, some more. */
+    public static final int MAX_SERVICES = 512;
+    public static final int MAX_SERVICE_LENGTH = 200;
 
     /** Whether the named system services are few and short enough to store. Null and empty mean all services. */
     static boolean validServices(@Nullable List<String> services) {

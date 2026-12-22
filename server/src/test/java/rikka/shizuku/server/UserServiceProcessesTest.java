@@ -1,9 +1,16 @@
 package rikka.shizuku.server;
 
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
+
+import java.util.Arrays;
+import java.util.List;
+
+import rikka.rish.ClientEnv;
 
 public class UserServiceProcessesTest {
 
@@ -51,5 +58,22 @@ public class UserServiceProcessesTest {
         // A client's own process that inherited the server environment and picked a similar name
         assertFalse(UserServiceProcesses.hasToken("CLASSPATH=/data/app/" + MANAGER + "-1/base.apk\0", null));
         assertFalse(UserServiceProcesses.hasToken("X_SHIZUKU_USER_SERVICE_TOKEN=a\0", null));
+    }
+
+    @Test
+    public void findsWhatAnAppStarted() {
+        assertTrue(UserServiceProcesses.isOfClient("PATH=/system/bin\0TSUYU_CLIENT_UID=10123\0", 10123));
+        assertFalse(UserServiceProcesses.isOfClient("PATH=/system/bin\0TSUYU_CLIENT_UID=10123\0", 1012));
+        assertFalse(UserServiceProcesses.isOfClient(ENV, 10123));
+    }
+
+    @Test
+    public void marksWithTheUidOfTheCallerOnly() {
+        assertArrayEquals(new String[]{"A=1", "TSUYU_CLIENT_UID=10123"},
+                ClientEnv.mark(new String[]{"TSUYU_CLIENT_UID=10999", "A=1", "TSUYU_CLIENT_UID="}, 10123));
+        // Without an environment of its own, the process gets that of the server, as before.
+        List<String> inherited = Arrays.asList(ClientEnv.mark(null, 10123));
+        assertEquals(System.getenv().size() + 1, inherited.size());
+        assertEquals("TSUYU_CLIENT_UID=10123", inherited.get(inherited.size() - 1));
     }
 }

@@ -54,7 +54,7 @@ object Backup {
     private const val KEY_OFFERED = "backup_restore_offered"
     private const val MAX_SIZE = 1 shl 20
     private const val MAX_GRANTS = 1000
-    private const val MAX_SERVICES = 32
+    private const val MAX_SIGNERS = 32
     private const val MAX_TEXT = 200
     private val PACKAGE = Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+""")
     private val DIGEST = Regex("[0-9a-f]{64}")
@@ -182,8 +182,8 @@ object Backup {
             json["package"].text()?.takeIf(PACKAGE::matches) ?: return null,
             json["user"].number()?.intOrNull?.takeIf { it >= 0 } ?: return null,
             json["scopes"].number()?.intOrNull?.takeIf { it in 0..Scopes.ALL }?.let(Scopes::fromBackup) ?: return null,
-            json["services"].texts(MAX_SERVICES)?.takeIf { list -> list.none { it.isBlank() } } ?: return null,
-            json["signers"].texts(MAX_SERVICES)?.takeIf { list -> list.isNotEmpty() && list.all(DIGEST::matches) } ?: return null,
+            json["services"].texts(Scopes.MAX_SERVICES)?.takeIf { list -> list.none { it.isBlank() } } ?: return null,
+            json["signers"].texts(MAX_SIGNERS)?.takeIf { list -> list.isNotEmpty() && list.all(DIGEST::matches) } ?: return null,
         )
     }
 

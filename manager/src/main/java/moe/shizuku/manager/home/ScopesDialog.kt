@@ -38,6 +38,7 @@ import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.content.asActivity
 import rikka.shizuku.Shizuku
 import rikka.shizuku.TsuyuConstants
+import rikka.shizuku.server.Scopes
 
 private val SCOPES = listOf(
     TsuyuConstants.SCOPE_BINDER to R.string.scope_binder,
@@ -52,9 +53,6 @@ private val SCOPES = listOf(
     TsuyuConstants.SCOPE_EVENT_PACKAGES to R.string.scope_event_packages,
     TsuyuConstants.SCOPE_EVENT_APP_OPS to R.string.scope_event_app_ops,
 )
-
-private const val MAX_SERVICES = 32
-private const val MAX_SERVICE_LENGTH = 200
 
 // A line of `service list`: "12\tpackage: [android.content.pm.IPackageManager]".
 private val SERVICE_LINE = Regex("""^\d+\s+\S+: \[(.+)]$""")
@@ -74,10 +72,10 @@ fun scopesSummary(context: Context, scopes: Int, services: List<String>): String
  * checked, null when more are checked than the server keeps.
  */
 internal fun servicesToSave(checked: Collection<String>, listed: Collection<String>): List<String>? {
-    val names = checked.map { it.trim() }.filter { it.isNotEmpty() && it.length <= MAX_SERVICE_LENGTH }.distinct()
+    val names = checked.map { it.trim() }.filter { it.isNotEmpty() && it.length <= Scopes.MAX_SERVICE_LENGTH }.distinct()
     return when {
         listed.isNotEmpty() && names.containsAll(listed) -> emptyList()
-        names.size > MAX_SERVICES -> null
+        names.size > Scopes.MAX_SERVICES -> null
         else -> names
     }
 }
@@ -284,7 +282,7 @@ private fun showScopes(
         val noService = boxes[0].isChecked && noServiceChecked(chosen(), listed)
         val chosen = if (boxes[0].isChecked && !noService) servicesToSave(chosen(), listed) else stored
         if (chosen == null) {
-            Toast.makeText(context, context.getString(R.string.scope_services_too_many, MAX_SERVICES), Toast.LENGTH_LONG).show()
+            Toast.makeText(context, context.getString(R.string.scope_services_too_many, Scopes.MAX_SERVICES), Toast.LENGTH_LONG).show()
             return null
         }
         return SCOPES.filterIndexed { index, _ -> boxes[index].isChecked && !(index == 0 && noService) }
