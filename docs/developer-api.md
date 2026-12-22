@@ -195,6 +195,30 @@ int result = Tsuyu.putSetting(TsuyuConstants.SETTING_NAMESPACE_GLOBAL,
 Only the namespace `global` with the keys `window_animation_scale`, `transition_animation_scale` and
 `animator_duration_scale` is accepted, each with a number from 0 to 10.
 
+### In place of shell commands
+
+A typed operation tells your app what happened and needs no command to be parsed. It also has a scope of its own,
+so it works when the user does not let your app run shell commands.
+
+| Command | Operation |
+|---|---|
+| `pm enable`, `pm disable-user` | `setAppEnabled` |
+| `pm enable` and `pm disable` of a part, `pm default-state` | `setComponentEnabled` |
+| `pm suspend`, `pm unsuspend` | `setPackagesSuspended` |
+| `pm hide`, `pm unhide` | `setAppHidden` |
+| `am force-stop` | `forceStop` |
+| `pm clear` | `clearAppData`, or `clearAppCache` for the cache alone |
+| `pm install`, `pm install-multiple` | `installPackage` |
+| `pm uninstall --user` | `uninstallPackage` |
+| `pm install-existing` | `installExistingPackage` |
+| `appops set` | `setAppOpMode` |
+| `pm grant`, `pm revoke` | `grantRuntimePermission`, `revokeRuntimePermission` |
+| `settings put global` with an animation scale | `putSetting` |
+
+Permissions that Android does not ask the user for, such as `WRITE_SECURE_SETTINGS`, are accepted only while your
+app may also run shell commands. There is no operation for other commands, such as `dumpsys deviceidle whitelist`.
+A user service can do those.
+
 ### Check first
 
 ```java
