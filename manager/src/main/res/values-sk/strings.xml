@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Stav spustenia</string>
     <string name="notification_service_starting">Tsuyu sa spúšťa…</string>
     <string name="notification_service_start_failed">Tsuyu sa nepodarilo spustiť.</string>
+    <string name="start_failed_no_binder">Služba sa spustila, ale do minúty neodpovedala. Skúste to znova. Ak sa to stáva vždy, \"Diagnostika\" ukáže, čo vaše zariadenie potrebuje.</string>
+    <string name="start_failed_no_binder_oppo">Služba sa spustila, ale neodpovedala. ColorOS, OxygenOS a realme UI ju blokujú, kým v \"Možnostiach pre vývojárov\" nezapnete \"Zakázať sledovanie povolení\". Zapnite to a potom spustite znova.</string>
+    <string name="start_failed_other">\"Diagnostika\" ukáže, čo chýba. Technické podrobnosti sú v logu.</string>
     <string name="notification_service_start_no_root">Prístup root nebol udelený.</string>
     <string name="notification_working">Pracuje sa…</string>
     <string name="notification_channel_adb_pairing">Párovanie bezdrôtového ladenia</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu sa spúšťa…</string>
     <string name="wadb_notification_wifi_required">Čaká sa na Wi-Fi</string>
     <string name="wadb_notification_retry">Čaká sa na ďalší pokus</string>
-    <string name="wadb_error_title">Spustenie pri štarte zariadenia zlyhalo</string>
-    <string name="wadb_error_notify_dev">Ťuknutím to nahlásite vývojárovi.</string>
     <string name="wadb_permission_error_notification_title">Chýba povolenie</string>
     <string name="wadb_permission_error_notification_content">Spustenie pri štarte zariadenia vyžaduje povolenie WRITE_SECURE_SETTINGS. Ťuknutím zobrazíte, ako ho udeliť.</string>
     <string name="wadb_notification_channel">Automatické spustenie cez ADB</string>

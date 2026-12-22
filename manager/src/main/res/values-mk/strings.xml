@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Статус на стартување</string>
     <string name="notification_service_starting">Tsuyu се стартува…</string>
     <string name="notification_service_start_failed">Tsuyu не можеше да се стартува.</string>
+    <string name="start_failed_no_binder">Услугата е стартувана, но не одговори во рок од една минута. Обидете се повторно. Ако тоа се случува секогаш, „Дијагностика“ покажува што му е потребно на вашиот уред.</string>
+    <string name="start_failed_no_binder_oppo">Услугата е стартувана, но не одговори. ColorOS, OxygenOS и realme UI ја блокираат додека не се вклучи „Оневозможи следење дозволи“ во Опции за програмери. Вклучете го, па стартувајте повторно.</string>
+    <string name="start_failed_other">„Дијагностика“ покажува што недостасува. Техничките детали се во логот.</string>
     <string name="notification_service_start_no_root">Root-пристапот не е доделен.</string>
     <string name="notification_working">Се работи…</string>
     <string name="notification_channel_adb_pairing">Спарување за безжично отстранување грешки</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu се стартува…</string>
     <string name="wadb_notification_wifi_required">Се чека Wi-Fi</string>
     <string name="wadb_notification_retry">Се чека следниот обид</string>
-    <string name="wadb_error_title">Стартувањето при вклучување не успеа</string>
-    <string name="wadb_error_notify_dev">Допрете за да го пријавите кај програмерот.</string>
     <string name="wadb_permission_error_notification_title">Недостасува дозвола</string>
     <string name="wadb_permission_error_notification_content">Стартувањето при вклучување ја бара дозволата WRITE_SECURE_SETTINGS. Допрете за да видите како да ја доделите.</string>
     <string name="wadb_notification_channel">Автоматско стартување преку ADB</string>

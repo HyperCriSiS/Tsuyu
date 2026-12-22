@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">시작 상태</string>
     <string name="notification_service_starting">Tsuyu 시작 중…</string>
     <string name="notification_service_start_failed">Tsuyu를 시작하지 못했어요.</string>
+    <string name="start_failed_no_binder">서비스를 시작했지만 1분 안에 응답하지 않았습니다. 다시 시도하세요. 매번 이런 경우 \"진단\"에서 기기에 필요한 설정을 확인할 수 있습니다.</string>
+    <string name="start_failed_no_binder_oppo">서비스를 시작했지만 응답하지 않았습니다. ColorOS, OxygenOS, realme UI는 \"개발자 옵션\"에서 \"권한 모니터링 비활성화\"를 켤 때까지 서비스를 차단합니다. 켠 다음 다시 시작하세요.</string>
+    <string name="start_failed_other">\"진단\"에서 무엇이 빠졌는지 확인할 수 있습니다. 기술적인 세부 정보는 로그에 있습니다.</string>
     <string name="notification_service_start_no_root">root 권한이 허용되지 않았어요.</string>
     <string name="notification_working">작업 중…</string>
     <string name="notification_channel_adb_pairing">무선 디버깅 페어링</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu 시작 중…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi를 기다리는 중</string>
     <string name="wadb_notification_retry">다음 시도를 기다리는 중</string>
-    <string name="wadb_error_title">부팅 시 시작 실패</string>
-    <string name="wadb_error_notify_dev">눌러서 개발자에게 알리세요.</string>
     <string name="wadb_permission_error_notification_title">권한 없음</string>
     <string name="wadb_permission_error_notification_content">부팅 시 시작에는 WRITE_SECURE_SETTINGS 권한이 필요해요. 눌러서 권한을 부여하는 방법을 확인하세요.</string>
     <string name="wadb_notification_channel">ADB로 자동 시작</string>

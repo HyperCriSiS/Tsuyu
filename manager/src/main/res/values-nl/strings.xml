@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Startstatus</string>
     <string name="notification_service_starting">Tsuyu wordt gestart…</string>
     <string name="notification_service_start_failed">Tsuyu kan niet starten.</string>
+    <string name="start_failed_no_binder">De service is gestart, maar reageerde niet binnen een minuut. Probeer het opnieuw. Gebeurt dit elke keer, dan laat \"Diagnose\" zien wat je apparaat nodig heeft.</string>
+    <string name="start_failed_no_binder_oppo">De service is gestart, maar reageerde niet. ColorOS, OxygenOS en realme UI blokkeren die totdat \"Toestemmingscontrole uitschakelen\" aanstaat in \"Ontwikkelaarsopties\". Zet dit aan en start daarna opnieuw.</string>
+    <string name="start_failed_other">\"Diagnose\" laat zien wat er ontbreekt. De technische details staan in de log.</string>
     <string name="notification_service_start_no_root">Rootrechten zijn niet verleend.</string>
     <string name="notification_working">Bezig…</string>
     <string name="notification_channel_adb_pairing">Koppelen voor draadloze foutopsporing</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu wordt gestart…</string>
     <string name="wadb_notification_wifi_required">Wachten op wifi</string>
     <string name="wadb_notification_retry">Wachten op de volgende poging</string>
-    <string name="wadb_error_title">Starten bij opstarten mislukt</string>
-    <string name="wadb_error_notify_dev">Tik om dit aan de ontwikkelaar te melden.</string>
     <string name="wadb_permission_error_notification_title">Machtiging ontbreekt</string>
     <string name="wadb_permission_error_notification_content">Starten bij opstarten vereist de machtiging WRITE_SECURE_SETTINGS. Tik om te zien hoe je die verleent.</string>
     <string name="wadb_notification_channel">Automatisch starten via ADB</string>

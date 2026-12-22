@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Stato di avvio</string>
     <string name="notification_service_starting">Avvio di Tsuyu in corso…</string>
     <string name="notification_service_start_failed">Impossibile avviare Tsuyu.</string>
+    <string name="start_failed_no_binder">Il servizio è stato avviato ma non ha risposto entro un minuto. Riprova. Se succede ogni volta, Diagnostica mostra cosa serve al tuo dispositivo.</string>
+    <string name="start_failed_no_binder_oppo">Il servizio è stato avviato ma non ha risposto. ColorOS, OxygenOS e realme UI lo bloccano finché \"Disattiva monitoraggio autorizzazioni\" non è attivo in Opzioni sviluppatore. Attivalo, poi avvia di nuovo.</string>
+    <string name="start_failed_other">Diagnostica mostra cosa manca. I dettagli tecnici sono nel log.</string>
     <string name="notification_service_start_no_root">Accesso root non concesso.</string>
     <string name="notification_working">Operazione in corso…</string>
     <string name="notification_channel_adb_pairing">Accoppiamento debug wireless</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Avvio di Tsuyu in corso…</string>
     <string name="wadb_notification_wifi_required">In attesa del Wi-Fi</string>
     <string name="wadb_notification_retry">In attesa del prossimo tentativo</string>
-    <string name="wadb_error_title">Avvio all\'accensione non riuscito</string>
-    <string name="wadb_error_notify_dev">Tocca per segnalarlo allo sviluppatore.</string>
     <string name="wadb_permission_error_notification_title">Autorizzazione mancante</string>
     <string name="wadb_permission_error_notification_content">L\'avvio all\'accensione richiede l\'autorizzazione WRITE_SECURE_SETTINGS. Tocca per vedere come concederla.</string>
     <string name="wadb_notification_channel">Avvio automatico tramite ADB</string>

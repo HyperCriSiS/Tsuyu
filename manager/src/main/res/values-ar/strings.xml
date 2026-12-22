@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">حالة التشغيل</string>
     <string name="notification_service_starting">جارٍ تشغيل Tsuyu…</string>
     <string name="notification_service_start_failed">تعذّر تشغيل Tsuyu.</string>
+    <string name="start_failed_no_binder">تم بدء الخدمة لكنها لم تستجب خلال دقيقة. حاول مرة أخرى. إذا تكرر ذلك في كل مرة، ستعرض لك صفحة التشخيص ما يحتاج إليه جهازك.</string>
+    <string name="start_failed_no_binder_oppo">تم بدء الخدمة لكنها لم تستجب. يحظرها ColorOS وOxygenOS وrealme UI إلى أن يتم تفعيل \"إيقاف مراقبة الأذونات\" في خيارات المطور. فعّله ثم ابدأ من جديد.</string>
+    <string name="start_failed_other">تعرض صفحة التشخيص ما ينقص. التفاصيل التقنية في السجل.</string>
     <string name="notification_service_start_no_root">لم يتم منح إذن الوصول إلى root.</string>
     <string name="notification_working">جارٍ العمل…</string>
     <string name="notification_channel_adb_pairing">إقران التصحيح اللاسلكي</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">جارٍ تشغيل Tsuyu…</string>
     <string name="wadb_notification_wifi_required">في انتظار Wi-Fi</string>
     <string name="wadb_notification_retry">في انتظار المحاولة التالية</string>
-    <string name="wadb_error_title">تعذّر التشغيل عند بدء النظام</string>
-    <string name="wadb_error_notify_dev">المس للإبلاغ عن ذلك للمطوّر.</string>
     <string name="wadb_permission_error_notification_title">الإذن غير متوفر</string>
     <string name="wadb_permission_error_notification_content">يحتاج التشغيل عند بدء النظام إلى إذن WRITE_SECURE_SETTINGS. المس لمعرفة كيفية منحه.</string>
     <string name="wadb_notification_channel">التشغيل التلقائي عبر ADB</string>

@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Startstatus</string>
     <string name="notification_service_starting">Tsuyu startet …</string>
     <string name="notification_service_start_failed">Tsuyu konnte nicht starten.</string>
+    <string name="start_failed_no_binder">Der Dienst wurde gestartet, hat aber innerhalb einer Minute nicht geantwortet. Versuche es noch einmal. Passiert das jedes Mal, zeigt die Diagnose, was dein Gerät braucht.</string>
+    <string name="start_failed_no_binder_oppo">Der Dienst wurde gestartet, hat aber nicht geantwortet. ColorOS, OxygenOS und realme UI blockieren ihn, bis in den Entwickleroptionen „Berechtigungsüberwachung deaktivieren“ eingeschaltet ist. Schalte es ein und starte dann erneut.</string>
+    <string name="start_failed_other">Die Diagnose zeigt, was fehlt. Die technischen Details stehen im Protokoll.</string>
     <string name="notification_service_start_no_root">Root-Rechte wurden nicht erteilt.</string>
     <string name="notification_working">Läuft …</string>
     <string name="notification_channel_adb_pairing">Kopplung für Debugging über WLAN</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu startet …</string>
     <string name="wadb_notification_wifi_required">Wartet auf WLAN</string>
     <string name="wadb_notification_retry">Wartet auf nächsten Versuch</string>
-    <string name="wadb_error_title">Fehler beim Start beim Booten</string>
-    <string name="wadb_error_notify_dev">Tippen, um den Entwickler zu informieren.</string>
     <string name="wadb_permission_error_notification_title">Berechtigung fehlt</string>
     <string name="wadb_permission_error_notification_content">Für den Start beim Booten braucht Tsuyu WRITE_SECURE_SETTINGS. Tippen, um zu sehen, wie sie erteilt wird.</string>
     <string name="wadb_notification_channel">Automatischer Start über ADB</string>

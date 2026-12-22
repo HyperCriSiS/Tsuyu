@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Trạng thái khởi động</string>
     <string name="notification_service_starting">Tsuyu đang khởi động…</string>
     <string name="notification_service_start_failed">Tsuyu không thể khởi động.</string>
+    <string name="start_failed_no_binder">Dịch vụ đã được khởi động nhưng không phản hồi trong vòng một phút. Hãy thử lại. Nếu lần nào cũng vậy, \"Chẩn đoán\" sẽ cho biết thiết bị của bạn cần gì.</string>
+    <string name="start_failed_no_binder_oppo">Dịch vụ đã được khởi động nhưng không phản hồi. ColorOS, OxygenOS và realme UI chặn dịch vụ cho đến khi bật \"Tắt giám sát quyền\" trong \"Tùy chọn nhà phát triển\". Hãy bật tùy chọn này rồi khởi động lại.</string>
+    <string name="start_failed_other">\"Chẩn đoán\" cho biết còn thiếu gì. Chi tiết kỹ thuật nằm trong Log.</string>
     <string name="notification_service_start_no_root">Chưa được cấp quyền truy cập root.</string>
     <string name="notification_working">Đang xử lý…</string>
     <string name="notification_channel_adb_pairing">Ghép nối gỡ lỗi không dây</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Đang khởi động Tsuyu…</string>
     <string name="wadb_notification_wifi_required">Đang chờ Wi-Fi</string>
     <string name="wadb_notification_retry">Đang chờ lần thử tiếp theo</string>
-    <string name="wadb_error_title">Khởi động cùng thiết bị không thành công</string>
-    <string name="wadb_error_notify_dev">Nhấn để báo cho nhà phát triển.</string>
     <string name="wadb_permission_error_notification_title">Thiếu quyền</string>
     <string name="wadb_permission_error_notification_content">Khởi động cùng thiết bị cần quyền WRITE_SECURE_SETTINGS. Nhấn để xem cách cấp quyền.</string>
     <string name="wadb_notification_channel">Tự động khởi động qua ADB</string>

@@ -1,9 +1,6 @@
 package moe.shizuku.manager.settings
 
 import android.app.Dialog
-import android.app.NotificationManager
-import android.content.Context
-import android.content.DialogInterface
 import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import moe.shizuku.manager.app.AppAlertDialogBuilder
@@ -12,7 +9,6 @@ import moe.shizuku.manager.databinding.BugReportDialogBinding
 import moe.shizuku.manager.ktx.asLink
 import moe.shizuku.manager.ktx.applyTemplateArgs
 import moe.shizuku.manager.utils.CustomTabsHelper
-import moe.shizuku.manager.worker.AdbStartWorker
 
 class BugReportDialog : DialogFragment() {
 
@@ -48,17 +44,6 @@ class BugReportDialog : DialogFragment() {
                 dialog.cancel()
             }
             .create()
-    }
-
-    override fun onCancel(dialog: DialogInterface) {
-        super.onCancel(dialog)
-        val nm = requireContext().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.cancel(AdbStartWorker.NOTIFICATION_ID)
-    }
-
-    override fun onDismiss(dialog: DialogInterface) {
-        super.onDismiss(dialog)
-        if (activity is BugReportDialogActivity) activity?.finish()
     }
 
 }

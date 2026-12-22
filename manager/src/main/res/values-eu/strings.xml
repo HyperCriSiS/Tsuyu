@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Hasierako egoera</string>
     <string name="notification_service_starting">Tsuyu hasten…</string>
     <string name="notification_service_start_failed">Tsuyu ezin izan da hasi.</string>
+    <string name="start_failed_no_binder">Zerbitzua abiarazi da, baina ez du erantzun minutu batean. Saiatu berriro. Beti gertatzen bada, Diagnostikoa atalak zure gailuak zer behar duen erakusten du.</string>
+    <string name="start_failed_no_binder_oppo">Zerbitzua abiarazi da, baina ez du erantzun. ColorOS, OxygenOS eta realme UI-k blokeatu egiten dute \"Garatzaileentzako aukerak\" atalean \"Desgaitu baimenen monitorizazioa\" aktibatu arte. Aktibatu eta abiarazi berriro.</string>
+    <string name="start_failed_other">Diagnostikoa atalak zer falta den erakusten du. Xehetasun teknikoak erregistroan daude.</string>
     <string name="notification_service_start_no_root">Ez da root sarbiderik eman.</string>
     <string name="notification_working">Lanean…</string>
     <string name="notification_channel_adb_pairing">Hari gabeko arazketaren parekatzea</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu hasten…</string>
     <string name="wadb_notification_wifi_required">Wi-Firen zain</string>
     <string name="wadb_notification_retry">Hurrengo saiakeraren zain</string>
-    <string name="wadb_error_title">Abiaraztean hasteak huts egin du</string>
-    <string name="wadb_error_notify_dev">Sakatu garatzaileari jakinarazteko.</string>
     <string name="wadb_permission_error_notification_title">Baimena falta da</string>
     <string name="wadb_permission_error_notification_content">Abiaraztean hasteak WRITE_SECURE_SETTINGS baimena behar du. Sakatu nola eman ikusteko.</string>
     <string name="wadb_notification_channel">ADB bidezko hasiera automatikoa</string>

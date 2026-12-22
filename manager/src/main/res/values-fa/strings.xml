@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">وضعیت شروع</string>
     <string name="notification_service_starting">Tsuyu در حال شروع است…</string>
     <string name="notification_service_start_failed">Tsuyu شروع نشد.</string>
+    <string name="start_failed_no_binder">سرویس راه‌اندازی شد اما ظرف یک دقیقه پاسخ نداد. دوباره امتحان کنید. اگر هر بار این اتفاق می‌افتد، عیب‌یابی نشان می‌دهد دستگاهتان به چه چیزی نیاز دارد.</string>
+    <string name="start_failed_no_binder_oppo">سرویس راه‌اندازی شد اما پاسخ نداد. ColorOS، OxygenOS و realme UI تا زمانی که «غیرفعال کردن نظارت بر مجوزها» در گزینه‌های برنامه‌نویس روشن نشود آن را مسدود می‌کنند. آن را روشن کنید و دوباره شروع کنید.</string>
+    <string name="start_failed_other">عیب‌یابی نشان می‌دهد چه چیزی کم است. جزئیات فنی در Log است.</string>
     <string name="notification_service_start_no_root">دسترسی root داده نشد.</string>
     <string name="notification_working">در حال کار…</string>
     <string name="notification_channel_adb_pairing">جفت‌سازی اشکال‌زدایی بی‌سیم</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu در حال شروع است…</string>
     <string name="wadb_notification_wifi_required">در انتظار Wi-Fi</string>
     <string name="wadb_notification_retry">در انتظار تلاش بعدی</string>
-    <string name="wadb_error_title">شروع هنگام راه‌اندازی ناموفق بود</string>
-    <string name="wadb_error_notify_dev">برای گزارش به توسعه‌دهنده ضربه بزنید.</string>
     <string name="wadb_permission_error_notification_title">مجوز وجود ندارد</string>
     <string name="wadb_permission_error_notification_content">«شروع هنگام راه‌اندازی» به مجوز WRITE_SECURE_SETTINGS نیاز دارد. برای دیدن روش اعطای آن ضربه بزنید.</string>
     <string name="wadb_notification_channel">شروع خودکار از طریق ADB</string>

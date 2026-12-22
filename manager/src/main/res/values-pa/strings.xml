@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਸਥਿਤੀ</string>
     <string name="notification_service_starting">Tsuyu ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ…</string>
     <string name="notification_service_start_failed">Tsuyu ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+    <string name="start_failed_no_binder">ਸੇਵਾ ਸ਼ੁਰੂ ਕੀਤੀ ਗਈ ਪਰ ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਜਵਾਬ ਨਹੀਂ ਮਿਲਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। ਜੇ ਇਹ ਹਰ ਵਾਰ ਹੁੰਦਾ ਹੈ, ਤਾਂ \"ਡਾਇਗਨੌਸਟਿਕਸ\" ਦੱਸਦਾ ਹੈ ਕਿ ਤੁਹਾਡੇ ਡੀਵਾਈਸ ਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ।</string>
+    <string name="start_failed_no_binder_oppo">ਸੇਵਾ ਸ਼ੁਰੂ ਕੀਤੀ ਗਈ ਪਰ ਕੋਈ ਜਵਾਬ ਨਹੀਂ ਮਿਲਿਆ। ColorOS, OxygenOS ਅਤੇ realme UI ਇਸਨੂੰ ਤਦ ਤੱਕ ਬਲੌਕ ਕਰਦੇ ਹਨ ਜਦੋਂ ਤੱਕ \"ਡਿਵੈਲਪਰ ਵਿਕਲਪ\" ਵਿੱਚ \"ਇਜਾਜ਼ਤ ਨਿਗਰਾਨੀ ਬੰਦ ਕਰੋ\" ਚਾਲੂ ਨਾ ਹੋਵੇ। ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।</string>
+    <string name="start_failed_other">\"ਡਾਇਗਨੌਸਟਿਕਸ\" ਦੱਸਦਾ ਹੈ ਕਿ ਕੀ ਘੱਟ ਹੈ। ਤਕਨੀਕੀ ਵੇਰਵੇ ਲੌਗ ਵਿੱਚ ਹਨ।</string>
     <string name="notification_service_start_no_root">root ਪਹੁੰਚ ਨਹੀਂ ਦਿੱਤੀ ਗਈ।</string>
     <string name="notification_working">ਕੰਮ ਜਾਰੀ ਹੈ…</string>
     <string name="notification_channel_adb_pairing">ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਜੋੜਾਬੱਧ ਕਰਨਾ</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi ਦੀ ਉਡੀਕ ਹੈ</string>
     <string name="wadb_notification_retry">ਅਗਲੀ ਕੋਸ਼ਿਸ਼ ਦੀ ਉਡੀਕ ਹੈ</string>
-    <string name="wadb_error_title">ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ</string>
-    <string name="wadb_error_notify_dev">ਡਿਵੈਲਪਰ ਨੂੰ ਰਿਪੋਰਟ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ।</string>
     <string name="wadb_permission_error_notification_title">ਇਜਾਜ਼ਤ ਗੁੰਮ ਹੈ</string>
     <string name="wadb_permission_error_notification_content">ਬੂਟ ਹੋਣ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰਨ ਲਈ WRITE_SECURE_SETTINGS ਇਜਾਜ਼ਤ ਲੋੜੀਂਦੀ ਹੈ। ਇਹ ਦੇਣ ਦਾ ਤਰੀਕਾ ਦੇਖਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
     <string name="wadb_notification_channel">ADB ਰਾਹੀਂ ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਹੋਣਾ</string>

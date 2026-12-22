@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">გაშვების სტატუსი</string>
     <string name="notification_service_starting">Tsuyu ეშვება…</string>
     <string name="notification_service_start_failed">Tsuyu-ს გაშვება ვერ მოხერხდა.</string>
+    <string name="start_failed_no_binder">სერვისი გაეშვა, მაგრამ ერთი წუთის განმავლობაში არ უპასუხა. სცადეთ ხელახლა. თუ ეს ყოველ ჯერზე ხდება, „დიაგნოსტიკა“ გაჩვენებთ, რა სჭირდება თქვენს მოწყობილობას.</string>
+    <string name="start_failed_no_binder_oppo">სერვისი გაეშვა, მაგრამ არ უპასუხა. ColorOS, OxygenOS და realme UI მას ბლოკავს, სანამ დეველოპერის პარამეტრებში „ნებართვების მონიტორინგის გათიშვა“ არ ჩაირთვება. ჩართეთ და ხელახლა გაუშვით.</string>
+    <string name="start_failed_other">„დიაგნოსტიკა“ გაჩვენებთ, რა აკლია. ტექნიკური დეტალები ჟურნალშია.</string>
     <string name="notification_service_start_no_root">root წვდომა არ მიენიჭა.</string>
     <string name="notification_working">მიმდინარეობს მუშაობა…</string>
     <string name="notification_channel_adb_pairing">უსადენო გამართვის დაწყვილება</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu ეშვება…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi-ის მოლოდინი</string>
     <string name="wadb_notification_retry">შემდეგი მცდელობის მოლოდინი</string>
-    <string name="wadb_error_title">გაშვება ჩატვირთვისას ვერ მოხერხდა</string>
-    <string name="wadb_error_notify_dev">შეეხეთ, რომ დეველოპერს შეატყობინოთ.</string>
     <string name="wadb_permission_error_notification_title">ნებართვა აკლია</string>
     <string name="wadb_permission_error_notification_content">გაშვებას ჩატვირთვისას სჭირდება ნებართვა WRITE_SECURE_SETTINGS. შეეხეთ, რომ ნახოთ, როგორ მიანიჭოთ.</string>
     <string name="wadb_notification_channel">ავტომატური გაშვება ADB-ით</string>

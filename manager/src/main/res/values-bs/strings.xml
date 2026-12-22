@@ -272,6 +272,9 @@
     <string name="notification_channel_service_status">Status pokretanja</string>
     <string name="notification_service_starting">Tsuyu se pokreće…</string>
     <string name="notification_service_start_failed">Tsuyu se nije mogao pokrenuti.</string>
+    <string name="start_failed_no_binder">Usluga je pokrenuta, ali nije odgovorila u roku od jedne minute. Pokušajte ponovo. Ako se to dešava svaki put, Dijagnostika pokazuje šta je potrebno vašem uređaju.</string>
+    <string name="start_failed_no_binder_oppo">Usluga je pokrenuta, ali nije odgovorila. ColorOS, OxygenOS i realme UI je blokiraju dok se u opcijama za programere ne uključi \"Onemogući praćenje dozvola\". Uključite to, pa pokrenite ponovo.</string>
+    <string name="start_failed_other">Dijagnostika pokazuje šta nedostaje. Tehnički detalji su u zapisniku.</string>
     <string name="notification_service_start_no_root">Root pristup nije odobren.</string>
     <string name="notification_working">Rad u toku…</string>
     <string name="notification_channel_adb_pairing">Uparivanje bežičnog otklanjanja grešaka</string>
@@ -308,8 +311,6 @@
     <string name="wadb_notification_title">Tsuyu se pokreće…</string>
     <string name="wadb_notification_wifi_required">Čekanje na Wi-Fi</string>
     <string name="wadb_notification_retry">Čekanje na sljedeći pokušaj</string>
-    <string name="wadb_error_title">Pokretanje pri podizanju sistema nije uspjelo</string>
-    <string name="wadb_error_notify_dev">Dodirnite da prijavite programeru.</string>
     <string name="wadb_permission_error_notification_title">Nedostaje dozvola</string>
     <string name="wadb_permission_error_notification_content">Pokretanje pri podizanju sistema zahtijeva dozvolu WRITE_SECURE_SETTINGS. Dodirnite da vidite kako je dodijeliti.</string>
     <string name="wadb_notification_channel">Automatsko pokretanje putem ADB-a</string>
