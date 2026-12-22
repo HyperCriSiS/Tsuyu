@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">A MIUI i HyperOS, activeu també \"Depuració USB (Configuració de seguretat)\" i definiu l\'estalvi de bateria de Tsuyu com a \"Sense restriccions\".</string>
     <string name="diagnostics_vendor_samsung">One UI posa en repòs les aplicacions no utilitzades. Afegiu Tsuyu a \"Aplicacions que mai no dormen\" a la configuració de la bateria.</string>
     <string name="diagnostics_vendor_huawei">EMUI i MagicOS tanquen les aplicacions en segon pla. Definiu Tsuyu com a \"Gestiona manualment\" a l\'inici d\'aplicacions i permeteu-ho tot.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS i realme UI aturen les aplicacions en segon pla i poden desactivar la depuració sense fil. Permeteu l\'activitat en segon pla per a Tsuyu a la configuració de la bateria.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS i realme UI aturen les aplicacions en segon pla i poden desactivar la depuració sense fil. Permeteu l\'activitat en segon pla per a Tsuyu a la configuració de la bateria. Si les aplicacions no poden obtenir accés, activeu \"Desactiva la supervisió de permisos\" a les opcions per a desenvolupadors i reinicieu Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS i OriginOS aturen les aplicacions en segon pla. Permeteu un consum d\'energia alt en segon pla per a Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS i itel OS tanquen les aplicacions en segon pla. Permeteu l\'inici automàtic de Tsuyu i establiu el seu ús de la bateria a \"Sense restriccions\". Si la vinculació amb la notificació no funciona, activeu \"Vinculació clàssica\" a la configuració.</string>
     <string name="settings_advanced">Avançat</string>
     <string name="settings_legacy_pairing">Vinculació clàssica</string>
     <string name="settings_legacy_pairing_summary">Introdueix el codi de vinculació en un diàleg en lloc d\'una notificació</string>

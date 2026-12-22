@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI, HyperOSలో \"USB debugging (Security settings)\"ను కూడా ఆన్ చేసి, Tsuyu కోసం బ్యాటరీ సేవర్‌ను \"పరిమితులు లేవు\"కు సెట్ చేయండి.</string>
     <string name="diagnostics_vendor_samsung">One UI ఉపయోగించని యాప్‌లను స్లీప్‌లో ఉంచుతుంది. బ్యాటరీ సెట్టింగ్‌లలో Tsuyuను \"ఎప్పుడూ స్లీప్ కాని యాప్‌లు\"కు జోడించండి.</string>
     <string name="diagnostics_vendor_huawei">EMUI, MagicOS బ్యాక్‌గ్రౌండ్ యాప్‌లను మూసివేస్తాయి. యాప్ ప్రారంభం కింద Tsuyuను \"మాన్యువల్‌గా నిర్వహించు\"కు సెట్ చేసి, అన్నింటినీ అనుమతించండి.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS, realme UI బ్యాక్‌గ్రౌండ్ యాప్‌లను ఆపుతాయి, వైర్‌లెస్ డీబగ్గింగ్‌ను ఆఫ్ చేయవచ్చు. బ్యాటరీ సెట్టింగ్‌లలో Tsuyuకు బ్యాక్‌గ్రౌండ్ కార్యకలాపాన్ని అనుమతించండి.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS, realme UI బ్యాక్‌గ్రౌండ్ యాప్‌లను ఆపుతాయి, వైర్‌లెస్ డీబగ్గింగ్‌ను ఆఫ్ చేయవచ్చు. బ్యాటరీ సెట్టింగ్‌లలో Tsuyuకు బ్యాక్‌గ్రౌండ్ కార్యకలాపాన్ని అనుమతించండి. యాప్‌లకు యాక్సెస్ లభించకపోతే, డెవలపర్ ఎంపికలలో \"డెవలపర్ ఎంపికలు\"లో \"అనుమతి పర్యవేక్షణను నిలిపివేయి\" ఆన్ చేసి, Tsuyuను మళ్లీ ప్రారంభించండి.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS, OriginOS బ్యాక్‌గ్రౌండ్ యాప్‌లను ఆపుతాయి. Tsuyuకు బ్యాక్‌గ్రౌండ్‌లో అధిక విద్యుత్ వినియోగాన్ని అనుమతించండి.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS, itel OS బ్యాక్‌గ్రౌండ్ యాప్‌లను మూసివేస్తాయి. Tsuyuకు ఆటో-స్టార్ట్‌ను అనుమతించి, దాని బ్యాటరీ వినియోగాన్ని \"పరిమితి లేదు\"కు సెట్ చేయండి. నోటిఫికేషన్‌తో జత చేయడం పని చేయకపోతే, సెట్టింగ్‌లలో \"పాత పద్ధతిలో జత చేయడం\"ను ఆన్ చేయండి.</string>
     <string name="settings_advanced">అధునాతన</string>
     <string name="settings_legacy_pairing">పాత పద్ధతిలో జత చేయడం</string>
     <string name="settings_legacy_pairing_summary">నోటిఫికేషన్‌కు బదులుగా డైలాగ్‌లో జత చేసే కోడ్‌ను నమోదు చేయండి</string>

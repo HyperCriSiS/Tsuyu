@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">V MIUI a HyperOS zapnite aj \"Ladenie cez USB (Nastavenia zabezpečenia)\" a pre Tsuyu nastavte šetrič batérie na \"Bez obmedzení\".</string>
     <string name="diagnostics_vendor_samsung">One UI uspáva nepoužívané aplikácie. Pridajte Tsuyu do \"Aplikácie, ktoré nikdy nespia\" v nastaveniach batérie.</string>
     <string name="diagnostics_vendor_huawei">EMUI a MagicOS zatvárajú aplikácie na pozadí. Nastavte Tsuyu na \"Spravovať ručne\" v spúšťaní aplikácií a povoľte všetko.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS a realme UI zastavujú aplikácie na pozadí a môžu vypnúť bezdrôtové ladenie. Povoľte pre Tsuyu aktivitu na pozadí v nastaveniach batérie.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS a realme UI zastavujú aplikácie na pozadí a môžu vypnúť bezdrôtové ladenie. Povoľte pre Tsuyu aktivitu na pozadí v nastaveniach batérie. Ak aplikácie nemôžu získať prístup, zapnite \"Zakázať sledovanie povolení\" v Možnostiach pre vývojárov a reštartujte Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS a OriginOS zastavujú aplikácie na pozadí. Povoľte pre Tsuyu vysokú spotrebu energie na pozadí.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS a itel OS zatvárajú aplikácie na pozadí. Povoľte pre Tsuyu automatické spúšťanie a využitie batérie nastavte na \"Neobmedzené\". Ak párovanie cez upozornenie nefunguje, zapnite v Nastaveniach \"Staršie párovanie\".</string>
     <string name="settings_advanced">Rozšírené</string>
     <string name="settings_legacy_pairing">Staršie párovanie</string>
     <string name="settings_legacy_pairing_summary">Párovací kód zadať v dialógu namiesto v upozornení</string>

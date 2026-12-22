@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Na MIUI a HyperOS zašalt teke \"USB-wótwóźowanje zmólkow (Wěstotne nastajenja)\" a nastaj šparanje batarije za Tsuyu na \"Žedne wobgranicowanja\".</string>
     <string name="diagnostics_vendor_samsung">One UI połožujo njewužywane nałoženja spaś. Pśidaj Tsuyu k \"Nałoženja, kótarež nigda njespe\" w nastajenjach batarije.</string>
     <string name="diagnostics_vendor_huawei">EMUI a MagicOS zacynjataj nałoženja w slězynje. Nastaj Tsuyu na \"Manuelnje zastojaś\" pód startowanjom nałoženjow a dowól wšykno.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS a realme UI zastajijotej nałoženja w slězynje a mógatej bźez kabela wótwóźowanje zmólkow wušaltowaś. Dowól aktiwitu w slězynje za Tsuyu w jogo nastajenjach batarije.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS a realme UI zastajijotej nałoženja w slězynje a mógatej bźez kabela wótwóźowanje zmólkow wušaltowaś. Dowól aktiwitu w slězynje za Tsuyu w jogo nastajenjach batarije. Jolic nałoženja njedostawaju pśistup, zašalt \"Kontrolu dowólnosćow znjemóžniś\" we wuwijaŕskich opcijach a startuj Tsuyu znowego.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS a OriginOS zastajijotej nałoženja w slězynje. Dowól wusoke wužywanje energije w slězynje za Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS a itel OS zacynjaju nałoženja w slězynje. Dowól awtomatiski start za Tsuyu a staj wužywanje batarije na \"Njewobgranicowane\". Jolic parowanje z powěźeńku njefunkcioněrujo, zašalt \"Stare parowanje\" w nastajenjach.</string>
     <string name="settings_advanced">Rozšyrjone</string>
     <string name="settings_legacy_pairing">Stare parowanje</string>
     <string name="settings_legacy_pairing_summary">Kod za parowanje w dialogu město we powěźeńce zapódaś</string>

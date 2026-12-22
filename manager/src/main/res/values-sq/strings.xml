@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Në MIUI dhe HyperOS, aktivizo edhe \"Korrigjimi USB (Cilësimet e sigurisë)\" dhe vendose kursyesin e baterisë për Tsuyu në \"Pa kufizime\".</string>
     <string name="diagnostics_vendor_samsung">One UI i vë aplikacionet e papërdorura në gjumë. Shtoje Tsuyu te \"Aplikacionet që nuk flenë kurrë\" te cilësimet e baterisë.</string>
     <string name="diagnostics_vendor_huawei">EMUI dhe MagicOS i mbyllin aplikacionet në sfond. Vendose Tsuyu në \"Menaxho manualisht\" te nisja e aplikacioneve dhe lejo gjithçka.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS dhe realme UI i ndalojnë aplikacionet në sfond dhe mund ta çaktivizojnë korrigjimin pa tel. Lejo aktivitetin në sfond për Tsuyu te cilësimet e baterisë.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS dhe realme UI i ndalojnë aplikacionet në sfond dhe mund ta çaktivizojnë korrigjimin pa tel. Lejo aktivitetin në sfond për Tsuyu te cilësimet e baterisë. Nëse aplikacionet nuk marrin dot qasje, aktivizo \"Çaktivizo monitorimin e lejeve\" te \"Opsionet e zhvilluesit\" dhe rinise Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS dhe OriginOS i ndalojnë aplikacionet në sfond. Lejo konsum të lartë energjie në sfond për Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS dhe itel OS i mbyllin aplikacionet në sfond. Lejo nisjen automatike për Tsuyu dhe vendose përdorimin e baterisë në \"Pa kufizime\". Nëse çiftimi me njoftim nuk funksionon, aktivizo \"Çiftimi i vjetër\" te Cilësimet.</string>
     <string name="settings_advanced">Të avancuara</string>
     <string name="settings_legacy_pairing">Çiftimi i vjetër</string>
     <string name="settings_legacy_pairing_summary">Shkruaje kodin e çiftimit në një dritare në vend të njoftimit</string>

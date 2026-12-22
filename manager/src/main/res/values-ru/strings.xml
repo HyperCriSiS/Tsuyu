@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">На MIUI и HyperOS также включите \"Отладка по USB (Настройки безопасности)\" и выберите для Tsuyu режим экономии заряда \"Нет ограничений\".</string>
     <string name="diagnostics_vendor_samsung">One UI отправляет неиспользуемые приложения в спящий режим. Добавьте Tsuyu в \"Никогда не спящие приложения\" в настройках батареи.</string>
     <string name="diagnostics_vendor_huawei">EMUI и MagicOS закрывают фоновые приложения. Выберите для Tsuyu \"Управлять вручную\" в настройках запуска приложений и разрешите всё.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS и realme UI останавливают фоновые приложения и могут отключать отладку по Wi-Fi. Разрешите Tsuyu фоновую активность в настройках батареи.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS и realme UI останавливают фоновые приложения и могут отключать отладку по Wi-Fi. Разрешите Tsuyu фоновую активность в настройках батареи. Если приложения не получают доступ, включите \"Отключить мониторинг разрешений\" в разделе \"Для разработчиков\" и перезапустите Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS и OriginOS останавливают фоновые приложения. Разрешите Tsuyu высокое энергопотребление в фоне.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS и itel OS закрывают фоновые приложения. Разрешите автозапуск для Tsuyu и установите для него расход батареи \"Без ограничений\". Если подключение через уведомление не работает, включите \"Старый способ подключения\" в настройках.</string>
     <string name="settings_advanced">Дополнительно</string>
     <string name="settings_legacy_pairing">Старый способ подключения</string>
     <string name="settings_legacy_pairing_summary">Вводить код подключения в диалоговом окне, а не в уведомлении</string>

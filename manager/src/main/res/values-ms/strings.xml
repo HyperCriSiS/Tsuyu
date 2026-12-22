@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Pada MIUI dan HyperOS, hidupkan juga \"Penyahpepijatan USB (Tetapan keselamatan)\" dan tetapkan penjimat bateri untuk Tsuyu kepada \"Tiada sekatan\".</string>
     <string name="diagnostics_vendor_samsung">One UI menidurkan apl yang tidak digunakan. Tambahkan Tsuyu pada \"Apl yang tidak pernah tidur\" dalam tetapan bateri.</string>
     <string name="diagnostics_vendor_huawei">EMUI dan MagicOS menutup apl latar belakang. Tetapkan Tsuyu kepada \"Urus secara manual\" di bawah pelancaran apl dan benarkan semuanya.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS dan realme UI menghentikan apl latar belakang dan mungkin mematikan penyahpepijatan wayarles. Benarkan aktiviti latar belakang untuk Tsuyu dalam tetapan bateri.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS dan realme UI menghentikan apl latar belakang dan mungkin mematikan penyahpepijatan wayarles. Benarkan aktiviti latar belakang untuk Tsuyu dalam tetapan bateri. Jika apl tidak boleh mendapat akses, hidupkan \"Lumpuhkan pemantauan kebenaran\" dalam Pilihan pembangun dan mulakan semula Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS dan OriginOS menghentikan apl latar belakang. Benarkan penggunaan kuasa latar belakang yang tinggi untuk Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS dan itel OS menutup apl latar belakang. Benarkan auto mula untuk Tsuyu dan tetapkan penggunaan baterinya kepada \"Tidak dihadkan\". Jika penggandingan melalui pemberitahuan tidak berfungsi, hidupkan \"Penggandingan lama\" dalam Tetapan.</string>
     <string name="settings_advanced">Lanjutan</string>
     <string name="settings_legacy_pairing">Penggandingan lama</string>
     <string name="settings_legacy_pairing_summary">Masukkan kod penggandingan dalam dialog dan bukannya pemberitahuan</string>

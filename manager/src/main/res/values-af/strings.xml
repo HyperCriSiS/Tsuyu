@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Op MIUI en HyperOS, skakel ook \"USB-ontfouting (Sekuriteitinstellings)\" aan en stel die batterybespaarder vir Tsuyu op \"Geen beperkings\".</string>
     <string name="diagnostics_vendor_samsung">One UI sit ongebruikte programme aan die slaap. Voeg Tsuyu by \"Programme wat nooit slaap nie\" in die battery-instellings.</string>
     <string name="diagnostics_vendor_huawei">EMUI en MagicOS maak agtergrondprogramme toe. Stel Tsuyu op \"Bestuur handmatig\" onder programbegin en laat alles toe.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stop agtergrondprogramme en kan draadlose ontfouting afskakel. Laat agtergrondaktiwiteit vir Tsuyu toe in sy battery-instellings.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stop agtergrondprogramme en kan draadlose ontfouting afskakel. Laat agtergrondaktiwiteit vir Tsuyu toe in sy battery-instellings. As programme nie toegang kan kry nie, skakel \"Deaktiveer toestemmingsmonitering\" in Ontwikkelaaropsies aan en herbegin Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS en OriginOS stop agtergrondprogramme. Laat hoë agtergrondkragverbruik vir Tsuyu toe.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS en itel OS maak agtergrondprogramme toe. Laat outomatiese begin vir Tsuyu toe en stel sy batterygebruik op \"Onbeperk\". As koppeling met die kennisgewing nie werk nie, skakel \"Ou koppelmetode\" in Instellings aan.</string>
     <string name="settings_advanced">Gevorderd</string>
     <string name="settings_legacy_pairing">Ou koppelmetode</string>
     <string name="settings_legacy_pairing_summary">Voer die koppelkode in \'n dialoog in eerder as in \'n kennisgewing</string>

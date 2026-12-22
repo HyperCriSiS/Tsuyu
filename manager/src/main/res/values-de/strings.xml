@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Aktiviere bei MIUI und HyperOS auch \"USB-Debugging (Sicherheitseinstellungen)\" und stelle den Energiesparmodus für Tsuyu auf \"Keine Einschränkungen\".</string>
     <string name="diagnostics_vendor_samsung">One UI versetzt ungenutzte Apps in den Ruhezustand. Füge Tsuyu in den Akkueinstellungen zu \"Nie schlafende Apps\" hinzu.</string>
     <string name="diagnostics_vendor_huawei">EMUI und MagicOS beenden Apps im Hintergrund. Stelle Tsuyu unter App-Start auf \"Manuell verwalten\" und erlaube alles.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS und realme UI beenden Apps im Hintergrund und schalten womöglich das Debugging über WLAN aus. Erlaube Tsuyu in den Akkueinstellungen die Hintergrundaktivität.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS und realme UI beenden Apps im Hintergrund und schalten womöglich das Debugging über WLAN aus. Erlaube Tsuyu in den Akkueinstellungen die Hintergrundaktivität. Wenn Apps keinen Zugriff erhalten, aktiviere in den Entwickleroptionen \"Berechtigungsüberwachung deaktivieren\" und starte Tsuyu neu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS und OriginOS beenden Apps im Hintergrund. Erlaube Tsuyu hohen Stromverbrauch im Hintergrund.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS und itel OS schließen Apps im Hintergrund. Erlaube Tsuyu den Autostart und setze die Akkunutzung auf \"Nicht eingeschränkt\". Wenn die Kopplung über die Benachrichtigung nicht klappt, aktiviere \"Kopplung im Dialog\" in den Einstellungen.</string>
     <string name="settings_advanced">Erweitert</string>
     <string name="settings_legacy_pairing">Kopplung im Dialog</string>
     <string name="settings_legacy_pairing_summary">Den Kopplungscode in einem Dialog statt in einer Benachrichtigung eingeben</string>

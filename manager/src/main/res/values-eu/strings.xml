@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI eta HyperOS-en, aktibatu \"USB arazketa (Segurtasun-ezarpenak)\" ere, eta ezarri Tsuyu-ren bateria-aurrezlea \"Murrizketarik ez\" aukeran.</string>
     <string name="diagnostics_vendor_samsung">One UI-k erabiltzen ez diren aplikazioak lotan jartzen ditu. Gehitu Tsuyu \"Inoiz lo egiten ez duten aplikazioak\" atalean, bateria-ezarpenetan.</string>
     <string name="diagnostics_vendor_huawei">EMUI eta MagicOS-ek atzeko planoko aplikazioak ixten dituzte. Ezarri Tsuyu \"Kudeatu eskuz\" aukeran aplikazioen abiaraztean eta baimendu dena.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS eta realme UI-k atzeko planoko aplikazioak gelditzen dituzte eta hari gabeko arazketa desaktibatu dezakete. Baimendu atzeko planoko jarduera Tsuyu-rentzat bere bateria-ezarpenetan.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS eta realme UI-k atzeko planoko aplikazioak gelditzen dituzte eta hari gabeko arazketa desaktibatu dezakete. Baimendu atzeko planoko jarduera Tsuyu-rentzat bere bateria-ezarpenetan. Aplikazioek sarbiderik lortu ezin badute, aktibatu \"Desgaitu baimenen monitorizazioa\" garatzaileentzako aukeretan eta berrabiarazi Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS eta OriginOS-ek atzeko planoko aplikazioak gelditzen dituzte. Baimendu atzeko planoko energia-kontsumo handia Tsuyu-rentzat.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS eta itel OS sistemek atzeko planoko aplikazioak ixten dituzte. Baimendu Tsuyu automatikoki abiaraztea eta ezarri bere bateria-erabilera \"Murrizketarik gabe\" gisa. Jakinarazpen bidezko parekatzeak funtzionatzen ez badu, aktibatu \"Parekatze zaharra\" ezarpenetan.</string>
     <string name="settings_advanced">Aurreratua</string>
     <string name="settings_legacy_pairing">Parekatze zaharra</string>
     <string name="settings_legacy_pairing_summary">Idatzi parekatze-kodea elkarrizketa-koadro batean, jakinarazpenean idatzi ordez</string>

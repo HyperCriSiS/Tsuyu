@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">MIUI ਅਤੇ HyperOS ਉੱਤੇ \"USB debugging (Security settings)\" ਵੀ ਚਾਲੂ ਕਰੋ ਅਤੇ Tsuyu ਲਈ ਬੈਟਰੀ ਸੇਵਰ ਨੂੰ \"ਕੋਈ ਪਾਬੰਦੀ ਨਹੀਂ\" ਉੱਤੇ ਸੈੱਟ ਕਰੋ।</string>
     <string name="diagnostics_vendor_samsung">One UI ਨਾ ਵਰਤੀਆਂ ਐਪਾਂ ਨੂੰ ਸਲੀਪ ਵਿੱਚ ਪਾ ਦਿੰਦਾ ਹੈ। ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਵਿੱਚ Tsuyu ਨੂੰ \"ਕਦੇ ਨਾ ਸੌਣ ਵਾਲੀਆਂ ਐਪਾਂ\" ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।</string>
     <string name="diagnostics_vendor_huawei">EMUI ਅਤੇ MagicOS ਬੈਕਗ੍ਰਾਊਂਡ ਐਪਾਂ ਨੂੰ ਬੰਦ ਕਰ ਦਿੰਦੇ ਹਨ। ਐਪ ਲਾਂਚ ਹੇਠ Tsuyu ਨੂੰ \"ਹੱਥੀਂ ਪ੍ਰਬੰਧਿਤ ਕਰੋ\" ਉੱਤੇ ਸੈੱਟ ਕਰੋ ਅਤੇ ਸਭ ਕੁਝ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
-    <string name="diagnostics_vendor_oppo">ColorOS ਅਤੇ realme UI ਬੈਕਗ੍ਰਾਊਂਡ ਐਪਾਂ ਨੂੰ ਰੋਕ ਦਿੰਦੇ ਹਨ ਅਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰ ਸਕਦੇ ਹਨ। ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਵਿੱਚ Tsuyu ਲਈ ਬੈਕਗ੍ਰਾਊਂਡ ਗਤੀਵਿਧੀ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
+    <string name="diagnostics_vendor_oppo">ColorOS ਅਤੇ realme UI ਬੈਕਗ੍ਰਾਊਂਡ ਐਪਾਂ ਨੂੰ ਰੋਕ ਦਿੰਦੇ ਹਨ ਅਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰ ਸਕਦੇ ਹਨ। ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਵਿੱਚ Tsuyu ਲਈ ਬੈਕਗ੍ਰਾਊਂਡ ਗਤੀਵਿਧੀ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ। ਜੇ ਐਪਾਂ ਨੂੰ ਪਹੁੰਚ ਨਹੀਂ ਮਿਲਦੀ, ਤਾਂ \"ਡਿਵੈਲਪਰ ਵਿਕਲਪ\" ਵਿੱਚ \"ਇਜਾਜ਼ਤ ਨਿਗਰਾਨੀ ਬੰਦ ਕਰੋ\" ਚਾਲੂ ਕਰੋ ਅਤੇ Tsuyu ਨੂੰ ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ।</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS ਅਤੇ OriginOS ਬੈਕਗ੍ਰਾਊਂਡ ਐਪਾਂ ਨੂੰ ਰੋਕ ਦਿੰਦੇ ਹਨ। Tsuyu ਲਈ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਵੱਧ ਬਿਜਲੀ ਵਰਤੋਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS ਅਤੇ itel OS ਬੈਕਗ੍ਰਾਊਂਡ ਐਪਾਂ ਨੂੰ ਬੰਦ ਕਰ ਦਿੰਦੇ ਹਨ। Tsuyu ਲਈ ਆਟੋ-ਸਟਾਰਟ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਇਸਦੀ ਬੈਟਰੀ ਵਰਤੋਂ ਨੂੰ \"ਅਪ੍ਰਤਿਬੰਧਿਤ\" ਉੱਤੇ ਸੈੱਟ ਕਰੋ। ਜੇ ਸੂਚਨਾ ਨਾਲ ਜੋੜਾਬੱਧ ਕਰਨਾ ਕੰਮ ਨਾ ਕਰੇ, ਤਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ \"ਪੁਰਾਣਾ ਜੋੜਾਬੱਧ ਤਰੀਕਾ\" ਚਾਲੂ ਕਰੋ।</string>
     <string name="settings_advanced">ਉੱਨਤ</string>
     <string name="settings_legacy_pairing">ਪੁਰਾਣਾ ਜੋੜਾਬੱਧ ਤਰੀਕਾ</string>
     <string name="settings_legacy_pairing_summary">ਜੋੜਾਬੱਧ ਕੋਡ ਸੂਚਨਾ ਦੀ ਥਾਂ ਡਾਇਲੌਗ ਵਿੱਚ ਦਾਖਲ ਕਰੋ</string>

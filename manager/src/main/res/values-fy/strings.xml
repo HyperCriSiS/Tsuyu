@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Set op MIUI en HyperOS ek \"USB-debugging (Befeiligingsynstellingen)\" oan en stel de batterijbesparing foar Tsuyu yn op \"Gjin beheiningen\".</string>
     <string name="diagnostics_vendor_samsung">One UI set ûngebrûkte apps yn sliepmodus. Foegje Tsuyu ta oan \"Apps dy\'t nea sliepe\" yn de batterijynstellingen.</string>
     <string name="diagnostics_vendor_huawei">EMUI en MagicOS slute apps op de eftergrûn ôf. Stel Tsuyu yn op \"Manuell beheare\" ûnder app-start en tastean alles ta.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stopje apps op de eftergrûn en kinne draadloze debugging útsette. Lit aktiviteit op de eftergrûn ta foar Tsuyu yn syn batterijynstellingen.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stopje apps op de eftergrûn en kinne draadloze debugging útsette. Lit aktiviteit op de eftergrûn ta foar Tsuyu yn syn batterijynstellingen. As apps gjin tagong krije kinne, set dan \"Tastimmingskontrôle útskeakelje\" oan yn Untwikkelersopsjes en start Tsuyu opnij.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS en OriginOS stopje apps op de eftergrûn. Lit in hege enerzjybrûk op de eftergrûn ta foar Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS en itel OS slute apps op de eftergrûn. Lit automatysk starten ta foar Tsuyu en set it batterijgebrûk op \"Net beheind\". As keppeljen mei de melding net wurket, set dan \"Âlde keppeling\" oan yn Ynstellingen.</string>
     <string name="settings_advanced">Avansearre</string>
     <string name="settings_legacy_pairing">Âlde keppeling</string>
     <string name="settings_legacy_pairing_summary">Fier de keppelingskoade yn yn in dialooch yn plak fan in melding</string>

@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">ב-MIUI וב-HyperOS, הפעילו גם את \"ניפוי באגים ב-USB (הגדרות אבטחה)\" והגדירו את חיסכון הסוללה של Tsuyu ל\"ללא הגבלות\".</string>
     <string name="diagnostics_vendor_samsung">One UI מרדים אפליקציות שאינן בשימוש. הוסיפו את Tsuyu ל\"אפליקציות שלעולם לא נרדמות\" בהגדרות הסוללה.</string>
     <string name="diagnostics_vendor_huawei">EMUI ו-MagicOS סוגרים אפליקציות ברקע. הגדירו את Tsuyu ל\"ניהול ידני\" תחת הפעלת אפליקציות ואפשרו הכול.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS ו-realme UI עוצרים אפליקציות ברקע ועלולים לכבות את ניפוי הבאגים האלחוטי. אפשרו פעילות ברקע ל-Tsuyu בהגדרות הסוללה שלו.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS ו-realme UI עוצרים אפליקציות ברקע ועלולים לכבות את ניפוי הבאגים האלחוטי. אפשרו פעילות ברקע ל-Tsuyu בהגדרות הסוללה שלו. אם אפליקציות לא מצליחות לקבל גישה, הפעילו את \"השבתת ניטור ההרשאות\" באפשרויות למפתחים והפעילו מחדש את Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS ו-OriginOS עוצרים אפליקציות ברקע. אפשרו ל-Tsuyu צריכת חשמל גבוהה ברקע.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS ו-itel OS סוגרים אפליקציות ברקע. אפשרו ל-Tsuyu הפעלה אוטומטית והגדירו את צריכת הסוללה שלו ל\"ללא הגבלה\". אם ההתאמה באמצעות ההתראה לא עובדת, הפעילו את \"התאמה בשיטה ישנה\" בהגדרות.</string>
     <string name="settings_advanced">מתקדם</string>
     <string name="settings_legacy_pairing">התאמה בשיטה ישנה</string>
     <string name="settings_legacy_pairing_summary">הזנת קוד ההתאמה בחלון במקום בהתראה</string>

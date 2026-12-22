@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Ar MIUI agus HyperOS, cuir \"Dífhabhtú USB (Socruithe slándála)\" air freisin agus socraigh sábhálaí ceallraí Tsuyu go \"Gan srianta\".</string>
     <string name="diagnostics_vendor_samsung">Cuireann One UI aipeanna nach n-úsáidtear a chodladh. Cuir Tsuyu le \"Aipeanna nach gcodlaíonn choíche\" sna socruithe ceallraí.</string>
     <string name="diagnostics_vendor_huawei">Dúnann EMUI agus MagicOS aipeanna cúlra. Socraigh Tsuyu go \"Bainistigh de láimh\" faoi sheoladh aipeanna agus ceadaigh gach rud.</string>
-    <string name="diagnostics_vendor_oppo">Stopann ColorOS agus realme UI aipeanna cúlra agus d\'fhéadfaidís an dífhabhtú gan sreang a mhúchadh. Ceadaigh gníomhaíocht chúlra do Tsuyu ina shocruithe ceallraí.</string>
+    <string name="diagnostics_vendor_oppo">Stopann ColorOS agus realme UI aipeanna cúlra agus d\'fhéadfaidís an dífhabhtú gan sreang a mhúchadh. Ceadaigh gníomhaíocht chúlra do Tsuyu ina shocruithe ceallraí. Mura féidir le haipeanna rochtain a fháil, cuir \"Díchumasaigh monatóireacht ceadanna\" air sna Roghanna forbróra agus atosaigh Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Stopann Funtouch OS agus OriginOS aipeanna cúlra. Ceadaigh úsáid ard cumhachta sa chúlra do Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">Dúnann HiOS, XOS agus itel OS aipeanna cúlra. Ceadaigh tosú uathoibríoch do Tsuyu agus socraigh a úsáid ceallraí go \"Gan srian\". Mura n-oibríonn péireáil leis an bhfógra, cuir \"Seanphéireáil\" air sna Socruithe.</string>
     <string name="settings_advanced">Casta</string>
     <string name="settings_legacy_pairing">Seanphéireáil</string>
     <string name="settings_legacy_pairing_summary">Cuir isteach an cód péireála i ndialóg in ionad fógra</string>

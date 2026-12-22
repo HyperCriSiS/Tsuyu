@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">در MIUI و HyperOS، \"اشکال‌زدایی USB (تنظیمات امنیتی)\" را هم روشن کنید و ذخیره باتری Tsuyu را روی \"بدون محدودیت\" بگذارید.</string>
     <string name="diagnostics_vendor_samsung">One UI برنامه‌های استفاده‌نشده را به خواب می‌برد. در تنظیمات باتری، Tsuyu را به \"برنامه‌های همیشه بیدار\" اضافه کنید.</string>
     <string name="diagnostics_vendor_huawei">EMUI و MagicOS برنامه‌های پس‌زمینه را می‌بندند. Tsuyu را در بخش اجرای برنامه‌ها روی \"مدیریت دستی\" بگذارید و همه چیز را مجاز کنید.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS و realme UI برنامه‌های پس‌زمینه را متوقف می‌کنند و ممکن است اشکال‌زدایی بی‌سیم را خاموش کنند. در تنظیمات باتری Tsuyu، فعالیت در پس‌زمینه را برای آن مجاز کنید.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS و realme UI برنامه‌های پس‌زمینه را متوقف می‌کنند و ممکن است اشکال‌زدایی بی‌سیم را خاموش کنند. در تنظیمات باتری Tsuyu، فعالیت در پس‌زمینه را برای آن مجاز کنید. اگر برنامه‌ها دسترسی نمی‌گیرند، \"غیرفعال کردن نظارت بر مجوزها\" را در گزینه‌های توسعه‌دهنده روشن کنید و Tsuyu را دوباره راه‌اندازی کنید.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS و OriginOS برنامه‌های پس‌زمینه را متوقف می‌کنند. مصرف زیاد انرژی در پس‌زمینه را برای Tsuyu مجاز کنید.</string>
+    <string name="diagnostics_vendor_transsion">HiOS، XOS و itel OS برنامه‌های پس‌زمینه را می‌بندند. اجازهٔ شروع خودکار را به Tsuyu بدهید و مصرف باتری آن را روی \"بدون محدودیت\" بگذارید. اگر جفت‌سازی از طریق اعلان کار نمی‌کند، \"جفت‌سازی قدیمی\" را در تنظیمات روشن کنید.</string>
     <string name="settings_advanced">پیشرفته</string>
     <string name="settings_legacy_pairing">جفت‌سازی قدیمی</string>
     <string name="settings_legacy_pairing_summary">کد جفت‌سازی به‌جای اعلان، در یک پنجره وارد شود</string>

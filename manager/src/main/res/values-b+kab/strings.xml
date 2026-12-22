@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Deg MIUI d HyperOS, rmed daɣen \"Asewk USB (Iɣewwaṛen n tɣellist)\" sakin sbadu asekles n tbaṭri n Tsuyu ɣer \"Ulac tilisa\".</string>
     <string name="diagnostics_vendor_samsung">One UI teǧǧa isnasen ur nettwaseqdac ad ṭṭsen. Rnu Tsuyu ɣer \"Isnasen ur ṭṭasen ara\" deg yiɣewwaṛen n tbaṭri.</string>
     <string name="diagnostics_vendor_huawei">EMUI d MagicOS ttmedlen isnasen n ugilal. Sbadu Tsuyu ɣer \"Sefrek s ufus\" deg usenker n usnas sakin eǧǧ yal ayen.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS d realme UI ssbedden isnasen n ugilal yerna zemren ad ssensen usewk war aserdun. Eǧǧ armud deg ugilal i Tsuyu deg yiɣewwaṛen n tbaṭri-ines.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS d realme UI ssbedden isnasen n ugilal yerna zemren ad ssensen usewk war aserdun. Eǧǧ armud deg ugilal i Tsuyu deg yiɣewwaṛen n tbaṭri-ines. Ma ur zmiren ara yisnasen ad awḍen ɣer unekcum, rmed \"Sens aḍfaṛ n tsirag\" deg yiwellihen n uneflay syen ales asenker n Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS d OriginOS ssbedden isnasen n ugilal. Eǧǧ aseqdec ameqqran n tazmert deg ugilal i Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS d itel OS medlen isnasen n ugilal. Sireg asenker awurman i Tsuyu syen sbadu aseqdec n tbaṭri-ines ɣer \"War tilist\". Ma ur teddi ara tzmilt s yilɣa, rmed \"Tazmilt taqburt\" deg yiɣewwaṛen.</string>
     <string name="settings_advanced">Leqqayen</string>
     <string name="settings_legacy_pairing">Tazmilt taqburt</string>
     <string name="settings_legacy_pairing_summary">Sekcem tangalt n tzmilt deg usalay deg wadeg n yilɣa</string>

@@ -228,8 +228,9 @@
     <string name="diagnostics_vendor_xiaomi">Pe MIUI și HyperOS, activează și \"Depanare USB (Setări de securitate)\" și setează economisirea bateriei pentru Tsuyu la \"Fără restricții\".</string>
     <string name="diagnostics_vendor_samsung">One UI adoarme aplicațiile nefolosite. Adaugă Tsuyu la \"Aplicații care nu adorm niciodată\" în setările bateriei.</string>
     <string name="diagnostics_vendor_huawei">EMUI și MagicOS închid aplicațiile din fundal. Setează Tsuyu la \"Gestionare manuală\" la lansarea aplicațiilor și permite tot.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS și realme UI opresc aplicațiile din fundal și pot dezactiva depanarea wireless. Permite activitatea în fundal pentru Tsuyu în setările bateriei.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS și realme UI opresc aplicațiile din fundal și pot dezactiva depanarea wireless. Permite activitatea în fundal pentru Tsuyu în setările bateriei. Dacă aplicațiile nu pot obține acces, activează \"Dezactivează monitorizarea permisiunilor\" în Opțiuni dezvoltator și repornește Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS și OriginOS opresc aplicațiile din fundal. Permite consum ridicat de energie în fundal pentru Tsuyu.</string>
+    <string name="diagnostics_vendor_transsion">HiOS, XOS și itel OS închid aplicațiile din fundal. Permite pornirea automată pentru Tsuyu și setează utilizarea bateriei la \"Nerestricționat\". Dacă asocierea prin notificare nu funcționează, activează \"Asociere clasică\" în Setări.</string>
     <string name="settings_advanced">Avansat</string>
     <string name="settings_legacy_pairing">Asociere clasică</string>
     <string name="settings_legacy_pairing_summary">Introdu codul de asociere într-o fereastră, nu într-o notificare</string>
