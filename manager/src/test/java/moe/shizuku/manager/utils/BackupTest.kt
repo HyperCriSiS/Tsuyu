@@ -122,7 +122,7 @@ class BackupTest {
         assertNull(Backup.decode("{\"format\":1"))
         assertNull(Backup.decode(file(format = "2")))
         assertNull(Backup.decode(file(format = "\"1\"")))
-        assertNull(Backup.decode(file() + " ".repeat(1 shl 20)))
+        assertNull(Backup.decode(file() + " ".repeat(1 shl 22)))
         // Missing or wrong parts leave an empty backup, unknown keys are ignored.
         assertEquals(Backup.Data("", 0, emptyMap(), emptyList()), Backup.decode("""{"format":1,"grants":{},"settings":[],"more":true}"""))
     }
@@ -132,13 +132,13 @@ class BackupTest {
         fun grants(json: String) = Backup.decode(file(json))!!.grants
         assertEquals(listOf(grant.copy(services = emptyList())), grants(grantJson()))
         assertEquals(listOf(grant.copy(scopes = Scopes.ALL, services = emptyList())), grants(grantJson(scopes = "${Scopes.ALL}")))
-        assertEquals(32, grants(grantJson(services = (1..32).joinToString(",", "[", "]") { "\"s$it\"" }))[0].services.size)
+        assertEquals(512, grants(grantJson(services = (1..512).joinToString(",", "[", "]") { "\"s$it\"" }))[0].services.size)
 
         for (bad in listOf(
             grantJson(name = "\"app\""), grantJson(name = "\"../etc\""), grantJson(name = "5"), grantJson(name = "\"a.b; rm\""),
             grantJson(user = "-1"), grantJson(user = "\"0\""), grantJson(user = "1.5"),
             grantJson(scopes = "-1"), grantJson(scopes = "${Scopes.ALL + 1}"), grantJson(scopes = "\"5\""), grantJson(scopes = "null"),
-            grantJson(services = (1..33).joinToString(",", "[", "]") { "\"s$it\"" }), grantJson(services = "[\"\"]"),
+            grantJson(services = (1..513).joinToString(",", "[", "]") { "\"s$it\"" }), grantJson(services = "[\"\"]"),
             grantJson(services = "[5]"), grantJson(services = "\"a\""), grantJson(services = "[\"${"x".repeat(201)}\"]"),
             grantJson(signers = "[]"), grantJson(signers = "[\"abc\"]"), grantJson(signers = "[\"${"AB".repeat(32)}\"]"),
             grantJson(signers = "null"), "[5]", "[[]]", """[{"package":"com.example.app"}]""",

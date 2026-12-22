@@ -85,8 +85,10 @@ def dump():
             match = re.search(rf' {key}="([^"]*)"', node)
             return html.unescape(match[1]) if match else ""
         left, top, right, bottom = map(int, re.findall(r"\d+", get("bounds")))
+        # The cards call themselves checkable too, but are no switches.
+        switch = get("checkable") == "true" and "CardView" not in get("class")
         found.append((get("text") or get("content-desc"), (left + right) // 2, (top + bottom) // 2,
-                      get("checked") == "true" if get("checkable") == "true" else None))
+                      get("checked") == "true" if switch else None))
     return found
 
 
@@ -481,11 +483,28 @@ def terminal():
         dex = zipfile.ZipFile(NEW).extract("assets/rish_shizuku.dex", folder)
         adb("push", dex, "/data/local/tmp/rish.dex", check=True)
     shell(f"run-as {CHECKER} sh -c 'cat > files/rish.dex; chmod 400 files/rish.dex' < /data/local/tmp/rish.dex", check=True)
-    out = shell(f"""run-as {CHECKER} sh -c 'RISH_APPLICATION_ID={CHECKER} /system/bin/app_process """
-                f"""-Djava.class.path=/data/data/{CHECKER}/files/rish.dex /system/bin --nice-name=rish """
-                f"""rikka.shizuku.shell.ShizukuShellLoader -c "id -u; exit 7"; echo exit=$?'""")
+    out = rish("id -u; exit 7")
     if out.split()[-2:] != ["2000", "exit=7"]:
         raise Failed(f"rish answered: {out}")
+
+
+def rish(command):
+    return shell(f"""run-as {CHECKER} sh -c 'RISH_APPLICATION_ID={CHECKER} /system/bin/app_process """
+                 f"""-Djava.class.path=/data/data/{CHECKER}/files/rish.dex /system/bin --nice-name=rish """
+                 f"""rikka.shizuku.shell.ShizukuShellLoader -c "{command}"; echo exit=$?'""")
+
+
+def commands_end():
+    """What an app started in the background outlives the terminal, but not the access of the app."""
+    left = "ps -A -o ARGS | grep -c '^sleep 7777'"
+    rish("nohup sleep 7777 >/dev/null 2>&1 &")
+    time.sleep(3)
+    if shell(left).strip() != "1":
+        raise Failed("the command did not outlive the terminal")
+    open_tab("Status", "Tsuyu is running")
+    set_switch("Tsuyu API check", False)
+    wait("end of the command after the revoke", lambda: shell(left).strip() == "0", 10)
+    set_switch("Tsuyu API check", True)
 
 
 def automation():
@@ -861,7 +880,7 @@ def root_from_app():
 SETUP = [prepare, update, pair, tls_only, start, start_on_boot]
 GROUPS = {
     "quick": SETUP + [api, reboot, stays_up, uninstall, start_from_computer, boot_offer, reinstall],
-    "access": SETUP + [api, timed_access, block_requests, terminal, automation, settings, work_profile, wireless_modes],
+    "access": SETUP + [api, timed_access, block_requests, terminal, commands_end, automation, settings, work_profile, wireless_modes],
     "idle": SETUP + [idle_stop],
     # The watchdog stays on for the steps after it, which need it.
     "recovery": SETUP + [api, reboot, stays_up, watchdog, start_on_app, hanging_server, tcp_mode],

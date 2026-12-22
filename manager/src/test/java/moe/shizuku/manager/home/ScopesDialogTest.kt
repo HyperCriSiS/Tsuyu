@@ -28,10 +28,16 @@ class ScopesDialogTest {
 
     @Test
     fun tooManyServicesAreNotTruncated() {
-        val listed = (1..40).map { "service$it" }
-        assertNull(servicesToSave(listed.take(33), listed))
-        assertEquals(listed.take(32), servicesToSave(listed.take(32), listed))
-        assertNull(servicesToSave(listed.take(33), emptyList()))
+        val listed = (1..600).map { "service$it" }
+        assertNull(servicesToSave(listed.take(513), listed))
+        assertEquals(listed.take(512), servicesToSave(listed.take(512), listed))
+        assertNull(servicesToSave(listed.take(513), emptyList()))
+    }
+
+    @Test
+    fun oneServiceCanBeTakenFromAllOfADevice() {
+        val listed = (1..240).map { "service$it" }
+        assertEquals(listed.drop(1), servicesToSave(listed.drop(1), listed))
     }
 
     @Test

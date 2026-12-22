@@ -440,6 +440,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             clientManager.timedGrants.remove(requestUid);
             int values = allowed ? ConfigManager.FLAG_ALLOWED : ConfigManager.FLAG_DENIED;
             configManager.update(requestUid, packages, GrantSync.MASK, configOnly ? values | ServerConstants.FLAG_CONFIG_ONLY : values);
+            if (!allowed) {
+                // Another process of the app may have been allowed "Only this time" before.
+                endUse(requestUid);
+            }
         }
 
     }
@@ -479,14 +483,23 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 record.allowed = false;
             }
         }
-        // After the records: a listener that is added meanwhile sees that the grant is gone.
-        tsuyuService.events.removeUid(uid);
-        // Also ends the remote processes and user services the app started, as a revoke does.
         int userId = UserHandleCompat.getUserId(uid);
         for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
             ActivityManagerApis.forceStopPackageNoThrow(packageName, userId);
             onPermissionRevoked(packageName);
         }
+        endUse(uid);
+    }
+
+    /**
+     * Ends everything an app without access still runs through the server: its listeners, its user services and
+     * the commands it started. Call it once the records and the config say so, else it could start new ones.
+     */
+    private void endUse(int uid) {
+        tsuyuService.events.removeUid(uid);
+        // Also covers daemon user services whose app has no attached process.
+        getUserServiceManager().removeUserServicesForUid(uid);
+        UserServiceProcesses.killClient(uid);
     }
 
     @Override
@@ -543,10 +556,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     onPermissionRevoked(record.packageName);
                 }
             }
-            if (!allowed) {
-                // After the records: a listener that is added meanwhile sees that the grant is gone.
-                tsuyuService.events.removeUid(uid);
-            }
 
             for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
                 PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
@@ -578,13 +587,13 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 for (ClientRecord record : records) {
                     record.allowed = true;
                 }
-            } else {
-                // Also covers daemon user services whose app has no attached process
-                getUserServiceManager().removeUserServicesForUid(uid);
             }
         }
 
         configManager.update(uid, packages, mask, value);
+        if ((mask & ConfigManager.MASK_PERMISSION) != 0 && (value & ConfigManager.FLAG_ALLOWED) == 0) {
+            endUse(uid);
+        }
     }
 
     private void onPermissionRevoked(String packageName) {
@@ -894,11 +903,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         if (Scopes.endsUse(reduces, entry != null && entry.isAllowed(),
                 clientManager.timedGrants.isActive(uid, SystemClock.elapsedRealtime()), clientAllowed)) {
             // What the app started with the scopes it had ends, as with a revoke.
-            tsuyuService.events.removeUid(uid);
             for (String packageName : packages) {
                 ActivityManagerApis.forceStopPackageNoThrow(packageName, UserHandleCompat.getUserId(uid));
             }
-            getUserServiceManager().removeUserServicesForUid(uid);
+            endUse(uid);
         }
         if (!stored) {
             // The manager must not show as saved what the next start of the server forgets.
@@ -928,6 +936,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 if (names.isEmpty()) {
                     // The app is gone.
                     configManager.remove(uid);
+                    UserServiceProcesses.killClient(uid);
                     continue;
                 }
                 if (!clientManager.findClients(uid).isEmpty() || getUserServiceManager().hasUserServices(uid)) {

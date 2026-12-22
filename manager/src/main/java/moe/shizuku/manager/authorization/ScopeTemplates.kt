@@ -29,8 +29,6 @@ object ScopeTemplates {
     private const val KEY = "scope_templates"
     private const val KEY_KNOWN = "known_apps"
     private const val MAX = 50
-    private const val MAX_SERVICES = 32
-    private const val MAX_SERVICE_LENGTH = 200
     private const val BUILT_IN_PREFIX = "builtin:"
     private const val USER_PREFIX = "user:"
 
@@ -71,8 +69,8 @@ object ScopeTemplates {
         val name = (json["name"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.trim()
             ?.takeIf { it.isNotEmpty() && it.length <= MAX_NAME } ?: return null
         val scopes = (json["scopes"] as? JsonPrimitive)?.takeIf { !it.isString }?.intOrNull?.takeIf { it in 0..Scopes.ALL } ?: return null
-        val services = (json["services"] ?: JsonArray(emptyList())).let { it as? JsonArray }?.takeIf { it.size <= MAX_SERVICES }?.map {
-            (it as? JsonPrimitive)?.takeIf { s -> s.isString }?.content?.takeIf { s -> s.isNotBlank() && s.length <= MAX_SERVICE_LENGTH }
+        val services = (json["services"] ?: JsonArray(emptyList())).let { it as? JsonArray }?.takeIf { it.size <= Scopes.MAX_SERVICES }?.map {
+            (it as? JsonPrimitive)?.takeIf { s -> s.isString }?.content?.takeIf { s -> s.isNotBlank() && s.length <= Scopes.MAX_SERVICE_LENGTH }
                 ?: return null
         } ?: return null
         return ScopeTemplate(name, scopes, services)

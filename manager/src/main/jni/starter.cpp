@@ -45,6 +45,8 @@
 #endif
 
 static void run_server(const char *dex_path, const char *main_class, const char *process_name) {
+    // Set when the shell of an app starts the server, whose children are not that app's. See ClientEnv.java.
+    unsetenv("TSUYU_CLIENT_UID");
     if (setenv("CLASSPATH", dex_path, true)) {
         LOGE("can't set CLASSPATH\n");
         exit(EXIT_FATAL_SET_CLASSPATH);
