@@ -106,6 +106,7 @@
         <activity
             android:name=".MainActivity"
             android:banner="@mipmap/banner"
+            android:configChanges="orientation|screenLayout|screenSize"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
