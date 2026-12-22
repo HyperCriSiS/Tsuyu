@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Status startowanja</string>
     <string name="notification_service_starting">Tsuyu so startuje…</string>
     <string name="notification_service_start_failed">Tsuyu njeje so startować móhło.</string>
+    <string name="start_failed_no_binder">Słužba je so startowała, ale njeje w běhu jedneje mjeńšiny wotmołwiła. Spytajće hišće raz. Jeli so to kóždy raz stawa, pokazuje Diagnostika, što waš grat trjeba.</string>
+    <string name="start_failed_no_binder_oppo">Słužba je so startowała, ale njeje wotmołwiła. ColorOS, OxygenOS a realme UI ju blokuja, doniž „Dohladowanje prawow znjemóžnić“ we wuwiwarskich opcijach zapinjene njeje. Zapinće to a startujće potom znowa.</string>
+    <string name="start_failed_other">Diagnostika pokazuje, što faluje. Techniske podrobnosće su w logu.</string>
     <string name="notification_service_start_no_root">Přistup roota njeje so dał.</string>
     <string name="notification_working">Dźěła…</string>
     <string name="notification_channel_adb_pairing">Zwjazanje bjezdrótneho debugowanja</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu so startuje…</string>
     <string name="wadb_notification_wifi_required">Čaka so na WLAN</string>
     <string name="wadb_notification_retry">Čaka so na přichodny pospyt</string>
-    <string name="wadb_error_title">Startowanje při startowanju grata je so njeporadźiło</string>
-    <string name="wadb_error_notify_dev">Tłóčće, zo byšće wuwiwarja informował.</string>
     <string name="wadb_permission_error_notification_title">Dowolnosć feluje</string>
     <string name="wadb_permission_error_notification_content">Startowanje při startowanju grata trjeba dowolnosć WRITE_SECURE_SETTINGS. Tłóčće, zo byšće widźał, kak so da.</string>
     <string name="wadb_notification_channel">Awtomatiske startowanje přez ADB</string>

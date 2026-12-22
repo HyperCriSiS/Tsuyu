@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Status permulaan</string>
     <string name="notification_service_starting">Tsuyu sedang dimulakan…</string>
     <string name="notification_service_start_failed">Tsuyu tidak dapat dimulakan.</string>
+    <string name="start_failed_no_binder">Perkhidmatan telah dimulakan tetapi tidak menjawab dalam masa seminit. Cuba lagi. Jika ini berlaku setiap kali, \"Diagnostik\" menunjukkan perkara yang diperlukan peranti anda.</string>
+    <string name="start_failed_no_binder_oppo">Perkhidmatan telah dimulakan tetapi tidak menjawab. ColorOS, OxygenOS dan realme UI menyekatnya sehingga \"Lumpuhkan pemantauan kebenaran\" dihidupkan dalam \"Pilihan pembangun\". Hidupkannya, kemudian mulakan semula.</string>
+    <string name="start_failed_other">\"Diagnostik\" menunjukkan apa yang tiada. Butiran teknikal ada dalam log.</string>
     <string name="notification_service_start_no_root">Akses root tidak diberikan.</string>
     <string name="notification_working">Sedang berjalan…</string>
     <string name="notification_channel_adb_pairing">Penggandingan Penyahpepijatan wayarles</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Memulakan Tsuyu…</string>
     <string name="wadb_notification_wifi_required">Menunggu Wi-Fi</string>
     <string name="wadb_notification_retry">Menunggu percubaan seterusnya</string>
-    <string name="wadb_error_title">Mula semasa but gagal</string>
-    <string name="wadb_error_notify_dev">Ketik untuk melaporkannya kepada pembangun.</string>
     <string name="wadb_permission_error_notification_title">Kebenaran tiada</string>
     <string name="wadb_permission_error_notification_content">Mula semasa but memerlukan kebenaran WRITE_SECURE_SETTINGS. Ketik untuk melihat cara memberikannya.</string>
     <string name="wadb_notification_channel">Permulaan automatik melalui ADB</string>

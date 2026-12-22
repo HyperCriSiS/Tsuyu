@@ -11,9 +11,6 @@ import androidx.lifecycle.viewModelScope
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import com.topjohnwu.superuser.CallbackList
 import com.topjohnwu.superuser.Shell
-import java.net.ConnectException
-import java.net.SocketTimeoutException
-import javax.net.ssl.SSLProtocolException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CancellationException
@@ -24,17 +21,15 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import moe.shizuku.manager.AppConstants.EXTRA
 import moe.shizuku.manager.R
-import moe.shizuku.manager.adb.AdbKeyException
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.app.AppBarActivity
+import moe.shizuku.manager.home.StartActions
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.databinding.StarterActivityBinding
 import rikka.lifecycle.Resource
 import rikka.lifecycle.Status
-
-private class NotRootedException: Exception()
 
 class StarterActivity : AppBarActivity() {
 
@@ -55,31 +50,22 @@ class StarterActivity : AppBarActivity() {
                     if (!isFinishing) finish()
                 }, 3000)
             } else if (it.status == Status.ERROR) {
-                var message = 0
-                when (it.error) {
-                    is AdbKeyException -> {
-                        message = R.string.adb_error_key_store
+                val failure = StartFailure.of(it.error)
+                AppAlertDialogBuilder(this)
+                    .setTitle(R.string.notification_service_start_failed)
+                    .setMessage(failure.message)
+                    .apply {
+                        val remedy = failure.remedy
+                        if (remedy == null) setPositiveButton(android.R.string.ok, null)
+                        else {
+                            setPositiveButton(remedy.label) { _, _ ->
+                                if (remedy == StartFailure.Remedy.PAIR) StartActions.pair(this@StarterActivity)
+                                else runCatching { startActivity(remedy.intent(this@StarterActivity)) }
+                            }
+                            setNegativeButton(android.R.string.cancel, null)
+                        }
                     }
-                    is NotRootedException -> {
-                        message = R.string.start_with_root_failed
-                    }
-                    is SocketTimeoutException -> {
-                        message = R.string.cannot_connect_port
-                    }
-                    is ConnectException -> {
-                        message = R.string.cannot_connect_port
-                    }
-                    is SSLProtocolException -> {
-                        message = R.string.adb_pair_required
-                    }
-                }
-
-                if (message != 0) {
-                    AppAlertDialogBuilder(this)
-                        .setMessage(message)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show()
-                }
+                    .show()
             }
             binding.text1.text = output
         }

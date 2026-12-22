@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Status da inicialização</string>
     <string name="notification_service_starting">A iniciar o Tsuyu…</string>
     <string name="notification_service_start_failed">Não foi possível iniciar o Tsuyu.</string>
+    <string name="start_failed_no_binder">O serviço foi iniciado, mas não respondeu no prazo de um minuto. Tente novamente. Se acontecer sempre, \"Diagnóstico\" mostra o que o seu dispositivo precisa.</string>
+    <string name="start_failed_no_binder_oppo">O serviço foi iniciado, mas não respondeu. ColorOS, OxygenOS e realme UI bloqueiam-no até que \"Desativar monitorização de permissões\" esteja ativado nas \"Opções de programador\". Ative a opção e inicie novamente.</string>
+    <string name="start_failed_other">\"Diagnóstico\" mostra o que está em falta. Os detalhes técnicos estão no registo.</string>
     <string name="notification_service_start_no_root">O acesso root não foi concedido.</string>
     <string name="notification_working">Em curso…</string>
     <string name="notification_channel_adb_pairing">Sincronização da depuração sem fios</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">A iniciar o Tsuyu…</string>
     <string name="wadb_notification_wifi_required">A aguardar o Wi-Fi</string>
     <string name="wadb_notification_retry">A aguardar a próxima tentativa</string>
-    <string name="wadb_error_title">Falha ao iniciar com o dispositivo</string>
-    <string name="wadb_error_notify_dev">Toque para comunicar ao programador.</string>
     <string name="wadb_permission_error_notification_title">Permissão ausente</string>
     <string name="wadb_permission_error_notification_content">Iniciar com o dispositivo exige a permissão WRITE_SECURE_SETTINGS. Toque para ver como concedê-la.</string>
     <string name="wadb_notification_channel">Início automático por ADB</string>

@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Startstatus</string>
     <string name="notification_service_starting">Tsuyu starter…</string>
     <string name="notification_service_start_failed">Tsuyu kunne ikke starte.</string>
+    <string name="start_failed_no_binder">Tjenesten blev startet, men svarede ikke inden for et minut. Prøv igen. Hvis det sker hver gang, viser Diagnostik, hvad din enhed har brug for.</string>
+    <string name="start_failed_no_binder_oppo">Tjenesten blev startet, men svarede ikke. ColorOS, OxygenOS og realme UI blokerer den, indtil “Deaktiver overvågning af tilladelser” er slået til under Udviklerindstillinger. Slå det til, og start igen.</string>
+    <string name="start_failed_other">Diagnostik viser, hvad der mangler. De tekniske detaljer står i loggen.</string>
     <string name="notification_service_start_no_root">Root-adgang blev ikke givet.</string>
     <string name="notification_working">Arbejder…</string>
     <string name="notification_channel_adb_pairing">Parring af trådløs fejlretning</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Starter Tsuyu…</string>
     <string name="wadb_notification_wifi_required">Venter på Wi-Fi</string>
     <string name="wadb_notification_retry">Venter på næste forsøg</string>
-    <string name="wadb_error_title">Start ved opstart mislykkedes</string>
-    <string name="wadb_error_notify_dev">Tryk for at rapportere det til udvikleren.</string>
     <string name="wadb_permission_error_notification_title">Tilladelse mangler</string>
     <string name="wadb_permission_error_notification_content">Start ved opstart kræver tilladelsen WRITE_SECURE_SETTINGS. Tryk for at se, hvordan den gives.</string>
     <string name="wadb_notification_channel">Automatisk start via ADB</string>

@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Addad n tebdart</string>
     <string name="notification_service_starting">Tsuyu yettabdu…</string>
     <string name="notification_service_start_failed">Tsuyu ur yezmir ara ad ibdu.</string>
+    <string name="start_failed_no_binder">Ameẓlu yebda maca ur d-yerri ara deg yiwet n tesdat. Ɛreḍ tikkelt-nniḍen. Ma yeḍra-d yal tikkelt, Asenqed ad d-isken ayen i yesra yibenk-ik.</string>
+    <string name="start_failed_no_binder_oppo">Ameẓlu yebda maca ur d-yerri ara. ColorOS, OxygenOS d realme UI sewḥalen-t alamma yermed \"Sens aḍfaṛ n tsirag\" deg Iɣewwaren n uneflay. Rmed-it, syen ales asenker.</string>
+    <string name="start_failed_other">Asenqed ad d-isken ayen ixuṣṣen. Talqayt tatiknikant tella deg uɣmis.</string>
     <string name="notification_service_start_no_root">Anekcum n root ur yettwasireg ara.</string>
     <string name="notification_working">Yettwaxdam…</string>
     <string name="notification_channel_adb_pairing">Tazmilt n usefsad war ttawil</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu yettabdu…</string>
     <string name="wadb_notification_wifi_required">Yettraju Wi-Fi</string>
     <string name="wadb_notification_retry">Yettraju tarmit i d-iteddun</string>
-    <string name="wadb_error_title">Abeddu deg uselkem ur yeddi ara</string>
-    <string name="wadb_error_notify_dev">Sit akken ad t-tmmleḍ i uneflay.</string>
     <string name="wadb_permission_error_notification_title">Turagt ulac-itt</string>
     <string name="wadb_permission_error_notification_content">Abeddu deg uselkem yesra turagt WRITE_SECURE_SETTINGS. Sit akken ad twaliḍ amek ara tt-id-teṭṭfeḍ.</string>
     <string name="wadb_notification_channel">Abeddu awurman s ADB</string>

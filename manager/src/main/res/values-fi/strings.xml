@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Käynnistyksen tila</string>
     <string name="notification_service_starting">Tsuyu käynnistyy…</string>
     <string name="notification_service_start_failed">Tsuyu ei käynnistynyt.</string>
+    <string name="start_failed_no_binder">Palvelu käynnistettiin, mutta se ei vastannut minuutin kuluessa. Yritä uudelleen. Jos näin käy joka kerta, Diagnostiikka näyttää, mitä laitteesi tarvitsee.</string>
+    <string name="start_failed_no_binder_oppo">Palvelu käynnistettiin, mutta se ei vastannut. ColorOS, OxygenOS ja realme UI estävät sen, kunnes \"Poista käyttöoikeuksien valvonta käytöstä\" on päällä Kehittäjäasetuksissa. Ota se käyttöön ja käynnistä uudelleen.</string>
+    <string name="start_failed_other">Diagnostiikka näyttää, mitä puuttuu. Tekniset tiedot ovat lokissa.</string>
     <string name="notification_service_start_no_root">Root-käyttöoikeutta ei myönnetty.</string>
     <string name="notification_working">Työskennellään…</string>
     <string name="notification_channel_adb_pairing">Langattoman vianetsinnän laiteparin muodostus</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu käynnistyy…</string>
     <string name="wadb_notification_wifi_required">Odotetaan Wi-Fiä</string>
     <string name="wadb_notification_retry">Odotetaan seuraavaa yritystä</string>
-    <string name="wadb_error_title">Käynnistys laitteen käynnistyessä epäonnistui</string>
-    <string name="wadb_error_notify_dev">Napauta ilmoittaaksesi kehittäjälle.</string>
     <string name="wadb_permission_error_notification_title">Lupa puuttuu</string>
     <string name="wadb_permission_error_notification_content">Käynnistys laitteen käynnistyessä tarvitsee luvan WRITE_SECURE_SETTINGS. Napauta nähdäksesi, miten se myönnetään.</string>
     <string name="wadb_notification_channel">Automaattinen käynnistys ADB:n kautta</string>

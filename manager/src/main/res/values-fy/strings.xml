@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Startstatus</string>
     <string name="notification_service_starting">Tsuyu start…</string>
     <string name="notification_service_start_failed">Tsuyu koe net starte.</string>
+    <string name="start_failed_no_binder">De tsjinst is start, mar hat net binnen in minút antwurde. Besykje it nochris. As it eltse kear bart, lit Diagnoaze sjen wat jo apparaat nedich hat.</string>
+    <string name="start_failed_no_binder_oppo">De tsjinst is start, mar hat net antwurde. ColorOS, OxygenOS en realme UI blokkearje him oant “Tastimmingskontrôle útskeakelje” oan stiet by Ûntwikkelaarsopsjes. Skeakelje it yn en start dan opnij.</string>
+    <string name="start_failed_other">Diagnoaze lit sjen wat ûntbrekt. De technyske details steane yn it log.</string>
     <string name="notification_service_start_no_root">Root-tagong is net jûn.</string>
     <string name="notification_working">Dwaande…</string>
     <string name="notification_channel_adb_pairing">Keppeling fan draadloze debugging</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu start…</string>
     <string name="wadb_notification_wifi_required">Wachtsje op wifi</string>
     <string name="wadb_notification_retry">Wachtsje op de folgjende poging</string>
-    <string name="wadb_error_title">Starte by opstarten mislearre</string>
-    <string name="wadb_error_notify_dev">Tik om it by de ûntwikkelder te melden.</string>
     <string name="wadb_permission_error_notification_title">Tastimming ûntbrekt</string>
     <string name="wadb_permission_error_notification_content">Starte by opstarten hat de tastimming WRITE_SECURE_SETTINGS nedich. Tik om te sjen hoe\'t jo dy jouwe.</string>
     <string name="wadb_notification_channel">Automatysk starte fia ADB</string>

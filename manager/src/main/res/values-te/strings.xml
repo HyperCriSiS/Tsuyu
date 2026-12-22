@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">ప్రారంభ స్థితి</string>
     <string name="notification_service_starting">Tsuyu ప్రారంభమవుతోంది…</string>
     <string name="notification_service_start_failed">Tsuyu ప్రారంభం కాలేదు.</string>
+    <string name="start_failed_no_binder">సర్వీస్ ప్రారంభించబడింది, కానీ ఒక నిమిషంలోపు స్పందించలేదు. మళ్లీ ప్రయత్నించండి. ప్రతిసారీ ఇలా జరిగితే, మీ పరికరానికి ఏమి అవసరమో \"డయాగ్నోస్టిక్స్\" చూపిస్తుంది.</string>
+    <string name="start_failed_no_binder_oppo">సర్వీస్ ప్రారంభించబడింది, కానీ స్పందించలేదు. \"డెవలపర్ ఎంపికలు\"లో \"అనుమతి పర్యవేక్షణను నిలిపివేయి\" ఆన్ చేసే వరకు ColorOS, OxygenOS, realme UI దాన్ని బ్లాక్ చేస్తాయి. దాన్ని ఆన్ చేసి, మళ్లీ ప్రారంభించండి.</string>
+    <string name="start_failed_other">ఏమి లోపించిందో \"డయాగ్నోస్టిక్స్\" చూపిస్తుంది. సాంకేతిక వివరాలు లాగ్‌లో ఉన్నాయి.</string>
     <string name="notification_service_start_no_root">Root యాక్సెస్ ఇవ్వబడలేదు.</string>
     <string name="notification_working">పని చేస్తోంది…</string>
     <string name="notification_channel_adb_pairing">వైర్‌లెస్ డీబగ్గింగ్ జత చేయడం</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu ప్రారంభమవుతోంది…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi కోసం వేచి ఉంది</string>
     <string name="wadb_notification_retry">తదుపరి ప్రయత్నం కోసం వేచి ఉంది</string>
-    <string name="wadb_error_title">బూట్ అయినప్పుడు ప్రారంభించడం విఫలమైంది</string>
-    <string name="wadb_error_notify_dev">డెవలపర్‌కు నివేదించడానికి నొక్కండి.</string>
     <string name="wadb_permission_error_notification_title">అనుమతి లేదు</string>
     <string name="wadb_permission_error_notification_content">బూట్ అయినప్పుడు ప్రారంభించడానికి WRITE_SECURE_SETTINGS అనుమతి అవసరం. దాన్ని ఎలా ఇవ్వాలో చూడటానికి నొక్కండి.</string>
     <string name="wadb_notification_channel">ADB ద్వారా ఆటోమేటిక్ ప్రారంభం</string>

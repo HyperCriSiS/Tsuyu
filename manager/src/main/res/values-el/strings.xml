@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Κατάσταση έναρξης</string>
     <string name="notification_service_starting">Το Tsuyu ξεκινά…</string>
     <string name="notification_service_start_failed">Το Tsuyu δεν μπόρεσε να ξεκινήσει.</string>
+    <string name="start_failed_no_binder">Η υπηρεσία ξεκίνησε, αλλά δεν απάντησε μέσα σε ένα λεπτό. Δοκιμάστε ξανά. Αν συμβαίνει κάθε φορά, τα Διαγνωστικά δείχνουν τι χρειάζεται η συσκευή σας.</string>
+    <string name="start_failed_no_binder_oppo">Η υπηρεσία ξεκίνησε, αλλά δεν απάντησε. Τα ColorOS, OxygenOS και realme UI την αποκλείουν μέχρι να ενεργοποιηθεί η «Απενεργοποίηση παρακολούθησης αδειών» στις Επιλογές προγραμματιστή. Ενεργοποιήστε την και ξεκινήστε ξανά.</string>
+    <string name="start_failed_other">Τα Διαγνωστικά δείχνουν τι λείπει. Οι τεχνικές λεπτομέρειες βρίσκονται στο Log.</string>
     <string name="notification_service_start_no_root">Δεν παραχωρήθηκε πρόσβαση root.</string>
     <string name="notification_working">Σε εξέλιξη…</string>
     <string name="notification_channel_adb_pairing">Σύζευξη ασύρματου εντοπισμού σφαλμάτων</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Το Tsuyu ξεκινά…</string>
     <string name="wadb_notification_wifi_required">Αναμονή για Wi-Fi</string>
     <string name="wadb_notification_retry">Αναμονή για την επόμενη προσπάθεια</string>
-    <string name="wadb_error_title">Η έναρξη κατά την εκκίνηση απέτυχε</string>
-    <string name="wadb_error_notify_dev">Πατήστε για αναφορά στον προγραμματιστή.</string>
     <string name="wadb_permission_error_notification_title">Λείπει άδεια</string>
     <string name="wadb_permission_error_notification_content">Η έναρξη κατά την εκκίνηση χρειάζεται την άδεια WRITE_SECURE_SETTINGS. Πατήστε για να δείτε πώς να την παραχωρήσετε.</string>
     <string name="wadb_notification_channel">Αυτόματη έναρξη μέσω ADB</string>

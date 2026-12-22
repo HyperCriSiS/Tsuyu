@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Stádas tosaithe</string>
     <string name="notification_service_starting">Tsuyu ag tosú…</string>
     <string name="notification_service_start_failed">Níorbh fhéidir Tsuyu a thosú.</string>
+    <string name="start_failed_no_binder">Tosaíodh an tseirbhís ach níor fhreagair sí laistigh de nóiméad. Bain triail eile as. Má tharlaíonn sé gach uair, taispeánann Diagnóisic cad a theastaíonn ó do ghléas.</string>
+    <string name="start_failed_no_binder_oppo">Tosaíodh an tseirbhís ach níor fhreagair sí. Cuireann ColorOS, OxygenOS agus realme UI bac uirthi go dtí go mbíonn “Díchumasaigh monatóireacht ceadanna” air faoi Roghanna forbróra. Cas air é, ansin tosaigh arís.</string>
+    <string name="start_failed_other">Taispeánann Diagnóisic cad atá in easnamh. Tá na sonraí teicniúla sa log.</string>
     <string name="notification_service_start_no_root">Níor deonaíodh rochtain root.</string>
     <string name="notification_working">Ag obair…</string>
     <string name="notification_channel_adb_pairing">Péireáil dífhabhtaithe gan sreang</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu ag tosú…</string>
     <string name="wadb_notification_wifi_required">Ag fanacht le Wi-Fi</string>
     <string name="wadb_notification_retry">Ag fanacht leis an gcéad iarracht eile</string>
-    <string name="wadb_error_title">Theip ar Tosaigh ag an tosú</string>
-    <string name="wadb_error_notify_dev">Tapáil chun é a thuairisciú don fhorbróir.</string>
     <string name="wadb_permission_error_notification_title">Cead ar iarraidh</string>
     <string name="wadb_permission_error_notification_content">Teastaíonn an cead WRITE_SECURE_SETTINGS le haghaidh Tosaigh ag an tosú. Tapáil chun a fheiceáil conas é a dheonú.</string>
     <string name="wadb_notification_channel">Tosú uathoibríoch thar ADB</string>

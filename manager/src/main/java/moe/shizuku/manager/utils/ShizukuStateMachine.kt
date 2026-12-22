@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
+import moe.shizuku.manager.worker.AdbStartWorker
 import rikka.shizuku.Shizuku
 import rikka.shizuku.server.ServerConstants
 
@@ -82,7 +83,10 @@ object ShizukuStateMachine {
                 // The server forgets the timeout when it stops. A fresh one has none, like the setting when off.
                 if (ShizukuSettings.getIdleStop() > 0) sendIdleTimeout()
                 idleStopAt = 0
-                appContext.getSystemService(NotificationManager::class.java).cancel(ShizukuReceiverStarter.REMINDER_ID)
+                appContext.getSystemService(NotificationManager::class.java).run {
+                    cancel(ShizukuReceiverStarter.REMINDER_ID)
+                    cancel(AdbStartWorker.NOTIFICATION_ID)
+                }
             }
             listeners.forEach { it(newState) }
             Log.d("ShizukuStateMachine", newState.toString())

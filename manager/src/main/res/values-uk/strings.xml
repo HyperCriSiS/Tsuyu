@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Стан запуску</string>
     <string name="notification_service_starting">Tsuyu запускається…</string>
     <string name="notification_service_start_failed">Не вдалося запустити Tsuyu.</string>
+    <string name="start_failed_no_binder">Службу запущено, але вона не відповіла протягом хвилини. Спробуйте ще раз. Якщо це стається щоразу, розділ \"Діагностика\" покаже, що потрібно вашому пристрою.</string>
+    <string name="start_failed_no_binder_oppo">Службу запущено, але вона не відповіла. ColorOS, OxygenOS і realme UI блокують її, доки в розділі \"Для розробників\" не ввімкнено \"Вимкнути моніторинг дозволів\". Увімкніть цей параметр і запустіть знову.</string>
+    <string name="start_failed_other">Розділ \"Діагностика\" покаже, чого бракує. Технічні подробиці є в журналі.</string>
     <string name="notification_service_start_no_root">Доступ root не надано.</string>
     <string name="notification_working">Виконується…</string>
     <string name="notification_channel_adb_pairing">Підключення бездротового налагодження</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu запускається…</string>
     <string name="wadb_notification_wifi_required">Очікування Wi-Fi</string>
     <string name="wadb_notification_retry">Очікування наступної спроби</string>
-    <string name="wadb_error_title">Не вдалося запустити під час завантаження</string>
-    <string name="wadb_error_notify_dev">Торкніться, щоб повідомити розробнику.</string>
     <string name="wadb_permission_error_notification_title">Бракує дозволу</string>
     <string name="wadb_permission_error_notification_content">Для запуску під час завантаження потрібен дозвіл WRITE_SECURE_SETTINGS. Торкніться, щоб дізнатися, як його надати.</string>
     <string name="wadb_notification_channel">Автоматичний запуск через ADB</string>

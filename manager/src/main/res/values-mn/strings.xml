@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Эхлэх төлөв</string>
     <string name="notification_service_starting">Tsuyu эхэлж байна…</string>
     <string name="notification_service_start_failed">Tsuyu эхэлж чадсангүй.</string>
+    <string name="start_failed_no_binder">Үйлчилгээ эхэлсэн боловч нэг минутын дотор хариу өгсөнгүй. Дахин оролдоно уу. Хэрэв энэ нь үргэлж давтагдвал \"Оношилгоо\" хэсэг танай төхөөрөмжид юу хэрэгтэйг харуулна.</string>
+    <string name="start_failed_no_binder_oppo">Үйлчилгээ эхэлсэн боловч хариу өгсөнгүй. ColorOS, OxygenOS болон realme UI нь \"Хөгжүүлэгчийн сонголтууд\" дотор \"Зөвшөөрлийн хяналтыг идэвхгүй болгох\" асаагүй бол түүнийг хориглодог. Үүнийг асаагаад дахин эхлүүлнэ үү.</string>
+    <string name="start_failed_other">\"Оношилгоо\" хэсэг юу дутуу байгааг харуулна. Техникийн дэлгэрэнгүй мэдээлэл логт байна.</string>
     <string name="notification_service_start_no_root">Root эрх олгогдсонгүй.</string>
     <string name="notification_working">Ажиллаж байна…</string>
     <string name="notification_channel_adb_pairing">Утасгүй дебагийн хослуулалт</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu-г эхлүүлж байна…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi хүлээж байна</string>
     <string name="wadb_notification_retry">Дараагийн оролдлогыг хүлээж байна</string>
-    <string name="wadb_error_title">Асахад эхлүүлэх амжилтгүй боллоо</string>
-    <string name="wadb_error_notify_dev">Хөгжүүлэгчид мэдээлэхийн тулд товшино уу.</string>
     <string name="wadb_permission_error_notification_title">Зөвшөөрөл дутуу байна</string>
     <string name="wadb_permission_error_notification_content">Асахад эхлүүлэх нь WRITE_SECURE_SETTINGS зөвшөөрлийг шаарддаг. Хэрхэн олгохыг харахын тулд товшино уу.</string>
     <string name="wadb_notification_channel">ADB-ээр автоматаар эхлүүлэх</string>

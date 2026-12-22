@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Beginstatus</string>
     <string name="notification_service_starting">Tsuyu begin tans…</string>
     <string name="notification_service_start_failed">Tsuyu kon nie begin nie.</string>
+    <string name="start_failed_no_binder">Die diens is begin, maar het nie binne \'n minuut geantwoord nie. Probeer weer. As dit elke keer gebeur, wys Diagnostiek wat jou toestel nodig het.</string>
+    <string name="start_failed_no_binder_oppo">Die diens is begin, maar het nie geantwoord nie. ColorOS, OxygenOS en realme UI blokkeer dit totdat \"Deaktiveer toestemmingsmonitering\" in Ontwikkelaaropsies aan is. Skakel dit aan en begin dan weer.</string>
+    <string name="start_failed_other">Diagnostiek wys wat ontbreek. Die tegniese besonderhede is in die log.</string>
     <string name="notification_service_start_no_root">Root-toegang is nie toegestaan nie.</string>
     <string name="notification_working">Besig…</string>
     <string name="notification_channel_adb_pairing">Koppeling vir draadlose ontfouting</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Begin tans Tsuyu…</string>
     <string name="wadb_notification_wifi_required">Wag vir Wi-Fi</string>
     <string name="wadb_notification_retry">Wag vir die volgende poging</string>
-    <string name="wadb_error_title">Begin by selflaai het misluk</string>
-    <string name="wadb_error_notify_dev">Tik om dit by die ontwikkelaar aan te meld.</string>
     <string name="wadb_permission_error_notification_title">Toestemming ontbreek</string>
     <string name="wadb_permission_error_notification_content">Begin by selflaai het die WRITE_SECURE_SETTINGS-toestemming nodig. Tik om te sien hoe om dit toe te ken.</string>
     <string name="wadb_notification_channel">Outomatiese begin oor ADB</string>

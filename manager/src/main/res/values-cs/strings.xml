@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Stav spuštění</string>
     <string name="notification_service_starting">Tsuyu se spouští…</string>
     <string name="notification_service_start_failed">Tsuyu se nepodařilo spustit.</string>
+    <string name="start_failed_no_binder">Služba byla spuštěna, ale do minuty neodpověděla. Zkuste to znovu. Pokud se to děje pokaždé, Diagnostika ukáže, co vaše zařízení potřebuje.</string>
+    <string name="start_failed_no_binder_oppo">Služba byla spuštěna, ale neodpověděla. ColorOS, OxygenOS a realme UI ji blokují, dokud v Možnostech pro vývojáře nezapnete „Zakázat sledování oprávnění“. Zapněte tuto volbu a spusťte znovu.</string>
+    <string name="start_failed_other">Diagnostika ukáže, co chybí. Technické podrobnosti jsou v protokolu.</string>
     <string name="notification_service_start_no_root">Přístup root nebyl udělen.</string>
     <string name="notification_working">Pracuje se…</string>
     <string name="notification_channel_adb_pairing">Párování bezdrátového ladění</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu se spouští…</string>
     <string name="wadb_notification_wifi_required">Čekání na Wi-Fi</string>
     <string name="wadb_notification_retry">Čekání na další pokus</string>
-    <string name="wadb_error_title">Spuštění při startu systému se nezdařilo</string>
-    <string name="wadb_error_notify_dev">Klepnutím to nahlásíte vývojáři.</string>
     <string name="wadb_permission_error_notification_title">Chybí oprávnění</string>
     <string name="wadb_permission_error_notification_content">Spuštění při startu systému vyžaduje oprávnění WRITE_SECURE_SETTINGS. Klepnutím zjistíte, jak ho udělit.</string>
     <string name="wadb_notification_channel">Automatické spuštění přes ADB</string>

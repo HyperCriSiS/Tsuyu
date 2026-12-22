@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">起動の状態</string>
     <string name="notification_service_starting">Tsuyu を起動しています…</string>
     <string name="notification_service_start_failed">Tsuyu を起動できませんでした。</string>
+    <string name="start_failed_no_binder">サービスは開始されましたが、1分以内に応答がありませんでした。もう一度お試しください。毎回起きる場合は、\"診断\"で端末に必要な設定を確認できます。</string>
+    <string name="start_failed_no_binder_oppo">サービスは開始されましたが、応答がありませんでした。ColorOS、OxygenOS、realme UIでは、\"開発者向けオプション\"の\"権限の監視を無効にする\"をオンにするまでブロックされます。オンにしてから、もう一度起動してください。</string>
+    <string name="start_failed_other">不足している項目は\"診断\"で確認できます。技術的な詳細はログにあります。</string>
     <string name="notification_service_start_no_root">root アクセスが許可されませんでした。</string>
     <string name="notification_working">処理中…</string>
     <string name="notification_channel_adb_pairing">ワイヤレス デバッグのペア設定</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu を起動しています…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi を待っています</string>
     <string name="wadb_notification_retry">次の試行を待っています</string>
-    <string name="wadb_error_title">起動時の開始に失敗しました</string>
-    <string name="wadb_error_notify_dev">タップして開発者に報告します。</string>
     <string name="wadb_permission_error_notification_title">権限がありません</string>
     <string name="wadb_permission_error_notification_content">「起動時に開始」には WRITE_SECURE_SETTINGS 権限が必要です。タップして付与の方法を確認してください。</string>
     <string name="wadb_notification_channel">ADB による自動起動</string>

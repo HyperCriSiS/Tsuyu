@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Başlatma durumu</string>
     <string name="notification_service_starting">Tsuyu başlatılıyor…</string>
     <string name="notification_service_start_failed">Tsuyu başlatılamadı.</string>
+    <string name="start_failed_no_binder">Hizmet başlatıldı ancak bir dakika içinde yanıt vermedi. Tekrar deneyin. Bu her seferinde oluyorsa \"Tanılama\" cihazınızın neye ihtiyacı olduğunu gösterir.</string>
+    <string name="start_failed_no_binder_oppo">Hizmet başlatıldı ancak yanıt vermedi. ColorOS, OxygenOS ve realme UI, \"Geliştirici seçenekleri\"nde \"İzin izlemeyi devre dışı bırak\" açılana kadar hizmeti engeller. Bunu açıp yeniden başlatın.</string>
+    <string name="start_failed_other">\"Tanılama\" neyin eksik olduğunu gösterir. Teknik ayrıntılar logda.</string>
     <string name="notification_service_start_no_root">Root erişimi verilmedi.</string>
     <string name="notification_working">Çalışıyor…</string>
     <string name="notification_channel_adb_pairing">Kablosuz hata ayıklama eşlemesi</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu başlatılıyor…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi bekleniyor</string>
     <string name="wadb_notification_retry">Sonraki deneme bekleniyor</string>
-    <string name="wadb_error_title">Açılışta başlatma başarısız oldu</string>
-    <string name="wadb_error_notify_dev">Geliştiriciye bildirmek için dokunun.</string>
     <string name="wadb_permission_error_notification_title">İzin eksik</string>
     <string name="wadb_permission_error_notification_content">Açılışta başlatma için WRITE_SECURE_SETTINGS izni gerekir. Nasıl verileceğini görmek için dokunun.</string>
     <string name="wadb_notification_channel">ADB ile otomatik başlatma</string>

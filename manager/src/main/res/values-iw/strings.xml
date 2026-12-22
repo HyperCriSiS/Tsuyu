@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">סטטוס הפעלה</string>
     <string name="notification_service_starting">Tsuyu עולה…</string>
     <string name="notification_service_start_failed">Tsuyu לא הצליח לעלות.</string>
+    <string name="start_failed_no_binder">השירות הופעל אבל לא הגיב תוך דקה. נסו שוב. אם זה קורה בכל פעם, במסך האבחון תראו מה המכשיר שלכם צריך.</string>
+    <string name="start_failed_no_binder_oppo">השירות הופעל אבל לא הגיב. ColorOS, OxygenOS ו-realme UI חוסמים אותו עד שהאפשרות \"השבתת ניטור ההרשאות\" מופעלת באפשרויות מפתחים. הפעילו אותה ואז הפעילו שוב.</string>
+    <string name="start_failed_other">במסך האבחון תראו מה חסר. הפרטים הטכניים נמצאים ב-Log.</string>
     <string name="notification_service_start_no_root">הגישה ל-root לא אושרה.</string>
     <string name="notification_working">מעבד…</string>
     <string name="notification_channel_adb_pairing">התאמה לניפוי באגים אלחוטי</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu עולה…</string>
     <string name="wadb_notification_wifi_required">ממתין ל-Wi-Fi</string>
     <string name="wadb_notification_retry">ממתין לניסיון הבא</string>
-    <string name="wadb_error_title">ההפעלה באתחול נכשלה</string>
-    <string name="wadb_error_notify_dev">הקשה לדיווח למפתח.</string>
     <string name="wadb_permission_error_notification_title">חסרה הרשאה</string>
     <string name="wadb_permission_error_notification_content">הפעלה באתחול דורשת את ההרשאה WRITE_SECURE_SETTINGS. הקשה להצגת הדרך להעניק אותה.</string>
     <string name="wadb_notification_channel">הפעלה אוטומטית דרך ADB</string>

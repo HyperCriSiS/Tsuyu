@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">Състояние на стартирането</string>
     <string name="notification_service_starting">Tsuyu се стартира…</string>
     <string name="notification_service_start_failed">Tsuyu не можа да стартира.</string>
+    <string name="start_failed_no_binder">Услугата беше стартирана, но не отговори в рамките на минута. Опитайте отново. Ако това се случва всеки път, Диагностика показва от какво се нуждае устройството ви.</string>
+    <string name="start_failed_no_binder_oppo">Услугата беше стартирана, но не отговори. ColorOS, OxygenOS и realme UI я блокират, докато „Деактивиране на следенето на разрешения“ не бъде включено в Опции за програмисти. Включете го и стартирайте отново.</string>
+    <string name="start_failed_other">Диагностика показва какво липсва. Техническите подробности са в журнала.</string>
     <string name="notification_service_start_no_root">Достъпът до root не е предоставен.</string>
     <string name="notification_working">Работи…</string>
     <string name="notification_channel_adb_pairing">Сдвояване за безжично отстраняване на грешки</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu се стартира…</string>
     <string name="wadb_notification_wifi_required">Изчакване на Wi-Fi</string>
     <string name="wadb_notification_retry">Изчакване на следващия опит</string>
-    <string name="wadb_error_title">Стартирането при включване не бе успешно</string>
-    <string name="wadb_error_notify_dev">Докоснете, за да докладвате на разработчика.</string>
     <string name="wadb_permission_error_notification_title">Липсва разрешение</string>
     <string name="wadb_permission_error_notification_content">Стартирането при включване изисква разрешението WRITE_SECURE_SETTINGS. Докоснете, за да видите как да го предоставите.</string>
     <string name="wadb_notification_channel">Автоматично стартиране през ADB</string>

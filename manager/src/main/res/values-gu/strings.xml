@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">શરૂ કરવાની સ્થિતિ</string>
     <string name="notification_service_starting">Tsuyu શરૂ થઈ રહ્યું છે…</string>
     <string name="notification_service_start_failed">Tsuyu શરૂ થઈ શક્યું નથી.</string>
+    <string name="start_failed_no_binder">સેવા શરૂ કરવામાં આવી હતી પરંતુ એક મિનિટમાં જવાબ મળ્યો નહીં. ફરી પ્રયાસ કરો. જો દર વખતે આવું થાય, તો તમારા ડિવાઇસને શેની જરૂર છે તે ડાયગ્નોસ્ટિક્સ બતાવે છે.</string>
+    <string name="start_failed_no_binder_oppo">સેવા શરૂ કરવામાં આવી હતી પરંતુ જવાબ મળ્યો નહીં. ડેવલપર વિકલ્પોમાં “પરવાનગી મોનિટરિંગ બંધ કરો” ચાલુ ન હોય ત્યાં સુધી ColorOS, OxygenOS અને realme UI તેને બ્લૉક કરે છે. તેને ચાલુ કરો, પછી ફરી શરૂ કરો.</string>
+    <string name="start_failed_other">શું ખૂટે છે તે ડાયગ્નોસ્ટિક્સ બતાવે છે. ટેક્નિકલ વિગતો Log માં છે.</string>
     <string name="notification_service_start_no_root">root ઍક્સેસ આપવામાં આવી નથી.</string>
     <string name="notification_working">કામ ચાલુ છે…</string>
     <string name="notification_channel_adb_pairing">વાયરલેસ ડિબગીંગ જોડાણ</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu શરૂ થઈ રહ્યું છે…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi ની રાહ જોઈ રહ્યાં છીએ</string>
     <string name="wadb_notification_retry">આગલા પ્રયાસની રાહ જોઈ રહ્યાં છીએ</string>
-    <string name="wadb_error_title">બૂટ વખતે શરૂ કરવામાં નિષ્ફળતા</string>
-    <string name="wadb_error_notify_dev">ડેવલપરને જાણ કરવા ટૅપ કરો.</string>
     <string name="wadb_permission_error_notification_title">પરવાનગી ખૂટે છે</string>
     <string name="wadb_permission_error_notification_content">બૂટ વખતે શરૂ કરવા માટે WRITE_SECURE_SETTINGS પરવાનગી જરૂરી છે. તે કેવી રીતે આપવી તે જોવા ટૅપ કરો.</string>
     <string name="wadb_notification_channel">ADB વડે આપમેળે શરૂ કરવું</string>

@@ -45,7 +45,8 @@ import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.WorkerState
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.updateNotification
 import moe.shizuku.manager.receiver.WifiAvailableReceiver
-import moe.shizuku.manager.settings.BugReportDialogActivity
+import moe.shizuku.manager.starter.NoBinderException
+import moe.shizuku.manager.starter.StartFailure
 import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AdbEnvironment
@@ -257,6 +258,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             val nm = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
+            nm.cancel(NOTIFICATION_ID)
 
             return Result.success()
         } catch (e: CancellationException) {
@@ -282,8 +284,6 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 TimeoutException::class,
                 WirelessLockedException::class
             )
-            if (ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
-
             // A server that answers counts only when it is not the one this attempt was to replace.
             // Checked first: asking an old server that hangs would wait forever.
             if (isNewServer(oldBinder, Shizuku.getBinder()) && ShizukuStateMachine.update() == ShizukuStateMachine.State.RUNNING) {
@@ -291,6 +291,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 (applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
                 return Result.success()
             } else {
+                if (e is NoBinderException || ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
                 // Not FAILED: that ends the log, and the retry that follows may still succeed.
                 BootLog.add(BootLog.Event.RETRY, e.message ?: e.javaClass.simpleName)
                 updateNotification(
@@ -309,11 +310,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
         val nb = NotificationCompat.Builder(context, CHANNEL_ID)
 
-        val msgNotif = "$e. ${context.getString(R.string.wadb_error_notify_dev)}"
-
-        val intent = Intent(context, BugReportDialogActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        }
+        // The technical text is in the log of the app.
+        val failure = StartFailure.of(e)
+        val msgNotif = context.getString(failure.message)
+        val intent = (failure.remedy ?: StartFailure.Remedy.DIAGNOSTICS).intent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val pendingIntent = PendingIntent.getActivity(
             context, 0, intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
@@ -321,9 +321,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
         val notification = nb
             .setSmallIcon(R.drawable.ic_system_icon)
-            .setContentTitle(context.getString(R.string.wadb_error_title))
+            .setContentTitle(context.getString(R.string.notification_service_start_failed))
             .setContentText(msgNotif)
             .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
             .setSilent(true)
             .setStyle(NotificationCompat.BigTextStyle().bigText(msgNotif))
             .build()

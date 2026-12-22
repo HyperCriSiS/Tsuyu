@@ -276,6 +276,9 @@
     <string name="notification_channel_service_status">চালুর অবস্থা</string>
     <string name="notification_service_starting">Tsuyu চালু হচ্ছে…</string>
     <string name="notification_service_start_failed">Tsuyu চালু করা যায়নি।</string>
+    <string name="start_failed_no_binder">পরিষেবাটি চালু করা হয়েছিল, কিন্তু এক মিনিটের মধ্যে সাড়া দেয়নি। আবার চেষ্টা করুন। প্রতিবার এমন হলে, আপনার ডিভাইসের কী প্রয়োজন তা ডায়াগনস্টিকস দেখাবে।</string>
+    <string name="start_failed_no_binder_oppo">পরিষেবাটি চালু করা হয়েছিল, কিন্তু সাড়া দেয়নি। ডেভেলপার বিকল্পে \"অনুমতি পর্যবেক্ষণ বন্ধ করুন\" চালু না করা পর্যন্ত ColorOS, OxygenOS ও realme UI এটিকে ব্লক করে রাখে। এটি চালু করে আবার শুরু করুন।</string>
+    <string name="start_failed_other">কী নেই তা ডায়াগনস্টিকস দেখাবে। প্রযুক্তিগত বিবরণ লগে আছে।</string>
     <string name="notification_service_start_no_root">root অ্যাক্সেস দেওয়া হয়নি।</string>
     <string name="notification_working">কাজ চলছে…</string>
     <string name="notification_channel_adb_pairing">ওয়্যারলেস ডিবাগিং পেয়ারিং</string>
@@ -312,8 +315,6 @@
     <string name="wadb_notification_title">Tsuyu চালু হচ্ছে…</string>
     <string name="wadb_notification_wifi_required">Wi-Fi-র জন্য অপেক্ষা করা হচ্ছে</string>
     <string name="wadb_notification_retry">পরের চেষ্টার জন্য অপেক্ষা করা হচ্ছে</string>
-    <string name="wadb_error_title">বুটের সময় চালু করা ব্যর্থ হয়েছে</string>
-    <string name="wadb_error_notify_dev">ডেভেলপারকে জানাতে ট্যাপ করুন।</string>
     <string name="wadb_permission_error_notification_title">অনুমতি নেই</string>
     <string name="wadb_permission_error_notification_content">বুটের সময় চালু করতে WRITE_SECURE_SETTINGS অনুমতি দরকার। কীভাবে দেবেন দেখতে ট্যাপ করুন।</string>
     <string name="wadb_notification_channel">ADB দিয়ে নিজে থেকে চালু</string>
