@@ -62,12 +62,17 @@ public class ServiceStarter {
     @SuppressWarnings("FieldCanBeLocal")
     private static IBinder shizukuBinder;
 
+    /** Between single quotes, what an app chose stays one word of the command, whatever is in it. */
+    private static String escape(String value) {
+        return value.replace("'", "'\\''");
+    }
+
     public static String commandForUserService(String appProcess, String managerApkPath, String managerPackageName, String id, String token, String packageName, String classname, String processNameSuffix, int callingUid, boolean debug) {
-        String processName = String.format("%s:%s", packageName, processNameSuffix);
+        String processName = escape(String.format("%s:%s", packageName, processNameSuffix));
         return String.format(Locale.ENGLISH, USER_SERVICE_CMD_FORMAT,
                 token, managerApkPath, id, appProcess, debug ? (" " + DEBUG_ARGS) : "",
                 processName,
-                managerPackageName, packageName, classname, callingUid, debug ? (" " + "--debug-name=" + processName) : "");
+                managerPackageName, packageName, escape(classname), callingUid, debug ? (" --debug-name='" + processName + "'") : "");
     }
 
     private static String managerPackageName = BuildConfig.MANAGER_APPLICATION_ID;

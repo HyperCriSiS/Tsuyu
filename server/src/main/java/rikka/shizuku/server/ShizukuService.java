@@ -533,6 +533,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         int userId = UserHandleCompat.getUserId(uid);
         // An entry without packages counts as stale and is dropped at the next server start.
         List<String> packages = new ArrayList<>();
+        List<ClientRecord> records = clientManager.findClients(uid);
 
         if ((mask & ConfigManager.MASK_PERMISSION) != 0) {
             boolean allowed = (value & ConfigManager.FLAG_ALLOWED) != 0;
@@ -552,12 +553,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 clientManager.timedGrants.remove(uid);
             }
 
-            List<ClientRecord> records = clientManager.findClients(uid);
             for (ClientRecord record : records) {
                 if (!allowed) {
                     record.allowed = false;
-                    ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
-                    onPermissionRevoked(record.packageName, UserHandleCompat.getUserId(record.uid));
                 }
             }
 
@@ -596,6 +594,11 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         configManager.update(uid, packages, mask, value);
         if ((mask & ConfigManager.MASK_PERMISSION) != 0 && (value & ConfigManager.FLAG_ALLOWED) == 0) {
+            // Last: the access is over, whatever the processes of the app do now.
+            for (ClientRecord record : records) {
+                ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
+                onPermissionRevoked(record.packageName, UserHandleCompat.getUserId(record.uid));
+            }
             endUse(uid);
         }
     }
