@@ -4,6 +4,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.text.TextUtils;
@@ -85,6 +86,7 @@ public class ShizukuSettings {
     // Where the backups are. Android's own backup carries it, so a new or reset device finds them again.
     private static SharedPreferences sBackupPointer;
     private static final String KEY_AUTOMATION_OFF_WITHOUT_TOKEN = "automation_migrated_without_token";
+    private static final String KEY_INSTALLATION_KNOWN = "installation_known";
 
     public static SharedPreferences getPreferences() {
         return sPreferences;
@@ -135,6 +137,27 @@ public class ShizukuSettings {
                 sPreferences.edit().remove("auth_token").apply();
             }
         }
+    }
+
+    /** Whether the settings may come from another installation, through Android's own backup. An update keeps its own. */
+    static boolean isNewInstallation(boolean known, long firstInstallTime, long lastUpdateTime) {
+        return !known && firstInstallTime == lastUpdateTime;
+    }
+
+    /**
+     * On the first start of a new installation, drops what was only true for the one the settings come from: how its
+     * server ran, and the start with chosen apps, for which this one has no usage access.
+     */
+    public static void forgetOtherInstallation(Context context) {
+        try {
+            PackageInfo pi = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
+            if (!isNewInstallation(sLocalPreferences.getBoolean(KEY_INSTALLATION_KNOWN, false), pi.firstInstallTime, pi.lastUpdateTime)) return;
+        } catch (PackageManager.NameNotFoundException e) {
+            return;
+        }
+        sPreferences.edit().remove(Keys.KEY_SERVER_EXPECTED_BOOT).remove("boot_log").remove("mode").remove("start_on_boot_offered")
+            .remove("activity_log_running").remove(Keys.KEY_START_ON_APP).apply();
+        sLocalPreferences.edit().putBoolean(KEY_INSTALLATION_KNOWN, true).apply();
     }
 
     @IntDef({
