@@ -177,7 +177,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View, private val s
         }
         if (ShizukuSettings.getStartOnBoot(context) && StartActions.isLocalNetworkMissing(context)) {
             addRow(Mark.WARN, context.getString(R.string.home_check_local_network), context.getString(R.string.home_check_local_network_summary),
-                button = R.string.button_allow) { it.context.asActivity<HomeActivity>().requestLocalNetwork() }
+                button = R.string.button_allow) { it.context.asActivity<HomeActivity>().askForPermissions(localNetwork = true) }
         }
         val last = BootLog.ofBoot(BootLog.entries(), ShizukuStateMachine.currentBoot()).lastOrNull()
         when (last?.event) {

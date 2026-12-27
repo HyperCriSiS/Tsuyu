@@ -193,7 +193,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                                     ShizukuSettings.setStartOnBoot(context, newValue)
                                     isChecked = ShizukuSettings.getStartOnBoot(context)
                                     syncBootReminder()
-                                    if (newValue) (activity as? HomeActivity)?.requestLocalNetwork()
+                                    if (newValue) (activity as? HomeActivity)?.askForPermissions(localNetwork = true, notifications = true)
                                     warnStartOnBoot()
                                 }
                             }
@@ -226,9 +226,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         findPreference<Preference>(KEY_REMIND_AFTER_BOOT)!!.setOnPreferenceChangeListener { _, newValue ->
             val enable = newValue as Boolean
             context.packageManager.setComponentEnabled(ComponentName(context, BootReminderReceiver::class.java), enable)
-            if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-            }
+            if (enable) askForNotifications()
             true
         }
 
@@ -241,6 +239,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                         if (result) {
                             ShizukuSettings.setWatchdog(context, newValue)
                             isChecked = newValue
+                            if (newValue) askForNotifications()
                         }
                     }
                 }
@@ -586,6 +585,13 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         if (startOnBootPreference.isEnabled) startOnBootPreference.callChangeListener(true)
     }
 
+    /** For settings that report back through a notification. */
+    private fun askForNotifications() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     private fun syncBootReminder() {
         val context = requireContext()
         val startOnBoot = ShizukuSettings.getStartOnBoot(context)
@@ -632,17 +638,15 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             ShizukuSettings.Keys.KEY_IDLE_STOP -> ShizukuStateMachine.sendIdleTimeout()
             UsageInsight.KEY_INDICATOR -> {
                 UsageInsight.pushOptions()
-                if (sharedPreferences.getBoolean(key, false)) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-                    }
-                } else UsageInsight.showIndicator(emptyList())
+                if (sharedPreferences.getBoolean(key, false)) askForNotifications()
+                else UsageInsight.showIndicator(emptyList())
             }
             Backup.KEY_INTERVAL, Backup.KEY_INTERVAL_CUSTOM -> BackupWorker.schedule(requireContext())
             KEY_UPDATE_MODE, UpdateCheckWorker.KEY_ENABLED, UpdateCheckWorker.KEY_INTERVAL,
             UpdateCheckWorker.KEY_INTERVAL_CUSTOM -> {
                 updateBackgroundState()
                 UpdateCheckWorker.schedule(requireContext())
+                if (key == UpdateCheckWorker.KEY_ENABLED && sharedPreferences.getBoolean(key, false)) askForNotifications()
             }
         }
         updateDependents()
