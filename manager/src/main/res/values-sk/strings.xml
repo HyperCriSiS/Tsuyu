@@ -476,6 +476,8 @@
     <string name="log_update_failed">Automatická aktualizácia zlyhala: %1$s</string>
     <string name="settings_confirm_grants">Potvrdzovať prístup zámkou obrazovky</string>
     <string name="settings_confirm_grants_summary">Pred udelením prístupu aplikácii vyžadovať biometriu alebo zámku obrazovky</string>
+    <string name="settings_app_lock">Zamknúť Tsuyu</string>
+    <string name="settings_app_lock_summary">Vyžadovať biometriu alebo zámku obrazovky pri otvorení Tsuyu a znova po jednej minúte na pozadí</string>
     <string name="settings_announce_state">Oznamovať zmeny stavu</string>
     <string name="settings_announce_state_summary">Odosielať aplikáciám na automatizáciu broadcast %1$s s extra \"state\" (running, stopped, crashed)</string>
     <string name="stealth_key_saved">Podpisový kľúč bol uložený vedľa APK ako %1$s. Skrytá verzia si tento súbor vyžiada pred prvou aktualizáciou. Nikomu ho nedávajte.</string>

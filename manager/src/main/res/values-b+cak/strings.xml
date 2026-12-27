@@ -474,6 +474,8 @@
     <string name="log_update_failed">Man xk\'ak\'arisäx ta rakän: %1$s</string>
     <string name="settings_confirm_grants">Tajikib\'a\' ri nok rik\'in ri bloqueo de pantalla</string>
     <string name="settings_confirm_grants_summary">Tak\'utuj ri biometría o ri bloqueo de pantalla chuwäch jun app nok</string>
+    <string name="settings_app_lock">Titz\'apïx Tsuyu</string>
+    <string name="settings_app_lock_summary">Tak\'utuj ri biometría o ri bloqueo de pantalla toq nijaq Tsuyu, chuqa\' chik toq xq\'ax jun ch\'uti ramaj</string>
     <string name="settings_announce_state">Taya\' rutzijol toq nijalatäj ri rub\'anikil</string>
     <string name="settings_announce_state_summary">Tataqa\' ri broadcast %1$s rik\'in ri extra \"state\" (running, stopped, crashed) chi ke ri app richin automatización</string>
     <string name="stealth_key_saved">Ri llave richin firma xyak chi naqaj ri APK rik\'in ri b\'i\'aj %1$s. Ri versión muqul nuk\'utuj re wuj re\' chuwäch ri nab\'ey k\'ak\'a\' b\'anoj. Man taya\' chi ke ch\'aqa\' chik.</string>

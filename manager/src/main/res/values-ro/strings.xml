@@ -475,6 +475,8 @@
     <string name="log_update_failed">Actualizarea automată a eșuat: %1$s</string>
     <string name="settings_confirm_grants">Confirmă accesul cu blocarea ecranului</string>
     <string name="settings_confirm_grants_summary">Solicită date biometrice sau blocarea ecranului înainte ca o aplicație să primească acces</string>
+    <string name="settings_app_lock">Blochează Tsuyu</string>
+    <string name="settings_app_lock_summary">Solicită date biometrice sau blocarea ecranului la deschiderea Tsuyu și din nou după un minut în fundal</string>
     <string name="settings_announce_state">Anunță schimbările de stare</string>
     <string name="settings_announce_state_summary">Trimite difuzarea %1$s cu extra \"state\" (running, stopped, crashed) către aplicațiile de automatizare</string>
     <string name="stealth_key_saved">Cheia de semnare a fost salvată lângă APK ca %1$s. Versiunea ascunsă cere acest fișier înainte de prima actualizare. Nu îl distribui.</string>

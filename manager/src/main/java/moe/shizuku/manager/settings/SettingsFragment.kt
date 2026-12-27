@@ -12,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.Settings
 import android.text.InputType
 import android.text.TextUtils
@@ -32,6 +33,7 @@ import androidx.preference.*
 import androidx.preference.Preference.SummaryProvider
 import androidx.recyclerview.widget.RecyclerView
 import moe.shizuku.manager.app.AppAlertDialogBuilder
+import moe.shizuku.manager.app.AppBarActivity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -46,7 +48,11 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.*
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.authorization.AuthorizationManager
+import moe.shizuku.manager.authorization.AppLock
+import moe.shizuku.manager.authorization.askForScreenLock
 import moe.shizuku.manager.authorization.confirmWithScreenLock
+import moe.shizuku.manager.authorization.isDeviceSecure
+import moe.shizuku.manager.authorization.SCREEN_LOCK
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.app.ThemeHelper
@@ -341,6 +347,25 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         // The prompt needs the device credential option of Android 11.
         findPreference<Preference>(KEY_CONFIRM_GRANTS)!!.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+        findPreference<TwoStatePreference>(KEY_APP_LOCK)!!.apply {
+            isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+            // Asks both ways: turning it on shows that the user can get back in.
+            setOnPreferenceChangeListener { _, newValue ->
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return@setOnPreferenceChangeListener false
+                if (!context.isDeviceSecure()) {
+                    if (newValue == false) return@setOnPreferenceChangeListener true
+                    // Android offers to set one up. Not every device has that page, then the question below says what is missing.
+                    val setup = Intent(Settings.ACTION_BIOMETRIC_ENROLL).putExtra(Settings.EXTRA_BIOMETRIC_AUTHENTICATORS_ALLOWED, SCREEN_LOCK)
+                    if (runCatching { startActivity(setup) }.isSuccess) return@setOnPreferenceChangeListener false
+                }
+                requireActivity().askForScreenLock(title.toString()) {
+                    AppLock.pass(SystemClock.elapsedRealtime())
+                    isChecked = newValue as Boolean
+                    (activity as? AppBarActivity)?.updatePreview()
+                }
+                false
+            }
+        }
         // Turning a protection off asks as a grant does. Otherwise whoever wants past it turns it off first.
         for (key in listOf(KEY_CONFIRM_GRANTS, KEY_BLOCK_REQUESTS)) {
             findPreference<TwoStatePreference>(key)!!.setOnPreferenceChangeListener { preference, newValue ->

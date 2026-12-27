@@ -473,6 +473,8 @@
     <string name="log_update_failed">자동 업데이트 실패: %1$s</string>
     <string name="settings_confirm_grants">화면 잠금으로 액세스 확인</string>
     <string name="settings_confirm_grants_summary">앱에 액세스를 허용하기 전에 생체 인식 또는 화면 잠금을 요청합니다</string>
+    <string name="settings_app_lock">Tsuyu 잠금</string>
+    <string name="settings_app_lock_summary">Tsuyu를 열 때와 백그라운드에서 1분이 지난 후 다시 생체 인식 또는 화면 잠금을 요청합니다</string>
     <string name="settings_announce_state">상태 변경 알림</string>
     <string name="settings_announce_state_summary">자동화 앱에 \"state\" 엑스트라(running, stopped, crashed)가 포함된 브로드캐스트 %1$s을(를) 보냅니다</string>
     <string name="stealth_key_saved">서명 키가 APK 옆에 %1$s(으)로 저장되었어요. 숨겨진 버전은 첫 업데이트 전에 이 파일을 요청해요. 다른 사람과 공유하지 마세요.</string>

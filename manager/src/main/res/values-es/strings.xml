@@ -475,6 +475,8 @@
     <string name="log_update_failed">Error en la actualización automática: %1$s</string>
     <string name="settings_confirm_grants">Confirmar el acceso con el bloqueo de pantalla</string>
     <string name="settings_confirm_grants_summary">Pedir datos biométricos o el bloqueo de pantalla antes de que una aplicación obtenga acceso</string>
+    <string name="settings_app_lock">Bloquear Tsuyu</string>
+    <string name="settings_app_lock_summary">Pedir datos biométricos o el bloqueo de pantalla al abrir Tsuyu, y de nuevo tras un minuto en segundo plano</string>
     <string name="settings_announce_state">Anunciar cambios de estado</string>
     <string name="settings_announce_state_summary">Enviar la emisión %1$s con el extra \"state\" (running, stopped, crashed) a las aplicaciones de automatización</string>
     <string name="stealth_key_saved">La clave de firma se guardó junto al APK como %1$s. La versión oculta pide este archivo antes de su primera actualización. No lo compartas.</string>

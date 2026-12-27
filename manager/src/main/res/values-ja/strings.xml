@@ -473,6 +473,8 @@
     <string name="log_update_failed">自動アップデートに失敗しました: %1$s</string>
     <string name="settings_confirm_grants">画面ロックでアクセスを確認</string>
     <string name="settings_confirm_grants_summary">アプリにアクセスを許可する前に、生体認証または画面ロックを求めます</string>
+    <string name="settings_app_lock">Tsuyu をロック</string>
+    <string name="settings_app_lock_summary">Tsuyu を開くとき、またバックグラウンドで 1 分経過した後に、生体認証または画面ロックを求めます</string>
     <string name="settings_announce_state">状態の変化を通知</string>
     <string name="settings_announce_state_summary">自動化アプリに、エクストラ \"state\"(running、stopped、crashed)付きのブロードキャスト %1$s を送信します</string>
     <string name="stealth_key_saved">署名鍵は APK と同じ場所に %1$s として保存されました。隠したバージョンは最初の更新の前にこのファイルを要求します。他人と共有しないでください。</string>

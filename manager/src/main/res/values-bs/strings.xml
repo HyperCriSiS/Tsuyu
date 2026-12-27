@@ -475,6 +475,8 @@
     <string name="log_update_failed">Automatsko ažuriranje nije uspjelo: %1$s</string>
     <string name="settings_confirm_grants">Potvrdi pristup zaključavanjem ekrana</string>
     <string name="settings_confirm_grants_summary">Traži biometriju ili zaključavanje ekrana prije nego što aplikacija dobije pristup</string>
+    <string name="settings_app_lock">Zaključaj Tsuyu</string>
+    <string name="settings_app_lock_summary">Traži biometriju ili zaključavanje ekrana kada se Tsuyu otvori i ponovo nakon jedne minute u pozadini</string>
     <string name="settings_announce_state">Objavi promjene stanja</string>
     <string name="settings_announce_state_summary">Šalji broadcast %1$s s dodatkom \"state\" (running, stopped, crashed) aplikacijama za automatizaciju</string>
     <string name="stealth_key_saved">Ključ za potpisivanje je spremljen pored APK-a kao %1$s. Sakrivena verzija će tražiti ovu datoteku prije prvog ažuriranja. Nemojte je dijeliti.</string>

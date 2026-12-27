@@ -473,6 +473,8 @@
     <string name="log_update_failed">自動更新失敗：%1$s</string>
     <string name="settings_confirm_grants">使用螢幕鎖定確認存取</string>
     <string name="settings_confirm_grants_summary">在應用程式取得存取權前,要求生物辨識或螢幕鎖定驗證</string>
+    <string name="settings_app_lock">鎖定 Tsuyu</string>
+    <string name="settings_app_lock_summary">開啟 Tsuyu 時以及在背景停留一分鐘後,要求生物辨識或螢幕鎖定驗證</string>
     <string name="settings_announce_state">公告狀態變更</string>
     <string name="settings_announce_state_summary">向自動化應用程式傳送廣播 %1$s,附帶 extra \"state\"(running、stopped、crashed)</string>
     <string name="stealth_key_saved">簽章金鑰已儲存在 APK 旁邊，檔名為 %1$s。隱藏版本在首次更新前會要求提供此檔案。請勿分享。</string>

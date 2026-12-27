@@ -474,6 +474,8 @@
     <string name="log_update_failed">ავტომატური განახლება ვერ მოხერხდა: %1$s</string>
     <string name="settings_confirm_grants">წვდომის დადასტურება ეკრანის დაბლოკვით</string>
     <string name="settings_confirm_grants_summary">ბიომეტრიის ან ეკრანის დაბლოკვის მოთხოვნა, სანამ აპი წვდომას მიიღებს</string>
+    <string name="settings_app_lock">Tsuyu-ს ჩაკეტვა</string>
+    <string name="settings_app_lock_summary">ბიომეტრიის ან ეკრანის დაბლოკვის მოთხოვნა Tsuyu-ს გახსნისას და ხელახლა ფონურ რეჟიმში ერთი წუთის შემდეგ</string>
     <string name="settings_announce_state">მდგომარეობის ცვლილებების გამოცხადება</string>
     <string name="settings_announce_state_summary">ავტომატიზაციის აპებისთვის %1$s მაუწყებლობის გაგზავნა დამატებითი მნიშვნელობით \"state\" (running, stopped, crashed)</string>
     <string name="stealth_key_saved">ხელმოწერის გასაღები შეინახა APK-ის გვერდით სახელით %1$s. დამალული ვერსია ამ ფაილს პირველი განახლების წინ მოითხოვს. არავის გაუზიაროთ.</string>

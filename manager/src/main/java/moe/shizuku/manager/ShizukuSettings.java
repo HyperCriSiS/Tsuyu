@@ -69,6 +69,7 @@ public class ShizukuSettings {
         public static final String KEY_REPORT_BUG = "report_bug";
         public static final String KEY_LEGACY_PAIRING = "legacy_pairing";
         public static final String KEY_CONFIRM_GRANTS = "confirm_grants";
+        public static final String KEY_APP_LOCK = "app_lock";
         public static final String KEY_BLOCK_REQUESTS = "block_requests";
         public static final String KEY_ANNOUNCE_STATE = "announce_state";
         public static final String KEY_APPS_SEARCH = "apps_search";
@@ -454,6 +455,11 @@ public class ShizukuSettings {
 
     public static boolean getConfirmGrants() {
         return getPreferences().getBoolean(Keys.KEY_CONFIRM_GRANTS, false);
+    }
+
+    // Before Android 11 there is no switch for it either, so a backup of a newer device does not count.
+    public static boolean getAppLock() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && getPreferences().getBoolean(Keys.KEY_APP_LOCK, false);
     }
 
     public static boolean getBlockRequests() {

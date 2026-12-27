@@ -474,6 +474,8 @@
     <string name="log_update_failed">Η αυτόματη ενημέρωση απέτυχε: %1$s</string>
     <string name="settings_confirm_grants">Επιβεβαίωση πρόσβασης με κλείδωμα οθόνης</string>
     <string name="settings_confirm_grants_summary">Αίτημα για βιομετρικά ή κλείδωμα οθόνης πριν αποκτήσει πρόσβαση μια εφαρμογή</string>
+    <string name="settings_app_lock">Κλείδωμα του Tsuyu</string>
+    <string name="settings_app_lock_summary">Αίτημα για βιομετρικά ή κλείδωμα οθόνης όταν ανοίγει το Tsuyu και ξανά μετά από ένα λεπτό στο παρασκήνιο</string>
     <string name="settings_announce_state">Ανακοίνωση αλλαγών κατάστασης</string>
     <string name="settings_announce_state_summary">Αποστολή του broadcast %1$s με το extra \"state\" (running, stopped, crashed) σε εφαρμογές αυτοματισμού</string>
     <string name="stealth_key_saved">Το κλειδί υπογραφής αποθηκεύτηκε δίπλα στο APK ως %1$s. Η κρυφή έκδοση θα ζητήσει αυτό το αρχείο πριν από την πρώτη της ενημέρωση. Μην το μοιραστείτε.</string>

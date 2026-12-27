@@ -474,6 +474,8 @@
     <string name="log_update_failed">Автоматското ажурирање не успеа: %1$s</string>
     <string name="settings_confirm_grants">Потврди пристап со заклучување на екранот</string>
     <string name="settings_confirm_grants_summary">Побарај биометрија или заклучување на екранот пред апликација да добие пристап</string>
+    <string name="settings_app_lock">Заклучи го Tsuyu</string>
+    <string name="settings_app_lock_summary">Побарај биометрија или заклучување на екранот кога ќе се отвори Tsuyu и повторно по една минута во заднина</string>
     <string name="settings_announce_state">Објавувај промени на состојбата</string>
     <string name="settings_announce_state_summary">Испраќај broadcast %1$s со extra \"state\" (running, stopped, crashed) до апликациите за автоматизација</string>
     <string name="stealth_key_saved">Клучот за потпишување е зачуван покрај APK како %1$s. Скриената верзија ќе ја побара оваа датотека пред првото ажурирање. Не ја споделувајте.</string>

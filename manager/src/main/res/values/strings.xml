@@ -547,6 +547,8 @@
     <string name="log_update_failed">Automatic update failed: %1$s</string>
     <string name="settings_confirm_grants">Confirm access with screen lock</string>
     <string name="settings_confirm_grants_summary">Ask for biometrics or the screen lock before an app gets access</string>
+    <string name="settings_app_lock">Lock Tsuyu</string>
+    <string name="settings_app_lock_summary">Ask for biometrics or the screen lock when Tsuyu opens, and again after one minute in the background</string>
     <string name="settings_announce_state">Announce state changes</string>
     <string name="settings_announce_state_summary">Send the broadcast %1$s with the extra \"state\" (running, stopped, crashed) to automation apps</string>
     <string name="stealth_key_saved">The signing key was saved next to the APK as %1$s. The hidden version asks for this file before its first update. Do not share it.</string>

@@ -1,5 +1,6 @@
 package moe.shizuku.manager.settings
 
+import android.app.KeyguardManager
 import android.content.ComponentName
 import android.net.Uri
 import android.os.Build
@@ -14,6 +15,7 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.authorization.ScopeTemplates
+import moe.shizuku.manager.authorization.askForScreenLock
 import moe.shizuku.manager.authorization.confirmWithScreenLock
 import moe.shizuku.manager.home.applyResult
 import moe.shizuku.manager.home.scopesSummary
@@ -60,6 +62,7 @@ private const val KEY_DELETED_TEMPLATES = "deleted_scope_templates"
 
 private val SECURITY_TITLES = mapOf(
     "confirm_grants" to R.string.settings_confirm_grants,
+    "app_lock" to R.string.settings_app_lock,
     "block_requests" to R.string.settings_block_requests,
     "access_log" to R.string.settings_access_log,
     "revoke_unused" to R.string.settings_revoke_unused,
@@ -131,7 +134,7 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
             .setMessage(message)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(android.R.string.ok) { _, _ ->
-                activity.confirmWithScreenLock(activity.getString(R.string.settings_backup_restore)) {
+                activity.askBeforeRestore(plan.data.settings) {
                     activity.lifecycleScope.launch {
                         val hadTcpMode = ShizukuSettings.getTcpMode()
                         val restored = withContext(Dispatchers.IO) { runCatching { Backup.apply(activity, plan, name) }.getOrDefault(emptyList()) }
@@ -146,6 +149,15 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
             }
             .show()
     }
+}
+
+// Asks as a grant does. A file that turns the lock of Tsuyu off always asks, as the switch of the lock does.
+private fun FragmentActivity.askBeforeRestore(settings: Map<String, Any>, onConfirmed: () -> Unit) {
+    val label = getString(R.string.settings_backup_restore)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && ShizukuSettings.getAppLock() &&
+        settings[ShizukuSettings.Keys.KEY_APP_LOCK] == false && getSystemService(KeyguardManager::class.java).isDeviceSecure
+    ) askForScreenLock(getString(R.string.settings_app_lock), label, onPassed = onConfirmed)
+    else confirmWithScreenLock(label, onConfirmed = onConfirmed)
 }
 
 // What the settings screen does when one of the restored settings changes.

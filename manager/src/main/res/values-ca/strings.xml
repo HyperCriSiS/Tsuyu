@@ -474,6 +474,8 @@
     <string name="log_update_failed">L\'actualització automàtica ha fallat: %1$s</string>
     <string name="settings_confirm_grants">Confirma l\'accés amb el bloqueig de pantalla</string>
     <string name="settings_confirm_grants_summary">Demana la biometria o el bloqueig de pantalla abans que una aplicació obtingui accés</string>
+    <string name="settings_app_lock">Bloca Tsuyu</string>
+    <string name="settings_app_lock_summary">Demana la biometria o el bloqueig de pantalla en obrir Tsuyu, i de nou després d\'un minut en segon pla</string>
     <string name="settings_announce_state">Anuncia els canvis d\'estat</string>
     <string name="settings_announce_state_summary">Envia l\'emissió %1$s amb l\'extra \"state\" (running, stopped, crashed) a les aplicacions d\'automatització</string>
     <string name="stealth_key_saved">La clau de signatura s\'ha desat al costat de l\'APK com a %1$s. La versió amagada demana aquest fitxer abans de la primera actualització. No el comparteixis.</string>

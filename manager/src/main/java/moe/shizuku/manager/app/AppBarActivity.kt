@@ -1,10 +1,13 @@
 package moe.shizuku.manager.app
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.annotation.LayoutRes
 import androidx.annotation.RequiresApi
@@ -12,6 +15,10 @@ import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import com.google.android.material.appbar.AppBarLayout
 import moe.shizuku.manager.R
+import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.authorization.AppLock
+import moe.shizuku.manager.authorization.LockActivity
+import moe.shizuku.manager.authorization.isDeviceSecure
 import rikka.core.ktx.unsafeLazy
 
 abstract class AppBarActivity : AppActivity() {
@@ -35,6 +42,34 @@ abstract class AppBarActivity : AppActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) window.setHideOverlayWindows(true)
 
         setSupportActionBar(toolbar)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        AppLock.onScreenStarted(SystemClock.elapsedRealtime())
+        val locked = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && ShizukuSettings.getAppLock() && !AppLock.isPassed() && isDeviceSecure()
+        // Nothing to see in the moment before LockActivity covers this screen.
+        findViewById<View>(android.R.id.content).visibility = if (locked) View.INVISIBLE else View.VISIBLE
+        if (locked) startActivity(Intent(this, LockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+        updatePreview()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Unlocked before it was even stopped, this screen does not start again.
+        if (AppLock.isPassed()) findViewById<View>(android.R.id.content).visibility = View.VISIBLE
+    }
+
+    override fun onStop() {
+        super.onStop()
+        AppLock.onScreenStopped(SystemClock.elapsedRealtime())
+    }
+
+    /** A locked Tsuyu shows nothing in the list of recent apps either. Before Android 13 that also blocks screenshots. */
+    fun updatePreview() {
+        val hide = ShizukuSettings.getAppLock()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(!hide)
+        else window.setFlags(if (hide) WindowManager.LayoutParams.FLAG_SECURE else 0, WindowManager.LayoutParams.FLAG_SECURE)
     }
 
     @LayoutRes

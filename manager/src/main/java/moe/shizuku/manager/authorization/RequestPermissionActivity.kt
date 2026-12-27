@@ -19,6 +19,7 @@ import android.os.CancellationSignal
 import android.os.SystemClock
 import android.text.InputType
 import android.text.TextUtils
+import androidx.annotation.RequiresApi
 import androidx.core.text.BidiFormatter
 import android.text.method.LinkMovementMethod
 import android.view.View
@@ -127,30 +128,40 @@ internal object GrantGrace {
  * [grace] is for grants in the app lists only: a request that an app raises always asks.
  */
 internal fun Activity.confirmWithScreenLock(label: String, grace: Boolean = false, onConfirmed: () -> Unit) {
-    val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !ShizukuSettings.getConfirmGrants() ||
-        noScreenLock(getSystemService(BiometricManager::class.java).canAuthenticate(authenticators)) ||
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !ShizukuSettings.getConfirmGrants() || !hasScreenLock() ||
         (grace && GrantGrace.active(SystemClock.elapsedRealtime()))
     ) {
         onConfirmed()
         return
     }
+    askForScreenLock(getString(R.string.settings_confirm_grants), label) {
+        if (grace) GrantGrace.confirmed(SystemClock.elapsedRealtime())
+        onConfirmed()
+    }
+}
+
+internal const val SCREEN_LOCK = BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+
+@RequiresApi(Build.VERSION_CODES.R)
+internal fun Context.hasScreenLock() = !noScreenLock(getSystemService(BiometricManager::class.java).canAuthenticate(SCREEN_LOCK))
+
+/** Asks for biometrics or the screen lock. */
+@RequiresApi(Build.VERSION_CODES.R)
+internal fun Activity.askForScreenLock(title: String, subtitle: String? = null, onFailed: (Int) -> Unit = {}, onPassed: () -> Unit) {
     BiometricPrompt.Builder(this)
-        .setTitle(getString(R.string.settings_confirm_grants))
-        .setSubtitle(label)
-        .setAllowedAuthenticators(authenticators)
+        .setTitle(title)
+        .apply { subtitle?.let(::setSubtitle) }
+        .setAllowedAuthenticators(SCREEN_LOCK)
         .build()
         .authenticate(CancellationSignal(), mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                if (grace) GrantGrace.confirmed(SystemClock.elapsedRealtime())
-                onConfirmed()
-            }
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onPassed()
 
-            // The dialog stays, so say why nothing happened. Android brings the text.
+            // Say why nothing happened, unless the user canceled or left. Android brings the text.
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                if (errorCode != BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED) {
-                    Toast.makeText(this@confirmWithScreenLock, errString, Toast.LENGTH_LONG).show()
+                if (errorCode != BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED && errorCode != BiometricPrompt.BIOMETRIC_ERROR_CANCELED) {
+                    Toast.makeText(this@askForScreenLock, errString, Toast.LENGTH_LONG).show()
                 }
+                onFailed(errorCode)
             }
         })
 }

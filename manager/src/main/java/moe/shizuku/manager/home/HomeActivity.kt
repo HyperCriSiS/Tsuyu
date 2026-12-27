@@ -19,11 +19,12 @@ import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentActivity
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withStarted
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.AppBarLayout
 import moe.shizuku.manager.app.AppAlertDialogBuilder
@@ -165,16 +166,19 @@ abstract class HomeActivity : AppBarActivity() {
         prefs.edit().putInt(WhatsNew.KEY_ATTEMPTS_VERSION, version).putInt(WhatsNew.KEY_ATTEMPTS, attempts + 1).apply()
         lifecycleScope.launch {
             val notes = UpdateHelper.fetchReleaseNotes() ?: return@launch
-            if (isFinishing || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@launch
-            prefs.edit().putInt(WhatsNew.KEY_SEEN, version).apply()
-            AppAlertDialogBuilder(this@HomeActivity)
-                .setTitle(getString(R.string.whats_new_title, WhatsNew.displayVersion(BuildConfig.VERSION_NAME)))
-                .setMessage(WhatsNew.toHtml(notes).toHtml())
-                .setPositiveButton(R.string.about_dialog_button_close, null)
-                .setNeutralButton(R.string.whats_new_full_notes) { _, _ ->
-                    CustomTabsHelper.launchUrlOrCopy(this@HomeActivity, "https://github.com/HyperCriSiS/Tsuyu/releases/tag/v${BuildConfig.VERSION_NAME}")
-                }
-                .show()
+            if (isFinishing) return@launch
+            // The lock of Tsuyu may cover this screen. Then they wait until the user has passed it.
+            lifecycle.withStarted {
+                prefs.edit().putInt(WhatsNew.KEY_SEEN, version).apply()
+                AppAlertDialogBuilder(this@HomeActivity)
+                    .setTitle(getString(R.string.whats_new_title, WhatsNew.displayVersion(BuildConfig.VERSION_NAME)))
+                    .setMessage(WhatsNew.toHtml(notes).toHtml())
+                    .setPositiveButton(R.string.about_dialog_button_close, null)
+                    .setNeutralButton(R.string.whats_new_full_notes) { _, _ ->
+                        CustomTabsHelper.launchUrlOrCopy(this@HomeActivity, "https://github.com/HyperCriSiS/Tsuyu/releases/tag/v${BuildConfig.VERSION_NAME}")
+                    }
+                    .show()
+            }
         }
     }
 
@@ -407,7 +411,8 @@ abstract class HomeActivity : AppBarActivity() {
 
     override fun onPause() {
         super.onPause()
-        SnackbarHelper.dismiss()
+        // Not when the lock covers this screen: nobody has seen the hint yet, and it does not come again.
+        if (findViewById<View>(android.R.id.content).isVisible) SnackbarHelper.dismiss()
     }
 
     private fun showExitDialog(title: String, message: String) {

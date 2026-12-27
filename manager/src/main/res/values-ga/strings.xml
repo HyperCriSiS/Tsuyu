@@ -477,6 +477,8 @@
     <string name="log_update_failed">Theip ar an nuashonrú uathoibríoch: %1$s</string>
     <string name="settings_confirm_grants">Deimhnigh rochtain le glas scáileáin</string>
     <string name="settings_confirm_grants_summary">Iarr bithmhéadracht nó an glas scáileáin sula bhfaigheann aip rochtain</string>
+    <string name="settings_app_lock">Cuir Tsuyu faoi ghlas</string>
+    <string name="settings_app_lock_summary">Iarr bithmhéadracht nó an glas scáileáin nuair a osclaítear Tsuyu, agus arís tar éis nóiméad amháin sa chúlra</string>
     <string name="settings_announce_state">Fógair athruithe stádais</string>
     <string name="settings_announce_state_summary">Seol an craoladh %1$s leis an mbreis \"state\" (running, stopped, crashed) chuig aipeanna uathoibrithe</string>
     <string name="stealth_key_saved">Sábháladh an eochair shínithe in aice leis an APK mar %1$s. Iarrfaidh an leagan i bhfolach an comhad seo roimh a chéad nuashonrú. Ná roinn é.</string>

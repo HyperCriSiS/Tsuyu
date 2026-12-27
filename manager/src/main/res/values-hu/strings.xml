@@ -474,6 +474,8 @@
     <string name="log_update_failed">Az automatikus frissítés sikertelen: %1$s</string>
     <string name="settings_confirm_grants">Hozzáférés megerősítése képernyőzárral</string>
     <string name="settings_confirm_grants_summary">Biometria vagy képernyőzár kérése, mielőtt egy alkalmazás hozzáférést kap</string>
+    <string name="settings_app_lock">Tsuyu zárolása</string>
+    <string name="settings_app_lock_summary">Biometria vagy képernyőzár kérése a Tsuyu megnyitásakor, majd egy perc háttérben töltött idő után újra</string>
     <string name="settings_announce_state">Állapotváltozások közzététele</string>
     <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed) az automatizáló alkalmazásoknak</string>
     <string name="stealth_key_saved">Az aláírókulcs az APK mellé lett mentve %1$s néven. Az elrejtett verzió az első frissítése előtt kéri ezt a fájlt. Ne ossza meg senkivel.</string>

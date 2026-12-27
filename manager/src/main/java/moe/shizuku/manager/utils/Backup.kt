@@ -65,7 +65,7 @@ object Backup {
     private val BOOLEANS = setOf(
         "start_on_boot", "remind_after_boot", "restart_after_update", "watchdog", "liveness_probe", "liveness_screen_off", "start_on_app",
         "tcp_mode", "keep_wireless_debugging", "trusted_wifi_only", "auto_disable_usb_debugging",
-        "confirm_grants", "block_requests", "usage_indicator", "access_log", "black_night_theme", "use_system_color", "apps_while_stopped",
+        "confirm_grants", "app_lock", "block_requests", "usage_indicator", "access_log", "black_night_theme", "use_system_color", "apps_while_stopped",
         "apps_search", "update_background", "update_auto_install", "activity_log", "announce_state", "legacy_pairing",
         "whats_new",
     )
@@ -81,7 +81,7 @@ object Backup {
      * updates. A restore names those it changes.
      */
     internal val SECURITY = setOf(
-        "confirm_grants", "block_requests", "access_log", "revoke_unused", "trusted_wifi_only", "trusted_networks",
+        "confirm_grants", "app_lock", "block_requests", "access_log", "revoke_unused", "trusted_wifi_only", "trusted_networks",
         "tcp_mode", "keep_wireless_debugging", "auto_disable_usb_debugging", ScopeTemplates.KEY_NEW_APPS,
         "usage_indicator", "activity_log", "update_mode", "update_auto_install",
     )
