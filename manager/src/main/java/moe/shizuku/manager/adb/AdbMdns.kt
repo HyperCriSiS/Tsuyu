@@ -15,6 +15,8 @@ import java.net.ServerSocket
 @RequiresApi(Build.VERSION_CODES.R)
 class AdbMdns(
     context: Context, private val serviceType: String,
+    // Android ended the search by itself. Only the next [start] searches again.
+    private val onEnded: () -> Unit = {},
     private val observer: Observer<Pair<String, Int>>
 ) {
 
@@ -89,7 +91,7 @@ class AdbMdns(
         override fun onDiscoveryStopped(serviceType: String) {
             Log.v(TAG, "onDiscoveryStopped: $serviceType")
 
-            adbMdns.discovery.onStopped()
+            if (adbMdns.discovery.onStopped()) adbMdns.onEnded()
         }
 
         override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {
@@ -166,10 +168,17 @@ internal class DiscoveryState(private val discover: () -> Unit, private val stop
         reconcile()
     }
 
+    /**
+     * Returns whether Android ended a search that is still wanted, as after a "no" to its device picker. It is over
+     * then like one that failed to start: another one would only bring the picker back.
+     */
     @Synchronized
-    fun onStopped() {
+    fun onStopped(): Boolean {
+        val ended = wanted && state != State.STOPPING
+        if (ended) wanted = false
         state = State.IDLE
         reconcile()
+        return ended
     }
 
     /** A failed start is not repeated on its own; the next [start] tries again. */

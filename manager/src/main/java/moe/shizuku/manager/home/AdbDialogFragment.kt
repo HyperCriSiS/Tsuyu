@@ -60,7 +60,7 @@ class AdbDialogFragment : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val context = requireContext()
         binding = AdbDialogBinding.inflate(layoutInflater)
-        adbMdns = AdbMdns(context, AdbMdns.TLS_CONNECT) {
+        adbMdns = AdbMdns(context, AdbMdns.TLS_CONNECT, onEnded = { binding.root.post(::showHint) }) {
             port.postValue(it.second)
         }
 
@@ -109,9 +109,7 @@ class AdbDialogFragment : DialogFragment() {
 
         lifecycleScope.launch {
             delay(SEARCH_HINT_MS)
-            val hint = searchHint(context) ?: return@launch
-            binding.hint.setText(hint)
-            binding.hint.isVisible = true
+            showHint()
         }
 
         port.observe(this) {
@@ -119,6 +117,11 @@ class AdbDialogFragment : DialogFragment() {
             port.removeObservers(this)
             startAndDismiss(it)
         }
+    }
+
+    private fun showHint() {
+        binding.hint.setText(searchHint(context ?: return) ?: return)
+        binding.hint.isVisible = true
     }
 
     private fun startAndDismiss(port: Int) {
