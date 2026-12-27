@@ -45,6 +45,15 @@ public class ScopesTest {
     }
 
     @Test
+    public void everyScopeIsAllowedAndTakenAwayAlone() {
+        assertEquals(11, Integer.bitCount(Scopes.ALL));
+        for (int scope = 1; scope <= Scopes.ALL; scope <<= 1) {
+            assertTrue(Scopes.allows(scope, scope));
+            assertFalse(Scopes.allows(Scopes.ALL & ~scope, scope));
+        }
+    }
+
+    @Test
     public void namedServicesAreTheOnlyOnes() {
         assertTrue(Scopes.allowsService(null, "android.os.IPowerManager"));
         assertTrue(Scopes.allowsService(Collections.emptyList(), "android.os.IPowerManager"));

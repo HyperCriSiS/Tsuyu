@@ -4,6 +4,7 @@ import android.os.Process
 import android.system.Os
 import android.util.Log
 import java.io.File
+import java.util.function.IntPredicate
 import moe.shizuku.starter.ServiceStarter
 import rikka.rish.ClientEnv
 
@@ -40,9 +41,10 @@ object UserServiceProcesses {
         return entries(environ).any { if (token == null) it.startsWith(prefix) else it == prefix + token }
     }
 
-    /** Whether the environment is that of a process the app of [uid] started, or of a child of such a process. */
+    /** The UID of the app that started a process with this environment, or a parent of it. Null for all other processes. */
     @JvmStatic
-    fun isOfClient(environ: String, uid: Int) = "${ClientEnv.UID}=$uid" in entries(environ)
+    fun clientUid(environ: String): Int? =
+        entries(environ).firstOrNull { it.startsWith("${ClientEnv.UID}=") }?.substringAfter('=')?.toIntOrNull()
 
     private fun read(file: File) = file.inputStream().use { String(it.readBytes()) }
 
@@ -65,9 +67,13 @@ object UserServiceProcesses {
      * environment is not found.
      */
     @JvmStatic
-    fun killClient(clientUid: Int) {
+    fun killClient(clientUid: Int) = killClients { it == clientUid }
+
+    /** The same for each app that [ended] accepts. */
+    @JvmStatic
+    fun killClients(ended: IntPredicate) {
         // What a process starts while its turn has not come is found by the next pass.
-        repeat(3) { if (!kill("client", anyUid = true) { _, environ -> isOfClient(environ, clientUid) }) return }
+        repeat(3) { if (!kill("client", anyUid = true) { _, environ -> clientUid(environ)?.let(ended::test) == true }) return }
     }
 
     /**

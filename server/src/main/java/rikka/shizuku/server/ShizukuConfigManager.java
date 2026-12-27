@@ -155,7 +155,6 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             if (RemovedApps.isStale(entry.uid, entry.packages, users, RemovedApps.packages(entry.uid))) {
                 LOGGER.i("remove config for uid %d since its app is gone", entry.uid);
                 config.packages.remove(entry);
-                UserServiceProcesses.killClient(entry.uid);
                 changed = true;
                 continue;
             }
@@ -214,10 +213,6 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
 
                 updateLocked(uid, packages, GrantSync.MASK, values);
                 changed = true;
-                if ((stored & ConfigManager.FLAG_ALLOWED) != 0 && (values & ConfigManager.FLAG_ALLOWED) == 0) {
-                    // Taken away while the server did not run, unlike the commands the app started before.
-                    UserServiceProcesses.killClient(uid);
-                }
             }
         }
 
@@ -265,10 +260,6 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             if (deadline <= 0 || entry.signers == null || !readSigners(entry.uid, current, new LinkedHashSet<>())
                     || SignerCheck.check(entry.signers, current, Collections.emptySet()) != SignerCheck.Result.MATCH) {
                 LOGGER.i("the timed grant for uid %d does not continue", entry.uid);
-                ShizukuConfig.PackageEntry kept = findLocked(entry.uid);
-                if (kept == null || !kept.isAllowed()) {
-                    UserServiceProcesses.killClient(entry.uid);
-                }
                 continue;
             }
             entry.elapsed = deadline;
@@ -277,6 +268,16 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         }
         config.bootId = BOOT_ID;
         writeNow();
+        // Commands outlive the server that ran them, but not the access of their app, which ended meanwhile or with that
+        // server. Without the file nobody knows who has access. The manager runs commands too, like the one that
+        // started this server.
+        ApplicationInfo manager = ShizukuService.getManagerApplicationInfo();
+        if (config.loaded && manager != null) {
+            UserServiceProcesses.killClients(uid -> {
+                ShizukuConfig.PackageEntry entry = find(uid);
+                return UserHandleCompat.getAppId(uid) != manager.uid && !res.containsKey(uid) && (entry == null || !entry.isAllowed());
+            });
+        }
         return res;
     }
 
