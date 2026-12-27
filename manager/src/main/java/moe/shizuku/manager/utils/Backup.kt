@@ -75,16 +75,20 @@ object Backup {
     private val STRINGS = setOf("tcp_port", "language", "gold_style", ScopeTemplates.KEY_NEW_APPS)
     private val SETS = setOf("start_on_app_packages", "trusted_networks")
 
-    /** The settings that guard the access or open the device to the network. A restore names those it changes. */
+    /**
+     * The settings that guard the access, show what apps do with it, open the device to the network or decide about
+     * updates. A restore names those it changes.
+     */
     internal val SECURITY = setOf(
         "confirm_grants", "block_requests", "access_log", "revoke_unused", "trusted_wifi_only", "trusted_networks",
         "tcp_mode", "keep_wireless_debugging", "auto_disable_usb_debugging", ScopeTemplates.KEY_NEW_APPS,
+        "usage_indicator", "activity_log", "update_mode", "update_auto_install",
     )
 
-    // What counts while a setting was never changed. TCP mode is the only one that starts turned on.
+    // What counts while a setting was never changed. TCP mode, the log and the search for updates start turned on.
     private fun default(key: String, value: Any): Any = when (value) {
-        is Boolean -> key == "tcp_mode"
-        is Int -> 0
+        is Boolean -> key == "tcp_mode" || key == "activity_log"
+        is Int -> if (key == "update_mode") ShizukuSettings.UpdateMode.STABLE else 0
         is String -> ""
         else -> emptySet<String>()
     }
@@ -109,6 +113,18 @@ object Backup {
 
     /** Whether a restore of the [backup] templates changes the saved ones. A backup from before them changes nothing. */
     internal fun replacesTemplates(backup: List<ScopeTemplate>?, current: List<ScopeTemplate>) = backup != null && backup != current
+
+    /** The names of the saved templates that are gone after a restore. */
+    internal fun deletedTemplates(backup: List<ScopeTemplate>?, current: List<ScopeTemplate>): Set<String> =
+        if (backup == null) emptySet() else current.map { it.name }.toSet() - backup.map { it.name }.toSet()
+
+    /**
+     * The template for new apps after a restore: that of the [backup], else the [current] one, but only if it is there
+     * then. Empty for none: new apps get everything, so the user has to see it before.
+     */
+    internal fun newAppTemplate(backup: Data, current: String?, templates: List<ScopeTemplate>): String =
+        listOf(backup.settings[ScopeTemplates.KEY_NEW_APPS] as String?, current)
+            .firstOrNull { it == "" || ScopeTemplates.resolve(it, backup.templates ?: templates) != null }.orEmpty()
 
     internal fun isSetting(key: String) = key in BOOLEANS || key in INTS || key in STRINGS || key in SETS
 
@@ -320,8 +336,13 @@ object Backup {
         return if (size > MAX_SIZE) null else decode(String(bytes, 0, size))
     }
 
-    /** Checks every grant of [data] against the apps that are installed now. Needs the running server. */
-    fun plan(context: Context, data: Data): Plan {
+    /**
+     * Checks every grant of [backup] against the apps that are installed now, and the template for new apps against the
+     * templates there are afterwards. Needs the running server.
+     */
+    fun plan(context: Context, backup: Data): Plan {
+        val template = newAppTemplate(backup, prefs.getString(ScopeTemplates.KEY_NEW_APPS, null), ScopeTemplates.user())
+        val data = backup.copy(settings = backup.settings + (ScopeTemplates.KEY_NEW_APPS to template))
         val restore = ArrayList<Pair<Grant, Int>>()
         val skipped = ArrayList<Grant>()
         for (grant in data.grants) {

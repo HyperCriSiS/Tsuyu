@@ -70,6 +70,8 @@ folder private.
 A file is treated as untrusted input:
 
 - Unknown keys are ignored. A setting with an unknown key or a value of the wrong type is skipped.
+- The template for new apps counts only if it is there after the restore. Else the one of the device
+  stays, if it is still there, or new apps get everything, which the user is told before confirming.
 - A grant is dropped if a value is missing or out of range: more than 512 services, scope bits that
   are not known, a digest that is not 64 lowercase hex digits.
 - A grant is restored only if the package is installed for that user and every certificate it is

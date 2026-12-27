@@ -15,6 +15,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.authorization.ScopeTemplates
 import moe.shizuku.manager.authorization.confirmWithScreenLock
+import moe.shizuku.manager.home.applyResult
 import moe.shizuku.manager.home.scopesSummary
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootReminderReceiver
@@ -50,8 +51,9 @@ fun showRestore(activity: FragmentActivity) {
     }
 }
 
-// Stands for the saved templates in the list of what a restore changes.
+// Stand for the saved templates in the list of what a restore changes.
 private const val KEY_TEMPLATES = "scope_templates"
+private const val KEY_DELETED_TEMPLATES = "deleted_scope_templates"
 
 private val SECURITY_TITLES = mapOf(
     "confirm_grants" to R.string.settings_confirm_grants,
@@ -65,6 +67,11 @@ private val SECURITY_TITLES = mapOf(
     "auto_disable_usb_debugging" to R.string.settings_auto_disable_usb_debugging,
     ScopeTemplates.KEY_NEW_APPS to R.string.settings_new_app_template,
     KEY_TEMPLATES to R.string.scope_template,
+    KEY_DELETED_TEMPLATES to R.string.scope_template_delete,
+    "usage_indicator" to R.string.settings_usage_indicator,
+    "activity_log" to R.string.settings_activity_log,
+    ShizukuSettings.Keys.KEY_UPDATE_MODE to R.string.check_for_updates,
+    "update_auto_install" to R.string.settings_update_auto_install,
 )
 
 // Nothing is restored before the user has seen which apps get which access.
@@ -82,22 +89,26 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
             append(Backup.label(name)).append("\n\n").append(activity.getString(R.string.backup_restore_settings))
             // The file may have been changed by another app: what it does to the protection is spelled out.
             val changes = Backup.securityChanges(plan.data.settings, ShizukuSettings.getPreferences().all)
-            fun list(header: Int, part: Map<String, Any>, value: (Any) -> String) {
+            fun list(header: Int, part: Map<String, Any>, value: (String, Any) -> String) {
                 if (part.isEmpty()) return
                 append("\n\n").append(activity.getString(header))
-                part.forEach { (key, new) -> append("\n• ").append(SECURITY_TITLES[key]?.let { activity.getString(it) } ?: key).append(value(new)) }
+                part.forEach { (key, new) -> append("\n• ").append(SECURITY_TITLES[key]?.let { activity.getString(it) } ?: key).append(value(key, new)) }
             }
-            list(R.string.backup_restore_turned_on, changes.filterValues { it == true }) { "" }
-            list(R.string.backup_restore_turned_off, changes.filterValues { it == false }) { "" }
+            list(R.string.backup_restore_turned_on, changes.filterValues { it == true }) { _, _ -> "" }
+            list(R.string.backup_restore_turned_off, changes.filterValues { it == false }) { _, _ -> "" }
             // The saved templates are replaced: named, because they decide what apps get later.
-            val templates = plan.data.templates.takeIf { Backup.replacesTemplates(it, ScopeTemplates.user()) }
-                ?.let { saved -> mapOf(KEY_TEMPLATES to saved.map { it.name }.toSet()) }.orEmpty()
-            list(R.string.backup_restore_changed, changes.filterValues { it !is Boolean } + templates) {
-                ": " + when (it) {
+            val own = ScopeTemplates.user()
+            val templates = mapOf(
+                KEY_TEMPLATES to plan.data.templates.takeIf { Backup.replacesTemplates(it, own) }.orEmpty().map { it.name }.toSet(),
+                KEY_DELETED_TEMPLATES to Backup.deletedTemplates(plan.data.templates, own),
+            ).filterValues { it.isNotEmpty() }
+            list(R.string.backup_restore_changed, changes.filterValues { it !is Boolean } + templates) { key, new ->
+                ": " + when (new) {
                     0 -> activity.getString(R.string.off)
-                    is Int -> activity.getString(R.string.revoke_unused_after_days, it)
-                    is String -> ScopeTemplates.title(activity, it) ?: activity.getString(R.string.off)
-                    else -> (it as Set<*>).joinToString()
+                    is Int -> if (key != ShizukuSettings.Keys.KEY_UPDATE_MODE) activity.getString(R.string.revoke_unused_after_days, new)
+                        else activity.getString(if (new == ShizukuSettings.UpdateMode.BETA) R.string.settings_update_beta else R.string.settings_update_stable)
+                    is String -> ScopeTemplates.title(activity, new) ?: activity.getString(R.string.scope_template_everything)
+                    else -> (new as Set<*>).joinToString().ifEmpty { activity.getString(R.string.off) }
                 }
             }
             if (plan.restore.isNotEmpty()) {
@@ -121,6 +132,10 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
                     activity.lifecycleScope.launch {
                         val restored = withContext(Dispatchers.IO) { runCatching { Backup.apply(activity, plan) }.getOrDefault(emptyList()) }
                         restored.forEach { ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, UsageInsight.label(it.packageName)) }
+                        // The dialog promised all of them their access.
+                        val promised = plan.restore.map { it.first }
+                        val (count, failed) = applyResult(promised.map { UsageInsight.label(it.packageName) }, promised.map { it in restored })
+                        if (failed.isNotEmpty()) Toast.makeText(activity, activity.getString(R.string.scopes_apply_result, count, failed.joinToString()), Toast.LENGTH_LONG).show()
                         applySettings(activity, plan.data.settings.keys)
                     }
                 }
