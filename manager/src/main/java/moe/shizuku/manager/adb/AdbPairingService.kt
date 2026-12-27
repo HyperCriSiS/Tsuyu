@@ -227,6 +227,7 @@ class AdbPairingService : Service() {
 
     private fun handleResult(success: Boolean, exception: Throwable?) {
         stopForeground(STOP_FOREGROUND_DETACH)
+        ActivityLog.addPairing(success, exception)
 
         val title: String
         val text: String
@@ -234,7 +235,6 @@ class AdbPairingService : Service() {
         var autoStarted = false
         if (success) {
             Log.i(tag, "Pair succeed")
-            ActivityLog.add(ActivityLog.Event.PAIRED)
 
             title = getString(R.string.notification_adb_pairing_succeed_title)
             text = getString(R.string.notification_adb_pairing_succeed_text)
@@ -246,7 +246,6 @@ class AdbPairingService : Service() {
             if (autoStarted) ShizukuReceiverStarter.start(applicationContext)
         } else {
             title = getString(R.string.notification_adb_pairing_failed_title)
-            ActivityLog.add(ActivityLog.Event.PAIRING_FAILED, exception?.message ?: exception?.javaClass?.simpleName ?: "")
 
             text = when (exception) {
                 is ConnectException, is SocketTimeoutException -> {

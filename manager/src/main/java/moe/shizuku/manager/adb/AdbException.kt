@@ -13,7 +13,8 @@ open class AdbException : Exception {
     constructor()
 }
 
-class AdbInvalidPairingCodeException : AdbException()
+// With a text for the log: a release build shortens the name of the class.
+class AdbInvalidPairingCodeException : AdbException("The pairing code is wrong")
 
 class AdbKeyException(cause: Throwable) : AdbException(cause)
 

@@ -18,7 +18,8 @@ import moe.shizuku.manager.utils.Diagnostics
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsPage
 
-class NotRootedException : Exception()
+// With a text for the log: a release build shortens the name of the class.
+class NotRootedException : Exception("Root access was not granted, or the device is not rooted")
 
 /** The start command ran, but no server handed over its binder. */
 class NoBinderException : TimeoutException("Failed to receive binder within 1 minute")
