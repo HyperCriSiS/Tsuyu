@@ -42,6 +42,7 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.AdbMdns
 import moe.shizuku.manager.adb.AdbStarter
+import moe.shizuku.manager.home.StartActions
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.Kind
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.WorkerState
@@ -57,11 +58,15 @@ import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.UpdateRestart
 import rikka.shizuku.Shizuku
 
 class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     /** Wireless debugging is off, and only the user can turn it on, see [SettingsHelper.needsWirelessOn]. */
     private class WirelessLockedException(message: String) : Exception(message)
+
+    /** Without access to the local network Android 17 asks the user for every search, and the answer was no. */
+    private class SearchRefusedException : Exception("Android ended the search for wireless debugging")
 
     override suspend fun doWork(): Result {
         // The attempt may go on in a new process, or as a retry.
@@ -121,7 +126,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 fun timeout() = if (locked) WirelessLockedException(applicationContext.getString(R.string.wireless_debugging_locked))
                     else TimeoutException("Timed out during mDNS port discovery")
                 val found = AtomicBoolean(false)
-                fun newMdns() = AdbMdns(applicationContext, AdbMdns.TLS_CONNECT) { p ->
+                fun newMdns() = AdbMdns(applicationContext, AdbMdns.TLS_CONNECT, onEnded = {
+                    close(if (StartActions.isLocalNetworkMissing(applicationContext)) SearchRefusedException() else timeout())
+                }) { p ->
                     if (p.second > 0) {
                         found.set(true)
                         trySend(p.second)
@@ -314,6 +321,14 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 // A connection that fails only now went on after that.
                 if (isCanceled()) return Result.failure()
                 if (lacksWifi(applicationContext)) return waitForWifi(kind)
+                if (e is SearchRefusedException) {
+                    // Another attempt would only ask again, so the next one is up to the user.
+                    applicationContext.getSystemService(NotificationManager::class.java).cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
+                    showErrorNotification(applicationContext, e)
+                    BootLog.add(BootLog.Event.FAILED, e.message.orEmpty())
+                    UpdateRestart.onStartFailed()
+                    return Result.failure()
+                }
                 if (e is NoBinderException || ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
                 // Not FAILED: that ends the log, and the retry that follows may still succeed.
                 BootLog.add(BootLog.Event.RETRY, e.message ?: e.javaClass.simpleName)

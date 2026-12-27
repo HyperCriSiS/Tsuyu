@@ -66,9 +66,13 @@ abstract class HomeActivity : AppBarActivity() {
 
     private val homeModel: HomeViewModel by viewModels()
 
+    // Whether a tap of the user led to the question that is open.
+    private var askedByTap = false
+
     private val permissionRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
-        // After a second refusal Android no longer shows the prompt; the app settings are the only way left.
-        if (granted[Manifest.permission.ACCESS_LOCAL_NETWORK] == false &&
+        // After a second refusal Android no longer shows the prompt; the app settings are the only way left. The question
+        // on opening never leads there: it comes back every time, and Android gives the same answer after "Back".
+        if (askedByTap && granted[Manifest.permission.ACCESS_LOCAL_NETWORK] == false &&
             !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_LOCAL_NETWORK)) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
         }
@@ -79,7 +83,8 @@ abstract class HomeActivity : AppBarActivity() {
      * Asks for what is missing: the local network, which a start after a reboot needs on Android 17 to run without
      * a prompt, and notifications, the only way to hear of something that failed in the background.
      */
-    fun askForPermissions(localNetwork: Boolean = false, notifications: Boolean = false) {
+    fun askForPermissions(localNetwork: Boolean = false, notifications: Boolean = false, tapped: Boolean = true) {
+        askedByTap = tapped
         val missing = listOfNotNull(
             Manifest.permission.ACCESS_LOCAL_NETWORK.takeIf { localNetwork && StartActions.isLocalNetworkMissing(this) },
             NOTIFICATIONS.takeIf { notifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -244,7 +249,7 @@ abstract class HomeActivity : AppBarActivity() {
             val boot = ShizukuSettings.getStartOnBoot(this)
             // Who said no to notifications is only asked again when turning on something that needs them.
             askForPermissions(localNetwork = boot, notifications = (boot || ShizukuSettings.getWatchdog()) &&
-                !shouldShowRequestPermissionRationale(NOTIFICATIONS))
+                !shouldShowRequestPermissionRationale(NOTIFICATIONS), tapped = false)
         }
 
         appsModel.grantedCount.observe(this) {

@@ -159,15 +159,22 @@ class AdbPairingService : Service() {
     }
 
     private fun startSearch() {
-        if (started) return
-        started = true
         synchronized(this) { hintDue = true }
-        adbMdns = AdbMdns(this, AdbMdns.TLS_PAIRING, observer).apply { start() }
+        if (started) {
+            // Android ends the search after a "no" to its device picker. The next tap on "Pair" searches again.
+            adbMdns?.start()
+            return
+        }
+        started = true
+        adbMdns = AdbMdns(this, AdbMdns.TLS_PAIRING, onEnded = ::showHint, observer = observer).apply { start() }
         hintJob = scope.launch {
             delay(SEARCH_HINT_MS)
-            update(searchNotification(getString(searchHint(this@AdbPairingService) ?: R.string.search_hint_pairing)), hint = true)
+            showHint()
         }
     }
+
+    private fun showHint() =
+        update(searchNotification(getString(searchHint(this) ?: R.string.search_hint_pairing)), hint = true)
 
     private fun stopSearch() {
         if (!started) return
