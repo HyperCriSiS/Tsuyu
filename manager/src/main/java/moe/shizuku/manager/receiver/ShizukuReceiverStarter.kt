@@ -16,6 +16,7 @@ import android.util.Log
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.work.WorkManager
 import com.topjohnwu.superuser.Shell
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
@@ -115,6 +116,13 @@ object ShizukuReceiverStarter {
             bootFailed(context, "background start not supported", root = false)
             Log.w(AppConstants.TAG, "Background start not supported")
         }
+    }
+
+    /** Ends a start in the background, whether it runs or waits, and what tells about it. */
+    fun cancel(context: Context) {
+        WorkManager.getInstance(context).cancelUniqueWork("adb_start_worker")
+        StartReason.onFailed()
+        (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
     }
 
     /** The opt-in reminder after a reboot: the server is down, with an action that starts it. */
@@ -225,8 +233,9 @@ object ShizukuReceiverStarter {
     private val rootStarting = AtomicBoolean()
 
     private fun rootStart(context: Context) {
-        // One at a time: a second request while this one runs wants the same server.
+        // One at a time: a second request while this one runs wants the same server, also after a stop in between.
         if (!rootStarting.compareAndSet(false, true)) {
+            ShizukuStateMachine.keepNextServer()
             Log.i(AppConstants.TAG, "Root start already running, request dropped")
             return
         }

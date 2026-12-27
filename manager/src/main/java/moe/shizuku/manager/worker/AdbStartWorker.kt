@@ -77,12 +77,14 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         var start: Int? = null
         // A cold process gets the binder of a running server a moment after it starts.
         while (!force && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() < BINDER_WAIT_MS) delay(100)
+        // Read before the binder: a server that exits in between would look like one that runs.
+        val stopping = ShizukuStateMachine.get() == ShizukuStateMachine.State.STOPPING
         // The server from before this attempt, if any. Only another one proves a start. Not pinged: a server
         // that hangs, which a restart on purpose may be for, would never answer.
         val oldBinder = Shizuku.getBinder()?.takeIf { it.isBinderAlive }
         // Queued while the server was down, it may have been started in another way since. Starting again
-        // would kill it and cut off its apps, so only a restart on purpose goes on.
-        if (oldBinder != null && !force) {
+        // would kill it and cut off its apps, so only a restart on purpose goes on, or if it is about to exit.
+        if (oldBinder != null && !force && !stopping) {
             BootLog.add(BootLog.Event.STARTED, "already running")
             (applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
             return Result.success()
@@ -174,7 +176,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
                 fun handleAuth() {
                     val km = applicationContext.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
-                    if (km.isKeyguardLocked) {
+                    if (!km.isKeyguardLocked) awaitingAuth = true
+                    // Off once more while still locked: one receiver is enough, and only one is unregistered in the end.
+                    else if (unlockReceiver == null) {
                         val notification = ShizukuReceiverStarter.buildNotification(
                             applicationContext,
                             null,
@@ -203,7 +207,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                             }
                         }
                         applicationContext.registerReceiver(unlockReceiver, filter)
-                    } else awaitingAuth = true
+                    }
                     timeoutJob?.cancel()
                     adbMdns.stop()
                     // Android asks whether to allow the network. Without an answer nothing else ends the wait.
@@ -280,14 +284,11 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             return Result.success()
         } catch (e: CancellationException) {
-            val state = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-                WorkerState.AWAITING_RETRY
-            } else {
-                when (stopReason) {
-                    WorkInfo.STOP_REASON_CONSTRAINT_CONNECTIVITY -> WorkerState.AWAITING_WIFI
-                    WorkInfo.STOP_REASON_CANCELLED_BY_APP -> WorkerState.STOPPED
-                    else -> WorkerState.AWAITING_RETRY
-                }
+            val state = when {
+                isCanceled() -> WorkerState.STOPPED
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && stopReason == WorkInfo.STOP_REASON_CONSTRAINT_CONNECTIVITY ->
+                    WorkerState.AWAITING_WIFI
+                else -> WorkerState.AWAITING_RETRY
             }
             // Its Wi-Fi may only be no longer the default network. Queued again, the start goes on with it.
             if (state == WorkerState.AWAITING_WIFI) waitForWifi(kind) else updateNotification(applicationContext, state, kind)
@@ -310,6 +311,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 return Result.success()
             } else {
                 start?.let { ShizukuStateMachine.startEnded(it) }
+                // A connection that fails only now went on after that.
+                if (isCanceled()) return Result.failure()
                 if (lacksWifi(applicationContext)) return waitForWifi(kind)
                 if (e is NoBinderException || ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
                 // Not FAILED: that ends the log, and the retry that follows may still succeed.
@@ -323,6 +326,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }
         }
     }
+
+    /** Whether the user stopped this start, or another one took its place. Then it has no say in the notification any more. */
+    private fun isCanceled() =
+        WorkManager.getInstance(applicationContext).getWorkInfoById(id).get()?.state?.isFinished != false
 
     /** Wi-Fi is gone since this start was queued: queued again as it was, it waits for the next one. */
     private fun waitForWifi(kind: Kind): Result {

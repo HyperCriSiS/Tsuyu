@@ -131,7 +131,7 @@ object UpdateRestart {
                 return false
             }
             val end = SystemClock.elapsedRealtime() + SUCCESSOR_WAIT_MS
-            // Also after a stop by the user: until the start ends, the state machine stops a server that still comes.
+            // Also after a stop by the user: the state machine then stops a server that still comes.
             while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < end) Thread.sleep(250)
             return ShizukuStateMachine.isRunning()
         } finally {
