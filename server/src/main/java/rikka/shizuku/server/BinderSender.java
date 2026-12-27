@@ -20,9 +20,11 @@ import java.util.List;
 import kotlin.collections.ArraysKt;
 import rikka.hidden.compat.ActivityManagerApis;
 import rikka.hidden.compat.PackageManagerApis;
+import rikka.shizuku.server.ops.PackageShim;
 import rikka.shizuku.server.util.Android17Compat;
 import rikka.hidden.compat.adapter.ProcessObserverAdapter;
 import rikka.hidden.compat.adapter.UidObserverAdapter;
+import rikka.shizuku.server.util.HandlerUtil;
 import rikka.shizuku.server.util.Logger;
 
 public class BinderSender {
@@ -115,6 +117,12 @@ public class BinderSender {
             sShizukuService.checkApksSoon();
         }
 
+        static boolean isActive(int uid) {
+            synchronized (UID_LIST) {
+                return UID_LIST.contains(uid);
+            }
+        }
+
         private void uidStarts(int uid) throws RemoteException {
             synchronized (UID_LIST) {
                 if (UID_LIST.contains(uid)) {
@@ -139,7 +147,39 @@ public class BinderSender {
         }
     }
 
+    /**
+     * Whether the call has to wait for an update of the app, and then comes later. Stopping an app for its update looks
+     * like a start from here. The call would start it in the middle of the update, and then Android can fail to start
+     * it for the news of the update, or at all until it is opened.
+     *
+     * @param wasInstalling the same as of the last look. The system stops the app once more after the install.
+     */
+    private static boolean waitsForUpdate(int uid, int pid, String packageName, int userId, boolean wasInstalling) {
+        boolean installing = PackageShim.isBeingInstalled(packageName, userId);
+        long delay = BinderSendRetry.UPDATE_MS;
+        if (!installing && !wasInstalling) {
+            // Read after the check: an update that ended in between shows here.
+            PackageInfo pi = Android17Compat.getPackageInfo(packageName, 0, userId);
+            delay = pi == null ? 0 : BinderSendRetry.updateDelay(System.currentTimeMillis(), pi.firstInstallTime, pi.lastUpdateTime);
+        }
+        if (delay == 0) return false;
+        // A thread of its own: an app that hangs must not hold up the server.
+        HandlerUtil.getMainHandler().postDelayed(() -> new Thread(() -> {
+            try {
+                sendBinder(uid, pid, true, installing);
+            } catch (Exception e) {
+                LOGGER.w(e, "sendBinder to uid %d", uid);
+            }
+        }).start(), delay);
+        return true;
+    }
+
     private static void sendBinder(int uid, int pid) throws RemoteException {
+        sendBinder(uid, pid, false, false);
+    }
+
+    /** @param waited for an update of the app, after which it need not run anymore */
+    private static void sendBinder(int uid, int pid, boolean waited, boolean wasInstalling) throws RemoteException {
         List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
         if (packages.isEmpty())
             return;
@@ -165,11 +205,17 @@ public class BinderSender {
                     granted = ActivityManagerApis.checkPermission(PERMISSION_MANAGER, pid, uid) == PackageManager.PERMISSION_GRANTED;
 
                 if (granted) {
-                    ShizukuService.sendBinderToManager(sShizukuService, userId);
+                    if (!waitsForUpdate(uid, pid, packageName, userId, wasInstalling)) {
+                        ShizukuService.sendBinderToManager(sShizukuService, userId, 1);
+                    }
                     return;
                 }
             } else if (ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
-                ShizukuService.sendBinderToUserApp(sShizukuService, packageName, userId);
+                // A process that is just starting is not among the running ones yet, but its uid is active.
+                if (!waitsForUpdate(uid, pid, packageName, userId, wasInstalling) && (!waited || UidObserver.isActive(uid)
+                        || RunningPackages.contains(RunningPackages.get(), packageName, userId))) {
+                    ShizukuService.sendBinderToUserApp(sShizukuService, packageName, userId);
+                }
                 return;
             }
         }

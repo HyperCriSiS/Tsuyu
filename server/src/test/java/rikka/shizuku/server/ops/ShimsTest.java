@@ -54,6 +54,15 @@ public class ShimsTest {
     }
 
     @Test
+    public void onlyAFrozenPackageIsBeingInstalled() {
+        assertTrue(PackageShim.isFrozen(new SecurityException("Package com.example is currently frozen!")));
+        assertFalse(PackageShim.isFrozen(new SecurityException("Package com.example was not found!")));
+        assertFalse(PackageShim.isFrozen(new SecurityException("Package com.example.frozen is not encryption aware!")));
+        assertFalse(PackageShim.isFrozen(new SecurityException()));
+        assertFalse(PackageShim.isFrozen(new UnsupportedOperationException("is currently frozen")));
+    }
+
+    @Test
     public void everyKnownAndroidVersionGetsItsOwnSignature() {
         assertEquals(0, variant(Android15.class));
         assertEquals(1, variant(Android14.class));

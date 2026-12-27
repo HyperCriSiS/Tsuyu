@@ -5,9 +5,12 @@ import android.app.Application
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
+import android.os.Looper
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import com.topjohnwu.superuser.Shell
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import moe.shizuku.manager.ktx.logd
 import moe.shizuku.manager.ktx.setComponentEnabled
@@ -48,6 +51,15 @@ class ShizukuApplication : Application() {
         lateinit var appContext: Context
             private set
 
+        private val ready = CountDownLatch(1)
+
+        /**
+         * Android lets others call the provider while the app still starts, and then its settings are not there yet.
+         * Not for the main thread, which does the start.
+         */
+        fun awaitReady() {
+            if (Looper.myLooper() != Looper.getMainLooper()) ready.await(5, TimeUnit.SECONDS)
+        }
     }
 
     private fun init(context: Context) {
@@ -91,6 +103,7 @@ class ShizukuApplication : Application() {
         application = this
         appContext = applicationContext
         init(this)
+        ready.countDown()
     }
 
 }
