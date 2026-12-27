@@ -15,8 +15,10 @@ object Diagnostics {
 
     /**
      * @param wirelessSupported wireless debugging or a TCP port can start Tsuyu without a computer
+     * @param tlsSupported      the device has wireless debugging
      * @param localNetwork      whether local network access is granted, null where Android does not ask for it
      * @param startOnBoot       null where the device cannot start on boot
+     * @param usbKnown          false where Android hides whether USB debugging and the developer options are on
      * @param wirelessKnown     false where Android hides whether wireless debugging is on
      * @param wirelessNeeded    start on boot works only if wireless debugging stays on, and it goes off after a start
      * @param usbSwitches       Android switches USB with the screen lock, see [UsbDefault]. Null while not known
@@ -32,6 +34,8 @@ object Diagnostics {
         val localNetwork: Boolean?,
         val startOnBoot: Boolean?,
         val transport: Transport?,
+        val tlsSupported: Boolean = true,
+        val usbKnown: Boolean = true,
         val wirelessKnown: Boolean = true,
         val wirelessNeeded: Boolean = false,
         val usbSwitches: Boolean? = null,
@@ -40,16 +44,22 @@ object Diagnostics {
     fun evaluate(input: Input): List<Check> = with(input) {
         val root = env.root
         buildList {
-            add(Check(Id.DEVELOPER_OPTIONS, if (developerOptions || root || env.adbdAlive || transport != null) Status.OK else Status.PROBLEM))
+            // A service that runs proves that the developer options are on. Without it nothing is known where Android hides them.
+            if (usbKnown || root || transport != null) {
+                add(Check(Id.DEVELOPER_OPTIONS, if (developerOptions || root || env.adbdAlive || transport != null) Status.OK else Status.PROBLEM))
+            }
             if (!root) {
-                add(Check(Id.USB_DEBUGGING, when {
+                if (usbKnown) add(Check(Id.USB_DEBUGGING, when {
                     env.usbDebugging -> Status.OK
                     wirelessSupported -> Status.WARNING
                     else -> Status.PROBLEM
                 }))
                 if (wirelessSupported) {
-                    if (wirelessKnown || transport == Transport.TCP) add(Check(Id.WIRELESS_DEBUGGING, if (env.wirelessDebugging || transport == Transport.TCP) Status.OK else Status.WARNING))
-                    add(Check(Id.WIFI, if (onWifi || !env.wifiRequired) Status.OK else Status.PROBLEM))
+                    if (tlsSupported && (wirelessKnown || transport == Transport.TCP)) {
+                        add(Check(Id.WIRELESS_DEBUGGING, if (env.wirelessDebugging || transport == Transport.TCP) Status.OK else Status.WARNING))
+                    }
+                    // "Not connected to Wi-Fi" reads like a fault, also next to a check mark.
+                    if (onWifi || env.wifiRequired) add(Check(Id.WIFI, if (onWifi) Status.OK else Status.PROBLEM))
                 }
             }
             if (usbSwitches != null && !root) add(Check(Id.USB_DEFAULT, if (usbSwitches) Status.WARNING else Status.OK))

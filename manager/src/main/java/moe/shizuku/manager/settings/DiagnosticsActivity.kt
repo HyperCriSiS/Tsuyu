@@ -74,14 +74,14 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
     private suspend fun read() {
         val context = requireContext()
         // The environment may probe a port, which must not block the main thread.
-        val (adb, wireless) = withContext(Dispatchers.IO) {
+        val (adb, usb, wireless) = withContext(Dispatchers.IO) {
             UsbDefault.refresh()
-            AdbEnvironment.readForWifi(context) to SettingsHelper.isWirelessOn(context)
+            Triple(AdbEnvironment.readForWifi(context), SettingsHelper.isUsbOn(context), SettingsHelper.isWirelessOn(context))
         }
-        refresh(adb.copy(wirelessDebugging = wireless == true), wirelessKnown = wireless != null)
+        refresh(adb.copy(usbDebugging = usb == true, wirelessDebugging = wireless == true), usbKnown = usb != null, wirelessKnown = wireless != null)
     }
 
-    private fun refresh(adb: AdbEnvironment, wirelessKnown: Boolean) {
+    private fun refresh(adb: AdbEnvironment, usbKnown: Boolean, wirelessKnown: Boolean) {
         val context = context ?: return
         preferenceScreen.removeAll()
         // Same structure as the settings screen, so the theme styles the rows as cards.
@@ -90,7 +90,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             preferenceScreen.addPreference(it)
             it.setTitle(R.string.tab_status)
         }
-        val input = read(context, adb).copy(wirelessKnown = wirelessKnown)
+        val input = read(context, adb).copy(usbKnown = usbKnown, wirelessKnown = wirelessKnown)
         val checks = Diagnostics.evaluate(input)
         for (check in checks) {
             val title = title(context, check.id, input)
@@ -151,8 +151,10 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             developerOptions = Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
             env = env,
             wirelessSupported = StartActions.isWirelessSupported(),
+            tlsSupported = EnvironmentUtils.isTlsSupported(),
             onWifi = TrustedWifi.isOnWifi(context),
-            batteryExempt = SettingsHelper.isIgnoringBatteryOptimizations(context),
+            // Tsuyu does not ask for the exemption on a TV, so it is not missing there.
+            batteryExempt = SettingsHelper.isIgnoringBatteryOptimizations(context) || EnvironmentUtils.isTelevision(),
             notifications = NotificationManagerCompat.from(context).areNotificationsEnabled(),
             localNetwork = EnvironmentUtils.localNetworkPermission()
                 ?.takeIf { Build.VERSION.SDK_INT >= 37 && StartActions.isWirelessSupported() }
@@ -202,16 +204,16 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
     }
 
     private fun action(id: Id): ((Context) -> Unit)? = when (id) {
-        Id.DEVELOPER_OPTIONS -> { c ->
-            runCatching { c.startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)) }
-                .onFailure { SettingsPage.DeviceInfo.launch(c) }
-        }
+        // Only a warning leads there, and off they do not open: Android closes their page again.
+        Id.DEVELOPER_OPTIONS -> SettingsPage.DeviceInfo::launch
         Id.USB_DEBUGGING -> SettingsPage.Developer.HighlightUsbDebugging::launch
         Id.WIRELESS_DEBUGGING -> SettingsPage.Developer.WirelessDebugging::launch
         Id.WIFI -> SettingsPage.InternetPanel::launch
         // Only the running server can change it.
         Id.USB_DEFAULT -> { c -> if (ShizukuStateMachine.isRunning()) confirmUsbDefault(c) else SettingsPage.Developer.HighlightUsbConfiguration.launch(c) }
-        Id.BATTERY, Id.START_ON_BOOT -> { c -> runCatching { SettingsHelper.requestIgnoreBatteryOptimizations(c) } }
+        Id.BATTERY -> { c -> runCatching { SettingsHelper.requestIgnoreBatteryOptimizations(c) } }
+        // One of the two is missing.
+        Id.START_ON_BOOT -> { c -> action(if (SettingsHelper.isIgnoringBatteryOptimizations(c)) Id.LOCAL_NETWORK else Id.BATTERY)?.invoke(c) }
         Id.NOTIFICATIONS -> SettingsPage.Notifications.NotificationSettings::launch
         Id.LOCAL_NETWORK -> { c ->
             c.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${c.packageName}".toUri()))
