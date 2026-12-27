@@ -290,18 +290,24 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
 
         // Without usage access it would never see an app open, so it stays off until access is given.
-        findPreference<Preference>(KEY_START_ON_APP)!!.setOnPreferenceChangeListener { _, newValue ->
-            if (newValue == true && !StartOnApp.hasUsageAccess(context) && !StartOnApp.allowUsageAccess(context)) {
-                AppAlertDialogBuilder(context)
-                    .setMessage(R.string.settings_start_on_app_usage_access)
-                    .setPositiveButton(android.R.string.ok) { _, _ ->
-                        runCatching { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
-                return@setOnPreferenceChangeListener false
+        findPreference<TwoStatePreference>(KEY_START_ON_APP)!!.apply {
+            setOnPreferenceChangeListener { _, newValue ->
+                if (newValue != true || StartOnApp.hasUsageAccess(context)) return@setOnPreferenceChangeListener true
+                lifecycleScope.launch {
+                    // Off the main thread, so a hanging server can't freeze the app.
+                    val allowed = withContext(Dispatchers.IO) { StartOnApp.allowUsageAccess(context) }
+                    if (!isAdded) return@launch
+                    if (allowed) isChecked = true
+                    else AppAlertDialogBuilder(context)
+                        .setMessage(R.string.settings_start_on_app_usage_access)
+                        .setPositiveButton(android.R.string.ok) { _, _ ->
+                            runCatching { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                }
+                false
             }
-            true
         }
         updateStartOnAppSummary()
         findPreference<Preference>(KEY_START_ON_APP_PACKAGES)!!.setOnPreferenceClickListener {

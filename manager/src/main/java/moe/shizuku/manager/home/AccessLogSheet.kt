@@ -21,18 +21,13 @@ fun showAccessLog(context: Context, label: CharSequence, uid: Int, packageName: 
     val dateFormat = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT,
         context.resources.configuration.locales[0])
 
-    fun bind() {
-        // The binder call fails when the service died; the sheet is empty then.
-        val accesses = runCatching { UsageInsight.accessLog(uid) }.getOrDefault(emptyList()).sortedByDescending { it.last }
+    fun bind(accesses: List<UsageInsight.Access>, clear: () -> Unit) {
         sheet.title.setText(R.string.access_log_title)
         sheet.summary.isVisible = true
         sheet.summary.text = if (accesses.isEmpty()) "$label\n${context.getString(R.string.access_log_empty)}" else label
         sheet.action.isVisible = accesses.isNotEmpty()
         sheet.action.setText(R.string.activity_log_clear)
-        sheet.action.setOnClickListener {
-            runCatching { UsageInsight.clearAccessLog(uid) }
-            bind()
-        }
+        sheet.action.setOnClickListener { clear() }
         sheet.action2.isVisible = true
         sheet.action2.setText(R.string.scopes_title)
         sheet.action2.setOnClickListener { showScopes(context, label, uid, packageName) }
@@ -51,14 +46,28 @@ fun showAccessLog(context: Context, label: CharSequence, uid: Int, packageName: 
             sheet.rows.addView(row.root, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
     }
-    bind()
 
     val padding = (24 * context.resources.displayMetrics.density).toInt()
-    BottomSheetDialog(context).apply {
+    val dialog = BottomSheetDialog(context).apply {
         setContentView(NestedScrollView(context).apply {
             setPadding(padding, padding, padding, padding)
             addView(sheet.root)
         })
-        show()
     }
+
+    // Off the main thread, so a hanging server can't freeze the app.
+    fun load(clear: Boolean) {
+        Thread {
+            if (clear) runCatching { UsageInsight.clearAccessLog(uid) }
+            // The binder call fails when the service died; the sheet is empty then.
+            val accesses = runCatching { UsageInsight.accessLog(uid) }.getOrDefault(emptyList()).sortedByDescending { it.last }
+            main.post {
+                // The user may have closed the sheet meanwhile.
+                if (!isShowing(context) || (clear && !dialog.isShowing)) return@post
+                bind(accesses) { load(clear = true) }
+                dialog.show()
+            }
+        }.start()
+    }
+    load(clear = false)
 }

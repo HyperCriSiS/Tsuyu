@@ -24,6 +24,7 @@ import moe.shizuku.manager.utils.AppIconCache
 import moe.shizuku.manager.utils.ShizukuSystemApis
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.html.text.HtmlCompat
+import rikka.recyclerview.BaseRecyclerViewAdapter
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 import rikka.shizuku.Shizuku
@@ -55,28 +56,43 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
 
     override fun onClick(v: View) {
         val context = v.context
+        // By the time of the change this row may show another app.
+        val pi = data
+        val adapter = adapter
         // What the switch shows decides, not a new read: turning off must never grant. A timed
         // grant shows as on, so a tap ends it instead of making it permanent.
-        if (switchWidget.isChecked) setAccess(context, false)
-        else context.confirmGrant(sanitizeLabel(ai.loadLabel(context.packageManager))) { setAccess(context, true) }
+        if (switchWidget.isChecked) setAccess(context, pi, adapter, false)
+        else context.confirmGrant(sanitizeLabel(ai.loadLabel(context.packageManager))) { setAccess(context, pi, adapter, true) }
     }
 
-    private fun setAccess(context: Context, grant: Boolean) {
-        try {
-            if (!grant) {
-                AuthorizationManager.revoke(packageName, uid)
-            } else {
-                AuthorizationManager.grant(packageName, uid, template = true)
+    private fun change(pi: PackageInfo, adapter: BaseRecyclerViewAdapter<*>, work: () -> Unit, done: () -> Unit = {}) =
+        AuthorizationManager.change({
+            work()
+            AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid)
+        }) {
+            done()
+            // As a range with a payload: the activity then reads the grants it sorts by again. Also for the switch of all apps.
+            adapter.notifyItemRangeChanged(0, adapter.itemCount, Any())
+        }
+
+    private fun setAccess(context: Context, pi: PackageInfo, adapter: BaseRecyclerViewAdapter<*>, grant: Boolean) {
+        val uid = pi.applicationInfo!!.uid
+        var error: Throwable? = null
+        var limited = false
+        change(pi, adapter, {
+            error = runCatching {
+                if (!grant) {
+                    AuthorizationManager.revoke(pi.packageName, uid)
+                } else {
+                    AuthorizationManager.grant(pi.packageName, uid, template = true)
+                }
+            }.exceptionOrNull()
+            limited = error is SecurityException && runCatching { Shizuku.getUid() }.getOrDefault(0) != 0
+        }) {
+            if (error is AuthorizationManager.TemplateNotAppliedException) {
+                Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
             }
-        } catch (e: AuthorizationManager.TemplateNotAppliedException) {
-            Toast.makeText(context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
-        } catch (e: SecurityException) {
-            val uid = try {
-                Shizuku.getUid()
-            } catch (ex: Throwable) {
-                return
-            }
-            if (uid != 0) {
+            if (limited) {
                 val dialog = AppAlertDialogBuilder(context)
                         .setTitle(R.string.app_management_dialog_adb_is_limited_title)
                         .setMessage((context.getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB_PERMISSION) +
@@ -84,9 +100,7 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
                             .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
                         .setPositiveButton(android.R.string.ok, null)
                         .setNeutralButton(R.string.adb_limited_allow_anyway) { _, _ ->
-                            runCatching { AuthorizationManager.grant(packageName, ai.uid, configOnly = true, template = true) }
-                            adapter.notifyItemChanged(adapterPosition, Any())
-                            adapter.notifyItemChanged(0)
+                            change(pi, adapter, { AuthorizationManager.grant(pi.packageName, uid, configOnly = true, template = true) })
                         }
                         .create()
                 dialog.setOnShowListener {
@@ -98,8 +112,6 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
                 }
             }
         }
-        adapter.notifyItemChanged(adapterPosition, Any())
-        adapter.notifyItemChanged(0)
     }
 
     override fun onBind() {
@@ -113,14 +125,16 @@ class AppViewHolder(private val binding: AppListItemBinding) : BaseViewHolder<Pa
             ai.loadLabel(pm)
         }
         pkg.text = ai.packageName
-        switchWidget.isChecked = AuthorizationManager.state(packageName, uid).on
+        showAccess()
         root.visibility = if (ai.metaData != null && ai.metaData.getBoolean("moe.shizuku.client.V3_REQUIRES_ROOT")) View.VISIBLE else View.GONE
 
         loadIconJob = AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, icon)
     }
 
-    override fun onBind(payloads: List<Any>) {
-        switchWidget.isChecked = AuthorizationManager.state(packageName, uid).on
+    override fun onBind(payloads: List<Any>) = showAccess()
+
+    private fun showAccess() {
+        switchWidget.isChecked = AuthorizationManager.lastState(packageName, uid)?.on == true
     }
 
     override fun onRecycle() {

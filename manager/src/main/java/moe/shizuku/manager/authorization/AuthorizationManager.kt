@@ -3,6 +3,8 @@ package moe.shizuku.manager.authorization
 import android.content.Context
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
 import android.os.Parcel
 import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.Manifest
@@ -12,6 +14,8 @@ import rikka.shizuku.server.ServerConstants
 import rikka.parcelablelist.ParcelableListSlice
 import rikka.shizuku.Shizuku
 import java.util.*
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 
 object AuthorizationManager {
 
@@ -89,11 +93,40 @@ object AuthorizationManager {
         val on get() = granted || timedUntil > 0
     }
 
+    private val states = ConcurrentHashMap<String, GrantState>()
+
+    /** Asks the server, so not on the main thread, which one that hangs would freeze. One at a time, so that [lastState] is the newest. */
+    @Synchronized
     fun state(packageName: String, uid: Int): GrantState {
-        return if (Shizuku.isPreV11()) {
-            GrantState(if (granted(packageName, uid)) FLAG_ALLOWED else 0)
-        } else {
-            GrantState(Shizuku.getFlagsForUid(uid, MASK_PERMISSION or ServerConstants.FLAG_TIMED))
+        val key = ScopeTemplates.knownKey(packageName, uid)
+        return runCatching {
+            if (Shizuku.isPreV11()) {
+                GrantState(if (granted(packageName, uid)) FLAG_ALLOWED else 0)
+            } else {
+                GrantState(Shizuku.getFlagsForUid(uid, MASK_PERMISSION or ServerConstants.FLAG_TIMED))
+            }
+        }.onSuccess { states[key] = it }.onFailure { states.remove(key) }.getOrThrow()
+    }
+
+    /** What the last [state] said, for the lists. Null when it failed: then nothing is known, which is not the same as off. */
+    fun lastState(packageName: String, uid: Int): GrantState? = states[ScopeTemplates.knownKey(packageName, uid)]
+
+    private val changes = Executors.newSingleThreadExecutor()
+    private val main by lazy { Handler(Looper.getMainLooper()) }
+
+    /** How many changes have not ended yet. Only for the main thread. */
+    var pendingChanges = 0
+        private set
+
+    /** Runs [work], which changes the access of apps, after all changes before it, and then [done] on the main thread, where this is called. */
+    fun change(work: () -> Unit, done: () -> Unit) {
+        pendingChanges++
+        changes.execute {
+            runCatching(work)
+            main.post {
+                pendingChanges--
+                done()
+            }
         }
     }
 

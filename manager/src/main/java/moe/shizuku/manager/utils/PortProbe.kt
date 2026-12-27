@@ -34,7 +34,7 @@ suspend fun findListeningAdbTcpPort(configuredPort: Int = ShizukuSettings.getTcp
 internal suspend fun manualAdbPort(
     tcpMode: Boolean,
     findListener: suspend () -> Int?,
-    ensureEnabled: () -> Boolean,
+    ensureEnabled: suspend () -> Boolean,
     afterEnable: suspend () -> Int,
 ): Int? {
     if (tcpMode) findListener()?.let { return it }

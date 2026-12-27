@@ -28,8 +28,7 @@ class ApplicationManagementActivity : AppBarActivity() {
     /** Built once per load: labels and grants cost a call each, typing only filters. */
     private var entries: List<Pair<PackageInfo, AppEntry>> = emptyList()
 
-    private fun isOn(pi: PackageInfo) =
-        runCatching { AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid).on }.getOrDefault(false)
+    private fun isOn(pi: PackageInfo) = AuthorizationManager.lastState(pi.packageName, pi.applicationInfo!!.uid)?.on == true
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (ShizukuStateMachine.isDead() && !isFinishing)
@@ -79,6 +78,8 @@ class ApplicationManagementActivity : AppBarActivity() {
             }
         }
         viewModel.load()
+        // The rows show what was read last.
+        viewModel.grantedCount.observe(this) { adapter.notifyDataSetChanged() }
 
         val recyclerView = binding.list
         recyclerView.adapter = adapter
@@ -108,6 +109,6 @@ class ApplicationManagementActivity : AppBarActivity() {
 
     override fun onResume() {
         super.onResume()
-        adapter.notifyDataSetChanged()
+        viewModel.load(true)
     }
 }
