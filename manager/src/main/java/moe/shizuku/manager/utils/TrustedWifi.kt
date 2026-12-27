@@ -1,6 +1,8 @@
 package moe.shizuku.manager.utils
 
+import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -93,9 +95,17 @@ object TrustedWifi {
         else -> Action.NONE
     }
 
+    /**
+     * Whether any network is a Wi-Fi. Next to mobile data, one without internet is never the active network, but it still
+     * counts as one for the internet. The own hotspot, which Android 17 lists, and the connection of an app to its
+     * device, as a camera, do not: wireless debugging does not work there.
+     */
+    @Suppress("DEPRECATION")
     fun isOnWifi(context: Context): Boolean {
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
-        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+        return cm.allNetworks.mapNotNull(cm::getNetworkCapabilities).any {
+            it.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) && it.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        }
     }
 
     private var callback: ConnectivityManager.NetworkCallback? = null
@@ -125,10 +135,12 @@ object TrustedWifi {
 
     /** After a start, even a failed one: wireless debugging goes off again unless it is to stay on here. */
     fun afterStart(context: Context) {
-        if (mode() == Mode.OFF && Build.VERSION.SDK_INT < 37) {
+        if (mode() == Mode.OFF && Build.VERSION.SDK_INT < 37 &&
+            context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
             SettingsHelper.setWireless(context, false)
             return
         }
+        // Without the permission only the server can do this. The first one grants it, some devices refuse that.
         // From Android 17 on only the server knows whether adbd survives this, and it may be the only one
         // that may do it. It also reads the network name. It comes up shortly after the start command.
         worker.execute {

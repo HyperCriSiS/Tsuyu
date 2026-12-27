@@ -5,6 +5,8 @@ import android.content.ActivityNotFoundException
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.Network
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,6 +17,7 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
+import java.util.concurrent.Executors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.app.AppAlertDialogBuilder
@@ -27,6 +30,8 @@ import moe.shizuku.manager.starter.StarterActivity
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.SettingsPage
+import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.worker.AdbStartWorker
 
 @RequiresApi(Build.VERSION_CODES.R)
 class AdbDialogFragment : DialogFragment() {
@@ -34,6 +39,17 @@ class AdbDialogFragment : DialogFragment() {
     private lateinit var binding: AdbDialogBinding
     private lateinit var adbMdns: AdbMdns
     private val port = MutableLiveData<Int>()
+    private var found = false
+    private var wasOn = true
+
+    // Without Wi-Fi Android turns wireless debugging off again at once, so it goes on anew when one comes.
+    private val wifi = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            val context = context?.applicationContext ?: return
+            wireless.execute { SettingsHelper.setWireless(context, true) }
+            binding.root.post { binding.hint.isVisible = false }
+        }
+    }
 
     private val localNetworkPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -63,6 +79,10 @@ class AdbDialogFragment : DialogFragment() {
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
         adbMdns.stop()
+        val context = requireContext().applicationContext
+        // Not registered if there was a Wi-Fi from the start.
+        runCatching { context.getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(wifi) }
+        wireless.execute { if (AdbStartWorker.turnsOffAfterSearch(found, wasOn)) SettingsHelper.setWireless(context, false) }
     }
 
     private fun onDialogShow(dialog: AlertDialog) {
@@ -73,7 +93,15 @@ class AdbDialogFragment : DialogFragment() {
         } else {
             adbMdns.start()
         }
-        SettingsHelper.setWireless(context, true)
+        val appContext = context.applicationContext
+        wireless.execute {
+            // As in the background: where Android hides the state, it counts as on only if it may stay on anywhere.
+            wasOn = SettingsHelper.isWirelessOn(appContext) ?: (TrustedWifi.mode() == TrustedWifi.Mode.ALWAYS)
+            SettingsHelper.setWireless(appContext, true)
+        }
+        if (!TrustedWifi.isOnWifi(appContext)) {
+            appContext.getSystemService(ConnectivityManager::class.java).registerNetworkCallback(AdbStartWorker.anyWifi(), wifi)
+        }
 
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             SettingsPage.Developer.HighlightWirelessDebugging.launch(context)
@@ -94,6 +122,7 @@ class AdbDialogFragment : DialogFragment() {
     }
 
     private fun startAndDismiss(port: Int) {
+        found = true
         val intent = Intent(context, StarterActivity::class.java).apply {
             putExtra(StarterActivity.EXTRA_PORT, port)
         }
@@ -105,5 +134,11 @@ class AdbDialogFragment : DialogFragment() {
     fun show(fragmentManager: FragmentManager) {
         if (fragmentManager.isStateSaved) return
         show(fragmentManager, javaClass.simpleName)
+    }
+
+    private companion object {
+        // Turns wireless debugging on for a search and off again if no start follows. Both may have to ask the server.
+        // One after another, also when this dialog is replaced by a new one, as when the screen is recreated.
+        val wireless = Executors.newSingleThreadExecutor()
     }
 }
