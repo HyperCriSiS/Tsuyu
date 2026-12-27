@@ -100,8 +100,12 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
 
     val output = _output as LiveData<Resource<StringBuilder>>
 
+    /** The number of the start for [ShizukuStateMachine.startEnded], once it has begun. */
+    @Volatile
+    private var start: Int? = null
+
     private val handler = CoroutineExceptionHandler { _, throwable ->
-        ShizukuStateMachine.update()
+        start?.let { ShizukuStateMachine.startEnded(it) }
         ActivityLog.add(ActivityLog.Event.START_FAILED, throwable.message ?: throwable.javaClass.simpleName)
         log(error = throwable)
     }
@@ -115,9 +119,14 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
 
         viewModelScope.launch(handler) {
             if (root) startRoot()
-            else AdbStarter.startAdb(appContext, port, { log(it) })
+            else start = AdbStarter.startAdb(appContext, port, { log(it) })
             Starter.waitForBinder({ log(it) })
         }
+    }
+
+    /** The user left while this waited for the server. One that still comes is noticed all the same. */
+    override fun onCleared() {
+        if (ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING) start?.let { ShizukuStateMachine.startEnded(it) }
     }
 
     private fun log(line: String? = null, error: Throwable? = null) {
@@ -142,7 +151,7 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
 
-            ShizukuStateMachine.startBegins()
+            start = ShizukuStateMachine.startBegins()
             suspendCancellableCoroutine { cont ->
                 Shell.cmd(Starter.internalCommand)
                     .to(object : CallbackList<String?>() {
