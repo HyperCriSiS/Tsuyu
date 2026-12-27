@@ -1,0 +1,9 @@
+- Templates for what apps may do, also for new apps
+- Select several apps with a long press
+- Updates install without a question while Tsuyu runs
+- Finds the USB setting that stops Tsuyu with the screen lock
+- Plain words when a start or pairing fails
+- Works on devices that refuse a permission for automatic starts
+- Report for bug reports in the diagnostics
+- Optional lock with biometrics or the screen lock
+- Many fixes for updates, work profiles, TVs and screen readers

@@ -1,0 +1,9 @@
+- Vorlagen für die Rechte von Apps, auch für neue Apps
+- Mehrere Apps mit langem Druck auswählen
+- Updates ohne Rückfrage, solange Tsuyu läuft
+- Findet die USB-Einstellung, die Tsuyu beim Sperren beendet
+- Klare Worte, wenn Start oder Kopplung scheitern
+- Automatischer Start auch auf Geräten, die eine Berechtigung verweigern
+- Bericht für Fehlermeldungen in der Diagnose
+- Optionale Sperre für Tsuyu
+- Viele Korrekturen für Updates, Arbeitsprofile, TVs und Screenreader
