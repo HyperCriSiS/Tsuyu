@@ -34,10 +34,12 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : CoroutineW
             return if (value == CUSTOM) prefs.getInt(KEY_INTERVAL_CUSTOM, 24) else value
         }
 
+        fun isEnabled(): Boolean = prefs.getBoolean(KEY_ENABLED, false)
+
         /** Starts, changes or stops the periodic check to match the settings. */
         fun schedule(context: Context) {
             val wm = WorkManager.getInstance(context)
-            if (!prefs.getBoolean(KEY_ENABLED, false) || !UpdateHelper.isCheckForUpdatesEnabled()) {
+            if (!isEnabled() || !UpdateHelper.isCheckForUpdatesEnabled()) {
                 wm.cancelUniqueWork(WORK)
                 return
             }

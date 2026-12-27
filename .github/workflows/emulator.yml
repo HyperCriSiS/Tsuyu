@@ -100,7 +100,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download -R "$GITHUB_REPOSITORY" -p '*.apk' -O apks/old.apk
+          gh release download -R "$GITHUB_REPOSITORY" -p 'shizuku-*.apk' -O apks/old.apk
           signer=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           "$signer" sign --ks ~/.android/debug.keystore --ks-pass pass:android --v4-signing-enabled false apks/old.apk
 

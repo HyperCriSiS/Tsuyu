@@ -20,6 +20,7 @@ import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.UsbDefault
 import moe.shizuku.manager.worker.BackupWorker
+import moe.shizuku.manager.worker.UpdateCheckWorker
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.core.util.BuildUtils.atLeast30
 import rikka.material.app.LocaleDelegate
@@ -80,8 +81,9 @@ class ShizukuApplication : Application() {
         UsageInsight.showIndicator(emptyList())
 
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
-        // A reinstall or a restore of the settings brings the interval back, but not its scheduled work.
+        // A reinstall or a restore of the settings brings the intervals back, but not their scheduled work.
         if (Backup.intervalDays() > 0) runCatching { BackupWorker.schedule(context) }
+        if (UpdateCheckWorker.isEnabled()) runCatching { UpdateCheckWorker.schedule(context) }
     }
 
     override fun onCreate() {

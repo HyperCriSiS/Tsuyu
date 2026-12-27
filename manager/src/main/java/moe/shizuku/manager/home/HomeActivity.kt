@@ -245,7 +245,7 @@ abstract class HomeActivity : AppBarActivity() {
 
         // Only on a fresh launch from the notification, not when the activity is recreated or reopened from Recents.
         val fresh = savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
-        if (!fresh || !intent.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) lifecycleScope.launch {
+        if (!fresh || !UpdateHelper.isRequest(intent)) lifecycleScope.launch {
             if (UpdateHelper.isCheckForUpdatesEnabled() && UpdateHelper.isNewUpdateAvailable()) {
                 SnackbarHelper.show(
                     this@HomeActivity,
@@ -323,7 +323,7 @@ abstract class HomeActivity : AppBarActivity() {
             val showDialog = it.getBooleanExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, false)
             if (showDialog) showAccessibilityDialog()
 
-            if (it.getBooleanExtra(UpdateHelper.EXTRA_UPDATE, false)) lifecycleScope.launch { UpdateHelper.update() }
+            if (UpdateHelper.isRequest(it)) lifecycleScope.launch { UpdateHelper.update() }
 
             val startWadb = it.getBooleanExtra(HomeActivity.EXTRA_START_SERVICE_VIA_WADB, false)
             if (startWadb) {

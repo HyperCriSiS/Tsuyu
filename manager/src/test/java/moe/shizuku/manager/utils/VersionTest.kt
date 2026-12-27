@@ -32,6 +32,17 @@ class VersionTest {
     }
 
     @Test
+    fun aReleaseWithAnotherAppStillUpdatesTsuyu() {
+        fun apk(vararg names: String) =
+            UpdateHelper.GitHubRelease("v14.4.0-tsuyu", false, names.map { UpdateHelper.GitHubAsset(it, "https://example.com/$it", "") }).apk()?.name
+        val tsuyu = "shizuku-v14.4.0-tsuyu.apk"
+        assertEquals(tsuyu, apk(tsuyu))
+        assertEquals(tsuyu, apk("apicheck-checker-release.apk", "$tsuyu.sha256", tsuyu))
+        assertEquals(null, apk("apicheck-checker-release.apk"))
+        assertEquals(null, apk())
+    }
+
+    @Test
     fun anUnknownVersionGivesNoAnswer() {
         val v = Version.parse("14.0.2")
         assertEquals(null, Version.isNewer(null, v))
