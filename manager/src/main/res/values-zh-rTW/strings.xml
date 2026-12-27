@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">留空則使用預設值 (5555)</string>
     <string name="settings_keep_wireless_debugging">保持無線偵錯開啟</string>
     <string name="settings_boot_mode_summary">%s。僅開啟 TCP 通訊埠會在 Tsuyu 未執行時讓 USB 偵錯保持開啟、通訊埠保持開啟</string>
-    <string name="settings_trusted_wifi_background_note">僅當 Tsuyu 在背景執行時才能偵測到離開信任的網路，例如開啟 Watchdog 時</string>
     <string name="settings_wireless_off_stops_service">這個網路上的無線偵錯將會關閉。USB 偵錯已關閉，因此 Tsuyu 將會停止。要繼續嗎？</string>
     <string name="settings_keep_wireless_debugging_trusted">僅限信任的 Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">一律</string>

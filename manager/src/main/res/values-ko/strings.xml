@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">기본값(5555)을 사용하려면 비워 두세요</string>
     <string name="settings_keep_wireless_debugging">무선 디버깅 계속 켜 두기</string>
     <string name="settings_boot_mode_summary">%s. TCP 포트만 열면 Tsuyu가 실행 중이 아닐 때도 USB 디버깅은 켜진 상태로, 포트는 열린 상태로 유지됩니다</string>
-    <string name="settings_trusted_wifi_background_note">신뢰할 수 있는 네트워크를 벗어난 것은 Tsuyu가 백그라운드에서 실행 중일 때만 감지됩니다. 예를 들어 Watchdog를 켠 경우입니다</string>
     <string name="settings_wireless_off_stops_service">이 네트워크에서는 무선 디버깅이 꺼져요. USB 디버깅이 꺼져 있어서 Tsuyu가 중지돼요. 계속할까요?</string>
     <string name="settings_keep_wireless_debugging_trusted">신뢰할 수 있는 Wi-Fi에서만</string>
     <string name="settings_keep_wireless_debugging_always">항상</string>

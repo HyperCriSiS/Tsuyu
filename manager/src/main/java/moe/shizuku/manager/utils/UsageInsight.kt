@@ -15,6 +15,7 @@ import moe.shizuku.manager.authorization.sanitizeLabel
 import rikka.shizuku.Shizuku
 import rikka.shizuku.server.ServerConstants
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 /** What the apps do with their access: sends the settings to the server and reads what it recorded. */
 object UsageInsight {
@@ -25,6 +26,7 @@ object UsageInsight {
     const val KEY_REVOKE_UNUSED = "revoke_unused"
     private const val CHANNEL = "usage"
     private const val NOTIFICATION_ID = 1451
+    private const val WIFI_CHECK_SECONDS = 15L
 
     data class Access(val name: String, val count: Int, val first: Long, val last: Long)
 
@@ -58,7 +60,8 @@ object UsageInsight {
     fun pushOptions() = worker.execute {
         val options = (if (isAccessLogEnabled()) ServerConstants.USAGE_OPTION_ACCESS_LOG else 0) or
             (if (isIndicatorEnabled()) ServerConstants.USAGE_OPTION_INDICATOR else 0) or
-            (if (ShizukuSettings.getBlockRequests()) ServerConstants.USAGE_OPTION_BLOCK_REQUESTS else 0)
+            (if (ShizukuSettings.getBlockRequests()) ServerConstants.USAGE_OPTION_BLOCK_REQUESTS else 0) or
+            (if (TrustedWifi.mode() == TrustedWifi.Mode.TRUSTED) ServerConstants.USAGE_OPTION_WATCH_WIFI else 0)
         val days = ShizukuSettings.getPreferences().getInt(KEY_REVOKE_UNUSED, 0)
         runCatching {
             transact(ServerConstants.BINDER_TRANSACTION_setUsageOptions, { it.writeInt(options); it.writeInt(days) }) {}
@@ -105,6 +108,10 @@ object UsageInsight {
         }
         extras.getStringArrayList(ServerConstants.EXTRA_SERVICE_FAILED)?.forEach {
             ActivityLog.add(ActivityLog.Event.USER_SERVICE_FAILED, label(it))
+        }
+        // Waited for: once the call is over, Android may freeze this app again.
+        if (extras.getBoolean(ServerConstants.EXTRA_WIFI)) {
+            runCatching { TrustedWifi.check(ShizukuApplication.appContext).get(WIFI_CHECK_SECONDS, TimeUnit.SECONDS) }
         }
     }
 

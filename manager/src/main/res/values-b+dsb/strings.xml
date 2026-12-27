@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Za standard (5555) prozne wóstajiś</string>
     <string name="settings_keep_wireless_debugging">Bźezdrotowe debugowanje zašaltowane wóstajiś</string>
     <string name="settings_boot_mode_summary">%s. Jano TCP-port wócyniś wóstawja USB-debugowanje zapnjone a port wócynjony, mjaztym až Tsuyu njeběžy</string>
-    <string name="settings_trusted_wifi_background_note">Spušćenje dowěrjoneje seśe se jano zawaža, mjaztym až Tsuyu w slězynje běžy, na pśikład ze zapnjonym Watchdog</string>
     <string name="settings_wireless_off_stops_service">Bźezdrotowe debugowanje se w toś tej seśi wótšaltujo. USB-debugowanje jo wótšaltowane, togodla se Tsuyu zastajijo. Pókšacowaś?</string>
     <string name="settings_keep_wireless_debugging_trusted">Jano w dowěrjonych Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Pśecej</string>

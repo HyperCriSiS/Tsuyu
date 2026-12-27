@@ -61,6 +61,8 @@ public class ServerConstants {
     public static final int USAGE_OPTION_INDICATOR = 1 << 1;
     /** Deny every request of an app that has no grant, without showing the dialog. */
     public static final int USAGE_OPTION_BLOCK_REQUESTS = 1 << 2;
+    /** Tell the manager when the device joins a Wi-Fi network, see {@link #EXTRA_WIFI}. */
+    public static final int USAGE_OPTION_WATCH_WIFI = 1 << 3;
 
     /** Method the server calls on the provider of the manager to report what the apps do. */
     public static final String PROVIDER_METHOD_USAGE = "usage";
@@ -72,6 +74,8 @@ public class ServerConstants {
     public static final String EXTRA_BLOCKED = "blocked";
     /** ArrayList of String: the package name of an app whose user service did not start. */
     public static final String EXTRA_SERVICE_FAILED = "service_failed";
+    /** Boolean: the device joined a Wi-Fi network. The call lasts until the manager has dealt with it. */
+    public static final String EXTRA_WIFI = "wifi";
 
     /** Names in the access log that are no system service. */
     public static final String ACCESS_SHELL = "shell";

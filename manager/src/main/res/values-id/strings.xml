@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Kosongkan untuk default (5555)</string>
     <string name="settings_keep_wireless_debugging">Biarkan proses debug nirkabel aktif</string>
     <string name="settings_boot_mode_summary">%s. Membuka hanya port TCP membuat debug USB tetap aktif dan port tetap terbuka saat Tsuyu tidak berjalan</string>
-    <string name="settings_trusted_wifi_background_note">Keluar dari jaringan tepercaya hanya terdeteksi saat Tsuyu berjalan di latar belakang, misalnya dengan Watchdog aktif</string>
     <string name="settings_wireless_off_stops_service">Proses debug nirkabel akan dinonaktifkan di jaringan ini. Proses debug USB nonaktif, sehingga Tsuyu akan berhenti. Lanjutkan?</string>
     <string name="settings_keep_wireless_debugging_trusted">Hanya di Wi-Fi tepercaya</string>
     <string name="settings_keep_wireless_debugging_always">Selalu</string>

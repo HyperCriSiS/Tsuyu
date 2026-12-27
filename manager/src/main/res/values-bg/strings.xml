@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Оставете празно за стойността по подразбиране (5555)</string>
     <string name="settings_keep_wireless_debugging">Безжичното отстраняване на грешки да остава включено</string>
     <string name="settings_boot_mode_summary">%s. Ако се отвори само TCP портът, USB отстраняването на грешки остава включено, а портът отворен, докато Tsuyu не работи</string>
-    <string name="settings_trusted_wifi_background_note">Напускането на надеждна мрежа се забелязва само докато Tsuyu работи на заден план, например при включен Watchdog</string>
     <string name="settings_wireless_off_stops_service">Безжичното отстраняване на грешки ще бъде изключено в тази мрежа. USB отстраняването на грешки е изключено, затова Tsuyu ще спре. Продължаване?</string>
     <string name="settings_keep_wireless_debugging_trusted">Само в надеждни Wi-Fi мрежи</string>
     <string name="settings_keep_wireless_debugging_always">Винаги</string>

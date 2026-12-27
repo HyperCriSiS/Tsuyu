@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Biarkan kosong untuk lalai (5555)</string>
     <string name="settings_keep_wireless_debugging">Kekalkan penyahpepijatan wayarles hidup</string>
     <string name="settings_boot_mode_summary">%s. Membuka port TCP sahaja akan membiarkan Penyahpepijatan USB hidup dan port terbuka semasa Tsuyu tidak berjalan</string>
-    <string name="settings_trusted_wifi_background_note">Keluar daripada rangkaian dipercayai hanya dikesan semasa Tsuyu berjalan di latar belakang, contohnya dengan Watchdog dihidupkan</string>
     <string name="settings_wireless_off_stops_service">Penyahpepijatan wayarles akan dimatikan pada rangkaian ini. Penyahpepijatan USB dimatikan, jadi Tsuyu akan berhenti. Teruskan?</string>
     <string name="settings_keep_wireless_debugging_trusted">Hanya pada Wi-Fi dipercayai</string>
     <string name="settings_keep_wireless_debugging_always">Sentiasa</string>

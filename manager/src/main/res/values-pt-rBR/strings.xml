@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Deixe em branco para usar o padrão (5555)</string>
     <string name="settings_keep_wireless_debugging">Manter a depuração sem fio ativada</string>
     <string name="settings_boot_mode_summary">%s. Abrir apenas a porta TCP mantém a depuração USB ativada e a porta aberta enquanto o Tsuyu não está em execução</string>
-    <string name="settings_trusted_wifi_background_note">Sair de uma rede confiável só é detectado enquanto o Tsuyu é executado em segundo plano, por exemplo com o Watchdog ativado</string>
     <string name="settings_wireless_off_stops_service">A depuração sem fio será desativada nesta rede. A depuração USB está desativada, então o Tsuyu será parado. Continuar?</string>
     <string name="settings_keep_wireless_debugging_trusted">Somente em Wi-Fi confiável</string>
     <string name="settings_keep_wireless_debugging_always">Sempre</string>

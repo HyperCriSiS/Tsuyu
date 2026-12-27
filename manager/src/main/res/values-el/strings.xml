@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Αφήστε κενό για την προεπιλογή (5555)</string>
     <string name="settings_keep_wireless_debugging">Διατήρηση ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="settings_boot_mode_summary">%s. Το άνοιγμα μόνο του TCP port αφήνει ενεργό τον εντοπισμό σφαλμάτων USB και το port ανοιχτό όσο το Tsuyu δεν εκτελείται</string>
-    <string name="settings_trusted_wifi_background_note">Η αποχώρηση από αξιόπιστο δίκτυο εντοπίζεται μόνο όσο το Tsuyu εκτελείται στο παρασκήνιο, για παράδειγμα με ενεργό Watchdog</string>
     <string name="settings_wireless_off_stops_service">Ο ασύρματος εντοπισμός σφαλμάτων θα απενεργοποιηθεί σε αυτό το δίκτυο. Ο εντοπισμός σφαλμάτων USB είναι απενεργοποιημένος, οπότε το Tsuyu θα σταματήσει. Συνέχεια;</string>
     <string name="settings_keep_wireless_debugging_trusted">Μόνο σε αξιόπιστα Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Πάντα</string>

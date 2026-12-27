@@ -700,6 +700,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 usageLog.setNamesRecorded((usageOptions & ServerConstants.USAGE_OPTION_ACCESS_LOG) != 0);
                 HandlerKt.getWorkerHandler().post(usageIndicatorReset);
                 HandlerKt.getWorkerHandler().post(revokeUnusedCheck);
+                mainHandler.post(() -> wifiWatch.update(usageOptions));
             }
             reply.writeNoException();
             return true;
@@ -1055,6 +1056,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         shownUids = null;
         usageIndicatorCheck.run();
     };
+
+    private final WifiWatch wifiWatch = new WifiWatch(() -> {
+        Bundle extras = new Bundle();
+        extras.putBoolean(ServerConstants.EXTRA_WIFI, true);
+        HandlerKt.getWorkerHandler().post(() -> sendUsageToManager(extras));
+    });
 
     static void reportToManager(String extra, String packageName) {
         Bundle extras = new Bundle();

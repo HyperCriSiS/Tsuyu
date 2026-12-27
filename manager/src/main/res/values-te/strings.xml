@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">డిఫాల్ట్ (5555) కోసం ఖాళీగా వదిలేయండి</string>
     <string name="settings_keep_wireless_debugging">వైర్‌లెస్ డీబగ్గింగ్‌ను ఆన్‌లో ఉంచు</string>
     <string name="settings_boot_mode_summary">%s. TCP పోర్ట్‌ను మాత్రమే తెరిస్తే Tsuyu అమలులో లేనప్పుడు కూడా USB డీబగ్గింగ్ ఆన్‌లో, పోర్ట్ తెరిచి ఉంటాయి</string>
-    <string name="settings_trusted_wifi_background_note">విశ్వసనీయ నెట్‌వర్క్‌ను వదిలి వెళ్లడం Tsuyu నేపథ్యంలో నడుస్తున్నప్పుడు మాత్రమే గుర్తించబడుతుంది, ఉదాహరణకు Watchdog ఆన్‌లో ఉన్నప్పుడు</string>
     <string name="settings_wireless_off_stops_service">ఈ నెట్‌వర్క్‌లో వైర్‌లెస్ డీబగ్గింగ్ ఆఫ్ చేయబడుతుంది. USB డీబగ్గింగ్ ఆఫ్‌లో ఉంది, కాబట్టి Tsuyu ఆగిపోతుంది. కొనసాగించాలా?</string>
     <string name="settings_keep_wireless_debugging_trusted">విశ్వసనీయ Wi-Fiలో మాత్రమే</string>
     <string name="settings_keep_wireless_debugging_always">ఎల్లప్పుడూ</string>

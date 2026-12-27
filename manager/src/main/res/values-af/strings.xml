@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Los leeg vir die verstek (5555)</string>
     <string name="settings_keep_wireless_debugging">Hou draadlose ontfouting aan</string>
     <string name="settings_boot_mode_summary">%s. Net die TCP-poort oopmaak laat USB-ontfouting aan en die poort oop terwyl Tsuyu nie loop nie</string>
-    <string name="settings_trusted_wifi_background_note">Om \'n vertroude netwerk te verlaat word net opgemerk terwyl Tsuyu in die agtergrond loop, byvoorbeeld met die watchdog aan</string>
     <string name="settings_wireless_off_stops_service">Draadlose ontfouting sal op hierdie netwerk afgeskakel word. USB-ontfouting is af, dus sal Tsuyu stop. Gaan voort?</string>
     <string name="settings_keep_wireless_debugging_trusted">Net op vertroude Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Altyd</string>

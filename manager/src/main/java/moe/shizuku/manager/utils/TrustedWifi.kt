@@ -10,6 +10,7 @@ import android.net.NetworkRequest
 import android.os.Build
 import android.os.SystemClock
 import java.util.concurrent.Executors
+import java.util.concurrent.Future
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.ShizukuSettings.Keys.KEY_KEEP_WIRELESS_DEBUGGING
 import moe.shizuku.manager.ShizukuSettings.Keys.KEY_TRUSTED_NETWORKS
@@ -117,7 +118,11 @@ object TrustedWifi {
 
     private var callback: ConnectivityManager.NetworkCallback? = null
 
-    /** Follows Wi-Fi changes while wireless debugging stays on only on trusted networks, and not at all otherwise. */
+    /**
+     * Follows Wi-Fi changes while wireless debugging stays on only on trusted networks, and not at all otherwise.
+     * The server does the same and wakes this app, see [UsageInsight.onServerEvent]. This is for a device that does
+     * not let it.
+     */
     @Synchronized
     fun updateWatch(context: Context) {
         val appContext = context.applicationContext
@@ -125,7 +130,9 @@ object TrustedWifi {
         val active = mode() == Mode.TRUSTED
         if (active && callback == null) {
             callback = object : ConnectivityManager.NetworkCallback() {
-                override fun onAvailable(network: Network) = check(appContext)
+                override fun onAvailable(network: Network) {
+                    check(appContext)
+                }
             }
             val wifi = NetworkRequest.Builder()
                 .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
@@ -137,6 +144,7 @@ object TrustedWifi {
             cm.unregisterNetworkCallback(callback!!)
             callback = null
         }
+        UsageInsight.pushOptions()
         check(appContext)
     }
 
@@ -175,7 +183,7 @@ object TrustedWifi {
         ShizukuSettings.getPreferences().edit().putBoolean(KEY_RESTORE, restore).apply()
 
     /** Applies the mode to the network the device is on now. Does nothing without a server. */
-    fun check(context: Context) = worker.execute {
+    fun check(context: Context): Future<*> = worker.submit {
         val wasOn = ShizukuSettings.getPreferences().getBoolean(KEY_RESTORE, false)
         // Where no later start could turn it on, it goes on as soon as a server runs.
         val restore = wasOn || SettingsHelper.needsWirelessOn(context)
@@ -186,7 +194,7 @@ object TrustedWifi {
                 if (SettingsHelper.setWireless(context, true)) setRestore(false)
             }
             Mode.TRUSTED -> {
-                val ssid = currentSsid() ?: return@execute
+                val ssid = currentSsid() ?: return@submit
                 val trusted = ShizukuSettings.getTrustedNetworks()
                 // Without an answer it counts as on: switching it off once more does no harm.
                 val on = SettingsHelper.isWirelessOn(context) ?: true
