@@ -75,7 +75,8 @@ object AdbStarter {
                     client.runCommand("shell:${Starter.internalCommand}")
                 }
             }
-        } catch (e: CancellationException) {
+        } catch (e: Exception) {
+            // Nothing else would end STARTING, and the button to start again waits for that.
             start?.let { ShizukuStateMachine.startEnded(it) }
             throw e
         } finally {
