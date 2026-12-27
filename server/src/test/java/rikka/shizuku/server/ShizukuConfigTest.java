@@ -7,13 +7,20 @@ import static org.junit.Assert.assertTrue;
 
 import com.google.gson.Gson;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
+import java.io.File;
 import java.io.StringReader;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Collections;
 
 public class ShizukuConfigTest {
+
+    @Rule
+    public final TemporaryFolder folder = new TemporaryFolder();
 
     private static ShizukuConfig parse(String json) {
         return ShizukuConfig.parse(new StringReader(json));
@@ -36,6 +43,22 @@ public class ShizukuConfigTest {
         config.packages.add(new ShizukuConfig.PackageEntry(10123, ConfigManager.FLAG_ALLOWED));
         assertFalse(config.loaded);
         assertTrue(parse("{\"version\":3,\"packages\":[]}").loaded);
+    }
+
+    @Test
+    public void damagedFileGoesAsideAndWhatFollowsIsStoredAgain() throws Exception {
+        File file = new File(folder.getRoot(), "shizuku.json");
+        File aside = new File(folder.getRoot(), "shizuku.json.damaged");
+        Files.write(file.toPath(), "{\"version\":3,\"pack".getBytes());
+        Files.write(aside.toPath(), "older".getBytes());
+
+        ShizukuConfig config = ShizukuConfig.inPlaceOf(file);
+        assertTrue(config.loaded);
+        assertTrue(config.packages.isEmpty());
+        // An older version would take over every runtime permission as a grant.
+        assertEquals(ShizukuConfig.LATEST_VERSION, config.version);
+        assertFalse(file.exists());
+        assertEquals("{\"version\":3,\"pack", new String(Files.readAllBytes(aside.toPath())));
     }
 
     @Test

@@ -17,13 +17,18 @@ final class RemovedApps {
     }
 
     static boolean isGone(int uid) {
-        List<String> packages = null;
+        return isGone(uid, UsersCompat.readUserIds(), packages(uid));
+    }
+
+    /** The packages of the UID, null if the system did not answer. */
+    @Nullable
+    static List<String> packages(int uid) {
         try {
             String[] names = PackageManagerApis.getPackagesForUid(uid);
-            packages = names == null ? Collections.emptyList() : Arrays.asList(names);
-        } catch (Throwable ignored) {
+            return names == null ? Collections.emptyList() : Arrays.asList(names);
+        } catch (Throwable tr) {
+            return null;
         }
-        return isGone(uid, UsersCompat.readUserIds(), packages);
     }
 
     /**
@@ -34,5 +39,10 @@ final class RemovedApps {
         // With its user the app is gone too, but the system still names it while another user has it.
         boolean userGone = users != null && users.contains(0) && !users.contains(UserHandleCompat.getUserId(uid));
         return userGone || (packages != null && packages.isEmpty());
+    }
+
+    /** Whether an entry for the stored packages has lost its app, also because the UID belongs to another one now. */
+    static boolean isStale(int uid, List<String> stored, @Nullable List<Integer> users, @Nullable List<String> packages) {
+        return isGone(uid, users, packages) || (packages != null && Collections.disjoint(stored, packages));
     }
 }

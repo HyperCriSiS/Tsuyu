@@ -20,12 +20,10 @@ import com.google.gson.GsonBuilder;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.StringReader;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -55,11 +53,11 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
     private static final AtomicFile ATOMIC_FILE = new AtomicFile(FILE);
 
     public static ShizukuConfig load() {
-        FileInputStream stream;
+        String content;
         try {
-            stream = ATOMIC_FILE.openRead();
-        } catch (FileNotFoundException e) {
-            // An existing file that can't be opened is not a first start.
+            content = new String(ATOMIC_FILE.readFully());
+        } catch (IOException e) {
+            // An existing file that can't be read is not a first start.
             if (ATOMIC_FILE.getBaseFile().exists()) {
                 LOGGER.w("can't read config %s, running without it: %s", FILE, e);
                 return ShizukuConfig.notLoaded();
@@ -68,22 +66,11 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             return new ShizukuConfig();
         }
 
-        ShizukuConfig config;
-        try {
-            config = ShizukuConfig.parse(new InputStreamReader(stream));
-        } finally {
-            try {
-                stream.close();
-            } catch (IOException e) {
-                LOGGER.w("failed to close: " + e);
-            }
-        }
+        ShizukuConfig config = ShizukuConfig.parse(new StringReader(content));
         if (config != null) return config;
 
-        // No first start: an empty config of version 0 would adopt every runtime permission as a grant, and
-        // one of the latest version would revoke them all. The file stays as it is for the next start.
-        LOGGER.w("damaged config %s, running without it", FILE);
-        return ShizukuConfig.notLoaded();
+        LOGGER.w("damaged config %s, starting empty", FILE);
+        return ShizukuConfig.inPlaceOf(FILE);
     }
 
     public static void write(String json) {
@@ -159,27 +146,18 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             changed = true;
         }
 
+        List<Integer> users = UsersCompat.readUserIds();
         for (ShizukuConfig.PackageEntry entry : new ArrayList<>(config.packages)) {
             if (entry.packages == null) {
                 entry.packages = new ArrayList<>();
             }
 
-            List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(entry.uid);
-            if (packages.isEmpty()) {
-                LOGGER.i("remove config for uid %d since it has gone", entry.uid);
+            if (RemovedApps.isStale(entry.uid, entry.packages, users, RemovedApps.packages(entry.uid))) {
+                LOGGER.i("remove config for uid %d since its app is gone", entry.uid);
                 config.packages.remove(entry);
                 UserServiceProcesses.killClient(entry.uid);
                 changed = true;
                 continue;
-            }
-
-            boolean packagesChanged = true;
-
-            for (String packageName : entry.packages) {
-                if (packages.contains(packageName)) {
-                    packagesChanged = false;
-                    break;
-                }
             }
 
             final int rawSize = entry.packages.size();
@@ -189,13 +167,6 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             final int shrunkSize = entry.packages.size();
             if (shrunkSize < rawSize) {
                 LOGGER.w("entry.packages has duplicate! Shrunk. (%d -> %d)", rawSize, shrunkSize);
-            }
-
-            if (packagesChanged) {
-                LOGGER.i("remove config for uid %d since the packages for it changed", entry.uid);
-                config.packages.remove(entry);
-                UserServiceProcesses.killClient(entry.uid);
-                changed = true;
             }
         }
 
