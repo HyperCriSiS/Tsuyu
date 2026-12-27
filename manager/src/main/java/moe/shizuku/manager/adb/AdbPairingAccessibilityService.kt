@@ -22,6 +22,7 @@ import moe.shizuku.manager.adb.PreferenceAdbKeyStore
 import moe.shizuku.manager.adb.AdbKey
 import moe.shizuku.manager.adb.AdbPairingClient
 import moe.shizuku.manager.home.HomeActivity
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import java.net.ConnectException
 
@@ -97,6 +98,7 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                     AdbPairingClient(host, port, password, key).use { it.start() }
                 }
                 ensureActive()
+                ActivityLog.addPairing(result.getOrDefault(false), result.exceptionOrNull())
                 result.onFailure {
                     when (it) {
                         is ConnectException -> toastMsg = getString(R.string.cannot_connect_port)

@@ -92,6 +92,10 @@ object ActivityLog {
         prefs.edit().putString(KEY, (lines + line).joinToString("\n")).apply()
     }
 
+    /** Every way to pair notes here how it ended. */
+    fun addPairing(success: Boolean, error: Throwable?) =
+        if (success) add(Event.PAIRED) else add(Event.PAIRING_FAILED, error?.message ?: error?.javaClass?.simpleName ?: "")
+
     /** The server cannot survive a reboot, so the next start is new even without a "stopped" entry. */
     fun onBoot() {
         prefs.edit().putBoolean(KEY_RUNNING, false).apply()

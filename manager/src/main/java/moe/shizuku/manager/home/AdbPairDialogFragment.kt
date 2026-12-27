@@ -29,11 +29,13 @@ import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.*
 import moe.shizuku.manager.databinding.AdbPairDialogBinding
+import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.SettingsPage
@@ -244,19 +246,27 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
                 AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
             } catch (e: Throwable) {
                 e.printStackTrace()
-                _result.postValue(AdbKeyException(e))
+                onPaired(AdbKeyException(e))
                 return@launch
             }
 
-            runCatching {
+            val result = runCatching {
                 AdbPairingClient(host, port, password, key).use { it.start() }
-            }.onFailure {
-                _result.postValue(it)
+            }
+            // Closing the dialog cancels, which is no outcome.
+            ensureActive()
+            result.onFailure {
+                onPaired(it)
                 it.printStackTrace()
             }.onSuccess {
-                _result.postValue(if (it) null else AdbException("Pairing rejected"))
+                onPaired(if (it) null else AdbException("Pairing rejected"))
             }
         }
+    }
+
+    private fun onPaired(error: Throwable?) {
+        ActivityLog.addPairing(error == null, error)
+        _result.postValue(error)
     }
 
     override fun onCleared() {
