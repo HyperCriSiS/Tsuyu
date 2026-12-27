@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">ਮੂਲ (5555) ਲਈ ਖਾਲੀ ਛੱਡੋ</string>
     <string name="settings_keep_wireless_debugging">ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਰੱਖੋ</string>
     <string name="settings_boot_mode_summary">%s. ਸਿਰਫ਼ TCP ਪੋਰਟ ਖੋਲ੍ਹਣ ਨਾਲ Tsuyu ਦੇ ਨਾ ਚੱਲਣ ਦੌਰਾਨ ਵੀ USB ਡੀਬੱਗਿੰਗ ਚਾਲੂ ਅਤੇ ਪੋਰਟ ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ</string>
-    <string name="settings_trusted_wifi_background_note">ਭਰੋਸੇਯੋਗ ਨੈੱਟਵਰਕ ਛੱਡਣ ਦਾ ਪਤਾ ਸਿਰਫ਼ ਉਦੋਂ ਲੱਗਦਾ ਹੈ ਜਦੋਂ Tsuyu ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਜਿਵੇਂ ਕਿ Watchdog ਚਾਲੂ ਹੋਣ ਵੇਲੇ</string>
     <string name="settings_wireless_off_stops_service">ਇਸ ਨੈੱਟਵਰਕ ਉੱਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਬੰਦ ਕਰ ਦਿੱਤੀ ਜਾਵੇਗੀ। USB ਡੀਬੱਗਿੰਗ ਬੰਦ ਹੈ, ਇਸ ਲਈ Tsuyu ਬੰਦ ਹੋ ਜਾਵੇਗਾ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?</string>
     <string name="settings_keep_wireless_debugging_trusted">ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ Wi-Fi ਉੱਤੇ</string>
     <string name="settings_keep_wireless_debugging_always">ਹਮੇਸ਼ਾਂ</string>

@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Utzi hutsik lehenetsia erabiltzeko (5555)</string>
     <string name="settings_keep_wireless_debugging">Mantendu hari gabeko arazketa aktibatuta</string>
     <string name="settings_boot_mode_summary">%s. TCP portua soilik irekitzeak USB bidezko arazketa aktibatuta eta portua irekita uzten ditu Tsuyu martxan ez dagoen bitartean</string>
-    <string name="settings_trusted_wifi_background_note">Sare fidagarri bat uztea Tsuyu atzeko planoan exekutatzen ari denean soilik antzematen da, adibidez Watchdog aktibatuta dagoenean</string>
     <string name="settings_wireless_off_stops_service">Hari gabeko arazketa desaktibatu egingo da sare honetan. USB bidezko arazketa desaktibatuta dago, beraz Tsuyu gelditu egingo da. Jarraitu?</string>
     <string name="settings_keep_wireless_debugging_trusted">Wi-Fi fidagarrietan soilik</string>
     <string name="settings_keep_wireless_debugging_always">Beti</string>

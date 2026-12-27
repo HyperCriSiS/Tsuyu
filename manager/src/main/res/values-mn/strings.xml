@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Үндсэн (5555) утгыг ашиглахын тулд хоосон орхино уу</string>
     <string name="settings_keep_wireless_debugging">Утасгүй дебагийг асаалттай байлгах</string>
     <string name="settings_boot_mode_summary">%s. Зөвхөн TCP портыг нээвэл Tsuyu ажиллаагүй үед USB дебаг асаалттай, порт нээлттэй хэвээр үлдэнэ</string>
-    <string name="settings_trusted_wifi_background_note">Итгэмжлэгдсэн сүлжээнээс гарсныг зөвхөн Tsuyu дэвсгэрт ажиллаж байх үед, жишээ нь Watchdog асаалттай үед илрүүлнэ</string>
     <string name="settings_wireless_off_stops_service">Энэ сүлжээнд утасгүй дебаг унтарна. USB дебаг унтраалттай тул Tsuyu зогсоно. Үргэлжлүүлэх үү?</string>
     <string name="settings_keep_wireless_debugging_trusted">Зөвхөн итгэмжлэгдсэн Wi-Fi дээр</string>
     <string name="settings_keep_wireless_debugging_always">Үргэлж</string>

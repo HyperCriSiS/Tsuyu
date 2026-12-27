@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Nechte prázdné pro výchozí hodnotu (5555)</string>
     <string name="settings_keep_wireless_debugging">Ponechat bezdrátové ladění zapnuté</string>
     <string name="settings_boot_mode_summary">%s. Otevření pouze portu TCP nechá ladění přes USB zapnuté a port otevřený, když Tsuyu neběží</string>
-    <string name="settings_trusted_wifi_background_note">Opuštění důvěryhodné sítě se zjistí jen tehdy, když Tsuyu běží na pozadí, například se zapnutým Watchdog</string>
     <string name="settings_wireless_off_stops_service">Bezdrátové ladění se v této síti vypne. Ladění přes USB je vypnuté, takže se Tsuyu zastaví. Pokračovat?</string>
     <string name="settings_keep_wireless_debugging_trusted">Jen v důvěryhodných sítích Wi-Fi</string>
     <string name="settings_keep_wireless_debugging_always">Vždy</string>

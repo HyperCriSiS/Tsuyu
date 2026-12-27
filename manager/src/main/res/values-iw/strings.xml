@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">יש להשאיר ריק לברירת המחדל (5555)</string>
     <string name="settings_keep_wireless_debugging">להשאיר ניפוי באגים אלחוטי מופעל</string>
     <string name="settings_boot_mode_summary">%s. פתיחת יציאת TCP בלבד משאירה את ניפוי הבאגים ב-USB פעיל ואת היציאה פתוחה כשאין Tsuyu פועל</string>
-    <string name="settings_trusted_wifi_background_note">עזיבה של רשת מהימנה מזוהה רק כש-Tsuyu פועל ברקע, למשל כשה-Watchdog מופעל</string>
     <string name="settings_wireless_off_stops_service">ניפוי הבאגים האלחוטי יכובה ברשת הזו. ניפוי הבאגים ב-USB כבוי, ולכן Tsuyu ייעצר. להמשיך?</string>
     <string name="settings_keep_wireless_debugging_trusted">רק ב-Wi-Fi מהימן</string>
     <string name="settings_keep_wireless_debugging_always">תמיד</string>

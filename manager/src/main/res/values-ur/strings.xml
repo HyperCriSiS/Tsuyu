@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">ڈیفالٹ (5555) کے لیے خالی چھوڑیں</string>
     <string name="settings_keep_wireless_debugging">وائرلیس ڈیبگنگ آن رکھیں</string>
     <string name="settings_boot_mode_summary">%s. صرف TCP پورٹ کھولنے سے Tsuyu کے نہ چلنے کے دوران بھی USB ڈیبگنگ آن اور پورٹ کھلا رہتا ہے</string>
-    <string name="settings_trusted_wifi_background_note">قابلِ اعتماد نیٹ ورک چھوڑنے کا پتا صرف تب چلتا ہے جب Tsuyu پس منظر میں چل رہا ہو، مثلاً Watchdog آن ہونے پر</string>
     <string name="settings_wireless_off_stops_service">اس نیٹ ورک پر وائرلیس ڈیبگنگ بند کر دی جائے گی۔ USB ڈیبگنگ بند ہے، اس لیے Tsuyu رک جائے گا۔ جاری رکھیں؟</string>
     <string name="settings_keep_wireless_debugging_trusted">صرف قابلِ اعتماد Wi-Fi پر</string>
     <string name="settings_keep_wireless_debugging_always">ہمیشہ</string>

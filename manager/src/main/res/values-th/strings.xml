@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">เว้นว่างไว้เพื่อใช้ค่าเริ่มต้น (5555)</string>
     <string name="settings_keep_wireless_debugging">เปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายไว้</string>
     <string name="settings_boot_mode_summary">%s. การเปิดเฉพาะพอร์ต TCP จะทำให้การแก้ไขข้อบกพร่องผ่าน USB ยังเปิดอยู่และพอร์ตยังเปิดอยู่ขณะที่ Tsuyu ไม่ทำงาน</string>
-    <string name="settings_trusted_wifi_background_note">ระบบจะรับรู้การออกจากเครือข่ายที่เชื่อถือได้เฉพาะขณะที่ Tsuyu ทำงานอยู่เบื้องหลัง เช่น เมื่อเปิด Watchdog</string>
     <string name="settings_wireless_off_stops_service">ระบบจะปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายในเครือข่ายนี้ การแก้ไขข้อบกพร่องผ่าน USB ปิดอยู่ Tsuyu จึงจะหยุดทำงาน ดำเนินการต่อไหม</string>
     <string name="settings_keep_wireless_debugging_trusted">เฉพาะ Wi-Fi ที่เชื่อถือได้</string>
     <string name="settings_keep_wireless_debugging_always">เสมอ</string>

@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">La stå tomt for standard (5555)</string>
     <string name="settings_keep_wireless_debugging">Behold trådløs feilsøking på</string>
     <string name="settings_boot_mode_summary">%s. Hvis bare TCP-porten åpnes, blir USB-feilsøking stående på og porten åpen mens Tsuyu ikke kjører</string>
-    <string name="settings_trusted_wifi_background_note">Det oppdages bare at du forlater et pålitelig nettverk mens Tsuyu kjører i bakgrunnen, for eksempel med Watchdog slått på</string>
     <string name="settings_wireless_off_stops_service">Trådløs feilsøking blir slått av på dette nettverket. USB-feilsøking er av, så Tsuyu stopper. Fortsette?</string>
     <string name="settings_keep_wireless_debugging_trusted">Bare på pålitelige Wi-Fi-nettverk</string>
     <string name="settings_keep_wireless_debugging_always">Alltid</string>

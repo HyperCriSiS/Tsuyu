@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Hagyja üresen az alapértelmezetthez (5555)</string>
     <string name="settings_keep_wireless_debugging">Vezeték nélküli hibakeresés bekapcsolva tartása</string>
     <string name="settings_boot_mode_summary">%s. Ha csak a TCP-portot nyitja meg, az USB-hibakeresés bekapcsolva, a port pedig nyitva marad, amíg a Tsuyu nem fut</string>
-    <string name="settings_trusted_wifi_background_note">A megbízható hálózat elhagyását csak akkor észleli, amikor a Tsuyu a háttérben fut, például bekapcsolt Watchdog mellett</string>
     <string name="settings_wireless_off_stops_service">A vezeték nélküli hibakeresés ki lesz kapcsolva ezen a hálózaton. Az USB-hibakeresés ki van kapcsolva, ezért a Tsuyu leáll. Folytatja?</string>
     <string name="settings_keep_wireless_debugging_trusted">Csak megbízható Wi-Fi-n</string>
     <string name="settings_keep_wireless_debugging_always">Mindig</string>

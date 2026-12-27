@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">ডিফল্টের (5555) জন্য ফাঁকা রাখুন</string>
     <string name="settings_keep_wireless_debugging">ওয়্যারলেস ডিবাগিং চালু রাখুন</string>
     <string name="settings_boot_mode_summary">%s. শুধু TCP পোর্ট খুললে Tsuyu চালু না থাকা অবস্থায়ও USB ডিবাগিং চালু এবং পোর্ট খোলা থাকে</string>
-    <string name="settings_trusted_wifi_background_note">বিশ্বস্ত নেটওয়ার্ক ছেড়ে যাওয়া শুধু তখনই ধরা পড়ে যখন Tsuyu ব্যাকগ্রাউন্ডে চলে, যেমন Watchdog চালু থাকলে</string>
     <string name="settings_wireless_off_stops_service">এই নেটওয়ার্কে ওয়্যারলেস ডিবাগিং বন্ধ করা হবে। USB ডিবাগিং বন্ধ আছে, তাই Tsuyu বন্ধ হয়ে যাবে। চালিয়ে যাবেন?</string>
     <string name="settings_keep_wireless_debugging_trusted">শুধু বিশ্বস্ত Wi-Fi-তে</string>
     <string name="settings_keep_wireless_debugging_always">সবসময়</string>

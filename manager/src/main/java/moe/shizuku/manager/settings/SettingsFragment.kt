@@ -709,8 +709,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         show(KEY_LIVENESS_INTERVAL, watchdog && ShizukuSettings.getLivenessScreenOff())
         show(KEY_START_ON_APP_PACKAGES, watchdog && ShizukuSettings.getStartOnApp())
         show(KEY_TRUSTED_NETWORKS, EnvironmentUtils.isTlsSupported() && TrustedWifi.mode() == TrustedWifi.Mode.TRUSTED)
-        findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString() +
-            "\n" + context.getString(R.string.settings_trusted_wifi_background_note)
+        findPreference<Preference>(KEY_TRUSTED_NETWORKS)!!.summary = ShizukuSettings.getTrustedNetworks().sorted().joinToString()
         // Escaped, because the preference formats its summary with the chosen entry.
         findPreference<Preference>(KEY_WIRELESS_MODE)!!.summary = "%s. " + context.getString(
             if (TrustedWifi.breaksStartOnBoot(context)) R.string.settings_keep_wireless_debugging_boot

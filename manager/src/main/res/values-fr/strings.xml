@@ -169,7 +169,6 @@
     <string name="settings_tcp_port_hint">Laissez vide pour la valeur par défaut (5555)</string>
     <string name="settings_keep_wireless_debugging">Garder le débogage sans fil activé</string>
     <string name="settings_boot_mode_summary">%s. Ouvrir uniquement le port TCP laisse le débogage USB activé et le port ouvert tant que Tsuyu n\'est pas en cours d\'exécution</string>
-    <string name="settings_trusted_wifi_background_note">Quitter un réseau de confiance n\'est détecté que lorsque Tsuyu s\'exécute en arrière-plan, par exemple avec le Watchdog activé</string>
     <string name="settings_wireless_off_stops_service">Le débogage sans fil sera désactivé sur ce réseau. Le débogage USB est désactivé, donc Tsuyu s\'arrêtera. Continuer ?</string>
     <string name="settings_keep_wireless_debugging_trusted">Uniquement sur les Wi-Fi de confiance</string>
     <string name="settings_keep_wireless_debugging_always">Toujours</string>

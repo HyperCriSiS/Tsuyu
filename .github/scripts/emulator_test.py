@@ -1817,6 +1817,49 @@ def wireless_modes():
     expect("Always", "1")
 
 
+def trusted_wifi_asleep():
+    """The server follows the network, so this also works while Android has ended the app."""
+    def choose(network, trusted):
+        open_settings()
+        tap_row("Trusted networks")
+        wait(network, lambda: find(network))
+        if bool(find(network)[3]) != trusted:
+            tap(network)
+
+    def join_again(what, value):
+        shell("input keyevent KEYCODE_HOME; sleep 2")
+        wait("end of the app", lambda: not shell(f"am kill {TSUYU}; sleep 1; pidof {TSUYU}").strip(), 60, 2)
+        shell("svc wifi disable; sleep 4")
+        if shell(f"pidof {TSUYU}").strip():
+            raise Failed("the app came back before the network did")
+        shell("svc wifi enable; cmd wifi connect-network AndroidWifi open")
+        wait("app woken by the server", lambda: shell(f"pidof {TSUYU}").strip(), 60, 1)
+        wait(f"wireless debugging {value} {what}", lambda: shell("settings get global adb_wifi_enabled").strip() == value, 30, 2)
+
+    open_settings()
+    tap_row("Keep wireless debugging on")
+    tap("Only on trusted Wi-Fi")
+    network = "AndroidWifi (connected)"
+    if not wait("connected network", lambda: find(network))[3]:
+        tap(network)
+    tap("OK")
+    shell("settings put global adb_wifi_enabled 1; sleep 2")
+    join_again("back on the trusted network", "1")
+    # Saved, but out of reach.
+    shell("cmd wifi connect-network Elsewhere open; sleep 5; cmd wifi connect-network AndroidWifi open; sleep 5")
+    choose("Elsewhere", True)
+    tap(network)
+    tap("OK")
+    # The dialog asks before it goes off on the network the device is on.
+    tap_if_there("OK")
+    shell("sleep 3; settings put global adb_wifi_enabled 1; sleep 2")
+    join_again("on another network", "0")
+    server() or wait("server", server)
+    open_settings()
+    tap_row("Keep wireless debugging on")
+    tap("Always")
+
+
 def idle_stop():
     """The shortest time there is, so this takes a quarter of an hour."""
     open_settings()
@@ -2217,7 +2260,7 @@ def root_from_app():
 SETUP = [prepare, update, pair, tls_only, start, start_on_boot]
 GROUPS = {
     "quick": SETUP + [api, reboot, stays_up, uninstall, start_from_computer, boot_offer, reinstall],
-    "access": SETUP + [api, timed_access, other_answers, block_requests, app_lock, terminal, commands_end, hanging_app, force_stop_holds, other_signer, revoked_in_android, revoke_while_hanging, automation, settings, work_profile, cloned_app, wireless_modes],
+    "access": SETUP + [api, timed_access, other_answers, block_requests, app_lock, terminal, commands_end, hanging_app, force_stop_holds, other_signer, revoked_in_android, revoke_while_hanging, automation, settings, work_profile, cloned_app, wireless_modes, trusted_wifi_asleep],
     # Waits most of the time, so it takes what found no place in the others.
     "idle": SETUP + [api, refused_exemption, templates, named_service, start_error, without_local_network, usb_setting, search_fails,
              update_itself, idle_stop],
