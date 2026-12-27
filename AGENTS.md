@@ -2,7 +2,7 @@
 
 - Language for code, comments, UI texts, commits and docs: American English.
 - The app is called Tsuyu. The package name `moe.shizuku.privileged.api` and the term "Shizuku" for the service stay, so client apps keep working.
-- `api` is a submodule that points at thedjchi/Shizuku-API.
+- `api` is a submodule that points at HyperCriSiS/Shizuku-API.
 
 ## Upstream automation
 

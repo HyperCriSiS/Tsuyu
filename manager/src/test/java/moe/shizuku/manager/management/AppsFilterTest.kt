@@ -39,6 +39,7 @@ class AppsFilterTest {
     fun searchMatchesLabelAndPackageIgnoringCase() {
         assertEquals(listOf("Mango"), labels("MAN", AppsSort.NAME))
         assertEquals(listOf("Berry", "Mango"), labels("org.sample", AppsSort.NAME))
+        assertEquals(listOf("Berry", "Mango"), labels("ORG.Sample", AppsSort.NAME))
         assertEquals(listOf("apple"), labels(" tools ", AppsSort.NAME))
         assertEquals(emptyList<String>(), labels("nothing", AppsSort.NAME))
     }

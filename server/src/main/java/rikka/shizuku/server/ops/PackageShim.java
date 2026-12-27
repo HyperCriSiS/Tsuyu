@@ -70,7 +70,7 @@ public final class PackageShim {
     public static final HiddenMethod INSTALL_EXISTING = new HiddenMethod("package", PACKAGE_MANAGER,
             "installExistingPackageAsUser", INSTALL_EXISTING_SIGNATURES);
 
-    /** Android 14. Takes an android.os.IRemoteCallback and the user, -1 for all. */
+    /** Android 14 QPR2. Takes an android.os.IRemoteCallback and the user, -1 for all. */
     public static final HiddenMethod WATCH = new HiddenMethod("package", PACKAGE_MANAGER,
             "registerPackageMonitorCallback", "IRemoteCallback,int");
 
