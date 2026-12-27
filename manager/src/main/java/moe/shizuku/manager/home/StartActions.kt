@@ -22,7 +22,7 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.AdbPairingTutorialActivity
 import moe.shizuku.manager.adb.AdbStarter
-import moe.shizuku.manager.receiver.NotifCancelReceiver
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.starter.StarterActivity
@@ -79,7 +79,8 @@ object StartActions {
             return
         }
 
-        context.sendBroadcast(Intent(context, NotifCancelReceiver::class.java))
+        // At once: ended later, a start that is searching would turn wireless debugging off again below this one.
+        ShizukuReceiverStarter.cancel(context)
 
         val fm = context.asActivity<FragmentActivity>().supportFragmentManager
         scope.launch {

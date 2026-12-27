@@ -234,7 +234,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
 
         watchdogPreference.apply {
-            isChecked = ShizukuSettings.isWatchdogRunning()
+            // The setting and not the service, which may only be on its way: the switch stores what it shows.
+            isChecked = ShizukuSettings.getWatchdog()
 
             setOnPreferenceChangeListener { _, newValue ->
                 if (newValue is Boolean) {

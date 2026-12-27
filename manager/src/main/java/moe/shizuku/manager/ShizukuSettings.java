@@ -341,7 +341,8 @@ public class ShizukuSettings {
     // At boot only open the TCP port and leave the server down. Needs TCP mode. Not with "Turn off USB
     // debugging automatically": no server would stop and turn it off again.
     public static boolean getBootPrepareOnly() {
-        return getPreferences().getInt(Keys.KEY_BOOT_MODE, 0) == 1 && getTcpMode() && !getAutoDisableUsbDebugging();
+        return EnvironmentUtils.INSTANCE.isTlsSupported() && getPreferences().getInt(Keys.KEY_BOOT_MODE, 0) == 1 &&
+                getTcpMode() && !getAutoDisableUsbDebugging();
     }
 
     public static boolean getWatchdog() {
@@ -399,8 +400,10 @@ public class ShizukuSettings {
         getPreferences().edit().putInt(Keys.KEY_SERVER_EXPECTED_BOOT, bootCount).apply();
     }
 
+    // Without wireless debugging a TCP port is the only way, so the settings offer no choice there. The stored one may
+    // come from the backup of a newer device.
     public static boolean getTcpMode() {
-        return getPreferences().getBoolean(Keys.KEY_TCP_MODE, true);
+        return !EnvironmentUtils.INSTANCE.isTlsSupported() || getPreferences().getBoolean(Keys.KEY_TCP_MODE, true);
     }
 
     public static void setTcpMode(boolean enable) {
