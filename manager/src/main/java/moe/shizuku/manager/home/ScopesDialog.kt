@@ -21,6 +21,7 @@ import androidx.core.widget.NestedScrollView
 import androidx.core.widget.TextViewCompat
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.color.MaterialColors
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.authorization.AppDetails
@@ -186,10 +187,15 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
         isVisible = false
         addView(list)
     }
+    val note = TextView(context).apply { setText(R.string.scopes_services_note) }
+    val noteColors = note.textColors
+    // With these an app gets around a limit on the services.
+    val bypass = boxes.filterIndexed { index, _ ->
+        SCOPES[index].first and (TsuyuConstants.SCOPE_SHELL or TsuyuConstants.SCOPE_USER_SERVICE) != 0
+    }
     val details = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         isVisible = false
-        addView(TextView(context).apply { setText(R.string.scopes_services_note) })
         addView(input)
         addView(search)
         addView(toggle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
@@ -204,7 +210,8 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
     fun shown() = (0 until list.childCount).map { list.getChildAt(it) as CheckBox }.filter { it.isVisible }
     lateinit var update: () -> Unit
     fun addService(name: String) = list.addView(row(CheckBox(context)).apply {
-        text = name
+        text = serviceLabel(context, name)
+        tag = name
         isChecked = name in selected
         setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) selected += name else selected -= name
@@ -223,8 +230,14 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
     update = {
         val save = servicesToSave(chosen(), listed)
         val count = save?.size ?: chosen().size
+        val none = noServiceChecked(chosen(), listed)
+        // Stands out, also above a closed list, while the limit the user set can be bypassed.
+        val bypassed = !none && count > 0 && bypass.any { it.isChecked }
+        note.isVisible = details.isVisible || bypassed
+        if (bypassed) note.setTextColor(MaterialColors.getColor(note, androidx.appcompat.R.attr.colorError))
+        else note.setTextColor(noteColors)
         summary.text = when {
-            noServiceChecked(chosen(), listed) -> context.getString(R.string.scope_services_none)
+            none -> context.getString(R.string.scope_services_none)
             count == 0 -> context.getString(R.string.scope_services_all)
             else -> context.getString(R.string.scope_services_count, count)
         }
@@ -248,11 +261,13 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
         }
         update()
     }
+    bypass.forEach { it.setOnCheckedChangeListener { _, _ -> update() } }
     update()
     val section = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         isVisible = boxes[0].isChecked
         addView(summary)
+        addView(note)
         addView(details)
     }
     boxes[0].setOnCheckedChangeListener { _, isChecked -> section.isVisible = isChecked }
@@ -266,8 +281,8 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
             search.isVisible = true
             toggle.isVisible = true
             listScroll.isVisible = true
-            // Saved services that are not running now stay on top, checked.
-            listed += (stored + names).distinct()
+            // Those with a plain name come first, then saved services that are not running now, checked.
+            listed += (stored + names).distinct().sortedBy { it !in SERVICE_NAMES }
             // No stored service means all of them, so the list starts with every one checked.
             selected.clear()
             selected += initiallyChecked(stored, listed)
@@ -296,7 +311,7 @@ private fun scopesEditor(context: Context, scopes: Int, services: List<String>, 
         if (listed.isNotEmpty()) {
             names.filter { it !in listed }.forEach { listed += it; addService(it) }
             val checked = initiallyChecked(names, listed)
-            for (i in 0 until list.childCount) (list.getChildAt(i) as CheckBox).let { it.isChecked = it.text.toString() in checked }
+            for (i in 0 until list.childCount) (list.getChildAt(i) as CheckBox).let { it.isChecked = it.tag in checked }
         }
         update()
     }
