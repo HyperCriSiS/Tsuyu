@@ -49,7 +49,7 @@ class StarterActivity : AppBarActivity() {
                 window?.decorView?.postDelayed({
                     if (!isFinishing) finish()
                 }, 3000)
-            } else if (it.status == Status.ERROR) {
+            } else if (it.status == Status.ERROR && !viewModel.errorSeen) {
                 val failure = StartFailure.of(it.error)
                 AppAlertDialogBuilder(this)
                     .setTitle(R.string.notification_service_start_failed)
@@ -65,6 +65,7 @@ class StarterActivity : AppBarActivity() {
                             setNegativeButton(android.R.string.cancel, null)
                         }
                     }
+                    .setOnDismissListener { viewModel.errorSeen = true }
                     .show()
             }
             binding.text1.text = output
@@ -99,6 +100,9 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
     private val _output = MutableLiveData<Resource<StringBuilder>>()
 
     val output = _output as LiveData<Resource<StringBuilder>>
+
+    /** The user closed the dialog about the error. The screen gets the same output again when it is recreated. */
+    var errorSeen = false
 
     /** The number of the start for [ShizukuStateMachine.startEnded], once it has begun. */
     @Volatile

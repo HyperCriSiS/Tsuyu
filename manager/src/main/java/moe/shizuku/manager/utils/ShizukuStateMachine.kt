@@ -134,6 +134,7 @@ object ShizukuStateMachine {
         ShizukuSettings.setServerExpectedBoot(-1)
         // A pending start (after a boot or an update) must not bring it back either.
         androidx.work.WorkManager.getInstance(appContext).cancelUniqueWork("adb_start_worker")
+        StartReason.onFailed()
         if (get() == State.STARTING) stopStartUntil = SystemClock.elapsedRealtime() + STOP_START_LIMIT_MS
         // Not pinged, and not asked to exit on this thread: a server that hangs would never answer.
         if (Shizuku.getBinder()?.isBinderAlive != true) {

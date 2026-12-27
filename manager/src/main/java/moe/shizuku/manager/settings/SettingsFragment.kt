@@ -139,10 +139,13 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
     }
 
+    // The state changes on the thread of whoever changes it, as a start in the background that fails.
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
-        if (ShizukuStateMachine.isRunning()) {
-            tcpModePreference.icon = maybeGetRestartIcon(KEY_TCP_MODE)
-            tcpPortPreference.icon = maybeGetRestartIcon(KEY_TCP_PORT)
+        activity?.runOnUiThread {
+            if (isAdded && ShizukuStateMachine.isRunning()) {
+                tcpModePreference.icon = maybeGetRestartIcon(KEY_TCP_MODE)
+                tcpPortPreference.icon = maybeGetRestartIcon(KEY_TCP_PORT)
+            }
         }
     }
 
