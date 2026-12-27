@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">આ ઍપને ફરી ઍક્સેસ મળશે:</string>
     <string name="backup_restore_skipped">છોડી દીધું, કારણ કે ઍપ ઇન્સ્ટોલ નથી અથવા અલગ રીતે સાઇન કરેલી છે:</string>
     <string name="settings_block_requests">નવી વિનંતીઓ બ્લૉક કરો</string>
-    <string name="settings_block_requests_summary">ઍક્સેસ વગરની ઍપને પૂછ્યા વિના નકારવામાં આવે છે. જે ઍપ પાસે પહેલેથી ઍક્સેસ છે તે જળવાઈ રહે છે.</string>
+    <string name="settings_block_requests_summary">ઍક્સેસ વગરની ઍપને પૂછ્યા વિના નકારવામાં આવે છે. કોઈ સંદેશ બતાવાતો નથી, વિનંતી ફક્ત લૉગ ટૅબમાં દેખાય છે. જે ઍપ પાસે પહેલેથી ઍક્સેસ છે તે જળવાઈ રહે છે.</string>
     <string name="log_request_blocked">%1$s: વિનંતી બ્લૉક કરી</string>
     <string name="log_user_service_failed">%1$s: તેની સેવા શરૂ થઈ નહીં</string>
     <string name="notification_auth_signer_title">ઑટોમેશન ઍપ બદલાઈ ગઈ છે</string>

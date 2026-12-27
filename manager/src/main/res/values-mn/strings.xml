@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Эдгээр апп дахин хандалттай болно:</string>
     <string name="backup_restore_skipped">Апп суулгаагүй эсвэл өөрөөр гарын үсэг зурсан тул алгассан:</string>
     <string name="settings_block_requests">Шинэ хүсэлтийг хориглох</string>
-    <string name="settings_block_requests_summary">Хандалтгүй аппын хүсэлтээс асуулгүйгээр татгалзана. Аль хэдийн хандалттай аппууд хандалтаа хадгална.</string>
+    <string name="settings_block_requests_summary">Хандалтгүй аппын хүсэлтээс асуулгүйгээр татгалзана. Ямар ч мэдэгдэл гарахгүй, хүсэлт зөвхөн Лог табд харагдана. Аль хэдийн хандалттай аппууд хандалтаа хадгална.</string>
     <string name="log_request_blocked">%1$s: хүсэлтийг хориглосон</string>
     <string name="log_user_service_failed">%1$s: үйлчилгээ нь эхэлсэнгүй</string>
     <string name="notification_auth_signer_title">Автоматжуулалтын апп өөрчлөгдсөн</string>

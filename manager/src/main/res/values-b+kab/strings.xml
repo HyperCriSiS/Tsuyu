@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Isnasen-a ad sɛun daɣen anekcum:</string>
     <string name="backup_restore_skipped">Yettwazgel, acku asnas ur yettwasbedd ara neɣ yettwazmel s wudem niḍen:</string>
     <string name="settings_block_requests">Sewḥel isutar imaynuten</string>
-    <string name="settings_block_requests_summary">Isnasen ur nesɛi ara anekcum ttwagin war asteqsi. Isnasen yesɛan yakan anekcum ad t-ḥerzen.</string>
+    <string name="settings_block_requests_summary">Isnasen ur nesɛi ara anekcum ttwagin war asteqsi. Ulac izen, asuter yettban kan deg tecreḍt Aɣmis. Isnasen yesɛan yakan anekcum ad t-ḥerzen.</string>
     <string name="log_request_blocked">%1$s: usuter yettusewḥel</string>
     <string name="log_user_service_failed">%1$s: ameẓlu-ines ur yebdi ara</string>
     <string name="notification_auth_signer_title">Asnas n uwurman ibeddel</string>

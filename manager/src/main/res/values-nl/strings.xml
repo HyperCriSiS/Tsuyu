@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Deze apps krijgen weer toegang:</string>
     <string name="backup_restore_skipped">Overgeslagen, omdat de app niet is geïnstalleerd of anders is ondertekend:</string>
     <string name="settings_block_requests">Nieuwe verzoeken blokkeren</string>
-    <string name="settings_block_requests_summary">Apps zonder toegang worden zonder vragen geweigerd. Apps die al toegang hebben, behouden die.</string>
+    <string name="settings_block_requests_summary">Apps zonder toegang worden zonder vragen geweigerd. Er verschijnt geen melding, het verzoek staat alleen op het tabblad Log. Apps die al toegang hebben, behouden die.</string>
     <string name="log_request_blocked">%1$s: verzoek geblokkeerd</string>
     <string name="log_user_service_failed">%1$s: de service is niet gestart</string>
     <string name="notification_auth_signer_title">Automatiseringsapp is gewijzigd</string>

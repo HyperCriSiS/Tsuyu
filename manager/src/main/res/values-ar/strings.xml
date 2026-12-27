@@ -580,7 +580,7 @@
     <string name="backup_restore_apps">ستحصل هذه التطبيقات على الوصول من جديد:</string>
     <string name="backup_restore_skipped">تم التخطي لأن التطبيق غير مثبّت أو موقّع بشكل مختلف:</string>
     <string name="settings_block_requests">حظر الطلبات الجديدة</string>
-    <string name="settings_block_requests_summary">تُرفض التطبيقات التي ليس لها حق الوصول دون سؤالك. التطبيقات التي لديها حق الوصول تحتفظ به.</string>
+    <string name="settings_block_requests_summary">تُرفض التطبيقات التي ليس لها حق الوصول دون سؤالك. لا تظهر أي رسالة، ويُسجَّل الطلب في علامة تبويب السجل فقط. التطبيقات التي لديها حق الوصول تحتفظ به.</string>
     <string name="log_request_blocked">%1$s: تم حظر الطلب</string>
     <string name="log_user_service_failed">%1$s: لم تبدأ خدمته</string>
     <string name="notification_auth_signer_title">تغيّر تطبيق الأتمتة</string>

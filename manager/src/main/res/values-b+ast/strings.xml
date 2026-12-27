@@ -577,7 +577,7 @@
     <string name="backup_restore_apps">Estes aplicaciones vuelven tener accesu:</string>
     <string name="backup_restore_skipped">Saltóse, porque l\'aplicación nun ta instalada o ta roblada d\'otra manera:</string>
     <string name="settings_block_requests">Bloquiar les solicitúes nueves</string>
-    <string name="settings_block_requests_summary">Les aplicaciones ensin accesu refúguense ensin entrugar. Les que yá tienen accesu calténenlu.</string>
+    <string name="settings_block_requests_summary">Les aplicaciones ensin accesu refúguense ensin entrugar. Nun hai nengún avisu, la solicitú namái apaez na llingüeta Rexistru. Les que yá tienen accesu calténenlu.</string>
     <string name="log_request_blocked">%1$s: solicitú bloquiada</string>
     <string name="log_user_service_failed">%1$s: el so serviciu nun s\'anició</string>
     <string name="notification_auth_signer_title">L\'aplicación d\'automatización camudó</string>

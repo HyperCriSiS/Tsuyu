@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">ეს აპები კვლავ მიიღებს წვდომას:</string>
     <string name="backup_restore_skipped">გამოტოვებულია, რადგან აპი არ არის დაინსტალირებული ან სხვაგვარადაა ხელმოწერილი:</string>
     <string name="settings_block_requests">ახალი მოთხოვნების დაბლოკვა</string>
-    <string name="settings_block_requests_summary">წვდომის არმქონე აპები უარყოფილია შეკითხვის გარეშე. აპები, რომლებსაც უკვე აქვთ წვდომა, ინარჩუნებენ მას.</string>
+    <string name="settings_block_requests_summary">წვდომის არმქონე აპები უარყოფილია შეკითხვის გარეშე. შეტყობინება არ გამოჩნდება, მოთხოვნა მხოლოდ ჟურნალის ჩანართში ჩანს. აპები, რომლებსაც უკვე აქვთ წვდომა, ინარჩუნებენ მას.</string>
     <string name="log_request_blocked">%1$s: მოთხოვნა დაბლოკილია</string>
     <string name="log_user_service_failed">%1$s: მისი სერვისი არ გაეშვა</string>
     <string name="notification_auth_signer_title">ავტომატიზაციის აპი შეიცვალა</string>

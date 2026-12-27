@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Aquestes aplicacions tornen a tenir accés:</string>
     <string name="backup_restore_skipped">S\'ha omès perquè l\'aplicació no està instal·lada o està signada de manera diferent:</string>
     <string name="settings_block_requests">Bloqueja les sol·licituds noves</string>
-    <string name="settings_block_requests_summary">Les aplicacions sense accés es deneguen sense preguntar. Les que ja tenen accés el conserven.</string>
+    <string name="settings_block_requests_summary">Les aplicacions sense accés es deneguen sense preguntar. No es mostra cap avís, la sol·licitud només apareix a la pestanya Registre. Les que ja tenen accés el conserven.</string>
     <string name="log_request_blocked">%1$s: sol·licitud bloquejada</string>
     <string name="log_user_service_failed">%1$s: el seu servei no s\'ha iniciat</string>
     <string name="notification_auth_signer_title">L\'aplicació d\'automatització ha canviat</string>

@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Тези приложения получават отново достъп:</string>
     <string name="backup_restore_skipped">Пропуснати, защото приложението не е инсталирано или е подписано по друг начин:</string>
     <string name="settings_block_requests">Блокиране на нови заявки</string>
-    <string name="settings_block_requests_summary">Приложенията без достъп получават отказ, без да бъдете питани. Приложенията, които вече имат достъп, го запазват.</string>
+    <string name="settings_block_requests_summary">Приложенията без достъп получават отказ, без да бъдете питани. Не се показва съобщение, заявката се вижда само в раздела „Журнал“. Приложенията, които вече имат достъп, го запазват.</string>
     <string name="log_request_blocked">%1$s: заявката е блокирана</string>
     <string name="log_user_service_failed">%1$s: услугата му не се стартира</string>
     <string name="notification_auth_signer_title">Приложението за автоматизация е променено</string>

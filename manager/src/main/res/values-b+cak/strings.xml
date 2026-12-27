@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Re taq app re\' nik\'oje\' chik kib\'ey richin ye\'ok:</string>
     <string name="backup_restore_skipped">Xq\'ax, ruma ri app man yakon ta o jun wi rufirma:</string>
     <string name="settings_block_requests">Keq\'at ri k\'ak\'a\' taq tz\'onoj</string>
-    <string name="settings_block_requests_summary">Ri app majun kib\'ey chi nok man niya\' ta b\'ey chi ke, man nik\'utüx ta. Ri app k\'o chik kib\'ey chi nok nikik\'waj na.</string>
+    <string name="settings_block_requests_summary">Ri app majun kib\'ey chi nok man niya\' ta b\'ey chi ke, man nik\'utüx ta. Xa xe pa ri Tz\'ib\'anïk nitz\'et. Ri app k\'o chik kib\'ey chi nok nikik\'waj na.</string>
     <string name="log_request_blocked">%1$s: xq\'at ri tz\'onoj</string>
     <string name="log_user_service_failed">%1$s: ri rusamaj man xtikïr ta</string>
     <string name="notification_auth_signer_title">Xjalatäj ri app richin automatización</string>

@@ -31,6 +31,8 @@ abstract class AppBarActivity : AppActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         super.setContentView(getLayoutId())
+        // One tap gives an app access here, and another app could lure the user into it with a window of its own on top.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) window.setHideOverlayWindows(true)
 
         setSupportActionBar(toolbar)
     }

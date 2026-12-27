@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Ezek az alkalmazások újra hozzáférést kapnak:</string>
     <string name="backup_restore_skipped">Kihagyva, mert az alkalmazás nincs telepítve, vagy más az aláírása:</string>
     <string name="settings_block_requests">Új kérések tiltása</string>
-    <string name="settings_block_requests_summary">A hozzáférés nélküli alkalmazások kérdés nélkül elutasításra kerülnek. A már hozzáféréssel rendelkező alkalmazások megtartják azt.</string>
+    <string name="settings_block_requests_summary">A hozzáférés nélküli alkalmazások kérdés nélkül elutasításra kerülnek. Nem jelenik meg üzenet, a kérés csak a Napló lapon látható. A már hozzáféréssel rendelkező alkalmazások megtartják azt.</string>
     <string name="log_request_blocked">%1$s: kérés letiltva</string>
     <string name="log_user_service_failed">%1$s: a szolgáltatása nem indult el</string>
     <string name="notification_auth_signer_title">Az automatizáló alkalmazás megváltozott</string>

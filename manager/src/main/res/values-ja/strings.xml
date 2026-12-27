@@ -575,7 +575,7 @@
     <string name="backup_restore_apps">次のアプリに再びアクセスが許可されます:</string>
     <string name="backup_restore_skipped">アプリがインストールされていないか、署名が異なるためスキップ:</string>
     <string name="settings_block_requests">新しいリクエストをブロック</string>
-    <string name="settings_block_requests_summary">アクセス権のないアプリのリクエストは、確認なしで拒否されます。すでにアクセス権のあるアプリには影響しません。</string>
+    <string name="settings_block_requests_summary">アクセス権のないアプリのリクエストは、確認なしで拒否されます。通知は表示されず、リクエストはログ タブにのみ記録されます。すでにアクセス権のあるアプリには影響しません。</string>
     <string name="log_request_blocked">%1$s: リクエストをブロック</string>
     <string name="log_user_service_failed">%1$s: サービスを開始できませんでした</string>
     <string name="notification_auth_signer_title">自動化アプリが変更されました</string>

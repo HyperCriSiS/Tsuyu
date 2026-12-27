@@ -575,7 +575,7 @@
     <string name="backup_restore_apps">Aplikasi ini mendapat akses lagi:</string>
     <string name="backup_restore_skipped">Dilewati, karena aplikasi tidak terpasang atau ditandatangani secara berbeda:</string>
     <string name="settings_block_requests">Blokir permintaan baru</string>
-    <string name="settings_block_requests_summary">Aplikasi tanpa akses ditolak tanpa bertanya. Aplikasi yang sudah punya akses tetap memilikinya.</string>
+    <string name="settings_block_requests_summary">Aplikasi tanpa akses ditolak tanpa bertanya. Tidak ada pesan yang muncul, permintaannya hanya terlihat di tab Log. Aplikasi yang sudah punya akses tetap memilikinya.</string>
     <string name="log_request_blocked">%1$s: permintaan diblokir</string>
     <string name="log_user_service_failed">%1$s: layanannya tidak dapat dimulai</string>
     <string name="notification_auth_signer_title">Aplikasi otomatisasi berubah</string>

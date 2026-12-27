@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Këto aplikacione marrin sërish qasje:</string>
     <string name="backup_restore_skipped">U anashkalua, sepse aplikacioni nuk është i instaluar ose është nënshkruar ndryshe:</string>
     <string name="settings_block_requests">Blloko kërkesat e reja</string>
-    <string name="settings_block_requests_summary">Aplikacionet pa qasje refuzohen pa u pyetur. Aplikacionet që kanë tashmë qasje e ruajnë atë.</string>
+    <string name="settings_block_requests_summary">Aplikacionet pa qasje refuzohen pa u pyetur. Nuk shfaqet asnjë mesazh, kërkesa duket vetëm në skedën Regjistri. Aplikacionet që kanë tashmë qasje e ruajnë atë.</string>
     <string name="log_request_blocked">%1$s: kërkesa u bllokua</string>
     <string name="log_user_service_failed">%1$s: shërbimi i tij nuk u nis</string>
     <string name="notification_auth_signer_title">Aplikacioni i automatizimit ka ndryshuar</string>

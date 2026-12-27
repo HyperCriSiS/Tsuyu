@@ -577,7 +577,7 @@
     <string name="backup_restore_apps">Queste app ottengono di nuovo l\'accesso:</string>
     <string name="backup_restore_skipped">Ignorata, perché l\'app non è installata o è firmata in modo diverso:</string>
     <string name="settings_block_requests">Blocca le nuove richieste</string>
-    <string name="settings_block_requests_summary">Le app senza accesso vengono rifiutate senza chiedere. Le app che hanno già l\'accesso lo mantengono.</string>
+    <string name="settings_block_requests_summary">Le app senza accesso vengono rifiutate senza chiedere. Non compare alcun messaggio, la richiesta è visibile solo nella scheda Log. Le app che hanno già l\'accesso lo mantengono.</string>
     <string name="log_request_blocked">%1$s: richiesta bloccata</string>
     <string name="log_user_service_failed">%1$s: il suo servizio non si è avviato</string>
     <string name="notification_auth_signer_title">L\'app di automazione è cambiata</string>

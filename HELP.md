@@ -118,6 +118,8 @@ When an app asks for access, the dialog shows where it was installed from, when,
 - It comes from an unknown source (a file or adb) although you installed it from a store.
 - The signature differs from the one the developer publishes.
 
+An app in a private space and a clone of an app cannot ask. Turn them on in the app list. Their request is listed in the **Log** tab.
+
 ### Block new requests
 
 With **Block new requests** on, apps without access are denied without being asked. Apps that already have access keep it. Each denial is listed in the **Log** tab.
