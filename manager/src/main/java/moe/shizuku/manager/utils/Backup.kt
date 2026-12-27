@@ -53,6 +53,7 @@ object Backup {
     private const val KEY_FOLDER = "folder"
     private const val KEY_LAST_FILE = "last_file"
     private const val KEY_OFFERED = "backup_restore_offered"
+    private const val KEY_RESTORED = "backup_restored_file"
     private const val MAX_SIZE = 1 shl 22
     private const val MAX_GRANTS = 1000
     private const val MAX_SIGNERS = 32
@@ -159,9 +160,10 @@ object Backup {
             ?.let { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM, locale).format(it) } ?: name
 
     /** Which of the files in the folder go so that the [keep] newest backups stay. Files of others are never named. */
-    internal fun toDelete(names: Collection<String>, keep: Int, written: String? = null): List<String> =
-        // The backup just [written] stays even if the clock went back and older names look newer.
-        names.filter(NAME::matches).sortedByDescending(::stamp).drop(keep.coerceAtLeast(1)) - setOfNotNull(written)
+    internal fun toDelete(names: Collection<String>, keep: Int, written: String? = null, restored: String? = null): List<String> =
+        // The backup just [written] stays even if the clock went back and older names look newer. So does the one that was
+        // [restored] last: an app that was missing gets its access only from there.
+        names.filter(NAME::matches).sortedByDescending(::stamp).drop(keep.coerceAtLeast(1)) - setOfNotNull(written, restored)
 
     /** An app gets a grant back only if every certificate it is signed with now was in the backup. */
     internal fun signersMatch(backup: Collection<String>, current: Collection<String>) =
@@ -334,10 +336,18 @@ object Backup {
         val name = fileName(System.currentTimeMillis())
         val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
         val file = DocumentsContract.createDocument(resolver, parent, "application/json", name) ?: throw IOException("not created")
-        (resolver.openOutputStream(file) ?: throw IOException("not opened")).use { it.write(text.toByteArray()) }
+        try {
+            (resolver.openOutputStream(file) ?: throw IOException("not opened")).use { it.write(text.toByteArray()) }
+        } catch (e: Exception) {
+            // It would count as the newest backup, and good ones would be deleted for it.
+            runCatching { DocumentsContract.deleteDocument(resolver, file) }
+            throw e
+        }
         pointer.edit().putString(KEY_LAST_FILE, name).apply()
         val files = files(context)
-        val delete = toDelete(files.map { it.first }, prefs.getInt(KEY_KEEP, 5), name)
+        // Android may run the work twice in a row, so the file of the last restore stays for good, not just the first time.
+        val restored = ShizukuSettings.getLocalPreferences().getString(KEY_RESTORED, null)
+        val delete = toDelete(files.map { it.first }, prefs.getInt(KEY_KEEP, 5), name, restored)
         files.filter { it.first in delete }.forEach { runCatching { DocumentsContract.deleteDocument(resolver, it.second) } }
         return name
     }
@@ -374,13 +384,9 @@ object Backup {
         return Plan(data, restore, skipped)
     }
 
-    /**
-     * Applies what the user confirmed in [shown]. The apps are checked again, so one that changed since the
-     * dialog opened gets nothing. Returns the grants that were restored.
-     */
-    fun apply(context: Context, shown: Plan): List<Grant> {
+    private fun store(settings: Map<String, Any>) {
         val editor = prefs.edit()
-        shown.data.settings.forEach { (key, value) ->
+        settings.forEach { (key, value) ->
             when (value) {
                 is Boolean -> editor.putBoolean(key, value)
                 is Int -> editor.putInt(key, value)
@@ -389,10 +395,21 @@ object Backup {
             }
         }
         editor.apply()
+    }
+
+    /**
+     * Applies what the user confirmed in [shown], which comes from the file [name]. The apps are checked again, so one
+     * that changed since the dialog opened gets nothing. Returns the grants that were restored.
+     */
+    fun apply(context: Context, shown: Plan, name: String): List<Grant> {
+        ShizukuSettings.getLocalPreferences().edit().putString(KEY_RESTORED, name).apply()
+        // The interval has the first automatic backup made at once, so it comes last: that one has to hold the grants too.
+        val interval = shown.data.settings.filterKeys { it == KEY_INTERVAL || it == KEY_INTERVAL_CUSTOM }
+        store(shown.data.settings - interval.keys)
         // A backup from before the templates leaves the ones of this device alone.
         shown.data.templates?.let(ScopeTemplates::save)
         val confirmed = shown.restore.map { it.first }.toSet()
-        return plan(context, shown.data).restore.filter { it.first in confirmed }.mapNotNull { (grant, uid) ->
+        val restored = plan(context, shown.data).restore.filter { it.first in confirmed }.mapNotNull { (grant, uid) ->
             runCatching {
                 // The limits first: the app never has more than the backup gives it.
                 if (UsageInsight.scopes(uid) != (grant.scopes to grant.services)) UsageInsight.setScopes(uid, grant.scopes, grant.services)
@@ -400,5 +417,7 @@ object Backup {
                 grant
             }.getOrNull()
         }
+        store(interval)
+        return restored
     }
 }

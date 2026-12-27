@@ -9,7 +9,8 @@ format is meant to be read and written by other backup tools as well.
   hidden copy of the app. Older versions wrote `moe.shizuku.privileged.api.backup-YYYYMMDD-HHMMSS.json`.
 - Encoding: UTF-8, at most 4 MiB.
 - Tsuyu only lists, restores and deletes files with exactly these two name patterns. With "Keep backups"
-  set to N it deletes its own oldest files beyond the newest N and never touches other files.
+  set to N it deletes its own oldest files beyond the newest N and never touches other files. The file of
+  the last restore stays until the second backup after it.
 
 ## Content
 
@@ -61,6 +62,7 @@ A grant:
   state of the running service).
 - Settings that Android keeps itself, such as the battery optimization exemption or the adb
   authorization timeout.
+- Apps that are paused, because they have no access meanwhile. "Resume" before the backup brings them in.
 
 The file holds the names of the trusted Wi-Fi networks and of the apps with access, so keep the
 folder private.
