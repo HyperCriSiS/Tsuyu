@@ -54,9 +54,14 @@ object SettingsHelper {
         isHidden(WIRELESS_DEBUGGING) || Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1
 
     /** Whether wireless debugging is on. Null when Android hides it and no server runs to read it. */
-    fun isWirelessOn(context: Context): Boolean? =
-        if (!isHidden(WIRELESS_DEBUGGING)) Settings.Global.getInt(context.contentResolver, WIRELESS_DEBUGGING, 0) == 1
-        else ServerShell.run("settings", "get", "global", WIRELESS_DEBUGGING)?.let { it.trim() == "1" }
+    fun isWirelessOn(context: Context): Boolean? = isOn(context, WIRELESS_DEBUGGING)
+
+    /** The same for USB debugging, which [isAdbEnabled] takes for on where Android hides it. */
+    fun isUsbOn(context: Context): Boolean? = isOn(context, Settings.Global.ADB_ENABLED)
+
+    private fun isOn(context: Context, name: String): Boolean? =
+        if (!isHidden(name)) Settings.Global.getInt(context.contentResolver, name, 0) == 1
+        else ServerShell.run("settings", "get", "global", name)?.let { it.trim() == "1" }
 
     /**
      * Switching it off never takes a running server along: adbd, and a server started over adb with it, ends

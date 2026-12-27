@@ -54,6 +54,16 @@ class DiagnosticsTest {
         assertEquals(Status.WARNING, status(tcp.copy(transport = null))[Id.WIRELESS_DEBUGGING])
     }
 
+    /** Before Android 11 an open TCP port starts Tsuyu too, but there is no wireless debugging to turn on. */
+    @Test
+    fun wirelessDebuggingIsLeftOutWhereItDoesNotExist() {
+        for (transport in listOf(Transport.TCP, null)) {
+            val old = status(healthy.copy(env = env.copy(wirelessDebugging = false), tlsSupported = false, transport = transport))
+            assertNull(old[Id.WIRELESS_DEBUGGING])
+            assertEquals(Status.OK, old[Id.USB_DEBUGGING])
+        }
+    }
+
     @Test
     fun usbOffIsOnlyAWarningWithWirelessDebugging() {
         val off = env.copy(usbDebugging = false)
@@ -65,7 +75,8 @@ class DiagnosticsTest {
     fun wifiMattersOnlyWhenRequired() {
         assertEquals(Status.PROBLEM, status(healthy.copy(onWifi = false))[Id.WIFI])
         val tcp = env.copy(tcpMode = true, tcpProperty = 5555)
-        assertEquals(Status.OK, status(healthy.copy(env = tcp, onWifi = false))[Id.WIFI])
+        assertNull(status(healthy.copy(env = tcp, onWifi = false))[Id.WIFI])
+        assertEquals(Status.OK, status(healthy.copy(env = tcp))[Id.WIFI])
     }
 
     @Test
@@ -85,6 +96,21 @@ class DiagnosticsTest {
         val hidden = healthy.copy(env = env.copy(wirelessDebugging = false), transport = null, wirelessKnown = false)
         assertNull(status(hidden)[Id.WIRELESS_DEBUGGING])
         assertEquals(Status.OK, status(hidden.copy(transport = Transport.TCP))[Id.WIRELESS_DEBUGGING])
+    }
+
+    /** Android 17 shows both as off to apps, whatever they are. */
+    @Test
+    fun hiddenUsbDebuggingIsNotReportedAtAll() {
+        val hidden = healthy.copy(
+            developerOptions = false, env = env.copy(usbDebugging = false, wirelessDebugging = false), usbKnown = false, wirelessKnown = false,
+        )
+        val stopped = status(hidden.copy(transport = null))
+        assertNull(stopped[Id.DEVELOPER_OPTIONS])
+        assertNull(stopped[Id.USB_DEBUGGING])
+        val running = status(hidden)
+        assertEquals("the service runs, so they are on", Status.OK, running[Id.DEVELOPER_OPTIONS])
+        assertNull(running[Id.USB_DEBUGGING])
+        assertEquals("the service has read it", Status.WARNING, status(hidden.copy(usbKnown = true))[Id.USB_DEBUGGING])
     }
 
     @Test
