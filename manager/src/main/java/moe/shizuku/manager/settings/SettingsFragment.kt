@@ -70,6 +70,8 @@ import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UsageInsight
+import moe.shizuku.manager.utils.UserHandleCompat
+import moe.shizuku.manager.utils.tryToOpen
 import rikka.core.util.ResourceUtils
 import rikka.html.text.HtmlCompat
 import rikka.material.app.LocaleDelegate
@@ -115,7 +117,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private fun withBackupFolder(then: (Boolean) -> Unit) {
         if (Backup.hasAccess(requireContext())) return then(true)
         afterBackupFolder = then
-        backupFolder.launch(Backup.folderDocument())
+        if (requireContext().tryToOpen { backupFolder.launch(Backup.folderDocument()) }) return
+        afterBackupFolder = null
+        // Not at once: the setting that asked is still about to store its new value.
+        requireView().post { if (isAdded) then(false) }
     }
 
     private fun updateBackup() {
@@ -517,7 +522,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         updateBackup()
         findPreference<Preference>("backup_folder")!!.setOnPreferenceClickListener {
-            backupFolder.launch(Backup.folderDocument())
+            context.tryToOpen { backupFolder.launch(Backup.folderDocument()) }
             true
         }
         findPreference<Preference>("backup_now")!!.setOnPreferenceClickListener {
@@ -577,6 +582,13 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         legacyPairingPreference.apply {
             isVisible = !EnvironmentUtils.isTelevision()
+        }
+
+        // In a work profile and for other users nothing starts by itself: Tsuyu there uses the service of the main user.
+        if (UserHandleCompat.myUserId() > 0) {
+            for (key in listOf(KEY_START_ON_BOOT, KEY_REMIND_AFTER_BOOT, "category_reliability", KEY_START_ON_APP)) {
+                findPreference<Preference>(key)!!.isVisible = false
+            }
         }
 
         updateDependents()

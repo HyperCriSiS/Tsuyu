@@ -32,6 +32,10 @@ object SnackbarHelper {
             })
         }
         ThemeHelper.applySnackbarTheme(context, snackbar!!)
+        // Above the tabs, if the screen has them, or a tap on a tab hits the button of the hint.
+        snackbar!!.anchorView = view.rootView.findViewById(R.id.bottom_nav)
+        // They may not have their place yet, as while the screen opens, or get another one when the device is turned.
+        snackbar!!.isAnchorViewLayoutListenerEnabled = true
         snackbar!!.show()
     }
 

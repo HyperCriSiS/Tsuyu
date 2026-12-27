@@ -25,6 +25,7 @@ import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppBarActivity
 import moe.shizuku.manager.databinding.StealthTutorialActivityBinding
 import moe.shizuku.manager.utils.ApkUtils.*
+import moe.shizuku.manager.utils.tryToOpen
 import rikka.core.util.ClipboardUtils
 
 class StealthTutorialActivity : AppBarActivity() {
@@ -157,7 +158,7 @@ class StealthTutorialActivity : AppBarActivity() {
             .setMessage(R.string.stealth_choose_folder_message)
             .setNegativeButton(android.R.string.cancel) { _, _ -> }
             .setPositiveButton(R.string.choose_folder) { _, _ ->
-                pickFolderLauncher.launch(null)
+                tryToOpen { pickFolderLauncher.launch(null) }
             }.show()
     }
 

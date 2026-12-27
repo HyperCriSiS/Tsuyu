@@ -30,7 +30,7 @@ object UsageInsight {
 
     fun isAccessLogEnabled(): Boolean = ShizukuSettings.getPreferences().getBoolean(KEY_ACCESS_LOG, false)
 
-    private fun isIndicatorEnabled(): Boolean = ShizukuSettings.getPreferences().getBoolean(KEY_INDICATOR, false)
+    fun isIndicatorEnabled(): Boolean = ShizukuSettings.getPreferences().getBoolean(KEY_INDICATOR, false)
 
     private fun <T> transact(code: Int, write: (Parcel) -> Unit, read: (Parcel) -> T): T {
         val data = Parcel.obtain()

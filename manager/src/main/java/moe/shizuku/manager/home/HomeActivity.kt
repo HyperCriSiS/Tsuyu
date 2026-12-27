@@ -54,6 +54,11 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.UpdateHelper
+import moe.shizuku.manager.utils.UsageInsight
+import moe.shizuku.manager.utils.UserHandleCompat
+import moe.shizuku.manager.utils.tryToOpen
+import moe.shizuku.manager.worker.AdbStartWorker
+import moe.shizuku.manager.worker.UpdateCheckWorker
 import rikka.core.content.asActivity
 import rikka.core.ktx.unsafeLazy
 import rikka.lifecycle.Status
@@ -77,6 +82,8 @@ abstract class HomeActivity : AppBarActivity() {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
         }
         updateTabs()
+        // The question paused this screen, also if Android answered it without showing it, and that took the hint away.
+        homeModel.checkBatteryOptimization()
     }
 
     /**
@@ -107,7 +114,7 @@ abstract class HomeActivity : AppBarActivity() {
         AppAlertDialogBuilder(this)
             .setMessage(getString(R.string.stealth_key_needed, signingKeyFilename()))
             .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(android.R.string.ok) { _, _ -> signingKeyImport.launch(arrayOf("*/*")) }
+            .setPositiveButton(android.R.string.ok) { _, _ -> tryToOpen { signingKeyImport.launch(arrayOf("*/*")) } }
             .show()
     }
 
@@ -122,14 +129,15 @@ abstract class HomeActivity : AppBarActivity() {
         if (!ShizukuStateMachine.isRunning() || isFinishing || !Backup.takeRestoreOffer(this)) return
         AppAlertDialogBuilder(this)
             .setMessage(R.string.backup_restore_offer)
-            .setPositiveButton(android.R.string.ok) { _, _ -> restoreFolder.launch(Backup.folderDocument()) }
+            .setPositiveButton(android.R.string.ok) { _, _ -> tryToOpen { restoreFolder.launch(Backup.folderDocument()) } }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
 
     // Once, after the first start this screen sees, unless the device can't start Tsuyu on boot. A root start
-    // stands in for the root check of the settings, which may block.
+    // stands in for the root check of the settings, which may block. Only the main user starts Tsuyu.
     private fun offerStartOnBoot() {
+        if (UserHandleCompat.myUserId() > 0) return
         val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() ||
             ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT
         if (!ShizukuStateMachine.isRunning() || isFinishing || !supported || !ShizukuSettings.takeStartOnBootOffer(this)) return
@@ -240,16 +248,19 @@ abstract class HomeActivity : AppBarActivity() {
                 msg = getString(R.string.snackbar_battery_optimization_home),
                 duration = Snackbar.LENGTH_INDEFINITE,
                 actionText = getString(R.string.snackbar_action_fix),
-                action = { SettingsHelper.requestIgnoreBatteryOptimizations(this, null) }
+                action = { tryToOpen { SettingsHelper.requestIgnoreBatteryOptimizations(this, null) } }
             )
         }
         homeModel.checkBatteryOptimization()
 
         if (savedInstanceState == null) {
             val boot = ShizukuSettings.getStartOnBoot(this)
+            // Without notifications these have nothing to say, or cannot say that something failed.
+            val notifies = boot || ShizukuSettings.getWatchdog() || ShizukuSettings.getRemindAfterBoot() ||
+                UpdateCheckWorker.isEnabled() || UsageInsight.isIndicatorEnabled()
             // Who said no to notifications is only asked again when turning on something that needs them.
-            askForPermissions(localNetwork = boot, notifications = (boot || ShizukuSettings.getWatchdog()) &&
-                !shouldShowRequestPermissionRationale(NOTIFICATIONS), tapped = false)
+            askForPermissions(localNetwork = boot, notifications = notifies && !shouldShowRequestPermissionRationale(NOTIFICATIONS),
+                tapped = false)
         }
 
         appsModel.grantedCount.observe(this) {
@@ -257,6 +268,9 @@ abstract class HomeActivity : AppBarActivity() {
                 updateTabs()
             }
         }
+
+        // The status says when a start waits for Wi-Fi, and has to forget it when that is canceled.
+        AdbStartWorker.changes(this).observe(this) { updateTabs() }
 
         appsModel.packages.observe(this) {
             if (it.status == Status.SUCCESS) updateTabs()
