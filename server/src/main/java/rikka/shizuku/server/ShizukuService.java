@@ -102,10 +102,23 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     public static void main(String[] args) {
         DdmHandleAppName.setAppName("shizuku_server", 0);
         RishConfig.setLibraryPath(System.getProperty("shizuku.library.path"));
+        allowMoreCalls();
 
         Looper.prepareMainLooper();
         new ShizukuService();
         Looper.loop();
+    }
+
+    /**
+     * An app that waits for a command holds a thread until the command ends, and with the 16 that Android allows a few
+     * apps can take them all. Then nobody gets an answer anymore. Android adds a thread only while all others are busy.
+     */
+    private static void allowMoreCalls() {
+        try {
+            Class.forName("com.android.internal.os.BinderInternal").getMethod("setMaxThreads", int.class).invoke(null, 64);
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "setMaxThreads");
+        }
     }
 
     private static void waitSystemService(String name) {
@@ -183,8 +196,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         // For the timed grants the last server left.
         mainHandler.post(timedGrantsCheck);
         mainHandler.post(() -> {
-            sendBinderToClient();
             sendBinderToManager();
+            sendBinderToClient();
         });
     }
 
@@ -1162,40 +1175,37 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     PackageManager.GET_PERMISSIONS, userId
                 )
                 .stream()
-                .filter(pi -> pi != null && pi.requestedPermissions != null)
+                .filter(pi -> pi != null && pi.applicationInfo != null && pi.requestedPermissions != null)
                 .filter(pi -> ArraysKt.contains(pi.requestedPermissions, PERMISSION))
                 .filter(pi -> RunningPackages.contains(running, pi.packageName, userId));
 
             LOGGER.i("sending binders");
-            packages
-                .parallel()
-                .forEach(pi -> {
-                    sendBinderToUserApp(binder, pi.packageName, userId);
-                });
-            LOGGER.i("sent binders");
+            packages.forEach(pi -> AppCalls.run(pi.applicationInfo.uid,
+                    () -> sendBinderToUserApp(binder, pi.packageName, userId)));
         } catch (Throwable tr) {
             LOGGER.e("exception when call getInstalledPackages", tr);
         }
     }
 
     void sendBinderToManager() {
-        sendBinderToManager(this);
-    }
-
-    private static void sendBinderToManager(Binder binder) {
         for (int userId : UsersCompat.getUserIds()) {
-            sendBinderToManager(binder, userId, 1);
+            sendBinderToManager(userId, 1);
         }
     }
 
     /** @param attempt 1 for the first */
-    static void sendBinderToManager(Binder binder, int userId, int attempt) {
-        boolean success = sendBinderToUserApp(binder, MANAGER_APPLICATION_ID, userId);
+    void sendBinderToManager(int userId, int attempt) {
+        // The manager can hang like any other app.
+        AppCalls.run(userId * UserHandleCompat.PER_USER_RANGE + managerAppId, () -> sendBinderToManagerNow(userId, attempt));
+    }
+
+    private void sendBinderToManagerNow(int userId, int attempt) {
+        boolean success = sendBinderToUserApp(this, MANAGER_APPLICATION_ID, userId);
         if (BinderSendRetry.shouldRetry(attempt, success)) {
             // The provider is not ready while the app is being updated. Never force-stop the app
             // here: that would also kill its receiver that restarts the server after an update.
             HandlerUtil.getMainHandler().postDelayed(
-                    () -> sendBinderToManager(binder, userId, attempt + 1), BinderSendRetry.DELAY_MS);
+                    () -> sendBinderToManager(userId, attempt + 1), BinderSendRetry.DELAY_MS);
         } else if (!success) {
             LOGGER.e("failed to send binder to %s in user %d after %d attempts", MANAGER_APPLICATION_ID, userId, attempt);
         } else if (attempt > 1) {
