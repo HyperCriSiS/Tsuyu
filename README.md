@@ -2,7 +2,7 @@
 
 # Tsuyu
 
-**A Shizuku build with fixes for Android 17 and start on boot, finer control over app access and a new look.**
+**Shizuku that starts by itself, keeps running and lets you decide what each app may do.**
 
 [![CI](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/ci.yml/badge.svg)](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/HyperCriSiS/Tsuyu?label=Release)](https://github.com/HyperCriSiS/Tsuyu/releases/latest)
@@ -10,9 +10,7 @@
 [![License](https://img.shields.io/github/license/HyperCriSiS/Tsuyu)](LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-56-blue)](manager/src/main/res)
 
-Tsuyu is a build of [Shizuku](https://github.com/RikkaApps/Shizuku), based on the fork by [thedjchi](https://github.com/thedjchi/Shizuku). Shizuku lets other apps use system APIs with ADB or root privileges.
-
-I ran into a few problems on my phone: Shizuku did not start on its own after a reboot, and Android 17 broke the start over wireless debugging. Maintenance of the fork is paused for now, so instead of waiting I fixed these issues in my own build. I share it here in case it helps someone else. Over time a few more things I missed found their way in. The app itself is the work of the projects in the credits below; this repository adds fixes and features on top.
+Tsuyu lets other apps use system functions with ADB or root privileges, without a computer at hand. It continues [Shizuku](https://github.com/RikkaApps/Shizuku), based on the fork by [thedjchi](https://github.com/thedjchi/Shizuku), and works with every app that supports Shizuku.
 
 > [!IMPORTANT]
 > Tsuyu keeps the package name of Shizuku, so apps that support Shizuku work with it unchanged. It is signed with a different key, so uninstall Shizuku first. Pairing, settings and app permissions need to be set up again afterwards.
@@ -27,12 +25,13 @@ I ran into a few problems on my phone: Shizuku did not start on its own after a 
 
 <p align="center">
   <img src="docs/screens/permission-dialog.png" alt="Permission dialog" width="240">
-  <img src="docs/screens/log.png" alt="Log" width="240">
-  <img src="docs/screens/tools.png" alt="Tools" width="240">
+  <img src="docs/screens/templates.png" alt="Templates" width="240">
+  <img src="docs/screens/limits.png" alt="What one app may do" width="240">
 </p>
 <p align="center">
+  <img src="docs/screens/log.png" alt="Log" width="240">
   <img src="docs/screens/settings-1.png" alt="Settings, start and reliability" width="240">
-  <img src="docs/screens/settings-2.png" alt="Settings, connection" width="240">
+  <img src="docs/screens/settings-2.png" alt="Settings, access and privacy" width="240">
 </p>
 
 </details>
@@ -42,30 +41,29 @@ I ran into a few problems on my phone: Shizuku did not start on its own after a 
 Everything from thedjchi's fork, such as start on boot, TCP mode, the watchdog, start and stop intents, stealth mode and Android TV support. On top of that:
 
 **Access control**
-- Permission dialog with "Allow all the time", "Allow for 1 hour", "Only this time", "Deny" and "Deny and don't ask again", plus 5 minutes and a custom duration. Timed grants survive a restart of the service.
-- The dialog shows where the app was installed from, when, and its signing certificate.
-- Limit per app what an allowed app may use: system services (all or a chosen list), freezing and stopping apps, app ops, permissions, settings and change events.
-- Optional screen-lock confirmation before an app gets access or a protection is turned off, and a switch that blocks new requests.
-- Pause and resume all apps at once.
-- Only grants made in Tsuyu count, and grants are bound to the app's signing certificate.
-- Optional: revoke access of apps that did not use Tsuyu for 30 or 90 days, a per-app access log and a notification while an app uses Tsuyu.
+- Templates set what an app may do. Three are built in, you can make your own, and one can apply to every new app.
+- Limits per app: system services (all or a chosen list, explained in plain words), shell commands, freezing and stopping apps, app ops, permissions, settings and change events.
+- Permission dialog with "Allow all the time", "Allow for 1 hour", "Only this time", "Deny" and "Deny and don't ask again", plus 5 minutes and a custom duration. It shows where the app came from and its signing certificate.
+- Turn several apps on or off at once, or pause and resume all of them.
+- Optional lock: Tsuyu opens only with biometrics or the screen lock (Android 11 or later).
+- Apps in a work profile, a clone or a private space are kept apart.
+- When access ends, everything the app left running ends too.
+- Optional: revoke access of apps that did not use Tsuyu for 30 or 90 days, a log of what apps do and a notification while an app uses Tsuyu.
 
 **Starting and running**
 - Starts over wireless debugging on Android 17, including QPR3 and Samsung devices, and is tested on Android 18 Beta 2.
 - Start on boot works on any Wi-Fi, including hotspots and networks without internet access.
-- Start on boot begins earlier, and a start that waits for Wi-Fi runs as soon as Wi-Fi connects.
-- Restarts with the new version after an app update, and the status card shows why it last started.
-- Every start gets a number in the log, with its trigger, path and outcome.
-- Quick Settings tile and launcher shortcuts for start and stop.
-- Start, stop and status intents for Tasker, MacroDroid and other automation apps.
-- Optional: wireless debugging stays on only on trusted Wi-Fi, without location access, stop when no app uses Tsuyu, start when a chosen app opens, and a check that restarts Tsuyu when it hangs.
-- Clear hints when the service stops unexpectedly.
+- Automatic starts also work on OnePlus, OPPO and realme devices that refuse a needed permission, as long as wireless debugging is on.
+- Finds the USB setting that stops the service when the screen locks, and can change it.
+- Replaces a service that hangs, and says in plain words why a start failed.
+- Quick Settings tile, launcher shortcuts, and intents for Tasker, MacroDroid and other automation apps.
+- Optional: wireless debugging stays on only on trusted Wi-Fi, stop when no app uses Tsuyu, start when a chosen app opens.
 
 **Everyday use**
-- Golden Times design in dark and light with three gold styles, and the settings grouped by topic.
-- Backup and restore of settings and grants.
-- A diagnostics screen that checks the setup step by step.
-- Apps list with search and sort, also visible while Tsuyu is stopped.
+- Installs its own updates without a question while it runs, and shows what is new.
+- Diagnostics that check the setup step by step, with a report for bug reports that leaves out the names of apps and networks.
+- Backup and restore of settings and access.
+- Golden Times design in dark and light with three gold styles.
 - Remote and keyboard navigation for Android TV.
 - 56 languages.
 
@@ -96,27 +94,32 @@ The app guides you through setup. For start on boot, crashes, automation and tro
 
 - No tracking, analytics or telemetry.
 - No Google Play Services.
-- Internet access is only used for wireless debugging and to check this repository's releases for updates.
+- Internet access is only used for wireless debugging and to check this repository's releases for updates and load them.
+- The report of the diagnostics is sent only by you, after you have read it.
 
 ## 🛠️ Development
 
-Clone with `git clone --recurse-submodules`, then run `./gradlew :manager:assembleDebug`. The API, with the Tsuyu extension, lives in the [Shizuku-API fork](https://github.com/HyperCriSiS/Shizuku-API/tree/tsuyu-14-api). How apps use the extension is described in the [developer docs](docs/developer-api.md).
+Clone with `git clone --recurse-submodules`, then run `./gradlew :manager:assembleDebug`. The API, with the Tsuyu extension, lives in the [Shizuku-API fork](https://github.com/HyperCriSiS/Shizuku-API). How apps use the extension is described in the [developer docs](docs/developer-api.md).
 
 ## 💬 Support
 
-Report problems in the [issue tracker](https://github.com/HyperCriSiS/Tsuyu/issues). This is a side project, so fixes mostly follow the problems I run into myself.
+Report problems in the [issue tracker](https://github.com/HyperCriSiS/Tsuyu/issues). The report from the diagnostics in the app helps to find the cause.
+
+Does the service not start or not survive the night on your device? [Tsuyu Check](https://github.com/HyperCriSiS/Tsuyu-Check) tests that on the device itself, with a restart and a night test, and puts the results into a report.
 
 ## 🙏 Credits
 
-All credit goes to the people who built this app:
+Tsuyu builds on the work of others:
 
-- [RikkaApps](https://github.com/RikkaApps/Shizuku) for creating Shizuku and its API.
-- [thedjchi](https://github.com/thedjchi/Shizuku) for the fork this build is based on, with start on boot, TCP mode, the watchdog, automation intents and much more.
+- [RikkaApps](https://github.com/RikkaApps/Shizuku) created Shizuku and its API, the foundation of it all.
+- [thedjchi](https://github.com/thedjchi/Shizuku) made the fork that Tsuyu started from, with start on boot, TCP mode, the watchdog, automation intents and much more.
+
+Everything since then is developed in this repository, with the adopted changes and reports below.
 
 <details>
-<summary>Pull requests adopted from upstream</summary>
+<summary>Changes adopted from others</summary>
 
-| Author | Pull request |
+| Author | Change |
 |---|---|
 | [@wlisboy](https://github.com/wlisboy) | [Keep stored grants after a server restart](https://github.com/RikkaApps/Shizuku/pull/2797) (idea) |
 | [@abysssnare](https://github.com/abysssnare) | [Keep a grant when the requesting process exits](https://github.com/RikkaApps/Shizuku/pull/2562) |
@@ -124,6 +127,8 @@ All credit goes to the people who built this app:
 | [@lingyicute](https://github.com/lingyicute) | [Save the launch mode only while the service runs](https://github.com/RikkaApps/Shizuku/pull/2758) |
 | [@dhanimartyansyahdev](https://github.com/dhanimartyansyahdev) | [Fix pairing getting stuck](https://github.com/RikkaApps/Shizuku/pull/2570) |
 | [@thedjchi](https://github.com/thedjchi) | [Crowdin translation updates](https://github.com/thedjchi/Shizuku/pull/229) |
+| [@way-lo](https://github.com/way-lo) | [Toggle wireless debugging when it is not found](https://github.com/way-lo/Shizuku) (from the fork) |
+| [@vslvrsh](https://github.com/vslvrsh) | [More robust pairing and adb connections](https://github.com/vslvrsh/Shizuku) (from the fork) |
 
 </details>
 
