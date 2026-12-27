@@ -195,4 +195,6 @@ Before reporting a bug:
 2. Check the **Log** tab. It lists starts, stops, crashes, boot attempts and access changes with their reasons.
 3. Search the [existing issues](https://github.com/HyperCriSiS/Tsuyu/issues).
 
+Whether the service starts again after a restart and survives the night on your device, the app [Tsuyu Check](https://github.com/HyperCriSiS/Tsuyu-Check) finds out. It puts the results into a report.
+
 If none of this helps, open an issue with the report from **Settings > Diagnostics > Show report**.

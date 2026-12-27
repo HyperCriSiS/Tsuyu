@@ -1,0 +1,47 @@
+name: Device Report
+description: Send the results of Tsuyu Check on your device
+labels: device report
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The app Tsuyu Check fills in this form. Read it before you submit it: everything here is public.
+        One report per device is enough. After an update of the system or of Tsuyu, a new one helps again.
+
+  - type: input
+    id: device
+    attributes:
+      label: Device
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: Android Version
+    validations:
+      required: true
+
+  - type: input
+    id: service
+    attributes:
+      label: Service
+      description: Tsuyu or Shizuku, its version, and whether it was started with adb or root
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: If it ends with "(shortened)", replace it with the full report from the clipboard.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Did your device show a dialog or behave unusually? Did you change its battery settings or an option in Developer options?
