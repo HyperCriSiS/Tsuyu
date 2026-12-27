@@ -88,6 +88,24 @@ public final class PackageShim {
     private PackageShim() {
     }
 
+    private static final HiddenMethod CHECK_STARTABLE = new HiddenMethod("package", PACKAGE_MANAGER,
+            "checkPackageStartable", "String,int");
+
+    /** Whether an install of the package is at work. False if the system does not tell. */
+    public static boolean isBeingInstalled(String packageName, int userId) {
+        try {
+            CHECK_STARTABLE.call(packageName, userId);
+            return false;
+        } catch (Exception e) {
+            return isFrozen(e);
+        }
+    }
+
+    /** "Package ... is currently frozen!". The same exception stands for other reasons, too. */
+    static boolean isFrozen(Exception e) {
+        return e instanceof SecurityException && String.valueOf(e.getMessage()).contains("is currently frozen");
+    }
+
     /** The names the system knows the shell and root by. */
     static String caller() {
         return Os.getuid() == 0 ? "root" : SHELL;

@@ -74,6 +74,7 @@ public class HiddenApiTableTest {
             "android.app.IActivityManager.getRunningAppProcesses",
             "android.content.pm.IPackageInstaller.createSession",
             "android.content.pm.IPackageInstaller.uninstall",
+            "android.content.pm.IPackageManager.checkPackageStartable",
             "android.content.pm.IPackageManager.deleteApplicationCacheFilesAsUser",
             "android.content.pm.IPackageManager.getActivityInfo",
             "android.content.pm.IPackageManager.getProviderInfo",

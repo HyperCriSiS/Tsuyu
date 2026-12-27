@@ -6,19 +6,21 @@ public final class BinderSendRetry {
     public static final int MAX_ATTEMPTS = 5;
     public static final long DELAY_MS = 1000;
 
-    /** After the manager APK changed, the first attempt waits until the install is over. */
-    public static final long APK_CHANGE_DELAY_MS = 3000;
+    /** The system stops an app twice for an update: when the install begins and shortly after it is done. */
+    public static final long UPDATE_MS = 1000;
 
     private BinderSendRetry() {
     }
 
     /**
      * @param now          the current time
-     * @param apkChangedAt when the manager APK changed, on the same clock, 0 for never
-     * @return how long the first attempt has to wait, 0 for not at all
+     * @param firstInstall when the app was installed, on the same clock
+     * @param lastUpdate   when it was updated, the same as firstInstall if never
+     * @return how long to wait until the update is over, 0 for not at all
      */
-    public static long firstDelay(long now, long apkChangedAt) {
-        return apkChangedAt == 0 ? 0 : Math.max(0, apkChangedAt + APK_CHANGE_DELAY_MS - now);
+    public static long updateDelay(long now, long firstInstall, long lastUpdate) {
+        // Nothing stops an app that was not there before. And the clock may have been set back since.
+        return lastUpdate == firstInstall || now < lastUpdate ? 0 : Math.max(0, lastUpdate + UPDATE_MS - now);
     }
 
     /**

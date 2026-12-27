@@ -136,8 +136,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private volatile int usageOptions;
     private volatile int revokeUnusedDays;
     private final long startTime = SystemClock.elapsedRealtime();
-    /** When the manager APK changed, 0 for never. */
-    private static volatile long managerApkChangedAt;
 
     public ShizukuService() {
         super();
@@ -169,7 +167,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         ApkChangedObservers.start(ai.sourceDir, new ApkChangedListener() {
             @Override
             public void onApkChanged() {
-                managerApkChangedAt = SystemClock.elapsedRealtime();
                 ApplicationInfo now = getManagerApplicationInfo();
                 // Another UID is a new installation: this server would refuse it and keep trusting the old UID.
                 if (now == null || now.uid != managerAppId) {
@@ -1187,22 +1184,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     private static void sendBinderToManager(Binder binder) {
         for (int userId : UsersCompat.getUserIds()) {
-            sendBinderToManager(binder, userId);
-        }
-    }
-
-    static void sendBinderToManager(Binder binder, int userId) {
-        // The call starts the manager. During an update that is too early: the system stops the app
-        // again when the install ends, and its restart of this server after the update is lost.
-        long delay = BinderSendRetry.firstDelay(SystemClock.elapsedRealtime(), managerApkChangedAt);
-        if (delay > 0) {
-            HandlerUtil.getMainHandler().postDelayed(() -> sendBinderToManager(binder, userId, 1), delay);
-        } else {
             sendBinderToManager(binder, userId, 1);
         }
     }
 
-    private static void sendBinderToManager(Binder binder, int userId, int attempt) {
+    /** @param attempt 1 for the first */
+    static void sendBinderToManager(Binder binder, int userId, int attempt) {
         boolean success = sendBinderToUserApp(binder, MANAGER_APPLICATION_ID, userId);
         if (BinderSendRetry.shouldRetry(attempt, success)) {
             // The provider is not ready while the app is being updated. Never force-stop the app

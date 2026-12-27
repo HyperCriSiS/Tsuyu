@@ -42,6 +42,7 @@ class ShizukuManagerProvider : ShizukuProvider() {
 
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         if (extras == null) return null
+        ShizukuApplication.awaitReady()
 
         if (method == ServerConstants.PROVIDER_METHOD_USAGE) {
             // Only the server, which runs as shell or root, reports what the apps do. Without an answer it tries again.
