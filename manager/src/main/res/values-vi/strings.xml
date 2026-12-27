@@ -575,7 +575,7 @@
     <string name="backup_restore_apps">Các ứng dụng này sẽ được cấp lại quyền truy cập:</string>
     <string name="backup_restore_skipped">Đã bỏ qua vì ứng dụng chưa được cài đặt hoặc được ký khác:</string>
     <string name="settings_block_requests">Chặn yêu cầu mới</string>
-    <string name="settings_block_requests_summary">Ứng dụng chưa có quyền truy cập sẽ bị từ chối mà không hỏi. Ứng dụng đã có quyền truy cập vẫn giữ nguyên.</string>
+    <string name="settings_block_requests_summary">Ứng dụng chưa có quyền truy cập sẽ bị từ chối mà không hỏi. Không có thông báo nào, yêu cầu chỉ xuất hiện trong thẻ Log. Ứng dụng đã có quyền truy cập vẫn giữ nguyên.</string>
     <string name="log_request_blocked">%1$s: đã chặn yêu cầu</string>
     <string name="log_user_service_failed">%1$s: dịch vụ của ứng dụng không khởi động được</string>
     <string name="notification_auth_signer_title">Ứng dụng tự động hóa đã thay đổi</string>

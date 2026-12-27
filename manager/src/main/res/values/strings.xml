@@ -642,7 +642,7 @@
     <string name="backup_restore_apps">These apps get access again:</string>
     <string name="backup_restore_skipped">Skipped, because the app is not installed or is signed differently:</string>
     <string name="settings_block_requests">Block new requests</string>
-    <string name="settings_block_requests_summary">Apps without access are denied without being asked. Apps that already have access keep it.</string>
+    <string name="settings_block_requests_summary">Apps without access are denied without asking you. There is no message, the request only shows up in the Log tab. Apps that already have access keep it.</string>
     <string name="log_request_blocked">%1$s: request blocked</string>
     <string name="log_user_service_failed">%1$s: its service did not start</string>
     <string name="notification_auth_signer_title">Automation app changed</string>

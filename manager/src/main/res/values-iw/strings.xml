@@ -577,7 +577,7 @@
     <string name="backup_restore_apps">האפליקציות האלה יקבלו שוב גישה:</string>
     <string name="backup_restore_skipped">דילוג, כי האפליקציה לא מותקנת או חתומה בצורה אחרת:</string>
     <string name="settings_block_requests">חסימת בקשות חדשות</string>
-    <string name="settings_block_requests_summary">אפליקציות ללא גישה נדחות בלי לשאול. אפליקציות שכבר יש להן גישה שומרות עליה.</string>
+    <string name="settings_block_requests_summary">אפליקציות ללא גישה נדחות בלי לשאול. לא מוצגת הודעה, והבקשה מופיעה רק בכרטיסייה Log. אפליקציות שכבר יש להן גישה שומרות עליה.</string>
     <string name="log_request_blocked">%1$s: הבקשה נחסמה</string>
     <string name="log_user_service_failed">%1$s: השירות שלה לא הופעל</string>
     <string name="notification_auth_signer_title">אפליקציית האוטומציה השתנתה</string>

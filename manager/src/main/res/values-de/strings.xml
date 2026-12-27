@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Diese Apps erhalten wieder Zugriff:</string>
     <string name="backup_restore_skipped">Übersprungen, weil die App nicht installiert oder anders signiert ist:</string>
     <string name="settings_block_requests">Neue Anfragen blockieren</string>
-    <string name="settings_block_requests_summary">Apps ohne Zugriff werden ohne Nachfrage abgelehnt. Apps, die bereits Zugriff haben, behalten ihn.</string>
+    <string name="settings_block_requests_summary">Apps ohne Zugriff werden ohne Nachfrage abgelehnt. Es kommt keine Meldung, die Anfrage steht nur im Protokoll-Tab. Apps, die bereits Zugriff haben, behalten ihn.</string>
     <string name="log_request_blocked">%1$s: Anfrage blockiert</string>
     <string name="log_user_service_failed">%1$s: Der Dienst der App ist nicht gestartet</string>
     <string name="notification_auth_signer_title">Automatisierungs-App hat sich geändert</string>

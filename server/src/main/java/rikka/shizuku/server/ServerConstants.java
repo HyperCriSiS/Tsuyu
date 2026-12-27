@@ -68,7 +68,7 @@ public class ServerConstants {
     public static final String EXTRA_ACTIVE = "active";
     /** ArrayList of String: a package name for each app whose unused grant was just revoked. */
     public static final String EXTRA_REVOKED = "revoked";
-    /** ArrayList of String: the package name of an app whose request was just denied by {@link #USAGE_OPTION_BLOCK_REQUESTS}. */
+    /** ArrayList of String: the package name of an app whose request was just denied without asking the user. */
     public static final String EXTRA_BLOCKED = "blocked";
     /** ArrayList of String: the package name of an app whose user service did not start. */
     public static final String EXTRA_SERVICE_FAILED = "service_failed";

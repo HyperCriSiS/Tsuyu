@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Bu uygulamalar yeniden erişim alacak:</string>
     <string name="backup_restore_skipped">Atlandı, çünkü uygulama yüklü değil veya farklı imzalanmış:</string>
     <string name="settings_block_requests">Yeni istekleri engelle</string>
-    <string name="settings_block_requests_summary">Erişimi olmayan uygulamalar sorulmadan reddedilir. Zaten erişimi olan uygulamalar erişimini korur.</string>
+    <string name="settings_block_requests_summary">Erişimi olmayan uygulamalar sorulmadan reddedilir. Hiçbir mesaj gösterilmez, istek yalnızca Log sekmesinde görünür. Zaten erişimi olan uygulamalar erişimini korur.</string>
     <string name="log_request_blocked">%1$s: istek engellendi</string>
     <string name="log_user_service_failed">%1$s: hizmeti başlamadı</string>
     <string name="notification_auth_signer_title">Otomasyon uygulaması değişti</string>

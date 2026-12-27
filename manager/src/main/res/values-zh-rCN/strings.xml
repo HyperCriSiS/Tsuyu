@@ -575,7 +575,7 @@
     <string name="backup_restore_apps">以下应用将重新获得访问权限：</string>
     <string name="backup_restore_skipped">已跳过，因为应用未安装或签名不同：</string>
     <string name="settings_block_requests">阻止新请求</string>
-    <string name="settings_block_requests_summary">没有访问权限的应用会被直接拒绝，不再询问。已有访问权限的应用不受影响。</string>
+    <string name="settings_block_requests_summary">没有访问权限的应用会被直接拒绝，不再询问。不会显示任何提示，请求只会记录在日志标签页中。已有访问权限的应用不受影响。</string>
     <string name="log_request_blocked">%1$s：已阻止请求</string>
     <string name="log_user_service_failed">%1$s：其服务未启动</string>
     <string name="notification_auth_signer_title">自动化应用已变更</string>

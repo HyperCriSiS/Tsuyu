@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Desse appane får tilgang igjen:</string>
     <string name="backup_restore_skipped">Hoppa over, fordi appen ikkje er installert eller er signert annleis:</string>
     <string name="settings_block_requests">Blokker nye førespurnader</string>
-    <string name="settings_block_requests_summary">Appar utan tilgang blir avslått utan at du blir spurd. Appar som alt har tilgang, held på han.</string>
+    <string name="settings_block_requests_summary">Appar utan tilgang blir avslått utan at du blir spurd. Det kjem inga melding, førespurnaden står berre i Logg-fana. Appar som alt har tilgang, held på han.</string>
     <string name="log_request_blocked">%1$s: førespurnad blokkert</string>
     <string name="log_user_service_failed">%1$s: tenesta starta ikkje</string>
     <string name="notification_auth_signer_title">Automatiseringsappen er endra</string>

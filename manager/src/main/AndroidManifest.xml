@@ -30,7 +30,7 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Without it Android 12+ always asks before an update, and "Install updates automatically" can never work. -->
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
-    <!-- Lets the permission request dialog hide overlays of other apps (Android 12+). -->
+    <!-- Lets the permission request dialog and the screens of Tsuyu hide overlays of other apps (Android 12+). -->
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
     <!-- For the optional screen lock confirmation in the permission request dialog. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />

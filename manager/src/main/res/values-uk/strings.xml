@@ -578,7 +578,7 @@
     <string name="backup_restore_apps">Ці застосунки знову отримають доступ:</string>
     <string name="backup_restore_skipped">Пропущено, бо застосунок не встановлено або його підписано інакше:</string>
     <string name="settings_block_requests">Блокувати нові запити</string>
-    <string name="settings_block_requests_summary">Запити застосунків без доступу відхиляються без запитання. Застосунки, які вже мають доступ, зберігають його.</string>
+    <string name="settings_block_requests_summary">Запити застосунків без доступу відхиляються без запитання. Повідомлення не показується, запит видно лише на вкладці «Журнал». Застосунки, які вже мають доступ, зберігають його.</string>
     <string name="log_request_blocked">%1$s: запит заблоковано</string>
     <string name="log_user_service_failed">%1$s: служба застосунку не запустилася</string>
     <string name="notification_auth_signer_title">Застосунок автоматизації змінився</string>

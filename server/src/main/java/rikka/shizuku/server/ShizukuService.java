@@ -323,10 +323,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         // "Block new requests": every request of an app without a grant ends up here. Nothing is stored,
         // so the app can ask again once the setting is off.
         if ((usageOptions & ServerConstants.USAGE_OPTION_BLOCK_REQUESTS) != 0) {
-            clientRecord.dispatchRequestPermissionResult(requestCode, false);
-            if (blockedRequests.report(callingUid, SystemClock.elapsedRealtime())) {
-                reportToManager(ServerConstants.EXTRA_BLOCKED, clientRecord.packageName);
-            }
+            denyWithoutAsking(requestCode, clientRecord);
             return;
         }
 
@@ -342,7 +339,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 (userInfo.flags & UserInfo.FLAG_MANAGED_PROFILE) != 0;
         if (pi == null && !isWorkProfileUser) {
             LOGGER.w("Manager not found in non work profile user %d. Revoke permission", userId);
-            clientRecord.dispatchRequestPermissionResult(requestCode, false);
+            denyWithoutAsking(requestCode, clientRecord);
             return;
         }
 
@@ -355,6 +352,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 .putExtra(ServerConstants.EXTRA_CALL_TOKEN, CALL_TOKEN)
                 .putExtra("applicationInfo", ai);
         ActivityManagerApis.startActivityNoThrow(intent, null, isWorkProfileUser ? 0 : userId);
+    }
+
+    /** All the user sees of the request is an entry in the log. */
+    private void denyWithoutAsking(int requestCode, ClientRecord clientRecord) {
+        clientRecord.dispatchRequestPermissionResult(requestCode, false);
+        if (blockedRequests.report(clientRecord.uid, SystemClock.elapsedRealtime())) {
+            reportToManager(ServerConstants.EXTRA_BLOCKED, clientRecord.packageName);
+        }
     }
 
     @Override

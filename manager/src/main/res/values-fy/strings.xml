@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">Dizze apps krije wer tagong:</string>
     <string name="backup_restore_skipped">Oerslein, omdat de app net ynstallearre is of oars ûndertekene is:</string>
     <string name="settings_block_requests">Nije fersiken blokkearje</string>
-    <string name="settings_block_requests_summary">Apps sûnder tagong wurde sûnder freegjen wegere. Apps dy\'t al tagong hawwe, hâlde dy.</string>
+    <string name="settings_block_requests_summary">Apps sûnder tagong wurde sûnder freegjen wegere. Der komt gjin melding, it fersyk stiet allinnich yn it ljepblêd Log. Apps dy\'t al tagong hawwe, hâlde dy.</string>
     <string name="log_request_blocked">%1$s: fersyk blokkearre</string>
     <string name="log_user_service_failed">%1$s: de tsjinst fan de app is net start</string>
     <string name="notification_auth_signer_title">Automatisearrings-app is feroare</string>

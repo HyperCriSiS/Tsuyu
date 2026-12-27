@@ -576,7 +576,7 @@
     <string name="backup_restore_apps">ਇਨ੍ਹਾਂ ਐਪਾਂ ਨੂੰ ਮੁੜ ਪਹੁੰਚ ਮਿਲੇਗੀ:</string>
     <string name="backup_restore_skipped">ਛੱਡਿਆ ਗਿਆ, ਕਿਉਂਕਿ ਐਪ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ ਜਾਂ ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਸਾਈਨ ਕੀਤੀ ਗਈ ਹੈ:</string>
     <string name="settings_block_requests">ਨਵੀਆਂ ਬੇਨਤੀਆਂ ਬਲੌਕ ਕਰੋ</string>
-    <string name="settings_block_requests_summary">ਬਿਨਾਂ ਪਹੁੰਚ ਵਾਲੀਆਂ ਐਪਾਂ ਨੂੰ ਪੁੱਛੇ ਬਿਨਾਂ ਰੱਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਜਿਨ੍ਹਾਂ ਐਪਾਂ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਪਹੁੰਚ ਹੈ, ਉਹ ਬਣੀ ਰਹਿੰਦੀ ਹੈ।</string>
+    <string name="settings_block_requests_summary">ਬਿਨਾਂ ਪਹੁੰਚ ਵਾਲੀਆਂ ਐਪਾਂ ਨੂੰ ਪੁੱਛੇ ਬਿਨਾਂ ਰੱਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾਂਦਾ, ਬੇਨਤੀ ਸਿਰਫ਼ ਲੌਗ ਟੈਬ ਵਿੱਚ ਦਿਸਦੀ ਹੈ। ਜਿਨ੍ਹਾਂ ਐਪਾਂ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਪਹੁੰਚ ਹੈ, ਉਹ ਬਣੀ ਰਹਿੰਦੀ ਹੈ।</string>
     <string name="log_request_blocked">%1$s: ਬੇਨਤੀ ਬਲੌਕ ਕੀਤੀ ਗਈ</string>
     <string name="log_user_service_failed">%1$s: ਇਸਦੀ ਸੇਵਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਈ</string>
     <string name="notification_auth_signer_title">ਆਟੋਮੇਸ਼ਨ ਐਪ ਬਦਲ ਗਈ ਹੈ</string>
