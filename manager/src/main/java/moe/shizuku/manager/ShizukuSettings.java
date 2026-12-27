@@ -320,6 +320,18 @@ public class ShizukuSettings {
             PackageManager.DONT_KILL_APP
         );
         getPreferences().edit().putBoolean(Keys.KEY_START_ON_BOOT, enable).apply();
+        // Also when it goes off, because the reminder then takes over.
+        setBootHandled();
+    }
+
+    /** The boot count of the last boot that start on boot or the reminder acted on or was turned on in, or -1. */
+    public static int getHandledBoot() {
+        return sLocalPreferences.getInt("handled_boot", -1);
+    }
+
+    // Local: a count that a backup brings from another device may be the next one here, and that boot would be missed.
+    public static void setBootHandled() {
+        sLocalPreferences.edit().putInt("handled_boot", ShizukuStateMachine.INSTANCE.currentBoot()).apply();
     }
     
     public static boolean getRemindAfterBoot() {

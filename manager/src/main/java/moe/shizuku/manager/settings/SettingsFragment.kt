@@ -226,7 +226,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         findPreference<Preference>(KEY_REMIND_AFTER_BOOT)!!.setOnPreferenceChangeListener { _, newValue ->
             val enable = newValue as Boolean
             context.packageManager.setComponentEnabled(ComponentName(context, BootReminderReceiver::class.java), enable)
-            if (enable) askForNotifications()
+            if (enable) {
+                ShizukuSettings.setBootHandled()
+                askForNotifications()
+            }
             true
         }
 
