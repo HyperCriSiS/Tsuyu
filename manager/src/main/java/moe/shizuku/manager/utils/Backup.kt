@@ -108,6 +108,11 @@ object Backup {
         val templates: List<ScopeTemplate>? = null,
     )
 
+    /** The settings that the settings screen hides on this device, because they do nothing on it. */
+    internal fun missingHere(wirelessDebugging: Boolean, sdk: Int): Set<String> =
+        setOfNotNull("tcp_mode".takeIf { !wirelessDebugging }) +
+            if (sdk < Build.VERSION_CODES.R) setOf("confirm_grants", "app_lock") else emptySet()
+
     /** What a restore would do: the grants whose app is installed with a signer of the backup, and the others. */
     class Plan(val data: Data, val restore: List<Pair<Grant, Int>>, val skipped: List<Grant>)
 
@@ -128,10 +133,12 @@ object Backup {
 
     internal fun isSetting(key: String) = key in BOOLEANS || key in INTS || key in STRINGS || key in SETS
 
-    // The value as the backup keeps it, null if the key is no setting or the value has the wrong type.
+    // The value as the backup keeps it, null if the key is no setting or the value has the wrong type or is out of range.
     private fun setting(key: String, value: Any?): Any? = when {
         key in BOOLEANS -> value as? Boolean
+        key == UsageInsight.KEY_REVOKE_UNUSED -> (value as? Int)?.takeIf { it >= 0 }
         key in INTS -> value as? Int
+        key == ShizukuSettings.Keys.KEY_TCP_PORT -> (value as? String)?.takeIf { it.toIntOrNull() in 1..65535 }
         key in STRINGS -> (value as? String)?.takeIf { it.length <= MAX_TEXT }
         key in SETS -> (value as? Collection<*>)?.takeIf { set -> set.size <= MAX_GRANTS && set.all { it is String && it.length <= MAX_TEXT } }
             ?.map { it as String }?.toSet()
@@ -193,12 +200,13 @@ object Backup {
     private fun JsonElement?.texts(max: Int): List<String>? =
         (this as? JsonArray)?.takeIf { it.size <= max }?.map { it.text() ?: return null }
 
-    private fun grant(json: JsonElement): Grant? {
+    /** @param old whether the backup may be from before the newest scopes, see [Scopes.fromBackup] */
+    private fun grant(json: JsonElement, old: Boolean): Grant? {
         if (json !is JsonObject) return null
         return Grant(
             json["package"].text()?.takeIf(PACKAGE::matches) ?: return null,
             json["user"].number()?.intOrNull?.takeIf { it >= 0 } ?: return null,
-            json["scopes"].number()?.intOrNull?.takeIf { it in 0..Scopes.ALL }?.let(Scopes::fromBackup) ?: return null,
+            json["scopes"].number()?.intOrNull?.takeIf { it in 0..Scopes.ALL }?.let { if (old) Scopes.fromBackup(it) else it } ?: return null,
             json["services"].texts(Scopes.MAX_SERVICES)?.takeIf { list -> list.none { it.isBlank() } } ?: return null,
             json["signers"].texts(MAX_SIGNERS)?.takeIf { list -> list.isNotEmpty() && list.all(DIGEST::matches) } ?: return null,
         )
@@ -217,10 +225,11 @@ object Backup {
             }
             setting(key, value)?.let { key to it }
         }.toMap()
-        val grants = (root["grants"] as? JsonArray).orEmpty().take(MAX_GRANTS).mapNotNull(::grant)
+        // The templates are newer than the newest scopes. With them in the file, the user took away what is missing.
+        val old = "templates" !in root
+        val grants = (root["grants"] as? JsonArray).orEmpty().take(MAX_GRANTS).mapNotNull { grant(it, old) }
             .distinctBy { it.packageName to it.userId }
         val templates = (root["templates"] as? JsonArray)?.let(ScopeTemplates::fromJson)
-            ?.map { it.copy(scopes = Scopes.fromBackup(it.scopes)) }
         return Data(root["app_version"].text().orEmpty(), root["created"].number()?.longOrNull ?: 0, settings, grants, templates)
     }
 
@@ -338,11 +347,13 @@ object Backup {
 
     /**
      * Checks every grant of [backup] against the apps that are installed now, and the template for new apps against the
-     * templates there are afterwards. Needs the running server.
+     * templates there are afterwards. Leaves out the settings this device does not have, or the user would be promised
+     * something that does not come. Needs the running server.
      */
     fun plan(context: Context, backup: Data): Plan {
         val template = newAppTemplate(backup, prefs.getString(ScopeTemplates.KEY_NEW_APPS, null), ScopeTemplates.user())
-        val data = backup.copy(settings = backup.settings + (ScopeTemplates.KEY_NEW_APPS to template))
+        val data = backup.copy(settings = backup.settings - missingHere(EnvironmentUtils.isTlsSupported(), Build.VERSION.SDK_INT) +
+            (ScopeTemplates.KEY_NEW_APPS to template))
         val restore = ArrayList<Pair<Grant, Int>>()
         val skipped = ArrayList<Grant>()
         for (grant in data.grants) {

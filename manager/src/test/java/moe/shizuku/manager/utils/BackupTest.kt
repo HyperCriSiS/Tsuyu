@@ -45,9 +45,14 @@ class BackupTest {
     }
 
     @Test
-    fun `templates of an old backup that hold every scope of then hold every scope now`() {
-        val text = file().dropLast(1) + ""","templates":[{"name":"All","scopes":511},{"name":"Some","scopes":510}]}"""
-        assertEquals(listOf(ScopeTemplate("All", Scopes.ALL), ScopeTemplate("Some", 510)), Backup.decode(text)!!.templates)
+    fun `every scope of an old backup is every scope now, but what the user took away stays away`() {
+        val old = file(grantJson(scopes = "511"))
+        assertEquals(Scopes.ALL, Backup.decode(old)!!.grants[0].scopes)
+        // A backup with templates is from after the newest scopes, so 511 lacks two of them on purpose.
+        val data = Backup.decode(old.dropLast(1) + ""","templates":[{"name":"Most","scopes":511}]}""")!!
+        assertEquals(511, data.grants[0].scopes)
+        assertEquals(listOf(ScopeTemplate("Most", 511)), data.templates)
+        assertEquals(511, Backup.decode(old.dropLast(1) + ""","templates":[]}""")!!.grants[0].scopes)
     }
 
     @Test
@@ -81,6 +86,15 @@ class BackupTest {
         assertEquals("", after("user:Ghost", emptyList(), "user:Lab"))
         // No template, chosen by the user back then.
         assertEquals("", after("", listOf(lab), "user:Lab"))
+    }
+
+    @Test
+    fun `values out of their range are left out`() {
+        fun settings(json: String) = Backup.decode(file(settings = json))!!.settings
+        for (port in listOf("1", "5555", "65535")) assertEquals(mapOf("tcp_port" to port), settings("""{"tcp_port":"$port"}"""))
+        for (port in listOf("0", "65536", "-1", "99999", "", "adb")) assertEquals(port, emptyMap<String, Any>(), settings("""{"tcp_port":"$port"}"""))
+        assertEquals(mapOf("revoke_unused" to 0), settings("""{"revoke_unused":0}"""))
+        assertEquals(emptyMap<String, Any>(), settings("""{"revoke_unused":-1}"""))
     }
 
     @Test
@@ -201,6 +215,14 @@ class BackupTest {
         assertEquals(listOf(old), Backup.toDelete(listOf(new, old, "Tsuyu-Backup-2026.12.18.json"), 1))
         // After the clock went back the backup just written looks oldest, and still stays.
         assertEquals(listOf(new), Backup.toDelete(listOf(newest, new, old), 1, old))
+    }
+
+    @Test
+    fun `a restore leaves out the switches that the device does not have`() {
+        assertEquals(setOf("tcp_mode", "confirm_grants", "app_lock"), Backup.missingHere(wirelessDebugging = false, sdk = 29))
+        // A TV got wireless debugging later than the screen lock question.
+        assertEquals(setOf("tcp_mode"), Backup.missingHere(wirelessDebugging = false, sdk = 30))
+        assertEquals(emptySet<String>(), Backup.missingHere(wirelessDebugging = true, sdk = 30))
     }
 
     @Test
