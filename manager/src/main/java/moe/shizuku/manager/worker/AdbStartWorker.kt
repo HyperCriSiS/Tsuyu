@@ -416,11 +416,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             WorkManager.getInstance(context).getWorkInfosForUniqueWork("adb_start_worker").get()
                 .any { !it.state.isFinished }
 
-        /** A start waits for its Wi-Fi constraint. Blocks briefly on the WorkManager database. */
+        /** A start waits for Wi-Fi, the only constraint there is. Blocks briefly on the WorkManager database. */
         fun isWaitingForWifi(context: Context): Boolean =
             WorkManager.getInstance(context).getWorkInfosForUniqueWork("adb_start_worker").get().any {
-                (it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED) &&
-                    it.constraints.requiredNetworkType == NetworkType.UNMETERED
+                (it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED) && it.constraints != Constraints.NONE
             } && !TrustedWifi.isOnWifi(context)
 
         internal fun turnsOffAfterSearch(found: Boolean, wasOn: Boolean): Boolean = !found && !wasOn

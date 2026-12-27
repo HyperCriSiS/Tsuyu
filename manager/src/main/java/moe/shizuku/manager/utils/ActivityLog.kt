@@ -47,6 +47,7 @@ object ActivityLog {
     const val DETAIL_IDLE = "idle"
     private const val KEY = "activity_log_entries"
     private const val KEY_RUNNING = "activity_log_running"
+    private const val KEY_RUN = "activity_log_run"
     private const val KEY_ADB = "activity_log_adb"
     private const val KEY_VERSION = "activity_log_version"
     private const val KEY_START_ID = "activity_log_start_id"
@@ -98,6 +99,13 @@ object ActivityLog {
     }
 
     /**
+     * Whether the state of the server is news. While the app does not run, one server may end and another one come,
+     * which only [run] tells, the server run now as in [StartReason]. [known] is the one from before, null if there is none.
+     */
+    internal fun isNews(wasRunning: Boolean, running: Boolean, known: String?, run: String?): Boolean =
+        running != wasRunning || (running && known != null && run != null && run != known)
+
+    /**
      * Records a start or stop once, however often the app learns about it: the app sees the running
      * server again on every launch, and sees a stop only while it runs. Returns whether this was news.
      */
@@ -108,8 +116,10 @@ object ActivityLog {
             ShizukuStateMachine.State.STOPPED, ShizukuStateMachine.State.CRASHED -> false
             else -> return false
         }
-        if (prefs.getBoolean(KEY_RUNNING, false) == running) return false
-        prefs.edit().putBoolean(KEY_RUNNING, running).apply()
+        val run = if (running) StartReason.run() else null
+        val news = isNews(prefs.getBoolean(KEY_RUNNING, false), running, prefs.getString(KEY_RUN, null), run)
+        prefs.edit().putBoolean(KEY_RUNNING, running).apply { if (run != null) putString(KEY_RUN, run) }.apply()
+        if (!news) return false
         when (state) {
             ShizukuStateMachine.State.RUNNING -> {
                 val mode = runCatching { if (Shizuku.getUid() == 0) "root" else "adb" }.getOrDefault("")

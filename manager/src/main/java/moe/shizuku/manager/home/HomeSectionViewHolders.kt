@@ -32,6 +32,7 @@ import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsPage
+import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UsbDefault
 import rikka.core.content.asActivity
@@ -178,7 +179,7 @@ class ChecklistViewHolder(binding: HomeSectionBinding, root: View, private val s
             addRow(Mark.WARN, context.getString(R.string.home_check_local_network), context.getString(R.string.home_check_local_network_summary),
                 button = R.string.button_allow) { it.context.asActivity<HomeActivity>().requestLocalNetwork() }
         }
-        val last = BootLog.entries().lastOrNull()
+        val last = BootLog.ofBoot(BootLog.entries(), ShizukuStateMachine.currentBoot()).lastOrNull()
         when (last?.event) {
             BootLog.Event.STARTED -> addRow(Mark.DONE, context.getString(R.string.home_check_last_start_ok, time(last.time)))
             BootLog.Event.FAILED, BootLog.Event.RETRY -> addRow(Mark.WARN, context.getString(R.string.home_check_last_start_failed, time(last.time)), last.detail)

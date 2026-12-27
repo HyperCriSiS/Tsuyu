@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
+import moe.shizuku.manager.adb.AdbPairingService
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.worker.AdbStartWorker
 import rikka.shizuku.Shizuku
@@ -89,8 +90,11 @@ object ShizukuStateMachine {
                 if (ShizukuSettings.getIdleStop() > 0) sendIdleTimeout()
                 idleStopAt = 0
                 appContext.getSystemService(NotificationManager::class.java).run {
+                    // Each of them says that Tsuyu does not run, and starts it with a tap, also over one that does.
                     cancel(ShizukuReceiverStarter.REMINDER_ID)
+                    cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
                     cancel(AdbStartWorker.NOTIFICATION_ID)
+                    cancel(AdbPairingService.NOTIFICATION_ID)
                 }
             }
             listeners.forEach { it(newState) }

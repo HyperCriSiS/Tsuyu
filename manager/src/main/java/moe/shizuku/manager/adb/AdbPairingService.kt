@@ -275,7 +275,7 @@ class AdbPairingService : Service() {
                         addAction(retryNotificationAction)
                     } else {
                         setContentIntent(launchPendingIntent)
-                        if (!autoStarted) addAction(startNotificationAction)
+                        if (!autoStarted && !ShizukuStateMachine.isRunning()) addAction(startNotificationAction)
                         setAutoCancel(true)
                     }
                 }

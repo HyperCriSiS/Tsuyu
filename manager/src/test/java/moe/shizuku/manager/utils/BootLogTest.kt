@@ -56,6 +56,16 @@ class BootLogTest {
     }
 
     @Test
+    fun aStopEndsOnlyAStartThatIsUnderWay() {
+        assertTrue(BootLog.isUnderWay(listOf(BOOT, WAITING_WIFI)))
+        assertTrue(BootLog.isUnderWay(listOf(BOOT, ATTEMPT, RETRY)))
+        // How it went stays on the home screen, whatever is stopped later.
+        assertFalse(BootLog.isUnderWay(listOf(BOOT, ATTEMPT, STARTED)))
+        assertFalse(BootLog.isUnderWay(listOf(BOOT, ATTEMPT, FAILED)))
+        assertFalse(BootLog.isUnderWay(emptyList()))
+    }
+
+    @Test
     fun ignoresStartsWithoutBoot() {
         assertFalse(BootLog.accepts(emptyList(), STARTED))
         assertFalse(BootLog.accepts(listOf(ATTEMPT), STARTED))

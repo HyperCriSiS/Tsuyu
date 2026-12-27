@@ -52,7 +52,7 @@ object StartReason {
     fun current(): Entry? = parse(prefs.getString(KEY, null), run())
 
     // A PID is unique only within one boot.
-    private fun run(): String? = serverPid.takeIf { it > 0 }?.let { "${ShizukuStateMachine.currentBoot()}/$it" }
+    internal fun run(): String? = serverPid.takeIf { it > 0 }?.let { "${ShizukuStateMachine.currentBoot()}/$it" }
 
     /** The entry stored in [raw], if it belongs to the server run [run]. */
     internal fun parse(raw: String?, run: String?): Entry? {
