@@ -474,6 +474,8 @@
     <string name="log_update_failed">Avtomatik yeniləmə uğursuz oldu: %1$s</string>
     <string name="settings_confirm_grants">Girişi ekran kilidi ilə təsdiqlə</string>
     <string name="settings_confirm_grants_summary">Tətbiqə giriş verilməzdən əvvəl biometrik məlumat və ya ekran kilidi tələb et</string>
+    <string name="settings_app_lock">Tsuyu-nu kilidlə</string>
+    <string name="settings_app_lock_summary">Tsuyu açılanda və arxa fonda bir dəqiqədən sonra yenidən biometrik məlumat və ya ekran kilidi tələb et</string>
     <string name="settings_announce_state">Vəziyyət dəyişikliklərini bildir</string>
     <string name="settings_announce_state_summary">Avtomatlaşdırma tətbiqlərinə \"state\" əlavəsi (running, stopped, crashed) ilə %1$s yayımını göndər</string>
     <string name="stealth_key_saved">İmza açarı APK-nın yanında %1$s adı ilə saxlanıldı. Gizli versiya ilk yeniləmədən əvvəl bu faylı istəyəcək. Onu paylaşmayın.</string>

@@ -126,9 +126,15 @@ With **Block new requests** on, apps without access are denied without being ask
 
 ### Confirm access with screen lock
 
-With **Confirm access with screen lock** on, Tsuyu asks for biometrics or the screen lock before an app gets access. This covers the request dialog, the switches in Tsuyu's app lists, **Turn all on**, **Resume** and restoring a backup. Taking access away never asks.
+With **Confirm access with screen lock** on, Tsuyu asks for biometrics or the screen lock before an app gets access. This covers the request dialog, the switches in Tsuyu's app lists, **Turn all on**, **Resume** and restoring a backup. Taking access away never asks. Restoring a backup that turns **Lock Tsuyu** off asks in any case.
 
 After you confirm once in Tsuyu's own lists, further grants there do not ask again for 30 seconds, so you can allow several apps in a row. A request that an app raises always asks.
+
+### Lock Tsuyu
+
+With **Lock Tsuyu** on, Tsuyu asks for biometrics or the screen lock when you open it, and again after more than a minute in the background. So nobody who holds your unlocked phone sees which apps use Tsuyu, for example those in a private space, which Tsuyu also lists while that space is locked. The preview in the list of recent apps stays empty, too. On Android 11 and 12 that also blocks screenshots of Tsuyu.
+
+Apps can still ask for access, and the tile, the shortcuts and the automation keep working. The lock is off by default and needs Android 11 or newer and a screen lock. It does not keep anyone from uninstalling Tsuyu or setting it up anew.
 
 ## Terminal apps
 

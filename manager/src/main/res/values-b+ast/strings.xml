@@ -475,6 +475,8 @@
     <string name="log_update_failed">Falló l\'anovamientu automáticu: %1$s</string>
     <string name="settings_confirm_grants">Confirmar l\'accesu col bloquéu de pantalla</string>
     <string name="settings_confirm_grants_summary">Pidir la biometría o\'l bloquéu de pantalla enantes de qu\'una aplicación tenga accesu</string>
+    <string name="settings_app_lock">Bloquiar Tsuyu</string>
+    <string name="settings_app_lock_summary">Pidir la biometría o\'l bloquéu de pantalla al abrir Tsuyu, y otra vez tres un minutu en segundu planu</string>
     <string name="settings_announce_state">Anunciar los cambeos d\'estáu</string>
     <string name="settings_announce_state_summary">Unviar la emisión %1$s col extra \"state\" (running, stopped, crashed) a les aplicaciones d\'automatización</string>
     <string name="stealth_key_saved">La clave de robla guardóse xunto al APK como %1$s. La versión anubrida pide esti ficheru enantes del primer anovamientu. Nun lu compartas.</string>

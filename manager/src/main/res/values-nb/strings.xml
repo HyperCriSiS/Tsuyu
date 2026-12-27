@@ -474,6 +474,8 @@
     <string name="log_update_failed">Automatisk oppdatering mislyktes: %1$s</string>
     <string name="settings_confirm_grants">Bekreft tilgang med skjermlås</string>
     <string name="settings_confirm_grants_summary">Be om biometri eller skjermlåsen før en app får tilgang</string>
+    <string name="settings_app_lock">Lås Tsuyu</string>
+    <string name="settings_app_lock_summary">Be om biometri eller skjermlåsen når Tsuyu åpnes, og igjen etter ett minutt i bakgrunnen</string>
     <string name="settings_announce_state">Kunngjør tilstandsendringer</string>
     <string name="settings_announce_state_summary">Send kringkastingen %1$s med ekstraen \"state\" (running, stopped, crashed) til automatiseringsapper</string>
     <string name="stealth_key_saved">Signeringsnøkkelen ble lagret ved siden av APK-en som %1$s. Den skjulte versjonen ber om denne filen før sin første oppdatering. Ikke del den.</string>

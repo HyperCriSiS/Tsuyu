@@ -474,6 +474,8 @@
     <string name="log_update_failed">خودکار اپ ڈیٹ ناکام: %1$s</string>
     <string name="settings_confirm_grants">اسکرین لاک سے رسائی کی تصدیق کریں</string>
     <string name="settings_confirm_grants_summary">ایپ کو رسائی ملنے سے پہلے بایومیٹرکس یا اسکرین لاک طلب کریں</string>
+    <string name="settings_app_lock">Tsuyu کو لاک کریں</string>
+    <string name="settings_app_lock_summary">Tsuyu کھلنے پر اور پس منظر میں ایک منٹ کے بعد دوبارہ بایومیٹرکس یا اسکرین لاک طلب کریں</string>
     <string name="settings_announce_state">حالت کی تبدیلیوں کا اعلان کریں</string>
     <string name="settings_announce_state_summary">آٹومیشن ایپس کو اضافی قدر \"state\" (running, stopped, crashed) کے ساتھ براڈکاسٹ %1$s بھیجیں</string>
     <string name="stealth_key_saved">دستخطی کلید APK کے ساتھ %1$s کے نام سے محفوظ کر دی گئی ہے۔ چھپا ہوا ورژن اپنی پہلی اپ ڈیٹ سے پہلے یہ فائل مانگے گا۔ اسے کسی کے ساتھ شیئر نہ کریں۔</string>

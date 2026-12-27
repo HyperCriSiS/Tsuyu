@@ -475,6 +475,8 @@
     <string name="log_update_failed">Aggiornamento automatico non riuscito: %1$s</string>
     <string name="settings_confirm_grants">Conferma l\'accesso con il blocco schermo</string>
     <string name="settings_confirm_grants_summary">Richiedi la biometria o il blocco schermo prima che un\'app ottenga l\'accesso</string>
+    <string name="settings_app_lock">Blocca Tsuyu</string>
+    <string name="settings_app_lock_summary">Richiedi la biometria o il blocco schermo all\'apertura di Tsuyu e di nuovo dopo un minuto in background</string>
     <string name="settings_announce_state">Annuncia i cambi di stato</string>
     <string name="settings_announce_state_summary">Invia il broadcast %1$s con l\'extra \"state\" (running, stopped, crashed) alle app di automazione</string>
     <string name="stealth_key_saved">La chiave di firma è stata salvata accanto all\'APK come %1$s. La versione nascosta chiede questo file prima del suo primo aggiornamento. Non condividerlo.</string>

@@ -475,6 +475,8 @@
     <string name="log_update_failed">העדכון האוטומטי נכשל: %1$s</string>
     <string name="settings_confirm_grants">אישור גישה באמצעות נעילת המסך</string>
     <string name="settings_confirm_grants_summary">בקשת זיהוי ביומטרי או נעילת המסך לפני שאפליקציה מקבלת גישה</string>
+    <string name="settings_app_lock">נעילת Tsuyu</string>
+    <string name="settings_app_lock_summary">בקשת זיהוי ביומטרי או נעילת המסך כאשר Tsuyu נפתחת, ושוב לאחר דקה ברקע</string>
     <string name="settings_announce_state">הכרזה על שינויי מצב</string>
     <string name="settings_announce_state_summary">שליחת השידור %1$s עם התוספת \"state\" (running, stopped, crashed) לאפליקציות אוטומציה</string>
     <string name="stealth_key_saved">מפתח החתימה נשמר לצד ה-APK בשם %1$s. הגרסה המוסתרת תבקש את הקובץ הזה לפני העדכון הראשון שלה. אין לשתף אותו.</string>

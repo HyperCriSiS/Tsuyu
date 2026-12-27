@@ -473,6 +473,8 @@
     <string name="log_update_failed">Tự động cập nhật không thành công: %1$s</string>
     <string name="settings_confirm_grants">Xác nhận quyền truy cập bằng khóa màn hình</string>
     <string name="settings_confirm_grants_summary">Yêu cầu sinh trắc học hoặc khóa màn hình trước khi ứng dụng được cấp quyền truy cập</string>
+    <string name="settings_app_lock">Khóa Tsuyu</string>
+    <string name="settings_app_lock_summary">Yêu cầu sinh trắc học hoặc khóa màn hình khi mở Tsuyu và yêu cầu lại sau một phút chạy trong nền</string>
     <string name="settings_announce_state">Thông báo thay đổi trạng thái</string>
     <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed) đến các ứng dụng tự động hóa</string>
     <string name="stealth_key_saved">Khóa ký đã được lưu bên cạnh APK với tên %1$s. Phiên bản ẩn sẽ yêu cầu tệp này trước lần cập nhật đầu tiên. Đừng chia sẻ tệp này.</string>

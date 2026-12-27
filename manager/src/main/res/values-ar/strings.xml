@@ -478,6 +478,8 @@
     <string name="log_update_failed">تعذّر التحديث التلقائي: %1$s</string>
     <string name="settings_confirm_grants">تأكيد الوصول بقفل الشاشة</string>
     <string name="settings_confirm_grants_summary">طلب المقاييس الحيوية أو قفل الشاشة قبل حصول تطبيق على حق الوصول</string>
+    <string name="settings_app_lock">قفل Tsuyu</string>
+    <string name="settings_app_lock_summary">طلب المقاييس الحيوية أو قفل الشاشة عند فتح Tsuyu، ومرة أخرى بعد دقيقة واحدة في الخلفية</string>
     <string name="settings_announce_state">الإعلان عن تغيّرات الحالة</string>
     <string name="settings_announce_state_summary">إرسال البث %1$s مع القيمة الإضافية \"state\" (running, stopped, crashed) إلى تطبيقات الأتمتة</string>
     <string name="stealth_key_saved">تم حفظ مفتاح التوقيع بجانب ملف APK باسم %1$s. تطلب النسخة المخفية هذا الملف قبل أول تحديث لها. لا تشاركه مع أحد.</string>
