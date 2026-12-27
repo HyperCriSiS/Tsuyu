@@ -64,6 +64,26 @@ class BackupTest {
     }
 
     @Test
+    fun `new apps never get a template that is gone after the restore`() {
+        val lab = ScopeTemplate("Lab", 4)
+        fun after(template: String?, templates: List<ScopeTemplate>?, current: String?) = Backup.newAppTemplate(
+            Backup.Data("1.0", 0, listOfNotNull(template?.let { "new_app_template" to it }).toMap(), emptyList(), templates), current, listOf(lab))
+        // The templates are replaced, and the backup says nothing about new apps.
+        assertEquals("", after(null, emptyList(), "user:Lab"))
+        assertEquals("user:Lab", after(null, listOf(lab), "user:Lab"))
+        assertEquals("builtin:no_shell", after(null, emptyList(), "builtin:no_shell"))
+        assertEquals("", after(null, emptyList(), null))
+        // A backup from before the templates leaves them alone.
+        assertEquals("user:Lab", after(null, null, "user:Lab"))
+        // What the backup names counts only if it is there afterwards.
+        assertEquals("user:Lab", after("user:Lab", listOf(lab), "builtin:no_shell"))
+        assertEquals("builtin:no_shell", after("user:Ghost", listOf(lab), "builtin:no_shell"))
+        assertEquals("", after("user:Ghost", emptyList(), "user:Lab"))
+        // No template, chosen by the user back then.
+        assertEquals("", after("", listOf(lab), "user:Lab"))
+    }
+
+    @Test
     fun onlySettingsOfTheRightTypeAreKept() {
         val all = mapOf(
             "watchdog" to true, "idle_stop" to 30, "language" to "de", "trusted_networks" to setOf("Home"),
@@ -184,6 +204,16 @@ class BackupTest {
     }
 
     @Test
+    fun `a restore names the templates it deletes`() {
+        val own = listOf(ScopeTemplate("Lab", 9), ScopeTemplate("Shell", 2))
+        assertEquals(setOf("Lab", "Shell"), Backup.deletedTemplates(emptyList(), own))
+        // One of the same name is replaced and not gone.
+        assertEquals(setOf("Lab"), Backup.deletedTemplates(listOf(ScopeTemplate("Shell", 3), ScopeTemplate("New", 1)), own))
+        // A backup from before the templates leaves them alone.
+        assertEquals(emptySet<String>(), Backup.deletedTemplates(null, own))
+    }
+
+    @Test
     fun theDateIsShownInsteadOfTheName() {
         val label = Backup.label("Tsuyu-Backup-2026.12.18-07.45.10.json", java.util.Locale.US)
         assertEquals(label, Backup.label("moe.shizuku.privileged.api.backup-20261218-074510.json", java.util.Locale.US))
@@ -216,6 +246,16 @@ class BackupTest {
             mapOf("tcp_mode" to true, "confirm_grants" to false, "revoke_unused" to 0, "trusted_networks" to emptySet<String>()), emptyMap<String, Any>()))
         assertEquals(mapOf("tcp_mode" to false, "confirm_grants" to true, "revoke_unused" to 30), Backup.securityChanges(
             mapOf("tcp_mode" to false, "confirm_grants" to true, "revoke_unused" to 30), emptyMap<String, Any>()))
+    }
+
+    @Test
+    fun `a restore names what hides the apps or changes the updates`() {
+        val quiet = mapOf("usage_indicator" to false, "activity_log" to false, "update_mode" to 0, "update_auto_install" to true)
+        // The log and the search for updates start turned on, the other two off.
+        assertEquals(quiet - "usage_indicator", Backup.securityChanges(quiet, emptyMap<String, Any>()))
+        assertEquals(quiet, Backup.securityChanges(quiet, mapOf("usage_indicator" to true, "activity_log" to true, "update_mode" to 1)))
+        assertEquals(emptyMap<String, Any>(), Backup.securityChanges(
+            mapOf("usage_indicator" to false, "activity_log" to true, "update_mode" to 1, "update_auto_install" to false), emptyMap<String, Any>()))
     }
 
     @Test
