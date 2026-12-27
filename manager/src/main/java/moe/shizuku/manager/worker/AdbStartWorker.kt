@@ -433,6 +433,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         /** A start needs a Wi-Fi, and none is connected. */
         private fun lacksWifi(context: Context) = AdbEnvironment.readForWifi(context).wifiRequired && !TrustedWifi.isOnWifi(context)
 
+        /** Tells whenever a start in the background is queued, runs or ends. */
+        fun changes(context: Context) = WorkManager.getInstance(context).getWorkInfosForUniqueWorkLiveData("adb_start_worker")
+
         // Blocks briefly on the WorkManager database; callers run off any hot path.
         fun isPending(context: Context): Boolean =
             WorkManager.getInstance(context).getWorkInfosForUniqueWork("adb_start_worker").get()

@@ -6,8 +6,12 @@ import android.util.TypedValue
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
 import com.google.android.material.appbar.AppBarLayout
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppBarActivity
@@ -38,11 +42,14 @@ class ApplicationManagementActivity : AppBarActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (!ShizukuStateMachine.isRunning()) {
-            finish()
-            return
+        if (ShizukuStateMachine.isRunning()) showList() else lifecycleScope.launch {
+            // The shortcut of the launcher may have started this process.
+            withContext(Dispatchers.IO) { ShizukuStateMachine.awaitBinder(BINDER_WAIT_MS) }
+            if (ShizukuStateMachine.isRunning()) showList() else finish()
         }
+    }
 
+    private fun showList() {
         val binding = AppsActivityBinding.inflate(layoutInflater, rootView, true)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -109,6 +116,11 @@ class ApplicationManagementActivity : AppBarActivity() {
 
     override fun onResume() {
         super.onResume()
-        viewModel.load(true)
+        // Without the service this would end in an error, which closes the list as soon as it is shown.
+        if (ShizukuStateMachine.isRunning()) viewModel.load(true)
+    }
+
+    private companion object {
+        const val BINDER_WAIT_MS = 3_000L
     }
 }

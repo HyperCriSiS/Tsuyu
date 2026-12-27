@@ -91,7 +91,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** On the main thread. */
     fun checkBatteryOptimization() {
+        // The answer from before goes first to a screen that is built anew, and may not be true any more.
+        _shouldShowBatteryOptimizationSnackbar.value = false
         if (EnvironmentUtils.isTelevision()) return
         if (!ShizukuSettings.getStartOnBoot(appContext) && !ShizukuSettings.getWatchdog()) return
         _shouldShowBatteryOptimizationSnackbar.postValue(

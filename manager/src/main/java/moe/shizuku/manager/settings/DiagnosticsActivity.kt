@@ -46,6 +46,7 @@ import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UsbDefault
+import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.util.ClipboardUtils
 import rikka.shizuku.Shizuku
 
@@ -146,7 +147,8 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         val env = adb.let {
             if (running) it.copy(root = runCatching { Shizuku.getUid() == 0 }.getOrDefault(it.root)) else it
         }
-        val bootSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.isRooted()
+        val bootSupported = UserHandleCompat.myUserId() == 0 &&
+            (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.isRooted())
         return Diagnostics.Input(
             developerOptions = Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
             env = env,

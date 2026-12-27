@@ -16,6 +16,7 @@ import moe.shizuku.manager.databinding.TerminalTutorialActivityBinding
 import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.copyVerified
+import moe.shizuku.manager.utils.tryToOpen
 import rikka.compatibility.DeviceCompatibility
 import rikka.html.text.HtmlCompat
 import rikka.insets.*
@@ -128,7 +129,7 @@ class ShellTutorialActivity : AppBarActivity() {
             text3.text = getString(R.string.terminal_tutorial_3)
             command3.text = "sh /path/to/$SH_NAME"
 
-            button1.setOnClickListener { openDocumentsTree.launch(null) }
+            button1.setOnClickListener { tryToOpen { openDocumentsTree.launch(null) } }
             button2.setOnClickListener { v: View -> CustomTabsHelper.launchUrlOrCopy(v.context, Helps.RISH) }
         }
     }
