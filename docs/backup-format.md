@@ -51,7 +51,7 @@ A grant:
 |---|---|---|
 | `package` | string | Package name of the app. |
 | `user` | integer | Android user the app is installed for, `0` for the owner. |
-| `scopes` | integer | Bit set of the `SCOPE_` values of `TsuyuConstants`. All known bits set means the app is not limited. |
+| `scopes` | integer | Bit set of the `SCOPE_` values of `TsuyuConstants`. All known bits set, `2047`, means the app is not limited. In a file without `templates`, `511` means that too: these were all bits before the last two were added. |
 | `services` | array of strings | Interface names of the system services the app may call, at most 512 (32 before Tsuyu 14.4). Empty means all. |
 | `signers` | array of strings | SHA-256 digests of the certificates the app was signed with, 64 lowercase hex digits each. |
 
@@ -69,7 +69,8 @@ folder private.
 
 A file is treated as untrusted input:
 
-- Unknown keys are ignored. A setting with an unknown key or a value of the wrong type is skipped.
+- Unknown keys are ignored. A setting with an unknown key, or with a value of the wrong type or out of range, such as
+  a TCP port above 65535, is skipped. So is one that the device has no switch for, such as `app_lock` before Android 11.
 - The template for new apps counts only if it is there after the restore. Else the one of the device
   stays, if it is still there, or new apps get everything, which the user is told before confirming.
 - A grant is dropped if a value is missing or out of range: more than 512 services, scope bits that

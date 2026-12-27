@@ -19,15 +19,18 @@ import moe.shizuku.manager.home.applyResult
 import moe.shizuku.manager.home.scopesSummary
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootReminderReceiver
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.utils.TrustedWifi
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.UserHandleCompat
 import moe.shizuku.manager.worker.BackupWorker
 import moe.shizuku.manager.worker.UpdateCheckWorker
+import rikka.html.text.HtmlCompat
 import rikka.material.app.LocaleDelegate
 
 /** Lets the user pick a backup from the folder and restore it. Only the running server can check and grant the apps. */
@@ -130,13 +133,14 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 activity.confirmWithScreenLock(activity.getString(R.string.settings_backup_restore)) {
                     activity.lifecycleScope.launch {
+                        val hadTcpMode = ShizukuSettings.getTcpMode()
                         val restored = withContext(Dispatchers.IO) { runCatching { Backup.apply(activity, plan) }.getOrDefault(emptyList()) }
                         restored.forEach { ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, UsageInsight.label(it.packageName)) }
                         // The dialog promised all of them their access.
                         val promised = plan.restore.map { it.first }
                         val (count, failed) = applyResult(promised.map { UsageInsight.label(it.packageName) }, promised.map { it in restored })
                         if (failed.isNotEmpty()) Toast.makeText(activity, activity.getString(R.string.scopes_apply_result, count, failed.joinToString()), Toast.LENGTH_LONG).show()
-                        applySettings(activity, plan.data.settings.keys)
+                        applySettings(activity, plan.data.settings.keys, hadTcpMode && !ShizukuSettings.getTcpMode())
                     }
                 }
             }
@@ -145,13 +149,15 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
 }
 
 // What the settings screen does when one of the restored settings changes.
-private fun applySettings(activity: FragmentActivity, keys: Set<String>) {
+private fun applySettings(activity: FragmentActivity, keys: Set<String>, tcpModeTurnedOff: Boolean) {
     val prefs = ShizukuSettings.getPreferences()
     val canStartOnBoot = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.isRooted()
     if (ShizukuSettings.Keys.KEY_START_ON_BOOT in keys) {
         ShizukuSettings.setStartOnBoot(activity, canStartOnBoot && prefs.getBoolean(ShizukuSettings.Keys.KEY_START_ON_BOOT, false))
     }
     if (ShizukuSettings.Keys.KEY_WATCHDOG in keys) ShizukuSettings.setWatchdog(activity, ShizukuSettings.getWatchdog())
+    // A backup does not carry the access that the switch gets.
+    if (ShizukuSettings.getStartOnApp()) StartOnApp.allowUsageAccess(activity)
     activity.packageManager.setComponentEnabled(
         ComponentName(activity, BootReminderReceiver::class.java),
         ShizukuSettings.getRemindAfterBoot() && !ShizukuSettings.getStartOnBoot(activity)
@@ -162,6 +168,20 @@ private fun applySettings(activity: FragmentActivity, keys: Set<String>) {
     UsageInsight.pushOptions()
     ShizukuStateMachine.sendIdleTimeout()
     LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
-    AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())
-    activity.recreate()
+    fun redraw() {
+        AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())
+        activity.recreate()
+    }
+    if (!tcpModeTurnedOff) return redraw()
+    // Also remembers the port that is open now, which the next start closes. The stored setting alone would leave it open.
+    ShizukuSettings.setTcpMode(false)
+    if (EnvironmentUtils.getAdbTcpPort() <= 0) return redraw()
+    AppAlertDialogBuilder(activity)
+        .setTitle(R.string.settings_restart_dialog_title)
+        .setMessage(HtmlCompat.fromHtml(activity.getString(R.string.settings_restart_dialog_message) +
+            activity.getString(R.string.settings_restart_dialog_message_wifi_required)))
+        .setPositiveButton(android.R.string.ok) { _, _ -> ShizukuReceiverStarter.start(activity, true) }
+        .setNegativeButton(android.R.string.cancel, null)
+        .setOnDismissListener { redraw() }
+        .show()
 }
