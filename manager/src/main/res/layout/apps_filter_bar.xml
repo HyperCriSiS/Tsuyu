@@ -18,44 +18,68 @@
         android:textAlignment="viewStart"
         android:visibility="gone" />
 
-    <!-- Wraps "Select" onto its own line where the three chips do not fit. -->
-    <com.google.android.material.chip.ChipGroup
-        android:layout_width="wrap_content"
+    <!-- Two buttons of the same size in a line. One without a neighbor takes the whole line. -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal">
+        android:layout_marginTop="8dp"
+        android:divider="@drawable/space_8"
+        android:orientation="horizontal"
+        android:showDividers="middle">
 
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/sort"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:selectionRequired="true"
-        app:singleSelection="true">
+        <!-- Shows the sort order and opens the menu to change it. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sort"
+            style="@style/AppsButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:visibility="gone"
+            app:icon="@drawable/ic_arrow_drop_down_24"
+            app:iconGravity="textEnd" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/sort_name"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/apps_sort_name" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/sort_allowed_first"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/apps_sort_allowed_first" />
-
-    </com.google.android.material.chip.ChipGroup>
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/select"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/apps_select"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/templates"
+            style="@style/AppsButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/apps_templates"
             android:visibility="gone" />
 
-    </com.google.android.material.chip.ChipGroup>
+    </LinearLayout>
+
+    <!-- What the list does with all apps, or with the picked ones. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/space_8"
+        android:orientation="horizontal"
+        android:showDividers="middle">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/action2"
+            style="@style/AppsButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/action"
+            style="@style/AppsButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/action3"
+        style="@style/AppsButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
 
 </LinearLayout>

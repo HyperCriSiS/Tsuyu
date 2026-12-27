@@ -21,14 +21,14 @@ import rikka.shizuku.server.Scopes
 /** A named choice of scopes and system services (empty for all) that the user made. */
 data class ScopeTemplate(val name: String, val scopes: Int, val services: List<String> = emptyList())
 
-/** The built-in templates and the ones the user saved from the scopes dialog. */
+/** The built-in templates and the ones the user made in the templates dialog. */
 object ScopeTemplates {
 
     const val KEY_NEW_APPS = "new_app_template"
     const val MAX_NAME = 50
     private const val KEY = "scope_templates"
     private const val KEY_KNOWN = "known_apps"
-    private const val MAX = 50
+    const val MAX = 50
     private const val BUILT_IN_PREFIX = "builtin:"
     private const val USER_PREFIX = "user:"
 
@@ -85,9 +85,32 @@ object ScopeTemplates {
     internal fun decode(text: String?): List<ScopeTemplate> =
         fromJson(text?.let { runCatching { Json.parseToJsonElement(it) }.getOrNull() })
 
-    /** [templates] with [template] added. One of the same name is replaced; beyond the limit the oldest goes. */
+    /** Whether there is no room for a new one. Nothing is dropped to make room. */
+    fun isFull(templates: List<ScopeTemplate>) = templates.size >= MAX
+
+    /** [templates] with [template] added. One of the same name is replaced. */
     internal fun withSaved(templates: List<ScopeTemplate>, template: ScopeTemplate) =
-        (templates.filter { it.name != template.name } + template).takeLast(MAX)
+        templates.filter { it.name != template.name } + template
+
+    /**
+     * [templates] with [template] in the place of the one named [old], or added if there is none. Another one of
+     * the new name is replaced.
+     */
+    internal fun withEdited(templates: List<ScopeTemplate>, old: String?, template: ScopeTemplate): List<ScopeTemplate> {
+        val index = templates.indexOfFirst { it.name == old }
+        return if (index < 0) withSaved(templates, template)
+        else templates.mapIndexedNotNull { i, it -> if (i == index) template else it.takeIf { it.name != template.name } }
+    }
+
+    /** A typed or pasted name on one line. */
+    internal fun cleanName(typed: String) = typed.trim().replace(Regex("\\s+"), " ")
+
+    /**
+     * Whether another template than the one named [old], which is being changed, has this [name] or one that
+     * only differs by case. The [builtIn] names count too. A name that is not changed stays valid.
+     */
+    internal fun nameTaken(templates: List<ScopeTemplate>, old: String?, name: String, builtIn: List<String>) =
+        name != old && (templates.map { it.name } - setOfNotNull(old) + builtIn).any { it.equals(name, ignoreCase = true) }
 
     fun user(): List<ScopeTemplate> = decode(ShizukuSettings.getPreferences().getString(KEY, null))
 
@@ -116,9 +139,12 @@ object ScopeTemplates {
     /** Whether the template of this name is the one for new apps. */
     fun isForNewApps(name: String) = ShizukuSettings.getPreferences().getString(KEY_NEW_APPS, null) == USER_PREFIX + name
 
-    /** "Template for new apps: Off", or the name of the template. */
-    fun newAppsNote(context: Context, name: String? = null) =
-        context.getString(R.string.settings_new_app_template) + ": " + (name ?: context.getString(R.string.off))
+    /** Saves [template] over the one named [old], null for a new one. The setting for new apps follows a new name. */
+    fun store(old: String?, template: ScopeTemplate) {
+        val forNewApps = old != null && isForNewApps(old)
+        save(withEdited(user(), old, template))
+        if (forNewApps) ShizukuSettings.getPreferences().edit().putString(KEY_NEW_APPS, value(template)).apply()
+    }
 
     /** Deletes a template of the user. If it was the one for new apps, that setting goes off, which this returns. */
     fun delete(template: ScopeTemplate): Boolean {
@@ -133,6 +159,7 @@ object ScopeTemplates {
      * stored like no limit at all, so the scopes alone can't tell an app the user chose everything for from
      * a new one. A reinstalled app has another UID and is new again.
      */
+    @Synchronized
     fun markKnown(keys: Collection<String>) {
         val prefs = ShizukuSettings.getPreferences()
         val known = prefs.getStringSet(KEY_KNOWN, emptySet())!!
@@ -141,7 +168,7 @@ object ScopeTemplates {
 
     fun markKnown(packageName: String, uid: Int) = markKnown(listOf(knownKey(packageName, uid)))
 
-    /** Marks the apps that have access now. Run when the setting is turned on, so that only later apps are new. */
+    /** Marks the apps that have access now. Run when the setting is turned on, so that only later apps are new. Asks the server, so not on the main thread. */
     fun markAllowedKnown() {
         runCatching {
             markKnown(AuthorizationManager.getPackages().mapNotNull { pi ->

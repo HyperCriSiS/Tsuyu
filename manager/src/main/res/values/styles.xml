@@ -81,6 +81,22 @@
         <item name="android:layout_marginTop">4dp</item>
     </style>
 
+    <!-- Two of them share a line, so a long text may take two lines. The insets are the gap to the next line. -->
+    <style name="AppsButton" parent="SecondaryButton">
+        <item name="android:insetTop">4dp</item>
+        <item name="android:insetBottom">4dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="iconPadding">2dp</item>
+        <item name="iconSize">18dp</item>
+        <item name="strokeColor">?colorOutline</item>
+    </style>
+
     <style name="CardIcon">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

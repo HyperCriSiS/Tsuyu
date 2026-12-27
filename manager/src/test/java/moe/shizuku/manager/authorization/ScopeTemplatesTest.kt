@@ -1,6 +1,7 @@
 package moe.shizuku.manager.authorization
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -60,7 +61,45 @@ class ScopeTemplatesTest {
         assertEquals(listOf(other, limited.copy(scopes = 3)), ScopeTemplates.withSaved(listOf(limited, other), limited.copy(scopes = 3)))
         assertEquals(listOf(limited, other), ScopeTemplates.withSaved(listOf(limited), other))
         val full = (1..50).map { ScopeTemplate("t$it", 1) }
-        assertEquals(full.drop(1) + other, ScopeTemplates.withSaved(full, other))
+        // Nothing is dropped: the dialog offers no new one when it is full.
+        assertTrue(ScopeTemplates.isFull(full))
+        assertFalse(ScopeTemplates.isFull(full.drop(1)))
+    }
+
+    @Test
+    fun `a name is taken only by another template`() {
+        val all = listOf(limited, ScopeTemplate("Other", 3))
+        fun taken(old: String?, name: String) = ScopeTemplates.nameTaken(all, old, name, listOf("No shell"))
+        assertTrue(taken(null, "Other"))
+        assertTrue(taken("Launcher", "Other"))
+        // Names that only differ by case look the same in the list, and so do the built-in ones.
+        assertTrue(taken(null, "other"))
+        assertTrue(taken(null, "no shell"))
+        // Its own name, also with another case, and a free one.
+        assertFalse(taken("Other", "Other"))
+        assertFalse(taken("Other", "OTHER"))
+        assertFalse(taken(null, "New"))
+        // From before the built-in names counted.
+        assertFalse(ScopeTemplates.nameTaken(listOf(ScopeTemplate("No shell", 1)), "No shell", "No shell", listOf("No shell")))
+    }
+
+    @Test
+    fun `a pasted name fits on one line`() {
+        assertEquals("My own template", ScopeTemplates.cleanName(" My\nown \t template\n"))
+        assertEquals("", ScopeTemplates.cleanName(" \n "))
+    }
+
+    @Test
+    fun `an edited template keeps its place and a new name replaces another of that name`() {
+        val other = ScopeTemplate("Other", 3)
+        val third = ScopeTemplate("Third", 5)
+        val all = listOf(limited, other, third)
+        assertEquals(listOf(limited, other.copy(scopes = 1), third), ScopeTemplates.withEdited(all, "Other", other.copy(scopes = 1)))
+        assertEquals(listOf(limited, ScopeTemplate("Renamed", 3), third), ScopeTemplates.withEdited(all, "Other", ScopeTemplate("Renamed", 3)))
+        assertEquals(listOf(limited, ScopeTemplate("Third", 3)), ScopeTemplates.withEdited(all, "Other", ScopeTemplate("Third", 3)))
+        // A new one, or one that is gone meanwhile, is added like a saved one.
+        assertEquals(all + ScopeTemplate("New", 1), ScopeTemplates.withEdited(all, null, ScopeTemplate("New", 1)))
+        assertEquals(listOf(limited, third, other.copy(scopes = 1)), ScopeTemplates.withEdited(all, "Gone", other.copy(scopes = 1)))
     }
 
     @Test

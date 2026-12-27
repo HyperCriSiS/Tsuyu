@@ -39,6 +39,10 @@ import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 
 /** A card with a title, an optional summary and a list of rows, rebuilt on every bind. */
+/** The title of a section stands in the middle of a line as high as its actions, so it needs less room above. */
+internal fun HomeItemContainerBinding.fitSection() =
+    root.setContentPadding(root.contentPaddingLeft, root.contentPaddingTop / 2, root.contentPaddingRight, root.contentPaddingBottom)
+
 abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, root: View) : BaseViewHolder<Any?>(root) {
 
     companion object {
@@ -46,6 +50,7 @@ abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, 
             Creator<Any?> { inflater: LayoutInflater, parent: ViewGroup? ->
                 val outer = HomeItemContainerBinding.inflate(inflater, parent, false)
                 val inner = HomeSectionBinding.inflate(inflater, outer.root, true)
+                outer.fitSection()
                 outer.root.isClickable = false
                 outer.root.isFocusable = false
                 create(inner, outer.root)
