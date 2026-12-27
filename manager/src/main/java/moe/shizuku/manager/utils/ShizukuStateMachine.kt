@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.IBinder
 import android.os.Parcel
+import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
@@ -227,6 +228,14 @@ object ShizukuStateMachine {
 
     fun isRunning(): Boolean {
         return get() == State.RUNNING
+    }
+
+    /**
+     * A process that has just started gets the binder of a running server a moment later. Waits for it until the
+     * process is [ms] old, so in an older one not at all. Not for the main thread, which receives the binder.
+     */
+    fun awaitBinder(ms: Long) {
+        while (!isRunning() && SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() < ms) Thread.sleep(50)
     }
 
     fun isDead(): Boolean {
