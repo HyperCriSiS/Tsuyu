@@ -3,8 +3,6 @@ package moe.shizuku.manager.settings
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import androidx.core.net.toUri
 import android.os.Build
 import android.os.Bundle
@@ -148,13 +146,12 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         val env = adb.let {
             if (running) it.copy(root = runCatching { Shizuku.getUid() == 0 }.getOrDefault(it.root)) else it
         }
-        val cm = context.getSystemService(ConnectivityManager::class.java)
         val bootSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.isRooted()
         return Diagnostics.Input(
             developerOptions = Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
             env = env,
             wirelessSupported = StartActions.isWirelessSupported(),
-            onWifi = cm?.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true,
+            onWifi = TrustedWifi.isOnWifi(context),
             batteryExempt = SettingsHelper.isIgnoringBatteryOptimizations(context),
             notifications = NotificationManagerCompat.from(context).areNotificationsEnabled(),
             localNetwork = EnvironmentUtils.localNetworkPermission()

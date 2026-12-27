@@ -38,6 +38,9 @@ object ShizukuStateMachine {
             STOPPING -> STOPPED
             else -> this
         }
+
+        /** Whether the death of the server ends a stop by the user. Closing the TCP port goes through STOPPING as well. */
+        internal fun endsStopByUser(byUser: Boolean): Boolean = this == STOPPING && byUser
     }
 
     const val ACTION_STATE_CHANGED = "moe.shizuku.privileged.api.STATE_CHANGED"
@@ -53,7 +56,7 @@ object ShizukuStateMachine {
                 if (SystemClock.elapsedRealtime() < stopStartUntil) {
                     stopStartUntil = 0
                     ActivityLog.add(ActivityLog.Event.SERVICE_STOPPED, "stopped during start")
-                    set(State.STOPPING)
+                    set(State.STOPPING, byUser = true)
                     runCatching { Shizuku.exit() }
                     return@OnBinderReceivedListener
                 }
@@ -95,8 +98,13 @@ object ShizukuStateMachine {
         return oldState
     }
 
-    fun set(newState: State) {
+    // Whether STOPPING is a stop by the user, see State.endsStopByUser.
+    @Volatile
+    private var stoppingByUser = false
+
+    fun set(newState: State, byUser: Boolean = false) {
         if (newState == State.STARTING) stopStartUntil = 0
+        stoppingByUser = byUser
         transition { newState }
     }
 
@@ -131,7 +139,7 @@ object ShizukuStateMachine {
             set(State.STOPPED)
             return
         }
-        set(State.STOPPING)
+        set(State.STOPPING, byUser = true)
         // Android 18 denies this to the app and only the server can do it, so before it exits and not in setDead.
         if (ShizukuSettings.getAutoDisableUsbDebugging() && Build.VERSION.SDK_INT >= 37) thread {
             SettingsHelper.putGlobal(appContext, Settings.Global.ADB_ENABLED, 0)
@@ -186,7 +194,7 @@ object ShizukuStateMachine {
         // A start replaces the server that died here, so the one that comes up is a start of its own for the log.
         if (before == State.STARTING) ActivityLog.onServerReplaced()
         // Once, and only for the stop that ended here.
-        if (before == State.STOPPING) {
+        if (before.endsStopByUser(stoppingByUser)) {
             try {
                 val permissionGranted = appContext.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
                 val shouldDisableUsbDebugging = permissionGranted && ShizukuSettings.getAutoDisableUsbDebugging()

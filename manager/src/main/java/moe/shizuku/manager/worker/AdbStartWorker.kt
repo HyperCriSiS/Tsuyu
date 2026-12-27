@@ -11,6 +11,7 @@ import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.database.ContentObserver
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.Uri
@@ -84,6 +85,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             (applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
             return Result.success()
         }
+        if (lacksWifi(applicationContext)) return waitForWifi()
         try {
             BootLog.add(BootLog.Event.ATTEMPT, (runAttemptCount + 1).toString())
             updateNotification(
@@ -226,6 +228,19 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     }
                 }
 
+                // Queued while there was a Wi-Fi, the worker is not stopped when it goes.
+                val connectivity = applicationContext.getSystemService(ConnectivityManager::class.java)
+                val wifiLost = object : ConnectivityManager.NetworkCallback() {
+                    override fun onLost(network: Network) {
+                        launch {
+                            // Android lists the network for a moment longer.
+                            delay(1_000)
+                            if (!TrustedWifi.isOnWifi(applicationContext)) close(timeout())
+                        }
+                    }
+                }
+                connectivity.registerNetworkCallback(anyWifi(), wifiLost)
+
                 if (!SettingsHelper.setWireless(applicationContext, true)) {
                     // It may be on already, so the search goes on.
                     if (SettingsHelper.needsWirelessOn(applicationContext)) locked = true
@@ -238,6 +253,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     adbMdns.stop()
                     timeoutJob?.cancel()
                     cr.unregisterContentObserver(observer)
+                    connectivity.unregisterNetworkCallback(wifiLost)
                     unlockReceiver?.let { applicationContext.unregisterReceiver(it) }
                     // Without a port the start never comes to switch wireless debugging off again.
                     if (turnsOffAfterSearch(found.get(), wifiWasOn)) SettingsHelper.setWireless(applicationContext, false)
@@ -271,8 +287,8 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     else -> WorkerState.AWAITING_RETRY
                 }
             }
-            if (state == WorkerState.AWAITING_WIFI) BootLog.add(BootLog.Event.WAITING_WIFI)
-            updateNotification(applicationContext, state, prepareOnly)
+            // Its Wi-Fi may only be no longer the default network. Queued again, the start goes on with it.
+            if (state == WorkerState.AWAITING_WIFI) waitForWifi() else updateNotification(applicationContext, state, prepareOnly)
             // Canceled while waiting for the binder: nothing else would end STARTING.
             start?.let { ShizukuStateMachine.startEnded(it) }
 
@@ -292,6 +308,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 return Result.success()
             } else {
                 start?.let { ShizukuStateMachine.startEnded(it) }
+                if (lacksWifi(applicationContext)) return waitForWifi()
                 if (e is NoBinderException || ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
                 // Not FAILED: that ends the log, and the retry that follows may still succeed.
                 BootLog.add(BootLog.Event.RETRY, e.message ?: e.javaClass.simpleName)
@@ -303,6 +320,14 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 return Result.retry()
             }
         }
+    }
+
+    /** Wi-Fi is gone since this start was queued: queued again as it was, it waits for the next one. */
+    private fun waitForWifi(): Result {
+        val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
+        updateNotification(applicationContext, WorkerState.AWAITING_WIFI, prepareOnly)
+        enqueue(applicationContext, prepareOnly, inputData.getBoolean(KEY_FORCE, false), inputData.getString(KEY_START_ID).orEmpty())
+        return Result.retry()
     }
 
     private fun showErrorNotification(context: Context, e: Exception) {
@@ -342,24 +367,16 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         ) {
             val cb = Constraints.Builder()
             // Also for a restart after an update: with no TCP port open, the search over Wi-Fi has to wait for it.
-            if (AdbEnvironment.readForWifi(context).wifiRequired) {
-                // Any Wi-Fi works for wireless debugging, including metered hotspots and networks without internet.
-                val wifi = NetworkRequest.Builder()
-                    .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
-                    .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                    .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
-                    .build()
-                cb.setRequiredNetworkRequest(wifi, NetworkType.UNMETERED)
+            if (lacksWifi(context)) {
+                cb.setRequiredNetworkRequest(anyWifi(), NetworkType.UNMETERED)
                 // Only a start on boot is recorded, see BootLog.accepts.
-                val onWifi = TrustedWifi.isOnWifi(context)
-                if (!onWifi && BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) {
-                    BootLog.add(BootLog.Event.WAITING_WIFI)
-                }
-                // The constraint alone can leave the start in its backoff or delay once Wi-Fi is back.
+                if (BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) BootLog.add(BootLog.Event.WAITING_WIFI)
+                // The constraint alone looks at the default network only, which a Wi-Fi without internet is not next
+                // to mobile data, and can leave the start in its backoff or delay once Wi-Fi is back.
                 // The system keeps this watch even when the process dies.
-                if (!onWifi && watchWifi) runCatching {
+                if (watchWifi) runCatching {
                     context.getSystemService(ConnectivityManager::class.java)
-                        .registerNetworkCallback(wifi, WifiAvailableReceiver.pendingIntent(context, prepareOnly, force, startId))
+                        .registerNetworkCallback(anyWifi(), WifiAvailableReceiver.pendingIntent(context, prepareOnly, force, startId))
                 }.onFailure { Log.w(AppConstants.TAG, "Cannot watch for Wi-Fi", it) }
             }
             val constraints = cb.build()
@@ -375,6 +392,17 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 request
             )
         }
+
+        /** Any Wi-Fi works for wireless debugging, including metered hotspots and those without internet, see [TrustedWifi.isOnWifi]. */
+        fun anyWifi(): NetworkRequest = NetworkRequest.Builder()
+            .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+            .build()
+
+        /** A start needs a Wi-Fi, and none is connected. */
+        private fun lacksWifi(context: Context) = AdbEnvironment.readForWifi(context).wifiRequired && !TrustedWifi.isOnWifi(context)
+
         // Blocks briefly on the WorkManager database; callers run off any hot path.
         fun isPending(context: Context): Boolean =
             WorkManager.getInstance(context).getWorkInfosForUniqueWork("adb_start_worker").get()

@@ -69,7 +69,7 @@ These options are in Settings under **Connection**.
 - **Keep wireless debugging on** decides what happens to Wireless debugging once Tsuyu runs. While it is on, computers paired before can connect over the same network.
   - **Off**: Tsuyu turns it off again after each start.
   - **Only on trusted Wi-Fi**: it stays on in the networks you choose under **Trusted networks**. Tsuyu turns it off on any other Wi-Fi and on again when you are back. This works while Tsuyu runs and needs no location access.
-  - **Always**: it stays on in every network that Android allows it on.
+  - **Always**: Tsuyu leaves it on after each start. Up to Android 16, Android itself turns it off when the Wi-Fi connection ends, and it stays off until Tsuyu starts again.
 - **Turn off USB debugging automatically** turns USB debugging off when you stop Tsuyu by hand. In TCP mode this also closes the TCP port. On Android 18, turn USB debugging on again by hand before the next start, because apps can no longer do that.
 - **Disable adb authorization timeout** keeps Android from forgetting authorized computers and apps that did not connect for 7 days. It is the same option as in Developer options and applies to the whole device.
 

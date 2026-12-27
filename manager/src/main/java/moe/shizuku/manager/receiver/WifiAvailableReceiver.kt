@@ -27,7 +27,7 @@ class WifiAvailableReceiver : BroadcastReceiver() {
             try {
                 val states = WorkManager.getInstance(appContext).getWorkInfosForUniqueWork("adb_start_worker").get().map { it.state }
                 if (AdbStartWorker.shouldRestart(states, ShizukuStateMachine.isRunning(), force)) {
-                    // Without a new watch: a Wi-Fi that is not the default network would call this again at once.
+                    // Without a new watch: if Android did not list the Wi-Fi that it calls about, this would be called again at once.
                     AdbStartWorker.enqueue(appContext, prepareOnly = prepareOnly, force = force, startId = startId, watchWifi = false)
                 }
             } finally {
