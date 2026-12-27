@@ -2,19 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <queries>
+        <package android:name="moe.shizuku.privileged.api" />
         <package android:name="moe.shizuku.apicheck.target" />
         <package android:name="com.android.egg" />
     </queries>
 
     <application android:label="Tsuyu API check">
+        <!-- For the test on the emulator. adb holds the permission, other apps do not. -->
         <activity
             android:name=".CheckActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
 
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
