@@ -5,6 +5,8 @@ import android.os.IBinder;
 import android.os.ServiceManager;
 import android.util.Log;
 
+import androidx.annotation.Nullable;
+
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -33,6 +35,13 @@ public class UsersCompat {
 
     /** Only the main user if the system does not answer. */
     public static List<Integer> getUserIds() {
+        List<Integer> ids = readUserIds();
+        return ids == null ? Collections.singletonList(0) : ids;
+    }
+
+    /** Null if the system does not answer. */
+    @Nullable
+    public static List<Integer> readUserIds() {
         try {
             List<Integer> ids = new ArrayList<>();
             for (UserInfo user : getUsers(ServiceManager.getService("user"))) {
@@ -41,7 +50,7 @@ public class UsersCompat {
             return ids;
         } catch (Throwable tr) {
             Log.e(TAG, "getUsers failed", tr);
-            return Collections.singletonList(0);
+            return null;
         }
     }
 

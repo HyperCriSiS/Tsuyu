@@ -600,6 +600,15 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         return res;
     }
 
+    /** The UIDs with an entry, whatever it says. */
+    synchronized List<Integer> uids() {
+        List<Integer> res = new ArrayList<>();
+        for (ShizukuConfig.PackageEntry entry : config.packages) {
+            res.add(entry.uid);
+        }
+        return res;
+    }
+
     private void removeLocked(int uid) {
         ShizukuConfig.PackageEntry entry = findLocked(uid);
         if (entry == null) {
