@@ -187,7 +187,8 @@ abstract class HomeActivity : AppBarActivity() {
                 offerRestore()
                 offerStartOnBoot()
             }
-        } else if (ShizukuStateMachine.isDead()) {
+        } else if (ShizukuStateMachine.isDead() || it == ShizukuStateMachine.State.STOPPING) {
+            // A service that hangs may stay on its way out. The card then offers to start again.
             checkServerStatus()
         }
     }

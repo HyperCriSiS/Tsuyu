@@ -43,6 +43,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.AdbMdns
 import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
+import moe.shizuku.manager.receiver.ShizukuReceiverStarter.Kind
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.WorkerState
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter.updateNotification
 import moe.shizuku.manager.receiver.WifiAvailableReceiver
@@ -72,6 +73,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     private suspend fun attempt(): Result {
         val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
         val force = inputData.getBoolean(KEY_FORCE, false)
+        val kind = Kind(prepareOnly, force)
         var start: Int? = null
         // A cold process gets the binder of a running server a moment after it starts.
         while (!force && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() < BINDER_WAIT_MS) delay(100)
@@ -85,13 +87,13 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             (applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(ShizukuReceiverStarter.NOTIFICATION_ID)
             return Result.success()
         }
-        if (lacksWifi(applicationContext)) return waitForWifi()
+        if (lacksWifi(applicationContext)) return waitForWifi(kind)
         try {
             BootLog.add(BootLog.Event.ATTEMPT, (runAttemptCount + 1).toString())
             updateNotification(
                 applicationContext,
                 WorkerState.RUNNING,
-                prepareOnly
+                kind
             )
 
             val cr = applicationContext.contentResolver
@@ -176,7 +178,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                         val notification = ShizukuReceiverStarter.buildNotification(
                             applicationContext,
                             null,
-                            prepareOnly
+                            kind
                         )
                         // Android 14 refuses a foreground service without a type.
                         val foregroundInfo = ForegroundInfo(
@@ -288,7 +290,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 }
             }
             // Its Wi-Fi may only be no longer the default network. Queued again, the start goes on with it.
-            if (state == WorkerState.AWAITING_WIFI) waitForWifi() else updateNotification(applicationContext, state, prepareOnly)
+            if (state == WorkerState.AWAITING_WIFI) waitForWifi(kind) else updateNotification(applicationContext, state, kind)
             // Canceled while waiting for the binder: nothing else would end STARTING.
             start?.let { ShizukuStateMachine.startEnded(it) }
 
@@ -308,14 +310,14 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 return Result.success()
             } else {
                 start?.let { ShizukuStateMachine.startEnded(it) }
-                if (lacksWifi(applicationContext)) return waitForWifi()
+                if (lacksWifi(applicationContext)) return waitForWifi(kind)
                 if (e is NoBinderException || ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
                 // Not FAILED: that ends the log, and the retry that follows may still succeed.
                 BootLog.add(BootLog.Event.RETRY, e.message ?: e.javaClass.simpleName)
                 updateNotification(
                     applicationContext,
                     if (e is WirelessLockedException) WorkerState.WIRELESS_LOCKED else WorkerState.AWAITING_RETRY,
-                    prepareOnly
+                    kind
                 )
                 return Result.retry()
             }
@@ -323,10 +325,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     /** Wi-Fi is gone since this start was queued: queued again as it was, it waits for the next one. */
-    private fun waitForWifi(): Result {
-        val prepareOnly = inputData.getBoolean(KEY_PREPARE_ONLY, false)
-        updateNotification(applicationContext, WorkerState.AWAITING_WIFI, prepareOnly)
-        enqueue(applicationContext, prepareOnly, inputData.getBoolean(KEY_FORCE, false), inputData.getString(KEY_START_ID).orEmpty())
+    private fun waitForWifi(kind: Kind): Result {
+        updateNotification(applicationContext, WorkerState.AWAITING_WIFI, kind)
+        enqueue(applicationContext, kind.prepareOnly, kind.force, inputData.getString(KEY_START_ID).orEmpty())
         return Result.retry()
     }
 

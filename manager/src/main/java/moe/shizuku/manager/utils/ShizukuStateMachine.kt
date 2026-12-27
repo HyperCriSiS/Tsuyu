@@ -140,6 +140,7 @@ object ShizukuStateMachine {
             set(State.STOPPED)
             return
         }
+        stopAskedAt = SystemClock.elapsedRealtime()
         set(State.STOPPING, byUser = true)
         thread {
             // Android 18 denies this to the app and only the server can do it, so before it exits and not in setDead.
@@ -149,6 +150,14 @@ object ShizukuStateMachine {
             runCatching { Shizuku.exit() }
         }
     }
+
+    @Volatile
+    private var stopAskedAt = 0L
+    private const val STOP_LIMIT_MS = 5_000L
+
+    /** The user stopped the server, and it still lives: it hangs, and only a start that replaces it leads on. */
+    fun isStopStuck(): Boolean =
+        get() == State.STOPPING && stoppingByUser && SystemClock.elapsedRealtime() - stopAskedAt >= STOP_LIMIT_MS
 
     // Until when a server that comes up is told to exit again: a stop during a start cannot take back
     // a start command that is already on its way. A new start ends it.
