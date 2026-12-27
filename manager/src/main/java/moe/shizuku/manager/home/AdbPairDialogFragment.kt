@@ -95,12 +95,9 @@ class AdbPairDialogFragment : DialogFragment() {
 
         lifecycleScope.launch {
             delay(SEARCH_HINT_MS)
-            // Without split screen, the dialog says already what to do first.
-            val hint = searchHint(requireContext()) ?: R.string.search_hint_pairing.takeIf { binding.text1.isVisible } ?: return@launch
-            binding.hint.setText(hint)
-            // Not needed once the code is asked for.
-            binding.hint.isVisible = !binding.pairingCode.isVisible
+            showHint()
         }
+        viewModel.searchEnded.observe(this) { showHint() }
 
         // Keep the address of the displayed result even if another discovery is pending.
         var displayedHost: String? = null
@@ -176,6 +173,14 @@ class AdbPairDialogFragment : DialogFragment() {
         }
     }
 
+    private fun showHint() {
+        // Without split screen, the dialog says already what to do first.
+        val hint = searchHint(requireContext()) ?: R.string.search_hint_pairing.takeIf { binding.text1.isVisible } ?: return
+        binding.hint.setText(hint)
+        // Not needed once the code is asked for.
+        binding.hint.isVisible = !binding.pairingCode.isVisible
+    }
+
     override fun onMultiWindowModeChanged(isInMultiWindowMode: Boolean) {
         super.onMultiWindowModeChanged(isInMultiWindowMode)
         showWhatToDo()
@@ -215,7 +220,12 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
     private val _endpoint = MutableLiveData<Pair<String, Int>>()
     val endpoint: LiveData<Pair<String, Int>> = _endpoint
 
-    private val adbMdns = AdbMdns(appContext, AdbMdns.TLS_PAIRING) {
+    private val _searchEnded = MutableLiveData<Unit>()
+
+    /** Android ended the search, as after a "no" to its device picker. */
+    val searchEnded: LiveData<Unit> = _searchEnded
+
+    private val adbMdns = AdbMdns(appContext, AdbMdns.TLS_PAIRING, onEnded = { _searchEnded.postValue(Unit) }) {
         _endpoint.postValue(it)
     }
 

@@ -64,6 +64,44 @@ class DiscoveryStateTest {
         assertEquals(listOf("discover", "discover"), calls)
     }
 
+    /** Android 17 ends the search with the "yes" to its device picker, before the address of the device is there. */
+    @Test
+    fun aDeviceThatWasPickedIsStillLookedUp() {
+        state.start()
+        state.onStarted()
+        state.onFound("this device")
+        assertFalse(state.onStopped())
+        assertTrue(state.wanted)
+        assertTrue(state.isLookingUp("this device"))
+
+        assertFalse(state.onLookedUp("this device", right = true))
+        assertEquals("no new search, which would bring the picker back", listOf("discover"), calls)
+    }
+
+    @Test
+    fun theSearchIsOverOnceItIsClearThatTheWrongDeviceWasPicked() {
+        state.start()
+        state.onStarted()
+        state.onFound("another device")
+        state.onStopped()
+        assertTrue(state.onLookedUp("another device", right = false))
+        assertFalse(state.wanted)
+        assertEquals(listOf("discover"), calls)
+    }
+
+    @Test
+    fun aStopForgetsWhatWasLookedUp() {
+        state.start()
+        state.onStarted()
+        state.onFound("a service")
+        state.stop()
+        assertFalse(state.isLookingUp("a service"))
+        state.start()
+        state.onStopped()
+        assertFalse("an answer to the search before", state.onLookedUp("a service", right = false))
+        assertTrue(state.wanted)
+    }
+
     @Test
     fun aStopOnRequestIsNoEndByAndroid() {
         state.start()
