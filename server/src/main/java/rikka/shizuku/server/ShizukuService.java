@@ -217,7 +217,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     @Override
     public ShizukuClientManager onCreateClientManager() {
-        return new ShizukuClientManager(getConfigManager());
+        return new ShizukuClientManager(getConfigManager(), this::endUse);
     }
 
     @Override

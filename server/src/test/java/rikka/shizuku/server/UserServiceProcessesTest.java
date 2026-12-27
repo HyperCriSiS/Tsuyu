@@ -3,6 +3,7 @@ package rikka.shizuku.server;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -62,9 +63,9 @@ public class UserServiceProcessesTest {
 
     @Test
     public void findsWhatAnAppStarted() {
-        assertTrue(UserServiceProcesses.isOfClient("PATH=/system/bin\0TSUYU_CLIENT_UID=10123\0", 10123));
-        assertFalse(UserServiceProcesses.isOfClient("PATH=/system/bin\0TSUYU_CLIENT_UID=10123\0", 1012));
-        assertFalse(UserServiceProcesses.isOfClient(ENV, 10123));
+        assertEquals(Integer.valueOf(10123), UserServiceProcesses.clientUid("PATH=/system/bin\0TSUYU_CLIENT_UID=10123\0"));
+        assertNull(UserServiceProcesses.clientUid("X_TSUYU_CLIENT_UID=10123\0TSUYU_CLIENT_UID=\0"));
+        assertNull(UserServiceProcesses.clientUid(ENV));
     }
 
     @Test

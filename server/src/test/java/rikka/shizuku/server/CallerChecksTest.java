@@ -1,5 +1,6 @@
 package rikka.shizuku.server;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -7,6 +8,10 @@ import org.junit.Test;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** The order of the checks in the source of the server: the caller is checked before its call is read. */
 public class CallerChecksTest {
@@ -51,6 +56,27 @@ public class CallerChecksTest {
             // addEventListener picks the scope by the stream first.
             assertTrue(body, body.startsWith("service.enforceTsuyu(") || body.startsWith("if (stream == "));
         }
+    }
+
+    /** The user takes a scope away by its name, and docs/developer-api.md tells developers which one they need. */
+    @Test
+    public void everyOperationAsksForTheScopeOfItsTable() throws Exception {
+        Map<String, String> table = new TreeMap<>();
+        for (String[] row : new String[][]{
+                {"SCOPE_PACKAGES", "setAppEnabled", "setPackagesSuspended", "forceStop", "setAppHidden", "setComponentEnabled"},
+                {"SCOPE_INSTALL", "installPackage", "uninstallPackage", "installExistingPackage"},
+                {"SCOPE_APP_DATA", "clearAppData", "clearAppCache"},
+                {"SCOPE_APP_OPS", "setAppOpMode"},
+                {"SCOPE_PERMISSIONS", "grantRuntimePermission", "revokeRuntimePermission"},
+                {"SCOPE_SETTINGS", "putSetting"},
+                {"SCOPE_EVENT_PACKAGES", "addEventListener:packages"},
+                {"SCOPE_EVENT_APP_OPS", "addEventListener:appops"}}) {
+            for (int i = 1; i < row.length; i++) table.put(row[i], row[0]);
+        }
+        Map<String, String> asked = new TreeMap<>();
+        Matcher checks = Pattern.compile("enforceTsuyu\\(\"([\\w:]+)\", TsuyuConstants\\.(\\w+)").matcher(source("TsuyuService.java"));
+        while (checks.find()) asked.put(checks.group(1), checks.group(2));
+        assertEquals(table, asked);
     }
 
     /** A local binder would be called as the server itself, past the scopes and the manager check. */
