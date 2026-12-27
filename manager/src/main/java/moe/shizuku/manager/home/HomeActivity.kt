@@ -359,13 +359,11 @@ abstract class HomeActivity : AppBarActivity() {
     // What a notification or the pairing flow asks for, whether it starts this screen or finds it open.
     private fun handleIntent(intent: Intent) {
         intent.let {
-            val showDialog = it.getBooleanExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, false)
-            if (showDialog) showAccessibilityDialog()
+            if (UpdateHelper.isRequest(it, EXTRA_SHOW_PAIRING_DIALOG)) showAccessibilityDialog()
 
             if (UpdateHelper.isRequest(it)) lifecycleScope.launch { UpdateHelper.update() }
 
-            val startWadb = it.getBooleanExtra(HomeActivity.EXTRA_START_SERVICE_VIA_WADB, false)
-            if (startWadb) {
+            if (UpdateHelper.isRequest(it, EXTRA_START_SERVICE_VIA_WADB)) {
                 val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 nm.cancel(AdbPairingService.NOTIFICATION_ID)
                 StartActions.startWireless(this, lifecycleScope)
@@ -493,6 +491,7 @@ abstract class HomeActivity : AppBarActivity() {
     }
 
     companion object {
+        // Both carry UpdateHelper.requestSecret.
         const val EXTRA_SHOW_PAIRING_DIALOG = "show_pairing_dialog"
         const val EXTRA_START_SERVICE_VIA_WADB = "start_service_via_wadb"
         private const val KEY_TAB = "tab"

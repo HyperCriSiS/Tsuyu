@@ -152,13 +152,15 @@ object UpdateHelper {
     private const val EXTRA_UPDATE = "update"
     private const val KEY_REQUEST = "update_request"
 
-    /** What the notification sends along. Every app can open the home screen, but none may start an update with it. */
-    private val requestSecret: String
+    /** What Tsuyu itself sends along. Every app can open the home screen, but none may start an update or the service with it, or pair. */
+    val requestSecret: String
         get() = ShizukuSettings.getLocalPreferences().run {
             getString(KEY_REQUEST, null) ?: Token.generateToken().also { edit().putString(KEY_REQUEST, it).apply() }
         }
 
-    fun isRequest(intent: Intent) = intent.getStringExtra(EXTRA_UPDATE)?.let { it == requestSecret } == true
+    /** An extra that Tsuyu cannot read makes this throw up to Android 12, and any app can open the screen with one. */
+    fun isRequest(intent: Intent, extra: String = EXTRA_UPDATE) =
+        runCatching { intent.getStringExtra(extra) }.getOrNull()?.let { it == requestSecret } == true
 
     private const val CHANNEL = "updates"
     private const val NOTIFICATION_ID = 4

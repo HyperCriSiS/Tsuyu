@@ -28,7 +28,8 @@ abstract class AuthenticatedReceiver : BroadcastReceiver() {
     }
 
     final override fun onReceive(context: Context, intent: Intent) {
-        val authToken = intent.getStringExtra("auth")
+        // Throws up to Android 12 if an app sends an extra of a class that Tsuyu does not know.
+        val authToken = runCatching { intent.getStringExtra("auth") }.getOrNull()
         val expectedToken = ShizukuSettings.getAuthToken()
 
         if (authToken.isNullOrEmpty()) {

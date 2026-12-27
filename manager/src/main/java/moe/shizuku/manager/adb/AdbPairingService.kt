@@ -26,6 +26,7 @@ import moe.shizuku.manager.home.HomeActivity
 import moe.shizuku.manager.settings.DiagnosticsActivity
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.UpdateHelper
 import rikka.core.ktx.unsafeLazy
 import java.net.ConnectException
 import java.net.SocketTimeoutException
@@ -318,7 +319,7 @@ class AdbPairingService : Service() {
 
     private val startNotificationAction by unsafeLazy {
         val startIntent = Intent(launchIntent)
-            .putExtra(HomeActivity.EXTRA_START_SERVICE_VIA_WADB, true)
+            .putExtra(HomeActivity.EXTRA_START_SERVICE_VIA_WADB, UpdateHelper.requestSecret)
 
         val pendingIntent = PendingIntent.getActivity(
             this, startRequestId, startIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE

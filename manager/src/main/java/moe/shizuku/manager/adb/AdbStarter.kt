@@ -25,6 +25,15 @@ import moe.shizuku.manager.utils.UpdateRestart
 import rikka.shizuku.Shizuku
 
 object AdbStarter {
+    /**
+     * Whether adbd has to start with TLS on [port]. It does for wireless debugging, whose port comes from a search that
+     * every app can answer. Asked to sign without TLS, Tsuyu would do that for any app, and the TCP port of adbd takes
+     * the same signature. So only that port, as set in Tsuyu or as adbd reports it, goes without.
+     */
+    internal fun needsTls(port: Int, tcpSetting: Int, tcpProperty: Int) = port != tcpSetting && port != tcpProperty
+
+    private fun needsTls(port: Int) = needsTls(port, ShizukuSettings.getTcpPort(), EnvironmentUtils.getAdbTcpPort())
+
     // prepareOnly: switch adbd to the TCP port and stop there, without starting the server.
     // Returns the number of the start for ShizukuStateMachine.startEnded, null with prepareOnly.
     suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null, prepareOnly: Boolean = false): Int? {
@@ -49,7 +58,7 @@ object AdbStarter {
                 if (tcpMode && activePort != tcpPort) {
                     log?.invoke("Connecting on port $activePort...")
 
-                    AdbClient("127.0.0.1", activePort, key).use { client ->
+                    AdbClient("127.0.0.1", activePort, key, needsTls(activePort)).use { client ->
                         client.connect()
 
                         log?.invoke("Successfully connected on port $activePort...")
@@ -62,14 +71,11 @@ object AdbStarter {
                     }
                 }
                 if (prepareOnly) return@withContext
-                ActivityLog.startPath = when {
-                    port != tcpPort && port != EnvironmentUtils.getAdbTcpPort() -> "wireless"
-                    else -> "tcp"
-                } + ":$port"
+                ActivityLog.startPath = (if (needsTls(port)) "wireless" else "tcp") + ":$port"
         
                 log?.invoke("Connecting on port $activePort...")
 
-                AdbClient("127.0.0.1", activePort, key).use { client ->
+                AdbClient("127.0.0.1", activePort, key, needsTls(activePort)).use { client ->
                     connectWithRetry(client)
                     log?.invoke("Successfully connected on port $activePort...\n")
                     client.runCommand("shell:${Starter.internalCommand}")
@@ -97,7 +103,7 @@ object AdbStarter {
             }
             val key = AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
             withContext(Dispatchers.IO) {
-                AdbClient("127.0.0.1", port, key).use { client ->
+                AdbClient("127.0.0.1", port, key, needsTls(port)).use { client ->
                     connectWithRetry(client)
                     client.command("usb:")
                 }

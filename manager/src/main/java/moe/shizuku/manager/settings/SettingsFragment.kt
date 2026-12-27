@@ -754,28 +754,34 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     // Only apps that asked for access are offered. The running server knows them, otherwise the list of its last run is used.
     private fun showStartOnAppPicker() {
         val context = requireContext()
-        val apps = (runCatching { AuthorizationManager.getPackages() }.getOrNull()
-            ?.map { it.packageName to (it.applicationInfo?.loadLabel(context.packageManager)?.toString() ?: it.packageName) }
-            ?: AppsCache.load().map { it.packageName to it.label }.takeIf { it.isNotEmpty() })
-            ?.distinctBy { it.first }
-        if (apps == null) {
-            val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
-            SnackbarHelper.show(context, requireView(), message)
-            return
+        lifecycleScope.launch {
+            // Off the main thread, so a hanging server can't freeze the app.
+            val apps = withContext(Dispatchers.IO) {
+                (runCatching { AuthorizationManager.getPackages() }.getOrNull()
+                    ?.map { it.packageName to (it.applicationInfo?.loadLabel(context.packageManager)?.toString() ?: it.packageName) }
+                    ?: AppsCache.load().map { it.packageName to it.label }.takeIf { it.isNotEmpty() })
+                    ?.distinctBy { it.first }
+            }
+            if (!isAdded) return@launch
+            if (apps == null) {
+                val message = context.getString(R.string.home_status_service_not_running, context.getString(R.string.service_name))
+                SnackbarHelper.show(context, requireView(), message)
+                return@launch
+            }
+            val names = apps.map { it.first }
+            val labels = apps.map { it.second }
+            val chosen = ShizukuSettings.getStartOnAppPackages().toMutableSet()
+            AppAlertDialogBuilder(context)
+                .setTitle(R.string.settings_start_on_app_apps)
+                .setMultiChoiceItems(labels.toTypedArray(), BooleanArray(names.size) { names[it] in chosen }) { _, which, checked ->
+                    if (checked) chosen += names[which] else chosen -= names[which]
+                }
+                .setPositiveButton(android.R.string.ok) { _, _ ->
+                    ShizukuSettings.getPreferences().edit().putStringSet(KEY_START_ON_APP_PACKAGES, chosen).apply()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
         }
-        val names = apps.map { it.first }
-        val labels = apps.map { it.second }
-        val chosen = ShizukuSettings.getStartOnAppPackages().toMutableSet()
-        AppAlertDialogBuilder(context)
-            .setTitle(R.string.settings_start_on_app_apps)
-            .setMultiChoiceItems(labels.toTypedArray(), BooleanArray(names.size) { names[it] in chosen }) { _, which, checked ->
-                if (checked) chosen += names[which] else chosen -= names[which]
-            }
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                ShizukuSettings.getPreferences().edit().putStringSet(KEY_START_ON_APP_PACKAGES, chosen).apply()
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
     }
 
     /** Offers the saved networks of the device, the connected one first, and turns the mode on with those chosen. */

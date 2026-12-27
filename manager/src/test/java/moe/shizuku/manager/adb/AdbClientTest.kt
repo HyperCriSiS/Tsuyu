@@ -54,10 +54,10 @@ class AdbClientTest {
     }
 
     // No test reaches the key: it only signs and sets up TLS, and its constructor needs the Android Keystore.
-    private fun client(readTimeout: Int = 60_000): AdbClient {
+    private fun client(readTimeout: Int = 60_000, tlsOnly: Boolean = false): AdbClient {
         val unsafe = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe").apply { isAccessible = true }.get(null)
         val key = unsafe.javaClass.getMethod("allocateInstance", Class::class.java).invoke(unsafe, AdbKey::class.java) as AdbKey
-        return AdbClient(server.inetAddress.hostAddress!!, server.localPort, key, readTimeout)
+        return AdbClient(server.inetAddress.hostAddress!!, server.localPort, key, tlsOnly, readTimeout)
     }
 
     private suspend fun exec(client: AdbClient, cmd: String): String {
@@ -117,6 +117,23 @@ class AdbClientTest {
             withTimeout(2_000) { job.join() }
         }
         assert(closed.await(2, TimeUnit.SECONDS))
+    }
+
+    /** Any app can answer the search for wireless debugging and pass a signature on to the real adbd. */
+    @Test
+    fun signsNothingForAServiceWithoutTls() {
+        for (first in listOf(message(A_AUTH, AdbProtocol.ADB_AUTH_TOKEN, 0, ByteArray(20)), message(A_CNXN))) {
+            var more = 0
+            val done = CountDownLatch(1)
+            adbd(first) { input, _ ->
+                more = runCatching { input.read() }.getOrDefault(-1)
+                done.countDown()
+            }
+            val e = assertThrows(IllegalStateException::class.java) { run(client(tlsOnly = true)) }
+            assertEquals("The service on port ${server.localPort} does not start with TLS, so it is not adb", e.message)
+            assert(done.await(2, TimeUnit.SECONDS))
+            assertEquals("nothing sent after its answer", -1, more)
+        }
     }
 
     @Test
