@@ -134,7 +134,7 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
                 activity.confirmWithScreenLock(activity.getString(R.string.settings_backup_restore)) {
                     activity.lifecycleScope.launch {
                         val hadTcpMode = ShizukuSettings.getTcpMode()
-                        val restored = withContext(Dispatchers.IO) { runCatching { Backup.apply(activity, plan) }.getOrDefault(emptyList()) }
+                        val restored = withContext(Dispatchers.IO) { runCatching { Backup.apply(activity, plan, name) }.getOrDefault(emptyList()) }
                         restored.forEach { ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, UsageInsight.label(it.packageName)) }
                         // The dialog promised all of them their access.
                         val promised = plan.restore.map { it.first }

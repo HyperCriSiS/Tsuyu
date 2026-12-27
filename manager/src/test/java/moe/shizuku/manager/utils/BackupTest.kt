@@ -215,6 +215,8 @@ class BackupTest {
         assertEquals(listOf(old), Backup.toDelete(listOf(new, old, "Tsuyu-Backup-2026.12.18.json"), 1))
         // After the clock went back the backup just written looks oldest, and still stays.
         assertEquals(listOf(new), Backup.toDelete(listOf(newest, new, old), 1, old))
+        // So does the one of the last restore, which may hold apps that were not installed then.
+        assertEquals(listOf(new), Backup.toDelete(listOf(newest, new, old), 1, newest, old))
     }
 
     @Test

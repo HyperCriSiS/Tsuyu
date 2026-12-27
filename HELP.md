@@ -152,8 +152,8 @@ Tsuyu looks for a new version on its GitHub releases page when you open it, and 
 Settings under **Backup** saves Tsuyu's settings and the permanent access of apps as a file:
 
 - **Backup folder**: the folder for the files. Keep it private, it lists your trusted networks and the apps with access.
-- **Back up now** saves a file at once. **Automatic backup** does it daily, weekly, monthly or at a custom interval.
-- **Keep backups** sets how many files are kept (default 5). Older files of Tsuyu are deleted; other files in the folder are never touched.
+- **Back up now** saves a file at once. **Automatic backup** does it daily, weekly, monthly or at a custom interval. Paused apps are not in the file, so tap **Resume** before you make one.
+- **Keep backups** sets how many files are kept (default 5). Older files of Tsuyu are deleted, except the one you restored last; other files in the folder are never touched.
 - **Restore** shows what will change before anything happens. Access comes back only for apps that are installed and signed with the same certificate as before. Other apps are listed as skipped. Restoring does not take access away from apps that are not in the file.
 
 After a reinstall or on a new phone, Android's own backup brings back which folder Tsuyu used. Android does not keep the permission for the folder, so Tsuyu asks you once to open it again and then offers the restore. If you do not open it, **Automatic backup** is turned off.
