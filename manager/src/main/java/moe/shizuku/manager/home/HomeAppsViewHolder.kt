@@ -34,7 +34,7 @@ import java.io.File
 import java.util.Locale
 import rikka.recyclerview.BaseViewHolder.Creator
 
-/** How "Pause all" remembers an app. A reinstalled app has another UID and is not turned on again. */
+/** How "Pause all" remembers an app. A reinstalled app has another UID, or no entry in the server, and is not turned on again. */
 internal fun pausedEntry(packageName: String, uid: Int) = "$packageName:$uid"
 
 /** Labels (with their package) that tell every row apart: apps of the same name also show their package. */
@@ -233,8 +233,9 @@ class HomeAppsViewHolder(
                 }
             } else context.confirmGrant(context.getString(R.string.home_apps_resume)) {
                 // Apps that were uninstalled since are not in the list anymore.
-                val stored = apps.filter { entry(it) in pausedApps }
+                val installed = apps.filter { entry(it) in pausedApps }
                 changeAll {
+                    val stored = installed.filter { UsageInsight.hasEntry(it.applicationInfo!!.uid) }
                     // What could not be turned on stays for the next try.
                     val failed = stored.filterNot { setGranted(it, true, log = false)?.granted == true }
                     paused = failed.map { entry(it) }.toSet()

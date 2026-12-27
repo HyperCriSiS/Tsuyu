@@ -471,6 +471,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             for (int uid : clientManager.timedGrants.due(now)) {
                 expireTimedGrant(uid);
             }
+            for (int uid : clientManager.timedGrants.dropGone(RemovedApps::isGone)) {
+                endUse(uid);
+            }
             long delay = clientManager.timedGrants.nextCheckDelay(now);
             if (delay >= 0) {
                 mainHandler.postDelayed(this, delay);
@@ -741,6 +744,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             reply.writeNoException();
             reply.writeInt(entry == null || entry.scopes == null ? Scopes.ALL : entry.scopes);
             reply.writeStringList(entry == null || entry.services == null ? new ArrayList<>() : entry.services);
+            reply.writeInt(entry == null ? 0 : 1);
             return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_setScopes) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);

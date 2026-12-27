@@ -123,6 +123,16 @@ public class TimedGrantsTest {
     }
 
     @Test
+    public void grantEndsWithItsApp() {
+        grants.put(10001, 100);
+        grants.put(1010001, 100);
+        assertEquals(Collections.singletonList(1010001), grants.dropGone(uid -> uid == 1010001));
+        assertFalse(grants.isActive(1010001, 50));
+        assertTrue(grants.isActive(10001, 50));
+        assertEquals(Collections.singleton(10001), stored.keySet());
+    }
+
+    @Test
     public void timerLooksAgainAfterAMinuteAtMostAndStopsWithoutGrants() {
         assertEquals(-1, grants.nextCheckDelay(0));
         grants.put(10001, 3600_000);

@@ -157,7 +157,8 @@ object ScopeTemplates {
     /**
      * Remembers apps that had access or whose scopes the user set: they are not new anymore. All scopes are
      * stored like no limit at all, so the scopes alone can't tell an app the user chose everything for from
-     * a new one. A reinstalled app has another UID and is new again.
+     * a new one. A reinstalled app mostly has another UID. Where it keeps the old one, as in a work profile, the
+     * server has no entry for it, see [applyToNewApp].
      */
     @Synchronized
     fun markKnown(keys: Collection<String>) {
@@ -190,8 +191,8 @@ object ScopeTemplates {
     fun applyToNewApp(packageName: String, uid: Int): Boolean {
         val prefs = ShizukuSettings.getPreferences()
         val template = resolve(prefs.getString(KEY_NEW_APPS, null), user()) ?: return true
-        val known = knownKey(packageName, uid) in prefs.getStringSet(KEY_KNOWN, emptySet())!!
         return runCatching {
+            val known = knownKey(packageName, uid) in prefs.getStringSet(KEY_KNOWN, emptySet())!! && UsageInsight.hasEntry(uid)
             // A server from before the scopes limits nothing.
             val current = UsageInsight.scopes(uid) ?: return true
             forNewApp(known, current, template)?.let { UsageInsight.setScopes(uid, it.first, it.second) }
