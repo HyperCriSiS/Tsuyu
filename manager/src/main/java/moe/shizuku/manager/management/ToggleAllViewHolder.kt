@@ -30,13 +30,8 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
 
     override fun onClick(v: View) {
         // What the switch shows decides, not a new read: turning off must never grant.
-        if (switchWidget.isChecked) {
-            setAllEnabled(false)
-            switchWidget.isChecked = areAllEnabled()
-        } else v.context.confirmGrant(v.context.getString(R.string.home_apps_allow_all)) {
-            setAllEnabled(true)
-            switchWidget.isChecked = areAllEnabled()
-        }
+        if (switchWidget.isChecked) setAllEnabled(false)
+        else v.context.confirmGrant(v.context.getString(R.string.home_apps_allow_all)) { setAllEnabled(true) }
     }
 
     override fun onBind() {
@@ -50,28 +45,33 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
     override fun onRecycle() {}
 
     private fun setAllEnabled(enabled: Boolean) {
-        val items = adapter.getItems()
+        // The rows may not show a change yet that is on its way.
+        if (AuthorizationManager.pendingChanges > 0) return
+        val adapter = adapter
+        val apps = adapter.getItems<Any>().filterIsInstance<PackageInfo>()
         var failed = false
-        for (item in items) {
-            if (item is PackageInfo) {
-                val pi = item
+        AuthorizationManager.change({
+            for (pi in apps) {
+                val uid = pi.applicationInfo!!.uid
                 try {
                     if (enabled) {
                         // A timed grant stays one.
-                        if (!AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid).on) {
-                            AuthorizationManager.grant(pi.packageName, pi.applicationInfo!!.uid, template = true)
+                        if (!AuthorizationManager.state(pi.packageName, uid).on) {
+                            AuthorizationManager.grant(pi.packageName, uid, template = true)
                         }
                     } else {
-                        AuthorizationManager.revoke(pi.packageName, pi.applicationInfo!!.uid)
+                        AuthorizationManager.revoke(pi.packageName, uid)
                     }
+                    AuthorizationManager.state(pi.packageName, uid)
                 } catch (e: AuthorizationManager.TemplateNotAppliedException) {
                     failed = true
                 } catch (e: Exception) {}
             }
+        }) {
+            if (failed) Toast.makeText(itemView.context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
+            // As a range with a payload: the activity then reads the grants it sorts by again.
+            adapter.notifyItemRangeChanged(0, adapter.itemCount, Any())
         }
-        if (failed) Toast.makeText(itemView.context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
-        // As a range with a payload: the activity then reads the grants it sorts by again.
-        adapter.notifyItemRangeChanged(0, items.size, Any())
     }
 
     private fun areAllEnabled(): Boolean {
@@ -81,12 +81,7 @@ class ToggleAllViewHolder(private val binding: AppListToggleAllBinding) : BaseVi
         }
         for (item in items) {
             if (item is PackageInfo) {
-                val pi = item
-                try {
-                    if (!AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid).on) return false
-                } catch (e: Exception) {
-                    return false
-                }
+                if (AuthorizationManager.lastState(item.packageName, item.applicationInfo!!.uid)?.on != true) return false
             }
         }
         return true

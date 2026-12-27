@@ -134,17 +134,20 @@ object ShizukuStateMachine {
         // A pending start (after a boot or an update) must not bring it back either.
         androidx.work.WorkManager.getInstance(appContext).cancelUniqueWork("adb_start_worker")
         if (get() == State.STARTING) stopStartUntil = SystemClock.elapsedRealtime() + STOP_START_LIMIT_MS
-        if (!Shizuku.pingBinder()) {
+        // Not pinged, and not asked to exit on this thread: a server that hangs would never answer.
+        if (Shizuku.getBinder()?.isBinderAlive != true) {
             // Without a server no death would ever end STOPPING.
             set(State.STOPPED)
             return
         }
         set(State.STOPPING, byUser = true)
-        // Android 18 denies this to the app and only the server can do it, so before it exits and not in setDead.
-        if (ShizukuSettings.getAutoDisableUsbDebugging() && Build.VERSION.SDK_INT >= 37) thread {
-            SettingsHelper.putGlobal(appContext, Settings.Global.ADB_ENABLED, 0)
+        thread {
+            // Android 18 denies this to the app and only the server can do it, so before it exits and not in setDead.
+            if (ShizukuSettings.getAutoDisableUsbDebugging() && Build.VERSION.SDK_INT >= 37) {
+                SettingsHelper.putGlobal(appContext, Settings.Global.ADB_ENABLED, 0)
+            }
             runCatching { Shizuku.exit() }
-        } else runCatching { Shizuku.exit() }
+        }
     }
 
     // Until when a server that comes up is told to exit again: a stop during a start cannot take back

@@ -100,13 +100,18 @@ class HomeAppsViewHolder(
         })
     }
 
+    private fun lastState(pi: PackageInfo) = AuthorizationManager.lastState(pi.packageName, pi.applicationInfo!!.uid)
+
     // Binder calls fail when the service dies while the list is shown; the card hides on the next reload.
-    /** Null when the read failed: then nothing is known, which is not the same as off. */
+    /** Null when the read failed: then nothing is known, which is not the same as off. Only inside [AuthorizationManager.change]. */
     private fun state(pi: PackageInfo) =
         runCatching { AuthorizationManager.state(pi.packageName, pi.applicationInfo!!.uid) }.getOrNull()
 
     /** Built once per bind: labels and grants cost a call each, typing only filters. */
     private var entries: List<Pair<PackageInfo, AppEntry>> = emptyList()
+
+    /** The apps whose own change is on its way, by [entry]. Until the server has answered, another tap on them changes nothing. */
+    private val changing = HashSet<String>()
 
     /** What the rows show, by [entry]. The buttons act on this and not on a new read. */
     private val states = HashMap<String, AuthorizationManager.GrantState?>()
@@ -135,7 +140,8 @@ class HomeAppsViewHolder(
         get() = ShizukuSettings.getPreferences().getStringSet("paused_apps", emptySet())!!
         set(value) = ShizukuSettings.getPreferences().edit().putStringSet("paused_apps", value).apply()
 
-    private fun setGranted(pi: PackageInfo, on: Boolean, log: Boolean = true) {
+    /** Changes the access and reads it again. Only inside [AuthorizationManager.change]. */
+    private fun setGranted(pi: PackageInfo, on: Boolean, log: Boolean = true): AuthorizationManager.GrantState? {
         val ai = pi.applicationInfo!!
         val label = ai.loadLabel(itemView.context.packageManager).toString()
         try {
@@ -150,9 +156,20 @@ class HomeAppsViewHolder(
                 if (log) ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, label)
             }
         } catch (e: AuthorizationManager.TemplateNotAppliedException) {
-            Toast.makeText(itemView.context, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
+            showToast(itemView.context.getString(R.string.scopes_not_saved))
         } catch (ignored: Exception) {
             // adb without the needed permission (the card above explains this), or the service died.
+        }
+        return state(pi)
+    }
+
+    private fun showToast(text: String) = main.post { Toast.makeText(itemView.context, text, Toast.LENGTH_LONG).show() }
+
+    /** Changes several apps, as the rows show them. So not while a change is on its way that they do not show yet. */
+    private fun changeAll(done: () -> Unit = {}, work: () -> Unit) {
+        if (AuthorizationManager.pendingChanges == 0) AuthorizationManager.change(work) {
+            done()
+            onChanged()
         }
     }
 
@@ -160,7 +177,7 @@ class HomeAppsViewHolder(
         val context = itemView.context
         val apps = data
         states.clear()
-        apps.forEach { states[entry(it)] = state(it) }
+        apps.forEach { states[entry(it)] = lastState(it) }
         fun isOn(pi: PackageInfo) = states[entry(pi)]?.on == true
         // An app that has access is not new: the template for new apps never changes it.
         ScopeTemplates.markKnown(apps.filter(::isOn).map { ScopeTemplates.knownKey(it.packageName, it.applicationInfo!!.uid) })
@@ -188,8 +205,8 @@ class HomeAppsViewHolder(
         chips.action.setOnClickListener {
             val change = {
                 // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
-                apps.filter { isOn(it) == allGranted }.forEach { setGranted(it, !allGranted) }
-                onChanged()
+                val others = apps.filter { isOn(it) == allGranted }
+                changeAll { others.forEach { setGranted(it, !allGranted) } }
             }
             if (allGranted) change() else context.confirmGrant(context.getString(actionLabel), change)
         }
@@ -200,31 +217,29 @@ class HomeAppsViewHolder(
             if (pausedApps.isEmpty()) {
                 // A failed read is not "off": such an app is turned off as well.
                 val on = entries.filter { states[entry(it.first)]?.on != false }
-                on.forEach { setGranted(it.first, false, log = false) }
-                val after = on.associate { it.first to state(it.first) }
                 // A timed grant just ends: "Resume" would turn it into a permanent one.
-                // Keep only what was really turned off, for adb without the needed permission.
-                paused = on.map { it.first }
-                    .filter { states[entry(it)]?.granted == true && after[it]?.granted == false }
-                    .map { entry(it) }.toSet()
-                val left = on.filter { after[it.first]?.on != false }
-                if (left.isEmpty()) ActivityLog.add(ActivityLog.Event.APPS_PAUSED)
-                else {
-                    // Not "all apps paused": the log names what was turned off, the user sees what was not.
-                    (on - left).forEach { ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, it.second.label) }
-                    Toast.makeText(context, context.getString(R.string.home_apps_still_allowed,
-                        left.joinToString { it.second.label }), Toast.LENGTH_LONG).show()
+                val lasting = on.map { it.first }.filter { states[entry(it)]?.granted == true }
+                changeAll {
+                    val after = on.associate { it.first to setGranted(it.first, false, log = false) }
+                    // Keep only what was really turned off, for adb without the needed permission.
+                    paused = lasting.filter { after[it]?.granted == false }.map { entry(it) }.toSet()
+                    val left = on.filter { after[it.first]?.on != false }
+                    if (left.isEmpty()) ActivityLog.add(ActivityLog.Event.APPS_PAUSED)
+                    else {
+                        // Not "all apps paused": the log names what was turned off, the user sees what was not.
+                        (on - left).forEach { ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, it.second.label) }
+                        showToast(context.getString(R.string.home_apps_still_allowed, left.joinToString { it.second.label }))
+                    }
                 }
-                onChanged()
             } else context.confirmGrant(context.getString(R.string.home_apps_resume)) {
                 // Apps that were uninstalled since are not in the list anymore.
                 val stored = apps.filter { entry(it) in pausedApps }
-                stored.forEach { setGranted(it, true, log = false) }
-                // What could not be turned on stays for the next try.
-                val failed = stored.filterNot { state(it)?.granted == true }
-                paused = failed.map { entry(it) }.toSet()
-                if (failed.size < stored.size) ActivityLog.add(ActivityLog.Event.APPS_RESUMED)
-                onChanged()
+                changeAll {
+                    // What could not be turned on stays for the next try.
+                    val failed = stored.filterNot { setGranted(it, true, log = false)?.granted == true }
+                    paused = failed.map { entry(it) }.toSet()
+                    if (failed.size < stored.size) ActivityLog.add(ActivityLog.Event.APPS_RESUMED)
+                }
             }
         }
 
@@ -245,19 +260,14 @@ class HomeAppsViewHolder(
             chips.action.setOnClickListener {
                 // An app with a timed grant shows as on and is skipped: it must not become permanent.
                 val off = picked().filterNot(::isOn)
-                val change = {
-                    off.forEach { setGranted(it, true) }
-                    endSelection()
-                    onChanged()
-                }
+                val change = { changeAll(::endSelection) { off.forEach { setGranted(it, true) } } }
                 if (off.isEmpty()) change() else context.confirmGrant(context.getString(R.string.apps_allow), change)
             }
             chips.action2.isVisible = true
             chips.action2.setOnClickListener {
                 // A failed read is not "off": such an app is turned off as well.
-                picked().filter { states[entry(it)]?.on != false }.forEach { setGranted(it, false) }
-                endSelection()
-                onChanged()
+                val on = picked().filter { states[entry(it)]?.on != false }
+                changeAll(::endSelection) { on.forEach { setGranted(it, false) } }
             }
             chips.action3.setOnClickListener {
                 applyTemplate(context, pickedEntries().map { (pi, app) -> Triple(app.label, pi.packageName, pi.applicationInfo!!.uid) }) {
@@ -331,23 +341,25 @@ class HomeAppsViewHolder(
                     ?: context.getString(R.string.home_apps_allowed)
                 else context.getString(if (state?.denied == true) R.string.home_apps_denied else R.string.home_apps_wants_access)
                 // The row must not stay on once the time is over.
-                if (until > 0) row.root.postDelayed({ if (row.root.isAttachedToWindow) show(state(pi)) },
-                    maxOf(until - System.currentTimeMillis(), 1000L))
+                if (until > 0) row.root.postDelayed({
+                    if (row.root.isAttachedToWindow) AuthorizationManager.change({ state(pi) }) { show(lastState(pi)) }
+                }, maxOf(until - System.currentTimeMillis(), 1000L))
             }
             show(states[entry(pi)])
             val toggle = {
                 // What the row shows decides, not a new read: once a timed grant has run out, turning off
                 // the row that still shows "on" would otherwise grant for good.
+                val grant = !on
                 val change = {
-                    setGranted(pi, !on)
-                    show(state(pi))
-                    onChanged()
+                    if (changing.add(entry(pi))) AuthorizationManager.change({ setGranted(pi, grant) }) {
+                        changing -= entry(pi)
+                        show(lastState(pi))
+                        onChanged()
+                    }
                 }
-                if (on) change() else {
-                    // A tap or drag has moved the switch already. It goes on once the screen lock is passed.
-                    show(states[entry(pi)])
-                    context.confirmGrant(app.label, change)
-                }
+                // A tap or drag has moved the switch already. It follows once the screen lock is passed and the server has answered.
+                show(states[entry(pi)])
+                if (grant) context.confirmGrant(app.label, change) else change()
             }
             // With the access log on, the row shows it. Otherwise a tap on an app with access opens
             // its scopes, and on any other app it turns the access on. The switch always changes the access,

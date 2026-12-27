@@ -13,9 +13,11 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.AdbPairingTutorialActivity
@@ -86,9 +88,12 @@ object StartActions {
             val tcpPort = manualAdbPort(
                 tcpMode = tcpMode,
                 findListener = { findListeningAdbTcpPort() },
+                // Off the main thread: on Android 18 only the server can do this, and it may hang.
                 ensureEnabled = {
-                    SettingsHelper.enableAdb(context)
-                    SettingsHelper.isAdbEnabled(context)
+                    withContext(Dispatchers.IO) {
+                        SettingsHelper.enableAdb(context)
+                        SettingsHelper.isAdbEnabled(context)
+                    }
                 },
                 afterEnable = {
                     // A stale property can survive reboot. Give a newly enabled adbd time to start.

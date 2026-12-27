@@ -15,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.authorization.sanitizeLabel
+import moe.shizuku.manager.utils.ShizukuSystemApis
 import rikka.lifecycle.Resource
 
 class AppsViewModel(application: Application) : AndroidViewModel(application) {
@@ -38,12 +39,14 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
                 )) {
                     list.add(pi)
                     val ai = pi.applicationInfo!!
-                    val granted = AuthorizationManager.granted(pi.packageName, ai.uid)
+                    val granted = AuthorizationManager.state(pi.packageName, ai.uid).granted
                     if (granted) count++
                     cache.add(AppEntry(pi.packageName, sanitizeLabel(ai.loadLabel(appContext.packageManager)), granted,
                         ai.sourceDir.orEmpty(), ai.icon, ai.uid))
                 }
                 AppsCache.save(cache)
+                // The lists show the names of other users, and must not ask the server for them.
+                ShizukuSystemApis.getUsers(useCache = true)
                 if (!onlyCount) _packages.postValue(Resource.success(list))
                 _grantedCount.postValue(Resource.success(count))
             } catch (e: CancellationException) {

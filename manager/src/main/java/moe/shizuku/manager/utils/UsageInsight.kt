@@ -14,6 +14,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.authorization.sanitizeLabel
 import rikka.shizuku.Shizuku
 import rikka.shizuku.server.ServerConstants
+import java.util.concurrent.Executors
 
 /** What the apps do with their access: sends the settings to the server and reads what it recorded. */
 object UsageInsight {
@@ -46,11 +47,15 @@ object UsageInsight {
         }
     }
 
+    // One call after another, so that the settings of the last one are what the server ends up with. One that hangs
+    // holds up only this thread.
+    private val worker = Executors.newSingleThreadExecutor()
+
     /**
      * The server forgets the settings when it stops, so they are sent on every start and change. It
      * answers with the apps that are using it, see [onServerEvent].
      */
-    fun pushOptions() {
+    fun pushOptions() = worker.execute {
         val options = (if (isAccessLogEnabled()) ServerConstants.USAGE_OPTION_ACCESS_LOG else 0) or
             (if (isIndicatorEnabled()) ServerConstants.USAGE_OPTION_INDICATOR else 0) or
             (if (ShizukuSettings.getBlockRequests()) ServerConstants.USAGE_OPTION_BLOCK_REQUESTS else 0)
