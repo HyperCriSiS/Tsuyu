@@ -8,7 +8,7 @@ Tsuyu needs the rights of adb or root. It gets them in one of three ways:
 
 - **Wireless debugging**, Android 11 or newer, no computer needed. Do this while connected to Wi-Fi:
   1. Open **Settings > About phone** and tap **Build number** seven times. This unlocks Developer options.
-  2. Tap **Pair** in Tsuyu. It opens Developer options. Turn on **USB debugging** and **Wireless debugging**.
+  2. Tap **Pair** in Tsuyu, then **Developer options** in the guide. Turn on **USB debugging** and **Wireless debugging**.
   3. Tap the text **Wireless debugging**, then **Pair device with pairing code**. Enter the code in the notification from Tsuyu.
   4. Go back to Tsuyu and tap **Start**. Pairing is needed only once.
 - **A computer**, any Android version. Turn on **USB debugging**, connect the device and allow the computer on its screen. Then run the command that Tsuyu shows under **Start from a computer**. It needs `adb` from the [Android platform tools](https://developer.android.com/tools/releases/platform-tools). Without root, repeat this after each reboot.
@@ -126,7 +126,7 @@ With **Block new requests** on, apps without access are denied without being ask
 
 ### Confirm access with screen lock
 
-With **Confirm access with screen lock** on, Tsuyu asks for biometrics or the screen lock before an app gets access. This covers the request dialog, the switches in Tsuyu's app lists, **Allow all**, **Resume** and restoring a backup. Taking access away never asks.
+With **Confirm access with screen lock** on, Tsuyu asks for biometrics or the screen lock before an app gets access. This covers the request dialog, the switches in Tsuyu's app lists, **Turn all on**, **Resume** and restoring a backup. Taking access away never asks.
 
 After you confirm once in Tsuyu's own lists, further grants there do not ask again for 30 seconds, so you can allow several apps in a row. A request that an app raises always asks.
 
