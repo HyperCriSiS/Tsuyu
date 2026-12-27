@@ -141,6 +141,7 @@ object UpdateRestart {
 
     /** A start failed for good. If it was the restart for this app version, the next binder may try once more. */
     fun onStartFailed() {
+        StartReason.onFailed()
         val prefs = ShizukuSettings.getLocalPreferences()
         if (!mayRetry(BuildConfig.VERSION_CODE, prefs.getInt(KEY, 0), prefs.getInt(KEY_RETRIED, 0))) return
         prefs.edit().remove(KEY).putInt(KEY_RETRIED, BuildConfig.VERSION_CODE).apply()
