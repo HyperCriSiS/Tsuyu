@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.content.pm.Signature
 import android.net.Uri
 import android.os.Build
 import android.provider.DocumentsContract
@@ -263,10 +264,11 @@ object Backup {
     @Suppress("DEPRECATION")
     internal fun signers(pi: PackageInfo): List<String> {
         val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.signingInfo?.apkContentsSigners else pi.signatures
-        return signatures.orEmpty().map { signature ->
-            MessageDigest.getInstance("SHA-256").digest(signature.toByteArray()).joinToString("") { "%02x".format(it) }
-        }
+        return signatures.orEmpty().map(::digest)
     }
+
+    internal fun digest(signature: Signature) =
+        MessageDigest.getInstance("SHA-256").digest(signature.toByteArray()).joinToString("") { "%02x".format(it) }
 
     @Suppress("DEPRECATION")
     internal fun packageInfo(packageName: String, userId: Int): PackageInfo? {

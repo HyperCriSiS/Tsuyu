@@ -139,6 +139,14 @@ After you confirm once in Tsuyu's own lists, further grants there do not ask aga
 
 The terminal app asks for access the first time, like any other app. What it left running in the background ends when it loses its access.
 
+## Updates
+
+Tsuyu looks for a new version on its GitHub releases page when you open it, and in the background if you turn on **Search in the background** under **Settings**.
+
+- While Tsuyu runs, its own service installs the update. Android then neither asks for confirmation nor for the permission to install unknown apps. If your device does not let adb install apps, Android asks as usual.
+- **Install updates automatically** does the same without you, for updates found in the background.
+- The service restarts with the new version afterwards. Turn off **Restart service after updates** to do that yourself.
+
 ## Backup and restore
 
 Settings under **Backup** saves Tsuyu's settings and the permanent access of apps as a file:

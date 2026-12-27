@@ -4,15 +4,19 @@ import android.content.Context
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import android.app.ActivityManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.util.Log
 import android.widget.Toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 import moe.shizuku.manager.MainActivity
@@ -95,7 +99,10 @@ object UpdateHelper {
         val tag_name: String,
         val prerelease: Boolean,
         val assets: List<GitHubAsset>
-    )
+    ) {
+        /** Tsuyu itself, by its file name: the release may carry another app too, which would not install over this one. */
+        fun apk(): GitHubAsset? = assets.firstOrNull { it.name.startsWith("shizuku-") && it.name.endsWith(".apk") }
+    }
 
     @Serializable
     data class GitHubAsset(
@@ -108,7 +115,7 @@ object UpdateHelper {
 
     suspend fun checkAndInstallUpdates() {
         when (checkForUpdate()) {
-            true -> update()
+            true -> install()
             false -> toast(R.string.update_latest_installed)
             null -> toast(R.string.update_check_failed)
         }
@@ -123,7 +130,8 @@ object UpdateHelper {
             Version.parse(ShizukuSettings.getLastPromptedVersion())
                 ?: Version.parse(getVersionName())
                 ?: return false
-        return if (isUpdateAvailable()) latestRelease.version > lastPromptedVersion else false
+        // Nobody asked for this search, so nobody hears that it failed.
+        return if (isUpdateAvailable(quiet = true)) latestRelease.version > lastPromptedVersion else false
     }
 
     /** Null when the check gave no answer: GitHub was not reachable or lists no release to compare with. */
@@ -141,7 +149,17 @@ object UpdateHelper {
         return available == true
     }
 
-    const val EXTRA_UPDATE = "update"
+    private const val EXTRA_UPDATE = "update"
+    private const val KEY_REQUEST = "update_request"
+
+    /** What the notification sends along. Every app can open the home screen, but none may start an update with it. */
+    private val requestSecret: String
+        get() = ShizukuSettings.getLocalPreferences().run {
+            getString(KEY_REQUEST, null) ?: Token.generateToken().also { edit().putString(KEY_REQUEST, it).apply() }
+        }
+
+    fun isRequest(intent: Intent) = intent.getStringExtra(EXTRA_UPDATE)?.let { it == requestSecret } == true
+
     private const val CHANNEL = "updates"
     private const val NOTIFICATION_ID = 4
 
@@ -157,12 +175,20 @@ object UpdateHelper {
             ?: Version.parse(getVersionName()) ?: return
         // Each version is handled once: a failed or interrupted quiet install is not retried on every run.
         if (version <= handled) return
-        prefs.edit().putString(KEY_LAST_BACKGROUND_VERSION, version.toString()).apply()
-        ActivityLog.add(ActivityLog.Event.UPDATE_FOUND, version.toString())
-        if (prefs.getBoolean(KEY_AUTO_INSTALL, false) && canInstall() && !needsSigningKey() && installQuietly()) return
-        notifyUpdate(version.toString())
+        val name = version.toString()
+        // The process ended or Android stopped the work in the middle of the install. So far nobody heard of the version.
+        val interrupted = prefs.getString(KEY_STARTED_BACKGROUND_VERSION, null) == name
+        if (!interrupted) {
+            prefs.edit().putString(KEY_STARTED_BACKGROUND_VERSION, name).apply()
+            ActivityLog.add(ActivityLog.Event.UPDATE_FOUND, name)
+        }
+        val quietly = !interrupted && prefs.getBoolean(KEY_AUTO_INSTALL, false) &&
+            (canInstall() || ShizukuStateMachine.isRunning()) && !needsSigningKey()
+        if (!quietly || !installQuietly()) notifyUpdate(name)
+        prefs.edit().putString(KEY_LAST_BACKGROUND_VERSION, name).apply()
     }
 
+    private const val KEY_STARTED_BACKGROUND_VERSION = "update_started_background_version"
     private const val KEY_LAST_BACKGROUND_VERSION = "update_last_background_version"
     private const val KEY_PENDING_UPDATE = "update_pending"
 
@@ -171,9 +197,19 @@ object UpdateHelper {
     // Returns false when the install failed or needs the user. On success Android replaces
     // this process, so the call usually never returns.
     private suspend fun installQuietly(): Boolean {
+        // The user is updating right now.
+        if (!installing.tryLock()) return true
         // Any failure returns false, so the caller still posts the notification for this version.
         return try {
             val apk = downloadApk()
+            // Nobody asked for it now, but whoever has Tsuyu open gets it back.
+            installThroughServer(apk, reopen = isOnScreen()).let {
+                if (it != false) return it == true
+                if (!canInstall()) {
+                    ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, serverRefusal)
+                    return false
+                }
+            }
             withTimeoutOrNull(120_000) {
                 suspendCancellableCoroutine { cont ->
                     appContext.installPackage(apk, onUserAction = { if (cont.isActive) cont.resume(false) }) { ok, msg ->
@@ -186,8 +222,49 @@ object UpdateHelper {
             if (e is CancellationException) throw e
             ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
             false
+        } finally {
+            installing.unlock()
         }
     }
+
+    // One at a time: another download would overwrite the file that is being installed.
+    private val installing = Mutex()
+
+    /**
+     * The running server installs the update, as "adb install" does. That needs no confirmation and no
+     * permission to install unknown apps. On success Android ends this process, so what is left to do is part
+     * of the command, in the background where it outlives the shell that the server ends with its client.
+     * False when no server answers or the manufacturer does not let adb install: then Android has to ask. Null
+     * when there was no answer in time: it may still install, so nothing else should.
+     */
+    private suspend fun installThroughServer(apk: File, reopen: Boolean): Boolean? = withContext(Dispatchers.IO) {
+        // One that hangs would take the whole time.
+        if (ServerShell.run("true") == null) {
+            serverRefusal = "no answer from the server"
+            return@withContext false
+        }
+        val user = UserHandleCompat.myUserId()
+        val install = "cmd package install -r -i ${app.packageName} --user $user -S ${apk.length()} <&3"
+        // Older Android ends what it finds of the app once more, just after the install.
+        val open = if (reopen) " && sleep 1 && am start --user $user -n ${app.packageName}/${MainActivity::class.java.name}" else ""
+        val output = ServerShell.run("sh", "-c", "exec 3<&0; { $install$open; } 2>&1 & wait",
+            input = apk, timeoutSeconds = SERVER_INSTALL_TIMEOUT)
+        if (output == null) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, "no answer from the server")
+        else if ("Success" !in output) {
+            serverRefusal = output.trim()
+            Log.w("UpdateHelper", "install through the server: $serverRefusal")
+        }
+        output?.contains("Success")
+    }
+
+    private const val SERVER_INSTALL_TIMEOUT = 120L
+
+    /** Why the server did not install the last update. */
+    private var serverRefusal = ""
+
+    /** Whether the user is looking at the app right now, and not only its service runs. */
+    private fun isOnScreen() = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
+        .importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
 
     private fun notifyUpdate(version: String) {
         val nm = NotificationManagerCompat.from(appContext)
@@ -196,7 +273,7 @@ object UpdateHelper {
                 .setName(appContext.getString(R.string.notification_channel_updates)).build()
         )
         val intent = Intent(appContext, MainActivity::class.java)
-            .putExtra(EXTRA_UPDATE, true)
+            .putExtra(EXTRA_UPDATE, requestSecret)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         // A request code of its own: with the shared 0, another notification's intent would replace the extra.
         val pi = PendingIntent.getActivity(appContext, NOTIFICATION_ID, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -214,8 +291,22 @@ object UpdateHelper {
         withContext(Dispatchers.IO) {
             val apk = latestRelease.download()
             val apkPackageName = appContext.packageManager.getPackageArchiveInfo(apk.path, 0)?.packageName
-            if (app.packageName == apkPackageName) apk else apk.changePackageName(app.packageName)
+            if (app.packageName == apkPackageName) return@withContext apk
+            // Android checks who signed an update. This copy signs it anew, so nobody else would notice.
+            if (apk.signers() != listOf(RELEASE_SIGNER)) {
+                apk.delete()
+                throw SecurityException("The update is not signed with the key of the releases")
+            }
+            apk.changePackageName(app.packageName)
         }
+
+    /** The old flag, because Android 9 and 10 do not answer the new one for a file. */
+    @Suppress("DEPRECATION")
+    private fun File.signers(): List<String> =
+        appContext.packageManager.getPackageArchiveInfo(path, PackageManager.GET_SIGNATURES)?.signatures.orEmpty().map(Backup::digest)
+
+    /** SHA-256 of the certificate that signs the releases on GitHub. */
+    private const val RELEASE_SIGNER = "4afa08986e42abe977e868efb14129d707371497241c498501d964c858183103"
 
     /** Set by the screen that can ask the user for the key file. */
     var signingKeyRequest: (() -> Unit)? = null
@@ -242,17 +333,21 @@ object UpdateHelper {
         return canInstall()
     }
 
-    suspend fun update() {
-        if (!::latestRelease.isInitialized && !isUpdateAvailable()) return
+    private fun askToInstall() {
+        pendingUpdate = true
+        appContext.startActivity(
+            Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+    }
 
-        if (!canInstall()) {
-            pendingUpdate = true
-            appContext.startActivity(
-                Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}"))
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            )
-            return
-        }
+    /** Checks again, because the offer may be old: another version or another channel may count by now. */
+    suspend fun update() {
+        if (isUpdateAvailable()) install()
+    }
+
+    private suspend fun install() {
+        if (!canInstall() && !ShizukuStateMachine.isRunning()) return askToInstall()
 
         if (needsSigningKey()) {
             signingKeyRequest?.invoke()
@@ -261,7 +356,16 @@ object UpdateHelper {
         }
 
         toast(R.string.update_downloading)
+        // A second tap only shows again what is going on.
+        if (!installing.tryLock()) return
+        try {
+            downloadAndInstall()
+        } finally {
+            installing.unlock()
+        }
+    }
 
+    private suspend fun downloadAndInstall() {
         val apk = try {
             downloadApk()
         } catch (e: Exception) {
@@ -269,6 +373,14 @@ object UpdateHelper {
             toast(R.string.update_download_failed)
             return
         }
+
+        // The user asked for the update here, so the new version shows up again in place of the old one.
+        when (installThroughServer(apk, reopen = isOnScreen())) {
+            true -> return
+            null -> return toast(R.string.update_failed)
+            false -> Unit
+        }
+        if (!canInstall()) return askToInstall()
 
         // Staging copies the whole APK into the installer session, so it stays off the main thread.
         try {
@@ -337,9 +449,7 @@ object UpdateHelper {
                     val version =
                         Version.parse(release.tag_name)
                             ?: return@mapNotNull null
-                    val asset =
-                        release.assets.firstOrNull { it.name.endsWith(".apk") }
-                            ?: return@mapNotNull null
+                    val asset = release.apk() ?: return@mapNotNull null
 
                     Release(
                         version = version,

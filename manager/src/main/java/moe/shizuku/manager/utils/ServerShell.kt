@@ -1,6 +1,7 @@
 package moe.shizuku.manager.utils
 
 import android.os.ParcelFileDescriptor
+import java.io.File
 import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
@@ -14,15 +15,19 @@ object ServerShell {
     private const val TIMEOUT_SECONDS = 3L
 
     /**
-     * The output of the command. Null when no server runs, when the command fails, or when a hung server
-     * does not answer in time.
+     * The output of the command, which reads [input] if there is one. Null when no server runs, when the
+     * command fails, or when a hung server does not answer in time.
      */
-    fun run(vararg command: String, timeoutSeconds: Long = TIMEOUT_SECONDS): String? {
+    fun run(vararg command: String, input: File? = null, timeoutSeconds: Long = TIMEOUT_SECONDS): String? {
         val binder = Shizuku.getBinder() ?: return null
         var started: IRemoteProcess? = null
         val task = FutureTask {
             val process = IShizukuService.Stub.asInterface(binder).newProcess(arrayOf(*command), null, null)
             started = process
+            // A command that gives up early closes its end. What it says about it still counts.
+            if (input != null) runCatching {
+                ParcelFileDescriptor.AutoCloseOutputStream(process.outputStream).use { out -> input.inputStream().use { it.copyTo(out) } }
+            }
             val output = ParcelFileDescriptor.AutoCloseInputStream(process.inputStream).bufferedReader().use { it.readText() }
             output.takeIf { process.waitFor() == 0 }
         }
