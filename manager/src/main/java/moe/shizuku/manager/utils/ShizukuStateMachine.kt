@@ -121,8 +121,6 @@ object ShizukuStateMachine {
     /** A start ended: gives STARTING back, unless a newer start owns the state by now. */
     fun startEnded(start: Int) {
         if (starts.get() != start) return
-        // Its start command is done, so no server of it is left to stop.
-        stopStartUntil = 0
         // Not pinged: the server that the start was to replace may hang.
         if (get() == State.STARTING) set(if (Shizuku.getBinder()?.isBinderAlive == true) State.RUNNING else State.STOPPED)
     }
@@ -133,8 +131,7 @@ object ShizukuStateMachine {
     fun stopByUser() {
         ShizukuSettings.setServerExpectedBoot(-1)
         // A pending start (after a boot or an update) must not bring it back either.
-        androidx.work.WorkManager.getInstance(appContext).cancelUniqueWork("adb_start_worker")
-        StartReason.onFailed()
+        ShizukuReceiverStarter.cancel(appContext)
         if (get() == State.STARTING) stopStartUntil = SystemClock.elapsedRealtime() + STOP_START_LIMIT_MS
         // Not pinged, and not asked to exit on this thread: a server that hangs would never answer.
         if (Shizuku.getBinder()?.isBinderAlive != true) {
@@ -162,10 +159,16 @@ object ShizukuStateMachine {
         get() == State.STOPPING && stoppingByUser && SystemClock.elapsedRealtime() - stopAskedAt >= STOP_LIMIT_MS
 
     // Until when a server that comes up is told to exit again: a stop during a start cannot take back
-    // a start command that is already on its way. A new start ends it.
+    // a start command that is already on its way. Its server may come after the end of that start, so only
+    // a new start ends this.
     @Volatile
     private var stopStartUntil = 0L
     private const val STOP_START_LIMIT_MS = 60_000L
+
+    /** The server of a start that was stopped is wanted after all. */
+    fun keepNextServer() {
+        stopStartUntil = 0
+    }
 
     /** Tells the server after how long without use it stops itself, 0 for never. */
     fun sendIdleTimeout() {

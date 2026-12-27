@@ -4,7 +4,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.os.SystemClock
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.core.content.ContextCompat
@@ -49,17 +48,16 @@ class StateTileService : TileService() {
     }
 
     companion object {
-        private const val BINDER_WAIT_MS = 2_000L
+        private const val BINDER_WAIT_MS = 3_000L
 
         /**
-         * Starts ([start] true) or stops (false) the server; null toggles it. Blocks for up to [BINDER_WAIT_MS].
+         * Starts ([start] true) or stops (false) the server; null toggles it. May block in a process younger than [BINDER_WAIT_MS].
          * [openApp] runs when a start needs the app in the foreground.
          */
         fun switchServer(context: Context, start: Boolean?, openApp: () -> Unit) {
-            // The caller can be a cold app process; give a running server time to hand over its binder first,
-            // or it would be restarted instead of stopped.
-            val deadline = SystemClock.elapsedRealtime() + BINDER_WAIT_MS
-            while (!ShizukuStateMachine.isRunning() && SystemClock.elapsedRealtime() < deadline) Thread.sleep(100)
+            // Without the binder a running server would be restarted instead of stopped. Any other wait would let a
+            // stop come after a start that was asked for later.
+            ShizukuStateMachine.awaitBinder(BINDER_WAIT_MS)
 
             when (switchFor(start, ShizukuStateMachine.get(), ShizukuStateMachine.isStopStuck())) {
                 Switch.STOP -> ShizukuStateMachine.stopByUser()

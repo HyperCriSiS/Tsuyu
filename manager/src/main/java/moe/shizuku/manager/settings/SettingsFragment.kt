@@ -55,7 +55,6 @@ import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.receiver.BootCompleteReceiver
 import moe.shizuku.manager.receiver.BootReminderReceiver
-import moe.shizuku.manager.receiver.NotifCancelReceiver
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.worker.BackupWorker
@@ -860,7 +859,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         val context = requireContext()
         if (!ShizukuStateMachine.isRunning() || !needsRestart(setting, newValue)) {
             applyChange()
-            context.sendBroadcast(Intent(context, NotifCancelReceiver::class.java))
+            // Takes back a restart that still waits and is no longer needed. Without the service it is a start that waits,
+            // or a restart under way. Both read the new setting.
+            if (ShizukuStateMachine.isRunning()) ShizukuReceiverStarter.cancel(context)
         } else {
             val message = buildString {
                 append(context.getString(R.string.settings_restart_dialog_message))

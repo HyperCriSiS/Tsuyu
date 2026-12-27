@@ -16,6 +16,7 @@ import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -26,6 +27,7 @@ import moe.shizuku.manager.app.AppBarActivity
 import moe.shizuku.manager.home.StartActions
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.ShizukuStateMachine.State
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.databinding.StarterActivityBinding
 import rikka.lifecycle.Resource
@@ -70,6 +72,7 @@ class StarterActivity : AppBarActivity() {
             }
             binding.text1.text = output
         }
+        viewModel.stopped.observe(this) { finish() }
     }
 
     private var hasStarted = false
@@ -101,6 +104,11 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
 
     val output = _output as LiveData<Resource<StringBuilder>>
 
+    private val _stopped = MutableLiveData<Unit>()
+
+    /** The user stopped Tsuyu in another way, as with the tile, while this waited for the server. */
+    val stopped = _stopped as LiveData<Unit>
+
     /** The user closed the dialog about the error. The screen gets the same output again when it is recreated. */
     var errorSeen = false
 
@@ -124,13 +132,19 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(handler) {
             if (root) startRoot()
             else start = AdbStarter.startAdb(appContext, port, { log(it) })
-            Starter.waitForBinder({ log(it) })
+            val waiting = launch { Starter.waitForBinder({ log(it) }) }
+            val end = ShizukuStateMachine.asFlow().first { it == State.RUNNING || it == State.STOPPED }
+            if (end == State.STOPPED) {
+                // No server comes any more, and that is no error.
+                waiting.cancel()
+                _stopped.postValue(Unit)
+            }
         }
     }
 
     /** The user left while this waited for the server. One that still comes is noticed all the same. */
     override fun onCleared() {
-        if (ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING) start?.let { ShizukuStateMachine.startEnded(it) }
+        if (ShizukuStateMachine.get() == State.STARTING) start?.let { ShizukuStateMachine.startEnded(it) }
     }
 
     private fun log(line: String? = null, error: Throwable? = null) {
