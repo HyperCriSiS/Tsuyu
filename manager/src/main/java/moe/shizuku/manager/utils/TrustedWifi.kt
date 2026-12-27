@@ -108,6 +108,13 @@ object TrustedWifi {
         }
     }
 
+    /** Whether Android prefers another network, as mobile data next to a Wi-Fi without internet. A VPN does not tell what it uses. */
+    fun isWifiSecondary(context: Context): Boolean {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
+        val default = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
+        return !default.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) && !default.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+    }
+
     private var callback: ConnectivityManager.NetworkCallback? = null
 
     /** Follows Wi-Fi changes while wireless debugging stays on only on trusted networks, and not at all otherwise. */

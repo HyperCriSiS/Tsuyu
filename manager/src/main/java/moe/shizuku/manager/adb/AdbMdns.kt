@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.Observer
@@ -11,6 +13,7 @@ import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.NetworkInterface
 import java.net.ServerSocket
+import java.util.concurrent.CopyOnWriteArraySet
 
 @RequiresApi(Build.VERSION_CODES.R)
 class AdbMdns(
@@ -34,14 +37,30 @@ class AdbMdns(
         nsdManager.resolveService(it, ResolveListener(this, it))
     }
 
+    // What Android 14 and newer is asked right now. It goes on until there is an answer.
+    private val resolving = CopyOnWriteArraySet<ResolveListener>()
+
     fun start() = discovery.start()
 
-    fun stop() = discovery.stop()
+    fun stop() {
+        discovery.stop()
+        // One may just have been answered.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            for (listener in resolving) runCatching { nsdManager.stopServiceResolution(listener) }
+        }
+        resolving.clear()
+    }
 
     private fun onServiceFound(info: NsdServiceInfo) {
         discovery.onFound(info)
+        lookUp(info)
+    }
+
+    private fun lookUp(info: NsdServiceInfo) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            nsdManager.resolveService(info, ResolveListener(this, info))
+            val listener = ResolveListener(this, info)
+            resolving += listener
+            nsdManager.resolveService(info, listener)
         } else {
             resolveQueue.add(info)
         }
@@ -57,13 +76,21 @@ class AdbMdns(
         if (!discovery.isLookingUp(info)) return
         val host = resolved?.host?.hostAddress
         val port = resolved?.port ?: 0
-        val found = host != null && NetworkInterface.getNetworkInterfaces()
+        val own = host != null && NetworkInterface.getNetworkInterfaces()
             .asSequence()
             .any { networkInterface ->
                 networkInterface.inetAddresses
                     .asSequence()
                     .any { host == it.hostAddress }
-            } && isPortAvailable(host, port)
+            }
+        val found = own && isPortAvailable(host!!, port)
+        if (own && !found && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            // For some time after a search Android answers from its memory, with the port from before wireless debugging
+            // went off and on again. The new port gets there after about a second, which Android does not tell. The question
+            // is [info] again, because Android does not take back its own answer. Older versions have no such memory.
+            Handler(Looper.getMainLooper()).postDelayed({ if (discovery.isLookingUp(info)) lookUp(info) }, LOOK_UP_AGAIN_MS)
+            return
+        }
         if (found) {
             serviceName = resolved?.serviceName
             observer.onChanged(host!! to port)
@@ -125,6 +152,7 @@ class AdbMdns(
         override fun onServiceResolved(nsdServiceInfo: NsdServiceInfo) = onAnswer(nsdServiceInfo)
 
         private fun onAnswer(resolved: NsdServiceInfo?) {
+            adbMdns.resolving -= this
             try {
                 adbMdns.onLookedUp(info, resolved)
             } finally {
@@ -137,6 +165,7 @@ class AdbMdns(
         const val TLS_CONNECT = "_adb-tls-connect._tcp"
         const val TLS_PAIRING = "_adb-tls-pairing._tcp"
         const val TAG = "AdbMdns"
+        private const val LOOK_UP_AGAIN_MS = 2_000L
     }
 }
 
