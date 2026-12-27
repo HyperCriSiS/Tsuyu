@@ -57,6 +57,7 @@ class HomeAppsViewHolder(
         fun creator(onChanged: () -> Unit) = Creator<List<PackageInfo>> { inflater: LayoutInflater, parent: ViewGroup? ->
             val outer = HomeItemContainerBinding.inflate(inflater, parent, false)
             val inner = HomeSectionBinding.inflate(inflater, outer.root, true)
+            outer.fitSection()
             outer.root.isClickable = false
             outer.root.isFocusable = false
             HomeAppsViewHolder(inner, outer.root, onChanged)
@@ -64,31 +65,38 @@ class HomeAppsViewHolder(
     }
 
     private val filterBar = AppsFilterBar.attach(binding, ::bindRows)
+    private val chips get() = filterBar.binding
 
-    /** The rows picked while "Select" is on, by [entry]. */
+    /** Whether the rows are picked for one action on several apps. A long press on a row starts it. */
+    private var selecting = false
+
+    /** The rows picked while [selecting], by [entry]. With none left the selection ends. */
     private val selected = HashSet<String>()
+
+    private fun activity() = runCatching { itemView.context.asActivity<ComponentActivity>() }.getOrNull()
 
     private val leaveSelection = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
-            filterBar.selecting = false
+            // On another tab nobody sees the selection, so the back key also does what it does without one.
+            val seen = itemView.isShown
+            endSelection()
+            if (!seen) activity()?.onBackPressedDispatcher?.onBackPressed()
         }
+    }
+
+    private fun endSelection() {
+        if (!selecting) return
+        selected.clear()
+        onBind()
     }
 
     init {
         binding.title.setText(R.string.tab_apps)
-        filterBar.onSelecting { on ->
-            selected.clear()
-            leaveSelection.remove()
-            if (on) runCatching { itemView.context.asActivity<ComponentActivity>() }.getOrNull()
-                ?.onBackPressedDispatcher?.addCallback(leaveSelection)
-            onBind()
-        }
-        // Off screen, the back key must not be taken for a selection nobody sees.
+        chips.templates.setOnClickListener { showTemplates(itemView.context) }
+        // Scrolled off screen, the back key must not be taken for a selection nobody sees.
         itemView.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(v: View) {}
-            override fun onViewDetachedFromWindow(v: View) {
-                filterBar.selecting = false
-            }
+            override fun onViewDetachedFromWindow(v: View) = endSelection()
         })
     }
 
@@ -157,14 +165,13 @@ class HomeAppsViewHolder(
         // An app that has access is not new: the template for new apps never changes it.
         ScopeTemplates.markKnown(apps.filter(::isOn).map { ScopeTemplates.knownKey(it.packageName, it.applicationInfo!!.uid) })
         entries = distinctLabels(apps.map { label(it) to it.packageName })
-            .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i])) }
+            .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i]), uid = apps[i].applicationInfo!!.uid) }
         val count = entries.count { it.second.granted }
         // Once ever, as soon as an app has access: a snackbar needs the row to be on screen.
         if (count > 0) itemView.post {
             if (itemView.isAttachedToWindow && ShizukuSettings.takeScopesHint())
-                // With the access log on, a tap opens the log.
-                SnackbarHelper.show(context, itemView, context.getString(if (UsageInsight.isAccessLogEnabled())
-                    R.string.home_apps_scopes_hint_log else R.string.home_apps_scopes_hint), Snackbar.LENGTH_LONG)
+                // With the access log on, the tap opens the log, which leads to the scopes.
+                SnackbarHelper.show(context, itemView, context.getString(R.string.home_apps_scopes_hint), Snackbar.LENGTH_LONG)
         }
         binding.summary.isVisible = true
         val pausedApps = paused
@@ -177,8 +184,8 @@ class HomeAppsViewHolder(
 
         val allGranted = count == apps.size
         actionLabel = if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all
-        binding.action.isVisible = apps.size > 1
-        binding.action.setOnClickListener {
+        chips.action.isVisible = apps.size > 1
+        chips.action.setOnClickListener {
             val change = {
                 // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
                 apps.filter { isOn(it) == allGranted }.forEach { setGranted(it, !allGranted) }
@@ -187,9 +194,9 @@ class HomeAppsViewHolder(
             if (allGranted) change() else context.confirmGrant(context.getString(actionLabel), change)
         }
 
-        binding.action2.isVisible = pausedApps.isNotEmpty() || count > 0
+        chips.action2.isVisible = pausedApps.isNotEmpty() || count > 0
         action2Label = if (pausedApps.isEmpty()) R.string.home_apps_pause_all else R.string.home_apps_resume
-        binding.action2.setOnClickListener {
+        chips.action2.setOnClickListener {
             if (pausedApps.isEmpty()) {
                 // A failed read is not "off": such an app is turned off as well.
                 val on = entries.filter { states[entry(it.first)]?.on != false }
@@ -221,28 +228,42 @@ class HomeAppsViewHolder(
             }
         }
 
-        if (filterBar.selecting) {
-            // Apps that are gone are no longer picked.
-            selected.retainAll(apps.map(::entry).toSet())
+        // Apps that are gone are no longer picked.
+        selected.retainAll(apps.map(::entry).toSet())
+        if (selecting && selected.isEmpty()) {
+            selecting = false
+            leaveSelection.remove()
+        }
+        chips.action3.isVisible = selecting
+        chips.templates.isVisible = !selecting
+        if (selecting) chips.sort.isVisible = false
+        if (selecting) {
             // Only what the search shows: the user does not see the other picked apps.
-            fun picked() = filterBar.apply(entries) { it.second }.map { it.first }.filter { entry(it) in selected }
-            binding.action.isVisible = true
-            binding.action.setOnClickListener {
+            fun pickedEntries() = filterBar.apply(entries) { it.second }.filter { entry(it.first) in selected }
+            fun picked() = pickedEntries().map { it.first }
+            chips.action.isVisible = true
+            chips.action.setOnClickListener {
                 // An app with a timed grant shows as on and is skipped: it must not become permanent.
                 val off = picked().filterNot(::isOn)
                 val change = {
                     off.forEach { setGranted(it, true) }
-                    filterBar.selecting = false
+                    endSelection()
                     onChanged()
                 }
-                if (off.isEmpty()) change() else context.confirmGrant(context.getString(R.string.button_allow), change)
+                if (off.isEmpty()) change() else context.confirmGrant(context.getString(R.string.apps_allow), change)
             }
-            binding.action2.isVisible = true
-            binding.action2.setOnClickListener {
+            chips.action2.isVisible = true
+            chips.action2.setOnClickListener {
                 // A failed read is not "off": such an app is turned off as well.
                 picked().filter { states[entry(it)]?.on != false }.forEach { setGranted(it, false) }
-                filterBar.selecting = false
+                endSelection()
                 onChanged()
+            }
+            chips.action3.setOnClickListener {
+                applyTemplate(context, pickedEntries().map { (pi, app) -> Triple(app.label, pi.packageName, pi.applicationInfo!!.uid) }) {
+                    endSelection()
+                    onChanged()
+                }
             }
         }
 
@@ -262,6 +283,8 @@ class HomeAppsViewHolder(
         }.start()
     }
 
+    private fun enableActions(enabled: Boolean) = listOf(chips.action, chips.action2, chips.action3).forEach { it.isEnabled = enabled }
+
     private fun bindRows() {
         val context = itemView.context
         val locale = context.resources.configuration.locales[0]
@@ -272,12 +295,16 @@ class HomeAppsViewHolder(
         // The number of picked apps the buttons act on.
         fun showPicked() {
             val picked = shown.count { entry(it.first) in selected }
-            binding.action.text = String.format(locale, "%s (%d)", context.getString(R.string.button_allow), picked)
-            binding.action2.text = String.format(locale, "%s (%d)", context.getString(R.string.apps_revoke), picked)
+            chips.action.text = String.format(locale, "%s (%d)", context.getString(R.string.apps_allow), picked)
+            chips.action2.text = String.format(locale, "%s (%d)", context.getString(R.string.apps_revoke), picked)
+            chips.action3.text = String.format(locale, "%s (%d)", context.getString(R.string.apps_apply_template), picked)
+            // A search may hide every picked app.
+            enableActions(picked > 0)
         }
-        if (filterBar.selecting) showPicked() else {
-            binding.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
-            binding.action2.text = context.getString(action2Label).let {
+        if (selecting) showPicked() else {
+            enableActions(true)
+            chips.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
+            chips.action2.text = context.getString(action2Label).let {
                 if (action2Label == R.string.home_apps_resume) it else bulkLabel(it, entries.size, shown.size, locale)
             }
         }
@@ -324,25 +351,33 @@ class HomeAppsViewHolder(
             }
             // With the access log on, the row shows it. Otherwise a tap on an app with access opens
             // its scopes, and on any other app it turns the access on. The switch always changes the access,
-            // whether it is tapped or dragged.
+            // whether it is tapped or dragged. While apps are picked, a tap picks the row.
             row.switchWidget.setOnCheckedChangeListener { _, checked -> if (!showing && checked != on) toggle() }
             row.root.setOnClickListener {
                 when {
-                    filterBar.selecting -> {
+                    selecting -> {
                         row.checkbox.toggle()
                         if (row.checkbox.isChecked) selected += entry(pi) else selected -= entry(pi)
-                        showPicked()
+                        if (selected.isEmpty()) endSelection() else showPicked()
                     }
                     UsageInsight.isAccessLogEnabled() -> showAccessLog(context, app.label, ai.uid, pi.packageName)
                     on -> showScopes(context, app.label, ai.uid, pi.packageName, onChanged)
                     else -> toggle()
                 }
             }
-            row.switchWidget.isVisible = !filterBar.selecting
-            row.checkbox.isVisible = filterBar.selecting
+            // The switch is a stop of its own for screen readers, which would only say "off, switch".
+            row.switchWidget.contentDescription = app.label
+            row.switchWidget.isVisible = !selecting
+            row.checkbox.isVisible = selecting
             row.checkbox.isChecked = entry(pi) in selected
+            // A long press picks the row and starts the selection. While it is on, it acts like a tap.
             row.root.setOnLongClickListener {
-                showScopes(context, app.label, ai.uid, pi.packageName, onChanged)
+                if (selecting) row.root.performClick() else {
+                    selected += entry(pi)
+                    selecting = true
+                    activity()?.onBackPressedDispatcher?.addCallback(leaveSelection)
+                    onBind()
+                }
                 true
             }
             row.root.tag = entry(pi)
