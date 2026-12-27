@@ -32,6 +32,7 @@ final class WifiWatch {
     }
 
     /** Main thread only. A new watch reports the network the device is on right away. */
+    @SuppressLint("MissingPermission") // The shell and root have it.
     void update(int usageOptions) {
         boolean watch = (usageOptions & USAGE_OPTION_WATCH_WIFI) != 0;
         if (watch == (callback != null)) {
@@ -67,7 +68,7 @@ final class WifiWatch {
     }
 
     /** The server is no app and has no context. Android checks that the package of the context belongs to the caller. */
-    @SuppressLint({"PrivateApi", "DiscouragedPrivateApi"})
+    @SuppressLint({"PrivateApi", "DiscouragedPrivateApi", "SoonBlockedPrivateApi"})
     private static ConnectivityManager connectivityManager() throws ReflectiveOperationException {
         Class<?> type = Class.forName("android.app.ActivityThread");
         Constructor<?> constructor = type.getDeclaredConstructor();
