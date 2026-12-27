@@ -7,8 +7,10 @@ import android.util.ArrayMap;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import moe.shizuku.starter.ServiceStarter;
 import rikka.shizuku.server.util.Android17Compat;
@@ -65,10 +67,23 @@ public class ShizukuUserServiceManager extends UserServiceManager {
         });
     }
 
+    /** Of apps that are gone for their user only, or with it. The APK stays for the others, so nothing else tells. */
+    public void removeUserServicesOfRemovedApps() {
+        Set<Integer> uids;
+        synchronized (recordUids) {
+            uids = new HashSet<>(recordUids.values());
+        }
+        for (int uid : uids) {
+            if (RemovedApps.isGone(uid)) {
+                removeUserServicesForUid(uid);
+            }
+        }
+    }
+
     // Called when the package lost its grant
     @Override
-    public void removeUserServicesForPackage(String packageName) {
-        removeUrgently(() -> super.removeUserServicesForPackage(packageName));
+    public void removeUserServicesForPackage(String packageName, int userId) {
+        removeUrgently(() -> super.removeUserServicesForPackage(packageName, userId));
     }
 
     private void removeUrgently(Runnable removal) {

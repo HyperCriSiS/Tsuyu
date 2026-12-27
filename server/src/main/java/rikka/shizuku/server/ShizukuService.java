@@ -63,6 +63,7 @@ import rikka.shizuku.ShizukuApiConstants;
 import rikka.shizuku.TsuyuConstants;
 import rikka.shizuku.server.api.IContentProviderUtils;
 import rikka.shizuku.server.ktx.HandlerKt;
+import rikka.shizuku.server.ops.ProviderShim;
 import rikka.shizuku.server.util.HandlerUtil;
 import rikka.shizuku.server.util.InstalledPackagesCompat;
 import rikka.shizuku.server.util.UserHandleCompat;
@@ -489,7 +490,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         int userId = UserHandleCompat.getUserId(uid);
         for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
             ActivityManagerApis.forceStopPackageNoThrow(packageName, userId);
-            onPermissionRevoked(packageName);
+            onPermissionRevoked(packageName, userId);
         }
         endUse(uid);
     }
@@ -556,7 +557,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 if (!allowed) {
                     record.allowed = false;
                     ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
-                    onPermissionRevoked(record.packageName);
+                    onPermissionRevoked(record.packageName, UserHandleCompat.getUserId(record.uid));
                 }
             }
 
@@ -599,9 +600,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
-    private void onPermissionRevoked(String packageName) {
+    private void onPermissionRevoked(String packageName, int userId) {
         // TODO add runtime permission listener
-        getUserServiceManager().removeUserServicesForPackage(packageName);
+        getUserServiceManager().removeUserServicesForPackage(packageName, userId);
     }
 
     private ParcelableListSlice<PackageInfo> getApplications(int userId) {
@@ -921,10 +922,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final ArrayList<String> revokedToReport = new ArrayList<>();
 
     /**
-     * Revokes the grants that were not used for the time chosen in the manager. Runs whenever the manager
-     * sends its settings, which it does at every server start, and once a day. Nothing is revoked on the
-     * first day the server runs, and an app with a live process, user service or remote process (which
-     * ends with its process) counts as using its grant.
+     * Drops what is left of apps that are gone, then revokes the grants that were not used for the time chosen in
+     * the manager. Runs whenever the manager sends its settings, which it does at every server start, and once a
+     * day. Nothing is revoked on the first day the server runs, and an app with a live process, user service or
+     * remote process (which ends with its process) counts as using its grant.
      */
     private final Runnable revokeUnusedCheck = new Runnable() {
 
@@ -932,14 +933,21 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         public void run() {
             Handler handler = HandlerKt.getWorkerHandler();
             handler.removeCallbacks(this);
+            getUserServiceManager().removeUserServicesOfRemovedApps();
+            for (int uid : configManager.uids()) {
+                // In a profile the app gets the same UID when it is installed again, but it is a new one then.
+                if (RemovedApps.isGone(uid)) {
+                    LOGGER.i("remove config for uid %d since it has gone", uid);
+                    configManager.remove(uid);
+                    UserServiceProcesses.killClient(uid);
+                }
+            }
             int days = SystemClock.elapsedRealtime() - startTime < UnusedGrants.DAY ? 0 : revokeUnusedDays;
             long now = System.currentTimeMillis();
             for (int uid : configManager.unusedGrants(now, days)) {
                 List<String> names = PackageManagerApis.getPackagesForUidNoThrow(uid);
                 if (names.isEmpty()) {
-                    // The app is gone.
-                    configManager.remove(uid);
-                    UserServiceProcesses.killClient(uid);
+                    // No answer: an app that is gone has no entry anymore.
                     continue;
                 }
                 if (!clientManager.findClients(uid).isEmpty() || getUserServiceManager().hasUserServices(uid)) {
@@ -1119,7 +1127,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 // Also after a failed call, or the reference stays for as long as the server runs.
                 if (provider != null) {
                     try {
-                        ActivityManagerApis.removeContentProviderExternal(name, null);
+                        ProviderShim.remove(name, null, userId);
                     } catch (Throwable tr) {
                         LOGGER.w(tr, "removeContentProviderExternal");
                     }
@@ -1259,7 +1267,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         } finally {
             if (provider != null) {
                 try {
-                    ActivityManagerApis.removeContentProviderExternal(name, token);
+                    ProviderShim.remove(name, token, userId);
                 } catch (Throwable tr) {
                     LOGGER.w(tr, "removeContentProviderExternal");
                 }
