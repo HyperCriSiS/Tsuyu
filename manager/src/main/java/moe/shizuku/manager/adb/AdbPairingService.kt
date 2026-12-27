@@ -161,12 +161,15 @@ class AdbPairingService : Service() {
     private fun startSearch() {
         synchronized(this) { hintDue = true }
         if (started) {
-            // Android ends the search after a "no" to its device picker. The next tap on "Pair" searches again.
-            adbMdns?.start()
-            return
+            // Another tap on "Pair". The search before may be over, after a "no" to the device picker of Android, or find
+            // nothing: without access to the local network Android tells only the picker, also once the access is there.
+            adbMdns?.stop()
+        } else {
+            started = true
+            adbMdns = AdbMdns(this, AdbMdns.TLS_PAIRING, onEnded = ::showHint, observer = observer)
         }
-        started = true
-        adbMdns = AdbMdns(this, AdbMdns.TLS_PAIRING, onEnded = ::showHint, observer = observer).apply { start() }
+        adbMdns?.start()
+        hintJob?.cancel()
         hintJob = scope.launch {
             delay(SEARCH_HINT_MS)
             showHint()

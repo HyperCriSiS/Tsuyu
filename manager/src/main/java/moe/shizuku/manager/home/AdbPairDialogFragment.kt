@@ -148,19 +148,9 @@ class AdbPairDialogFragment : DialogFragment() {
         super.onActivityCreated(savedInstanceState)
 
         val context = requireContext()
-        val inMultiScreenOrDisplay = (requireActivity().isInMultiWindowMode
-                || (requireActivity().window?.decorView?.display?.displayId ?: -1) > 0)
-
-        binding.text1.isVisible = inMultiScreenOrDisplay
-        binding.text2.isVisible = !inMultiScreenOrDisplay
         // The last step is about the notification. Here the field for the code appears in this dialog.
         binding.text1.text = getString(R.string.dialog_adb_pairing_message).substringBeforeLast('\n')
-
-        if (inMultiScreenOrDisplay) {
-            dialog?.setTitle(R.string.dialog_adb_pairing_discovery)
-        } else {
-            dialog?.setTitle(R.string.dialog_adb_pairing_title)
-        }
+        showWhatToDo()
 
         viewModel.result.observe(this) {
             if (it == null) {
@@ -184,6 +174,24 @@ class AdbPairDialogFragment : DialogFragment() {
                 }
             }
         }
+    }
+
+    override fun onMultiWindowModeChanged(isInMultiWindowMode: Boolean) {
+        super.onMultiWindowModeChanged(isInMultiWindowMode)
+        showWhatToDo()
+    }
+
+    /** The split screen comes first, and may be opened or closed while this dialog is there. */
+    private fun showWhatToDo() {
+        val dialog = dialog ?: return
+        val inMultiScreenOrDisplay = (requireActivity().isInMultiWindowMode
+                || (requireActivity().window?.decorView?.display?.displayId ?: -1) > 0)
+        // Not next to the field for the code.
+        val searching = inMultiScreenOrDisplay && !binding.pairingCode.isVisible
+
+        binding.text1.isVisible = searching
+        binding.text2.isVisible = !inMultiScreenOrDisplay
+        dialog.setTitle(if (searching) R.string.dialog_adb_pairing_discovery else R.string.dialog_adb_pairing_title)
     }
 
     fun show(fragmentManager: FragmentManager) {

@@ -38,11 +38,9 @@ class AdbPairingTutorialActivity : AppBarActivity() {
         
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        notificationEnabled = isNotificationEnabled()
-
-        if (notificationEnabled) {
-            startPairingService()
-        }
+        // onResume starts the search once they are on. Not when this only starts anew, as after turning the device: the
+        // search that goes on may ask for the code already.
+        notificationEnabled = savedInstanceState?.getBoolean(KEY_NOTIFICATIONS) ?: false
 
         binding.apply {
             syncNotificationEnabled()
@@ -59,6 +57,11 @@ class AdbPairingTutorialActivity : AppBarActivity() {
                 SettingsPage.Notifications.NotificationSettings.launch(context)
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_NOTIFICATIONS, notificationEnabled)
     }
 
     private fun syncNotificationEnabled() {
@@ -129,5 +132,9 @@ class AdbPairingTutorialActivity : AppBarActivity() {
                 startService(intent)
             }
         }
+    }
+
+    private companion object {
+        const val KEY_NOTIFICATIONS = "notifications"
     }
 }
