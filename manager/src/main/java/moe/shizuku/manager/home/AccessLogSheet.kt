@@ -44,7 +44,7 @@ fun showAccessLog(context: Context, label: CharSequence, uid: Int, packageName: 
                 ServerConstants.ACCESS_SHELL -> context.getString(R.string.access_log_shell)
                 ServerConstants.ACCESS_USER_SERVICE -> context.getString(R.string.access_log_user_service)
                 // The name comes from the app.
-                else -> sanitizeLabel(access.name)
+                else -> if (access.name in SERVICE_NAMES) serviceLabel(context, access.name) else sanitizeLabel(access.name)
             }
             row.summary.isVisible = true
             row.summary.text = context.getString(R.string.access_log_entry, access.count, dateFormat.format(access.last))
