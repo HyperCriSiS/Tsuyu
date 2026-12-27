@@ -32,6 +32,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import kotlin.collections.ArraysKt;
 import rikka.hidden.compat.PackageManagerApis;
@@ -127,6 +128,9 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
 
     private final ShizukuConfig config;
 
+    /** The UIDs with access that this server has seen with the runtime permission. */
+    private final Set<Integer> heldPermission = ConcurrentHashMap.newKeySet();
+
     public ShizukuConfigManager() {
         this.config = load();
 
@@ -211,6 +215,9 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
                     }
                 }
 
+                if (allowed && (values & ConfigManager.FLAG_ALLOWED) != 0) {
+                    heldPermission.add(uid);
+                }
                 // Without a decision there is no entry: the app is new, also with the UID of one that was here before.
                 if (entry != null || values != 0) {
                     updateLocked(uid, packages, GrantSync.MASK, values);
@@ -537,6 +544,34 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
     public void update(int uid, List<String> packages, int mask, int values) {
         synchronized (this) {
             updateLocked(uid, packages, mask, values);
+        }
+        if ((mask & ConfigManager.MASK_PERMISSION) == 0) {
+            return;
+        }
+        heldPermission.remove(uid);
+        try {
+            if ((values & ConfigManager.FLAG_ALLOWED) != 0
+                    && Android17Compat.checkPermission(PERMISSION, uid) == PackageManager.PERMISSION_GRANTED) {
+                heldPermission.add(uid);
+            }
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "checkPermission");
+        }
+    }
+
+    /** Whether the user took the runtime permission away in the settings of Android since this server has seen it. */
+    boolean isRevokedInAndroid(int uid) {
+        ShizukuConfig.PackageEntry entry = peek(uid);
+        if (entry == null || !heldPermission.contains(uid)) {
+            return false;
+        }
+        try {
+            boolean granted = Android17Compat.checkPermission(PERMISSION, uid) == PackageManager.PERMISSION_GRANTED;
+            return GrantSync.revokedInAndroid(entry.flags, true, granted, granted || isPermissionCheckReliable());
+        } catch (Throwable tr) {
+            // No answer is no no.
+            LOGGER.w(tr, "checkPermission");
+            return false;
         }
     }
 

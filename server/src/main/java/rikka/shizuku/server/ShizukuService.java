@@ -282,6 +282,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
 
         isManager = MANAGER_APPLICATION_ID.equals(requestPackageName);
+        if (!isManager) {
+            checkRuntimePermission(callingUid);
+        }
 
         // Looked up under the lock too: two calls of one process must not both add a record.
         synchronized (this) {
@@ -616,8 +619,23 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
+    /**
+     * Ends the access of an app whose runtime permission the user took away in the settings of Android. That ends the
+     * app, so its next process tells, but not what it runs through the server.
+     */
+    private void checkRuntimePermission(int uid) {
+        if (!configManager.isRevokedInAndroid(uid)) {
+            return;
+        }
+        LOGGER.i("the runtime permission of uid %d was taken away in the settings of Android", uid);
+        try {
+            setFlagsForUid(uid, GrantSync.MASK, 0);
+        } catch (RemoteException e) {
+            LOGGER.w(e, "setFlagsForUid");
+        }
+    }
+
     private void onPermissionRevoked(String packageName, int userId) {
-        // TODO add runtime permission listener
         getUserServiceManager().removeUserServicesForPackage(packageName, userId);
     }
 
@@ -939,10 +957,11 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final ArrayList<String> revokedToReport = new ArrayList<>();
 
     /**
-     * Drops what is left of apps that are gone, then revokes the grants that were not used for the time chosen in
-     * the manager. Runs whenever the manager sends its settings, which it does at every server start, and once a
-     * day. Nothing is revoked on the first day the server runs, and an app with a live process, user service or
-     * remote process (which ends with its process) counts as using its grant.
+     * Drops what is left of apps that are gone, ends the grants that were taken away in the settings of Android, then
+     * revokes those that were not used for the time chosen in the manager. Runs whenever the manager sends its
+     * settings, which it does at every server start, and once a day. No grant counts as unused on the first day the
+     * server runs, and an app with a live process, user service or remote process (which ends with its process)
+     * counts as using its grant.
      */
     private final Runnable revokeUnusedCheck = new Runnable() {
 
@@ -957,6 +976,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     LOGGER.i("remove config for uid %d since it has gone", uid);
                     configManager.remove(uid);
                     UserServiceProcesses.killClient(uid);
+                } else {
+                    checkRuntimePermission(uid);
                 }
             }
             int days = SystemClock.elapsedRealtime() - startTime < UnusedGrants.DAY ? 0 : revokeUnusedDays;

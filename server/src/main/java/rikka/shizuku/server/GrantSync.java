@@ -34,6 +34,20 @@ final class GrantSync {
         return stored & ConfigManager.FLAG_DENIED;
     }
 
+    /**
+     * Whether the user took the access away in the settings of Android. Only a runtime permission that was there and is
+     * gone says so: some devices take the grant and do not keep it.
+     *
+     * @param stored   the stored flags of the UID
+     * @param held     whether this server has seen the app with the runtime permission
+     * @param granted  whether the app holds it now
+     * @param reliable false on ROMs that report every runtime permission as denied
+     */
+    static boolean revokedInAndroid(int stored, boolean held, boolean granted, boolean reliable) {
+        return held && !granted && reliable
+                && (stored & ConfigManager.FLAG_ALLOWED) != 0 && (stored & ServerConstants.FLAG_CONFIG_ONLY) == 0;
+    }
+
     /** Whether a change of the flags of an entry has to be written at once instead of with the usual delay. */
     static boolean permissionChanged(int oldFlags, int newFlags) {
         return ((oldFlags ^ newFlags) & ConfigManager.MASK_PERMISSION) != 0;
