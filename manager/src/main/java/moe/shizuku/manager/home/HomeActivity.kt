@@ -7,6 +7,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.Manifest
 import android.net.Uri
 import android.os.Build
@@ -65,17 +66,26 @@ abstract class HomeActivity : AppBarActivity() {
 
     private val homeModel: HomeViewModel by viewModels()
 
-    private val localNetworkRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    private val permissionRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
         // After a second refusal Android no longer shows the prompt; the app settings are the only way left.
-        if (!granted && !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_LOCAL_NETWORK)) {
+        if (granted[Manifest.permission.ACCESS_LOCAL_NETWORK] == false &&
+            !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_LOCAL_NETWORK)) {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
         }
         updateTabs()
     }
 
-    /** Asks for local network access, which a start after a reboot needs on Android 17 to run without a prompt. */
-    fun requestLocalNetwork() {
-        if (StartActions.isLocalNetworkMissing(this)) localNetworkRequest.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+    /**
+     * Asks for what is missing: the local network, which a start after a reboot needs on Android 17 to run without
+     * a prompt, and notifications, the only way to hear of something that failed in the background.
+     */
+    fun askForPermissions(localNetwork: Boolean = false, notifications: Boolean = false) {
+        val missing = listOfNotNull(
+            Manifest.permission.ACCESS_LOCAL_NETWORK.takeIf { localNetwork && StartActions.isLocalNetworkMissing(this) },
+            NOTIFICATIONS.takeIf { notifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED },
+        )
+        if (missing.isNotEmpty()) permissionRequest.launch(missing.toTypedArray())
     }
 
     // A hidden copy signs its own updates and gets the key for that from the file saved while hiding.
@@ -230,7 +240,12 @@ abstract class HomeActivity : AppBarActivity() {
         }
         homeModel.checkBatteryOptimization()
 
-        if (savedInstanceState == null && ShizukuSettings.getStartOnBoot(this)) requestLocalNetwork()
+        if (savedInstanceState == null) {
+            val boot = ShizukuSettings.getStartOnBoot(this)
+            // Who said no to notifications is only asked again when turning on something that needs them.
+            askForPermissions(localNetwork = boot, notifications = (boot || ShizukuSettings.getWatchdog()) &&
+                !shouldShowRequestPermissionRationale(NOTIFICATIONS))
+        }
 
         appsModel.grantedCount.observe(this) {
             if (it.status == Status.SUCCESS) {
@@ -457,6 +472,7 @@ abstract class HomeActivity : AppBarActivity() {
         const val EXTRA_SHOW_PAIRING_DIALOG = "show_pairing_dialog"
         const val EXTRA_START_SERVICE_VIA_WADB = "start_service_via_wadb"
         private const val KEY_TAB = "tab"
+        private const val NOTIFICATIONS = "android.permission.POST_NOTIFICATIONS"
     }
 
 }
