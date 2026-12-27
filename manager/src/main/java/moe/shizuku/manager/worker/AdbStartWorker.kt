@@ -329,6 +329,12 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     UpdateRestart.onStartFailed()
                     return Result.failure()
                 }
+                // Twice in vain in a Wi-Fi that has no internet, as one with a login page. Each further attempt would ask
+                // for that network again, and the wait before it gets long. In a Wi-Fi that Android prefers the start goes
+                // on at once.
+                if (runAttemptCount >= 1 && e !is WirelessLockedException && AdbEnvironment.readForWifi(applicationContext).wifiRequired &&
+                    TrustedWifi.isWifiSecondary(applicationContext)
+                ) return waitForWifi(kind, preferred = true)
                 if (e is NoBinderException || ignored.none { it.isInstance(e) }) showErrorNotification(applicationContext, e)
                 // Not FAILED: that ends the log, and the retry that follows may still succeed.
                 BootLog.add(BootLog.Event.RETRY, e.message ?: e.javaClass.simpleName)
@@ -346,10 +352,10 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     private fun isCanceled() =
         WorkManager.getInstance(applicationContext).getWorkInfoById(id).get()?.state?.isFinished != false
 
-    /** Wi-Fi is gone since this start was queued: queued again as it was, it waits for the next one. */
-    private fun waitForWifi(kind: Kind): Result {
+    /** Wi-Fi is gone since this start was queued: queued again as it was, it waits for the next one. [preferred]: see [enqueue]. */
+    private fun waitForWifi(kind: Kind, preferred: Boolean = false): Result {
         updateNotification(applicationContext, WorkerState.AWAITING_WIFI, kind)
-        enqueue(applicationContext, kind.prepareOnly, kind.force, inputData.getString(KEY_START_ID).orEmpty())
+        enqueue(applicationContext, kind.prepareOnly, kind.force, inputData.getString(KEY_START_ID).orEmpty(), preferredWifi = preferred)
         return Result.retry()
     }
 
@@ -384,20 +390,21 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
     companion object {
         // force: restart a running server. Without it the worker leaves a server alone that came up meanwhile.
         // watchWifi: without Wi-Fi, ask the system to call WifiAvailableReceiver once it is there.
+        // preferredWifi: wait until Wi-Fi is the default network, also while another one is connected.
         fun enqueue(
             context: Context, prepareOnly: Boolean = false, force: Boolean = false,
-            startId: String = ActivityLog.startId, watchWifi: Boolean = true,
+            startId: String = ActivityLog.startId, watchWifi: Boolean = true, preferredWifi: Boolean = false,
         ) {
             val cb = Constraints.Builder()
             // Also for a restart after an update: with no TCP port open, the search over Wi-Fi has to wait for it.
-            if (lacksWifi(context)) {
+            if (preferredWifi || lacksWifi(context)) {
                 cb.setRequiredNetworkRequest(anyWifi(), NetworkType.UNMETERED)
                 // Only a start on boot is recorded, see BootLog.accepts.
                 if (BootLog.entries().lastOrNull()?.event != BootLog.Event.WAITING_WIFI) BootLog.add(BootLog.Event.WAITING_WIFI)
                 // The constraint alone looks at the default network only, which a Wi-Fi without internet is not next
                 // to mobile data, and can leave the start in its backoff or delay once Wi-Fi is back.
-                // The system keeps this watch even when the process dies.
-                if (watchWifi) runCatching {
+                // The system keeps this watch even when the process dies. A Wi-Fi that is there would set it off at once.
+                if (watchWifi && !preferredWifi) runCatching {
                     context.getSystemService(ConnectivityManager::class.java)
                         .registerNetworkCallback(anyWifi(), WifiAvailableReceiver.pendingIntent(context, prepareOnly, force, startId))
                 }.onFailure { Log.w(AppConstants.TAG, "Cannot watch for Wi-Fi", it) }
