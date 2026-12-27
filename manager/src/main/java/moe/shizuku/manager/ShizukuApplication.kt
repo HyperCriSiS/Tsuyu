@@ -64,6 +64,8 @@ class ShizukuApplication : Application() {
 
     private fun init(context: Context) {
         ShizukuSettings.initialize(context)
+        // Before anything reads the settings, or writes them because a server is there.
+        ShizukuSettings.forgetOtherInstallation(context)
         ShizukuSettings.migrateAutomationIntents(context)
         // The setting travels with a backup, the component state does not.
         context.packageManager.setComponentEnabled(
@@ -94,7 +96,10 @@ class ShizukuApplication : Application() {
 
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
         // A reinstall or a restore of the settings brings the intervals back, but not their scheduled work.
-        if (Backup.intervalDays() > 0) runCatching { BackupWorker.schedule(context) }
+        if (Backup.intervalDays() > 0) runCatching {
+            Backup.stopWithoutFolder(context)
+            BackupWorker.schedule(context)
+        }
         if (UpdateCheckWorker.isEnabled()) runCatching { UpdateCheckWorker.schedule(context) }
     }
 

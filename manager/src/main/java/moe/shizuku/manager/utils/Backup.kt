@@ -264,6 +264,16 @@ object Backup {
         return true
     }
 
+    /**
+     * Turns the automatic backup off when the app may not use the folder and the user was already asked for it. Until
+     * then it stays on, because with the folder it goes on by itself.
+     */
+    fun stopWithoutFolder(context: Context) {
+        if (ShizukuSettings.getLocalPreferences().getBoolean(KEY_OFFERED, false) && !hasAccess(context)) {
+            prefs.edit().putInt(KEY_INTERVAL, 0).apply()
+        }
+    }
+
     fun intervalDays(): Int {
         val value = prefs.getInt(KEY_INTERVAL, 0)
         return if (value == CUSTOM) customDays() else value.coerceIn(0, MAX_DAYS)

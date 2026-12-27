@@ -156,7 +156,7 @@ Settings under **Backup** saves Tsuyu's settings and the permanent access of app
 - **Keep backups** sets how many files are kept (default 5). Older files of Tsuyu are deleted; other files in the folder are never touched.
 - **Restore** shows what will change before anything happens. Access comes back only for apps that are installed and signed with the same certificate as before. Other apps are listed as skipped. Restoring does not take access away from apps that are not in the file.
 
-After a reinstall or on a new phone, Android's own backup brings back which folder Tsuyu used. Android does not keep the permission for the folder, so Tsuyu asks you once to open it again and then offers the restore.
+After a reinstall or on a new phone, Android's own backup brings back which folder Tsuyu used. Android does not keep the permission for the folder, so Tsuyu asks you once to open it again and then offers the restore. If you do not open it, **Automatic backup** is turned off.
 
 Tool authors can read the file format in [docs/backup-format.md](docs/backup-format.md).
 
