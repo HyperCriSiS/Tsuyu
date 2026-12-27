@@ -9,7 +9,7 @@ class NotifRestoreReceiver : BroadcastReceiver() {
         ShizukuReceiverStarter.updateNotification(
             context,
             ShizukuReceiverStarter.WorkerState.RUNNING,
-            intent.getBooleanExtra(ShizukuReceiverStarter.EXTRA_PREPARE_ONLY, false)
+            ShizukuReceiverStarter.Kind.read { intent.getBooleanExtra(it, false) }
         )
     }
 }

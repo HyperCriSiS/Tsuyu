@@ -13,7 +13,8 @@ class NotifAttemptReceiver : BroadcastReceiver() {
         if (ShizukuSettings.getLastLaunchMode() == ShizukuSettings.LaunchMethod.ROOT) ShizukuReceiverStarter.start(context, forceStart = true)
         else {
             StartReason.onStart()
-            AdbStartWorker.enqueue(context, prepareOnly = intent.getBooleanExtra(ShizukuReceiverStarter.EXTRA_PREPARE_ONLY, false))
+            val kind = ShizukuReceiverStarter.Kind.read { intent.getBooleanExtra(it, false) }
+            AdbStartWorker.enqueue(context, prepareOnly = kind.prepareOnly, force = kind.force)
         }
     }
 }

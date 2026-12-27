@@ -42,7 +42,6 @@ object ShizukuReceiverStarter {
     const val NOTIFICATION_ID = 1447
     const val REMINDER_ID = 1449
     private const val REMINDER_CHANNEL_ID = "start_reminder"
-    const val EXTRA_PREPARE_ONLY = "prepare_only"
     private const val CHANNEL_ID = "AdbStartWorker"
     private const val ROOT_BINDER_WAIT_MS = 30_000L
 
@@ -52,6 +51,18 @@ object ShizukuReceiverStarter {
         AWAITING_RETRY,
         RUNNING,
         STOPPED
+    }
+
+    /** The kind of start that a notification is about. Its actions carry it, so "Attempt now" repeats the same one. */
+    data class Kind(val prepareOnly: Boolean, val force: Boolean) {
+        fun write(put: (String, Boolean) -> Unit) {
+            put("prepare_only", prepareOnly)
+            put("force", force)
+        }
+
+        companion object {
+            fun read(get: (String) -> Boolean) = Kind(prepareOnly = get("prepare_only"), force = get("force"))
+        }
     }
 
     /** Channels exist since Android 8; before that this does nothing. */
@@ -94,7 +105,7 @@ object ShizukuReceiverStarter {
                 // Without the permission the worker uses what is on, and otherwise asks to turn wireless debugging on.
                 if (canSwitchDebugging(context) || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     AdbStartWorker.enqueue(context, prepareOnly = prepareOnly, force = forceStart)
-                    updateNotification(context, WorkerState.AWAITING_WIFI, prepareOnly)
+                    updateNotification(context, WorkerState.AWAITING_WIFI, Kind(prepareOnly, forceStart))
                 } else {
                     UpdateRestart.onStartFailed()
                     BootLog.add(BootLog.Event.FAILED, WRITE_SECURE_SETTINGS)
@@ -129,8 +140,7 @@ object ShizukuReceiverStarter {
         )
     }
 
-    // prepareOnly travels with the actions, so "Attempt now" repeats the same kind of start.
-    fun buildNotification(context: Context, msg: String? = null, prepareOnly: Boolean = false, tap: SettingsPage = SettingsPage.InternetPanel): Notification {
+    fun buildNotification(context: Context, msg: String?, kind: Kind, tap: SettingsPage = SettingsPage.InternetPanel): Notification {
         createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
 
         val cancelIntent = Intent(context, NotifCancelReceiver::class.java)
@@ -138,12 +148,12 @@ object ShizukuReceiverStarter {
             context, 0, cancelIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val attemptNowIntent = Intent(context, NotifAttemptReceiver::class.java).putExtra(EXTRA_PREPARE_ONLY, prepareOnly)
+        val attemptNowIntent = Intent(context, NotifAttemptReceiver::class.java).apply { kind.write(::putExtra) }
         val attemptNowPendingIntent = PendingIntent.getBroadcast(
             context, 0, attemptNowIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val restoreIntent = Intent(context, NotifRestoreReceiver::class.java).putExtra(EXTRA_PREPARE_ONLY, prepareOnly)
+        val restoreIntent = Intent(context, NotifRestoreReceiver::class.java).apply { kind.write(::putExtra) }
         val restorePendingIntent = PendingIntent.getBroadcast(
             context, 0, restoreIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
@@ -168,7 +178,7 @@ object ShizukuReceiverStarter {
             .build()
     }
 
-    fun updateNotification(context: Context, state: WorkerState, prepareOnly: Boolean = false) {
+    fun updateNotification(context: Context, state: WorkerState, kind: Kind) {
         if (state == WorkerState.STOPPED) return
         val msgId = when (state) {
             WorkerState.AWAITING_WIFI -> R.string.wadb_notification_wifi_required
@@ -179,7 +189,7 @@ object ShizukuReceiverStarter {
         val msg = if (msgId != null) context.getString(msgId) else null
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val tap = if (state == WorkerState.WIRELESS_LOCKED) SettingsPage.Developer.HighlightWirelessDebugging else SettingsPage.InternetPanel
-        nm.notify(NOTIFICATION_ID, buildNotification(context, msg, prepareOnly, tap))
+        nm.notify(NOTIFICATION_ID, buildNotification(context, msg, kind, tap))
     }
 
     /**

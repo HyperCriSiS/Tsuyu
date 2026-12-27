@@ -24,6 +24,13 @@ class StateTileServiceTest {
         }
     }
 
+    /** The service hangs and has not ended after a stop. Nothing but a new start leads out of that. */
+    @Test
+    fun startAndToggleReplaceAServiceThatDoesNotStop() {
+        for (start in listOf(true, null)) assertEquals(Switch.START, switchFor(start, State.STOPPING, stuck = true))
+        assertEquals(Switch.NONE, switchFor(false, State.STOPPING, stuck = true))
+    }
+
     @Test
     fun startAndToggleFollowTheState() {
         assertEquals(Switch.NONE, switchFor(true, State.RUNNING))
