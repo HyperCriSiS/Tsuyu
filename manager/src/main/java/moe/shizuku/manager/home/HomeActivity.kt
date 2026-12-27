@@ -20,7 +20,6 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -353,7 +352,8 @@ abstract class HomeActivity : AppBarActivity() {
             addAction(Intent.ACTION_PACKAGE_REMOVED)
             addDataScheme("package")
         }
-        ContextCompat.registerReceiver(this, packageReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        // Only the system sends these, so no flag. ContextCompat would need a permission before Android 13.
+        registerReceiver(packageReceiver, filter)
     }
 
     override fun onStop() {
