@@ -149,6 +149,18 @@ public class BinderSender {
     }
 
     /**
+     * Notes an app that ran before this server. Else the first the observer hears of it can be its end, which then
+     * passes for a start, and the call that follows starts the app again.
+     */
+    static void runsAlready(int uid) {
+        // Before Android 8 nothing would tell of its end.
+        if (Build.VERSION.SDK_INT < 26) return;
+        synchronized (UidObserver.UID_LIST) {
+            if (!UidObserver.UID_LIST.contains(uid)) UidObserver.UID_LIST.add(uid);
+        }
+    }
+
+    /**
      * Whether the call has to wait for an update of the app, and then comes later. Stopping an app for its update looks
      * like a start from here. The call would start it in the middle of the update, and then Android can fail to start
      * it for the news of the update, or at all until it is opened.

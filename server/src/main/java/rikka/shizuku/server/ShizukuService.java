@@ -1180,8 +1180,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 .filter(pi -> RunningPackages.contains(running, pi.packageName, userId));
 
             LOGGER.i("sending binders");
-            packages.forEach(pi -> AppCalls.run(pi.applicationInfo.uid,
-                    () -> sendBinderToUserApp(binder, pi.packageName, userId)));
+            packages.forEach(pi -> {
+                BinderSender.runsAlready(pi.applicationInfo.uid);
+                AppCalls.run(pi.applicationInfo.uid, () -> sendBinderToUserApp(binder, pi.packageName, userId));
+            });
         } catch (Throwable tr) {
             LOGGER.e("exception when call getInstalledPackages", tr);
         }
