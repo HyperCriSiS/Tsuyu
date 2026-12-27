@@ -62,6 +62,19 @@ public class GrantSyncTest {
     }
 
     @Test
+    public void aPermissionThatWasThereAndIsGoneEndsTheAccess() {
+        assertTrue(GrantSync.revokedInAndroid(FLAG_ALLOWED, true, false, true));
+        assertFalse(GrantSync.revokedInAndroid(FLAG_ALLOWED, true, true, true));
+        // The device never kept it, or tells nothing about it.
+        assertFalse(GrantSync.revokedInAndroid(FLAG_ALLOWED, false, false, true));
+        assertFalse(GrantSync.revokedInAndroid(FLAG_ALLOWED, true, false, false));
+        // "Allow anyway" needs none, and without access there is nothing to end.
+        assertFalse(GrantSync.revokedInAndroid(FLAG_ALLOWED | FLAG_CONFIG_ONLY, true, false, true));
+        assertFalse(GrantSync.revokedInAndroid(FLAG_DENIED, true, false, true));
+        assertFalse(GrantSync.revokedInAndroid(0, true, false, true));
+    }
+
+    @Test
     public void permissionChangeIsWrittenAtOnce() {
         assertTrue(GrantSync.permissionChanged(0, FLAG_ALLOWED));
         assertTrue(GrantSync.permissionChanged(FLAG_ALLOWED, 0));
