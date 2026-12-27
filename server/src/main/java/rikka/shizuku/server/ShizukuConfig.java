@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 import com.google.gson.Gson;
 import com.google.gson.annotations.SerializedName;
 
+import java.io.File;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,8 +56,8 @@ public class ShizukuConfig {
     }
 
     /**
-     * False while the file exists but could not be read or parsed. Then the start neither adopts nor
-     * revokes, and nothing is written until an explicit change, so a transient error costs no grant.
+     * False while the file exists but could not be read. Then the start neither adopts nor revokes, and nothing
+     * is written, so a transient error costs no grant.
      */
     transient boolean loaded = true;
 
@@ -135,6 +136,17 @@ public class ShizukuConfig {
         } catch (Throwable tr) {
             return null;
         }
+    }
+
+    /**
+     * What to go on with in place of a damaged file. The file goes aside, so that what the user allows from now on is
+     * stored again. Of the latest version: an older one would take over every runtime permission as a grant.
+     */
+    static ShizukuConfig inPlaceOf(File damaged) {
+        File aside = new File(damaged.getPath() + ".damaged");
+        aside.delete();
+        damaged.renameTo(aside);
+        return new ShizukuConfig(new ArrayList<>());
     }
 
     public ShizukuConfig(@NonNull List<PackageEntry> packages) {
