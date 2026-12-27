@@ -158,6 +158,19 @@ object UsageInsight {
             if (reply.dataAvail() < 4) null else reply.readInt() to reply.createStringArrayList().orEmpty()
         }
 
+    /**
+     * Whether the server knows the app. One that is gone loses its entry, and can come back with the same UID.
+     * True from a server that does not tell.
+     */
+    fun hasEntry(uid: Int): Boolean =
+        transact(ServerConstants.BINDER_TRANSACTION_getScopes, { it.writeInt(uid) }) { reply ->
+            if (reply.dataAvail() >= 4) {
+                reply.readInt()
+                reply.createStringArrayList()
+            }
+            reply.dataAvail() < 4 || reply.readInt() != 0
+        }
+
     fun setScopes(uid: Int, scopes: Int, services: List<String>) =
         transact(ServerConstants.BINDER_TRANSACTION_setScopes, { it.writeInt(uid); it.writeInt(scopes); it.writeStringList(services) }) {}
 }

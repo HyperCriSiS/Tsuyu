@@ -211,8 +211,11 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
                     }
                 }
 
-                updateLocked(uid, packages, GrantSync.MASK, values);
-                changed = true;
+                // Without a decision there is no entry: the app is new, also with the UID of one that was here before.
+                if (entry != null || values != 0) {
+                    updateLocked(uid, packages, GrantSync.MASK, values);
+                    changed = true;
+                }
             }
         }
 
@@ -587,7 +590,8 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
             return;
         }
         config.packages.remove(entry);
-        scheduleWriteLocked();
+        // If the server ended before a delayed write, the next one would give the access to an app that got the same UID.
+        writeNow();
     }
 
     public void remove(int uid) {

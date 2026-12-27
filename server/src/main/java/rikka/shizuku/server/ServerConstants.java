@@ -85,7 +85,10 @@ public class ServerConstants {
     /** Manager only. Returns an int, the version code of the app the server was built with. */
     public static final int BINDER_TRANSACTION_getManagerVersionCode = 10011;
 
-    /** Manager only. Takes the UID and returns its {@link Scopes} (int) and the system services it may call (String list, empty for all). */
+    /**
+     * Manager only. Takes the UID and returns its {@link Scopes} (int), the system services it may call (String list, empty
+     * for all) and whether the server has an entry for it (int, 1 or 0). Without one the app is new.
+     */
     public static final int BINDER_TRANSACTION_getScopes = 10020;
     /** Manager only. Takes the UID, its {@link Scopes} (int) and the system services it may call (String list, empty for all). */
     public static final int BINDER_TRANSACTION_setScopes = 10021;

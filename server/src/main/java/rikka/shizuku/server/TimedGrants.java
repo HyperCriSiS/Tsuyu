@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntPredicate;
 
 /**
  * Grants that end at a deadline, by UID. Times are {@code SystemClock.elapsedRealtime()} values. The
@@ -57,6 +58,21 @@ final class TimedGrants {
         if (deadlines.remove(uid) != null) {
             store.removeTimed(uid);
         }
+    }
+
+    /**
+     * Drops the grants of apps that are gone and returns their UIDs. In a profile an app gets the same UID when it is
+     * installed again, but it is a new one then.
+     */
+    List<Integer> dropGone(IntPredicate gone) {
+        List<Integer> uids;
+        synchronized (this) {
+            uids = new ArrayList<>(deadlines.keySet());
+        }
+        // Without the lock: this asks the system, and every call of an app needs the lock.
+        uids.removeIf(uid -> !gone.test(uid));
+        uids.forEach(this::remove);
+        return uids;
     }
 
     synchronized boolean isActive(int uid, long now) {
