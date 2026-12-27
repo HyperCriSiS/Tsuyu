@@ -56,8 +56,17 @@ object BootLog {
      * Only the start after a boot is recorded: the log must begin with [Event.BOOT] and the start must not have
      * finished yet. Later restarts (watchdog, manual) are not automatic boot starts.
      */
-    internal fun accepts(current: List<Event>, event: Event) = event == Event.BOOT ||
-        (current.firstOrNull() == Event.BOOT && Event.STARTED !in current && Event.FAILED !in current)
+    internal fun accepts(current: List<Event>, event: Event) = event == Event.BOOT || isUnderWay(current)
+
+    /** The start on boot has neither worked nor failed for good yet. */
+    internal fun isUnderWay(current: List<Event>) =
+        current.firstOrNull() == Event.BOOT && Event.STARTED !in current && Event.FAILED !in current
+
+    /** The user ended the start. If that was the one on boot, it has no outcome to show, and a later start is another one. */
+    @Synchronized
+    fun cancel() {
+        if (isUnderWay(entries().map { it.event })) ShizukuSettings.getPreferences().edit().remove(KEY).apply()
+    }
 
     /** Drops the oldest steps, but never the first line: without [Event.BOOT] and its boot count the log would end. */
     internal fun <T> trim(lines: List<T>): List<T> =

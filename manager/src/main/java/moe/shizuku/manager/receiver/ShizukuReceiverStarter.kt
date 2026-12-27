@@ -122,6 +122,7 @@ object ShizukuReceiverStarter {
     fun cancel(context: Context) {
         WorkManager.getInstance(context).cancelUniqueWork("adb_start_worker")
         StartReason.onFailed()
+        BootLog.cancel()
         (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
     }
 
