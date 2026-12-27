@@ -24,6 +24,7 @@ import moe.shizuku.manager.adb.AdbPairingClient
 import moe.shizuku.manager.home.HomeActivity
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.EnvironmentUtils
+import moe.shizuku.manager.utils.UpdateHelper
 import java.net.ConnectException
 
 class AdbPairingAccessibilityService : AccessibilityService() {
@@ -51,7 +52,7 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                 Intent.FLAG_ACTIVITY_CLEAR_TOP or
                 Intent.FLAG_ACTIVITY_SINGLE_TOP
             )
-            putExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, true)
+            putExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, UpdateHelper.requestSecret)
         }
         startActivity(intent)
 

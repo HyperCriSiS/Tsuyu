@@ -19,7 +19,8 @@ object ShellBinderRequestHandler {
             return false
         }
 
-        val binder = intent.getBundleExtra("data")?.getBinder("binder") ?: return false
+        // Up to Android 12 an extra of a class that Tsuyu does not know makes this throw, and any app can send one.
+        val binder = runCatching { intent.getBundleExtra("data")?.getBinder("binder") }.getOrNull() ?: return false
         ShizukuStateMachine.awaitBinder(BINDER_WAIT_MS)
         val shizukuBinder = Shizuku.getBinder()
         if (shizukuBinder == null) {

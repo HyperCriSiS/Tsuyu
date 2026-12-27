@@ -36,11 +36,13 @@ class AdbClient @VisibleForTesting internal constructor(
     private val host: String,
     private val port: Int,
     private val key: AdbKey,
+    // Whether to give up unless the other side starts with TLS, see AdbStarter.needsTls.
+    private val tlsOnly: Boolean,
     // Limit for each read of a command.
     private val readTimeout: Int
 ) : Closeable {
 
-    constructor(host: String, port: Int, key: AdbKey) : this(host, port, key, 60_000)
+    constructor(host: String, port: Int, key: AdbKey, tlsOnly: Boolean) : this(host, port, key, tlsOnly, 60_000)
 
     @Volatile
     private lateinit var socket: Socket
@@ -78,6 +80,7 @@ class AdbClient @VisibleForTesting internal constructor(
         write(A_CNXN, A_VERSION, A_MAXDATA, "host::")
 
         var message = read()
+        if (tlsOnly && message.command != A_STLS) error("The service on port $port does not start with TLS, so it is not adb")
         if (message.command == A_STLS) {
             if (!BuildUtils.atLeast29) {
                 error("Connect to adb with TLS is not supported before Android 9")

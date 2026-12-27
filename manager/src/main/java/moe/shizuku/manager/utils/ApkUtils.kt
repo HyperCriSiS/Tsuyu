@@ -10,6 +10,7 @@ import android.os.Build
 import android.util.Log
 import com.reandroid.apk.AndroidFrameworks
 import com.reandroid.apk.ApkModule
+import com.reandroid.archive.BlockInputSource
 import com.reandroid.archive.ByteInputSource
 import com.reandroid.arsc.chunk.TableBlock
 import com.reandroid.arsc.chunk.xml.AndroidManifestBlock
@@ -59,6 +60,24 @@ fun File.changePackageName(newPkgName: String, maybeCreateSigningKey: Boolean = 
             attr.setValueAsString(newAuth)
         }
     }
+
+    Log.i(TAG, "Updating shortcuts")
+    // The library would load resources of Android that this app leaves out.
+    module.setLoadDefaultFramework(false)
+    val metaData = manifest.getApplicationElement().recursiveElements { it.name == "meta-data" }
+    for (element in metaData) {
+        if (element.searchAttribute(Namespace.URI_ANDROID, "name")?.valueAsString != "android.app.shortcuts") continue
+        // By its ID: a release build shortens the path of the file.
+        val id = element.searchAttribute(Namespace.URI_ANDROID, "resource")?.data ?: continue
+        for (entry in module.tableBlock.getResource(id)) {
+            val path = entry.resValue.valueAsString
+            val shortcuts = module.loadResXmlDocument(path)
+            for (attr in shortcuts.recursiveAttributes { it.name == "targetPackage" }) attr.setValueAsString(newPkgName)
+            module.add(BlockInputSource(path, shortcuts))
+        }
+    }
+    // Only read here, so it stays as it was built.
+    module.discardTableBlockChanges()
 
     // The signing key is not packaged: every app on the device can read an installed APK.
     val outFile = File(workDir, "signed.apk")
@@ -192,9 +211,10 @@ private val installerAction by lazy {
     val action = "${app.packageName}.INSTALLER_RESULT"
     val filter = IntentFilter(action)
     // Registered once for the whole process: results arrive for any operation, whichever screen started it.
-    // The three-argument call exists only from Android 8; the result action is app-private there anyway.
-    if (Build.VERSION.SDK_INT >= 26) appContext.registerReceiver(installerReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
-    else appContext.registerReceiver(installerReceiver, filter)
+    // Before Android 13 a receiver is open to every app unless it asks for a permission. Tsuyu alone has this one, and
+    // counts as the sender of the results.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) appContext.registerReceiver(installerReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+    else appContext.registerReceiver(installerReceiver, filter, "moe.shizuku.manager.permission.MANAGER", null)
     action
 }
 
@@ -208,11 +228,13 @@ private val installerReceiver =
             val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
             val key = intent.getIntExtra(EXTRA_CALLBACK, 0)
             val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+            // Every result carries the key of the operation that asked. Without one, nobody waits for it.
+            val entry = callbacks.get(key, sessionId) ?: return
 
             when (status) {
                 PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                     val confirmationIntent = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
-                    val handler = callbacks.get(key, sessionId)?.onUserAction
+                    val handler = entry.onUserAction
                     if (handler != null) {
                         callbacks.remove(key)
                         runCatching { context.packageManager.packageInstaller.abandonSession(sessionId) }
