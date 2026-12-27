@@ -63,7 +63,14 @@ body:
     id: logs
     attributes:
       label: Issue Description
-      description: Please upload any relevant logs and/or screenshots
+      description: What did you expect, and what happened instead? Screenshots help.
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: Paste the text from Settings > Diagnostics > Show report. It leaves out the names of apps and networks and all addresses.
+      render: text
 
   - type: textarea
     id: reproducer
