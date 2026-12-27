@@ -5,23 +5,33 @@ The groups are at the end of this file: "quick", the default, is for pull reques
 run, each on an emulator of its own so that they can run side by side. Single steps are for working on the test:
 they need the state that the steps before them leave. Both Tsuyu APKs have to carry the same signature. adb has to see exactly one device, in English.
 """
+import contextlib
+import hashlib
 import html
+import http.server
+import json
 import re
+import ssl
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import zipfile
 from pathlib import Path
 
 TSUYU = "moe.shizuku.privileged.api"
 CHECKER = "moe.shizuku.apicheck"
+# Where the server stores the access of the apps.
+CONFIG = "/data/user_de/0/com.android.shell/shizuku.json"
 # Checks of the API that fail although Tsuyu works as far as it can. Remove a line once it passes.
 KNOWN_API_FAILURES = {
-    # Since Android 16 the server is not told about removed packages.
+    # Android does not tell the server about removed packages.
     "event for the removal",
 }
-# The only operations an ADB start does not offer. One more is missing if Android changed what it calls.
+OPERATIONS = {"setAppEnabled", "setPackagesSuspended", "forceStop", "setAppHidden", "setComponentEnabled", "installPackage", "uninstallPackage",
+              "installExistingPackage", "clearAppData", "clearAppCache", "setAppOpMode", "grantRuntimePermission", "revokeRuntimePermission", "putSetting"}
+# The only ones an ADB start does not offer. Another one is missing if Android changed what it calls.
 UNSUPPORTED_WITHOUT_ROOT = {"setAppHidden", "clearAppCache", "setComponentEnabled"}
 
 
@@ -63,17 +73,19 @@ whats_new_shown = False
 
 
 def nodes():
-    """Everything on the screen with a text: (text, x, y, checked). The release notes that Tsuyu shows after
-    an update load in the background and may cover any screen, so they are closed wherever they turn up."""
+    """Everything on the screen with a text: (text, x, y, checked). Two things may cover any screen, so they are
+    closed wherever they turn up: the release notes that Tsuyu shows after an update, which load in the background,
+    and the message that System UI does not respond, which a busy emulator brings after a boot."""
     global whats_new_shown
     found = dump()
-    if any(node[0].startswith("What's new in") for node in found):
-        whats_new_shown = True
-        close = next((node for node in found if node[0].lower() == "close"), None)
-        if close:
-            shell(f"input tap {close[1]} {close[2]}")
-            time.sleep(1.5)
-        found = dump()
+    for title, button in ("What's new in", "close"), ("System UI isn", "wait"):
+        if any(node[0].startswith(title) for node in found):
+            whats_new_shown |= button == "close"
+            close = next((node for node in found if node[0].lower() == button), None)
+            if close:
+                shell(f"input tap {close[1]} {close[2]}")
+                time.sleep(1.5)
+            found = dump()
     return found
 
 
@@ -152,7 +164,8 @@ def server():
     raise Failed(f"adb: {out or 'no answer'}")
 
 
-def wait_server(what, timeout=90):
+def wait_server(what, timeout=150):
+    """A start that needs a second attempt takes a minute and a half."""
     return wait(what, server, timeout, 2)
 
 
@@ -162,10 +175,9 @@ def open_tsuyu():
 
 
 def open_tab(tab, content):
-    """Opens a tab and waits for a text on it. A tap right after the start of the app may get lost, and
-    with start on boot on, the app asks for access to the local network first."""
+    """Opens a tab and waits for a text on it. A tap right after the start of the app may get lost."""
     open_tsuyu()
-    wait(f"'{content}' on the tab {tab}", lambda: find(content) or (tap_if_there("Allow", tab), None)[1])
+    wait(f"'{content}' on the tab {tab}", lambda: find(content) or (tap_if_there(tab), None)[1])
 
 
 def open_settings():
@@ -181,6 +193,12 @@ def set_switch(title, on):
     shell(f"input tap {switch[1]} {switch[2]}")
     time.sleep(1)
     wait(f"'{title}' turned {'on' if on else 'off'}", lambda: switch_near(title)[3] == on, 20)
+
+
+def start_is_over():
+    """Waits for the end of a start in the background: Android repeats one that the next step cuts off, even after a reboot.
+    Android does not tell the worker of a job, but it is the only one as long as no search for updates and no backup is planned."""
+    wait("end of the start", lambda: not shell(f"dumpsys jobscheduler | grep 'JOB .*{TSUYU}/'").strip(), 60, 2)
 
 
 def new_server(old, what, timeout=90):
@@ -202,10 +220,11 @@ def prepare():
     shell("settings put global development_settings_enabled 1; svc power stayon true")
     # Google apps that update themselves meanwhile are no concern of this test.
     shell("svc wifi enable; cmd wifi connect-network AndroidWifi open")
-    wait("Wi-Fi", lambda: "AndroidWifi" in shell("cmd wifi status"), 60, 2)
+    wait("Wi-Fi", lambda: "AndroidWifi" in shell("cmd wifi status; dumpsys wifi | grep mWifiInfo"), 60, 2)
     shell("logcat -G 16M; logcat -c")
     # Only there when the test is repeated on the same emulator.
     adb("uninstall", TSUYU)
+    adb("uninstall", CHECKER)
     shell("kill -9 $(pidof shizuku_server)")
     return " ".join(shell(f"getprop ro.build.{key}").strip() for key in
                     ("version.release_or_codename", "version.sdk_full", "id"))
@@ -232,18 +251,14 @@ def version():
     return found and found[1]
 
 
-def pair():
-    shell(f"pm grant {TSUYU} android.permission.POST_NOTIFICATIONS")
-    open_tab("Status", "Pair")
-    tap("Pair")
-    time.sleep(2)
-    # Permission for the local network, asked from Android 17 on.
-    for _ in range(3):
-        if not tap_if_there("Allow"):
-            break
+def open_wireless_debugging():
     shell("am force-stop com.android.settings; am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS")
     time.sleep(2)
     tap_row("Wireless debugging")
+
+
+def pairing_code():
+    """Opens the window of Android that shows a pairing code, from the settings of Wireless debugging, and returns the code."""
     wait("settings of Wireless debugging", lambda: find("Use wireless debugging"))
     if not switch_near("Use wireless debugging")[3]:
         tap("Use wireless debugging")
@@ -258,7 +273,20 @@ def pair():
 
     wait("Wireless debugging turned on", turned_on)
     tap("Pair device with pairing code")
-    code = wait("pairing code", lambda: next((n[0] for n in nodes() if re.fullmatch(r"\d{6}", n[0])), None))
+    return wait("pairing code", lambda: next((n[0] for n in nodes() if re.fullmatch(r"\d{6}", n[0])), None))
+
+
+def pair():
+    shell(f"pm grant {TSUYU} android.permission.POST_NOTIFICATIONS")
+    open_tab("Status", "Pair")
+    tap("Pair")
+    time.sleep(2)
+    # Permission for the local network, asked from Android 17 on.
+    for _ in range(3):
+        if not tap_if_there("Allow"):
+            break
+    open_wireless_debugging()
+    code = pairing_code()
     shell("cmd statusbar expand-notifications")
 
     def reply():
@@ -274,7 +302,8 @@ def pair():
 
     wait("field for the pairing code", reply)
     tap("Enter pairing code")
-    shell(f"input text {code}; input keyevent KEYCODE_ENTER")
+    # A busy emulator loses digits while the keyboard comes up.
+    shell(f"sleep 2; input text {code}; sleep 1; input keyevent KEYCODE_ENTER")
     wait("notification of the pairing", lambda: "Pairing successful" in
          shell(f"dumpsys notification --noredact | grep -F android.title="))
     shell("cmd statusbar collapse; input keyevent KEYCODE_HOME")
@@ -297,16 +326,45 @@ def start():
     wait("'running' on the home screen", lambda: find("Tsuyu is running"), 30)
 
 
+def logged(event):
+    """How often an event is in the log of Tsuyu, which has more of them than fit on the screen."""
+    return html.unescape(shell(f"su 0 cat /data/user_de/0/{TSUYU}/shared_prefs/settings.xml")).count(f"\t{event}\t")
+
+
+def keeps_wireless():
+    """Android 18 lets only the server turn wireless debugging on. For a start on boot it then stays on for good."""
+    return 'name="keep_wireless_debugging" value="true"' in shell(f"su 0 cat /data/user_de/0/{TSUYU}/shared_prefs/settings.xml")
+
+
+def says_started_on_boot():
+    return any(node[0].startswith("Started on boot") for node in nodes())
+
+
 def start_on_boot():
+    # Also after the very first start, whose server only then gives Tsuyu the permission for it.
+    if not keeps_wireless():
+        wait("wireless debugging off again after the start", lambda: shell("settings get global adb_wifi_enabled").strip() == "0", 40, 2)
+    # Only a notification tells that a start on boot failed, so Tsuyu has to ask for that permission.
+    shell(f"pm revoke {TSUYU} android.permission.POST_NOTIFICATIONS")
+
+    def notifications(state):
+        return f"POST_NOTIFICATIONS: granted={state}" in shell(f"dumpsys package {TSUYU}")
+
+    asks = notifications("false")
     open_settings()
 
     def turned_on():
+        # The question about notifications may come late, and covers the switch then.
+        if asks:
+            tap_if_there("Allow")
         if switch_near("Start on boot")[3]:
             return True
         tap("Start on boot")
         # The exemption from battery optimization is offered for 6 seconds, then the system asks.
         if tap_if_there("Fix"):
             tap("Allow")
+        if asks:
+            tap_if_there("Allow")
         # From Android 18 on this comes with a warning: Wireless debugging has to stay on.
         if tap_if_there("OK"):
             tap_row("Keep wireless debugging on")
@@ -315,19 +373,62 @@ def start_on_boot():
         return False
 
     wait("Start on boot turned on", turned_on, 90)
+    if asks:
+        wait("notifications allowed", lambda: notifications("true") or (tap_if_there("Allow"), False)[1], 20)
+    # From Android 15 on, an app hears of a boot again when it is opened after a force stop.
+    boots = logged("DEVICE_BOOT")
+    shell(f"for i in 1 2 3 4 5 6 7 8 9 10; do am force-stop {TSUYU}; am start -W -n {TSUYU}/moe.shizuku.manager.MainActivity; sleep 1.5; done",
+          timeout=120, check=True)
+    if logged("DEVICE_BOOT") != boots:
+        raise Failed("opening after a force stop counts as a boot")
+
+
+def refused_exemption():
+    """Without the exemption from battery optimization start on boot stays off, and Tsuyu stays open."""
+    open_settings()
+    if switch_near("Start on boot")[3]:
+        tap("Start on boot")
+    shell(f"cmd deviceidle whitelist -{TSUYU}")
+    open_settings()
+    tap("Start on boot")
+    tap("Fix")
+    tap("Deny")
+    time.sleep(3)
+    if switch_near("Start on boot")[3]:
+        raise Failed("start on boot is on although its condition was refused")
+    start_on_boot()
+    # Taken away later, there is a hint on the home screen, also after a question that Tsuyu asks on opening.
+    permission = f"{TSUYU} android.permission.POST_NOTIFICATIONS"
+    shell(f"cmd deviceidle whitelist -{TSUYU}; pm revoke {permission}; pm clear-permission-flags {permission} user-set user-fixed; "
+          f"am force-stop {TSUYU}")
+    open_tsuyu()
+    # A tap while the question still moves gets lost.
+    time.sleep(3)
+    tap("Allow")
+    wait("hint about battery optimization after the question",
+         lambda: find("Start on boot and Watchdog need battery optimization turned off."), 15)
+    shell(f"cmd deviceidle whitelist +{TSUYU}")
 
 
 def install_checker():
     adb("install", "-r", CHECKER_APK, timeout=180, check=True)
     adb("push", TARGET_APK, "/data/local/tmp/target.apk", timeout=120, check=True)
-    shell(f"run-as {CHECKER} sh -c 'mkdir -p files; cat > files/target.apk' < /data/local/tmp/target.apk", check=True)
+    give_target()
 
 
-def run_checker(user=0):
-    shell(f"logcat -b main -c; am force-stop --user {user} {CHECKER}; am start --user {user} -n {CHECKER}/.CheckActivity")
+def give_target(user=0):
+    shell(f"run-as {CHECKER} --user {user} sh -c 'mkdir -p files; cat > files/target.apk' < /data/local/tmp/target.apk", check=True)
+
+
+def run_checker(user=0, extras=""):
+    # With a mark, because Android 10 does not always clear the log.
+    # The pause is for Android, which drops a start that comes while it still clears away the ended app.
+    begin = f"run {time.monotonic_ns()}"
+    shell(f"logcat -b main -c; am force-stop --user {user} {CHECKER}; sleep 1; log -t TsuyuApiCheck {begin}; "
+          f"am start --user {user} -n {CHECKER}/.CheckActivity {extras}")
 
     def answer():
-        log = shell("logcat -d -v raw -s TsuyuApiCheck")
+        log = shell("logcat -d -v raw -s TsuyuApiCheck").partition(begin)[2]
         return log if re.search("DONE|Asking|not running", log) else None
     return wait("answer of the API check", answer, 180, 2)
 
@@ -349,18 +450,37 @@ def has_access(user=0):
     return "DONE" in run_checker(user)
 
 
-def api(unsupported=len(UNSUPPORTED_WITHOUT_ROOT)):
+def check_access():
+    """What the checker says about its access. Leaves out its other checks, which take a minute."""
+    def answer():
+        log = run_checker(extras="--ez access true")
+        # Right after its start the server has not found the app yet.
+        return None if "not running" in log else log
+    return wait("the server in the checker", answer, 30)
+
+
+def keeps_access():
+    if "DONE" not in check_access():
+        raise Failed("the app lost its access")
+
+
+def api(unsupported=UNSUPPORTED_WITHOUT_ROOT):
     install_checker()
     ask_for_access("Allow all the time")
     log = run_checker()
-    supported = re.search(r"supported: (\d+) of (\d+) .*", log)
-    if not supported or int(supported[2]) - int(supported[1]) > unsupported:
-        raise Failed(f"an operation is gone on this Android: {supported[0] if supported else log}")
+    supported = re.search(r"supported: .*\[(.*)\]", log)
+    missing = OPERATIONS - set(supported[1].split(", ")) if supported else OPERATIONS
+    if missing != unsupported:
+        raise Failed(f"operations this Android does not offer: {missing}, expected: {unsupported}\n{'' if supported else log}")
     failures = [line for line in log.splitlines() if line.startswith("FAIL")]
     unexpected = [line for line in failures if line[5:].split(" -> ")[0] not in KNOWN_API_FAILURES]
     done = re.search("DONE.*", log)
     if unexpected or not done:
         raise Failed("\n".join(unexpected) or log)
+    # Only the user service that never answers runs into the time limit of its start, not one that ended before.
+    late = shell("logcat -d -s UserServiceRecord:W").count("is not started in")
+    if late != 1:
+        raise Failed(f"{late} user services ran into the time limit of their start, expected: 1")
     # The checker has unbound from this user service without removing it, so it has to end with the checker.
     service = f"pidof {CHECKER}:plain"
     if not shell(service).strip():
@@ -371,6 +491,8 @@ def api(unsupported=len(UNSUPPORTED_WITHOUT_ROOT)):
 
 
 def restart_device():
+    # The log ends with the boot.
+    check_crashes()
     before = shell("cat /proc/sys/kernel/random/boot_id").strip()
     # As from the power menu. "adb reboot" cuts Android off before it has saved the latest changes.
     shell("svc power reboot")
@@ -383,7 +505,26 @@ def reboot():
     restart_device()
     begin = time.monotonic()
     wait_server("server after the reboot", 180)
-    return f"{time.monotonic() - begin:.0f} s after the boot"
+    took = time.monotonic() - begin
+    open_tab("Status", "Tsuyu is running")
+    wait("'Started on boot' on the home screen", says_started_on_boot)
+    keeps_access()
+    return f"{took:.0f} s after the boot"
+
+
+def boot_after_force_stop():
+    """Android tells an app that was force-stopped of the boot only once it is opened. Then Tsuyu starts, and once."""
+    boots, attempts = logged("DEVICE_BOOT"), logged("BOOT_ATTEMPT")
+    shell(f"am force-stop {TSUYU}")
+    restart_device()
+    time.sleep(15)
+    if server():
+        raise Failed("the server runs although Tsuyu was force-stopped before the boot")
+    open_tsuyu()
+    wait_server("server once Tsuyu was opened")
+    open_tab("Status", "Tsuyu is running")
+    if (logged("DEVICE_BOOT"), logged("BOOT_ATTEMPT")) != (boots + 1, attempts + 1):
+        raise Failed("not exactly one boot with one attempt in the log")
 
 
 def stays_up():
@@ -393,6 +534,41 @@ def stays_up():
     time.sleep(20)
     if server() != pid:
         raise Failed(f"the server {pid} was replaced by '{server()}' or ended")
+
+
+def damaged_config():
+    """A file that was cut off costs the access once. What the user allows after that is stored again."""
+    shell(f"kill -9 {server()}; head -c 40 {CONFIG} > {CONFIG}.cut && mv {CONFIG}.cut {CONFIG}", check=True)
+    start_from_computer()
+    # In its start the server takes the permission from the apps it does not know, which ends them.
+    open_tab("Status", "Tsuyu is running")
+    ask_for_access("Allow all the time")
+    time.sleep(2)
+    shell(f"kill -9 {server()}")
+    start_from_computer()
+    keeps_access()
+
+
+def unseen_restart():
+    """While Tsuyu itself does not run, one server ends and another one comes. That is a start in the log, connecting to it
+    again is none."""
+    starts = logged("SERVICE_STARTED")
+    shell(f"input keyevent KEYCODE_HOME; sleep 1; su 0 kill -9 $(pidof {TSUYU}); kill -9 $(pidof shizuku_server); sleep 2")
+    start_from_computer()
+    wait("start in the log", lambda: logged("SERVICE_STARTED") > starts, 20)
+    for _ in range(2):
+        shell(f"am force-stop {TSUYU}")
+        open_tab("Status", "Tsuyu is running")
+    if logged("SERVICE_STARTED") != starts + 1:
+        raise Failed("connecting to the same server counts as a start")
+
+
+def clear_storage():
+    """Android leaves this to Tsuyu, which asks the same question first."""
+    shell(f"su 0 am start -n {TSUYU}/moe.shizuku.manager.settings.ManageSpaceActivity")
+    tap("OK")
+    wait("end of the settings of Tsuyu", lambda: "No such file" in
+         shell(f"su 0 ls /data/user_de/0/{TSUYU}/shared_prefs/settings.xml 2>&1"), 20)
 
 
 def uninstall():
@@ -414,6 +590,12 @@ def boot_offer():
     open_tsuyu()
     hint = "Start automatically when the device restarts?"
     wait("hint about start on boot with its button", lambda: {hint, "Turn on"} <= {node[0] for node in nodes()}, 30)
+    # It comes before the screen has its first layout, and must not lie over the tabs for that.
+    screen = shell("cat /sdcard/ui.xml")
+    button = re.search(r'text="Turn on"[^>]*bounds="\[\d+,\d+\]\[\d+,(\d+)\]"', screen)
+    tabs = re.search(r'text="Settings"[^>]*bounds="\[\d+,(\d+)\]', screen)
+    if not button or not tabs or int(button[1]) > int(tabs[1]):
+        raise Failed("the hint about start on boot lies over the tabs")
     wait("end of the hint", lambda: not find(hint), 60)
     time.sleep(3)
     if not find("Tsuyu is running"):
@@ -435,6 +617,8 @@ def check_crashes():
     crash = shell("logcat -d -b crash")
     blocks = [b for b in re.split(r"(?=^.*FATAL EXCEPTION|^.*\*\*\* \*\*\*)", crash, flags=re.M)
               if re.search(f"{re.escape(TSUYU)}|shizuku_server|rikka\\.shizuku|moe\\.shizuku\\.(manager|server)", b)]
+    # Android tells here of an app that did not react for five seconds, which is no crash.
+    blocks += [line for line in shell("logcat -d -b events -s am_anr").splitlines() if "moe.shizuku" in line]
     if blocks:
         raise Failed("\n".join(blocks)[:6000])
 
@@ -448,12 +632,52 @@ def timed_access():
     wait("field for the minutes", lambda: find("Time in minutes", "OK"))
     shell("input text 1")
     tap("OK")
-    if not has_access():
-        raise Failed("no access although it was allowed for a minute")
+    # Without all its checks, which take longer than the minute.
+    keeps_access()
+    left = "ps -A -o ARGS | grep -c '^sleep 7777'"
+    push_rish()
+    rish("nohup sleep 7777 >/dev/null 2>&1 &")
+    if shell(left).strip() != "1":
+        raise Failed("no command runs in the minute")
     time.sleep(75)
+    if shell(left).strip() != "0":
+        raise Failed("a command outlived the access it was started with")
     if has_access():
         raise Failed("access did not end after a minute")
     shell("input keyevent KEYCODE_BACK")
+
+
+def other_answers():
+    """Access until the app ends, and none at all, after which the app may ask again. Each request gets one answer."""
+    def log():
+        return shell("logcat -d -v raw -s TsuyuApiCheck")
+
+    def answers():
+        return re.findall(r"answer to request (\d+): (\w+)", log())
+
+    # Closes the request of an app that was removed meanwhile.
+    shell(f"am force-stop {TSUYU}")
+    adb("uninstall", CHECKER)
+    install_checker()
+    wait("the first request", lambda: "Asking" in run_checker(), 30)
+    # The app asks from a new process, and then once more with another code. The dialog is for its last request.
+    run_checker()
+    shell(f"am start --activity-clear-task -n {CHECKER}/.CheckActivity --ei code 2")
+    wait("a no for the request before the last", lambda: answers() == [("1", "no")], 10)
+    tap("Only this time")
+    wait("a yes for the last request", lambda: answers() == [("1", "no"), ("2", "yes")], 10)
+    # In the same process, which has the access.
+    shell(f"am start --activity-clear-task -n {CHECKER}/.CheckActivity --ez access true")
+    wait("access until the app ends", lambda: "DONE" in log(), 20)
+    # What it leaves running loses the access with it, although it is no part of the app.
+    left = f"pidof {CHECKER}:daemon; ps -A -o ARGS | grep '^sleep 6666'"
+    shell(f"am start --activity-clear-task -n {CHECKER}/.CheckActivity --ez access true --ez daemon true")
+    wait("a user service and a command of the app", lambda: len(shell(left).split("\n")) == 3, 30)
+    shell(f"am force-stop {CHECKER}")
+    wait("their end with the app", lambda: shell(f"{left}; echo asked").strip() == "asked", 15)
+    ask_for_access("Deny")
+    ask_for_access("Allow all the time")
+    keeps_access()
 
 
 def block_requests():
@@ -477,15 +701,84 @@ def block_requests():
         raise Failed("no access after Allow")
 
 
-def terminal():
-    """rish, as a terminal app runs it."""
+def app_lock():
+    """Lock Tsuyu: a new process shows nothing before the PIN, and other apps can still ask for access."""
+    def asked():
+        return "BiometricPrompt" in shell("dumpsys window | grep mCurrentFocus")
+
+    def answer():
+        wait("the question for the PIN", asked, 30)
+        time.sleep(1)
+        shell("input text 1234; input keyevent KEYCODE_ENTER")
+
+    offer_backup({"app_lock": False})
+    shell("locksettings set-pin 1234")
+    try:
+        open_settings()
+        switch = switch_near("Lock Tsuyu")
+        shell(f"input tap {switch[1]} {switch[2]}")
+        answer()
+        wait("the lock turned on", lambda: switch_near("Lock Tsuyu")[3], 20)
+        shell(f"am force-stop {TSUYU}")
+        open_tsuyu()
+        wait("the question for the PIN", asked, 30)
+        if find("Templates", "Settings"):
+            raise Failed("Tsuyu shows its screen before the PIN")
+        shell("input keyevent KEYCODE_BACK")
+        wait("Tsuyu gone after a no", lambda: TSUYU not in shell("dumpsys activity activities | grep topResumedActivity"), 20)
+        if not has_access():
+            raise Failed("the lock of Tsuyu keeps an app from its access")
+        open_tsuyu()
+        answer()
+        wait("Tsuyu after the PIN", lambda: find("Templates"), 30)
+        # A backup that turns the lock off asks as well.
+        tap("Settings")
+        tap_row("Restore")
+        wait("the lock in the list of the restore", lambda: any("turned off" in node[0] and "Lock Tsuyu" in node[0] for node in nodes()), 20)
+        tap("OK")
+        wait("the question for the PIN before the restore", asked, 20)
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(3)
+        # Clearing the storage would end the lock, so that takes the PIN too. A no leaves everything as it was.
+        shell(f"su 0 am start -n {TSUYU}/moe.shizuku.manager.settings.ManageSpaceActivity")
+        wait("the question for the PIN before the storage is cleared", asked, 30)
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(2)
+        # The question stays on top after a no. Without a PIN it must not keep the user out.
+        shell(f"am force-stop {TSUYU}")
+        open_tsuyu()
+        wait("the question for the PIN", asked, 30)
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(2)
+    finally:
+        # Without a screen lock there is nothing to ask with, and the switch turns off freely.
+        shell("locksettings clear --old 1234")
+    open_settings()
+    if not switch_near("Lock Tsuyu")[3]:
+        raise Failed("a restore turned the lock off without the PIN")
+    set_switch("Lock Tsuyu", False)
+
+
+def push_rish():
     with tempfile.TemporaryDirectory() as folder:
         dex = zipfile.ZipFile(NEW).extract("assets/rish_shizuku.dex", folder)
         adb("push", dex, "/data/local/tmp/rish.dex", check=True)
     shell(f"run-as {CHECKER} sh -c 'cat > files/rish.dex; chmod 400 files/rish.dex' < /data/local/tmp/rish.dex", check=True)
+
+
+def terminal():
+    """rish, as a terminal app runs it."""
+    push_rish()
     out = rish("id -u; exit 7")
     if out.split()[-2:] != ["2000", "exit=7"]:
         raise Failed(f"rish answered: {out}")
+    # Android ends the process of Tsuyu in the background. Then the request starts it, and the binder follows a moment later.
+    for _ in range(5):
+        shell(f"su 0 kill -9 $(pidof {TSUYU})")
+        time.sleep(3)
+        out = rish("id -u")
+        if out.split()[-2:] != ["2000", "exit=0"]:
+            raise Failed(f"rish answered while Tsuyu did not run: {out}")
 
 
 def rish(command):
@@ -507,20 +800,259 @@ def commands_end():
     set_switch("Tsuyu API check", True)
 
 
-def automation():
+def stays_ended(app):
+    """Ends the process and tells whether nothing brings it back at once."""
+    shell(f"su 0 kill -9 $(pidof {app})")
+    time.sleep(3)
+    return not shell(f"pidof {app}").strip()
+
+
+def hanging_app():
+    """An app that does not answer keeps neither Tsuyu nor the other apps from getting the binder. Nor does Tsuyu."""
+    shell(f"am start -W -n {CHECKER}/.CheckActivity --ez idle true")
+    open_tab("Status", "Tsuyu is running")
+    # Behind Tsuyu, where Android does not notice it.
+    shell(f"su 0 kill -STOP $(pidof {CHECKER})", check=True)
+    shell(f"kill -9 {server()}")
+    wait("end of the server on the home screen", lambda: find("Tsuyu is not running"), 30)
+    start_from_computer()
+    wait("'running' while an app hangs", lambda: find("Tsuyu is running"), 30)
+
+    # One that hangs from its start on. Android tells the server of the starts of all apps in a row.
+    shell("input keyevent KEYCODE_HOME")
+    wait("end of both apps", lambda: stays_ended(CHECKER) and stays_ended(TSUYU), 40)
+
+    def sent(app):
+        return shell("logcat -d -s Service:I").count(f"send binder to user app {app} ")
+
+    before = sent(TSUYU)
+    shell(f"am set-debug-app -w {CHECKER}; am start -n {CHECKER}/.CheckActivity --ez idle true")
+    try:
+        time.sleep(2)
+        # Starts Tsuyu without a screen.
+        shell(f"content call --uri content://{TSUYU}.shizuku --method start")
+        wait("binder for Tsuyu while another app hangs in its start", lambda: sent(TSUYU) > before, 5)
+    finally:
+        shell(f"am clear-debug-app; am force-stop {CHECKER}")
+
+    shell(f"am start -W -n {CHECKER}/.CheckActivity --ez idle true; su 0 kill -STOP $(pidof {TSUYU})", check=True)
+    shell(f"kill -9 {server()}")
+    before = sent(CHECKER)
+    start_from_computer()
+    wait("binder for another app while Tsuyu hangs", lambda: sent(CHECKER) > before, 10)
+    shell(f"am force-stop {TSUYU}")
+
+
+def other_signer():
+    """Access belongs to the certificate it was given to, so an app that got the UID of another one has to ask."""
+    # An app that is installed again gets another UID. So the stored certificate changes here instead of the app.
+    shell(f"""kill -9 {server()}; sed -i -E 's/("signers":\\[")[0-9a-f]+/\\1{'0' * 64}/g' {CONFIG}""", check=True)
+    if "0" * 64 not in shell(f"cat {CONFIG}"):
+        raise Failed("no stored certificate to change")
+    start_from_computer()
+    open_tab("Status", "Tsuyu is running")
+    ask_for_access("Allow all the time")
+
+
+def revoked_in_android():
+    """Access that the user takes away in the settings of Android is over, also for a command that runs on."""
+    left = "ps -A -o ARGS | grep -c '^sleep 7777'"
+    push_rish()
+    rish("nohup sleep 7777 >/dev/null 2>&1 &")
+    time.sleep(3)
+    if shell(left).strip() != "1":
+        raise Failed("no command that runs on")
+    shell(f"pm revoke {CHECKER} moe.shizuku.manager.permission.API_V23", check=True)
+    ask_for_access("Allow all the time")
+    if shell(left).strip() != "0":
+        raise Failed("a command outlived the access that was taken away in Android")
+
+
+def force_stop_holds():
+    """The end of an app that ran before the server must not look like a start, for which the server would call it."""
+    shell(f"am start -W -n {CHECKER}/.CheckActivity --ez idle true; kill -9 {server()}")
+    start_from_computer()
+    time.sleep(5)
+    shell(f"am force-stop {CHECKER}")
+    time.sleep(5)
+    if shell(f"pidof {CHECKER}").strip():
+        raise Failed("the server started an app again that was force-stopped")
+
+
+def stored_access(user=0):
+    """Whether the server has stored access for the checker, which is what counts after its next start."""
+    config = json.loads(shell(f"cat {CONFIG}"))
+    return any(CHECKER in entry["packages"] and entry["uid"] // 100000 == user and entry["flags"] & 2 for entry in config["packages"])
+
+
+def revoke_while_hanging():
+    """A user service that does not answer keeps neither its app from losing access nor Tsuyu from answering."""
+    if not (has_access() and stored_access()):
+        raise Failed("no access to take away")
+    service = f"pidof {CHECKER}:plain"
+    shell(f"kill -STOP $({service})", check=True)
+    open_tab("Status", "Tsuyu is running")
+    switch = switch_near("Tsuyu API check")
+    shell(f"input tap {switch[1]} {switch[2]}")
+    wait("end of the access while a user service hangs", lambda: not stored_access(), 10)
+    wait("end of the user service that hangs", lambda: shell(f"{service}; echo asked").strip() == "asked", 10)
+    set_switch("Tsuyu API check", True)
+
+
+def new_template():
+    """Makes one named "Lab" that takes the two strongest permissions away, and one that Tsuyu checks for each operation."""
+    open_tab("Status", "Templates")
+    tap("Templates")
+    tap("New template")
+    tap("Template name")
+    shell("input text Lab; input keyevent KEYCODE_BACK")
+    set_switch("Shell commands", False)
+    set_switch("User service", False)
+    set_switch("Install and uninstall apps", False)
+    tap("OK")
+    wait("the new template in the list", lambda: {"Lab", "8 of 11 permissions"} <= {node[0] for node in nodes()})
+    tap("Close")
+
+
+def template_for_new_apps(name):
+    """Opens the templates and lets new apps get one of them."""
+    open_tab("Status", "Templates")
+    tap("Templates")
+    row = wait(f"template '{name}'", lambda: find(name))
+
+    def radio():
+        # Between the name and the line below it.
+        return min((node for node in nodes() if node[3] is not None), key=lambda node: abs(node[2] - row[2] - 26))
+
+    shell(f"input tap {radio()[1]} {radio()[2]}")
+    wait(f"'{name}' for new apps", lambda: radio()[3], 10)
+    tap("Close")
+
+
+def named_service():
+    """The limit to single system services, and the pause for all apps at once."""
+    open_tab("Status", "Tsuyu is running")
+    tap("Tsuyu API check")
+    tap("Limit to specific services (all)")
+    tap("Select none")
+    tap("Search services")
+    shell("input text .IPackageManager; input keyevent KEYCODE_BACK")
+    service = wait("the service in the list", lambda: next(
+        (node for node in nodes() if node[0].endswith("android.content.pm.IPackageManager")), None))
+    shell(f"input tap {service[1]} {service[2]}")
+    wait("the choice", lambda: find("Limit to specific services (1 selected)"))
+    tap("OK")
+    wait("the limit in the list of apps", lambda: find("Allowed · 11 of 11 permissions"))
+    reached = re.search("services that answer: (.*)", check_access())
+    if not reached or reached[1].split() != ["package"]:
+        raise Failed(f"with access to the package service only, the app reaches: {reached and reached[1]}")
+    open_tab("Status", "Tsuyu is running")
+    tap("Pause active")
+    wait("end of the access of all apps", lambda: "API_V23: granted=true" not in shell(f"dumpsys package {CHECKER}"), 10)
+    tap("Resume")
+    keeps_access()
+
+
+def templates():
+    """A template of the user limits the next app that gets access. Then several apps get another one at once."""
+    new_template()
+    template_for_new_apps("Lab")
+    adb("uninstall", CHECKER)
+    install_checker()
+    ask_for_access("Allow all the time")
+    log = run_checker()
+    if "PASS operations follow the permissions" not in log:
+        raise Failed(f"an operation does not ask for its permission, or there is no access: {log}")
+    push_rish()
+    if "uid=2000" in rish("id"):
+        raise Failed("the new app may run shell commands although its template says no")
+    open_tab("Status", "Tsuyu is running")
+    wait("the limit in the list of apps", lambda: find("Allowed · 8 of 11 permissions"))
+
+    def select():
+        """A long press starts the selection."""
+        app = find("Tsuyu API check")
+        shell(f"input swipe {app[1]} {app[2]} {app[1]} {app[2]} 900")
+
+    select()
+    tap("Apply template (1)")
+    tap("Everything")
+    wait("all permissions after the other template", lambda: find("Allowed · all permissions"))
+    if "uid=2000" not in rish("id"):
+        raise Failed("no shell commands although the app got all permissions again")
+    select()
+    tap("Turn off (1)")
+    wait("end of the access of the selection", lambda: "API_V23: granted=true" not in shell(f"dumpsys package {CHECKER}"), 10)
+    select()
+    tap("Turn on (1)")
+    if not has_access():
+        raise Failed("no access although it was allowed for the selection")
+    template_for_new_apps("Everything")
+
+
+def before_wireless_debugging():
+    """The app itself before Android 11. A TCP port is the only way to start there without a computer, whatever the
+    backup of a newer device says about TCP mode."""
+    shell(f"cmd deviceidle whitelist +{TSUYU}")
+    open_settings()
+    set_switch("Watchdog", True)
+    tap_row("Diagnostics")
+    wait("state of the server in the diagnostics", lambda: any(node[0].startswith("Running over") for node in nodes()))
+    # The list is searched downwards only.
+    open_settings()
+    set_switch("Watchdog", False)
+    stop()
+    settings_file = f"/data/user_de/0/{TSUYU}/shared_prefs/settings.xml"
+    shell(f"am force-stop {TSUYU}; su 0 sed -i -e /tcp_mode/d -e 's,</map>,<boolean name=\"tcp_mode\" value=\"false\" /></map>,' {settings_file}; "
+          "su 0 setprop service.adb.tcp.port 5555", check=True)
+    try:
+        open_tab("Status", "Tsuyu is not running")
+        tap("Start")
+        # The adbd of this emulator does not listen on the port, so the start itself fails.
+        wait("screen of the start", lambda: any(node[0].startswith("Starting with wireless adb") for node in nodes()), 20)
+    finally:
+        shell(f"su 0 setprop service.adb.tcp.port 0; am force-stop {TSUYU}")
+    start_from_computer()
+
+
+@contextlib.contextmanager
+def adb_refused():
+    """Tsuyu cannot reach adb meanwhile. Gives a function that tells whether it tried."""
+    uid = shell(f"pm list packages -U {TSUYU}").split("uid:")[1].split()[0]
+    refuse = f"OUTPUT -o lo -p tcp -m owner --uid-owner {uid} -j REJECT --reject-with tcp-reset"
+    shell(f"su 0 iptables -I {refuse}")
+    try:
+        # The count of packets comes first. Now and then iptables answers with an error instead.
+        yield lambda: bool(re.match(r"\s*[1-9]", shell("su 0 iptables -L OUTPUT 1 -n -v -x")))
+    finally:
+        shell(f"su 0 iptables -D {refuse}")
+
+
+def allow_intents():
+    """Lets automation apps start and stop Tsuyu. Gives a function that sends such an intent."""
     open_tab("Tools", "View intents")
     tap("View intents")
     set_switch("Allow start, stop and status intents", True)
     token = next((node[0] for node in nodes() if re.fullmatch(r"[\w-]{16,}", node[0])), None)
     if not token:
         raise Failed("no token in the sheet")
+    # The sheet would cover the tabs.
+    shell("input keyevent KEYCODE_BACK")
 
     def send(action, secret=token):
         return shell(f"am broadcast -a {TSUYU}.{action.upper()} --es auth {secret} "
                      f"-n {TSUYU}/moe.shizuku.manager.receiver.Manual{action}Receiver")
+    return send
+
+
+def automation():
+    send = allow_intents()
 
     def expect(state):
         wait(f"status '{state}'", lambda: f'data="{state}"' in send("Status"), 30)
+
+    def starting():
+        return "Starting Tsuyu" in shell("dumpsys notification --noredact | grep -F android.title=")
 
     pid = server()
     expect("running")
@@ -531,9 +1063,220 @@ def automation():
     send("Stop")
     wait("end of the server after the stop intent", lambda: not server(), 30)
     expect("stopped")
+
+    # A start that fails has to end as well, or the button to start stays off.
+    with adb_refused() as refused:
+        send("Start")
+        wait("refused connection", refused, 90)
+        # The first one comes before the start itself, which then tries for ten seconds.
+        time.sleep(15)
+        expect("stopped")
     send("Start")
     wait_server("server after the start intent")
     expect("running")
+
+    # Every app can open the home screen, but only Tsuyu itself knows the secret that makes it start or pair.
+    request = f"am start -f 0x30000000 -n {TSUYU}/moe.shizuku.manager.MainActivity"
+
+    def another_app_requests(extra):
+        shell(f"{request} --ez {extra} true; sleep 3; {request} --es {extra} wrong; sleep 12")
+
+    # Pairing turns on the accessibility service of Tsuyu, on a phone only for a moment.
+    shell("settings delete secure enabled_accessibility_services")
+    another_app_requests("show_pairing_dialog")
+    if "name:enabled_accessibility_services" in shell("dumpsys settings"):
+        raise Failed("every app can start pairing")
+    pid = server()
+    another_app_requests("start_service_via_wadb")
+    if server() != pid:
+        raise Failed("every app can restart the server")
+    send("Stop")
+    wait("end of the server", lambda: not server(), 30)
+    another_app_requests("start_service_via_wadb")
+    if server():
+        raise Failed("every app can start the server")
+    shell(f"{request} --es start_service_via_wadb {request_secret()}")
+    wait_server("server after the request of the notification")
+    # Stopped before it is there, the server would leave the screen of the start waiting for it.
+    expect("running")
+
+    # On a busy device the server of a start may come only after the stop, which has to end it all the same.
+    shell("for i in 1 2 3 4 5 6; do timeout 300 sh -c 'while :; do :; done' >/dev/null 2>&1 & done")
+    try:
+        for _ in range(3):
+            send("Stop")
+            wait("end of the server", lambda: not server(), 30)
+            send("Start")
+            time.sleep(1)
+            send("Stop")
+            time.sleep(20)
+            if server():
+                raise Failed("the stop during a start got lost")
+            if starting():
+                raise Failed("a notification still tells of a start that was stopped")
+        send("Start")
+        time.sleep(1)
+        send("Stop")
+        send("Start")
+        wait_server("server after a start right behind that stop")
+        # The one of the stopped start may come first.
+        time.sleep(15)
+        stays_up()
+    finally:
+        shell("pkill -f 'while :; do'")
+
+    # A start that waits ends with a stop as well.
+    send("Stop")
+    wait("end of the server", lambda: not server(), 30)
+    shell("svc wifi disable; sleep 3")
+    try:
+        send("Start")
+        wait("start waiting for Wi-Fi", lambda: "Waiting for Wi-Fi" in shell("dumpsys notification --noredact"), 30)
+        open_tab("Status", "Waiting for Wi-Fi. Tsuyu starts automatically once Wi-Fi is connected.")
+        send("Stop")
+        wait("end of the notification with the start", lambda: not starting(), 10)
+    finally:
+        shell("svc wifi enable")
+    send("Start")
+    wait_server("server after a start with Wi-Fi back")
+
+    # Android turns wireless debugging off again on a network that it does not trust. Behind a locked screen the start then
+    # waits for the unlock to turn it on once more, but not after a stop.
+    def wireless():
+        return shell("settings get global adb_wifi_enabled").strip()
+    send("Stop")
+    wait("end of the server", lambda: not server(), 30)
+    with nothing_found():
+        # The image has no lock screen.
+        shell("locksettings set-disabled false; input keyevent KEYCODE_SLEEP; sleep 6")
+        send("Start")
+        wait("wireless debugging on for the search", lambda: wireless() == "1", 20)
+        shell("for on in 0 1 0; do settings put global adb_wifi_enabled $on; sleep 2; done")
+        send("Stop")
+        shell("sleep 3; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; sleep 4; locksettings set-disabled true")
+        if wireless() != "0":
+            raise Failed("unlocking the screen turns wireless debugging on for a start that was stopped")
+    if keeps_wireless():
+        # Tsuyu could not turn it on again without its server.
+        shell("settings put global adb_wifi_enabled 1")
+    send("Start")
+    wait_server("server at the end")
+
+
+def request_secret():
+    """What the notifications of Tsuyu send to its home screen."""
+    found = shell(f"su 0 grep -rhoE 'update_request.>[^<]+' /data/user/0/{TSUYU}/shared_prefs /data/user_de/0/{TSUYU}/shared_prefs")
+    return found.split(">")[1].strip()
+
+
+@contextlib.contextmanager
+def nothing_found():
+    """A search for wireless debugging gets no answers meanwhile."""
+    def rules(action):
+        for tool in "iptables", "ip6tables":
+            shell(f"su 0 {tool} -{action} OUTPUT -p udp --dport 5353 -j DROP; su 0 {tool} -{action} INPUT -p udp --dport 5353 -j DROP")
+    rules("I")
+    try:
+        yield
+    finally:
+        rules("D")
+
+
+def start_error():
+    """What the user reads when a start fails, and what the report of the diagnostics says about it."""
+    def wireless(value, when):
+        if value == "1" or not keeps_wireless():
+            wait(f"wireless debugging {value} {when}", lambda: shell("settings get global adb_wifi_enabled").strip() == value, 10)
+
+    def reason():
+        return any(node[0].startswith("Can't connect to Wireless debugging") for node in nodes())
+
+    stop()
+    wireless("0", "while Tsuyu is stopped")
+    with nothing_found():
+        open_tab("Status", "Start")
+        tap("Start")
+        wireless("1", "during the search")
+        # Without a start after the search nothing else would turn it off again.
+        tap("Cancel")
+        wireless("0", "after the search was canceled")
+    with adb_refused():
+        open_tab("Status", "Start")
+        tap("Start")
+        wait("reason of the failed start", reason, 90)
+        tap("Diagnostics")
+    tap_row("Show report")
+    report = wait("report", lambda: next((node[0] for node in nodes() if "Tsuyu " + version().removesuffix("-tsuyu") in node[0]), None))
+    if "START_FAILED" not in report:
+        raise Failed(f"the report does not tell of the failed start: {report}")
+    private = [word for word in ("AndroidWifi", "Tsuyu API check", CHECKER) if word in report]
+    if private:
+        raise Failed(f"the report names {private}")
+    tap("Copy")
+    # Out of the diagnostics. The screen of the start then starts anew, as after turning the device.
+    shell("input keyevent KEYCODE_BACK; sleep 1; cmd uimode night yes; sleep 3; cmd uimode night no; sleep 3")
+    if reason():
+        raise Failed("the reason of the failed start comes back although it was closed")
+    shell("input keyevent KEYCODE_BACK")
+    start()
+
+
+def without_local_network():
+    """From Android 17 on a start on boot needs access to the local network. Who refused it stays in Tsuyu all the same,
+    and a "no" to the device picker, which Android shows for a search without the access, is asked for once."""
+    if int(shell("getprop ro.build.version.sdk")) < 37:
+        return "not asked for on this Android"
+    permission = f"{TSUYU} android.permission.ACCESS_LOCAL_NETWORK"
+
+    def in_front(message):
+        time.sleep(5)
+        if TSUYU not in shell("dumpsys activity activities | grep topResumedActivity"):
+            raise Failed(message)
+
+    try:
+        shell(f"pm revoke {permission}; pm set-permission-flags {permission} user-set user-fixed; am force-stop {TSUYU}")
+        open_tsuyu()
+        in_front("opening Tsuyu leads to the settings of Android after the access was refused for good")
+        shell(f"pm clear-permission-flags {permission} user-set user-fixed; am force-stop {TSUYU}")
+        open_tsuyu()
+        wait("question about the local network", lambda: find("Allow"), 30)
+        shell("input keyevent KEYCODE_BACK")
+        in_front("Back at the question about the local network leads to the settings of Android")
+        shell(f"pm set-permission-flags {permission} user-set user-fixed")
+        stop()
+        tap("Start")
+        tap("Don't connect")
+        in_front("the device picker of Android comes back after a no")
+        tap("Cancel")
+        # The next one, answered with this device, leads to it.
+        tap("Start")
+        device = wait("this device in the picker", lambda: next((node for node in nodes() if node[0].startswith("adb-")), None), 30)
+        shell(f"input tap {device[1]} {device[2]}")
+        wait_server("server after the device was picked")
+    finally:
+        shell(f"pm grant {permission}")
+
+
+def usb_setting():
+    """With another default than "No data transfer" Android restarts adb when the screen locks, and the server dies."""
+    def functions():
+        return shell("dumpsys usb | grep screen_unlocked_functions")
+
+    shell("svc usb setScreenUnlockedFunctions mtp")
+    booted()
+    if "MTP" not in functions().upper():
+        return "not available here"
+    if not server():
+        start()
+    open_settings()
+    tap_row("Diagnostics")
+    tap_row("Default USB configuration")
+    tap("Change")
+    wait("'No data transfer'", lambda: "MTP" not in functions().upper(), 30)
+    # The change restarts adb as well. Tsuyu brings its server back.
+    wait_server("server after the change")
+    stays_up()
+    shell("input keyevent KEYCODE_BACK")
 
 
 def update_while_running():
@@ -547,46 +1290,447 @@ def update_while_running():
     tls_only()
     start()
     pid = server()
-    # The running server starts the new one, so this works without a network.
-    shell("svc wifi disable")
+    # The running server starts the new one, so this works without a network. Not with Tsuyu on the screen: Android 17
+    # opens such an app again after its update.
+    shell("svc wifi disable; input keyevent KEYCODE_HOME")
     adb("install", "-r", NEW, timeout=180, check=True)
-    # Android does not always tell an app that it was updated. Then opening it has to be enough.
-    try:
-        new_server(pid, "new server after the update", 45)
-        how = "on its own"
-    except Failed:
-        how = "once the app was opened"
+    new_server(pid, "new server after the update, without opening Tsuyu")
     open_tsuyu()
-    new_server(pid, "new server after the update and opening the app")
     wait("'running' after the update", lambda: find("Tsuyu is running"), 30)
     shell("svc wifi enable; cmd wifi connect-network AndroidWifi open")
-    # The start has to be over: Android repeats one that the next step cuts off, even after a reboot.
-    wait("end of the start", lambda: "AdbStartWorker" not in
-         shell("dumpsys jobscheduler | grep -F AdbStartWorker | grep -F JOB"), 60, 2)
+    start_is_over()
     time.sleep(5)
-    return how
+
+
+ENDLESS = "/endless.apk"
+
+
+@contextlib.contextmanager
+def update_server():
+    """Stands in for GitHub and offers NEW as version 99. Tsuyu trusts it because the emulator lets root add a
+    certificate, in the view of the system that new processes get. Gives a function that offers another version. With
+    the path ENDLESS its download never ends, and the event that the function returns tells when it was asked for."""
+    host = "api.github.com"
+    apk = Path(NEW).read_bytes()
+    answers = {"/update.apk": apk}
+    asked = threading.Event()
+
+    def offer(version, path="/update.apk"):
+        # The first one is another app, which must not be taken for the update.
+        release = {"tag_name": f"v{version}-tsuyu", "prerelease": False, "assets": [
+            {"name": name, "browser_download_url": f"https://{host}{path}", "digest": "sha256:" + hashlib.sha256(apk).hexdigest()}
+            for name, path in (("checker.apk", "/missing"), (f"shizuku-v{version}-tsuyu.apk", path))]}
+        answers["/repos/HyperCriSiS/Tsuyu/releases"] = json.dumps([release]).encode()
+        return asked
+
+    offer("99.0.0")
+
+    class Answer(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == ENDLESS:
+                asked.set()
+                time.sleep(300)
+                return
+            body = answers.get(self.path)
+            self.send_response(200 if body else 404)
+            self.send_header("Content-Length", str(len(body or b"")))
+            self.end_headers()
+            self.wfile.write(body or b"")
+
+        def log_message(self, *_):
+            pass
+
+    with tempfile.TemporaryDirectory() as folder:
+        cert, key = Path(folder, "cert.pem"), Path(folder, "key.pem")
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", f"/CN={host}",
+                        "-addext", f"subjectAltName=DNS:{host}", "-out", cert, "-keyout", key], check=True, capture_output=True)
+        name = subprocess.run(["openssl", "x509", "-subject_hash_old", "-noout", "-in", cert], check=True, capture_output=True,
+                              text=True).stdout.strip()
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(cert, key)
+        adb("push", str(cert), "/data/local/tmp/cert.pem", check=True)
+    def each_view(command):
+        """In what the zygotes, and with them all new apps, see of the files."""
+        shell(f"for zygote in $(pidof zygote64 zygote); do su 0 nsenter --mount=/proc/$zygote/ns/mnt -- {command}; done", check=True)
+
+    # Before Android 14 only the second one.
+    store = shell("ls -d /apex/com.android.conscrypt/cacerts /system/etc/security/cacerts 2>/dev/null").split()[0]
+    copy = "/data/local/tmp/cacerts"
+    shell(f"su 0 rm -rf {copy}; su 0 cp -r {store} {copy}; su 0 cp /data/local/tmp/cert.pem {copy}/{name}.0; su 0 chmod 755 {copy}; "
+          f"su 0 sh -c 'chmod 644 {copy}/*'; su 0 chcon -R u:object_r:system_security_cacerts_file:s0 {copy}", check=True)
+    each_view(f"mount --bind {copy} {store}")
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Answer)
+    server.socket = context.wrap_socket(server.socket, server_side=True)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    adb("reverse", "tcp:8443", f"tcp:{server.server_port}", check=True)
+    uid = shell(f"pm list packages -U {TSUYU}").split("uid:")[1].split()[0]
+    redirect = f"OUTPUT -p tcp --dport 443 -m owner --uid-owner {uid} -j REDIRECT --to-ports 8443"
+    shell(f"su 0 iptables -t nat -I {redirect}", check=True)
+    # From Android 17 on a certificate has to be in the public logs. Older versions do not know the name.
+    logged = f"DEFAULT_ENABLE_CERTIFICATE_TRANSPARENCY {TSUYU}"
+    shell(f"am compat disable {logged}")
+    try:
+        yield offer
+    finally:
+        shell(f"su 0 iptables -t nat -D {redirect}; am compat reset {logged}")
+        adb("reverse", "--remove", "tcp:8443")
+        each_view(f"umount {store}")
+        server.shutdown()
+
+
+def update_itself():
+    """Check for updates downloads one, and the running server installs it without a question of Android."""
+    def installed():
+        return re.search(r"lastUpdateTime=(.*)", shell(f"dumpsys package {TSUYU}"))[1].strip()
+
+    pid = server()
+    before = installed()
+    with update_server() as offer:
+        shell(f"am force-stop {TSUYU}")
+        open_tab("Status", "Tsuyu is running")
+        # The hint about it stays until it is answered. It must not lie over the tabs.
+        wait("hint about the update", lambda: find("An update is available"), 30)
+        tap("Settings")
+        wait("settings after a tap on their tab", lambda: find("Start on boot"), 10)
+        if installed() != before:
+            raise Failed("a tap on a tab installed the update")
+        tap("More options")
+        tap("About")
+        tap("Check for updates")
+        wait("installed update", lambda: installed() != before, 90)
+        # The app was open, so it opens again.
+        wait("'running' after the update", lambda: find("Tsuyu is running"), 60)
+        # The notification opens the home screen with a secret, which installs at once. Other apps do not know it.
+        # The flags are those of the notification: a new task, and the screen that is open already.
+        request = f"am start -f 0x30000000 -n {TSUYU}/moe.shizuku.manager.MainActivity --es update"
+        before = installed()
+        shell(f"{request} wrong")
+        time.sleep(15)
+        if installed() != before:
+            raise Failed("every app can start an update")
+        shell(f"{request} {request_secret()}")
+        wait("update from the notification", lambda: installed() != before, 90)
+        wait("'running' after that update", lambda: find("Tsuyu is running"), 60)
+
+        # The search in the background. The first one of a new plan comes at once.
+        open_settings()
+        set_switch("Search in the background", True)
+        wait("notification about the update", lambda: "Tsuyu 99.0.0" in
+             shell("dumpsys notification --noredact | grep -F android.title="), 60)
+        set_switch("Install updates automatically", True)
+        # Each version is offered once.
+        set_switch("Search in the background", False)
+        offer("100.0.0")
+        before = installed()
+        # Not looked at afterwards: the update ends the app at once.
+        tap_row("Search in the background")
+        wait("update installed in the background", lambda: installed() != before, 90)
+        # The app was open here as well.
+        wait("'running' after the update in the background", lambda: find("Tsuyu is running"), 60)
+        # Tsuyu ends in the middle of the next one. There is no second try, but the user hears of the version.
+        # A known version while the settings open: the hint about a new one would lie over them.
+        offer("99.0.0")
+        open_settings()
+        set_switch("Search in the background", False)
+        asked = offer("101.0.0", ENDLESS)
+        tap_row("Search in the background")
+        wait("the download of an update", asked.is_set, 60)
+        shell(f"am force-stop {TSUYU}")
+        open_tsuyu()
+        # WorkManager waits half a minute before it repeats what was cut off.
+        wait("notification about the update that was cut off", lambda: "Tsuyu 101.0.0" in
+             shell("dumpsys notification --noredact | grep -F android.title="), 120)
+    open_settings()
+    set_switch("Install updates automatically", False)
+    set_switch("Search in the background", False)
+    if server() != pid:
+        raise Failed("the server did not survive an update to the same version")
+
+
+def search_fails():
+    """The search for updates when Tsuyu opens was not asked for, so it does not complain. The one by hand does."""
+    uid = shell(f"pm list packages -U {TSUYU}").split("uid:")[1].split()[0]
+    refuse = f"OUTPUT -p tcp --dport 443 -m owner --uid-owner {uid} -j REJECT"
+    shell(f"su 0 iptables -I {refuse}; su 0 ip6tables -I {refuse}", check=True)
+
+    def complains():
+        return "Unable to check for updates" in shell("dumpsys notification")
+
+    try:
+        shell(f"am force-stop {TSUYU}")
+        open_tsuyu()
+        for _ in range(12):
+            if complains():
+                raise Failed("Tsuyu complains about a search that nobody asked for")
+            time.sleep(0.5)
+        tap("More options")
+        tap("About")
+        tap("Check for updates")
+        wait("message about the failed search", complains, 10, 0.3)
+    finally:
+        shell(f"su 0 iptables -D {refuse}; su 0 ip6tables -D {refuse}")
+    shell("input keyevent KEYCODE_BACK")
+
+
+def update_keeps_access():
+    """What the user chose in the last release: which apps have access, with which limits, and the settings."""
+    adb("uninstall", TSUYU)
+    adb("install", OLD, timeout=180, check=True)
+    # What "Start on boot" asks for. Older versions of Android do not know all of it.
+    for permission in "POST_NOTIFICATIONS", "ACCESS_LOCAL_NETWORK":
+        shell(f"pm grant {TSUYU} android.permission.{permission}")
+    shell(f"dumpsys deviceidle whitelist +{TSUYU}")
+    start_from_computer()
+    install_checker()
+    ask_for_access("Allow all the time")
+    open_tab("Status", "Tsuyu is running")
+    tap("Tsuyu API check")
+    set_switch("Shell commands", False)
+    set_switch("User service", False)
+    tap("OK")
+    wait("the limit in the list of apps", lambda: find("Allowed · 9 of 11 permissions"))
+    open_settings()
+    # A receiver that has to stay on, a service that has to run again, and a plain setting.
+    chosen = "Start on boot", "Watchdog", "Show app search"
+    for title in chosen:
+        set_switch(title, True)
+
+    adb("install", "-r", NEW, timeout=180, check=True)
+    # Without opening Tsuyu, which would start it as well.
+    wait("the watchdog after the update", lambda: "WatchdogService" in shell(f"dumpsys activity services {TSUYU}"), 60)
+    if server():
+        shell(f"kill -9 {server()}")
+    start_from_computer()
+    keeps_access()
+    push_rish()
+    if "uid=2000" in rish("id"):
+        raise Failed("the app may run shell commands again after the update")
+    open_settings()
+    for title in chosen:
+        if not switch_near(title)[3]:
+            raise Failed(f"'{title}' is off after the update")
+
+
+def update_open_app():
+    """The server must not call Tsuyu while Android updates it: the two starts get in each other's way.
+
+    It takes a server that started while Tsuyu was open: the end of Tsuyu is the first it hears of it. Under load,
+    because on an idle device the call is often over before it does harm."""
+    def lost_calls():
+        return shell("logcat -d -s Service:E").count(f"provider is null {TSUYU}")
+
+    shell("for i in 1 2 3 4 5 6; do timeout 300 sh -c 'while :; do :; done' >/dev/null 2>&1 & done")
+    for _ in range(4):
+        open_tsuyu()
+        start_from_computer()
+        wait("'running'", lambda: find("Tsuyu is running"), 90)
+        pid = server()
+        before = lost_calls()
+        adb("install", "-r", NEW, timeout=180, check=True)
+        time.sleep(5)
+        if lost_calls() > before:
+            raise Failed("the server called Tsuyu in the middle of its update")
+        if server() != pid:
+            raise Failed("the server did not survive an update to the same version")
+    shell("pkill -f 'while :; do'")
+    open_tsuyu()
+    wait("'running' after the update", lambda: find("Tsuyu is running"), 30)
 
 
 def watchdog():
     open_settings()
     set_switch("Watchdog", True)
+    # Opened from the app info of Android, the settings are there before the service of the watchdog is.
+    shell(f"am force-stop {TSUYU}; su 0 am start -W -n {TSUYU}/moe.shizuku.manager.settings.SettingsActivity")
+    on = switch_near("Watchdog")[3]
+    open_settings()
+    if not (on and switch_near("Watchdog")[3]):
+        raise Failed("opening the settings turned the watchdog off")
     # Ten seconds after it starts it looks for a missing server once. This is about what comes later.
     time.sleep(15)
     pid = server()
     shell(f"kill -9 {pid}")
     new_server(pid, "server restarted by the watchdog")
+    keeps_access()
+    # Canceled, such a start must not leave its reason to the next server, which comes from elsewhere.
+    shell("svc wifi disable; sleep 3")
+    try:
+        shell(f"kill -9 {server()}")
+        wait("start waiting for Wi-Fi", lambda: "Waiting for Wi-Fi" in shell("dumpsys notification --noredact"), 30)
+        shell(f"su 0 am broadcast -n {TSUYU}/moe.shizuku.manager.receiver.NotifCancelReceiver")
+        time.sleep(2)
+        start_from_computer()
+    finally:
+        shell("svc wifi enable")
+    open_tab("Status", "Tsuyu is running")
+    if any(node[0].startswith("Restarted by the watchdog") for node in nodes()):
+        raise Failed("the reason of a canceled start is shown for a server from a computer")
+
+
+def wifi_without_internet():
+    """Next to mobile data such a Wi-Fi is never the default network, but wireless debugging works over it. The start
+    has to use one that is there, and one that comes while it waits, as after a boot."""
+    def internet(allowed):
+        for tool in "iptables", "ip6tables":
+            for port in "tcp --dport 80", "tcp --dport 443", "tcp --dport 853", "udp --dport 53":
+                shell(f"su 0 {tool} -{'D' if allowed else 'I'} OUTPUT -o wlan0 -p {port} -j DROP")
+
+    def connect():
+        shell("svc wifi enable")
+
+        def second_network():
+            networks = shell("dumpsys connectivity")
+            default = re.search(r"Active default network: (\d+)", networks)
+            agents = dict(re.findall(r"NetworkAgentInfo\{network\{(\d+)\}.*?ni\{(\w+)", networks))
+            return default and agents.get(default[1]) == "MOBILE" and "WIFI" in agents.values()
+        wait("Wi-Fi next to mobile data as the default network", second_network, 60, 2)
+
+    def crash():
+        pid = server()
+        shell(f"kill -9 {pid}")
+        return pid
+
+    internet(False)
+    try:
+        shell("svc wifi disable; sleep 3")
+        connect()
+        new_server(crash(), "server restarted over a Wi-Fi without internet", 60)
+        shell("svc wifi disable; sleep 3")
+        pid = crash()
+        wait("start waiting for Wi-Fi", lambda: "Waiting for Wi-Fi" in shell("dumpsys notification --noredact"), 30)
+        connect()
+        new_server(pid, "server started over a Wi-Fi without internet that came later", 60)
+    finally:
+        internet(True)
+        shell("svc wifi disable; sleep 3; svc wifi enable; cmd wifi connect-network AndroidWifi open")
+
+
+def other_ways():
+    """The ways into Tsuyu that no other step takes."""
+    def asks_for_code():
+        return "Pairing service found" in shell("dumpsys notification --noredact | grep -F android.title=")
+
+    stop()
+    # Without notifications the guide only asks for them. Allowed meanwhile, it has to search, also if it starts anew then,
+    # as after turning the device.
+    permission = f"{TSUYU} android.permission.POST_NOTIFICATIONS"
+    shell(f"pm revoke {permission}; pm set-permission-flags {permission} user-set user-fixed")
+    open_tab("Status", "Tsuyu is not running")
+    tap_row("Pair")
+    wait("question of the guide for notifications", lambda: find("Notification settings"), 20)
+    shell(f"input keyevent KEYCODE_HOME; pm clear-permission-flags {permission} user-set user-fixed; pm grant {permission}; "
+          "cmd uimode night yes; sleep 2")
+    open_tsuyu()
+    time.sleep(3)
+    open_wireless_debugging()
+    pairing_code()
+    wait("notification that asks for the pairing code", asks_for_code)
+    # Back in the guide after another such change. The field for the code stays.
+    shell("cmd uimode night no; sleep 2")
+    open_tsuyu()
+    time.sleep(3)
+    if not asks_for_code():
+        raise Failed("the field for the pairing code went away with a look at the guide")
+    shell(f"am force-stop com.android.settings; am force-stop {TSUYU}")
+
+    # The dialog for the split screen. On a screen as high as two, both halves show all they have.
+    open_settings()
+    set_switch("Legacy pairing", True)
+    paired = logged("PAIRED")
+    open_tab("Status", "Tsuyu is not running")
+    task = re.search(rf"Task\{{\S+ #(\d+) type=standard A=\d+:{re.escape(TSUYU)}", shell("dumpsys activity activities"))[1]
+    open_wireless_debugging()
+    shell("wm size 1080x4800")
+    try:
+        shell(f"sleep 2; dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage {task} 0; sleep 3")
+
+        def focus(y):
+            """Only the half with the focus can be read. A tap on its title bar, away from the buttons, gives it."""
+            shell(f"sleep 2; input tap 540 {y}; sleep 1")
+        upper, lower = 200, 2490
+        focus(upper)
+        tap("Pair")
+        focus(lower)
+        code = pairing_code()
+        focus(upper)
+        tap("Pairing code")
+        shell(f"input text {code}")
+        tap("OK")
+        wait("end of the pairing in the dialog", lambda: find("Tsuyu is not running") and not find("Pair with device"), 20)
+        if logged("PAIRED") == paired:
+            raise Failed("the log says nothing about pairing in the dialog")
+    finally:
+        shell("wm size reset; am force-stop com.android.settings")
+    open_settings()
+    set_switch("Legacy pairing", False)
+    start()
+
+    # The tile of the quick settings and the shortcuts of the launcher.
+    def shortcut(action):
+        target = re.search(rf"act=(\S*{action}) .*?cmp=({re.escape(TSUYU)}/\S+)", shell("dumpsys shortcut"))
+        return f"su 0 am start -a {target[1]} -n {target[2]}"
+
+    service = f"{TSUYU}/moe.shizuku.manager.service.StateTileService"
+    shell(f"cmd statusbar add-tile {service}")
+    # Android passes a tap on only while the panel is open.
+    tile = f"cmd statusbar expand-settings; sleep 3; cmd statusbar click-tile {service}; sleep 1; cmd statusbar collapse"
+    for way, off, on in ("tile", tile, tile), ("shortcut", shortcut("shortcut.STOP"), shortcut("shortcut.START")):
+        shell(off)
+        wait(f"end of the server with the {way}", lambda: not server(), 30)
+        shell(on)
+        # Right behind the last search Android still knows the port from before. That must not cost a second attempt.
+        wait_server(f"server started with the {way} right after a stop", 20)
+        time.sleep(3)
+    # In a process that has just started, which gets the service only a moment later.
+    shell(f"am force-stop {TSUYU}; {shortcut('VIEW')}")
+    wait("app in the list behind the shortcut", lambda: find("Tsuyu API check"), 30)
 
 
 def hanging_server():
+    """A server that does not answer must not freeze Tsuyu, least of all "Stop", and the watchdog replaces it."""
+    def responds():
+        # Android gives an app five seconds to take a tap. This one hits nothing.
+        shell("input tap 540 200; sleep 7")
+        check_crashes()
+
+    open_tab("Status", "Tsuyu API check")
+    pid = server()
+    shell(f"kill -STOP {pid}")
+    try:
+        switch = switch_near("Tsuyu API check")
+        shell(f"input tap {switch[1]} {switch[2]}")
+        responds()
+        shell("cmd uimode night yes; sleep 2; cmd uimode night no; sleep 2")
+        responds()
+        tap("Pause active")
+        responds()
+        # A setting that the server has to know as well. In this process, a new one would not get to know of the server.
+        open_tab("Settings", "Start on boot")
+        tap_row("Usage indicator")
+        responds()
+        open_tab("Status", "Tsuyu API check")
+        tap("Stop")
+        tap("OK")
+        responds()
+    finally:
+        shell(f"kill -CONT {pid}")
+    wait("end of the server once it answers", lambda: not server(), 30)
+    start()
+    open_tab("Status", "Tsuyu API check")
+    set_switch("Tsuyu API check", True)
+
     open_settings()
     set_switch("Check that Tsuyu responds", True)
+    set_switch("Usage indicator", False)
     shell("input keyevent KEYCODE_HOME")
     pid = server()
     shell(f"kill -STOP {pid}")
     begin = time.monotonic()
     # Two checks in a row have to fail, five minutes apart.
     new_server(pid, "new server in place of the one that hangs", 780)
-    return f"after {time.monotonic() - begin:.0f} s"
+    took = time.monotonic() - begin
+    start_is_over()
+    return f"after {took:.0f} s"
 
 
 # In the order of the screen.
@@ -689,11 +1833,7 @@ def idle_stop():
     open_settings()
     tap_row("Stop when no app uses Tsuyu")
     tap("Off")
-    # An app that was force-stopped, as open_settings does, is told about the boot again when it opens.
-    # So start on boot may have brought the server back already.
-    time.sleep(5)
-    if not server():
-        start()
+    start()
 
 
 def start_on_app():
@@ -744,6 +1884,8 @@ def hidden_version():
     package = re.search(rf"package:({re.escape(TSUYU)}\.\S+|(?!{re.escape(TSUYU)}$)\S*shizuku\.privileged\S*)", shell("pm list packages"))
     if not package:
         raise Failed("the hidden copy is not installed")
+    wait("shortcuts of the hidden copy that open itself", lambda: set(re.findall(
+        r"cmp=([\w.]+)/moe\.shizuku\.manager\.", shell("dumpsys shortcut"))) == {package[1]}, 20)
     # Android gives a permission to another package only after a reboot, which the app asks for.
     restart_device()
     path = re.search(r"package:(.*)/base\.apk", shell(f"pm path {package[1]}"))[1]
@@ -766,7 +1908,78 @@ def work_profile():
         ask_for_access("Allow all the time", user)
         shell(f"am force-stop {TSUYU}")
         open_tab("Status", "Tsuyu is running")
-        wait("the app twice in the list", lambda: sum(node[0].startswith("Tsuyu API check") for node in nodes()) == 2, 30)
+        # Only the switches, which carry the name of the app like the rows do.
+        wait("the app twice in the list", lambda: sum(node[0].startswith("Tsuyu API check") and node[3] is not None
+                                                      for node in nodes()) == 2, 30)
+        give_target(user)
+        if not (has_access(user) and has_access()):
+            raise Failed("the app has no access in one of the profiles")
+        # The call that gave it the binder is over, so the one in the profile is an app in the background like any other.
+        if re.search(rf"{CHECKER}/u{user}a\d+ \(ext-provider\)", shell("dumpsys activity processes")):
+            raise Failed("Android still counts the call of the server to the app in the profile")
+        services = lambda: len(shell(f"pidof {CHECKER}:plain").split())
+        wait("a user service in each profile", lambda: services() == 2, 10)
+        open_tab("Status", "Tsuyu is running")
+        set_switch("Tsuyu API check", False)
+        wait("end of the user service in the profile without access", lambda: services() < 2, 10)
+        time.sleep(3)
+        if services() != 1:
+            raise Failed("the user service in the profile with access ended too")
+        set_switch("Tsuyu API check", True)
+        # Gone from the profile only and installed again, the app has the same UID, but it is a new one.
+        shell(f"pm uninstall --user {user} {CHECKER}; am force-stop {TSUYU}", check=True)
+        open_tab("Status", "Tsuyu is running")
+        time.sleep(3)
+        shell(f"pm install-existing --user {user} {CHECKER}", check=True)
+        # Nor does a new server know it. With an entry it would pass for the old one, which has its limits already.
+        shell(f"kill -9 {server()}")
+        start_from_computer()
+        open_tab("Status", "Tsuyu is running")
+        if re.search(rf'"uid":{user}\d{{5}}\b', shell(f"cat {CONFIG}")):
+            raise Failed("the server has an entry for an app that is new in the profile")
+        # Both ask, each for itself. The second one waits until the first one has its answer.
+        set_switch("Tsuyu API check", False)
+        wait("the request from the profile", lambda: "Asking" in run_checker(user), 30)
+        wait("the request of the other one", lambda: "Asking" in run_checker(), 30)
+        tap("Allow all the time")
+        tap("Deny")
+        wait("access of the first one only", lambda: stored_access(int(user)) and not stored_access(), 10)
+        wait("the answer for the second one", lambda: "answer to request 1: no" in shell("logcat -d -v raw -s TsuyuApiCheck"), 10)
+        open_tab("Status", "Tsuyu is running")
+        set_switch("Tsuyu API check", True)
+        give_target(user)
+        run_checker(user, "--ez daemon true")
+        left = shell(f"pidof {CHECKER}:daemon").strip()
+        if not (left and stored_access(int(user))):
+            raise Failed("no user service and no access to end with the profile")
+    finally:
+        shell(f"pm remove-user {user}", timeout=120)
+    # Tsuyu makes the server look when it starts.
+    shell(f"am force-stop {TSUYU}")
+    open_tab("Status", "Tsuyu is running")
+    wait("end of the user service with its profile", lambda: not shell(f"ps -o PID= -p {left}").strip(), 20)
+    wait("end of the stored access with its profile", lambda: not stored_access(int(user)), 20)
+
+
+def cloned_app():
+    """Tsuyu is not in a clone profile and cannot ask there. The request is in the log, and the list turns the app on."""
+    created = shell("pm create-user --profileOf 0 --user-type android.os.usertype.profile.CLONE Clone", timeout=120)
+    found = re.search(r"created user id (\d+)", created)
+    if not found:
+        raise Failed(f"no clone profile: {created}")
+    user = found[1]
+    try:
+        shell(f"am start-user -w {user}; pm install-existing --user {user} {CHECKER}", timeout=120)
+        # Tells "not running" until the new app got the binder.
+        wait("the clone asking", lambda: "Asking" in run_checker(user), 60)
+        time.sleep(5)
+        if find("Allow all the time"):
+            raise Failed("Tsuyu asks for an app that is not in its profile")
+        # By its package name, because the checker has no icon in the launcher and so stays hidden from Tsuyu.
+        open_tab("Log", f"{CHECKER}: request blocked")
+        open_tab("Status", "Tsuyu is running")
+        set_switch(f"Tsuyu API check - Clone ({user})", True)
+        wait("access of the clone", lambda: stored_access(int(user)), 20)
     finally:
         shell(f"pm remove-user {user}", timeout=120)
 
@@ -783,9 +1996,21 @@ def pick_folder(folder):
     tap("Allow")
 
 
+def offer_backup(settings):
+    """Chooses a folder with a backup that holds nothing but these settings."""
+    folder = "/sdcard/Documents/TsuyuTest"
+    content = json.dumps({"format": 1, "settings": settings})
+    shell(f"rm -rf {folder}; mkdir -p {folder}; echo '{content}' > {folder}/Tsuyu-Backup-2026.01.01-12.00.00.json", check=True)
+    open_settings()
+    tap_row("Backup folder")
+    pick_folder("TsuyuTest")
+
+
 def backup():
     shell("rm -rf /sdcard/Documents/TsuyuTest; mkdir -p /sdcard/Documents/TsuyuTest")
     open_settings()
+    set_switch("Watchdog", True)
+    set_switch("Start when a chosen app opens", True)
     set_switch("Show app search", True)
     tap_row("Backup folder")
     pick_folder("TsuyuTest")
@@ -803,8 +2028,68 @@ def automatic_backup():
     wait("file of the automatic backup", lambda: shell("ls /sdcard/Documents/TsuyuTest").strip(), 180, 3)
 
 
+def android_backup():
+    """What Android's own backup brings into a new installation has to work there, or must not come along."""
+    transport = "com.android.localtransport/.LocalTransport"
+    open_settings()
+    set_switch("Watchdog", True)
+    set_switch("Start when a chosen app opens", True)
+    set_switch("Search in the background", True)
+    before = re.search(r"\* (\S+)", shell("bmgr list transports"))[1]
+    # From Android 16 on the transport can have an app run while its settings come back. Tsuyu does not allow that.
+    parameters = "secure backup_local_transport_parameters"
+    shell(f"bmgr enable true; settings put {parameters} no_restricted_mode_packages={TSUYU}; bmgr transport {transport}")
+    try:
+        done = shell(f"bmgr backupnow {TSUYU}", timeout=120)
+        if f"Package {TSUYU} with result: Success" not in done:
+            raise Failed(f"Android made no backup: {done}")
+        adb("uninstall", TSUYU, check=True)
+        adb("install", NEW, timeout=180, check=True)
+        shell(f"pm grant {TSUYU} android.permission.POST_NOTIFICATIONS; logcat -b main -c")
+        open_tsuyu()
+        # The first search of a new plan comes at once.
+        wait("search for updates in the background", lambda: "UpdateCheckWorker" in shell("logcat -d -s WM-WorkerWrapper"), 30)
+        # Nobody has paired this installation. Ten seconds after its start the watchdog looks for a missing server.
+        wait("steps to pair on the home screen", lambda: find("Set up Tsuyu"), 20)
+        for _ in range(20):
+            titles = shell(f"dumpsys notification --noredact | grep -A 60 'pkg={TSUYU}' | grep -F android.title=")
+            if "Tsuyu" in titles or server():
+                raise Failed(f"the new installation starts what the old one ran: {titles}")
+            time.sleep(1)
+        open_settings()
+        if not switch_near("Watchdog")[3]:
+            raise Failed("the watchdog did not come back")
+        if switch_near("Start when a chosen app opens")[3]:
+            raise Failed("the start with chosen apps is on without the access it needs")
+        # Android keeps no access to the folder of the backups. After a no to the question for it none can come.
+        def interval():
+            return re.search(r'"backup_interval" value="(\d+)"', shell(f"su 0 cat /data/user_de/0/{TSUYU}/shared_prefs/settings.xml"))[1]
+
+        if interval() != "1":
+            raise Failed("the automatic backup went off before the question for its folder")
+        start_from_computer()
+        open_tab("Status", "A backup folder from before was found. Restore?")
+        tap("Cancel")
+        open_settings()
+        wait("the automatic backup turned off without its folder", lambda: interval() == "0", 10)
+    finally:
+        # Else every later installation gets the settings again.
+        shell(f"bmgr wipe {transport} {TSUYU}; bmgr transport {before}; bmgr enable false; settings delete {parameters}")
+
+
 def restore():
-    """Into a new installation, which has neither the setting nor the grant."""
+    """Into a new installation, which has neither the setting nor the grant. Its templates go, with the one for new apps."""
+    # A second app with access, which will be gone before the restore.
+    adb("install", TARGET_APK, check=True)
+    target = shell("pm list packages moe.shizuku.apicheck.").strip().removeprefix("package:")
+    folder = "/sdcard/Documents/TsuyuTest"
+    old = shell(f"ls {folder}").strip()
+    data = json.loads(shell(f"cat {folder}/{old}"))
+    data["grants"].append(data["grants"][0] | {"package": target})
+    data["settings"] |= {"backup_interval": 1, "backup_keep": 1}
+    shell(f"echo '{json.dumps(data)}' > {folder}/{old}", check=True)
+    new_template()
+    template_for_new_apps("Lab")
     open_settings()
     if switch_near("Show app search")[3]:
         raise Failed("the new installation has the old setting already")
@@ -812,12 +2097,33 @@ def restore():
     pick_folder("TsuyuTest")
     tap_row("Restore")
     wait("app in the list of the restore", lambda: any(CHECKER in node[0] or "Tsuyu API check" in node[0] for node in nodes()))
+    said = "\n".join(node[0] for node in nodes())
+    if "Template for new apps: Everything" not in said:
+        raise Failed("the restore does not say that new apps get everything afterwards")
+    if "Delete template: Lab" not in said:
+        raise Failed("the restore does not say that it deletes the template")
+    adb("uninstall", target, check=True)
     tap("OK")
+    wait("message about the app that gets no access", lambda: f"1 saved. Not saved: {target}" in shell("dumpsys notification"), 10, 0.3)
     time.sleep(5)
+    # With start on boot back on, Tsuyu asks for the local network when it opens, from Android 17 on.
+    shell(f"am force-stop {TSUYU}")
+    open_tsuyu()
+    time.sleep(3)
+    tap_if_there("Allow")
     open_settings()
     wait("restored setting", lambda: switch_near("Show app search")[3])
+    usage = shell(f"appops get {TSUYU} GET_USAGE_STATS")
+    if "allow" not in usage:
+        raise Failed(f"Tsuyu is to start with chosen apps and cannot see them open: {usage}")
     if not has_access():
         raise Failed("the access was not restored")
+    # The first automatic backup comes at once. It must hold that access, and leave the file of the restore alone: the
+    # app that was not installed gets its access only from there.
+    wait("automatic backup with the access that came back", lambda: any(
+        CHECKER in shell(f"cat {folder}/{name}") for name in shell(f"ls {folder}").split() if name != old), 120, 3)
+    if old not in shell(f"ls {folder}").split():
+        raise Failed("the automatic backup deleted the file of the restore")
 
 
 def tcp_mode():
@@ -828,6 +2134,7 @@ def tcp_mode():
     # "Restart required"
     tap("OK")
     new_server(pid, "server after turning TCP mode on")
+    start_is_over()
     open_settings()
     if not switch_near("TCP mode")[3]:
         raise Failed("TCP mode is off")
@@ -837,8 +2144,25 @@ def tcp_mode():
         pid = server()
         shell(f"kill -9 {pid}")
         new_server(pid, "server restarted without Wi-Fi")
+        keeps_access()
+        # By hand as well, while the port is all there is.
+        stop()
+        start()
     finally:
         shell("svc wifi enable")
+    # A backup that turns it off has the port closed too, which takes a restart.
+    # The emulator has the port open from the start and says nothing of it, unlike a phone where TCP mode opened it.
+    shell("su 0 setprop service.adb.tcp.port 5555")
+    offer_backup({"tcp_mode": False})
+    tap_row("Restore")
+    wait("TCP mode in the list of the restore", lambda: any("turned off" in node[0] and "TCP mode" in node[0] for node in nodes()), 20)
+    pid = server()
+    tap("OK")
+    wait("the question about the restart", lambda: find("Restart required"), 20)
+    tap("OK")
+    new_server(pid, "server after a restore without TCP mode", 150)
+    if shell("getprop service.adb.tcp.port").strip() not in ("", "0", "-1"):
+        raise Failed("the port of TCP mode stays open after the restore")
 
 
 def root():
@@ -849,7 +2173,7 @@ def root():
     if shell("ps -o USER= -p $(pidof shizuku_server)").strip() != "root":
         raise Failed("the server does not run as root")
     adb("uninstall", CHECKER)
-    return api(unsupported=0)
+    return api(unsupported=set())
 
 
 def root_from_app():
@@ -876,6 +2200,16 @@ def root_from_app():
     wait_server("server after a start with root")
     if shell("ps -o USER= -p $(pidof shizuku_server)").strip() != "root":
         raise Failed("the server does not run as root")
+    # A start intent may have to start Tsuyu itself first, which then does not know the server yet.
+    send = allow_intents()
+    pid = server()
+    for _ in range(2):
+        shell(f"input keyevent KEYCODE_HOME; echo 'kill -9 $(pidof {TSUYU}); exit' | su")
+        time.sleep(2)
+        send("Start")
+        time.sleep(12)
+        if server() != pid:
+            raise Failed("a start intent replaced the running server")
     stop()
     shell("echo 'umount /system/xbin; setenforce 1; pkill nc; exit' | su")
 
@@ -883,12 +2217,18 @@ def root_from_app():
 SETUP = [prepare, update, pair, tls_only, start, start_on_boot]
 GROUPS = {
     "quick": SETUP + [api, reboot, stays_up, uninstall, start_from_computer, boot_offer, reinstall],
-    "access": SETUP + [api, timed_access, block_requests, terminal, commands_end, automation, settings, work_profile, wireless_modes],
-    "idle": SETUP + [idle_stop],
+    "access": SETUP + [api, timed_access, other_answers, block_requests, app_lock, terminal, commands_end, hanging_app, force_stop_holds, other_signer, revoked_in_android, revoke_while_hanging, automation, settings, work_profile, cloned_app, wireless_modes],
+    # Waits most of the time, so it takes what found no place in the others.
+    "idle": SETUP + [api, refused_exemption, templates, named_service, start_error, without_local_network, usb_setting, search_fails,
+             update_itself, idle_stop],
+    # For Android before 11, which has no wireless debugging.
+    "old": [prepare, update, start_from_computer, api, terminal, templates, named_service, before_wireless_debugging, update_itself,
+            uninstall, start_from_computer, reinstall],
     # The watchdog stays on for the steps after it, which need it.
-    "recovery": SETUP + [api, reboot, stays_up, watchdog, start_on_app, hanging_server, tcp_mode],
-    "lifecycle": SETUP + [api, backup, automatic_backup, uninstall, start_from_computer, boot_offer, restore, reinstall,
-                          start_from_computer, root, root_from_app, update_while_running, reminder, hidden_version],
+    "recovery": SETUP + [api, reboot, stays_up, damaged_config, unseen_restart, boot_after_force_stop, watchdog, wifi_without_internet,
+                 other_ways, start_on_app, hanging_server, tcp_mode],
+    "lifecycle": SETUP + [api, backup, automatic_backup, android_backup, clear_storage, uninstall, start_from_computer, boot_offer, restore, reinstall,
+                          start_from_computer, root, root_from_app, update_while_running, update_open_app, reminder, update_keeps_access, hidden_version],
 }
 
 
@@ -911,7 +2251,6 @@ def main(steps):
         begin = time.monotonic()
         try:
             detail = step()
-            # After every step: a reboot empties the log.
             check_crashes()
         except Exception as error:
             if not isinstance(error, Failed):

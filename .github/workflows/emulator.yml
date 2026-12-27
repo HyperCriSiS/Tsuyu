@@ -25,6 +25,8 @@ concurrency:
 
 env:
   PULL_REQUEST_IMAGE: system-images;android-37.2;google_apis;x86_64
+  # Stands for all versions before Android 11. Gets the group "old".
+  OLD_IMAGE: system-images;android-29;google_apis;x86_64
   # The runner sets XDG_CONFIG_HOME, which some of the Android tools follow and others do not.
   ANDROID_USER_HOME: /home/runner/.android
 
@@ -50,11 +52,13 @@ jobs:
           groups='access idle recovery lifecycle'
           if [ "$EVENT" = pull_request ]; then
             add "$PULL_REQUEST_IMAGE" quick ''
+            add "$OLD_IMAGE" old ''
           elif [ -n "$INPUT" ]; then
             for group in $groups; do add "$INPUT" "$group" ''; done
+            add "$OLD_IMAGE" old ''
           else
             list=$("$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list | python3 .github/scripts/newest_images.py)
-            while read -r image revision; do
+            while read -r image revision groups; do
               for group in $groups; do
                 key="emulator-passed-${image//;/-}-r$revision-$group"
                 passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/caches?key=$key&ref=$GITHUB_REF" \
@@ -62,7 +66,7 @@ jobs:
                 echo "$image revision $revision, $group: passed within the last week: $passed"
                 if [ "$EVENT" != schedule ] || [ "$passed" = 0 ]; then add "$image" "$group" "$key"; fi
               done
-            done <<< "$list"
+            done <<< "$(sed "s/\$/ $groups/" <<< "$list"; echo "$OLD_IMAGE 0 old")"
           fi
           echo "jobs=$jobs" | tee -a "$GITHUB_OUTPUT"
 

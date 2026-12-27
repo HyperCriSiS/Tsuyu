@@ -1,5 +1,7 @@
-// Two small apps that check the Tsuyu API on a device: "checker" calls every operation, "target" is
-// what it installs, hides, clears and removes. Not part of a release. See docs/developer-api.md.
+// Two small apps that check the Tsuyu API on a device: "checker" calls every operation, "target" is what it installs,
+// hides, clears and removes. Not part of a release. See docs/developer-api.md.
+import com.android.build.api.artifact.SingleArtifact
+
 plugins {
     id "com.android.application"
 }
@@ -26,4 +28,39 @@ android {
 dependencies {
     checkerImplementation project(":api")
     checkerImplementation project(":provider")
+}
+
+abstract class CopyTarget extends DefaultTask {
+
+    @InputDirectory
+    abstract DirectoryProperty getApk()
+
+    @OutputDirectory
+    abstract DirectoryProperty getAssets()
+
+    @Inject
+    abstract FileSystemOperations getFiles()
+
+    @TaskAction
+    void copy() {
+        files.sync {
+            from(apk) {
+                include "*.apk"
+                rename { "target.apk" }
+            }
+            into assets
+        }
+    }
+}
+
+// The debug build of the target, whatever the checker is built as: Android installs no APK without a signature.
+def copyTarget = tasks.register("copyTargetApk", CopyTarget)
+
+androidComponents {
+    onVariants(selector().withName("targetDebug")) { target ->
+        copyTarget.configure { apk = target.artifacts.get(SingleArtifact.APK.INSTANCE) }
+    }
+    onVariants(selector().withFlavor("role", "checker")) { checker ->
+        checker.sources.assets.addGeneratedSourceDirectory(copyTarget) { it.assets }
+    }
 }
