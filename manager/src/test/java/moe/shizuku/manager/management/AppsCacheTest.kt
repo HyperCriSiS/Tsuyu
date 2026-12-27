@@ -24,5 +24,7 @@ class AppsCacheTest {
     fun emptyAndBrokenTextGiveNoEntries() {
         assertEquals(emptyList<AppEntry>(), AppsCache.decode(""))
         assertEquals(emptyList<AppEntry>(), AppsCache.decode("garbage\n1\tonly.two\n1\tcom.example.app\t/base.apk\tno number\t10123\tExample"))
+        // Cut off before the label.
+        assertEquals(emptyList<AppEntry>(), AppsCache.decode("1\tcom.example.app\t/base.apk\t0\t10123"))
     }
 }
