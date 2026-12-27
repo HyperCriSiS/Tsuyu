@@ -5,16 +5,22 @@ import android.content.Intent
 import android.os.IBinder
 import android.os.Parcel
 import moe.shizuku.manager.utils.Logger.LOGGER
+import moe.shizuku.manager.utils.ShizukuStateMachine
 import rikka.shizuku.Shizuku
 
 object ShellBinderRequestHandler {
 
+    // rish gives up after 5 seconds.
+    private const val BINDER_WAIT_MS = 4_000L
+
+    /** Not for the main thread: the request may have started this process, see [ShizukuStateMachine.awaitBinder]. */
     fun handleRequest(context: Context, intent: Intent): Boolean {
         if (intent.action != "rikka.shizuku.intent.action.REQUEST_BINDER") {
             return false
         }
 
         val binder = intent.getBundleExtra("data")?.getBinder("binder") ?: return false
+        ShizukuStateMachine.awaitBinder(BINDER_WAIT_MS)
         val shizukuBinder = Shizuku.getBinder()
         if (shizukuBinder == null) {
             LOGGER.w("Binder not received or Shizuku service not running")
