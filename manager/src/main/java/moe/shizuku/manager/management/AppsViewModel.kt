@@ -45,8 +45,8 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
                         ai.sourceDir.orEmpty(), ai.icon, ai.uid))
                 }
                 AppsCache.save(cache)
-                // The lists show the names of other users, and must not ask the server for them.
-                ShizukuSystemApis.getUsers(useCache = true)
+                // The lists show the names of other users, and must not ask the server for them. A profile may be new since.
+                ShizukuSystemApis.getUsers(useCache = false)
                 if (!onlyCount) _packages.postValue(Resource.success(list))
                 _grantedCount.postValue(Resource.success(count))
             } catch (e: CancellationException) {
