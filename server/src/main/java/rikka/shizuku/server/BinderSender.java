@@ -10,6 +10,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.RemoteException;
+import android.os.SystemClock;
 import android.text.TextUtils;
 
 import androidx.annotation.RequiresApi;
@@ -163,23 +164,30 @@ public class BinderSender {
             delay = pi == null ? 0 : BinderSendRetry.updateDelay(System.currentTimeMillis(), pi.firstInstallTime, pi.lastUpdateTime);
         }
         if (delay == 0) return false;
-        // A thread of its own: an app that hangs must not hold up the server.
-        HandlerUtil.getMainHandler().postDelayed(() -> new Thread(() -> {
-            try {
-                sendBinder(uid, pid, true, installing);
-            } catch (Exception e) {
-                LOGGER.w(e, "sendBinder to uid %d", uid);
-            }
-        }).start(), delay);
+        HandlerUtil.getMainHandler().postDelayed(() -> sendBinder(uid, pid, true, installing), delay);
         return true;
     }
 
-    private static void sendBinder(int uid, int pid) throws RemoteException {
+    private static void sendBinder(int uid, int pid) {
         sendBinder(uid, pid, false, false);
     }
 
     /** @param waited for an update of the app, after which it need not run anymore */
-    private static void sendBinder(int uid, int pid, boolean waited, boolean wasInstalling) throws RemoteException {
+    private static void sendBinder(int uid, int pid, boolean waited, boolean wasInstalling) {
+        long asked = SystemClock.elapsedRealtime();
+        // The system tells of all apps in a row, so one that hangs would keep the others from being heard of.
+        AppCalls.run(uid, () -> {
+            try {
+                // Behind a call to a process that hung, which may have been ended for that.
+                boolean late = SystemClock.elapsedRealtime() - asked > 1000;
+                sendBinderNow(uid, pid, waited || late, wasInstalling);
+            } catch (Exception e) {
+                LOGGER.w(e, "sendBinder to uid %d", uid);
+            }
+        });
+    }
+
+    private static void sendBinderNow(int uid, int pid, boolean waited, boolean wasInstalling) throws RemoteException {
         List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
         if (packages.isEmpty())
             return;
@@ -206,7 +214,7 @@ public class BinderSender {
 
                 if (granted) {
                     if (!waitsForUpdate(uid, pid, packageName, userId, wasInstalling)) {
-                        ShizukuService.sendBinderToManager(sShizukuService, userId, 1);
+                        sShizukuService.sendBinderToManager(userId, 1);
                     }
                     return;
                 }
