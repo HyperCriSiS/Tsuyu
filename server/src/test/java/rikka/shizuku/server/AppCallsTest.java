@@ -46,6 +46,17 @@ public class AppCallsTest {
         assertEquals(Arrays.asList("first", "second"), calls);
     }
 
+    @Test(timeout = 5000)
+    public void theWaitForAnAppThatHangsEnds() {
+        CountDownLatch answers = new CountDownLatch(1);
+        List<String> calls = Collections.synchronizedList(new ArrayList<>());
+        AppCalls.runAndWait(UID + 2, 100, () -> await(answers));
+        assertEquals(1, answers.getCount());
+        answers.countDown();
+        AppCalls.runAndWait(UID + 2, 4000, () -> calls.add("told"));
+        assertEquals(Collections.singletonList("told"), calls);
+    }
+
     @Test
     public void aCallThatFailsKeepsNoLaterOneFromRunning() {
         CountDownLatch over = new CountDownLatch(1);

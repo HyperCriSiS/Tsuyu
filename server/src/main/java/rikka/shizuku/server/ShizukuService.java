@@ -387,6 +387,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             return;
         }
 
+        // Android may give the UID to another app later.
+        if (RemovedApps.isGone(requestUid)) {
+            LOGGER.i("dispatchPermissionConfirmationResult: the app of uid %d was removed", requestUid);
+            return;
+        }
+
         boolean allowed = data.getBoolean(REQUEST_PERMISSION_REPLY_ALLOWED);
         boolean onetime = data.getBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME);
         long expiresIn = data.getLong(ServerConstants.REQUEST_PERMISSION_REPLY_EXPIRES_IN_MS);
@@ -1165,7 +1171,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     };
 
     /** Calls the provider of the manager in every user, the main user last: its manager is the one that restarts the server. */
-    private static void tellManagersIdleStop(boolean canceled) {
+    private void tellManagersIdleStop(boolean canceled) {
         String name = MANAGER_APPLICATION_ID + ".shizuku";
         Bundle extras = new Bundle();
         extras.putBoolean(ServerConstants.EXTRA_CANCELED, canceled);
@@ -1174,22 +1180,28 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         userIds.remove((Integer) 0);
         userIds.add(0);
         for (int userId : userIds) {
-            IContentProvider provider = null;
-            try {
-                provider = ActivityManagerApis.getContentProviderExternal(name, userId, null, name);
-                if (provider != null) {
-                    IContentProviderUtils.callCompat(provider, null, name, ServerConstants.PROVIDER_METHOD_IDLE_STOP, null, extras);
-                }
-            } catch (Throwable tr) {
-                LOGGER.w(tr, "failed to tell the manager in user %d about the idle stop", userId);
-            } finally {
-                // Also after a failed call, or the reference stays for as long as the server runs.
-                if (provider != null) {
-                    try {
-                        ProviderShim.remove(name, null, userId);
-                    } catch (Throwable tr) {
-                        LOGGER.w(tr, "removeContentProviderExternal");
-                    }
+            // A manager that hangs must not keep the server from its end.
+            AppCalls.runAndWait(userId * UserHandleCompat.PER_USER_RANGE + managerAppId, IdleStop.TELL_TIMEOUT_MS,
+                    () -> tellManagerIdleStop(name, userId, extras));
+        }
+    }
+
+    private static void tellManagerIdleStop(String name, int userId, Bundle extras) {
+        IContentProvider provider = null;
+        try {
+            provider = ActivityManagerApis.getContentProviderExternal(name, userId, null, name);
+            if (provider != null) {
+                IContentProviderUtils.callCompat(provider, null, name, ServerConstants.PROVIDER_METHOD_IDLE_STOP, null, extras);
+            }
+        } catch (Throwable tr) {
+            LOGGER.w(tr, "failed to tell the manager in user %d about the idle stop", userId);
+        } finally {
+            // Also after a failed call, or the reference stays for as long as the server runs.
+            if (provider != null) {
+                try {
+                    ProviderShim.remove(name, null, userId);
+                } catch (Throwable tr) {
+                    LOGGER.w(tr, "removeContentProviderExternal");
                 }
             }
         }
