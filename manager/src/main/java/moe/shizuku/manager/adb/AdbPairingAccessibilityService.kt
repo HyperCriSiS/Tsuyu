@@ -92,7 +92,7 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                 // A key failure takes the same way out as every other one: toast, then disableSelf().
                 val result = runCatching {
                     val key = try {
-                        AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
+                        AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku", forPairing = true)
                     } catch (e: Throwable) {
                         throw AdbKeyException(e)
                     }

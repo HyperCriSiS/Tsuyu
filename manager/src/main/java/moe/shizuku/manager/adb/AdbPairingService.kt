@@ -205,7 +205,7 @@ class AdbPairingService : Service() {
 
         scope.launch {
             val key = try {
-                AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
+                AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku", forPairing = true)
             } catch (e: Throwable) {
                 e.printStackTrace()
                 handleResult(false, AdbKeyException(e))

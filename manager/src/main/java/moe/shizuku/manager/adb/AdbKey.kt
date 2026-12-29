@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.SharedPreferences
 import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import android.util.Log
@@ -39,7 +40,8 @@ import javax.net.ssl.X509ExtendedTrustManager
 
 private const val TAG = "AdbKey"
 
-class AdbKey(private val adbKeyStore: AdbKeyStore, name: String) {
+/** [forPairing]: the key is about to be paired anew, so it may be replaced when it cannot be read. */
+class AdbKey(private val adbKeyStore: AdbKeyStore, name: String, private val forPairing: Boolean = false) {
 
     companion object {
 
@@ -148,7 +150,7 @@ class AdbKey(private val adbKeyStore: AdbKeyStore, name: String) {
         "adbkey".toByteArray().copyInto(aad)
 
         val stored = adbKeyStore.get()
-        return loadOrCreate(stored, {
+        return loadOrCreate(stored, forPairing, {
             KeyFactory.getInstance("RSA").generatePrivate(PKCS8EncodedKeySpec(decrypt(it, aad) ?: throw AEADBadTagException("Stored key is too short"))) as RSAPrivateKey
         }) {
             if (stored != null) Log.w(TAG, "The stored key cannot be decrypted anymore, creating a new one")
@@ -249,15 +251,17 @@ class AdbKey(private val adbKeyStore: AdbKeyStore, name: String) {
 /**
  * Returns the key decoded from [stored], or a new one when nothing is stored. A new key also replaces
  * one that was encrypted with a Keystore key that no longer exists, as after a restore from a backup:
- * that one is lost for good. Any other failure may pass, so it throws and the stored key stays.
+ * that one is lost for good. Any other failure may pass, so it throws and the stored key stays. That goes for a plain
+ * InvalidKeyException too: it is what Android makes of every error of the Keystore service, also when it is only busy.
+ * Should that one last, pairing again is the way out: [forPairing] replaces the key then.
  */
-internal fun <T> loadOrCreate(stored: ByteArray?, decode: (ByteArray) -> T, create: () -> T): T {
+internal fun <T> loadOrCreate(stored: ByteArray?, forPairing: Boolean, decode: (ByteArray) -> T, create: () -> T): T {
     if (stored != null) {
         try {
             return decode(stored)
         } catch (e: AEADBadTagException) {
         } catch (e: InvalidKeyException) {
-            // Includes KeyPermanentlyInvalidatedException.
+            if (!forPairing && e !is KeyPermanentlyInvalidatedException) throw AdbKeyException(e)
         } catch (e: Exception) {
             throw AdbKeyException(e)
         }
