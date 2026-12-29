@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Nimen mukaan</string>
     <string name="apps_sort_allowed_first">Käytössä olevat ensin</string>
     <string name="apps_sort_disabled_first">Käytöstä poistetut ensin</string>
+    <string name="apps_sort_last_used">Viimeksi käytetty</string>
     <string name="apps_sort">Järjestys</string>
     <string name="apps_templates">Mallit</string>
     <string name="apps_allow">Ota käyttöön</string>

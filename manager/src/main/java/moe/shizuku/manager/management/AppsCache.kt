@@ -15,14 +15,17 @@ object AppsCache {
 
     /** One app per line. The label comes last, so it may contain anything but a line break. */
     internal fun encode(apps: List<AppEntry>) = apps.joinToString("\n") {
-        "${if (it.granted) 1 else 0}\t${it.packageName}\t${it.sourceDir}\t${it.icon}\t${it.uid}\t${it.label.replace('\n', ' ')}"
+        "${if (it.granted) 1 else 0}\t${it.packageName}\t${it.sourceDir}\t${it.icon}\t${it.uid}\t${it.lastUsed}\t${it.label.replace('\n', ' ')}"
     }
 
     internal fun decode(text: String) = text.split('\n').mapNotNull {
-        val parts = it.split('\t', limit = 6)
+        val parts = it.split('\t', limit = 7)
         val icon = parts.getOrNull(3)?.toIntOrNull()
         val uid = parts.getOrNull(4)?.toIntOrNull()
-        if (parts.size == 6 && icon != null && uid != null) AppEntry(parts[1], parts[5], parts[0] == "1", parts[2], icon, uid) else null
+        val lastUsed = parts.getOrNull(5)?.toLongOrNull()
+        if (parts.size == 7 && icon != null && uid != null && lastUsed != null)
+            AppEntry(parts[1], parts[6], parts[0] == "1", parts[2], icon, uid, lastUsed)
+        else null
     }
 
     /** Nothing is kept while the setting is off. */

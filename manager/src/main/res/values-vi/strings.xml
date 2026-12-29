@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Theo tên</string>
     <string name="apps_sort_allowed_first">Đã bật trước</string>
     <string name="apps_sort_disabled_first">Đã tắt trước</string>
+    <string name="apps_sort_last_used">Dùng gần đây nhất</string>
     <string name="apps_sort">Thứ tự sắp xếp</string>
     <string name="apps_templates">Mẫu</string>
     <string name="apps_allow">Bật</string>

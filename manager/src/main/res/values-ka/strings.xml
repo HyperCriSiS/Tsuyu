@@ -403,6 +403,7 @@
     <string name="apps_sort_name">სახელით</string>
     <string name="apps_sort_allowed_first">ჯერ ჩართული</string>
     <string name="apps_sort_disabled_first">ჯერ გამორთული</string>
+    <string name="apps_sort_last_used">ბოლო გამოყენება</string>
     <string name="apps_sort">დალაგება</string>
     <string name="apps_templates">შაბლონები</string>
     <string name="apps_allow">ჩართვა</string>

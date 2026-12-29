@@ -1,6 +1,15 @@
 package moe.shizuku.manager.management
 
+import android.content.Context
+import android.icu.text.DisplayContext
+import android.icu.text.RelativeDateTimeFormatter
+import android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit
+import android.icu.text.RelativeDateTimeFormatter.Direction
+import android.icu.text.RelativeDateTimeFormatter.RelativeUnit
+import android.icu.util.ULocale
+import android.text.format.DateUtils
 import android.view.LayoutInflater
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.isVisible
@@ -12,6 +21,8 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.databinding.AppsFilterBarBinding
 import moe.shizuku.manager.databinding.HomeSectionBinding
 import rikka.core.content.asActivity
+import java.text.DateFormat
+import java.util.TimeZone
 
 /** What the apps list knows about an app. The APK path, icon and UID let the stored list show the app without the service. */
 data class AppEntry(
@@ -21,6 +32,8 @@ data class AppEntry(
     val sourceDir: String = "",
     val icon: Int = 0,
     val uid: Int = 0,
+    /** When the app last used its access, 0 if that is not known. */
+    val lastUsed: Long = 0,
 )
 
 /** The stored names never change. "Allowed" is what the list shows as on. */
@@ -28,6 +41,7 @@ enum class AppsSort(val title: Int) {
     NAME(R.string.apps_sort_name),
     ALLOWED_FIRST(R.string.apps_sort_allowed_first),
     DISABLED_FIRST(R.string.apps_sort_disabled_first),
+    LAST_USED(R.string.apps_sort_last_used),
 }
 
 /** The items whose label or package contains [query], in the order of [sort]. Equal items go by name. */
@@ -38,9 +52,10 @@ fun <T> filterApps(items: List<T>, query: String, sort: AppsSort, entry: (T) -> 
         .sortedWith(
             compareBy<Pair<T, AppEntry>> {
                 when (sort) {
-                    AppsSort.NAME -> false
-                    AppsSort.ALLOWED_FIRST -> !it.second.granted
-                    AppsSort.DISABLED_FIRST -> it.second.granted
+                    AppsSort.NAME -> 0
+                    AppsSort.ALLOWED_FIRST -> if (it.second.granted) 0 else 1
+                    AppsSort.DISABLED_FIRST -> if (it.second.granted) 1 else 0
+                    AppsSort.LAST_USED -> -it.second.lastUsed
                 }
             }
                 .thenBy(String.CASE_INSENSITIVE_ORDER) { it.second.label }
@@ -50,18 +65,40 @@ fun <T> filterApps(items: List<T>, query: String, sort: AppsSort, entry: (T) -> 
 }
 
 /**
- * Keeps each app where it is while the list is on screen, also when its access changes. A row that jumped
+ * Keeps each app where it is while the list is on screen, also when its access changes or it uses it. A row that jumped
  * to its new place right after a tap would put another app under the finger.
  */
 class StableOrder {
-    private val grantedWhenSorted = HashMap<String, Boolean>()
+    private val whenSorted = HashMap<String, AppEntry>()
 
     /** The app as it was when the list was sorted. */
     fun sortedAs(app: AppEntry) =
-        app.copy(granted = grantedWhenSorted.getOrPut(app.packageName + " " + app.uid) { app.granted })
+        whenSorted.getOrPut(app.packageName + " " + app.uid) { app }.let { app.copy(granted = it.granted, lastUsed = it.lastUsed) }
 
-    /** Sorts by the present access the next time. */
-    fun renew() = grantedWhenSorted.clear()
+    /** Sorts by the present state the next time. */
+    fun renew() = whenSorted.clear()
+}
+
+/** How many calendar days before [now] the time [then] is, negative if it is after that day. */
+internal fun daysAgo(then: Long, now: Long, zone: TimeZone): Long {
+    fun day(time: Long) = Math.floorDiv(time + zone.getOffset(time), DateUtils.DAY_IN_MILLIS)
+    return day(now) - day(then)
+}
+
+/** "Yesterday, 11:41 PM". Null if the time is not known. In the language of the app, which may not be the one of the system. */
+private fun lastUsedText(context: Context, time: Long): String? {
+    if (time <= 0) return null
+    val locale = context.resources.configuration.locales[0]
+    val formatter = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale), null, RelativeDateTimeFormatter.Style.LONG,
+        DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE)
+    fun withTime(day: Direction) = formatter.combineDateAndTime(formatter.format(day, AbsoluteUnit.DAY),
+        DateFormat.getTimeInstance(DateFormat.SHORT, locale).format(time))
+    return when (val days = daysAgo(time, System.currentTimeMillis(), TimeZone.getDefault())) {
+        0L -> withTime(Direction.THIS)
+        1L -> withTime(Direction.LAST)
+        in 2L..6L -> formatter.format(days.toDouble(), Direction.LAST, RelativeUnit.DAYS)
+        else -> DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(time)
+    }
 }
 
 /** The search field and the sort choice above an apps list. The sort choice is remembered. */
@@ -119,6 +156,19 @@ class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
         binding.search.isVisible = ShizukuSettings.getAppsSearch()
         if (!binding.search.isVisible && binding.search.length() > 0) binding.search.text?.clear()
         binding.sort.isVisible = count > 1
+    }
+
+    /**
+     * Shows the summary of a row. While the list goes by the last use, it also says when that was. The sort button says
+     * what the time stands for, a screen reader hears it with each row.
+     */
+    fun showSummary(view: TextView, text: String?, app: AppEntry) {
+        val context = view.context
+        val lastUsed = if (sort == AppsSort.LAST_USED) lastUsedText(context, app.lastUsed) else null
+        view.text = listOfNotNull(text, lastUsed).joinToString("\n")
+        view.contentDescription = lastUsed?.let {
+            listOfNotNull(text, context.getString(R.string.apps_sort_last_used) + ": " + it).joinToString("\n")
+        }
     }
 
     fun <T> apply(items: List<T>, entry: (T) -> AppEntry) = filterApps(items, query, sort) { order.sortedAs(entry(it)) }

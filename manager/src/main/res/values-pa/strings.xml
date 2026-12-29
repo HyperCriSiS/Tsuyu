@@ -403,6 +403,7 @@
     <string name="apps_sort_name">ਨਾਮ ਅਨੁਸਾਰ</string>
     <string name="apps_sort_allowed_first">ਚਾਲੂ ਪਹਿਲਾਂ</string>
     <string name="apps_sort_disabled_first">ਬੰਦ ਪਹਿਲਾਂ</string>
+    <string name="apps_sort_last_used">ਆਖਰੀ ਵਰਤੋਂ</string>
     <string name="apps_sort">ਕ੍ਰਮ</string>
     <string name="apps_templates">ਟੈਂਪਲੇਟ</string>
     <string name="apps_allow">ਚਾਲੂ ਕਰੋ</string>

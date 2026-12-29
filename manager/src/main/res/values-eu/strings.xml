@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Izenaren arabera</string>
     <string name="apps_sort_allowed_first">Aktibatuak lehenik</string>
     <string name="apps_sort_disabled_first">Desaktibatuak lehenik</string>
+    <string name="apps_sort_last_used">Azken erabilera</string>
     <string name="apps_sort">Ordena</string>
     <string name="apps_templates">Txantiloiak</string>
     <string name="apps_allow">Aktibatu</string>

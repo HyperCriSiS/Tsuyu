@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Po mjenje</string>
     <string name="apps_sort_allowed_first">Zapinjene najprjedy</string>
     <string name="apps_sort_disabled_first">Wupinjene najprjedy</string>
+    <string name="apps_sort_last_used">Posledni raz wužity</string>
     <string name="apps_sort">Sortěrowanski porjad</string>
     <string name="apps_templates">Předłohi</string>
     <string name="apps_allow">Zapinyć</string>

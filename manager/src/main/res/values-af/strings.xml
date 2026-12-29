@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Volgens naam</string>
     <string name="apps_sort_allowed_first">Aangeskakeldes eerste</string>
     <string name="apps_sort_disabled_first">Afgeskakeldes eerste</string>
+    <string name="apps_sort_last_used">Laas gebruik</string>
     <string name="apps_sort">Sorteervolgorde</string>
     <string name="apps_templates">Sjablone</string>
     <string name="apps_allow">Skakel aan</string>

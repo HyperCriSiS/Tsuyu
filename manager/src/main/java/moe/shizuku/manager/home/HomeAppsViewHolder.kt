@@ -182,7 +182,8 @@ class HomeAppsViewHolder(
         // An app that has access is not new: the template for new apps never changes it.
         ScopeTemplates.markKnown(apps.filter(::isOn).map { ScopeTemplates.knownKey(it.packageName, it.applicationInfo!!.uid) })
         entries = distinctLabels(apps.map { label(it) to it.packageName })
-            .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i]), uid = apps[i].applicationInfo!!.uid) }
+            .mapIndexed { i, label -> apps[i] to AppEntry(apps[i].packageName, label, isOn(apps[i]), uid = apps[i].applicationInfo!!.uid,
+                lastUsed = UsageInsight.lastUse(apps[i].applicationInfo!!.uid)) }
         val count = entries.count { it.second.granted }
         // Once ever, as soon as an app has access: a snackbar needs the row to be on screen.
         if (count > 0) itemView.post {
@@ -336,11 +337,11 @@ class HomeAppsViewHolder(
                 showing = false
                 val until = state?.timedUntil ?: 0
                 // The app may use another language than the system, so format with the app's locale.
-                row.summary.text = if (until > 0) context.getString(R.string.home_apps_allowed_until,
+                filterBar.showSummary(row.summary, if (until > 0) context.getString(R.string.home_apps_allowed_until,
                     java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, locale).format(until))
                 else if (on) scopes[ai.uid]?.let { scopesSummary(context, it.first, it.second) }
                     ?: context.getString(R.string.home_apps_allowed)
-                else context.getString(if (state?.denied == true) R.string.home_apps_denied else R.string.home_apps_wants_access)
+                else context.getString(if (state?.denied == true) R.string.home_apps_denied else R.string.home_apps_wants_access), app)
                 // The row must not stay on once the time is over.
                 if (until > 0) row.root.postDelayed({
                     if (row.root.isAttachedToWindow) AuthorizationManager.change({ state(pi) }) { show(lastState(pi)) }
@@ -439,8 +440,8 @@ class CachedAppsViewHolder(binding: HomeSectionBinding, root: View) : HomeSectio
         for ((app, ai) in filterBar.apply(apps) { it.first }) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             row.title.text = app.label
-            row.summary.isVisible = app.granted
-            row.summary.setText(R.string.home_apps_allowed)
+            filterBar.showSummary(row.summary, if (app.granted) context.getString(R.string.home_apps_allowed) else null, app)
+            row.summary.isVisible = row.summary.length() > 0
             AppIconCache.loadIconBitmapAsync(context, ai, app.uid / 100000, row.icon)
             row.switchWidget.isChecked = app.granted
             row.switchWidget.isEnabled = false

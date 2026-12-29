@@ -2,6 +2,7 @@ package moe.shizuku.manager.management
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.util.TimeZone
 
 class AppsFilterTest {
 
@@ -31,8 +32,39 @@ class AppsFilterTest {
     }
 
     @Test
+    fun lastUsedComesFirstAndUnknownLastByName() {
+        val times = mapOf("Berry" to 2_000L, "Zebra" to 3_000L)
+        val used = apps.map { it.copy(lastUsed = times[it.label] ?: 0) }
+        assertEquals(listOf("Zebra", "Berry", "apple", "Mango"), filterApps(used, "", AppsSort.LAST_USED) { it }.map { it.label })
+    }
+
+    @Test
+    fun anAppThatIsUsedMovesOnlyWhenTheOrderIsRenewed() {
+        val order = StableOrder()
+        fun sorted(items: List<AppEntry>) = filterApps(items, "", AppsSort.LAST_USED) { order.sortedAs(it) }.map { it.label }
+        sorted(apps)
+        val used = apps.map { if (it.label == "Zebra") it.copy(lastUsed = 1_000) else it }
+        assertEquals(listOf("apple", "Berry", "Mango", "Zebra"), sorted(used))
+        order.renew()
+        assertEquals(listOf("Zebra", "apple", "Berry", "Mango"), sorted(used))
+    }
+
+    @Test
+    fun daysAreThoseOfTheCalendarInTheTimeZone() {
+        val hour = 3_600_000L
+        val midnight = 1_798_416_000_000L // 2026-12-28 00:00 UTC
+        val utc = TimeZone.getTimeZone("UTC")
+        assertEquals(0, daysAgo(midnight, midnight + 23 * hour, utc))
+        assertEquals(1, daysAgo(midnight - 1, midnight, utc))
+        assertEquals(6, daysAgo(midnight - 6 * 24 * hour, midnight, utc))
+        assertEquals(-1, daysAgo(midnight + 24 * hour, midnight, utc))
+        // In Berlin the new day has begun an hour earlier.
+        assertEquals(0, daysAgo(midnight - hour, midnight, TimeZone.getTimeZone("Europe/Berlin")))
+    }
+
+    @Test
     fun storedSortNamesStay() {
-        assertEquals(listOf("NAME", "ALLOWED_FIRST", "DISABLED_FIRST"), AppsSort.values().map { it.name })
+        assertEquals(listOf("NAME", "ALLOWED_FIRST", "DISABLED_FIRST", "LAST_USED"), AppsSort.values().map { it.name })
     }
 
     @Test

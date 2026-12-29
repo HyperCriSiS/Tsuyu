@@ -403,6 +403,7 @@
     <string name="apps_sort_name">За назвою</string>
     <string name="apps_sort_allowed_first">Спочатку увімкнені</string>
     <string name="apps_sort_disabled_first">Спочатку вимкнені</string>
+    <string name="apps_sort_last_used">Останнє використання</string>
     <string name="apps_sort">Сортування</string>
     <string name="apps_templates">Шаблони</string>
     <string name="apps_allow">Увімкнути</string>

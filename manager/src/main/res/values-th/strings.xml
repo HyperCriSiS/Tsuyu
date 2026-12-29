@@ -403,6 +403,7 @@
     <string name="apps_sort_name">ตามชื่อ</string>
     <string name="apps_sort_allowed_first">ที่เปิดก่อน</string>
     <string name="apps_sort_disabled_first">ที่ปิดก่อน</string>
+    <string name="apps_sort_last_used">ใช้ล่าสุด</string>
     <string name="apps_sort">การเรียงลำดับ</string>
     <string name="apps_templates">เทมเพลต</string>
     <string name="apps_allow">เปิด</string>

@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Por nome</string>
     <string name="apps_sort_allowed_first">Ativados primeiro</string>
     <string name="apps_sort_disabled_first">Desativados primeiro</string>
+    <string name="apps_sort_last_used">Último uso</string>
     <string name="apps_sort">Ordenação</string>
     <string name="apps_templates">Modelos</string>
     <string name="apps_allow">Ativar</string>

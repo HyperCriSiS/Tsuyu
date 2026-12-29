@@ -96,6 +96,8 @@ public class ServerConstants {
     public static final int BINDER_TRANSACTION_getScopes = 10020;
     /** Manager only. Takes the UID, its {@link Scopes} (int) and the system services it may call (String list, empty for all). */
     public static final int BINDER_TRANSACTION_setScopes = 10021;
+    /** Manager only. Takes UIDs (int array) and returns when each last used its access (long array), 0 for not known. */
+    public static final int BINDER_TRANSACTION_getLastUses = 10022;
 
     /**
      * Long in every call the server makes to the manager on its own account, and in the request it shows.

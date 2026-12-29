@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Sipas emrit</string>
     <string name="apps_sort_allowed_first">Të aktivizuarat së pari</string>
     <string name="apps_sort_disabled_first">Të çaktivizuarat së pari</string>
+    <string name="apps_sort_last_used">Përdorimi i fundit</string>
     <string name="apps_sort">Renditja</string>
     <string name="apps_templates">Shabllone</string>
     <string name="apps_allow">Aktivizo</string>
