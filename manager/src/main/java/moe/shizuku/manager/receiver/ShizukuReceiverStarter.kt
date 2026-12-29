@@ -277,6 +277,7 @@ object ShizukuReceiverStarter {
             bootFailed(context, e.message ?: e.javaClass.simpleName, root = true)
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
         } finally {
+            EnvironmentUtils.closeRootShell()
             ShizukuStateMachine.startEnded(start)
             // Another start may have begun meanwhile, and its ID is not this one's to clear.
             if (ActivityLog.startId == startId) ActivityLog.startId = ""
