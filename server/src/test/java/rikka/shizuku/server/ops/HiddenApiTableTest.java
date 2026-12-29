@@ -32,7 +32,7 @@ import java.util.regex.Pattern;
  */
 public class HiddenApiTableTest {
 
-    private static final Class<?>[] SHIMS = {AppOpsShim.class, InstallShim.class, PackageShim.class};
+    private static final Class<?>[] SHIMS = {AppOpsShim.class, InstallShim.class, PackageShim.class, ProcessShim.class};
 
     /** Class name, method name and the simple names of its parameter types, separated by commas. */
     static final String[][] OTHER = {
@@ -72,6 +72,7 @@ public class HiddenApiTableTest {
             "android.app.AppOpsManager.strOpToOp",
             "android.app.IActivityManager.clearApplicationUserData",
             "android.app.IActivityManager.getRunningAppProcesses",
+            "android.app.IActivityManager.killUid",
             "android.content.pm.IPackageInstaller.createSession",
             "android.content.pm.IPackageInstaller.uninstall",
             "android.content.pm.IPackageManager.checkPackageStartable",

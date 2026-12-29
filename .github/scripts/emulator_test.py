@@ -681,6 +681,27 @@ def check_crashes():
 
 # Steps of the full run
 
+def force_stopped():
+    return "stopped=true" in shell(f"dumpsys package {CHECKER} | grep -m1 -o 'stopped=[a-z]*'")
+
+
+def revoke_is_no_force_stop():
+    """Taking the access away ends the process of the app, but leaves its alarms, jobs and accessibility service alone."""
+    shell(f"am start -W -n {CHECKER}/.CheckActivity --ez idle true; input keyevent KEYCODE_HOME")
+    wait("the app at the server", lambda: "DONE" in check_access(), 20)
+    pid = shell(f"pidof {CHECKER}").strip()
+    open_tab("Status", "Tsuyu is running")
+    set_switch("Tsuyu API check", False)
+    wait("end of the process after the revoke", lambda: pid not in shell(f"pidof {CHECKER}; echo asked").split(), 10)
+    if force_stopped():
+        raise Failed("the revoke force-stopped the app")
+    if "DONE" in check_access():
+        raise Failed("the app still has access after the revoke")
+    open_tab("Status", "Tsuyu is running")
+    set_switch("Tsuyu API check", True)
+    keeps_access()
+
+
 def timed_access():
     adb("uninstall", CHECKER)
     install_checker()
@@ -698,6 +719,9 @@ def timed_access():
     time.sleep(75)
     if shell(left).strip() != "0":
         raise Failed("a command outlived the access it was started with")
+    # From this version on, the server may end the app without a force stop. Only it does so here, not Android.
+    if int(shell("getprop ro.build.version.sdk")) >= 36 and force_stopped():
+        raise Failed("the end of the minute force-stopped the app")
     if has_access():
         raise Failed("access did not end after a minute")
     shell("input keyevent KEYCODE_BACK")
@@ -2458,12 +2482,12 @@ def root_from_app():
 SETUP = [prepare, update, pair, tls_only, start, start_on_boot]
 GROUPS = {
     "quick": SETUP + [api, starts_at_once, service_ends, reboot, stays_up, uninstall, start_from_computer, boot_offer, reinstall],
-    "access": SETUP + [api, timed_access, other_answers, block_requests, app_lock, language_in_android, terminal, commands_end, hanging_app, force_stop_holds, other_signer, revoked_in_android, revoke_while_hanging, automation, settings, work_profile, cloned_app, wireless_modes, trusted_wifi_asleep],
+    "access": SETUP + [api, timed_access, other_answers, block_requests, app_lock, language_in_android, terminal, commands_end, revoke_is_no_force_stop, hanging_app, force_stop_holds, other_signer, revoked_in_android, revoke_while_hanging, automation, settings, work_profile, cloned_app, wireless_modes, trusted_wifi_asleep],
     # Waits most of the time, so it takes what found no place in the others.
     "idle": SETUP + [api, refused_exemption, templates, named_service, start_error, without_local_network, usb_setting, search_fails,
              update_itself, idle_stop],
     # For Android before 11, which has no wireless debugging.
-    "old": [prepare, update, start_from_computer, api, starts_at_once, service_ends, terminal, templates, named_service,
+    "old": [prepare, update, start_from_computer, api, starts_at_once, service_ends, terminal, revoke_is_no_force_stop, templates, named_service,
             before_wireless_debugging, update_itself,
             uninstall, start_from_computer, reinstall],
     # The watchdog stays on for the steps after it, which need it.

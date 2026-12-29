@@ -40,11 +40,13 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import kotlin.collections.ArraysKt;
@@ -63,6 +65,7 @@ import rikka.shizuku.ShizukuApiConstants;
 import rikka.shizuku.TsuyuConstants;
 import rikka.shizuku.server.api.IContentProviderUtils;
 import rikka.shizuku.server.ktx.HandlerKt;
+import rikka.shizuku.server.ops.ProcessShim;
 import rikka.shizuku.server.ops.ProviderShim;
 import rikka.shizuku.server.util.HandlerUtil;
 import rikka.shizuku.server.util.InstalledPackagesCompat;
@@ -510,11 +513,35 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             }
         }
         int userId = UserHandleCompat.getUserId(uid);
-        for (String packageName : PackageManagerApis.getPackagesForUidNoThrow(uid)) {
-            ActivityManagerApis.forceStopPackageNoThrow(packageName, userId);
+        List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
+        endProcesses(uid, packages, Collections.emptyList());
+        for (String packageName : packages) {
             onPermissionRevoked(packageName, userId);
         }
         endUse(uid);
+    }
+
+    /**
+     * Ends the processes of an app that lost access or a part of it. Every call is checked anyway, but a process can
+     * still hold what it got from the system through the server before. Not a force stop: that also takes away the
+     * accessibility service, the alarms and the jobs of the app, which have nothing to do with this access.
+     *
+     * @param revoked the clients of an app whose runtime permission was just revoked, which makes Android end it.
+     *                Empty if it was not.
+     */
+    private static void endProcesses(int uid, Collection<String> packages, List<ClientRecord> revoked) {
+        try {
+            ProcessShim.killUid(uid, "access through Tsuyu ended");
+        } catch (Throwable tr) {
+            // Up to the first releases of Android 15 the shell may not do that.
+            if (!revoked.isEmpty() && endSoon(revoked)) {
+                return;
+            }
+            LOGGER.w("can't end the processes of uid %d, force stopping it: %s", uid, tr);
+            for (String packageName : packages) {
+                ActivityManagerApis.forceStopPackageNoThrow(packageName, UserHandleCompat.getUserId(uid));
+            }
+        }
     }
 
     /**
@@ -526,6 +553,27 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         // Also covers daemon user services whose app has no attached process.
         getUserServiceManager().removeUserServicesForUid(uid);
         UserServiceProcesses.killClient(uid);
+    }
+
+    /** Whether the uid has the runtime permission of this server. An unknown answer counts as no. */
+    private static boolean holdsPermission(int uid) {
+        try {
+            return Android17Compat.checkPermission(PERMISSION, uid) == PackageManager.PERMISSION_GRANTED;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** Whether the processes of these clients end within two seconds. */
+    private static boolean endSoon(List<ClientRecord> records) {
+        long end = SystemClock.elapsedRealtime() + 2000;
+        while (records.stream().anyMatch(record -> record.client.asBinder().isBinderAlive())) {
+            if (SystemClock.elapsedRealtime() > end) {
+                return false;
+            }
+            SystemClock.sleep(20);
+        }
+        return true;
     }
 
     @Override
@@ -556,6 +604,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         // An entry without packages counts as stale and is dropped at the next server start.
         List<String> packages = new ArrayList<>();
         List<ClientRecord> records = clientManager.findClients(uid);
+        boolean revoked = false;
 
         if ((mask & ConfigManager.MASK_PERMISSION) != 0) {
             boolean allowed = (value & ConfigManager.FLAG_ALLOWED) != 0;
@@ -597,7 +646,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 } else {
                     // A failed revoke must not stop the others nor leave the config saying allowed.
                     try {
+                        // Without the permission, as with a timed grant, there is nothing to revoke and Android ends nothing.
+                        boolean granted = holdsPermission(uid);
                         Android17Compat.revokeRuntimePermission(packageName, PERMISSION, userId);
+                        revoked |= granted;
                     } catch (Throwable tr) {
                         LOGGER.w(tr, "can't revoke the runtime permission of %s", packageName);
                     }
@@ -616,9 +668,18 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
         configManager.update(uid, packages, mask, value);
         if ((mask & ConfigManager.MASK_PERMISSION) != 0 && (value & ConfigManager.FLAG_ALLOWED) == 0) {
-            // Last: the access is over, whatever the processes of the app do now.
+            // Last: the access is over, whatever the processes of the app do now. One that attached while this ran
+            // may still have got the old answer.
+            synchronized (this) {
+                for (ClientRecord record : clientManager.findClients(uid)) {
+                    record.allowed = false;
+                }
+            }
+            if (!records.isEmpty()) {
+                endProcesses(uid, records.stream().map(record -> record.packageName).collect(Collectors.toSet()),
+                        revoked ? records : Collections.emptyList());
+            }
             for (ClientRecord record : records) {
-                ActivityManagerApis.forceStopPackageNoThrow(record.packageName, UserHandleCompat.getUserId(record.uid));
                 onPermissionRevoked(record.packageName, UserHandleCompat.getUserId(record.uid));
             }
             endUse(uid);
@@ -962,9 +1023,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         if (Scopes.endsUse(reduces, entry != null && entry.isAllowed(),
                 clientManager.timedGrants.isActive(uid, SystemClock.elapsedRealtime()), clientAllowed)) {
             // What the app started with the scopes it had ends, as with a revoke.
-            for (String packageName : packages) {
-                ActivityManagerApis.forceStopPackageNoThrow(packageName, UserHandleCompat.getUserId(uid));
-            }
+            endProcesses(uid, packages, Collections.emptyList());
             endUse(uid);
         }
         if (!stored) {
