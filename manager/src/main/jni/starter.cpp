@@ -314,25 +314,6 @@ int main(int argc, char *argv[]) {
     printf("info: starter begin\n");
     fflush(stdout);
 
-    wait_for_other_starts();
-
-    // kill old server
-    printf("info: killing old process...\n");
-    fflush(stdout);
-
-    foreach_proc([](pid_t pid) {
-        if (pid == getpid() || !is_server(pid)) return;
-
-        if (kill(pid, SIGKILL) == 0)
-            printf("info: killed %d (%s)\n", pid, SERVER_NAME);
-        else if (errno == EPERM) {
-            perrorf("fatal: can't kill %d, please try to stop existing Shizuku from app first.\n", pid);
-            exit(EXIT_FATAL_KILL);
-        } else {
-            printf("warn: failed to kill %d (%s)\n", pid, SERVER_NAME);
-        }
-    });
-
     if (access(apk_path.c_str(), R_OK) == 0) {
         printf("info: use apk path from argv\n");
         fflush(stdout);
@@ -366,6 +347,26 @@ int main(int argc, char *argv[]) {
         perrorf("fatal: can't access manager %s\n", apk_path.c_str());
         exit(EXIT_FATAL_PM_PATH);
     }
+
+    // Only now: a start that cannot go on must not cost the server that runs.
+    wait_for_other_starts();
+
+    // kill old server
+    printf("info: killing old process...\n");
+    fflush(stdout);
+
+    foreach_proc([](pid_t pid) {
+        if (pid == getpid() || !is_server(pid)) return;
+
+        if (kill(pid, SIGKILL) == 0)
+            printf("info: killed %d (%s)\n", pid, SERVER_NAME);
+        else if (errno == EPERM) {
+            perrorf("fatal: can't kill %d, please try to stop existing Shizuku from app first.\n", pid);
+            exit(EXIT_FATAL_KILL);
+        } else {
+            printf("warn: failed to kill %d (%s)\n", pid, SERVER_NAME);
+        }
+    });
 
     printf("info: starting server...\n");
     fflush(stdout);
