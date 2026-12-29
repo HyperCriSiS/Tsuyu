@@ -5,6 +5,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import java.nio.file.Files
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -53,7 +54,7 @@ class SafeCopyTest {
 
     @Test
     fun aRejectedFileIsNeverKept() {
-        val dir = createTempDir()
+        val dir = Files.createTempDirectory("test").toFile()
         try {
             val target = File(dir, "key")
             assertThrows(IllegalStateException::class.java) { target.replaceIfAccepted("bad".byteInputStream()) { false } }
@@ -70,7 +71,7 @@ class SafeCopyTest {
 
     @Test
     fun anAcceptedFileReplacesTheOldOne() {
-        val dir = createTempDir()
+        val dir = Files.createTempDirectory("test").toFile()
         try {
             val target = File(dir, "key").apply { writeText("old") }
             target.replaceIfAccepted("new".byteInputStream()) { it.readText() == "new" }
