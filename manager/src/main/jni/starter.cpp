@@ -12,6 +12,7 @@
 #include <cerrno>
 #include <string>
 #include <termios.h>
+#include <paths.h>
 #include "android.h"
 #include "misc.h"
 #include "selinux.h"
@@ -59,9 +60,30 @@ static void drop_inherited_files() {
     closedir(dir);
 }
 
+/**
+ * A terminal app may have set these for its own programs. The server and all commands that apps start through it inherit
+ * them: libraries of that app would be loaded there, and its programs would run in place of those of Android.
+ */
+static void drop_inherited_environment() {
+    for (char **var = environ; *var;) {
+        if (strncmp(*var, "LD_", 3) != 0) {
+            ++var;
+            continue;
+        }
+        std::string name(*var, strcspn(*var, "="));
+        // Moves the ones behind it up.
+        if (unsetenv(name.c_str()) != 0) ++var;
+    }
+    // The programs of an app lie under /data. Those of Android come first then, and the others stay: su may be among them.
+    const char *path = getenv("PATH");
+    if (!path || !strstr(path, "/data/") || strncmp(path, _PATH_DEFPATH, strlen(_PATH_DEFPATH)) == 0) return;
+    setenv("PATH", (_PATH_DEFPATH ":" + std::string(path)).c_str(), true);
+}
+
 static void run_server(const char *dex_path, const char *main_class, const char *process_name) {
     // Set when the shell of an app starts the server, whose children are not that app's. See ClientEnv.java.
     unsetenv("TSUYU_CLIENT_UID");
+    drop_inherited_environment();
     if (setenv("CLASSPATH", dex_path, true)) {
         LOGE("can't set CLASSPATH\n");
         exit(EXIT_FATAL_SET_CLASSPATH);
