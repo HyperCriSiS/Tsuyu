@@ -6,6 +6,7 @@
 #include <ctime>
 #include <cstring>
 #include <libgen.h>
+#include <sys/file.h>
 #include <sys/stat.h>
 #include <sys/system_properties.h>
 #include <cerrno>
@@ -221,8 +222,29 @@ static bool is_server(pid_t pid) {
     struct stat st{};
     if (stat(path, &st) != 0 || (st.st_uid != 0 && st.st_uid != 2000)) return false;
 
-    char name[1024];
-    return get_proc_name(pid, name, sizeof(name)) == 0 && strcmp(SERVER_NAME, name) == 0;
+    // One more than is read, so that an empty string ends it.
+    char args[4097]{};
+    if (get_proc_name(pid, args, sizeof(args) - 1) != 0) return false;
+    if (strcmp(SERVER_NAME, args) == 0) return true;
+    // app_process takes the name on a moment after its start.
+    for (const char *arg = args; *arg; arg += strlen(arg) + 1) {
+        if (strcmp("--nice-name=" SERVER_NAME, arg) == 0) return true;
+    }
+    return false;
+}
+
+/**
+ * Two starts at once would not see the server of each other, and both would stay. So the second one waits until the first
+ * is over and its server can be told by its command line: the lock is held by this process and by the server up to its exec.
+ */
+static void wait_for_other_starts() {
+    // Apps cannot open the folder, so they cannot hold up a start.
+    int fd = open("/data/local/tmp", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    for (int i = 0; fd != -1 && i < 100; ++i) {
+        if (flock(fd, LOCK_EX | LOCK_NB) == 0) return;
+        usleep(100 * 1000);
+    }
+    printf("warn: can't wait for other starts\n");
 }
 
 int main(int argc, char *argv[]) {
@@ -269,6 +291,8 @@ int main(int argc, char *argv[]) {
 
     printf("info: starter begin\n");
     fflush(stdout);
+
+    wait_for_other_starts();
 
     // kill old server
     printf("info: killing old process...\n");
