@@ -94,6 +94,15 @@ public class CallerChecksTest {
         assertTrue(source.indexOf("clearCallingIdentity()") == source.lastIndexOf("clearCallingIdentity()"));
     }
 
+    /** Without an exception in the reply the app would take the call for done. */
+    @Test
+    public void transactTellsTheAppOfACallThatCouldNotBeCopied() throws Exception {
+        String source = new String(Files.readAllBytes(Paths.get(
+                "../api/server-shared/src/main/java/rikka/shizuku/server/Service.java")), StandardCharsets.UTF_8);
+        String failed = source.substring(source.indexOf("newData.appendFrom(")).split("catch \\(Throwable tr\\) \\{")[1];
+        assertTrue(failed, failed.split("}")[0].contains("throw new IllegalStateException("));
+    }
+
     /** The manager takes a call on its proof binder as the word of the server, so no app may cause one. */
     @Test
     public void onlyTheServerItselfCallsTheProofOfTheManager() throws Exception {
