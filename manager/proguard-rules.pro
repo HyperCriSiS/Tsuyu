@@ -35,6 +35,8 @@
 # Entrance of user service starter
 -keep class moe.shizuku.starter.ServiceStarter {
     public static void main(java.lang.String[]);
+    # Only written, never read: it keeps the binder of the server, whose end would go unnoticed after a garbage collection.
+    private static android.os.IBinder shizukuBinder;
 }
 
 # Entrance of shell
