@@ -469,7 +469,7 @@
     <string name="settings_update_auto_install_summary">התקנה בלי לשאול כש-Tsuyu פועל, או במקומות ש-Android מאפשרת (Android 12 ומעלה). אחרת תופיע התראה.</string>
     <string name="settings_whats_new">הצגת החידושים לאחר עדכונים</string>
     <string name="whats_new_title">מה חדש ב־%s</string>
-    <string name="whats_new_full_notes">הערות גרסה מלאות</string>
+    <string name="whats_new_full_notes">הצגה ב-GitHub</string>
     <string name="notification_channel_updates">עדכונים</string>
     <string name="notification_update_title">Tsuyu %1$s זמין</string>
     <string name="notification_update_text">הקשה להתקנה</string>

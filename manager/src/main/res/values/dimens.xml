@@ -11,6 +11,7 @@
     <dimen name="margin_vertical">8dp</dimen>
 
     <dimen name="dialog_top_padding">16dp</dimen>
+    <item name="wide_dialog_min_width" type="dimen">100%</item>
 
     <dimen name="default_app_icon_size">40dp</dimen>
     <dimen name="home_icon_padding">16dp</dimen>

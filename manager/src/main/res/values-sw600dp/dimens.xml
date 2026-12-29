@@ -2,5 +2,6 @@
 <resources>
 
     <dimen name="margin_horizontal">24dp</dimen>
+    <item name="wide_dialog_min_width" type="dimen">80%</item>
 
 </resources>

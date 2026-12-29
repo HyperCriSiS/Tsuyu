@@ -468,7 +468,7 @@
     <string name="settings_update_auto_install_summary">Tsuyu రన్ అవుతున్నప్పుడు, లేదా Android అనుమతించే చోట (Android 12 మరియు ఆపై) అడగకుండా ఇన్‌స్టాల్ చేస్తుంది. లేదంటే నోటిఫికేషన్ వస్తుంది.</string>
     <string name="settings_whats_new">అప్‌డేట్‌ల తర్వాత కొత్తవి చూపించు</string>
     <string name="whats_new_title">%sలో కొత్తవి</string>
-    <string name="whats_new_full_notes">పూర్తి విడుదల గమనికలు</string>
+    <string name="whats_new_full_notes">GitHubలో చూడండి</string>
     <string name="notification_channel_updates">అప్‌డేట్‌లు</string>
     <string name="notification_update_title">Tsuyu %1$s అందుబాటులో ఉంది</string>
     <string name="notification_update_text">ఇన్‌స్టాల్ చేయడానికి నొక్కండి</string>

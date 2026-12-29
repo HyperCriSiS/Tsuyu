@@ -468,7 +468,7 @@
     <string name="settings_update_auto_install_summary">Инсталирај без прашање додека Tsuyu работи или таму каде што Android дозволува (Android 12 и понов). Инаку се прикажува известување.</string>
     <string name="settings_whats_new">Прикажи ги новостите по ажурирања</string>
     <string name="whats_new_title">Што е ново во %s</string>
-    <string name="whats_new_full_notes">Целосни белешки за изданието</string>
+    <string name="whats_new_full_notes">Прикажи на GitHub</string>
     <string name="notification_channel_updates">Ажурирања</string>
     <string name="notification_update_title">Достапен е Tsuyu %1$s</string>
     <string name="notification_update_text">Допрете за инсталирање</string>

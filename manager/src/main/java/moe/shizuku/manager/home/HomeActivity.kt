@@ -170,7 +170,10 @@ abstract class HomeActivity : AppBarActivity() {
             // The lock of Tsuyu may cover this screen. Then they wait until the user has passed it.
             lifecycle.withStarted {
                 prefs.edit().putInt(WhatsNew.KEY_SEEN, version).apply()
-                AppAlertDialogBuilder(this@HomeActivity)
+                // Ends above the tabs. Their padding is the space for the navigation bar of Android, where no dialog reaches.
+                val tabs = binding.bottomNav.run { height - paddingBottom }
+                AppAlertDialogBuilder(this@HomeActivity, wide = true)
+                    .setBackgroundInsetBottom(tabs + resources.getDimensionPixelSize(R.dimen.margin_vertical))
                     .setTitle(getString(R.string.whats_new_title, WhatsNew.displayVersion(BuildConfig.VERSION_NAME)))
                     .setMessage(WhatsNew.toHtml(notes).toHtml())
                     .setPositiveButton(R.string.about_dialog_button_close, null)

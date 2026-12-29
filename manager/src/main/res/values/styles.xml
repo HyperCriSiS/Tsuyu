@@ -160,6 +160,12 @@
         <item name="android:textFontWeight" tools:targetApi="p">600</item>
     </style>
 
+    <!-- As a share of the screen, so it also fits after a rotation -->
+    <style name="ThemeOverlay.WideDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:windowMinWidthMinor">@dimen/wide_dialog_min_width</item>
+        <item name="windowMinWidthMinor">@dimen/wide_dialog_min_width</item>
+    </style>
+
     <!-- A drawable instead of the Material shape, so the sheet can carry the card border -->
     <style name="ThemeOverlay.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/BottomSheet</item>
