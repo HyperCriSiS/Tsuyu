@@ -72,12 +72,10 @@ class AdbPairingService : Service() {
 
     private val observer = Observer<Pair<String, Int>> { (host, port) ->
         Log.i(tag, "Pairing service host: $host, port: $port")
-        // A resolve that was under way when the search ended must not ask for the code again.
-        if (port <= 0 || !started) return@Observer
-
         // Since the service could be killed before user finishing input,
         // we need to put the host and port into Intent
-        update(createInputNotification(host, port), hint = false)
+        // Without a port the pairing dialog of Android was closed. The search goes on for the next one.
+        update(if (port > 0) createInputNotification(host, port) else searchNotification(), hint = false)
     }
 
     // The search has found nothing so far.
@@ -87,7 +85,8 @@ class AdbPairingService : Service() {
     /** The hint of a search without result must never replace the field for the code. */
     @Synchronized
     private fun update(notification: Notification, hint: Boolean) {
-        if (hint && !hintDue) return
+        // A resolve that was under way when the search ended must not ask for the code again.
+        if (!started || hint && !hintDue) return
         hintDue = false
         getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification)
     }
