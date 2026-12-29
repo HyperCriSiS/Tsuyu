@@ -4,11 +4,13 @@ import moe.shizuku.manager.utils.ActivityLog
 import android.app.Application
 import android.content.ComponentName
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Looper
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import com.topjohnwu.superuser.Shell
+import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
@@ -112,6 +114,13 @@ class ShizukuApplication : Application() {
         appContext = applicationContext
         init(this)
         ready.countDown()
+    }
+
+    /** Android can change the language while the app runs, and the screens it then draws anew take theirs from here. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        LocaleDelegate.systemLocale = Locale.getDefault()
+        LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
     }
 
 }
