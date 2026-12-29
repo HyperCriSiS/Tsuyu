@@ -541,7 +541,7 @@
     <string name="settings_update_auto_install_summary">Install without asking while Tsuyu is running, or where Android allows it (Android 12 and newer). Otherwise a notification appears.</string>
     <string name="settings_whats_new">Show what\'s new after updates</string>
     <string name="whats_new_title">What\'s new in %s</string>
-    <string name="whats_new_full_notes">Full release notes</string>
+    <string name="whats_new_full_notes">View on GitHub</string>
     <string name="notification_channel_updates">Updates</string>
     <string name="notification_update_title">Tsuyu %1$s is available</string>
     <string name="notification_update_text">Tap to install</string>

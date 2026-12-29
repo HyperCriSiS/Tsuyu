@@ -468,7 +468,7 @@
     <string name="settings_update_auto_install_summary">Installeer zonder te vragen terwijl Tsuyu actief is, of waar Android dit toestaat (Android 12 en nieuwer). Anders verschijnt er een melding.</string>
     <string name="settings_whats_new">Nieuwe functies tonen na updates</string>
     <string name="whats_new_title">Nieuw in %s</string>
-    <string name="whats_new_full_notes">Volledige release-opmerkingen</string>
+    <string name="whats_new_full_notes">Bekijken op GitHub</string>
     <string name="notification_channel_updates">Updates</string>
     <string name="notification_update_title">Tsuyu %1$s is beschikbaar</string>
     <string name="notification_update_text">Tik om te installeren</string>

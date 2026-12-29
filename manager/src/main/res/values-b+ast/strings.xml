@@ -469,7 +469,7 @@
     <string name="settings_update_auto_install_summary">Instala ensin entrugar mentanto Tsuyu ta n\'execución, o onde Android lo permita (Android 12 y postreru). Si non, apaez una notificación.</string>
     <string name="settings_whats_new">Amosar les novedaes dempués de los anovamientos</string>
     <string name="whats_new_title">Novedaes en %s</string>
-    <string name="whats_new_full_notes">Notes completes de la versión</string>
+    <string name="whats_new_full_notes">Ver en GitHub</string>
     <string name="notification_channel_updates">Anovamientos</string>
     <string name="notification_update_title">Tsuyu %1$s ta disponible</string>
     <string name="notification_update_text">Toca p\'instalar</string>

@@ -14,9 +14,17 @@ import moe.shizuku.manager.R
  *
  * Buttons that do not fit next to each other are stacked. Above them a long text takes the space of all but
  * the first, so the others look cut off and only scroll into view. Here they get the height they need.
+ *
+ * @param wide for a long text: as wide as the cards behind it, and up to the full height
  */
-class AppAlertDialogBuilder(context: Context) : MaterialAlertDialogBuilder(context) {
+class AppAlertDialogBuilder @JvmOverloads constructor(context: Context, wide: Boolean = false) :
+    MaterialAlertDialogBuilder(context, if (wide) R.style.ThemeOverlay_WideDialog else 0) {
     init {
+        if (wide) {
+            val side = context.resources.getDimensionPixelSize(R.dimen.margin_horizontal)
+            val edge = context.resources.getDimensionPixelSize(R.dimen.margin_vertical)
+            setBackgroundInsetStart(side).setBackgroundInsetTop(edge).setBackgroundInsetEnd(side).setBackgroundInsetBottom(edge)
+        }
         (background as? MaterialShapeDrawable)?.setStroke(
             context.resources.getDimension(R.dimen.card_stroke_width),
             MaterialColors.getColor(context, com.google.android.material.R.attr.colorOutlineVariant, 0)
