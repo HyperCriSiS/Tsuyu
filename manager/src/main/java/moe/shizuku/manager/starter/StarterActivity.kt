@@ -27,6 +27,7 @@ import moe.shizuku.manager.adb.AdbStarter
 import moe.shizuku.manager.app.AppBarActivity
 import moe.shizuku.manager.home.StartActions
 import moe.shizuku.manager.utils.ActivityLog
+import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.ShizukuStateMachine.State
 import moe.shizuku.manager.utils.StartReason
@@ -172,18 +173,22 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
 
             start = ShizukuStateMachine.startBegins()
             ShizukuSettings.setServerOverAdbRoot(false)
-            suspendCancellableCoroutine { cont ->
-                Shell.cmd(Starter.internalCommand)
-                    .to(object : CallbackList<String?>() {
-                        override fun onAddElement(s: String?) { s?.let { log(it) } }
-                    })
-                    .submit {
-                        if (it.isSuccess) {
-                            cont.resume(Unit)
-                        } else {
-                            cont.resumeWithException(Exception("Failed to start with root"))
+            try {
+                suspendCancellableCoroutine { cont ->
+                    Shell.cmd(Starter.internalCommand)
+                        .to(object : CallbackList<String?>() {
+                            override fun onAddElement(s: String?) { s?.let { log(it) } }
+                        })
+                        .submit {
+                            if (it.isSuccess) {
+                                cont.resume(Unit)
+                            } else {
+                                cont.resumeWithException(Exception("Failed to start with root"))
+                            }
                         }
-                    }
+                }
+            } finally {
+                EnvironmentUtils.closeRootShell()
             }
         }
     }

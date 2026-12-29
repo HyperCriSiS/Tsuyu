@@ -34,8 +34,14 @@ object EnvironmentUtils {
             else Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
     }
 
+    // Known from the first shell on. Asking again would open another one, see [closeRootShell].
     fun isRooted(): Boolean {
-        return Shell.getShell().isRoot
+        return Shell.isAppGrantedRoot() == true || Shell.getShell().isRoot
+    }
+
+    /** Only a start needs root, so its shell does not stay open. What still runs in it ends first. */
+    fun closeRootShell() {
+        runCatching { Shell.getCachedShell()?.waitAndClose() }
     }
 
     /**
