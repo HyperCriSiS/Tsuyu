@@ -69,6 +69,7 @@ private val SECURITY_TITLES = mapOf(
     "trusted_wifi_only" to R.string.settings_keep_wireless_debugging_trusted,
     "trusted_networks" to R.string.settings_trusted_networks,
     "tcp_mode" to R.string.settings_tcp_mode,
+    "adb_root" to R.string.settings_adb_root,
     "keep_wireless_debugging" to R.string.settings_keep_wireless_debugging,
     "auto_disable_usb_debugging" to R.string.settings_auto_disable_usb_debugging,
     ScopeTemplates.KEY_NEW_APPS to R.string.settings_new_app_template,

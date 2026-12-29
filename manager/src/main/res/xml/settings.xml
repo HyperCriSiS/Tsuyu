@@ -105,6 +105,11 @@
             android:title="@string/settings_tcp_port"
             android:inputType="number" />
 
+        <SwitchPreferenceCompat
+            android:key="adb_root"
+            android:summary="@string/settings_adb_root_summary"
+            android:title="@string/settings_adb_root" />
+
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:entries="@array/wireless_mode"
             android:entryValues="@array/wireless_mode_value"

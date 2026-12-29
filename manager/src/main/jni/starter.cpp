@@ -44,6 +44,20 @@
 #define ABI "arm64"
 #endif
 
+/**
+ * adbd of Android 10 passes its own connections on to what it starts. The server must not keep them open: an adbd that
+ * restarts, as for root rights, could not be reached until the server ends.
+ */
+static void drop_inherited_files() {
+    DIR *dir = opendir("/proc/self/fd");
+    if (!dir) return;
+    while (dirent *entry = readdir(dir)) {
+        int fd = atoi(entry->d_name);
+        if (fd > STDERR_FILENO) fcntl(fd, F_SETFD, FD_CLOEXEC);
+    }
+    closedir(dir);
+}
+
 static void run_server(const char *dex_path, const char *main_class, const char *process_name) {
     // Set when the shell of an app starts the server, whose children are not that app's. See ClientEnv.java.
     unsetenv("TSUYU_CLIENT_UID");
@@ -108,6 +122,7 @@ v_current = (uintptr_t) v + v_size - sizeof(char *); \
     ARG_END(argv)
 
     LOGD("exec app_process");
+    drop_inherited_files();
 
     if (execvp((const char *) argv[0], argv)) {
         exit(EXIT_FATAL_APP_PROCESS);

@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Lar Tsuyu starte på nytt uten Wi-Fi. (Tsuyu må ha kjørt én gang siden enheten startet.) ADB-porten forblir åpen på nettverket så lenge TCP-modus er på."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten lukkes umiddelbart. For å slå på TCP-modus igjen trengs Wi-Fi. Fortsette?"</string>
     <string name="settings_tcp_mode_closing_port">Lukker TCP-port …</string>
+    <string name="settings_adb_root">Start med adb root</string>
+    <string name="settings_adb_root_summary">Gir tjenesten og hver app du tillater, root-rettigheter. På LineageOS må Rooted debugging først slås på i utvikleralternativene.</string>
     <string name="settings_restart_dialog_title">Omstart kreves</string>
     <string name="settings_restart_dialog_message">Tsuyu må starte på nytt for å bruke denne innstillingen.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi kreves. Tsuyu fortsetter å kjøre og starter på nytt i bakgrunnen så snart Wi-Fi er tilkoblet.</b>]]></string>

@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Dexa que Tsuyu se reanicie ensin Wi-Fi. (Tsuyu tien d\'haber funcionáu una vegada dende qu\'arrancó el preséu.) El puertu ADB sigue abiertu na rede mentanto\'l mou TCP tea activu."</string>
     <string name="settings_tcp_mode_dialog_close_port">"El puertu TCP zárrase ensiguida. Pa volver activar el mou TCP fai falta Wi-Fi. ¿Siguir?"</string>
     <string name="settings_tcp_mode_closing_port">Zarrando\'l puertu TCP…</string>
+    <string name="settings_adb_root">Aniciar con adb root</string>
+    <string name="settings_adb_root_summary">Da-y al serviciu, y a cada aplicación que permitas, permisos de root. En LineageOS hai qu\'activar primero Rooted debugging nes opciones de desendolcador.</string>
     <string name="settings_restart_dialog_title">Fai falta reaniciar</string>
     <string name="settings_restart_dialog_message">Tsuyu tien de reaniciase p\'aplicar esti axuste.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Fai falta Wi-Fi. Tsuyu sigui executándose y reanicia en segundu planu cuando se conecte el Wi-Fi.</b>]]></string>

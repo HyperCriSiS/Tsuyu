@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Omogućava ponovno pokretanje aplikacije Tsuyu bez Wi-Fi mreže. (Tsuyu mora biti pokrenut barem jednom od podizanja uređaja.) Dok je TCP način uključen, ADB port ostaje otvoren na mreži."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP port se odmah zatvara. Za ponovno uključivanje TCP načina rada potreban je Wi-Fi. Nastaviti?"</string>
     <string name="settings_tcp_mode_closing_port">Zatvaranje TCP porta…</string>
+    <string name="settings_adb_root">Pokreni pomoću adb root</string>
+    <string name="settings_adb_root_summary">Daje usluzi i svakoj aplikaciji kojoj dozvolite root prava. Na LineageOS-u prvo uključite Rooted debugging u opcijama za programere.</string>
     <string name="settings_restart_dialog_title">Potrebno je ponovno pokretanje</string>
     <string name="settings_restart_dialog_message">Tsuyu se mora ponovo pokrenuti da bi primijenio ovu postavku.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Potreban je Wi-Fi. Tsuyu nastavlja raditi i ponovo se pokreće u pozadini čim se poveže Wi-Fi.</b>]]></string>

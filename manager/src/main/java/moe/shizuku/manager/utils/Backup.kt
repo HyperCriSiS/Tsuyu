@@ -64,7 +64,7 @@ object Backup {
     // The settings a backup carries. Everything else in the file is state of this device.
     private val BOOLEANS = setOf(
         "start_on_boot", "remind_after_boot", "restart_after_update", "watchdog", "liveness_probe", "liveness_screen_off", "start_on_app",
-        "tcp_mode", "keep_wireless_debugging", "trusted_wifi_only", "auto_disable_usb_debugging",
+        "tcp_mode", "adb_root", "keep_wireless_debugging", "trusted_wifi_only", "auto_disable_usb_debugging",
         "confirm_grants", "app_lock", "block_requests", "usage_indicator", "access_log", "black_night_theme", "use_system_color", "apps_while_stopped",
         "apps_search", "update_background", "update_auto_install", "activity_log", "announce_state", "legacy_pairing",
         "whats_new",
@@ -82,7 +82,7 @@ object Backup {
      */
     internal val SECURITY = setOf(
         "confirm_grants", "app_lock", "block_requests", "access_log", "revoke_unused", "trusted_wifi_only", "trusted_networks",
-        "tcp_mode", "keep_wireless_debugging", "auto_disable_usb_debugging", ScopeTemplates.KEY_NEW_APPS,
+        "tcp_mode", "adb_root", "keep_wireless_debugging", "auto_disable_usb_debugging", ScopeTemplates.KEY_NEW_APPS,
         "usage_indicator", "activity_log", "update_mode", "update_auto_install",
     )
 
@@ -110,8 +110,8 @@ object Backup {
     )
 
     /** The settings that the settings screen hides on this device, because they do nothing on it. */
-    internal fun missingHere(wirelessDebugging: Boolean, sdk: Int): Set<String> =
-        setOfNotNull("tcp_mode".takeIf { !wirelessDebugging }) +
+    internal fun missingHere(wirelessDebugging: Boolean, sdk: Int, adbRoot: Boolean): Set<String> =
+        setOfNotNull("tcp_mode".takeIf { !wirelessDebugging }, "adb_root".takeIf { !adbRoot }) +
             if (sdk < Build.VERSION_CODES.R) setOf("confirm_grants", "app_lock") else emptySet()
 
     /** What a restore would do: the grants whose app is installed with a signer of the backup, and the others. */
@@ -372,7 +372,7 @@ object Backup {
      */
     fun plan(context: Context, backup: Data): Plan {
         val template = newAppTemplate(backup, prefs.getString(ScopeTemplates.KEY_NEW_APPS, null), ScopeTemplates.user())
-        val data = backup.copy(settings = backup.settings - missingHere(EnvironmentUtils.isTlsSupported(), Build.VERSION.SDK_INT) +
+        val data = backup.copy(settings = backup.settings - missingHere(EnvironmentUtils.isTlsSupported(), Build.VERSION.SDK_INT, EnvironmentUtils.isAdbRootSupported()) +
             (ScopeTemplates.KEY_NEW_APPS to template))
         val restore = ArrayList<Pair<Grant, Int>>()
         val skipped = ArrayList<Grant>()

@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Wi-Fi 없이도 Tsuyu를 다시 시작할 수 있어요. (기기를 켠 뒤 Tsuyu를 한 번은 실행해야 해요.) TCP 모드가 켜져 있는 동안 ADB 포트가 네트워크에 열려 있어요."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 포트가 바로 닫혀요. TCP 모드를 다시 켜려면 Wi-Fi가 필요해요. 계속할까요?"</string>
     <string name="settings_tcp_mode_closing_port">TCP 포트를 닫는 중…</string>
+    <string name="settings_adb_root">adb root로 시작</string>
+    <string name="settings_adb_root_summary">서비스와 허용한 모든 앱에 root 권한을 줍니다. LineageOS에서는 먼저 개발자 옵션에서 Rooted debugging을 켜세요.</string>
     <string name="settings_restart_dialog_title">다시 시작 필요</string>
     <string name="settings_restart_dialog_message">이 설정을 적용하려면 Tsuyu를 다시 시작해야 해요.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi가 필요해요. Tsuyu는 계속 실행되고, Wi-Fi에 연결되면 백그라운드에서 다시 시작돼요.</b>]]></string>
