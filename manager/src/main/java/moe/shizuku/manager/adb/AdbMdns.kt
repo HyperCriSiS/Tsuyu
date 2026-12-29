@@ -25,7 +25,7 @@ class AdbMdns(
 
     private var serviceName: String? = null
     private val listener = DiscoveryListener(this)
-    private val nsdManager: NsdManager = context.getSystemService(NsdManager::class.java)
+    private val nsdManager: NsdManager = context.applicationContext.getSystemService(NsdManager::class.java)
     private val discovery = DiscoveryState(
         { nsdManager.discoverServices(serviceType, NsdManager.PROTOCOL_DNS_SD, listener) },
         { nsdManager.stopServiceDiscovery(listener) }
@@ -40,7 +40,31 @@ class AdbMdns(
     // What Android 14 and newer is asked right now. It goes on until there is an answer.
     private val resolving = CopyOnWriteArraySet<ResolveListener>()
 
-    fun start() = discovery.start()
+    fun start() {
+        keepServiceRunning()
+        discovery.start()
+    }
+
+    /**
+     * Android 12 and 13 end their mDNS service ten seconds after the last search. adbd registers there only when wireless
+     * debugging goes on, so no search found it any more until then. One search stays open as long as this process runs.
+     */
+    private fun keepServiceRunning() {
+        if (Build.VERSION.SDK_INT !in Build.VERSION_CODES.S..Build.VERSION_CODES.TIRAMISU || keeper != null) return
+        val listener = Keeper()
+        keeper = listener
+        runCatching { nsdManager.discoverServices(TLS_CONNECT, NsdManager.PROTOCOL_DNS_SD, listener) }.onFailure { keeper = null }
+    }
+
+    private class Keeper : NsdManager.DiscoveryListener {
+        override fun onDiscoveryStarted(serviceType: String) = Unit
+        // The next search tries again.
+        override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) { keeper = null }
+        override fun onDiscoveryStopped(serviceType: String) { keeper = null }
+        override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) = Unit
+        override fun onServiceFound(serviceInfo: NsdServiceInfo) = Unit
+        override fun onServiceLost(serviceInfo: NsdServiceInfo) = Unit
+    }
 
     fun stop() {
         discovery.stop()
@@ -166,6 +190,9 @@ class AdbMdns(
         const val TLS_PAIRING = "_adb-tls-pairing._tcp"
         const val TAG = "AdbMdns"
         private const val LOOK_UP_AGAIN_MS = 2_000L
+
+        @Volatile
+        private var keeper: Keeper? = null
     }
 }
 
