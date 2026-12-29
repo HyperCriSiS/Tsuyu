@@ -29,6 +29,8 @@ public class ShizukuShellLoader {
     private static String callingPackage;
     private static Handler handler;
     private static Runnable requestTimeout;
+    // Until the first answer. A late one to the broadcast must not open a second shell.
+    private static boolean waiting = true;
 
     private static final Binder receiverBinder = new Binder() {
 
@@ -51,7 +53,28 @@ public class ShizukuShellLoader {
         }
     };
 
-    private static void requestForBinder() throws Exception {
+    private static IActivityManager getActivityManager() {
+        IBinder amBinder = ServiceManager.getService("activity");
+        if (Build.VERSION.SDK_INT >= 26) {
+            return IActivityManager.Stub.asInterface(amBinder);
+        } else {
+            return ActivityManagerNative.asInterface(amBinder);
+        }
+    }
+
+    /** Some systems do not deliver the broadcast. They still let the terminal, which is in front, open the activity. */
+    private static void requestThroughActivity(Intent request) {
+        request.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        try {
+            getActivityManager().startActivityAsUser(null, callingPackage, request, null, null, null, 0, 0, null, null, Os.getuid() / 100000);
+        } catch (Throwable e) {
+            // Then the answer to the broadcast may still come, or the timeout does.
+            System.err.println("Unable to open Shizuku: " + e.getMessage());
+            System.err.flush();
+        }
+    }
+
+    private static Intent requestForBinder() throws Exception {
         Bundle data = new Bundle();
         data.putBinder("binder", receiverBinder);
 
@@ -65,13 +88,7 @@ public class ShizukuShellLoader {
                 .addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
                 .putExtra("data", data);
 
-        IBinder amBinder = ServiceManager.getService("activity");
-        IActivityManager am;
-        if (Build.VERSION.SDK_INT >= 26) {
-            am = IActivityManager.Stub.asInterface(amBinder);
-        } else {
-            am = ActivityManagerNative.asInterface(amBinder);
-        }
+        IActivityManager am = getActivityManager();
 
         // broadcastIntent will fail on Android 8.x
         //  com.android.server.am.ActivityManagerService.isInstantApp(ActivityManagerService.java:18547)
@@ -101,9 +118,12 @@ public class ShizukuShellLoader {
 
             am.startActivityAsUser(null, callingPackage, activityIntent, null, null, null, 0, 0, null, null, Os.getuid() / 100000);
         }
+        return intent;
     }
 
     private static void onBinderReceived(IBinder binder, String sourceDir) {
+        if (!waiting) return;
+        waiting = false;
         // The binder arrived, so the transport works. A permission prompt may stay open longer than the timeout.
         handler.removeCallbacks(requestTimeout);
         var base = sourceDir.substring(0, sourceDir.lastIndexOf('/'));
@@ -156,7 +176,10 @@ public class ShizukuShellLoader {
         handler = new Handler(Looper.getMainLooper());
 
         try {
-            requestForBinder();
+            Intent request = requestForBinder();
+            handler.postDelayed(() -> {
+                if (waiting) requestThroughActivity(request);
+            }, 4000);
         } catch (Throwable tr) {
             tr.printStackTrace(System.err);
             System.err.flush();
@@ -171,7 +194,7 @@ public class ShizukuShellLoader {
                         "Please disable all battery optimization features for both current app (%1$s) and Shizuku app.",
                         packageName)
         );
-        handler.postDelayed(requestTimeout, 5000);
+        handler.postDelayed(requestTimeout, 9000);
 
         Looper.loop();
         System.exit(0);
