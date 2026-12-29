@@ -214,6 +214,17 @@ static int switch_cgroup() {
     return -1;
 }
 
+/** Any app can give a process of its own the name of the server, but only adb and root start the server. */
+static bool is_server(pid_t pid) {
+    char path[32];
+    snprintf(path, sizeof(path), "/proc/%d", pid);
+    struct stat st{};
+    if (stat(path, &st) != 0 || (st.st_uid != 0 && st.st_uid != 2000)) return false;
+
+    char name[1024];
+    return get_proc_name(pid, name, sizeof(name)) == 0 && strcmp(SERVER_NAME, name) == 0;
+}
+
 int main(int argc, char *argv[]) {
     std::string apk_path;
     for (int i = 0; i < argc; ++i) {
@@ -264,21 +275,15 @@ int main(int argc, char *argv[]) {
     fflush(stdout);
 
     foreach_proc([](pid_t pid) {
-        if (pid == getpid()) return;
-
-        char name[1024];
-        if (get_proc_name(pid, name, 1024) != 0) return;
-
-        if (strcmp(SERVER_NAME, name) != 0)
-            return;
+        if (pid == getpid() || !is_server(pid)) return;
 
         if (kill(pid, SIGKILL) == 0)
-            printf("info: killed %d (%s)\n", pid, name);
+            printf("info: killed %d (%s)\n", pid, SERVER_NAME);
         else if (errno == EPERM) {
             perrorf("fatal: can't kill %d, please try to stop existing Shizuku from app first.\n", pid);
             exit(EXIT_FATAL_KILL);
         } else {
-            printf("warn: failed to kill %d (%s)\n", pid, name);
+            printf("warn: failed to kill %d (%s)\n", pid, SERVER_NAME);
         }
     });
 
