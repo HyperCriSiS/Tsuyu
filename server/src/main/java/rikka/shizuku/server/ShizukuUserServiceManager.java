@@ -1,6 +1,7 @@
 package rikka.shizuku.server;
 
 import android.content.pm.PackageInfo;
+import android.os.Build;
 import android.os.SystemClock;
 import android.util.ArrayMap;
 
@@ -104,10 +105,12 @@ public class ShizukuUserServiceManager extends UserServiceManager {
         if (use32Bits && new File("/system/bin/app_process32").exists()) {
             appProcess = "/system/bin/app_process32";
         }
-        return ServiceStarter.commandForUserService(
-                appProcess,
-                ShizukuService.getManagerApplicationInfo().sourceDir,
-                ShizukuService.MANAGER_APPLICATION_ID,
+        String managerApk = ShizukuService.getManagerApplicationInfo().sourceDir;
+        if (ServiceStarter.needsShortCommand(Build.MANUFACTURER, Build.VERSION.SDK_INT)) {
+            return ServiceStarter.shortCommandForUserService(appProcess, managerApk, ShizukuService.MANAGER_APPLICATION_ID,
+                    record.id, token, packageName, classname, processNameSuffix, callingUid, debug);
+        }
+        return ServiceStarter.commandForUserService(appProcess, managerApk, ShizukuService.MANAGER_APPLICATION_ID,
                 record.id, token, packageName, classname, processNameSuffix, callingUid, debug);
     }
 
