@@ -19,6 +19,7 @@ import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.databinding.AppsActivityBinding
 import moe.shizuku.manager.utils.CustomTabsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.UsageInsight
 import rikka.lifecycle.Status
 import rikka.recyclerview.addEdgeSpacing
 import rikka.recyclerview.fixEdgeEffect
@@ -69,7 +70,7 @@ class ApplicationManagementActivity : AppBarActivity() {
                     entries = it.data!!.map { pi ->
                         val ai = pi.applicationInfo!!
                         pi to AppEntry(pi.packageName, ai.loadLabel(packageManager).toString(),
-                            isOn(pi), uid = ai.uid)
+                            isOn(pi), uid = ai.uid, lastUsed = UsageInsight.lastUse(ai.uid))
                     }
                     showApps()
                 }

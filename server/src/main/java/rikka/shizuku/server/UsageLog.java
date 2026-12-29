@@ -45,6 +45,7 @@ final class UsageLog {
 
         long last;
         long stored;
+        long useStored;
         final Map<String, Access> accesses = lru(MAX_NAMES);
     }
 
@@ -121,7 +122,9 @@ final class UsageLog {
         App app = app(uid);
         int res = isActive(app.last, now) ? 0 : BECAME_ACTIVE;
         app.last = now;
-        if (storeDue(uid, now)) {
+        // Not the interval of the signs of life: an app attaches right before its first use.
+        if (Math.abs(now - app.useStored) >= STORE_INTERVAL) {
+            app.useStored = app.stored = now;
             res |= STORE_DUE;
         }
         if (namesRecorded && !name.isEmpty()) {
@@ -138,6 +141,17 @@ final class UsageLog {
             }
         }
         return res;
+    }
+
+    /** When the UID last used its access, 0 if it did not since the server started. */
+    synchronized long lastUse(int uid) {
+        App app = apps.get(uid);
+        return app == null ? 0 : app.last;
+    }
+
+    /** For an app that is gone: a new one can get its UID. */
+    synchronized void remove(int uid) {
+        apps.remove(uid);
     }
 
     /** The UIDs that are active, in ascending order. */

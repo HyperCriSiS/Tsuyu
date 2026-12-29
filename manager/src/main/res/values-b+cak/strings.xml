@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Chi rub\'i\'</string>
     <string name="apps_sort_allowed_first">Nab\'ey ri e tzijïl</string>
     <string name="apps_sort_disabled_first">Nab\'ey ri e chupül</string>
+    <string name="apps_sort_last_used">Ruk\'isib\'äl rokisaxik</string>
     <string name="apps_sort">Rucholajem</string>
     <string name="apps_templates">Taq kematz\'ib\'</string>
     <string name="apps_allow">Tayaka\'</string>

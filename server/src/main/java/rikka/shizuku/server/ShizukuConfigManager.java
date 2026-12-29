@@ -587,6 +587,18 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         }
     }
 
+    /** Stores when the UID really used its access, not only showed a sign of life. */
+    void markUse(int uid, long now) {
+        synchronized (this) {
+            ShizukuConfig.PackageEntry entry = findLocked(uid);
+            if (entry != null && now >= UnusedGrants.MIN_TIME) {
+                entry.usedAt = now;
+                scheduleWriteLocked();
+            }
+        }
+        markUsed(uid, now);
+    }
+
     /**
      * The UIDs whose grant was not used for the given days, none for 0. A grant without a time of its
      * last use, from before that was stored, starts counting now. Denied entries are left alone.

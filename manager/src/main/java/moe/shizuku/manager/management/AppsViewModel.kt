@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.utils.ShizukuSystemApis
+import moe.shizuku.manager.utils.UsageInsight
 import rikka.lifecycle.Resource
 
 class AppsViewModel(application: Application) : AndroidViewModel(application) {
@@ -44,7 +45,8 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
                     cache.add(AppEntry(pi.packageName, sanitizeLabel(ai.loadLabel(appContext.packageManager)), granted,
                         ai.sourceDir.orEmpty(), ai.icon, ai.uid))
                 }
-                AppsCache.save(cache)
+                UsageInsight.readLastUses(cache.map { it.uid }.toIntArray())
+                AppsCache.save(cache.map { it.copy(lastUsed = UsageInsight.lastUse(it.uid)) })
                 // The lists show the names of other users, and must not ask the server for them. A profile may be new since.
                 ShizukuSystemApis.getUsers(useCache = false)
                 if (!onlyCount) _packages.postValue(Resource.success(list))

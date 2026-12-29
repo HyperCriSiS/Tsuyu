@@ -765,6 +765,19 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             reply.writeStringList(entry == null || entry.services == null ? new ArrayList<>() : entry.services);
             reply.writeInt(entry == null ? 0 : 1);
             return true;
+        } else if (code == ServerConstants.BINDER_TRANSACTION_getLastUses) {
+            data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
+            enforceManagerPermission("getLastUses");
+            int[] uids = data.createIntArray();
+            long[] times = new long[uids == null ? 0 : uids.length];
+            for (int i = 0; i < times.length; i++) {
+                // The stored time lags behind the one in memory, which is lost when the server ends.
+                ShizukuConfig.PackageEntry entry = configManager.peek(uids[i]);
+                times[i] = Math.max(usageLog.lastUse(uids[i]), entry == null ? 0 : entry.usedAt);
+            }
+            reply.writeNoException();
+            reply.writeLongArray(times);
+            return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_setScopes) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setScopes");
@@ -839,7 +852,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         int recorded = usageLog.record(uid, used, now);
         usageLog.used(SystemClock.elapsedRealtime());
         if ((recorded & UsageLog.STORE_DUE) != 0) {
-            configManager.markUsed(uid, now);
+            configManager.markUse(uid, now);
         }
         if ((recorded & UsageLog.BECAME_ACTIVE) != 0 && (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0) {
             HandlerKt.getWorkerHandler().post(usageIndicatorCheck);
@@ -976,6 +989,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 if (RemovedApps.isGone(uid)) {
                     LOGGER.i("remove config for uid %d since it has gone", uid);
                     configManager.remove(uid);
+                    usageLog.remove(uid);
                     UserServiceProcesses.killClient(uid);
                 } else {
                     checkRuntimePermission(uid);

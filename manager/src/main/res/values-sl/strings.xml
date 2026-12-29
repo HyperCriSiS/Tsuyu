@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Po imenu</string>
     <string name="apps_sort_allowed_first">Najprej vklopljene</string>
     <string name="apps_sort_disabled_first">Najprej izklopljene</string>
+    <string name="apps_sort_last_used">Nazadnje uporabljeno</string>
     <string name="apps_sort">Razvrščanje</string>
     <string name="apps_templates">Predloge</string>
     <string name="apps_allow">Vklopi</string>

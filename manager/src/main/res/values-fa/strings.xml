@@ -403,6 +403,7 @@
     <string name="apps_sort_name">بر اساس نام</string>
     <string name="apps_sort_allowed_first">ابتدا روشن‌ها</string>
     <string name="apps_sort_disabled_first">ابتدا خاموش‌ها</string>
+    <string name="apps_sort_last_used">آخرین استفاده</string>
     <string name="apps_sort">ترتیب</string>
     <string name="apps_templates">الگوها</string>
     <string name="apps_allow">روشن کردن</string>

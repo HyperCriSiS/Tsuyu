@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Podľa názvu</string>
     <string name="apps_sort_allowed_first">Najprv zapnuté</string>
     <string name="apps_sort_disabled_first">Najprv vypnuté</string>
+    <string name="apps_sort_last_used">Naposledy použité</string>
     <string name="apps_sort">Zoradenie</string>
     <string name="apps_templates">Šablóny</string>
     <string name="apps_allow">Zapnúť</string>

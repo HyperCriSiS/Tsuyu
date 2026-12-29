@@ -86,6 +86,13 @@ public class ShizukuConfig {
         @SerializedName("lastUsed")
         public long lastUsed;
 
+        /**
+         * When the app really last used its access, as wall clock time, to show it. 0 if it never did or in older
+         * files. {@link #lastUsed} does not say it: a new grant sets that one, and the time the server is down moves it.
+         */
+        @SerializedName("usedAt")
+        public long usedAt;
+
         /** The {@link Scopes} the user left to the app. Null for all, as in older files. */
         @SerializedName("scopes")
         public Integer scopes;

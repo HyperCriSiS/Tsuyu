@@ -403,6 +403,7 @@
     <string name="apps_sort_name">Etter navn</string>
     <string name="apps_sort_allowed_first">Påslåtte først</string>
     <string name="apps_sort_disabled_first">Avslåtte først</string>
+    <string name="apps_sort_last_used">Sist brukt</string>
     <string name="apps_sort">Sortering</string>
     <string name="apps_templates">Maler</string>
     <string name="apps_allow">Slå på</string>

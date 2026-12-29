@@ -138,11 +138,26 @@ public class UsageLogTest {
     }
 
     @Test
-    public void signOfLifeSharesTheStoreIntervalButIsNoActivity() {
+    public void signOfLifeIsNoUse() {
         assertTrue(log.storeDue(10001, T));
         assertFalse(log.storeDue(10001, T + 1));
         assertTrue(log.active(T + 1).isEmpty());
-        assertFalse(storeDue(10001, T + 2));
+        assertEquals(0, log.lastUse(10001));
+        // The first use is stored although the app has just attached. It counts as a sign of life as well.
+        assertTrue(storeDue(10001, T + 2));
+        assertFalse(log.storeDue(10001, T + 3));
+    }
+
+    @Test
+    public void lastUseIsKeptUntilTheAppIsGone() {
+        assertEquals(0, log.lastUse(10001));
+        log.record(10001, "a", T);
+        log.record(10001, "", T + 5);
+        assertEquals(T + 5, log.lastUse(10001));
+        log.clear(10001);
+        assertEquals(T + 5, log.lastUse(10001));
+        log.remove(10001);
+        assertEquals(0, log.lastUse(10001));
     }
 
     @Test

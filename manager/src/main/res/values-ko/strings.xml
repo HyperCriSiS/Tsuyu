@@ -403,6 +403,7 @@
     <string name="apps_sort_name">이름순</string>
     <string name="apps_sort_allowed_first">켜진 앱 먼저</string>
     <string name="apps_sort_disabled_first">꺼진 앱 먼저</string>
+    <string name="apps_sort_last_used">마지막 사용</string>
     <string name="apps_sort">정렬 순서</string>
     <string name="apps_templates">템플릿</string>
     <string name="apps_allow">켜기</string>

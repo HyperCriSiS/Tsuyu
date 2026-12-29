@@ -403,6 +403,7 @@
     <string name="apps_sort_name">După nume</string>
     <string name="apps_sort_allowed_first">Întâi cele activate</string>
     <string name="apps_sort_disabled_first">Întâi cele dezactivate</string>
+    <string name="apps_sort_last_used">Ultima utilizare</string>
     <string name="apps_sort">Sortare</string>
     <string name="apps_templates">Șabloane</string>
     <string name="apps_allow">Activează</string>

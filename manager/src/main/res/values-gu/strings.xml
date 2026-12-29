@@ -403,6 +403,7 @@
     <string name="apps_sort_name">નામ પ્રમાણે</string>
     <string name="apps_sort_allowed_first">ચાલુ પહેલા</string>
     <string name="apps_sort_disabled_first">બંધ પહેલા</string>
+    <string name="apps_sort_last_used">છેલ્લો ઉપયોગ</string>
     <string name="apps_sort">ક્રમ</string>
     <string name="apps_templates">ટેમ્પ્લેટ</string>
     <string name="apps_allow">ચાલુ કરો</string>

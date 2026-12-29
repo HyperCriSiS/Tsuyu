@@ -14,6 +14,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.authorization.sanitizeLabel
 import rikka.shizuku.Shizuku
 import rikka.shizuku.server.ServerConstants
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
@@ -155,6 +156,19 @@ object UsageInsight {
 
     fun clearAccessLog(uid: Int) =
         transact(ServerConstants.BINDER_TRANSACTION_clearAccessLog, { it.writeInt(uid) }) {}
+
+    private val lastUses = ConcurrentHashMap<Int, Long>()
+
+    /** Asks the server when the apps last used their access. A server that is older than this app does not tell. */
+    fun readLastUses(uids: IntArray) {
+        val times = runCatching {
+            transact(ServerConstants.BINDER_TRANSACTION_getLastUses, { it.writeIntArray(uids) }) { it.createLongArray() }
+        }.getOrNull() ?: return
+        uids.zip(times.asIterable()).forEach { (uid, time) -> lastUses[uid] = time }
+    }
+
+    /** What the last [readLastUses] said, for the lists: when the app last used its access, 0 if that is not known. */
+    fun lastUse(uid: Int): Long = lastUses[uid] ?: 0
 
     /**
      * What the user left to the app: its scopes and the system services it may call, empty for all. Null
