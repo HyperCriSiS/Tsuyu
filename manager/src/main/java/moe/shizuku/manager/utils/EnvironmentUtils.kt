@@ -38,6 +38,12 @@ object EnvironmentUtils {
         return Shell.getShell().isRoot
     }
 
+    /**
+     * adbd takes `adb root` only on a debuggable build, as most custom ROMs are. Newer versions of Android keep that
+     * property from apps, but not the type of the build.
+     */
+    fun isAdbRootSupported(): Boolean = Build.TYPE != "user" || SystemProperties.getInt("ro.debuggable", 0) == 1
+
     // Android 17 (SDK 37) gates local-network access behind ACCESS_LOCAL_NETWORK;
     // Android 16 (SDK 36) uses NEARBY_WIFI_DEVICES. Without a runtime grant the OS
     // intercepts mDNS discovery and connections with a "choose a device" picker.

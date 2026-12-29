@@ -291,6 +291,17 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
         }
 
+        // With su the service has root rights anyway, and does not start over adb.
+        findPreference<TwoStatePreference>(KEY_ADB_ROOT)!!.apply {
+            isVisible = EnvironmentUtils.isAdbRootSupported() && !EnvironmentUtils.isRooted()
+            setOnPreferenceChangeListener { _, newValue ->
+                val change = { maybePromptRestart(KEY_ADB_ROOT, newValue) { isChecked = newValue as Boolean } }
+                // Every app with access gets more rights, so it asks as a grant does.
+                if (newValue == true) requireActivity().confirmWithScreenLock(title.toString()) { change() } else change()
+                false
+            }
+        }
+
         // Wireless debugging only exists where Shizuku can start over TLS.
         findPreference<IntegerSimpleMenuPreference>(KEY_WIRELESS_MODE)!!.apply {
             isVisible = EnvironmentUtils.isTlsSupported()
@@ -839,6 +850,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         val env = AdbEnvironment.read(requireContext())
         return when (setting) {
             KEY_TCP_MODE -> env.copy(tcpMode = newValue as? Boolean ?: env.tcpMode).tcpModePending
+            KEY_ADB_ROOT -> ShizukuSettings.isServerOverAdbRoot() != newValue
             KEY_TCP_PORT -> env.copy(tcpSetting = newValue as? Int ?: env.tcpSetting).tcpPortPending
             else -> false
         }
@@ -852,7 +864,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private fun warnStop(apply: () -> Unit) {
         val context = requireContext()
         val env = AdbEnvironment.read(context).copy(wirelessDebugging = true)
-        if (!ShizukuStateMachine.isRunning() || !env.stopsAdbServer(env.copy(wirelessDebugging = false))) return apply()
+        // Root rights over adb keep the service apart from adbd.
+        if (!ShizukuStateMachine.isRunning() || ShizukuSettings.isServerOverAdbRoot() || !env.stopsAdbServer(env.copy(wirelessDebugging = false))) return apply()
         AppAlertDialogBuilder(context)
             .setTitle(android.R.string.dialog_alert_title)
             .setMessage(R.string.settings_wireless_off_stops_service)

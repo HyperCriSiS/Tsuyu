@@ -145,7 +145,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
     private fun read(context: Context, adb: AdbEnvironment): Diagnostics.Input {
         val running = ShizukuStateMachine.isRunning()
         val env = adb.let {
-            if (running) it.copy(root = runCatching { Shizuku.getUid() == 0 }.getOrDefault(it.root)) else it
+            if (running) it.copy(root = runCatching { Shizuku.getUid() == 0 && !ShizukuSettings.isServerOverAdbRoot() }.getOrDefault(it.root)) else it
         }
         val bootSupported = UserHandleCompat.myUserId() == 0 &&
             (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.isRooted())

@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Sallii Tsuyun uudelleenkäynnistyksen ilman Wi-Fiä. (Tsuyun on pitänyt olla käynnissä kerran laitteen käynnistymisen jälkeen.) ADB-portti pysyy avoimena verkossa niin kauan kuin TCP-tila on päällä."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan heti. TCP-tilan ottaminen uudelleen käyttöön vaatii Wi-Fin. Jatketaanko?"</string>
     <string name="settings_tcp_mode_closing_port">Suljetaan TCP-porttia…</string>
+    <string name="settings_adb_root">Käynnistä adb rootilla</string>
+    <string name="settings_adb_root_summary">Antaa palvelulle ja jokaiselle sallimallesi sovellukselle root-oikeudet. LineageOS:ssä ota ensin Rooted debugging käyttöön kehittäjäasetuksissa.</string>
     <string name="settings_restart_dialog_title">Uudelleenkäynnistys vaaditaan</string>
     <string name="settings_restart_dialog_message">Tsuyu on käynnistettävä uudelleen tämän asetuksen käyttöönottamiseksi.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi vaaditaan. Tsuyu pysyy käynnissä ja käynnistyy uudelleen taustalla, kun Wi-Fi-yhteys on muodostettu.</b>]]></string>

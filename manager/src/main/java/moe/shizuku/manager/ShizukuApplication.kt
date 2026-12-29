@@ -82,7 +82,10 @@ class ShizukuApplication : Application() {
         // A restart in the background reads this mode, so it is saved here and not only while the home screen is open.
         Shizuku.addBinderReceivedListenerSticky {
             runCatching {
-                ShizukuSettings.setLastLaunchMode(if (Shizuku.getUid() == 0) ShizukuSettings.LaunchMethod.ROOT else ShizukuSettings.LaunchMethod.ADB)
+                val root = Shizuku.getUid() == 0
+                // Started anew from a computer, for example.
+                if (!root) ShizukuSettings.setServerOverAdbRoot(false)
+                ShizukuSettings.setLastLaunchMode(if (root && !ShizukuSettings.isServerOverAdbRoot()) ShizukuSettings.LaunchMethod.ROOT else ShizukuSettings.LaunchMethod.ADB)
             }
         }
         Shizuku.addBinderReceivedListenerSticky { TrustedWifi.check(context) }

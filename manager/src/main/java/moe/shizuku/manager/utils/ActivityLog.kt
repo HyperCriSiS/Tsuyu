@@ -128,7 +128,7 @@ object ActivityLog {
             ShizukuStateMachine.State.RUNNING -> {
                 val mode = runCatching { if (Shizuku.getUid() == 0) "root" else "adb" }.getOrDefault("")
                 prefs.edit().putBoolean(KEY_ADB, mode == "adb").apply()
-                add(Event.SERVICE_STARTED, if (mode == "adb" && startPath.isNotEmpty()) "$mode $startPath" else mode)
+                add(Event.SERVICE_STARTED, if (startPath.isNotEmpty()) "$mode $startPath" else mode)
             }
             ShizukuStateMachine.State.CRASHED -> add(
                 Event.SERVICE_CRASHED,

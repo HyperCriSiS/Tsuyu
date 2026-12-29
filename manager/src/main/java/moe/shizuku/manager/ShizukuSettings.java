@@ -46,6 +46,7 @@ public class ShizukuSettings {
         // Not "close_tcp_port": that was a plain flag, which says nothing about which port to close.
         public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port_at";
         public static final String KEY_TCP_MODE = "tcp_mode";
+        public static final String KEY_ADB_ROOT = "adb_root";
         public static final String KEY_TCP_PORT = "tcp_port";
         public static final String KEY_AUTO_DISABLE_USB_DEBUGGING = "auto_disable_usb_debugging";
         public static final String KEY_KEEP_WIRELESS_DEBUGGING = "keep_wireless_debugging";
@@ -414,6 +415,20 @@ public class ShizukuSettings {
         if (!enable && port > 0) editor.putString(Keys.KEY_CLOSE_TCP_PORT, tcpPortId(port, ShizukuStateMachine.INSTANCE.currentBoot()));
         else editor.remove(Keys.KEY_CLOSE_TCP_PORT);
         editor.apply();
+    }
+
+    /** Whether starts over adb give the server root rights. Only where adbd can get them, see {@link EnvironmentUtils#isAdbRootSupported}. */
+    public static boolean getAdbRoot() {
+        return EnvironmentUtils.INSTANCE.isAdbRootSupported() && getPreferences().getBoolean(Keys.KEY_ADB_ROOT, false);
+    }
+
+    /** The last start gave the server root rights over adb. It has the user ID of one started with su, but the next start needs adb again. */
+    public static boolean isServerOverAdbRoot() {
+        return sLocalPreferences.getBoolean("server_over_adb_root", false);
+    }
+
+    public static void setServerOverAdbRoot(boolean value) {
+        sLocalPreferences.edit().putBoolean("server_over_adb_root", value).apply();
     }
 
     // A port number alone does not tell whose port it is: after a reboot the same number is a new port.

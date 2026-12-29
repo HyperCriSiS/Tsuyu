@@ -5,10 +5,12 @@ import android.widget.Toast
 import java.io.EOFException
 import java.net.SocketException
 import java.net.SocketTimeoutException
+import kotlin.concurrent.thread
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.AdbClient
@@ -25,6 +27,8 @@ import moe.shizuku.manager.utils.UpdateRestart
 import rikka.shizuku.Shizuku
 
 object AdbStarter {
+    private const val EXIT_WAIT_MS = 3_000L
+
     /**
      * Whether adbd has to start with TLS on [port]. It does for wireless debugging, whose port comes from a search that
      * every app can answer. Asked to sign without TLS, Tsuyu would do that for any app, and the TCP port of adbd takes
@@ -73,12 +77,23 @@ object AdbStarter {
                 if (prepareOnly) return@withContext
                 ActivityLog.startPath = (if (needsTls(port)) "wireless" else "tcp") + ":$port"
         
-                log?.invoke("Connecting on port $activePort...")
+                val tls = needsTls(activePort)
+                val adbRoot = AdbRoot(context, key, activePort, tls, log).takeIf { ShizukuSettings.getAdbRoot() }
+                try {
+                    val rooted = adbRoot?.begin() == true
+                    if (!rooted) endRootServer()
+                    activePort = adbRoot?.port ?: activePort
+                    log?.invoke("Connecting on port $activePort...")
 
-                AdbClient("127.0.0.1", activePort, key, needsTls(activePort)).use { client ->
-                    connectWithRetry(client)
-                    log?.invoke("Successfully connected on port $activePort...\n")
-                    client.runCommand("shell:${Starter.internalCommand}")
+                    AdbClient("127.0.0.1", activePort, key, tls).use { client ->
+                        connectWithRetry(client)
+                        log?.invoke("Successfully connected on port $activePort...\n")
+                        // Also without the option: adbd may have root rights from a computer. A server without them clears this again.
+                        ShizukuSettings.setServerOverAdbRoot(true)
+                        client.runCommand("shell:${Starter.internalCommand}")
+                    }
+                } finally {
+                    adbRoot?.end()
                 }
             }
         } catch (e: Exception) {
@@ -89,6 +104,18 @@ object AdbStarter {
             TrustedWifi.afterStart(context)
         }
         return start
+    }
+
+    /**
+     * The start command ends the server from before, but with the rights of adb it cannot do that to one with root rights.
+     * Only for one that came over adb: a server started with su meanwhile stays.
+     */
+    private suspend fun endRootServer() {
+        val old = Shizuku.getBinder()?.takeIf { it.isBinderAlive } ?: return
+        if (!ShizukuSettings.isServerOverAdbRoot()) return
+        // On a thread of its own: a server that hangs never answers.
+        thread { runCatching { Shizuku.exit() } }.join(EXIT_WAIT_MS)
+        withTimeoutOrNull(EXIT_WAIT_MS) { while (old.isBinderAlive) delay(50) }
     }
 
     suspend fun stopTcp(context: Context, port: Int) {
@@ -125,7 +152,7 @@ object AdbStarter {
         if (EnvironmentUtils.getAdbTcpPort() <= 0) ShizukuSettings.clearCloseTcpPort()
     }
 
-    private suspend fun connectWithRetry(client: AdbClient) {
+    internal suspend fun connectWithRetry(client: AdbClient) {
         var delayTime = 0L
         val maxAttempts = 5
         for (attempt in 1..maxAttempts) {

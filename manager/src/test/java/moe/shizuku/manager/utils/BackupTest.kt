@@ -221,10 +221,10 @@ class BackupTest {
 
     @Test
     fun `a restore leaves out the switches that the device does not have`() {
-        assertEquals(setOf("tcp_mode", "confirm_grants", "app_lock"), Backup.missingHere(wirelessDebugging = false, sdk = 29))
+        assertEquals(setOf("tcp_mode", "adb_root", "confirm_grants", "app_lock"), Backup.missingHere(wirelessDebugging = false, sdk = 29, adbRoot = false))
         // A TV got wireless debugging later than the screen lock question.
-        assertEquals(setOf("tcp_mode"), Backup.missingHere(wirelessDebugging = false, sdk = 30))
-        assertEquals(emptySet<String>(), Backup.missingHere(wirelessDebugging = true, sdk = 30))
+        assertEquals(setOf("tcp_mode"), Backup.missingHere(wirelessDebugging = false, sdk = 30, adbRoot = true))
+        assertEquals(emptySet<String>(), Backup.missingHere(wirelessDebugging = true, sdk = 30, adbRoot = true))
     }
 
     @Test

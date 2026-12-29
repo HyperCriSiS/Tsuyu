@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Lehetővé teszi a Tsuyu újraindítását Wi-Fi nélkül. (A Tsuyu-nak az eszköz indítása óta egyszer futnia kellett.) Amíg a TCP mód be van kapcsolva, az ADB-port nyitva marad a hálózaton."</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP-port azonnal lezárul. A TCP-mód újbóli bekapcsolásához Wi-Fi kell. Folytatja?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-port lezárása…</string>
+    <string name="settings_adb_root">Indítás adb root használatával</string>
+    <string name="settings_adb_root_summary">Root jogokat ad a szolgáltatásnak és minden engedélyezett alkalmazásnak. LineageOS rendszeren előbb kapcsold be a Rooted debugging lehetőséget a fejlesztői beállításokban.</string>
     <string name="settings_restart_dialog_title">Újraindítás szükséges</string>
     <string name="settings_restart_dialog_message">A beállítás érvénybe lépéséhez újra kell indítani a Tsuyu-t.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi szükséges. A Tsuyu tovább fut, és a háttérben újraindul, amint csatlakozik a Wi-Fi.</b>]]></string>

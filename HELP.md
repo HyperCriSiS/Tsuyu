@@ -66,6 +66,7 @@ Other manufacturers may use other names. On some OnePlus and OPPO devices with A
 These options are in Settings under **Connection**.
 
 - **TCP mode** lets Tsuyu restart without Wi-Fi, as long as Tsuyu has run once since the device started. The ADB port stays open on the network while TCP mode is on, so use it only on networks you trust. **TCP port** sets the port (default 5555).
+- **Start with adb root** starts the service with root rights over ADB. The option is there only on systems whose ADB can get them, such as LineageOS, and only without a root app. Every app you allow then has root rights, not just those of ADB, so it is off by default. On LineageOS, turn on **Rooted debugging** in Developer options first. ADB itself has root rights only while Tsuyu starts. If it does not get them, Tsuyu starts as usual.
 - **Keep wireless debugging on** decides what happens to Wireless debugging once Tsuyu runs. While it is on, computers paired before can connect over the same network.
   - **Off**: Tsuyu turns it off again after each start.
   - **Only on trusted Wi-Fi**: it stays on in the networks you choose under **Trusted networks**. Tsuyu turns it off on any other Wi-Fi and on again when you are back. This works as long as the service runs, also while the app is closed, and needs no location access.

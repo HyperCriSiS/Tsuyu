@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Ligeann sé do Tsuyu atosú gan Wi-Fi. (Caithfidh Tsuyu a bheith ag rith uair amháin ó thosaigh an gléas.) Fanann an port ADB oscailte ar an líonra fad atá mód TCP air."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Dúntar an port TCP láithreach. Teastaíonn Wi-Fi chun mód TCP a chasadh air arís. Lean ar aghaidh?"</string>
     <string name="settings_tcp_mode_closing_port">Ag dúnadh phort TCP…</string>
+    <string name="settings_adb_root">Tosaigh le adb root</string>
+    <string name="settings_adb_root_summary">Tugann sé cearta root don tseirbhís agus do gach aip a cheadaíonn tú. Ar LineageOS, cas Rooted debugging air ar dtús sna Roghanna forbróra.</string>
     <string name="settings_restart_dialog_title">Atosú de dhíth</string>
     <string name="settings_restart_dialog_message">Caithfidh Tsuyu atosú chun an socrú seo a chur i bhfeidhm.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Tá Wi-Fi de dhíth. Leanann Tsuyu ar aghaidh ag rith agus atosaíonn sé sa chúlra nuair a cheanglaítear le Wi-Fi.</b>]]></string>

@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Yettaǧǧa Tsuyu ad yales aseddu war Wi-Fi. (Tsuyu ilaq ad yeddu yiwet n tikkelt seld ma yebda yibenk.) Tawwurt ADB ad teqqim teldi deg uẓeḍṭa ma yermed uskar TCP."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP ad yettwakkes din-neɣ. Akken ad tarmeḍ askar TCP daɣen yesra Wi-Fi. Kemmel?"</string>
     <string name="settings_tcp_mode_closing_port">Asxelles n port TCP…</string>
+    <string name="settings_adb_root">Bdu s adb root</string>
+    <string name="settings_adb_root_summary">Ad yefk i umeẓlu, d yal asnas i teǧǧiḍ, izerfan n root. Deg LineageOS, sermed qbel Rooted debugging deg iɣewwaren n uneflay.</string>
     <string name="settings_restart_dialog_title">Yettwasra uwennez</string>
     <string name="settings_restart_dialog_message">Tsuyu yesra ad yales aseddu akken ad yesnes aɣewwar-a.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi yettwasra. Tsuyu yettkemmil ad iddu syen ad yales aseddu deg ugilal imi ara yeqqen Wi-Fi.</b>]]></string>

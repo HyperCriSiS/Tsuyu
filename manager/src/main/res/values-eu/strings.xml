@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Tsuyu Wi-Fi gabe berrabiarazteko aukera ematen du. (Tsuyu behin exekutatu behar da gailua piztu zenetik.) TCP modua aktibatuta dagoen bitartean, ADB ataka irekita geratzen da sarean."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portua berehala ixten da. TCP modua berriro aktibatzeko Wi-Fi behar da. Jarraitu?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portua ixten…</string>
+    <string name="settings_adb_root">Hasi adb root erabiliz</string>
+    <string name="settings_adb_root_summary">Root baimenak ematen dizkie zerbitzuari eta baimentzen duzun aplikazio bakoitzari. LineageOS-en, aktibatu lehenik Rooted debugging garatzaileentzako aukeretan.</string>
     <string name="settings_restart_dialog_title">Berrabiaraztea behar da</string>
     <string name="settings_restart_dialog_message">Tsuyu berrabiarazi behar da ezarpen hau aplikatzeko.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi behar da. Tsuyu martxan jarraitzen du eta atzeko planoan berrabiarazten da Wi-Fira konektatzean.</b>]]></string>

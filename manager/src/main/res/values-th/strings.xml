@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"ให้ Tsuyu เริ่มใหม่ได้โดยไม่ต้องใช้ Wi-Fi (Tsuyu ต้องเคยทำงานอย่างน้อยหนึ่งครั้งนับตั้งแต่เปิดอุปกรณ์) พอร์ต ADB จะเปิดอยู่บนเครือข่ายตราบใดที่เปิดโหมด TCP"</string>
     <string name="settings_tcp_mode_dialog_close_port">"พอร์ต TCP จะปิดทันที การเปิดโหมด TCP อีกครั้งต้องใช้ Wi-Fi ดำเนินการต่อไหม"</string>
     <string name="settings_tcp_mode_closing_port">กำลังปิดพอร์ต TCP…</string>
+    <string name="settings_adb_root">เริ่มด้วย adb root</string>
+    <string name="settings_adb_root_summary">ให้สิทธิ์ root แก่บริการและทุกแอปที่คุณอนุญาต บน LineageOS ให้เปิด Rooted debugging ในตัวเลือกสำหรับนักพัฒนาแอปก่อน</string>
     <string name="settings_restart_dialog_title">ต้องเริ่มใหม่</string>
     <string name="settings_restart_dialog_message">Tsuyu ต้องเริ่มใหม่เพื่อใช้การตั้งค่านี้</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>ต้องใช้ Wi-Fi Tsuyu จะทำงานต่อไปและเริ่มใหม่เบื้องหลังเมื่อเชื่อมต่อ Wi-Fi แล้ว</b>]]></string>

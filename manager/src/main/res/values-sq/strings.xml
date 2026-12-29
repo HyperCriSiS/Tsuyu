@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Lejon Tsuyu të riniset pa Wi-Fi. (Tsuyu duhet të ketë punuar një herë qysh nga nisja e pajisjes.) Porta ADB mbetet e hapur në rrjet sa kohë modaliteti TCP është aktiv."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Porta TCP mbyllet menjëherë. Për ta aktivizuar përsëri modalitetin TCP nevojitet Wi-Fi. Të vazhdohet?"</string>
     <string name="settings_tcp_mode_closing_port">Po mbyllet porta TCP…</string>
+    <string name="settings_adb_root">Nis me adb root</string>
+    <string name="settings_adb_root_summary">U jep të drejta root shërbimit dhe çdo aplikacioni që lejoni. Në LineageOS aktivizoni më parë Rooted debugging te opsionet e zhvilluesit.</string>
     <string name="settings_restart_dialog_title">Nevojitet rinisje</string>
     <string name="settings_restart_dialog_message">Tsuyu duhet të riniset për të zbatuar këtë cilësim.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Nevojitet Wi-Fi. Tsuyu vazhdon të ekzekutohet dhe riniset në sfond sapo të lidhet Wi-Fi.</b>]]></string>

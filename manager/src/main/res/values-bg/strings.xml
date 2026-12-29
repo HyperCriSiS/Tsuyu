@@ -161,6 +161,8 @@
     <string name="settings_tcp_mode_summary">"Позволява на Tsuyu да се рестартира без Wi-Fi. (Tsuyu трябва да е работило поне веднъж, откакто устройството е стартирало.) Докато TCP режимът е включен, ADB портът остава отворен в мрежата."</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP портът се затваря веднага. За да включите TCP режима отново, е нужен Wi-Fi. Продължаване?"</string>
     <string name="settings_tcp_mode_closing_port">Затваряне на TCP порта…</string>
+    <string name="settings_adb_root">Стартиране с adb root</string>
+    <string name="settings_adb_root_summary">Дава root права на услугата и на всяко приложение, което разрешите. В LineageOS първо включете Rooted debugging в опциите за програмисти.</string>
     <string name="settings_restart_dialog_title">Нужно е рестартиране</string>
     <string name="settings_restart_dialog_message">Tsuyu трябва да се рестартира, за да приложи тази настройка.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Нужен е Wi-Fi. Tsuyu продължава да работи и се рестартира във фонов режим, щом се свърже с Wi-Fi.</b>]]></string>

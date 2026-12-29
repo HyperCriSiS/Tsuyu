@@ -257,6 +257,7 @@ object ShizukuReceiverStarter {
         }
 
         val start = ShizukuStateMachine.startBegins()
+        ShizukuSettings.setServerOverAdbRoot(false)
         try {
             val result = Shell.cmd(Starter.internalCommand).exec()
             if (!result.isSuccess) throw IllegalStateException(result.err.joinToString(" ").ifEmpty { "su exit ${result.code}" })

@@ -94,7 +94,7 @@ object UpdateRestart {
         if (state == ShizukuStateMachine.State.RUNNING && old == null) return
         prefs.edit().putInt(KEY, BuildConfig.VERSION_CODE).apply()
         if (state == ShizukuStateMachine.State.RUNNING) {
-            val sameKind = runCatching { sameKind(Shizuku.getUid(), launchMode == ShizukuSettings.LaunchMethod.ROOT) }.getOrDefault(false)
+            val sameKind = runCatching { sameKind(Shizuku.getUid(), launchMode == ShizukuSettings.LaunchMethod.ROOT || ShizukuSettings.isServerOverAdbRoot()) }.getOrDefault(false)
             StartReason.onStart(StartReason.Reason.UPDATE)
             if (replaceThroughServer(old!!)) return
             // Stopped by the user meanwhile.
