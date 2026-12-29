@@ -328,7 +328,11 @@ object Backup {
         return Data(version, System.currentTimeMillis(), settings(prefs.all), grants, ScopeTemplates.user())
     }
 
-    /** Writes a backup into the folder and removes the oldest ones beyond "Keep backups". Returns the file name. */
+    /**
+     * Writes a backup into the folder and removes the oldest ones beyond "Keep backups". Returns the file name.
+     * Never in the middle of [apply], when only a part of the settings and grants is there.
+     */
+    @Synchronized
     fun write(context: Context): String {
         val resolver = context.contentResolver
         val tree = folder() ?: throw IOException("no folder")
@@ -401,6 +405,7 @@ object Backup {
      * Applies what the user confirmed in [shown], which comes from the file [name]. The apps are checked again, so one
      * that changed since the dialog opened gets nothing. Returns the grants that were restored.
      */
+    @Synchronized
     fun apply(context: Context, shown: Plan, name: String): List<Grant> {
         ShizukuSettings.getLocalPreferences().edit().putString(KEY_RESTORED, name).apply()
         // The interval has the first automatic backup made at once, so it comes last: that one has to hold the grants too.
