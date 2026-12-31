@@ -585,4 +585,5 @@
     <string name="log_user_service_failed">%1$s: usługa aplikacji nie uruchomiła się</string>
     <string name="notification_auth_signer_title">Aplikacja do automatyzacji uległa zmianie</string>
     <string name="notification_auth_signer_message">Aplikacja, która wysłała intencję, jest podpisana inaczej niż wcześniej. Jeśli jej ufasz, wygeneruj token ponownie w sekcji „Pokaż intencje”.</string>
+    <string name="covered_tap">Okno innej aplikacji zasłania to okno. Zamknij je i dotknij ponownie.</string>
 </resources>

@@ -68,7 +68,7 @@ public class RemoteProcessHolderTest {
 
     private Command start() {
         Command command = new Command();
-        new RemoteProcessHolder(command, owner);
+        new RemoteProcessHolder(command, owner, -1);
         return command;
     }
 

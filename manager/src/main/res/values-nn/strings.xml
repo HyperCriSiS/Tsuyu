@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: tenesta starta ikkje</string>
     <string name="notification_auth_signer_title">Automatiseringsappen er endra</string>
     <string name="notification_auth_signer_message">Appen som sende intenten, er signert annleis enn før. Viss du stolar på han, opprettar du tokenet på nytt under «Vis intents».</string>
+    <string name="covered_tap">Vindauget til ein annan app dekkjer dette. Lukk det og trykk på nytt.</string>
 </resources>

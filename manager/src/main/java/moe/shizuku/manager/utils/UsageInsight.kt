@@ -135,7 +135,8 @@ object UsageInsight {
                 .setName(context.getString(R.string.settings_usage_indicator)).build()
         )
         val title = if (packages.size > 1) context.getString(R.string.usage_notification_many, packages.size)
-        else context.getString(R.string.usage_notification_one, label(packages[0]))
+        // "Lock Tsuyu" keeps the names of the apps to itself.
+        else context.getString(R.string.usage_notification_one, if (ShizukuSettings.getAppLock()) "\u2022\u2022\u2022" else label(packages[0]))
         val intent = Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val notification = NotificationCompat.Builder(context, CHANNEL)

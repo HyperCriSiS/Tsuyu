@@ -150,7 +150,10 @@ object ShizukuStateMachine {
             if (ShizukuSettings.getAutoDisableUsbDebugging() && Build.VERSION.SDK_INT >= 37) {
                 SettingsHelper.putGlobal(appContext, Settings.Global.ADB_ENABLED, 0)
             }
-            runCatching { Shizuku.exit() }
+            runCatching { Shizuku.exit() }.onFailure {
+                // In a work profile or for another user the server refuses and goes on.
+                if (it is SecurityException) set(State.RUNNING)
+            }
         }
     }
 

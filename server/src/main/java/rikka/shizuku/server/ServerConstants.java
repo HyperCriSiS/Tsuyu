@@ -76,6 +76,8 @@ public class ServerConstants {
     public static final String EXTRA_SERVICE_FAILED = "service_failed";
     /** Boolean: the device joined a Wi-Fi network. The call lasts until the manager has dealt with it. */
     public static final String EXTRA_WIFI = "wifi";
+    /** Boolean: the stored grants are gone, and apps lost their access and limits with them. */
+    public static final String EXTRA_GRANTS_LOST = "grants_lost";
 
     /** Names in the access log that are no system service. */
     public static final String ACCESS_SHELL = "shell";

@@ -20,6 +20,7 @@ import android.os.Process
 import android.os.SystemClock
 import android.text.InputType
 import android.text.TextUtils
+import androidx.core.view.isVisible
 import androidx.annotation.RequiresApi
 import androidx.core.text.BidiFormatter
 import android.text.method.LinkMovementMethod
@@ -42,6 +43,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
+import moe.shizuku.manager.utils.refuseCoveredTaps
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppActivity
 import moe.shizuku.manager.databinding.ConfirmationDialogBinding
@@ -399,6 +401,10 @@ class RequestPermissionActivity : AppActivity() {
         val guard = TapGuard()
         fun View.onTap(action: () -> Unit) = setOnClickListener { if (guard.counts(SystemClock.uptimeMillis())) action() }
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
+            // Only what gives access: denying always works.
+            for (button in listOf(button1, buttonFiveMinutes, buttonCustom, buttonOneHour, buttonOneTime)) {
+                button.refuseCoveredTaps(anywhere = true) { coveredHint.isVisible = true }
+            }
             button1.onTap {
                 confirmWithScreenLock(label) {
                     answer(ActivityLog.Event.REQUEST_ALLOWED, label, allowed = true, onetime = false, configOnly = configOnly)
@@ -462,5 +468,7 @@ class RequestPermissionActivity : AppActivity() {
             dialog.window?.setHideOverlayWindows(true)
         }
         dialog.show()
+        // The layout of the dialog refuses such taps as well, and would take them from the buttons, which say why.
+        generateSequence(binding.root.parent as? View) { it.parent as? View }.forEach { it.filterTouchesWhenObscured = false }
     }
 }

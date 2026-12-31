@@ -1,5 +1,6 @@
 package rikka.shizuku.server;
 
+import android.annotation.SuppressLint;
 import static android.Manifest.permission.WRITE_SECURE_SETTINGS;
 import static rikka.shizuku.ShizukuApiConstants.ATTACH_APPLICATION_API_VERSION;
 import static rikka.shizuku.ShizukuApiConstants.ATTACH_APPLICATION_PACKAGE_NAME;
@@ -30,6 +31,8 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.SystemClock;
+import android.system.ErrnoException;
+import android.system.Os;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -250,6 +253,44 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         mainHandler.postDelayed(apkCheck, APK_CHECK_DELAY_MS);
     }
 
+    /** Android ends an app it uninstalls or takes the permission from, so this is when either shows. */
+    void onAppEnded(int uid) {
+        Handler handler = HandlerKt.getWorkerHandler();
+        handler.post(() -> clientManager.onAppEnded(uid, pid -> isProcessOf(pid, uid)));
+        handler.postDelayed(() -> {
+            // Again, because Android can tell of the end a moment before the process is gone.
+            clientManager.onAppEnded(uid, pid -> isProcessOf(pid, uid));
+            if (configManager.peek(uid) == null && !getUserServiceManager().hasUserServices(uid)) return;
+            if (RemovedApps.isGone(uid)) {
+                // An app that is being updated ends too. Its access must not get lost if it is missing for a moment.
+                handler.postDelayed(() -> checkApp(uid), APK_CHECK_DELAY_MS);
+            } else {
+                checkRuntimePermission(uid);
+            }
+        }, APK_CHECK_DELAY_MS);
+    }
+
+    private static boolean isProcessOf(int pid, int uid) {
+        try {
+            return Os.stat("/proc/" + pid).st_uid == uid;
+        } catch (ErrnoException e) {
+            return false;
+        }
+    }
+
+    /** Drops what is left of an app that was uninstalled, or that lost the permission in the settings of Android. */
+    private void checkApp(int uid) {
+        // In a profile the app gets the same UID when it is installed again, but it is a new one then.
+        if (RemovedApps.isGone(uid)) {
+            LOGGER.i("remove config for uid %d since it has gone", uid);
+            configManager.remove(uid);
+            usageLog.remove(uid);
+            endUse(uid);
+        } else {
+            checkRuntimePermission(uid);
+        }
+    }
+
     @Override
     public ShizukuUserServiceManager onCreateUserServiceManager() {
         return new ShizukuUserServiceManager();
@@ -270,6 +311,19 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         return UserHandleCompat.getAppId(callingUid) == managerAppId;
     }
 
+    /** Whether the caller is the manager and may see and change the access of this UID. */
+    private boolean isManagerFor(int uid) {
+        int caller = Binder.getCallingUid();
+        return UserHandleCompat.getAppId(caller) == managerAppId && Scopes.managerMayManage(caller, uid);
+    }
+
+    /** After {@link #enforceManagerPermission}, once it is known which app the call is about. */
+    private void enforceManagerFor(String func, int uid) {
+        if (Binder.getCallingPid() != android.os.Process.myPid() && !isManagerFor(uid)) {
+            throw new SecurityException("Permission Denial: " + func + " for an app of another user");
+        }
+    }
+
     @Override
     public boolean checkCallerPermission(String func, int callingUid, int callingPid, @Nullable ClientRecord clientRecord) {
         if (UserHandleCompat.getAppId(callingUid) == managerAppId) {
@@ -286,6 +340,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     @Override
     public void exit() {
         enforceManagerPermission("exit");
+        // The service is the one of the main user.
+        enforceManagerFor("exit", 0);
         LOGGER.i("exit");
         configManager.flush();
         System.exit(0);
@@ -418,7 +474,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     @Override
     public void dispatchPermissionConfirmationResult(int requestUid, int requestPid, int requestCode, Bundle data) throws RemoteException {
-        if (UserHandleCompat.getAppId(Binder.getCallingUid()) != managerAppId) {
+        if (!isManagerFor(requestUid)) {
             LOGGER.w("dispatchPermissionConfirmationResult called not from the manager package");
             return;
         }
@@ -615,7 +671,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     @Override
     public int getFlagsForUid(int uid, int mask) {
-        if (UserHandleCompat.getAppId(Binder.getCallingUid()) != managerAppId) {
+        if (!isManagerFor(uid)) {
             LOGGER.w("updateFlagsForUid is allowed to be called only from the manager");
             return 0;
         }
@@ -629,7 +685,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     @Override
     public void updateFlagsForUid(int uid, int mask, int value) throws RemoteException {
-        if (UserHandleCompat.getAppId(Binder.getCallingUid()) != managerAppId) {
+        if (!isManagerFor(uid)) {
             LOGGER.w("updateFlagsForUid is allowed to be called only from the manager");
             return;
         }
@@ -746,7 +802,11 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private ParcelableListSlice<PackageInfo> getApplications(int userId) {
         List<PackageInfo> list = new ArrayList<>();
         List<Integer> users = new ArrayList<>();
-        if (userId == -1) {
+        int caller = UserHandleCompat.getUserId(Binder.getCallingUid());
+        if (caller != 0) {
+            // A manager of another user only sees the apps of that user.
+            if (userId == -1 || userId == caller) users.add(caller);
+        } else if (userId == -1) {
             users.addAll(UsersCompat.getUserIds());
         } else {
             users.add(userId);
@@ -780,6 +840,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         return new ParcelableListSlice<>(list);
     }
 
+    // onCall calls it.
+    @SuppressLint("MissingSuperCall")
     @Override
     public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
         //LOGGER.d("transact: code=%d, calling uid=%d", code, Binder.getCallingUid());
@@ -811,7 +873,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         } else if (code == ServerConstants.BINDER_TRANSACTION_getAccessLog) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("getAccessLog");
-            List<UsageLog.Access> accesses = usageLog.get(data.readInt());
+            int uid = data.readInt();
+            enforceManagerFor("getAccessLog", uid);
+            List<UsageLog.Access> accesses = usageLog.get(uid);
             reply.writeNoException();
             reply.writeInt(accesses.size());
             for (UsageLog.Access access : accesses) {
@@ -824,7 +888,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         } else if (code == ServerConstants.BINDER_TRANSACTION_clearAccessLog) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("clearAccessLog");
-            usageLog.clear(data.readInt());
+            int uid = data.readInt();
+            enforceManagerFor("clearAccessLog", uid);
+            usageLog.clear(uid);
             reply.writeNoException();
             return true;
         } else if (code == ServerConstants.BINDER_TRANSACTION_getManagerVersionCode) {
@@ -863,7 +929,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         } else if (code == ServerConstants.BINDER_TRANSACTION_getScopes) {
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("getScopes");
-            ShizukuConfig.PackageEntry entry = configManager.peek(data.readInt());
+            int uid = data.readInt();
+            enforceManagerFor("getScopes", uid);
+            ShizukuConfig.PackageEntry entry = configManager.peek(uid);
             reply.writeNoException();
             reply.writeInt(entry == null || entry.scopes == null ? Scopes.ALL : entry.scopes);
             reply.writeStringList(entry == null || entry.services == null ? new ArrayList<>() : entry.services);
@@ -875,6 +943,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             int[] uids = data.createIntArray();
             long[] times = new long[uids == null ? 0 : uids.length];
             for (int i = 0; i < times.length; i++) {
+                if (!isManagerFor(uids[i])) continue;
                 // The stored time lags behind the one in memory, which is lost when the server ends.
                 ShizukuConfig.PackageEntry entry = configManager.peek(uids[i]);
                 times[i] = Math.max(usageLog.lastUse(uids[i]), entry == null ? 0 : entry.usedAt);
@@ -886,6 +955,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             data.enforceInterface(ShizukuApiConstants.BINDER_DESCRIPTOR);
             enforceManagerPermission("setScopes");
             int uid = data.readInt();
+            enforceManagerFor("setScopes", uid);
             int scopes = data.readInt();
             List<String> services = data.createStringArrayList();
             if (!Scopes.validServices(services)) {
@@ -895,6 +965,19 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             reply.writeNoException();
             return true;
         }
+        // Only what can last as long as the other side wants. Signing in and short questions must not fail when many apps come at once.
+        if (!isApp(callingUid) || Scopes.usedName(code) == null) {
+            return onCall(code, data, reply, flags, callingUid);
+        }
+        CallLimit.CALLS.enter(callingUid);
+        try {
+            return onCall(code, data, reply, flags, callingUid);
+        } finally {
+            CallLimit.CALLS.leave(callingUid);
+        }
+    }
+
+    private boolean onCall(int code, Parcel data, Parcel reply, int flags, int callingUid) throws RemoteException {
         boolean app = isApp(callingUid);
         String used = app ? Scopes.usedName(code) : null;
         IBinder target = null;
@@ -946,7 +1029,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     }
 
     /** Neither the manager nor the server itself. */
-    private boolean isApp(int uid) {
+    @Override
+    protected boolean limitsCalls(int uid) {
+        return isApp(uid);
+    }
+
+    boolean isApp(int uid) {
         return uid != OsUtils.getUid() && UserHandleCompat.getAppId(uid) != managerAppId;
     }
 
@@ -1075,7 +1163,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     /**
      * Drops what is left of apps that are gone, ends the grants that were taken away in the settings of Android, then
      * revokes those that were not used for the time chosen in the manager. Runs whenever the manager sends its
-     * settings, which it does at every server start, and once a day. No grant counts as unused on the first day the
+     * settings, which it does at every server start, and once a day. No grant counts as unused in the first minutes the
      * server runs, and an app with a live process, user service or remote process (which ends with its process)
      * counts as using its grant.
      */
@@ -1087,17 +1175,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             handler.removeCallbacks(this);
             getUserServiceManager().removeUserServicesOfRemovedApps();
             for (int uid : configManager.uids()) {
-                // In a profile the app gets the same UID when it is installed again, but it is a new one then.
-                if (RemovedApps.isGone(uid)) {
-                    LOGGER.i("remove config for uid %d since it has gone", uid);
-                    configManager.remove(uid);
-                    usageLog.remove(uid);
-                    UserServiceProcesses.killClient(uid);
-                } else {
-                    checkRuntimePermission(uid);
-                }
+                checkApp(uid);
             }
-            int days = SystemClock.elapsedRealtime() - startTime < UnusedGrants.DAY ? 0 : revokeUnusedDays;
+            long uptime = SystemClock.elapsedRealtime() - startTime;
+            int days = uptime < UnusedGrants.GRACE ? 0 : revokeUnusedDays;
             long now = System.currentTimeMillis();
             for (int uid : configManager.unusedGrants(now, days)) {
                 List<String> names = PackageManagerApis.getPackagesForUidNoThrow(uid);
@@ -1117,15 +1198,21 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     LOGGER.w(tr, "revoke the unused grant of uid %d", uid);
                 }
             }
+            // What the manager does not get is sent again with the next run.
             if (!revokedToReport.isEmpty()) {
+                ArrayList<String> revoked = new ArrayList<>(revokedToReport);
+                revokedToReport.clear();
                 Bundle extras = new Bundle();
-                extras.putStringArrayList(ServerConstants.EXTRA_REVOKED, new ArrayList<>(revokedToReport));
-                // What the manager did not get is sent again with the next run.
-                if (sendUsageToManager(extras)) {
-                    revokedToReport.clear();
-                }
+                extras.putStringArrayList(ServerConstants.EXTRA_REVOKED, revoked);
+                sendUsageToManager(extras, () -> revokedToReport.addAll(revoked));
             }
-            handler.postDelayed(this, UnusedGrants.DAY);
+            if (configManager.grantsLost) {
+                configManager.grantsLost = false;
+                Bundle extras = new Bundle();
+                extras.putBoolean(ServerConstants.EXTRA_GRANTS_LOST, true);
+                sendUsageToManager(extras, () -> configManager.grantsLost = true);
+            }
+            handler.postDelayed(this, UnusedGrants.nextCheck(uptime));
         }
     };
 
@@ -1145,7 +1232,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             long now = System.currentTimeMillis();
             List<Integer> active = (usageOptions & ServerConstants.USAGE_OPTION_INDICATOR) != 0
                     ? usageLog.active(now) : new ArrayList<>();
-            boolean sent = true;
             if (!active.equals(shownUids)) {
                 ArrayList<String> packages = new ArrayList<>();
                 for (int uid : active) {
@@ -1154,13 +1240,15 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 }
                 Bundle extras = new Bundle();
                 extras.putStringArrayList(ServerConstants.EXTRA_ACTIVE, packages);
-                sent = sendUsageToManager(extras);
-                if (sent) {
-                    shownUids = active;
-                }
+                shownUids = active;
+                // What the manager did not get, while it is updated for example, is sent again.
+                sendUsageToManager(extras, () -> {
+                    shownUids = null;
+                    handler.removeCallbacks(this);
+                    handler.postDelayed(this, UsageLog.ACTIVE_WINDOW);
+                });
             }
-            // What the manager did not get, while it is updated for example, is sent again.
-            long delay = !sent ? UsageLog.ACTIVE_WINDOW : active.isEmpty() ? -1 : usageLog.nextCheckDelay(now);
+            long delay = active.isEmpty() ? -1 : usageLog.nextCheckDelay(now);
             if (delay >= 0) {
                 handler.postDelayed(this, delay);
             }
@@ -1176,13 +1264,26 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private final WifiWatch wifiWatch = new WifiWatch(() -> {
         Bundle extras = new Bundle();
         extras.putBoolean(ServerConstants.EXTRA_WIFI, true);
-        HandlerKt.getWorkerHandler().post(() -> sendUsageToManager(extras));
+        sendUsageToManager(extras, null);
     });
 
     static void reportToManager(String extra, String packageName) {
         Bundle extras = new Bundle();
         extras.putStringArrayList(extra, new ArrayList<>(Collections.singletonList(packageName)));
-        HandlerKt.getWorkerHandler().post(() -> sendUsageToManager(extras));
+        sendUsageToManager(extras, null);
+    }
+
+    /**
+     * The reports run one after another in a line of their own: a manager that hangs must hold up neither the worker
+     * thread, which also stores the grants, nor the binder on its way to the manager.
+     */
+    private static final int REPORTS = -1;
+
+    /** @param failed runs on the worker thread if the manager did not get it */
+    private static void sendUsageToManager(Bundle extras, @Nullable Runnable failed) {
+        AppCalls.run(REPORTS, () -> {
+            if (!sendUsageToManager(extras) && failed != null) HandlerKt.getWorkerHandler().post(failed);
+        });
     }
 
     /**

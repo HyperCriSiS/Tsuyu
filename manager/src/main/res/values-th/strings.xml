@@ -582,4 +582,5 @@
     <string name="log_user_service_failed">%1$s: บริการของแอปไม่เริ่มทำงาน</string>
     <string name="notification_auth_signer_title">แอประบบอัตโนมัติมีการเปลี่ยนแปลง</string>
     <string name="notification_auth_signer_message">แอปที่ส่ง intent มีลายเซ็นต่างจากเดิม หากคุณเชื่อถือแอปนี้ ให้สร้างโทเค็นใหม่ใน “ดู intent”</string>
+    <string name="covered_tap">หน้าต่างของแอปอื่นบังหน้าต่างนี้อยู่ ปิดหน้าต่างนั้นแล้วแตะอีกครั้ง</string>
 </resources>

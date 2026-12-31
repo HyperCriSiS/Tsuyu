@@ -50,6 +50,13 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
 
     private static final long WRITE_DELAY = 10 * 1000;
 
+    /** Whether apps lost their access with the file, which the manager has not been told yet. Worker thread, once started. */
+    volatile boolean grantsLost;
+
+    /** The time of the last look for unused grants, by both clocks. */
+    private long checkedAt = System.currentTimeMillis();
+    private long checkedElapsed = SystemClock.elapsedRealtime();
+
     private static final File FILE = new File("/data/user_de/0/com.android.shell/shizuku.json");
     private static final AtomicFile ATOMIC_FILE = new AtomicFile(FILE);
 
@@ -64,7 +71,9 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
                 return ShizukuConfig.notLoaded();
             }
             LOGGER.i("no existing config file " + ATOMIC_FILE.getBaseFile() + "; starting empty");
-            return new ShizukuConfig();
+            // Not version 0: that would take over every runtime permission as a grant without limits, and an app
+            // that may clear data could remove the file.
+            return ShizukuConfig.empty();
         }
 
         ShizukuConfig config = ShizukuConfig.parse(new StringReader(content));
@@ -207,6 +216,8 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
                 int stored = entry == null ? 0 : entry.flags & GrantSync.MASK;
                 int values = GrantSync.flags(stored, allowed, checkReliable, adopt);
                 if (allowed && (values & ConfigManager.FLAG_ALLOWED) == 0) {
+                    // Without a file on a first start no app has the permission yet.
+                    grantsLost |= config.startedEmpty;
                     LOGGER.w("revoke the runtime permission of %s (uid %d): it was not granted in the manager", pi.packageName, uid);
                     try {
                         Android17Compat.revokeRuntimePermission(pi.packageName, PERMISSION, userId);
@@ -608,7 +619,12 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         List<Integer> res = new ArrayList<>();
         synchronized (this) {
             scheduleWriteLocked();
+            long elapsed = SystemClock.elapsedRealtime();
+            long jump = UnusedGrants.clockJump(checkedAt, checkedElapsed, now, elapsed);
+            checkedAt = now;
+            checkedElapsed = elapsed;
             for (ShizukuConfig.PackageEntry entry : config.packages) {
+                if (jump > 0) entry.lastUsed = UnusedGrants.afterJump(entry.lastUsed, jump, now);
                 if (!entry.isAllowed()) {
                     continue;
                 }

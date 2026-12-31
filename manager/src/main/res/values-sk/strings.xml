@@ -585,4 +585,5 @@
     <string name="log_user_service_failed">%1$s: služba aplikácie sa nespustila</string>
     <string name="notification_auth_signer_title">Automatizačná aplikácia sa zmenila</string>
     <string name="notification_auth_signer_message">Aplikácia, ktorá intent odoslala, je podpísaná inak než predtým. Ak jej dôverujete, vygenerujte token znova v časti „Zobraziť intenty“.</string>
+    <string name="covered_tap">Okno inej aplikácie prekrýva toto okno. Zatvorte ho a klepnite znova.</string>
 </resources>

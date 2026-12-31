@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: a szolgáltatása nem indult el</string>
     <string name="notification_auth_signer_title">Az automatizáló alkalmazás megváltozott</string>
     <string name="notification_auth_signer_message">Az intentet küldő alkalmazásnak más az aláírása, mint korábban. Ha megbízik benne, generáljon új tokent itt: „Intentek megjelenítése”.</string>
+    <string name="covered_tap">Egy másik alkalmazás ablaka eltakarja ezt. Zárja be, és koppintson újra.</string>
 </resources>

@@ -584,4 +584,5 @@
     <string name="log_user_service_failed">%1$s: el so serviciu nun s\'anició</string>
     <string name="notification_auth_signer_title">L\'aplicación d\'automatización camudó</string>
     <string name="notification_auth_signer_message">L\'aplicación qu\'unvió l\'intent ta roblada d\'otra manera qu\'enantes. Si t\'enfotes nella, xenera\'l token otra vez en \"Ver los intents\".</string>
+    <string name="covered_tap">La ventana d\'otra aplicación tapa esta. Ciérrala y toca otra vegada.</string>
 </resources>

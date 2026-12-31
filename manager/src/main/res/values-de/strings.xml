@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: Der Dienst der App ist nicht gestartet</string>
     <string name="notification_auth_signer_title">Automatisierungs-App hat sich geändert</string>
     <string name="notification_auth_signer_message">Die App, die den Intent gesendet hat, ist anders signiert als zuvor. Ist sie vertrauenswürdig, das Token unter „Intents anzeigen“ neu erzeugen.</string>
+    <string name="covered_tap">Das Fenster einer anderen App verdeckt dieses. Schließe es und tippe noch einmal.</string>
 </resources>

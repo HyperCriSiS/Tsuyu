@@ -15,6 +15,7 @@ import androidx.core.view.isVisible
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
 import moe.shizuku.manager.R
+import moe.shizuku.manager.utils.refuseCoveredTaps
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.authorization.AuthorizationManager
@@ -378,6 +379,8 @@ class HomeAppsViewHolder(
             // With the access log on, the row shows it. Otherwise a tap on an app with access opens
             // its scopes, and on any other app it turns the access on. The switch always changes the access,
             // whether it is tapped or dragged. While apps are picked, a tap picks the row.
+            row.root.refuseCoveredTaps(anywhere = false)
+            row.switchWidget.refuseCoveredTaps(anywhere = false)
             row.switchWidget.setOnCheckedChangeListener { _, checked -> if (!showing && checked != on) toggle() }
             row.root.setOnClickListener {
                 when {

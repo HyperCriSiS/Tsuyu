@@ -587,4 +587,5 @@
     <string name="log_user_service_failed">%1$s: لم تبدأ خدمته</string>
     <string name="notification_auth_signer_title">تغيّر تطبيق الأتمتة</string>
     <string name="notification_auth_signer_message">التطبيق الذي أرسل Intent موقّع بشكل مختلف عن السابق. إذا كنت تثق به، فأنشئ Token جديدًا ضمن \"عرض Intents\".</string>
+    <string name="covered_tap">نافذة تطبيق آخر تغطي هذه النافذة. أغلقها ثم انقر مرة أخرى.</string>
 </resources>

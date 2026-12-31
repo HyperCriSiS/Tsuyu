@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: এর পরিষেবা চালু হয়নি</string>
     <string name="notification_auth_signer_title">অটোমেশন অ্যাপ বদলে গেছে</string>
     <string name="notification_auth_signer_message">যে অ্যাপটি Intent পাঠিয়েছে সেটি আগের চেয়ে ভিন্নভাবে স্বাক্ষরিত। অ্যাপটিকে বিশ্বাস করলে \"Intent দেখুন\"-এ Token আবার তৈরি করুন।</string>
+    <string name="covered_tap">অন্য একটি অ্যাপের উইন্ডো এটিকে ঢেকে রেখেছে। সেটি বন্ধ করে আবার ট্যাপ করুন।</string>
 </resources>

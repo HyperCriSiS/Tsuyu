@@ -10,10 +10,13 @@ import static rikka.shizuku.TsuyuConstants.RESULT_UNSUPPORTED;
 import android.content.ComponentName;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.os.RemoteException;
+import android.os.Parcel;
 import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
+import android.os.Process;
 import android.system.Os;
 
 import java.util.ArrayList;
@@ -21,6 +24,7 @@ import java.util.ArrayList;
 import moe.shizuku.server.BuildConfig;
 import moe.shizuku.server.ITsuyuEventListener;
 import moe.shizuku.server.ITsuyuService;
+import rikka.shizuku.server.util.UserHandleCompat;
 import rikka.hidden.compat.ActivityManagerApis;
 import rikka.hidden.compat.PackageManagerApis;
 import rikka.shizuku.TsuyuConstants;
@@ -45,6 +49,18 @@ final class TsuyuService extends ITsuyuService.Stub {
     TsuyuService(ShizukuService service) {
         this.service = service;
         events = new EventStreams(service::mayListen);
+    }
+
+    @Override
+    public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
+        int uid = Binder.getCallingUid();
+        if (!service.isApp(uid)) return super.onTransact(code, data, reply, flags);
+        CallLimit.CALLS.enter(uid);
+        try {
+            return super.onTransact(code, data, reply, flags);
+        } finally {
+            CallLimit.CALLS.leave(uid);
+        }
     }
 
     /** Whether the server holds the permission, as root always. False also if that can't be told. */
@@ -169,7 +185,7 @@ final class TsuyuService extends ITsuyuService.Stub {
         }
     }
 
-    /** The app an operation is for, null if it is not installed for the user or is Tsuyu itself. */
+    /** The app an operation is for, null if it is not installed for the user or is Tsuyu itself, or the shell, which it runs as. */
     private static ApplicationInfo target(String packageName, int userId) {
         return target(packageName, 0, userId);
     }
@@ -184,7 +200,13 @@ final class TsuyuService extends ITsuyuService.Stub {
         if (!isPackageName(packageName) || packageName.equals(ShizukuService.MANAGER_APPLICATION_ID)) {
             return null;
         }
-        return Android17Compat.getApplicationInfo(packageName, flags, userId);
+        ApplicationInfo info = Android17Compat.getApplicationInfo(packageName, flags, userId);
+        return info != null && isOfService(info.uid) ? null : info;
+    }
+
+    /** The shell keeps the grants of this server in its data, and the server runs as it. As root it keeps them there too. */
+    static boolean isOfService(int uid) {
+        return UserHandleCompat.getAppId(uid) == Process.SHELL_UID;
     }
 
     /** Whether the name can be a package, checked before the system is asked. */

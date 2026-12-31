@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: sy diens het nie begin nie</string>
     <string name="notification_auth_signer_title">Outomatiseringsprogram het verander</string>
     <string name="notification_auth_signer_message">Die program wat die intent gestuur het, is anders onderteken as voorheen. As jy dit vertrou, genereer die token weer onder \"Wys intents\".</string>
+    <string name="covered_tap">Die venster van \'n ander app bedek hierdie een. Maak dit toe en tik weer.</string>
 </resources>

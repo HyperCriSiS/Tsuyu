@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: bere zerbitzua ez da abiarazi</string>
     <string name="notification_auth_signer_title">Automatizazio-aplikazioa aldatu da</string>
     <string name="notification_auth_signer_message">Intent-a bidali duen aplikazioa lehen ez bezala sinatuta dago. Fidatzen bazara, sortu token-a berriro \"Ikusi intent-ak\" atalean.</string>
+    <string name="covered_tap">Beste aplikazio baten leihoak hau estaltzen du. Itxi eta sakatu berriro.</string>
 </resources>

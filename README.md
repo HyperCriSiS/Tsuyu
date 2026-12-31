@@ -58,7 +58,7 @@ Everything from thedjchi's fork, such as start on boot, TCP mode, the watchdog, 
 - Permission dialog with "Allow all the time", "Allow for 1 hour", "Only this time", "Deny" and "Deny and don't ask again", plus 5 minutes and a custom duration. It shows where the app came from and its signing certificate.
 - Turn several apps on or off at once, or pause and resume all of them.
 - Optional lock: Tsuyu opens only with biometrics or the screen lock (Android 11 or later).
-- Apps in a work profile, a clone or a private space are kept apart.
+- Apps in a work profile, a clone or a private space get their own access, apart from the app in the main profile. What an app with access can reach is the whole device.
 - When access ends, everything the app left running ends too.
 - Optional: revoke access of apps that did not use Tsuyu for 30 or 90 days, a log of what apps do and a notification while an app uses Tsuyu.
 
