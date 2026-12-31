@@ -14,7 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.R
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
@@ -28,8 +27,6 @@ import moe.shizuku.manager.utils.UserHandleCompat
 import moe.shizuku.manager.worker.AdbStartWorker
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
-import rikka.shizuku.Shizuku
-import rikka.shizuku.ShizukuApiConstants
 
 class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root: View, private val scope: CoroutineScope) :
     BaseViewHolder<ServiceStatus>(root) {
@@ -85,15 +82,10 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         binding.text1.isVisible = running || !starting
         binding.text1.text = if (running) {
             val user = if (status.uid == 0) "root" else "adb"
-            val version = "${status.apiVersion}.${status.patchVersion}"
-            if (status.apiVersion != Shizuku.getLatestServiceVersion() || status.patchVersion != ShizukuApiConstants.SERVER_PATCH_VERSION) {
-                context.getString(
-                    R.string.home_status_service_version_update, user, version,
-                    "${Shizuku.getLatestServiceVersion()}.${ShizukuApiConstants.SERVER_PATCH_VERSION}"
-                ).toHtml()
+            if (status.version != APP_VERSION) {
+                context.getString(R.string.home_status_service_version_update, user, status.version, APP_VERSION).toHtml()
             } else {
-                // The service reports its API version (13.6); the app version is what users know.
-                context.getString(R.string.home_status_service_version, user, BuildConfig.VERSION_NAME.removeSuffix("-tsuyu"))
+                context.getString(R.string.home_status_service_version, user, APP_VERSION)
             }
         } else {
             context.getString(if (canStart) R.string.home_status_stopped_summary else R.string.home_status_stopped_other_user)

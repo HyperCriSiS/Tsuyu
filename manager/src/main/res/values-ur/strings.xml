@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu جوڑی بنانے اور شروع ہونے کے مسائل بتانے کے لیے اطلاعات استعمال کرتا ہے۔</string>
     <string name="diagnostics_hint_boot">بوٹ پر شروع ہونے کے لیے بیٹری آپٹیمائزیشن بند ہونا اور مقامی نیٹ ورک تک رسائی بھی درکار ہے۔</string>
     <string name="diagnostics_hint_service">اسے ہوم اسکرین پر شروع کریں۔</string>
+    <string name="diagnostics_advanced_protection">اعلی تحفظ</string>
+    <string name="diagnostics_hint_advanced_protection">جب Tsuyu نہ چل رہا ہو تو اپ ڈیٹس بلاک کرتا ہے۔</string>
     <string name="diagnostics_usb_default">ڈیفالٹ USB کنفیگریشن</string>
     <string name="diagnostics_hint_usb_default">اسکرین لاک ہونے پر ہر بار Android ‏USB کو تبدیل کرتا ہے، اور اس سے Tsuyu رک سکتا ہے۔ \"کوئی ڈیٹا منتقلی نہیں\" اس سے بچاتا ہے۔</string>
     <string name="usb_default_change_message">اسے \"کوئی ڈیٹا منتقلی نہیں\" پر سیٹ کریں؟ اس سے Tsuyu رک سکتا ہے۔ اگر یہ خود واپس نہ آئے تو اسے دوبارہ شروع کریں۔\n\nبعد میں USB کے ذریعے فائلیں کاپی کرنے کے لیے، USB اطلاع میں فائل منتقلی منتخب کریں۔</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">اپ ڈیٹ ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ کنکشن اور خالی اسٹوریج چیک کریں۔</string>
     <string name="update_success">اپ ڈیٹ انسٹال ہو گئی</string>
     <string name="update_failed">اپ ڈیٹ ناکام ہو گئی</string>
+    <string name="update_failed_start">اپ ڈیٹ ناکام ہو گئی۔ Tsuyu شروع کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="toast_shizuku_already_starting">Tsuyu پہلے ہی بیک گراؤنڈ میں شروع ہو رہا ہے</string>
     <string name="toast_accessibility_tv_only">یہ سروس صرف ٹی وی کے لیے ہے</string>
     <string name="toast_pairing_timeout">جوڑی بنانے کا وقت ختم ہو گیا</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">USB کنکشن بدلنے کے بعد رک گیا</string>
     <string name="home_check_death_screen_off">اسکرین بند ہونے کے بعد رک گیا</string>
     <string name="home_check_death_fix_usb_config">ڈویلپر کے اختیارات میں ڈیفالٹ USB کنفیگریشن کو کوئی ڈیٹا منتقلی نہیں پر سیٹ کریں۔</string>
-    <string name="home_check_death_fix_samsung">ترتیبات میں سیکیورٹی اور رازداری کے تحت آٹو بلاکر بند کریں۔</string>
+    <string name="home_check_death_fix_samsung">ترتیبات میں سیکیورٹی اور رازداری کے تحت آٹو بلاکر بند کریں۔ یہ 30 منٹ بعد خود دوبارہ آن ہو سکتا ہے۔</string>
     <string name="home_check_death_fix_xiaomi">ڈویلپر کے اختیارات میں USB ڈیبگنگ (سیکیورٹی ترتیبات) آن کریں۔</string>
     <string name="home_check_death_fix_screen_off">Tsuyu کی ترتیبات میں “%1$s” آن کریں اور Tsuyu کے لیے بیٹری کی اصلاح بند کریں۔</string>
     <string name="settings_category_backup">بیک اپ</string>

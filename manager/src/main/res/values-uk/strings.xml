@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu використовує сповіщення для з\'єднання та повідомлень про проблеми із запуском.</string>
     <string name="diagnostics_hint_boot">Для запуску під час завантаження також потрібно вимкнути оптимізацію батареї та дозволити доступ до локальної мережі.</string>
     <string name="diagnostics_hint_service">Запустіть його на головному екрані.</string>
+    <string name="diagnostics_advanced_protection">Додатковий захист</string>
+    <string name="diagnostics_hint_advanced_protection">Блокує оновлення, поки Tsuyu не працює.</string>
     <string name="diagnostics_usb_default">Конфігурація USB за умовчанням</string>
     <string name="diagnostics_hint_usb_default">Android перемикає USB щоразу, коли блокується екран, і це може зупинити Tsuyu. Варіант \"Без передавання даних\" запобігає цьому.</string>
     <string name="usb_default_change_message">Вибрати \"Без передавання даних\"? Це може зупинити Tsuyu. Якщо він не запуститься сам, запустіть його знову.\n\nЩоб пізніше копіювати файли через USB, виберіть передавання файлів у сповіщенні USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Не вдається завантажити оновлення. Перевірте з\'єднання з інтернетом і вільне місце в пам\'яті.</string>
     <string name="update_success">Оновлення встановлено</string>
     <string name="update_failed">Не вдалося оновити</string>
+    <string name="update_failed_start">Не вдалося оновити. Запустіть Tsuyu й повторіть спробу.</string>
     <string name="toast_shizuku_already_starting">Tsuyu уже запускається у фоновому режимі</string>
     <string name="toast_accessibility_tv_only">Ця служба призначена лише для телевізорів</string>
     <string name="toast_pairing_timeout">Час очікування підключення минув</string>
@@ -536,7 +539,7 @@
     <string name="home_check_death_usb_changed">Зупинено після зміни USB-підключення</string>
     <string name="home_check_death_screen_off">Зупинено після вимкнення екрана</string>
     <string name="home_check_death_fix_usb_config">У параметрах розробника встановіть для параметра «Конфігурація USB за умовчанням» значення «Без передавання даних».</string>
-    <string name="home_check_death_fix_samsung">У налаштуваннях у розділі «Безпека й конфіденційність» вимкніть автоблокування.</string>
+    <string name="home_check_death_fix_samsung">У налаштуваннях у розділі «Безпека й конфіденційність» вимкніть автоблокування. Через 30 хвилин воно може знову ввімкнутися саме.</string>
     <string name="home_check_death_fix_xiaomi">У параметрах розробника ввімкніть «Налагодження USB (налаштування безпеки)».</string>
     <string name="home_check_death_fix_screen_off">У налаштуваннях Tsuyu ввімкніть «%1$s» і вимкніть оптимізацію заряду акумулятора для Tsuyu.</string>
     <string name="settings_category_backup">Резервна копія</string>

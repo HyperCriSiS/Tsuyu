@@ -92,6 +92,9 @@ Obtainium installs Tsuyu from the releases of this repository and keeps it up to
 2. Uninstall Shizuku if it is installed.
 3. Install the APK and start it once over wireless debugging, root or a computer.
 
+> [!NOTE]
+> Google plans to let Android install only apps of registered developers from 2027 on. Tsuyu is not registered. If your device refuses it, see [If Android refuses the installation](HELP.md#if-android-refuses-the-installation), best before you uninstall Shizuku.
+
 | Start mode | Requirement |
 |---|---|
 | Wireless debugging | Android 11 or later, and all Android TVs |

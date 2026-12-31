@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu nrokisaj tzijonem richin ruk\'ulaxik chuqa\' richin nuk\'üt ri k\'ayewal toq nitikir.</string>
     <string name="diagnostics_hint_boot">Tikirisaxïk toq nijaqatäj nrajo\' chi bateria rutzilajsaxïk tzaqom chuqa\' local network ruqaxik jaqom.</string>
     <string name="diagnostics_hint_service">Tatikirisaj pa nab\'ey ruwäch.</string>
+    <string name="diagnostics_advanced_protection">Protección avanzada</string>
+    <string name="diagnostics_hint_advanced_protection">Yeruq\'ät ri taq k\'ak\'a\' ruwäch toq man nisamäj ta ri Tsuyu.</string>
     <string name="diagnostics_usb_default">Configuración de USB predeterminada</string>
     <string name="diagnostics_hint_usb_default">Android nujäl ri USB jantape\' toq nitz\'apïx ri ruwäch, chuqa\' ri\' nitikïr nutanaba\' Tsuyu. «Sin transferencia de datos» nuq\'ät re\'.</string>
     <string name="usb_default_change_message">¿La niya\' pa «Sin transferencia de datos»? Re\' nitikïr nuq\'ät ri Tsuyu. We man nitikïr ta chik ruyon, tatikirisaj chik.\n\nRichin ye\'awasaj wuj rik\'in USB chi rij, tacha\' ri rujaloj taq wuj pa ri rutzijol USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Man nitikïr ta nik\'amäx ri k\'ak\'a\' b\'anoj. Tanik\'oj ri okem pa internet chuqa\' ri rajawaxik yakoj k\'o.</string>
     <string name="update_success">Xok ri k\'ak\'a\' b\'anoj</string>
     <string name="update_failed">Man xok ta ri k\'ak\'a\' b\'anoj</string>
+    <string name="update_failed_start">Man xok ta ri k\'ak\'a\' b\'anoj. Tatikirisaj Tsuyu, k\'a ri\' tatojtob\'ej chik.</string>
     <string name="toast_shizuku_already_starting">Tsuyu nikirisäx chik pa ri k\'o chi rij</string>
     <string name="toast_accessibility_tv_only">Re servicio re\' xa xe richin tele</string>
     <string name="toast_pairing_timeout">Xk\'is ri q\'ij richin junamaxik</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Xk\'is toq xjalatäj ri conexión USB</string>
     <string name="home_check_death_screen_off">Xk\'is toq xchup ri pantalla</string>
     <string name="home_check_death_fix_usb_config">Pa Opciones para desarrolladores, tacha\' Sin transferencia de datos pa Configuración de USB predeterminada.</string>
-    <string name="home_check_death_fix_samsung">Pa Ajustes, pa Seguridad y privacidad, tachupu\' ri Bloqueo automático.</string>
+    <string name="home_check_death_fix_samsung">Pa Ajustes, pa Seguridad y privacidad, tachupu\' ri Bloqueo automático. Rikin jub\'a\' nitzij chik ruyonil chi rij 30 ch\'uti ramaj.</string>
     <string name="home_check_death_fix_xiaomi">Pa Opciones para desarrolladores, tatzija\' ri Depuración por USB (Ajustes de seguridad).</string>
     <string name="home_check_death_fix_screen_off">Pa ri runuk\'ulem Tsuyu, tatzija\' «%1$s» chuqa\' tachupu\' ri optimización de batería richin Tsuyu.</string>
     <string name="settings_category_backup">Ruwachib\'äl yakb\'äl</string>

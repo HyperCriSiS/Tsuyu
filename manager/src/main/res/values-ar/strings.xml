@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">يستخدم Tsuyu الإشعارات للإقران وللإبلاغ عن مشاكل البدء.</string>
     <string name="diagnostics_hint_boot">يتطلب التشغيل عند بدء النظام أيضاً إيقاف تحسين البطارية وتفعيل الوصول إلى الشبكة المحلية.</string>
     <string name="diagnostics_hint_service">ابدأه من الشاشة الرئيسية.</string>
+    <string name="diagnostics_advanced_protection">الحماية المتقدّمة</string>
+    <string name="diagnostics_hint_advanced_protection">تحظر التحديثات عندما لا يكون Tsuyu قيد التشغيل.</string>
     <string name="diagnostics_usb_default">إعداد USB التلقائي</string>
     <string name="diagnostics_hint_usb_default">يبدّل Android وضع USB في كل مرة تُقفل فيها الشاشة، وقد يؤدي ذلك إلى إيقاف Tsuyu. خيار \"بدون نقل بيانات\" يمنع ذلك.</string>
     <string name="usb_default_change_message">هل تريد ضبطه على \"بدون نقل بيانات\"؟ قد يؤدي ذلك إلى إيقاف Tsuyu. إذا لم يعد للعمل من تلقاء نفسه، فشغّله مرة أخرى.\n\nلنسخ الملفات عبر USB لاحقًا، اختر نقل الملفات من إشعار USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">يتعذّر تنزيل التحديث. تحقق من الاتصال بالإنترنت ومساحة التخزين الفارغة.</string>
     <string name="update_success">تم تثبيت التحديث</string>
     <string name="update_failed">تعذّر التحديث</string>
+    <string name="update_failed_start">تعذّر التحديث. ابدأ Tsuyu ثم أعد المحاولة.</string>
     <string name="toast_shizuku_already_starting">Tsuyu قيد التشغيل بالفعل في الخلفية</string>
     <string name="toast_accessibility_tv_only">هذه الخدمة مخصّصة لأجهزة التلفاز فقط</string>
     <string name="toast_pairing_timeout">انتهت مهلة الإقران</string>
@@ -538,7 +541,7 @@
     <string name="home_check_death_usb_changed">توقف بعد تغيّر اتصال USB</string>
     <string name="home_check_death_screen_off">توقف بعد إطفاء الشاشة</string>
     <string name="home_check_death_fix_usb_config">في خيارات المطور، اضبط إعداد USB التلقائي على بدون نقل بيانات.</string>
-    <string name="home_check_death_fix_samsung">في الإعدادات، ضمن الأمان والخصوصية، أوقف الحظر التلقائي.</string>
+    <string name="home_check_death_fix_samsung">في الإعدادات، ضمن الأمان والخصوصية، أوقف الحظر التلقائي. قد يُعيد تشغيل نفسه بعد 30 دقيقة.</string>
     <string name="home_check_death_fix_xiaomi">في خيارات المطور، فعّل تصحيح أخطاء USB (إعدادات الأمان).</string>
     <string name="home_check_death_fix_screen_off">في إعدادات Tsuyu، فعّل «%1$s» وأوقف تحسين البطارية لـ Tsuyu.</string>
     <string name="settings_category_backup">النسخ الاحتياطي</string>

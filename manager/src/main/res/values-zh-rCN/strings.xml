@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu 使用通知来进行配对和报告启动问题。</string>
     <string name="diagnostics_hint_boot">开机自启动还需要关闭电池优化并允许本地网络访问。</string>
     <string name="diagnostics_hint_service">请在主屏幕上启动。</string>
+    <string name="diagnostics_advanced_protection">高级保护</string>
+    <string name="diagnostics_hint_advanced_protection">Tsuyu 未运行时会阻止更新。</string>
     <string name="diagnostics_usb_default">默认 USB 配置</string>
     <string name="diagnostics_hint_usb_default">每次锁屏时 Android 都会切换 USB，这可能导致 Tsuyu 停止运行。设为\"不进行数据传输\"可避免此问题。</string>
     <string name="usb_default_change_message">要设为\"不进行数据传输\"吗？这可能会使 Tsuyu 停止。如果它没有自行恢复，请重新启动它。\n\n以后如需通过 USB 复制文件，请在 USB 通知中选择传输文件。</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">无法下载更新。请检查网络连接和可用存储空间。</string>
     <string name="update_success">更新已安装</string>
     <string name="update_failed">更新失败</string>
+    <string name="update_failed_start">更新失败。请启动 Tsuyu，然后重试。</string>
     <string name="toast_shizuku_already_starting">Tsuyu 正在后台启动</string>
     <string name="toast_accessibility_tv_only">此服务仅适用于电视</string>
     <string name="toast_pairing_timeout">配对超时</string>
@@ -533,7 +536,7 @@
     <string name="home_check_death_usb_changed">USB 连接变化后已停止</string>
     <string name="home_check_death_screen_off">屏幕关闭后已停止</string>
     <string name="home_check_death_fix_usb_config">在开发者选项中,将“默认 USB 配置”设为“不进行数据传输”。</string>
-    <string name="home_check_death_fix_samsung">在设置的“安全和隐私”中关闭“自动阻止程序”。</string>
+    <string name="home_check_death_fix_samsung">在设置的“安全和隐私”中关闭“自动阻止程序”。它可能会在 30 分钟后自动重新开启。</string>
     <string name="home_check_death_fix_xiaomi">在开发者选项中开启“USB 调试(安全设置)”。</string>
     <string name="home_check_death_fix_screen_off">在 Tsuyu 设置中开启“%1$s”,并为 Tsuyu 关闭电池优化。</string>
     <string name="settings_category_backup">备份</string>

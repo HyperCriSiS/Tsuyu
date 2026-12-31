@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Úsáideann Tsuyu fógraí le haghaidh péireála agus chun fadhbanna tosaithe a thuairisciú.</string>
     <string name="diagnostics_hint_boot">Teastaíonn barrfheabhsú ceallraí as agus rochtain ar an líonra áitiúil le haghaidh tosaithe ag an tús freisin.</string>
     <string name="diagnostics_hint_service">Tosaigh ón scáileán baile é.</string>
+    <string name="diagnostics_advanced_protection">Ardchosaint</string>
+    <string name="diagnostics_hint_advanced_protection">Cuireann sé bac ar nuashonruithe nuair nach bhfuil Tsuyu ag rith.</string>
     <string name="diagnostics_usb_default">Cumraíocht réamhshocraithe USB</string>
     <string name="diagnostics_hint_usb_default">Athraíonn Android mód USB gach uair a ghlasálann an scáileán, agus is féidir leis sin Tsuyu a stopadh. Cuireann “Gan aistriú sonraí” cosc air sin.</string>
     <string name="usb_default_change_message">É a shocrú go “Gan aistriú sonraí”? D\'fhéadfadh sé seo Tsuyu a stopadh. Mura dtagann sé ar ais uaidh féin, tosaigh arís é.\n\nChun comhaid a chóipeáil thar USB níos déanaí, roghnaigh aistriú comhad san fhógra USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Ní féidir an nuashonrú a íoslódáil. Seiceáil an nasc idirlín agus an stóras saor.</string>
     <string name="update_success">Nuashonrú suiteáilte</string>
     <string name="update_failed">Theip ar an nuashonrú</string>
+    <string name="update_failed_start">Theip ar an nuashonrú. Tosaigh Tsuyu, ansin bain triail eile as.</string>
     <string name="toast_shizuku_already_starting">Tá Tsuyu ag tosú cheana sa chúlra</string>
     <string name="toast_accessibility_tv_only">Tá an tseirbhís seo ceaptha do theilifíseáin amháin</string>
     <string name="toast_pairing_timeout">Chuaigh an phéireáil in éag</string>
@@ -537,7 +540,7 @@
     <string name="home_check_death_usb_changed">Stopadh tar éis athrú ar an nasc USB</string>
     <string name="home_check_death_screen_off">Stopadh tar éis an scáileán a mhúchadh</string>
     <string name="home_check_death_fix_usb_config">Faoi Roghanna forbróra, socraigh Cumraíocht réamhshocraithe USB go Gan aistriú sonraí.</string>
-    <string name="home_check_death_fix_samsung">Sna Socruithe, faoi Slándáil agus príobháideachas, cas as an Bacadh uathoibríoch.</string>
+    <string name="home_check_death_fix_samsung">Sna Socruithe, faoi Slándáil agus príobháideachas, cas as an Bacadh uathoibríoch. Is féidir leis é féin a chur ar siúl arís tar éis 30 nóiméad.</string>
     <string name="home_check_death_fix_xiaomi">Faoi Roghanna forbróra, cas air Dífhabhtú USB (Socruithe slándála).</string>
     <string name="home_check_death_fix_screen_off">I socruithe Tsuyu, cas air “%1$s” agus cas as optamú ceallraí do Tsuyu.</string>
     <string name="settings_category_backup">Cúltaca</string>

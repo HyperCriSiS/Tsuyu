@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu använder aviseringar för parkoppling och för att rapportera startproblem.</string>
     <string name="diagnostics_hint_boot">Start vid uppstart kräver också att batterioptimering är av och åtkomst till lokalt nätverk.</string>
     <string name="diagnostics_hint_service">Starta den på startskärmen.</string>
+    <string name="diagnostics_advanced_protection">Avancerat skydd</string>
+    <string name="diagnostics_hint_advanced_protection">Blockerar uppdateringar när Tsuyu inte körs.</string>
     <string name="diagnostics_usb_default">Standardkonfiguration för USB</string>
     <string name="diagnostics_hint_usb_default">Android växlar USB varje gång skärmen låses, och det kan stoppa Tsuyu. \"Ingen dataöverföring\" förhindrar det.</string>
     <string name="usb_default_change_message">Ställa in på \"Ingen dataöverföring\"? Det kan stoppa Tsuyu. Om den inte startar igen av sig själv startar du den på nytt.\n\nOm du vill kopiera filer via USB senare väljer du filöverföring i USB-aviseringen.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Det gick inte att hämta uppdateringen. Kontrollera internetanslutningen och det lediga lagringsutrymmet.</string>
     <string name="update_success">Uppdateringen är installerad</string>
     <string name="update_failed">Uppdateringen misslyckades</string>
+    <string name="update_failed_start">Uppdateringen misslyckades. Starta Tsuyu och försök igen.</string>
     <string name="toast_shizuku_already_starting">Tsuyu startar redan i bakgrunden</string>
     <string name="toast_accessibility_tv_only">Den här tjänsten är bara avsedd för tv-apparater</string>
     <string name="toast_pairing_timeout">Tidsgränsen för parkopplingen gick ut</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Stoppades efter att USB-anslutningen ändrades</string>
     <string name="home_check_death_screen_off">Stoppades efter att skärmen stängdes av</string>
     <string name="home_check_death_fix_usb_config">Ställ in Standardkonfiguration för USB på Ingen dataöverföring under Utvecklaralternativ.</string>
-    <string name="home_check_death_fix_samsung">Stäng av Automatisk blockering i Inställningar under Säkerhet och integritet.</string>
+    <string name="home_check_death_fix_samsung">Stäng av Automatisk blockering i Inställningar under Säkerhet och integritet. Den kan slå på sig själv igen efter 30 minuter.</string>
     <string name="home_check_death_fix_xiaomi">Aktivera USB-felsökning (Säkerhetsinställningar) under Utvecklaralternativ.</string>
     <string name="home_check_death_fix_screen_off">Aktivera ”%1$s” i Tsuyus inställningar och stäng av batterioptimering för Tsuyu.</string>
     <string name="settings_category_backup">Säkerhetskopia</string>

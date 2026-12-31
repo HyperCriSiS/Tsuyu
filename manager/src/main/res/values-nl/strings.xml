@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu gebruikt meldingen voor het koppelen en om opstartproblemen te melden.</string>
     <string name="diagnostics_hint_boot">Starten bij opstarten vereist ook dat batterijoptimalisatie uit staat en toegang tot het lokale netwerk.</string>
     <string name="diagnostics_hint_service">Start het op het startscherm.</string>
+    <string name="diagnostics_advanced_protection">Geavanceerde beveiliging</string>
+    <string name="diagnostics_hint_advanced_protection">Blokkeert updates zolang Tsuyu niet actief is.</string>
     <string name="diagnostics_usb_default">Standaard USB-configuratie</string>
     <string name="diagnostics_hint_usb_default">Android schakelt USB om telkens als het scherm wordt vergrendeld, en daardoor kan Tsuyu stoppen. \"Geen gegevensoverdracht\" voorkomt dat.</string>
     <string name="usb_default_change_message">Instellen op \"Geen gegevensoverdracht\"? Hierdoor kan Tsuyu stoppen. Start Tsuyu opnieuw als de app niet vanzelf terugkomt.\n\nWil je later bestanden via USB kopiëren, kies dan bestandsoverdracht in de USB-melding.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Kan de update niet downloaden. Controleer de internetverbinding en de vrije opslagruimte.</string>
     <string name="update_success">Update geïnstalleerd</string>
     <string name="update_failed">Update mislukt</string>
+    <string name="update_failed_start">Update mislukt. Start Tsuyu en probeer het opnieuw.</string>
     <string name="toast_shizuku_already_starting">Tsuyu wordt al op de achtergrond gestart</string>
     <string name="toast_accessibility_tv_only">Deze service is alleen bedoeld voor tv\'s</string>
     <string name="toast_pairing_timeout">Time-out bij koppelen</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Gestopt nadat de USB-verbinding was gewijzigd</string>
     <string name="home_check_death_screen_off">Gestopt nadat het scherm was uitgegaan</string>
     <string name="home_check_death_fix_usb_config">Stel bij Ontwikkelaarsopties de Standaard USB-configuratie in op Geen gegevensoverdracht.</string>
-    <string name="home_check_death_fix_samsung">Schakel in Instellingen onder Beveiliging en privacy Automatische blokkering uit.</string>
+    <string name="home_check_death_fix_samsung">Schakel in Instellingen onder Beveiliging en privacy Automatische blokkering uit. Dit kan zichzelf na 30 minuten weer inschakelen.</string>
     <string name="home_check_death_fix_xiaomi">Schakel bij Ontwikkelaarsopties USB-foutopsporing (Beveiligingsinstellingen) in.</string>
     <string name="home_check_death_fix_screen_off">Schakel in de instellingen van Tsuyu \"%1$s\" in en schakel batterijoptimalisatie voor Tsuyu uit.</string>
     <string name="settings_category_backup">Back-up</string>

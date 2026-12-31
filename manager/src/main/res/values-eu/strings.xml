@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu-k jakinarazpenak erabiltzen ditu parekatzeko eta abiatze-arazoak jakinarazteko.</string>
     <string name="diagnostics_hint_boot">Abioan hasteak bateriaren optimizazioa desaktibatuta eta sare lokalerako sarbidea ere behar ditu.</string>
     <string name="diagnostics_hint_service">Abiarazi hasierako pantailan.</string>
+    <string name="diagnostics_advanced_protection">Babes aurreratua</string>
+    <string name="diagnostics_hint_advanced_protection">Eguneratzeak blokeatzen ditu Tsuyu martxan ez dagoenean.</string>
     <string name="diagnostics_usb_default">USB konfigurazio lehenetsia</string>
     <string name="diagnostics_hint_usb_default">Android-ek USB modua aldatzen du pantaila blokeatzen den bakoitzean, eta horrek Tsuyu geldi dezake. \"Datu-transferentziarik ez\" aukerak hori saihesten du.</string>
     <string name="usb_default_change_message">\"Datu-transferentziarik ez\" gisa ezarri? Horrek Tsuyu geldiaraz dezake. Bere kabuz itzultzen ez bada, abiarazi berriro.\n\nGeroago USB bidez fitxategiak kopiatzeko, aukeratu fitxategi-transferentzia USB jakinarazpenean.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Ezin da eguneratzea deskargatu. Egiaztatu internet-konexioa eta biltegiratze librea.</string>
     <string name="update_success">Eguneratzea instalatu da</string>
     <string name="update_failed">Eguneratzeak huts egin du</string>
+    <string name="update_failed_start">Eguneratzeak huts egin du. Abiarazi Tsuyu eta saiatu berriro.</string>
     <string name="toast_shizuku_already_starting">Tsuyu hasten ari da jada atzeko planoan</string>
     <string name="toast_accessibility_tv_only">Zerbitzu hau telebistentzat soilik da</string>
     <string name="toast_pairing_timeout">Parekatzeko denbora agortu da</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Gelditu egin da USB konexioa aldatu ondoren</string>
     <string name="home_check_death_screen_off">Gelditu egin da pantaila itzali ondoren</string>
     <string name="home_check_death_fix_usb_config">Garatzaileentzako aukeretan, ezarri USB konfigurazio lehenetsia Datu-transferentziarik ez gisa.</string>
-    <string name="home_check_death_fix_samsung">Ezarpenetan, Segurtasuna eta pribatutasuna atalean, desaktibatu Blokeatze automatikoa.</string>
+    <string name="home_check_death_fix_samsung">Ezarpenetan, Segurtasuna eta pribatutasuna atalean, desaktibatu Blokeatze automatikoa. Baliteke 30 minuturen buruan berez berriro aktibatzea.</string>
     <string name="home_check_death_fix_xiaomi">Garatzaileentzako aukeretan, aktibatu USB bidezko arazketa (Segurtasun-ezarpenak).</string>
     <string name="home_check_death_fix_screen_off">Tsuyuren ezarpenetan, aktibatu \"%1$s\" eta desaktibatu Tsuyuren bateria-optimizazioa.</string>
     <string name="settings_category_backup">Babeskopia</string>

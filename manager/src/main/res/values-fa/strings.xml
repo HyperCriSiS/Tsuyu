@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu از اعلان‌ها برای جفت‌سازی و گزارش مشکلات شروع استفاده می‌کند.</string>
     <string name="diagnostics_hint_boot">اجرا هنگام روشن شدن دستگاه به خاموش بودن بهینه‌سازی باتری و دسترسی به شبکه محلی هم نیاز دارد.</string>
     <string name="diagnostics_hint_service">آن را از صفحه اصلی شروع کنید.</string>
+    <string name="diagnostics_advanced_protection">محافظت پیشرفته</string>
+    <string name="diagnostics_hint_advanced_protection">وقتی Tsuyu در حال اجرا نیست، به‌روزرسانی‌ها را مسدود می‌کند.</string>
     <string name="diagnostics_usb_default">پیکربندی پیش‌فرض USB</string>
     <string name="diagnostics_hint_usb_default">Android هر بار که صفحه قفل می‌شود حالت USB را تغییر می‌دهد و این می‌تواند Tsuyu را متوقف کند. «بدون انتقال داده» از این کار جلوگیری می‌کند.</string>
     <string name="usb_default_change_message">روی «بدون انتقال داده» تنظیم شود؟ این کار ممکن است Tsuyu را متوقف کند. اگر خودش دوباره اجرا نشد، آن را دوباره اجرا کنید.\n\nبرای کپی کردن فایل‌ها از طریق USB در آینده، در اعلان USB انتقال فایل را انتخاب کنید.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">دانلود به‌روزرسانی ممکن نیست. اتصال اینترنت و فضای خالی ذخیره‌سازی را بررسی کنید.</string>
     <string name="update_success">به‌روزرسانی نصب شد</string>
     <string name="update_failed">به‌روزرسانی ناموفق بود</string>
+    <string name="update_failed_start">به‌روزرسانی ناموفق بود. Tsuyu را شروع کنید و دوباره امتحان کنید.</string>
     <string name="toast_shizuku_already_starting">Tsuyu از قبل در پس‌زمینه در حال شروع است</string>
     <string name="toast_accessibility_tv_only">این سرویس فقط برای تلویزیون‌هاست</string>
     <string name="toast_pairing_timeout">زمان جفت‌سازی تمام شد</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">پس از تغییر اتصال USB متوقف شد</string>
     <string name="home_check_death_screen_off">پس از خاموش شدن صفحه متوقف شد</string>
     <string name="home_check_death_fix_usb_config">در گزینه‌های برنامه‌نویس، پیکربندی پیش‌فرض USB را روی بدون انتقال داده بگذارید.</string>
-    <string name="home_check_death_fix_samsung">در تنظیمات، در بخش امنیت و حریم خصوصی، مسدودکننده خودکار را خاموش کنید.</string>
+    <string name="home_check_death_fix_samsung">در تنظیمات، در بخش امنیت و حریم خصوصی، مسدودکننده خودکار را خاموش کنید. ممکن است پس از ۳۰ دقیقه خودش دوباره روشن شود.</string>
     <string name="home_check_death_fix_xiaomi">در گزینه‌های برنامه‌نویس، اشکال‌زدایی USB (تنظیمات امنیتی) را روشن کنید.</string>
     <string name="home_check_death_fix_screen_off">در تنظیمات Tsuyu، «%1$s» را روشن و بهینه‌سازی باتری را برای Tsuyu خاموش کنید.</string>
     <string name="settings_category_backup">پشتیبان‌گیری</string>

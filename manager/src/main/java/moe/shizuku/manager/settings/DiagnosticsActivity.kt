@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.provider.Settings
+import android.security.advancedprotection.AdvancedProtectionManager
 import android.widget.Toast
 import androidx.core.app.NotificationManagerCompat
 import androidx.fragment.app.Fragment
@@ -165,6 +166,8 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
             transport = if (running) Diagnostics.transport(env) else null,
             wirelessNeeded = TrustedWifi.breaksStartOnBoot(context),
             usbSwitches = UsbDefault.switches(),
+            advancedProtection = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA &&
+                context.getSystemService(AdvancedProtectionManager::class.java)?.isAdvancedProtectionEnabled == true,
         )
     }
 
@@ -182,6 +185,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         Id.LOCAL_NETWORK -> context.getString(R.string.diagnostics_local_network)
         Id.START_ON_BOOT -> context.getString(
             if (ShizukuSettings.getStartOnBoot(context)) R.string.settings_start_on_boot else R.string.diagnostics_start_on_boot_off)
+        Id.ADVANCED_PROTECTION -> context.getString(R.string.diagnostics_advanced_protection)
         Id.SERVICE -> input.transport?.let {
             context.getString(R.string.diagnostics_service_running, context.getString(when (it) {
                 Transport.ROOT -> R.string.diagnostics_transport_root
@@ -202,6 +206,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         Id.NOTIFICATIONS -> R.string.diagnostics_hint_notifications
         Id.LOCAL_NETWORK -> R.string.home_check_local_network_summary
         Id.START_ON_BOOT -> if (input.wirelessNeeded) R.string.settings_keep_wireless_debugging_boot else R.string.diagnostics_hint_boot
+        Id.ADVANCED_PROTECTION -> R.string.diagnostics_hint_advanced_protection
         Id.SERVICE -> R.string.diagnostics_hint_service
     }
 
@@ -220,7 +225,7 @@ class DiagnosticsFragment : PreferenceFragmentCompat() {
         Id.LOCAL_NETWORK -> { c ->
             c.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${c.packageName}".toUri()))
         }
-        Id.SERVICE -> null
+        Id.ADVANCED_PROTECTION, Id.SERVICE -> null
     }
 
     private fun confirmUsbDefault(context: Context) {

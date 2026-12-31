@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu користи известувања за спарување и за пријавување проблеми при стартување.</string>
     <string name="diagnostics_hint_boot">Стартувањето при подигање бара и исклучена оптимизација на батеријата и пристап до локална мрежа.</string>
     <string name="diagnostics_hint_service">Стартувајте го од почетниот екран.</string>
+    <string name="diagnostics_advanced_protection">Напредна заштита</string>
+    <string name="diagnostics_hint_advanced_protection">Ги блокира ажурирањата додека Tsuyu не работи.</string>
     <string name="diagnostics_usb_default">Стандардна USB-конфигурација</string>
     <string name="diagnostics_hint_usb_default">Android го префрла USB при секое заклучување на екранот, а тоа може да го запре Tsuyu. „Без пренос на податоци“ го спречува тоа.</string>
     <string name="usb_default_change_message">Да се постави на „Без пренос на податоци“? Тоа може да го запре Tsuyu. Ако не се врати сам, стартувајте го повторно.\n\nЗа подоцна да копирате датотеки преку USB, изберете пренос на датотеки во известувањето за USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Не може да се преземе ажурирањето. Проверете ја интернет-врската и слободниот простор.</string>
     <string name="update_success">Ажурирањето е инсталирано</string>
     <string name="update_failed">Ажурирањето не успеа</string>
+    <string name="update_failed_start">Ажурирањето не успеа. Стартувајте го Tsuyu, па обидете се повторно.</string>
     <string name="toast_shizuku_already_starting">Tsuyu веќе се стартува во заднина</string>
     <string name="toast_accessibility_tv_only">Оваа услуга е наменета само за телевизори</string>
     <string name="toast_pairing_timeout">Спарувањето истече</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Запре откако се смени USB-врската</string>
     <string name="home_check_death_screen_off">Запре откако се исклучи екранот</string>
     <string name="home_check_death_fix_usb_config">Во Опции за програмери, поставете Стандардна USB-конфигурација на Без пренос на податоци.</string>
-    <string name="home_check_death_fix_samsung">Во Поставки, под Безбедност и приватност, исклучете го Автоматското блокирање.</string>
+    <string name="home_check_death_fix_samsung">Во Поставки, под Безбедност и приватност, исклучете го Автоматското блокирање. Може самото повторно да се вклучи по 30 минути.</string>
     <string name="home_check_death_fix_xiaomi">Во Опции за програмери, вклучете Отстранување грешки преку USB (Безбедносни поставки).</string>
     <string name="home_check_death_fix_screen_off">Во поставките на Tsuyu, вклучете „%1$s“ и исклучете ја оптимизацијата на батеријата за Tsuyu.</string>
     <string name="settings_category_backup">Резервна копија</string>

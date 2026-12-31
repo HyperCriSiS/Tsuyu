@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu gebruik kennisgewings vir paring en om beginprobleme te meld.</string>
     <string name="diagnostics_hint_boot">Begin by selflaai vereis ook dat batteryoptimering af is en plaaslike netwerktoegang aan is.</string>
     <string name="diagnostics_hint_service">Begin dit op die tuisskerm.</string>
+    <string name="diagnostics_advanced_protection">Gevorderde Beskerming</string>
+    <string name="diagnostics_hint_advanced_protection">Blokkeer opdaterings terwyl Tsuyu nie loop nie.</string>
     <string name="diagnostics_usb_default">Verstek-USB-opstelling</string>
     <string name="diagnostics_hint_usb_default">Android skakel USB oor elke keer as die skerm sluit, en dit kan Tsuyu stop. \"Geen dataoordrag\" voorkom dit.</string>
     <string name="usb_default_change_message">Stel dit op \"Geen dataoordrag\"? Dit kan Tsuyu stop. As dit nie vanself terugkom nie, begin dit weer.\n\nOm later lêers oor USB te kopieer, kies lêeroordrag in die USB-kennisgewing.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Kan nie die opdatering aflaai nie. Gaan die internetverbinding en die vrye bergingsruimte na.</string>
     <string name="update_success">Opdatering geïnstalleer</string>
     <string name="update_failed">Opdatering het misluk</string>
+    <string name="update_failed_start">Opdatering het misluk. Begin Tsuyu en probeer dan weer.</string>
     <string name="toast_shizuku_already_starting">Tsuyu begin reeds op die agtergrond</string>
     <string name="toast_accessibility_tv_only">Hierdie diens is net vir TV\'s bedoel</string>
     <string name="toast_pairing_timeout">Koppeling het uitgetel</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Gestop nadat die USB-verbinding verander het</string>
     <string name="home_check_death_screen_off">Gestop nadat die skerm afgegaan het</string>
     <string name="home_check_death_fix_usb_config">Stel Verstek-USB-opstelling onder Ontwikkelaaropsies op Geen dataoordrag.</string>
-    <string name="home_check_death_fix_samsung">Skakel Auto Blocker af in Instellings onder Sekuriteit en privaatheid.</string>
+    <string name="home_check_death_fix_samsung">Skakel Auto Blocker af in Instellings onder Sekuriteit en privaatheid. Dit kan homself ná 30 minute weer aanskakel.</string>
     <string name="home_check_death_fix_xiaomi">Skakel USB-ontfouting (Sekuriteitinstellings) aan onder Ontwikkelaaropsies.</string>
     <string name="home_check_death_fix_screen_off">Skakel \"%1$s\" in Tsuyu se instellings aan en skakel batteryoptimering vir Tsuyu af.</string>
     <string name="settings_category_backup">Rugsteun</string>

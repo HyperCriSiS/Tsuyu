@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu tseqdac ilɣa i usdukkel akked wawal ɣef uguren n usenker.</string>
     <string name="diagnostics_hint_boot">Asenker deg usenker n unagraw yesra daɣen ammeslay n tbaṭri yensa d unekcum ɣer uzeṭṭa adigan yermed.</string>
     <string name="diagnostics_hint_service">Sekker-it seg ugdil agejdan.</string>
+    <string name="diagnostics_advanced_protection">Ammesten leqqayen</string>
+    <string name="diagnostics_hint_advanced_protection">Yessewḥal ileqman mi ara Tsuyu ur iteddu ara.</string>
     <string name="diagnostics_usb_default">Tawila USB tamezwert</string>
     <string name="diagnostics_hint_usb_default">Android ibeddil askar USB yal tikkelt mi ara yettwasekkeṛ ugdil, ayagi yezmer ad yesseḥbes Tsuyu. \"Ulac asiweḍ n yisefka\" ad t-yezzi.</string>
     <string name="usb_default_change_message">Ad t-terreḍ ɣer \"Ulac asiweḍ n yisefka\"? Aya yezmer ad yesseḥbes Tsuyu. Ma ur d-yuɣal ara weḥd-s, ssenker-it tikkelt-nniḍen.\n\nAkken ad tneɣleḍ ifuyla s USB ticki, fren asiweḍ n yifuyla deg ulɣu USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Ur yezmir ara ad isader aleqqem. Senqed tuqqna internet d tallunt ilemmin.</string>
     <string name="update_success">Aleqqem yettwasbedd</string>
     <string name="update_failed">Aleqqem ur yeddi ara</string>
+    <string name="update_failed_start">Aleqqem ur yeddi ara. Sekker Tsuyu, syin ɛreḍ tikkelt-nniḍen.</string>
     <string name="toast_shizuku_already_starting">Tsuyu yettabdu yakan deg ugilal</string>
     <string name="toast_accessibility_tv_only">Zzerb-a i yiwen n tilifizyunin kan</string>
     <string name="toast_pairing_timeout">Yekfa wakud n tzemlit</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Yeḥbes mi ibeddel uqqen USB</string>
     <string name="home_check_death_screen_off">Yeḥbes mi yensa ugdil</string>
     <string name="home_check_death_fix_usb_config">Deg Iɣewwaren n uneflay, sbadu Tawila USB tamezwert ɣer Ulac asiweḍ n yisefka.</string>
-    <string name="home_check_death_fix_samsung">Deg Iɣewwaren, ddaw Taɣellist d tbaḍnit, sens Asewḥel awurman.</string>
+    <string name="home_check_death_fix_samsung">Deg Iɣewwaren, ddaw Taɣellist d tbaḍnit, sens Asewḥel awurman. Yezmer ad yermed iman-is seld 30 n tesdatin.</string>
     <string name="home_check_death_fix_xiaomi">Deg Iɣewwaren n uneflay, rmed Asefsad USB (Iɣewwaren n tɣellist).</string>
     <string name="home_check_death_fix_screen_off">Deg yiɣewwaren n Tsuyu, rmed \"%1$s\" syen sens asefrek n uẓru i Tsuyu.</string>
     <string name="settings_category_backup">Aḥraz</string>

@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu usa notificaciones pal enllaz y p\'informar de problemes d\'aniciu.</string>
     <string name="diagnostics_hint_boot">L\'aniciu col sistema tamién necesita la optimización de batería desactivada y l\'accesu a la rede llocal.</string>
     <string name="diagnostics_hint_service">Aníciala dende la pantalla d\'aniciu.</string>
+    <string name="diagnostics_advanced_protection">Proteición avanzada</string>
+    <string name="diagnostics_hint_advanced_protection">Bloquia los anovamientos mentanto Tsuyu nun ta en marcha.</string>
     <string name="diagnostics_usb_default">Configuración USB predeterminada</string>
     <string name="diagnostics_hint_usb_default">Android camuda\'l mou USB cada vez que se bloquia la pantalla, y eso pue parar Tsuyu. \"Ensin tresferencia de datos\" evítalo.</string>
     <string name="usb_default_change_message">¿Configurar como \"Ensin tresferencia de datos\"? Esto pue parar Tsuyu. Si nun vuelve por sí mesmu, anícialu otra vegada.\n\nPa copiar ficheros per USB más alantre, escueyi la tresferencia de ficheros na notificación d\'USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Nun se pue baxar l\'anovamientu. Comprueba la conexón a internet y l\'almacenamientu llibre.</string>
     <string name="update_success">Anovamientu instaláu</string>
     <string name="update_failed">Falló l\'anovamientu</string>
+    <string name="update_failed_start">Falló l\'anovamientu. Anicia Tsuyu y vuelvi tentalo.</string>
     <string name="toast_shizuku_already_starting">Tsuyu yá s\'anicia en segundu planu</string>
     <string name="toast_accessibility_tv_only">Esti serviciu ta pensáu namás pa televisores</string>
     <string name="toast_pairing_timeout">Escosó\'l tiempu del enllaz</string>
@@ -535,7 +538,7 @@
     <string name="home_check_death_usb_changed">Paró dempués de camudar la conexón USB</string>
     <string name="home_check_death_screen_off">Paró dempués d\'apagase la pantalla</string>
     <string name="home_check_death_fix_usb_config">Nes opciones de desendolcador, configura Configuración USB predeterminada como Ensin tresferencia de datos.</string>
-    <string name="home_check_death_fix_samsung">N\'Axustes, en Seguranza y privacidá, desactiva\'l Bloquéu automáticu.</string>
+    <string name="home_check_death_fix_samsung">N\'Axustes, en Seguranza y privacidá, desactiva\'l Bloquéu automáticu. Pue volver activase solu a los 30 minutos.</string>
     <string name="home_check_death_fix_xiaomi">Nes opciones de desendolcador, activa Depuración USB (Axustes de seguranza).</string>
     <string name="home_check_death_fix_screen_off">Nos axustes de Tsuyu, activa \"%1$s\" y desactiva la optimización de batería pa Tsuyu.</string>
     <string name="settings_category_backup">Copia de seguranza</string>

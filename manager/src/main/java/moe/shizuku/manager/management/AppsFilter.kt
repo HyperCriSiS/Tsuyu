@@ -143,7 +143,7 @@ class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
             override fun onStop(owner: LifecycleOwner) = order.renew()
         })
         val config = binding.root.resources.configuration
-        if (isNarrow(config.screenWidthDp, config.fontScale)) binding.templates.run {
+        if (isNarrow(config.smallestScreenWidthDp, config.fontScale)) binding.templates.run {
             contentDescription = text
             text = null
             iconPadding = 0

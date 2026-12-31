@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu käyttää ilmoituksia laiteparin muodostamiseen ja käynnistysongelmista kertomiseen.</string>
     <string name="diagnostics_hint_boot">Käynnistys laitteen käynnistyessä vaatii myös akun optimoinnin poiston käytöstä ja paikallisen verkon käytön.</string>
     <string name="diagnostics_hint_service">Käynnistä se aloitusnäytöllä.</string>
+    <string name="diagnostics_advanced_protection">Lisäsuojaus</string>
+    <string name="diagnostics_hint_advanced_protection">Estää päivitykset, kun Tsuyu ei ole käynnissä.</string>
     <string name="diagnostics_usb_default">USB-oletusmääritys</string>
     <string name="diagnostics_hint_usb_default">Android vaihtaa USB-tilaa aina, kun näyttö lukittuu, ja se voi pysäyttää Tsuyun. \"Ei datansiirtoa\" estää tämän.</string>
     <string name="usb_default_change_message">Asetetaanko arvoksi \"Ei datansiirtoa\"? Tämä voi pysäyttää Tsuyun. Jos se ei käynnisty itsestään uudelleen, käynnistä se uudelleen.\n\nJos haluat myöhemmin kopioida tiedostoja USB:n kautta, valitse tiedostonsiirto USB-ilmoituksesta.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Päivitystä ei voi ladata. Tarkista internetyhteys ja vapaa tallennustila.</string>
     <string name="update_success">Päivitys asennettu</string>
     <string name="update_failed">Päivitys epäonnistui</string>
+    <string name="update_failed_start">Päivitys epäonnistui. Käynnistä Tsuyu ja yritä sitten uudelleen.</string>
     <string name="toast_shizuku_already_starting">Tsuyu on jo käynnistymässä taustalla</string>
     <string name="toast_accessibility_tv_only">Tämä palvelu on tarkoitettu vain televisioille</string>
     <string name="toast_pairing_timeout">Laiteparin muodostus aikakatkaistiin</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Pysähtyi, kun USB-yhteys muuttui</string>
     <string name="home_check_death_screen_off">Pysähtyi, kun näyttö sammui</string>
     <string name="home_check_death_fix_usb_config">Valitse Kehittäjäasetuksissa USB-oletusmääritykseksi Ei datansiirtoa.</string>
-    <string name="home_check_death_fix_samsung">Poista Automaattinen esto käytöstä Asetusten kohdassa Turvallisuus ja yksityisyys.</string>
+    <string name="home_check_death_fix_samsung">Poista Automaattinen esto käytöstä Asetusten kohdassa Turvallisuus ja yksityisyys. Se voi kytkeytyä itsestään takaisin päälle 30 minuutin kuluttua.</string>
     <string name="home_check_death_fix_xiaomi">Ota Kehittäjäasetuksissa käyttöön USB-vianetsintä (Suojausasetukset).</string>
     <string name="home_check_death_fix_screen_off">Ota Tsuyun asetuksissa käyttöön \"%1$s\" ja poista akun optimointi käytöstä Tsuyulta.</string>
     <string name="settings_category_backup">Varmuuskopio</string>

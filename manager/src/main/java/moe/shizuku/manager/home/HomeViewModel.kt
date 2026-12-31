@@ -21,8 +21,12 @@ import moe.shizuku.manager.utils.Logger.LOGGER
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.ShizukuSystemApis
+import moe.shizuku.manager.utils.UpdateRestart
 import rikka.lifecycle.Resource
 import rikka.shizuku.Shizuku
+
+/** As the user knows it. */
+internal val APP_VERSION = BuildConfig.VERSION_NAME.removeSuffix("-tsuyu")
 
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -78,7 +82,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         // Before a526d6bb, server will not exit on uninstall, manager installed later will get not permission
         // Run a random remote transaction here, report no permission as not running
         ShizukuSystemApis.checkPermission(Manifest.permission.API_V23, appContext.packageName, 0)
-        return ServiceStatus(uid, apiVersion, patchVersion, seContext, permissionTest)
+        // After an update without a restart, the old service still runs. One too old to tell its app version names that of its API.
+        val version = runCatching {
+            UpdateRestart.serverVersion()?.let(UpdateRestart::versionName) ?: "$apiVersion.$patchVersion"
+        }.getOrDefault(APP_VERSION)
+        return ServiceStatus(uid, version, seContext, permissionTest)
     }
 
     fun reload() {

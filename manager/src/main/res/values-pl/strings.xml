@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu używa powiadomień do parowania i do zgłaszania problemów z uruchomieniem.</string>
     <string name="diagnostics_hint_boot">Uruchamianie po starcie systemu wymaga też wyłączonej optymalizacji baterii i dostępu do sieci lokalnej.</string>
     <string name="diagnostics_hint_service">Uruchom go na ekranie głównym.</string>
+    <string name="diagnostics_advanced_protection">Ochrona zaawansowana</string>
+    <string name="diagnostics_hint_advanced_protection">Blokuje aktualizacje, gdy Tsuyu nie działa.</string>
     <string name="diagnostics_usb_default">Domyślna konfiguracja USB</string>
     <string name="diagnostics_hint_usb_default">Android przełącza USB przy każdej blokadzie ekranu, co może zatrzymać Tsuyu. Opcja \"Brak przesyłania danych\" temu zapobiega.</string>
     <string name="usb_default_change_message">Ustawić na \"Brak przesyłania danych\"? Może to zatrzymać Tsuyu. Jeśli nie uruchomi się samo, uruchom je ponownie.\n\nAby później kopiować pliki przez USB, wybierz przesyłanie plików w powiadomieniu USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Nie można pobrać aktualizacji. Sprawdź połączenie z internetem i wolne miejsce w pamięci.</string>
     <string name="update_success">Aktualizacja zainstalowana</string>
     <string name="update_failed">Aktualizacja nie powiodła się</string>
+    <string name="update_failed_start">Aktualizacja nie powiodła się. Uruchom Tsuyu i spróbuj ponownie.</string>
     <string name="toast_shizuku_already_starting">Tsuyu już uruchamia się w tle</string>
     <string name="toast_accessibility_tv_only">Ta usługa jest przeznaczona tylko dla telewizorów</string>
     <string name="toast_pairing_timeout">Przekroczono czas parowania</string>
@@ -536,7 +539,7 @@
     <string name="home_check_death_usb_changed">Zatrzymano po zmianie połączenia USB</string>
     <string name="home_check_death_screen_off">Zatrzymano po wyłączeniu ekranu</string>
     <string name="home_check_death_fix_usb_config">W Opcjach programisty ustaw Domyślną konfigurację USB na Brak przesyłania danych.</string>
-    <string name="home_check_death_fix_samsung">W Ustawieniach, w sekcji Bezpieczeństwo i prywatność, wyłącz Automatyczne blokowanie.</string>
+    <string name="home_check_death_fix_samsung">W Ustawieniach, w sekcji Bezpieczeństwo i prywatność, wyłącz Automatyczne blokowanie. Może samo włączyć się ponownie po 30 minutach.</string>
     <string name="home_check_death_fix_xiaomi">W Opcjach programisty włącz Debugowanie USB (Ustawienia zabezpieczeń).</string>
     <string name="home_check_death_fix_screen_off">W ustawieniach Tsuyu włącz „%1$s” i wyłącz optymalizację baterii dla Tsuyu.</string>
     <string name="settings_category_backup">Kopia zapasowa</string>

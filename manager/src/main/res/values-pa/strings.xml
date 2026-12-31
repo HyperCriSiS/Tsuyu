@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu ਜੋੜਾਬੱਧ ਕਰਨ ਅਤੇ ਸ਼ੁਰੂਆਤੀ ਸਮੱਸਿਆਵਾਂ ਦੱਸਣ ਲਈ ਸੂਚਨਾਵਾਂ ਵਰਤਦਾ ਹੈ।</string>
     <string name="diagnostics_hint_boot">ਬੂਟ ਵੇਲੇ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਬੰਦ ਹੋਣਾ ਅਤੇ ਸਥਾਨਕ ਨੈੱਟਵਰਕ ਪਹੁੰਚ ਵੀ ਲੋੜੀਂਦੀ ਹੈ।</string>
     <string name="diagnostics_hint_service">ਇਸਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰੋ।</string>
+    <string name="diagnostics_advanced_protection">ਅਡਵਾਂਸ ਸੁਰੱਖਿਆ</string>
+    <string name="diagnostics_hint_advanced_protection">Tsuyu ਨਾ ਚੱਲਣ ਵੇਲੇ ਅੱਪਡੇਟ ਬਲਾਕ ਕਰਦੀ ਹੈ।</string>
     <string name="diagnostics_usb_default">ਪੂਰਵ-ਨਿਰਧਾਰਤ USB ਸੰਰੂਪਣ</string>
     <string name="diagnostics_hint_usb_default">Android ਹਰ ਵਾਰ ਸਕ੍ਰੀਨ ਲਾਕ ਹੋਣ ਉੱਤੇ USB ਬਦਲਦਾ ਹੈ, ਅਤੇ ਇਸ ਨਾਲ Tsuyu ਰੁਕ ਸਕਦਾ ਹੈ। \"ਕੋਈ ਡਾਟਾ ਟ੍ਰਾਂਸਫ਼ਰ ਨਹੀਂ\" ਇਸ ਤੋਂ ਬਚਾਉਂਦਾ ਹੈ।</string>
     <string name="usb_default_change_message">ਇਸਨੂੰ \"ਕੋਈ ਡਾਟਾ ਟ੍ਰਾਂਸਫ਼ਰ ਨਹੀਂ\" ਉੱਤੇ ਸੈੱਟ ਕਰਨਾ ਹੈ? ਇਸ ਨਾਲ Tsuyu ਰੁਕ ਸਕਦਾ ਹੈ। ਜੇ ਇਹ ਆਪਣੇ-ਆਪ ਵਾਪਸ ਨਾ ਆਵੇ, ਤਾਂ ਇਸਨੂੰ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।\n\nਬਾਅਦ ਵਿੱਚ USB ਰਾਹੀਂ ਫ਼ਾਈਲਾਂ ਕਾਪੀ ਕਰਨ ਲਈ, USB ਸੂਚਨਾ ਵਿੱਚ ਫ਼ਾਈਲ ਟ੍ਰਾਂਸਫ਼ਰ ਚੁਣੋ।</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਅਤੇ ਖਾਲੀ ਸਟੋਰੇਜ ਜਾਂਚੋ।</string>
     <string name="update_success">ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਹੋ ਗਿਆ</string>
     <string name="update_failed">ਅੱਪਡੇਟ ਅਸਫਲ ਰਿਹਾ</string>
+    <string name="update_failed_start">ਅੱਪਡੇਟ ਅਸਫਲ ਰਿਹਾ। Tsuyu ਸ਼ੁਰੂ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="toast_shizuku_already_starting">Tsuyu ਪਹਿਲਾਂ ਹੀ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ</string>
     <string name="toast_accessibility_tv_only">ਇਹ ਸੇਵਾ ਸਿਰਫ਼ ਟੀਵੀ ਲਈ ਹੈ</string>
     <string name="toast_pairing_timeout">ਜੋੜਾਬੱਧ ਕਰਨ ਦਾ ਸਮਾਂ ਖ਼ਤਮ ਹੋ ਗਿਆ</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">USB ਕਨੈਕਸ਼ਨ ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋ ਗਿਆ</string>
     <string name="home_check_death_screen_off">ਸਕਰੀਨ ਬੰਦ ਹੋਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋ ਗਿਆ</string>
     <string name="home_check_death_fix_usb_config">ਵਿਕਾਸਕਾਰ ਵਿਕਲਪਾਂ ਵਿੱਚ ਪੂਰਵ-ਨਿਰਧਾਰਤ USB ਸੰਰੂਪਣ ਨੂੰ ਕੋਈ ਡਾਟਾ ਟ੍ਰਾਂਸਫ਼ਰ ਨਹੀਂ ਉੱਤੇ ਸੈੱਟ ਕਰੋ।</string>
-    <string name="home_check_death_fix_samsung">ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸੁਰੱਖਿਆ ਅਤੇ ਪਰਦੇਦਾਰੀ ਹੇਠ ਆਟੋ ਬਲੌਕਰ ਬੰਦ ਕਰੋ।</string>
+    <string name="home_check_death_fix_samsung">ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸੁਰੱਖਿਆ ਅਤੇ ਪਰਦੇਦਾਰੀ ਹੇਠ ਆਟੋ ਬਲੌਕਰ ਬੰਦ ਕਰੋ। ਇਹ 30 ਮਿੰਟਾਂ ਬਾਅਦ ਆਪਣੇ ਆਪ ਮੁੜ ਚਾਲੂ ਹੋ ਸਕਦਾ ਹੈ।</string>
     <string name="home_check_death_fix_xiaomi">ਵਿਕਾਸਕਾਰ ਵਿਕਲਪਾਂ ਵਿੱਚ USB ਡੀਬੱਗਿੰਗ (ਸੁਰੱਖਿਆ ਸੈਟਿੰਗਾਂ) ਚਾਲੂ ਕਰੋ।</string>
     <string name="home_check_death_fix_screen_off">Tsuyu ਸੈਟਿੰਗਾਂ ਵਿੱਚ “%1$s” ਚਾਲੂ ਕਰੋ ਅਤੇ Tsuyu ਲਈ ਬੈਟਰੀ ਸੁਯੋਗਤਾ ਬੰਦ ਕਰੋ।</string>
     <string name="settings_category_backup">ਬੈਕਅੱਪ</string>

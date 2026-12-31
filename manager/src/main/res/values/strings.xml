@@ -239,6 +239,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu uses notifications for pairing and to report start problems.</string>
     <string name="diagnostics_hint_boot">Start on boot also needs battery optimization off and local network access.</string>
     <string name="diagnostics_hint_service">Start it on the home screen.</string>
+    <string name="diagnostics_advanced_protection">Advanced Protection</string>
+    <string name="diagnostics_hint_advanced_protection">Blocks updates while Tsuyu is not running.</string>
     <string name="diagnostics_usb_default">Default USB configuration</string>
     <string name="diagnostics_hint_usb_default">Android switches USB each time the screen locks, and that can stop Tsuyu. \"No data transfer\" prevents it.</string>
     <string name="usb_default_change_message">Set it to \"No data transfer\"? This can stop Tsuyu. If it does not come back by itself, start it again.\n\nTo copy files over USB later, choose file transfer in the USB notification.</string>
@@ -283,6 +285,7 @@
     <string name="update_download_failed">Can\'t download the update. Check the internet connection and the free storage.</string>
     <string name="update_success">Update installed</string>
     <string name="update_failed">Update failed</string>
+    <string name="update_failed_start">Update failed. Start Tsuyu, then try again.</string>
 
     <!-- Toast -->
     <string name="toast_shizuku_already_starting">Tsuyu is already starting in the background</string>
@@ -427,7 +430,7 @@
     <string name="home_check_death_usb_changed">Stopped after the USB connection changed</string>
     <string name="home_check_death_screen_off">Stopped after the screen turned off</string>
     <string name="home_check_death_fix_usb_config">In Developer options, set Default USB configuration to No data transfer.</string>
-    <string name="home_check_death_fix_samsung">In Settings, under Security and privacy, turn off Auto Blocker.</string>
+    <string name="home_check_death_fix_samsung">In Settings, under Security and privacy, turn off Auto Blocker. It can turn itself back on after 30 minutes.</string>
     <string name="home_check_death_fix_xiaomi">In Developer options, turn on USB debugging (Security settings).</string>
     <string name="home_check_death_fix_screen_off">In Tsuyu settings, turn on \"%1$s\" and turn off battery optimization for Tsuyu.</string>
     <string name="button_pair">Pair</string>
