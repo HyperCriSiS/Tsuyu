@@ -9,4 +9,4 @@
     android:clickable="true"
     android:focusable="true"
     android:descendantFocusability="afterDescendants"
-    app:contentPadding="24dp" />
+    app:contentPadding="@dimen/card_padding" />

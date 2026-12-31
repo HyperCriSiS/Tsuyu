@@ -344,8 +344,6 @@
     <string name="tab_apps">ਐਪਾਂ</string>
     <string name="tab_log">ਲੌਗ</string>
     <string name="tab_tools">ਟੂਲ</string>
-    <string name="home_status_badge_on">ਸਰਗਰਮ</string>
-    <string name="home_status_badge_off">ਬੰਦ</string>
     <string name="home_status_stopped_summary">Tsuyu ਵਰਤਣ ਵਾਲੀਆਂ ਐਪਾਂ ਸਿਰਫ਼ ਉਦੋਂ ਹੀ ਕੰਮ ਕਰਦੀਆਂ ਹਨ ਜਦੋਂ ਇਹ ਚੱਲ ਰਿਹਾ ਹੋਵੇ।</string>
     <string name="home_status_waiting_wifi">Wi-Fi ਦੀ ਉਡੀਕ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ। Wi-Fi ਕਨੈਕਟ ਹੁੰਦੇ ਹੀ Tsuyu ਆਪਣੇ ਆਪ ਸ਼ੁਰੂ ਹੋ ਜਾਵੇਗਾ।</string>
     <string name="home_status_boot_started">ਬੂਟ ਹੋਣ ਉੱਤੇ ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਹੋਇਆ, %1$s</string>

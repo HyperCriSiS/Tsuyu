@@ -344,8 +344,6 @@
     <string name="tab_apps">Tətbiqlər</string>
     <string name="tab_log">Jurnal</string>
     <string name="tab_tools">Alətlər</string>
-    <string name="home_status_badge_on">Aktiv</string>
-    <string name="home_status_badge_off">Deaktiv</string>
     <string name="home_status_stopped_summary">Tsuyu istifadə edən tətbiqlər yalnız o işləyərkən işləyir.</string>
     <string name="home_status_waiting_wifi">Wi-Fi gözlənilir. Wi-Fi qoşulan kimi Tsuyu avtomatik başlayır.</string>
     <string name="home_status_boot_started">Yükləmə zamanı avtomatik başladı, %1$s</string>

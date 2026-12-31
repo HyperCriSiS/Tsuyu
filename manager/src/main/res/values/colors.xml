@@ -10,4 +10,5 @@
     <color name="gold_rich_track_end">#C4AA72</color>
     <color name="gold_rich_thumb">#45392A</color>
     <color name="gold_quiet_ink">#5E4A2A</color>
+    <color name="wants_access">#1D2026</color>
 </resources>

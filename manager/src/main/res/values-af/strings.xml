@@ -344,8 +344,6 @@
     <string name="tab_apps">Programme</string>
     <string name="tab_log">Log</string>
     <string name="tab_tools">Gereedskap</string>
-    <string name="home_status_badge_on">Aktief</string>
-    <string name="home_status_badge_off">Af</string>
     <string name="home_status_stopped_summary">Programme wat Tsuyu gebruik, werk net terwyl dit loop.</string>
     <string name="home_status_waiting_wifi">Wag vir Wi-Fi. Tsuyu begin outomaties sodra Wi-Fi gekoppel is.</string>
     <string name="home_status_boot_started">Outomaties by selflaai begin, %1$s</string>

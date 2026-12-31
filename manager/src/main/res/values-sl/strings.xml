@@ -344,8 +344,6 @@
     <string name="tab_apps">Aplikacije</string>
     <string name="tab_log">Dnevnik</string>
     <string name="tab_tools">Orodja</string>
-    <string name="home_status_badge_on">Aktivna</string>
-    <string name="home_status_badge_off">Izklopljena</string>
     <string name="home_status_stopped_summary">Aplikacije, ki uporabljajo Tsuyu, delujejo samo, dokler ta deluje.</string>
     <string name="home_status_waiting_wifi">Čakanje na Wi-Fi. Tsuyu se samodejno zažene, ko bo Wi-Fi povezan.</string>
     <string name="home_status_boot_started">Samodejno zagnana ob zagonu naprave, %1$s</string>

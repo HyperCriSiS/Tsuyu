@@ -34,8 +34,16 @@ Tsuyu lets other apps use system functions with ADB or root privileges, without 
 </p>
 <p align="center">
   <img src="docs/screens/log.png" alt="Log" width="240">
-  <img src="docs/screens/settings-1.png" alt="Settings, start and reliability" width="240">
-  <img src="docs/screens/settings-2.png" alt="Settings, access and privacy" width="240">
+  <img src="docs/screens/tools.png" alt="Tools" width="240">
+  <img src="docs/screens/settings.png" alt="Settings" width="240">
+</p>
+
+With the colors of the system:
+
+<p align="center">
+  <img src="docs/screens/system-blue.png" alt="Home screen in dark mode with blue system colors" width="240">
+  <img src="docs/screens/system-green.png" alt="Home screen in light mode with green system colors" width="240">
+  <img src="docs/screens/system-purple.png" alt="Home screen in dark mode with purple system colors" width="240">
 </p>
 
 </details>

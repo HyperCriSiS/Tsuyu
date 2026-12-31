@@ -167,6 +167,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         preferenceManager.sharedPreferencesName = ShizukuSettings.NAME
         preferenceManager.sharedPreferencesMode = Context.MODE_PRIVATE
         setPreferencesFromResource(R.xml.settings, null)
+        // Rows without a switch open something, except the note and the backup, which is made right away.
+        for (category in preferenceScreen.children.filterIsInstance<PreferenceCategory>()) {
+            category.children.filter { it !is TwoStatePreference && it.isSelectable && it.key != "backup_now" }
+                .forEach { it.widgetLayoutResource = R.layout.preference_chevron }
+        }
 
         startOnBootPreference = findPreference(KEY_START_ON_BOOT)!!
         watchdogPreference = findPreference(KEY_WATCHDOG)!!
@@ -881,10 +886,17 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             .show()
     }
 
+    /** The icon of the setting, or the one for a restart while the setting waits for that. */
     private fun maybeGetRestartIcon(setting: String): Drawable? {
         val context = requireContext()
-        if (!needsRestart(setting)) return null
-        
+        if (!needsRestart(setting)) return context.getDrawable(
+            when (setting) {
+                KEY_TCP_MODE -> R.drawable.ic_symbol_lan
+                KEY_TCP_PORT -> R.drawable.ic_symbol_tag
+                else -> R.drawable.ic_symbol_key
+            }
+        )
+
         val icon = context.getDrawable(R.drawable.ic_server_restart)
         return tint(icon)
     }
@@ -1046,8 +1058,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 // Languages without a name in Android's locale data.
 private val MISSING_LANGUAGE_NAMES = mapOf("cak" to "Kaqchikel")
 
-/** Insets and edge effect shared by the settings screens. */
+/** Cards, insets and edge effect shared by the settings screens. */
 internal fun RecyclerView.applySettingsInsets() {
+    addItemDecoration(SettingsCards(context))
     ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
         val systemBarsInsets = insets.getInsets(Type.systemBars() or Type.displayCutout())
         addItemSpacing(

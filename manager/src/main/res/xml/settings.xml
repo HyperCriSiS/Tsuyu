@@ -13,6 +13,7 @@
         android:title="@string/settings_category_start">
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_power_settings_new"
             android:key="start_on_boot"
             android:title="@string/settings_start_on_boot" />
 
@@ -20,16 +21,19 @@
             android:defaultValue="0"
             android:entries="@array/boot_mode"
             android:entryValues="@array/boot_mode_value"
+            android:icon="@drawable/ic_symbol_tune"
             android:key="boot_mode"
             android:summary="@string/settings_boot_mode_summary"
             android:title="@string/settings_boot_mode" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_notifications"
             android:key="remind_after_boot"
             android:title="@string/settings_remind_after_boot" />
 
         <SwitchPreferenceCompat
             android:defaultValue="true"
+            android:icon="@drawable/ic_symbol_update"
             android:key="restart_after_update"
             android:summary="@string/settings_restart_after_update_summary"
             android:title="@string/settings_restart_after_update" />
@@ -41,16 +45,19 @@
         android:title="@string/settings_category_reliability">
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_monitor_heart"
             android:key="watchdog"
             android:summary="@string/settings_watchdog_summary"
             android:title="@string/settings_watchdog" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_network_check"
             android:key="liveness_probe"
             android:summary="@string/settings_liveness_probe_summary"
             android:title="@string/settings_liveness_probe" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_mobile_off"
             android:key="liveness_screen_off"
             android:summary="@string/settings_liveness_screen_off_summary"
             android:title="@string/settings_liveness_screen_off" />
@@ -58,6 +65,7 @@
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="30"
             android:entryValues="@array/liveness_interval_value"
+            android:icon="@drawable/ic_symbol_timer"
             android:key="liveness_interval"
             android:title="@string/settings_liveness_interval" />
 
@@ -71,21 +79,25 @@
             android:defaultValue="0"
             android:entries="@array/idle_stop"
             android:entryValues="@array/idle_stop_value"
+            android:icon="@drawable/ic_symbol_timer_off"
             android:key="idle_stop"
             android:summary="%s"
             android:title="@string/settings_idle_stop" />
 
         <SwitchPreferenceCompat
             android:dependency="watchdog"
+            android:icon="@drawable/ic_symbol_rocket_launch"
             android:key="start_on_app"
             android:summary="@string/settings_start_on_app_summary"
             android:title="@string/settings_start_on_app" />
 
         <Preference
+            android:icon="@drawable/ic_symbol_apps"
             android:key="start_on_app_packages"
             android:title="@string/settings_start_on_app_apps" />
 
         <Preference
+            android:icon="@drawable/ic_symbol_info"
             android:selectable="false"
             android:summary="@string/settings_category_on_demand_summary" />
 
@@ -96,16 +108,19 @@
         android:title="@string/settings_category_connection">
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_lan"
             android:key="tcp_mode"
             android:title="@string/settings_tcp_mode" 
             android:defaultValue="true" />
 
         <EditTextPreference
+            android:icon="@drawable/ic_symbol_tag"
             android:key="tcp_port"
             android:title="@string/settings_tcp_port"
             android:inputType="number" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_key"
             android:key="adb_root"
             android:summary="@string/settings_adb_root_summary"
             android:title="@string/settings_adb_root" />
@@ -113,20 +128,24 @@
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:entries="@array/wireless_mode"
             android:entryValues="@array/wireless_mode_value"
+            android:icon="@drawable/ic_symbol_wifi_tethering"
             android:key="wireless_mode"
             android:persistent="false"
             android:title="@string/settings_keep_wireless_debugging" />
 
         <Preference
+            android:icon="@drawable/ic_symbol_wifi_lock"
             android:key="trusted_networks"
             android:title="@string/settings_trusted_networks" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_usb_off"
             android:key="auto_disable_usb_debugging"
             android:title="@string/settings_auto_disable_usb_debugging"
             android:summary="@string/settings_auto_disable_usb_debugging_summary" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_verified_user"
             android:key="keep_adb_authorization"
             android:persistent="false"
             android:title="@string/settings_keep_adb_authorization"
@@ -139,16 +158,19 @@
         android:title="@string/settings_category_access">
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_fingerprint"
             android:key="confirm_grants"
             android:title="@string/settings_confirm_grants"
             android:summary="@string/settings_confirm_grants_summary" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_lock"
             android:key="app_lock"
             android:title="@string/settings_app_lock"
             android:summary="@string/settings_app_lock_summary" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_block"
             android:key="block_requests"
             android:title="@string/settings_block_requests"
             android:summary="@string/settings_block_requests_summary" />
@@ -156,11 +178,13 @@
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="0"
             android:entryValues="@array/revoke_unused_value"
+            android:icon="@drawable/ic_symbol_auto_delete"
             android:key="revoke_unused"
             android:summary="%s"
             android:title="@string/settings_revoke_unused" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_visibility"
             android:key="usage_indicator"
             android:summary="@string/settings_usage_indicator_summary"
             android:title="@string/settings_usage_indicator" />
@@ -173,12 +197,14 @@
 
         <rikka.preference.SimpleMenuPreference
             android:defaultValue="SYSTEM"
+            android:icon="@drawable/ic_symbol_translate"
             android:key="language"
             android:summary="%s"
             android:title="@string/settings_language" />
 
         <Preference
             style="?preferenceInformationStyle"
+            android:icon="@drawable/ic_symbol_groups"
             android:key="translation_contributors"
             android:title="@string/settings_translation_contributors" />
 
@@ -191,16 +217,19 @@
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:entries="@array/night_mode"
             android:entryValues="@array/night_mode_value"
+            android:icon="@drawable/ic_symbol_dark_mode"
             android:key="night_mode"
             android:summary="%s"
             android:title="@string/dark_theme" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_contrast"
             android:key="black_night_theme"
             android:summary="@string/settings_black_night_theme_summary"
             android:title="@string/settings_black_night_theme" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_palette"
             android:key="use_system_color"
             android:title="@string/settings_use_system_color" />
 
@@ -208,17 +237,20 @@
             android:defaultValue="balanced"
             android:entries="@array/gold_style"
             android:entryValues="@array/gold_style_value"
+            android:icon="@drawable/ic_gold_bars_24dp"
             android:key="gold_style"
             android:summary="%s"
             android:title="@string/settings_gold_style" />
 
         <SwitchPreferenceCompat
             android:defaultValue="true"
+            android:icon="@drawable/ic_symbol_view_list"
             android:key="apps_while_stopped"
             android:title="@string/settings_apps_while_stopped" />
 
         <SwitchPreferenceCompat
             android:defaultValue="false"
+            android:icon="@drawable/ic_symbol_search"
             android:key="apps_search"
             android:summary="@string/settings_apps_search_summary"
             android:title="@string/settings_apps_search" />
@@ -232,12 +264,14 @@
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:entries="@array/update_mode"
             android:entryValues="@array/update_mode_value"
+            android:icon="@drawable/ic_symbol_system_update"
             android:key="update_mode"
             android:summary="%s"
             android:title="@string/check_for_updates" />
 
         <SwitchPreferenceCompat
             android:defaultValue="false"
+            android:icon="@drawable/ic_symbol_cloud_download"
             android:key="update_background"
             android:summary="@string/settings_update_background_summary"
             android:title="@string/settings_update_background" />
@@ -246,30 +280,36 @@
             android:defaultValue="24"
             android:entries="@array/update_interval"
             android:entryValues="@array/update_interval_value"
+            android:icon="@drawable/ic_symbol_schedule"
             android:key="update_interval"
             android:title="@string/settings_update_interval" />
 
         <SwitchPreferenceCompat
             android:defaultValue="false"
+            android:icon="@drawable/ic_symbol_install_mobile"
             android:key="update_auto_install"
             android:summary="@string/settings_update_auto_install_summary"
             android:title="@string/settings_update_auto_install" />
 
         <SwitchPreferenceCompat
             android:defaultValue="true"
+            android:icon="@drawable/ic_symbol_new_releases"
             android:key="whats_new"
             android:title="@string/settings_whats_new" />
 
         <Preference
+            android:icon="@drawable/ic_symbol_help"
             android:key="help"
             android:title="@string/settings_help" />
 
         <Preference
+            android:icon="@drawable/ic_symbol_troubleshoot"
             android:key="diagnostics"
             android:summary="@string/diagnostics_summary"
             android:title="@string/diagnostics_title" />
 
         <Preference
+            android:icon="@drawable/ic_symbol_bug_report"
             android:key="report_bug"
             android:title="@string/settings_report_bug" />
 
@@ -280,10 +320,12 @@
         android:title="@string/settings_category_backup">
 
         <Preference
+            android:icon="@drawable/ic_symbol_folder"
             android:key="backup_folder"
             android:title="@string/settings_backup_folder" />
 
         <Preference
+            android:icon="@drawable/ic_symbol_save"
             android:key="backup_now"
             android:title="@string/settings_backup_now" />
 
@@ -291,6 +333,7 @@
             android:defaultValue="0"
             android:entries="@array/backup_interval"
             android:entryValues="@array/backup_interval_value"
+            android:icon="@drawable/ic_symbol_event_repeat"
             android:key="backup_interval"
             android:summary="%s"
             android:title="@string/settings_backup_auto" />
@@ -298,11 +341,13 @@
         <moe.shizuku.manager.settings.IntegerSimpleMenuPreference
             android:defaultValue="5"
             android:entryValues="@array/backup_keep_value"
+            android:icon="@drawable/ic_symbol_inventory_2"
             android:key="backup_keep"
             android:summary="%s"
             android:title="@string/settings_backup_keep" />
 
         <Preference
+            android:icon="@drawable/ic_symbol_settings_backup_restore"
             android:key="backup_restore"
             android:title="@string/settings_backup_restore" />
 
@@ -314,11 +359,13 @@
 
         <SwitchPreferenceCompat
             android:defaultValue="true"
+            android:icon="@drawable/ic_symbol_history"
             android:key="activity_log"
             android:summary="@string/settings_activity_log_summary"
             android:title="@string/settings_activity_log" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_receipt_long"
             android:key="access_log"
             android:summary="@string/settings_access_log_summary"
             android:title="@string/settings_access_log" />
@@ -330,10 +377,12 @@
         android:title="@string/settings_advanced">
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_campaign"
             android:key="announce_state"
             android:title="@string/settings_announce_state" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_symbol_link"
             android:key="legacy_pairing"
             android:summary="@string/settings_legacy_pairing_summary"
             android:title="@string/settings_legacy_pairing" />

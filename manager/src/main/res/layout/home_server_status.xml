@@ -13,55 +13,61 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
-            android:textAlignment="viewStart"
-            android:textDirection="locale"
-            android:id="@android:id/title"
+        <ImageView
+            android:id="@android:id/icon"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/status_glow"
+            android:contentDescription="@null"
+            android:scaleType="center"
+            tools:src="@drawable/ic_logo_running" />
+
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textAppearance="?textAppearanceHeadlineSmall"
-            android:textColor="?colorOnSurface"
-            tools:text="Running" />
+            android:orientation="vertical">
 
-        <TextView
-            android:textAlignment="viewStart"
-            android:textDirection="locale"
-            android:id="@+id/badge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/shape_badge"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="4dp"
-            android:textAppearance="?textAppearanceLabelMedium"
-            android:textColor="@color/badge_text_color"
-            tools:text="Active" />
+            <TextView
+                android:id="@android:id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:textAppearance="?textAppearanceTitleLarge"
+                android:textColor="?colorOnSurface"
+                android:textDirection="locale"
+                tools:text="Running" />
+
+            <TextView
+                android:id="@android:id/text1"
+                style="@style/CardSummary.Brief"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:textDirection="locale"
+                tools:text="Via adb, version 13.6" />
+
+            <TextView
+                android:id="@android:id/text2"
+                style="@style/CardSummary.Brief"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:textDirection="locale"
+                tools:text="Started automatically at boot, 21:54" />
+
+        </LinearLayout>
 
     </LinearLayout>
-
-    <TextView
-            android:textAlignment="viewStart"
-            android:textDirection="locale"
-        android:id="@android:id/text1"
-        style="@style/CardSummary.Brief"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        tools:text="Via adb, version 13.6" />
-
-    <TextView
-            android:textAlignment="viewStart"
-            android:textDirection="locale"
-        android:id="@android:id/text2"
-        style="@style/CardSummary.Brief"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        tools:text="Started automatically at boot, 21:54" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:orientation="horizontal">
+        android:layout_marginTop="12dp"
+        android:divider="@drawable/space_8"
+        android:orientation="horizontal"
+        android:showDividers="middle">
 
         <com.google.android.material.button.MaterialButton
             android:id="@android:id/button1"
@@ -71,24 +77,26 @@
             android:minHeight="56dp"
             android:text="@string/home_button_start"
             android:textSize="16sp"
-            app:icon="@drawable/ic_server_start_24dp" />
+            app:icon="@drawable/ic_server_start_24dp"
+            app:iconGravity="textStart" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@android:id/button2"
-            style="?materialButtonOutlinedStyle"
+            style="@style/StatusButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="@string/home_button_restart" />
+            android:text="@string/home_button_restart"
+            app:icon="@drawable/ic_symbol_restart_alt" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@android:id/button3"
-            style="?materialButtonOutlinedStyle"
+            style="@style/StatusButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="@string/action_stop_short" />
+            android:text="@string/action_stop_short"
+            app:icon="@drawable/ic_symbol_stop" />
 
     </LinearLayout>
 

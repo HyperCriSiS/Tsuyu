@@ -1,5 +1,6 @@
 package moe.shizuku.manager.management
 
+import android.graphics.drawable.InsetDrawable
 import android.content.Context
 import android.icu.text.DisplayContext
 import android.icu.text.RelativeDateTimeFormatter
@@ -8,9 +9,13 @@ import android.icu.text.RelativeDateTimeFormatter.Direction
 import android.icu.text.RelativeDateTimeFormatter.RelativeUnit
 import android.icu.util.ULocale
 import android.text.format.DateUtils
+import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.View
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -108,7 +113,15 @@ class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
         /** Puts a bar above the rows of a home card. */
         fun attach(section: HomeSectionBinding, onChange: () -> Unit): AppsFilterBar {
             val bar = AppsFilterBarBinding.inflate(LayoutInflater.from(section.root.context), section.root, false)
-            section.root.addView(bar.root, section.root.indexOfChild(section.rows))
+            // The bar brings a header of its own, with the buttons next to the title.
+            section.root.addView(bar.root, 0)
+            (section.title.parent as View).isVisible = false
+            // From the text on, as in the settings.
+            val inset = section.root.resources.getDimensionPixelSize(R.dimen.divider_inset)
+            val rtl = section.root.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+            section.rows.dividerDrawable = InsetDrawable(AppCompatResources.getDrawable(section.root.context, R.drawable.divider),
+                if (rtl) 0 else inset, 0, if (rtl) inset else 0, 0)
+            section.rows.showDividers = LinearLayout.SHOW_DIVIDER_MIDDLE
             return AppsFilterBar(bar, onChange)
         }
     }
@@ -128,7 +141,7 @@ class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
         })
         showSort()
         val open = { _: Any ->
-            PopupMenu(binding.sort.context, binding.sort).apply {
+            PopupMenu(binding.sort.context, binding.sort, Gravity.END).apply {
                 AppsSort.values().forEach { menu.add(0, it.ordinal, it.ordinal, it.title).isChecked = it == sort }
                 menu.setGroupCheckable(0, true, true)
                 setOnMenuItemClickListener { item ->
@@ -146,9 +159,25 @@ class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
 
     private fun showSort() {
         val context = binding.sort.context
-        binding.sort.setText(sort.title)
+        // Next to a title there is no room for the order. The summary names it there, unless it is the usual one.
+        if (binding.header.isVisible) {
+            binding.sort.iconPadding = 0
+            showSummary()
+        } else binding.sort.setText(sort.title)
         // A screen reader says what the button is for, not only the order.
         binding.sort.contentDescription = context.getString(R.string.apps_sort) + ": " + context.getString(sort.title)
+    }
+
+    /** What the summary under the title says about the apps. */
+    var summary = ""
+        set(value) {
+            field = value
+            showSummary()
+        }
+
+    private fun showSummary() {
+        binding.summary.text = if (sort == AppsSort.NAME || !binding.sort.isVisible) summary
+            else summary + "\n" + binding.root.context.getString(sort.title)
     }
 
     /** Shows what a list of [count] apps needs. The search field follows its setting; hiding it clears the filter. */
@@ -156,6 +185,7 @@ class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
         binding.search.isVisible = ShizukuSettings.getAppsSearch()
         if (!binding.search.isVisible && binding.search.length() > 0) binding.search.text?.clear()
         binding.sort.isVisible = count > 1
+        showSummary()
     }
 
     /**

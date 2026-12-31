@@ -21,7 +21,7 @@
         <TextView
             android:textAlignment="viewStart"
             android:textDirection="locale"
-            style="@style/CardTitle"
+            style="@style/ToolTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/home_icon_padding"

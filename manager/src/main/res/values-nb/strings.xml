@@ -344,8 +344,6 @@
     <string name="tab_apps">Apper</string>
     <string name="tab_log">Logg</string>
     <string name="tab_tools">Verktøy</string>
-    <string name="home_status_badge_on">Aktiv</string>
-    <string name="home_status_badge_off">Av</string>
     <string name="home_status_stopped_summary">Apper som bruker Tsuyu fungerer bare mens den kjører.</string>
     <string name="home_status_waiting_wifi">Venter på Wi-Fi. Tsuyu starter automatisk så snart Wi-Fi er tilkoblet.</string>
     <string name="home_status_boot_started">Startet automatisk ved oppstart, %1$s</string>

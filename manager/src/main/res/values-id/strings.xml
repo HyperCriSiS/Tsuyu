@@ -344,8 +344,6 @@
     <string name="tab_apps">Aplikasi</string>
     <string name="tab_log">Log</string>
     <string name="tab_tools">Alat</string>
-    <string name="home_status_badge_on">Aktif</string>
-    <string name="home_status_badge_off">Nonaktif</string>
     <string name="home_status_stopped_summary">Aplikasi yang memakai Tsuyu hanya berfungsi saat Tsuyu berjalan.</string>
     <string name="home_status_waiting_wifi">Menunggu Wi-Fi. Tsuyu otomatis dimulai setelah Wi-Fi terhubung.</string>
     <string name="home_status_boot_started">Dimulai otomatis saat perangkat dihidupkan, %1$s</string>

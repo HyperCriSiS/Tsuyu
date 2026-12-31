@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Behind the drop of the status card. While Tsuyu runs (activated), the drop glows and the light fades into the card. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape>
+            <gradient
+                android:centerColor="#2EF2C45A"
+                android:endColor="#00F2C45A"
+                android:gradientRadius="48%p"
+                android:startColor="#80F2C45A"
+                android:type="radial" />
+        </shape>
+    </item>
+</selector>

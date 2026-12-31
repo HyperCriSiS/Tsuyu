@@ -2,9 +2,77 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/space_8"
+        android:gravity="center_vertical|end"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:showDividers="middle">
+
+        <LinearLayout
+            android:id="@+id/header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@android:id/title"
+                style="@style/CardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_apps"
+                android:textAlignment="viewStart"
+                android:textDirection="locale" />
+
+            <TextView
+                android:id="@android:id/summary"
+                style="@style/CardSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="viewStart"
+                android:textDirection="locale" />
+
+        </LinearLayout>
+
+        <!-- Opens the menu with the sort orders. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sort"
+            style="@style/ChipButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:icon="@drawable/ic_symbol_sort" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/templates"
+            style="@style/ChipButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/apps_templates"
+            android:visibility="gone"
+            app:icon="@drawable/ic_symbol_tune" />
+
+        <!-- What the list does with all apps. -->
+        <ImageButton
+            android:id="@+id/more"
+            android:layout_width="32dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="-8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/abc_action_menu_overflow_description"
+            android:src="@drawable/ic_symbol_more_vert"
+            android:visibility="gone"
+            tools:ignore="PrivateResource" />
+
+    </LinearLayout>
 
     <EditText
         android:id="@+id/search"
@@ -18,38 +86,7 @@
         android:textAlignment="viewStart"
         android:visibility="gone" />
 
-    <!-- Two buttons of the same size in a line. One without a neighbor takes the whole line. -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:divider="@drawable/space_8"
-        android:orientation="horizontal"
-        android:showDividers="middle">
-
-        <!-- Shows the sort order and opens the menu to change it. -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/sort"
-            style="@style/AppsButton"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:visibility="gone"
-            app:icon="@drawable/ic_arrow_drop_down_24"
-            app:iconGravity="textEnd" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/templates"
-            style="@style/AppsButton"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:text="@string/apps_templates"
-            android:visibility="gone" />
-
-    </LinearLayout>
-
-    <!-- What the list does with all apps, or with the picked ones. -->
+    <!-- What the list does with the picked apps. While they are paused, action2 resumes them. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

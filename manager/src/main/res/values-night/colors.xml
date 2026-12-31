@@ -5,4 +5,5 @@
     <color name="gold_rich_track_end">#8F7646</color>
     <color name="gold_rich_thumb">#17130B</color>
     <color name="gold_quiet_ink">#DFD0A3</color>
+    <color name="wants_access">#F2C45A</color>
 </resources>

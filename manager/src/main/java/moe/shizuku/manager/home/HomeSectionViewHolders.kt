@@ -1,5 +1,6 @@
 package moe.shizuku.manager.home
 
+import android.view.Gravity
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -39,11 +40,12 @@ import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 
-/** A card with a title, an optional summary and a list of rows, rebuilt on every bind. */
 /** The title of a section stands in the middle of a line as high as its actions, so it needs less room above. */
 internal fun HomeItemContainerBinding.fitSection() =
-    root.setContentPadding(root.contentPaddingLeft, root.contentPaddingTop / 2, root.contentPaddingRight, root.contentPaddingBottom)
+    root.setContentPadding(root.contentPaddingLeft, root.resources.getDimensionPixelSize(R.dimen.card_padding_top_centered),
+        root.contentPaddingRight, root.contentPaddingBottom)
 
+/** A card with a title, an optional summary and a list of rows, rebuilt on every bind. */
 abstract class HomeSectionViewHolder(protected val binding: HomeSectionBinding, root: View) : BaseViewHolder<Any?>(root) {
 
     companion object {
@@ -258,7 +260,9 @@ class ActivityLogViewHolder(binding: HomeSectionBinding, root: View) : HomeSecti
             group.addView(chip)
             if (focus && category == filter) chip.post { chip.requestFocus() }
         }
-        binding.rows.addView(group, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        // A chip group has no gravity of its own, so it is as wide as its chips.
+        binding.rows.addView(group, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            .apply { gravity = Gravity.CENTER_HORIZONTAL })
     }
 
     override fun onBind() {

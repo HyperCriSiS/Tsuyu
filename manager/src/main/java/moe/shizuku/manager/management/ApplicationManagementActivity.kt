@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.TypedValue
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
@@ -62,6 +63,8 @@ class ApplicationManagementActivity : AppBarActivity() {
             filterBar.show(entries.size)
             adapter.updateData(filterBar.apply(entries) { it.second }.map { it.first })
         }
+        // The app bar has the title.
+        binding.filterBar.header.isVisible = false
         filterBar = AppsFilterBar(binding.filterBar, ::showApps)
 
         viewModel.packages.observe(this) {

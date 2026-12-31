@@ -2,6 +2,7 @@ package moe.shizuku.manager.home
 
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,7 +10,9 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.isVisible
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -91,8 +94,9 @@ class HomeAppsViewHolder(
     }
 
     init {
-        binding.title.setText(R.string.tab_apps)
         chips.templates.setOnClickListener { showTemplates(itemView.context) }
+        // The toolbar has such a button as well.
+        chips.more.contentDescription = itemView.context.getString(R.string.tab_apps) + ": " + chips.more.contentDescription
         // Scrolled off screen, the back key must not be taken for a selection nobody sees.
         itemView.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(v: View) {}
@@ -119,9 +123,6 @@ class HomeAppsViewHolder(
     /** The scopes of the apps with access, by UID, read off the main thread after each bind. */
     private val scopes = HashMap<Int, Pair<Int, List<String>>>()
     private var scopesRead = 0
-
-    private var actionLabel = R.string.home_apps_allow_all
-    private var action2Label = R.string.home_apps_pause_all
 
     private fun entry(pi: PackageInfo) = pausedEntry(pi.packageName, pi.applicationInfo!!.uid)
 
@@ -191,19 +192,17 @@ class HomeAppsViewHolder(
                 // With the access log on, the tap opens the log, which leads to the scopes.
                 SnackbarHelper.show(context, itemView, context.getString(R.string.home_apps_scopes_hint), Snackbar.LENGTH_LONG)
         }
-        binding.summary.isVisible = true
         val pausedApps = paused
-        binding.summary.text = when {
+        filterBar.show(apps.size)
+        filterBar.summary = when {
             apps.isEmpty() -> context.getString(R.string.home_apps_empty)
             pausedApps.isEmpty() -> context.getString(R.string.home_apps_summary, count, apps.size)
             else -> context.getString(R.string.home_apps_paused) + "\n" + context.getString(R.string.home_apps_summary, count, apps.size)
         }
-        filterBar.show(apps.size)
 
         val allGranted = count == apps.size
-        actionLabel = if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all
-        chips.action.isVisible = apps.size > 1
-        chips.action.setOnClickListener {
+        val actionLabel = if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all
+        val switchAll = {
             val change = {
                 // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
                 val others = apps.filter { isOn(it) == allGranted }
@@ -212,27 +211,42 @@ class HomeAppsViewHolder(
             if (allGranted) change() else context.confirmGrant(context.getString(actionLabel), change)
         }
 
-        chips.action2.isVisible = pausedApps.isNotEmpty() || count > 0
-        action2Label = if (pausedApps.isEmpty()) R.string.home_apps_pause_all else R.string.home_apps_resume
-        chips.action2.setOnClickListener {
-            if (pausedApps.isEmpty()) {
-                // A failed read is not "off": such an app is turned off as well.
-                val on = entries.filter { states[entry(it.first)]?.on != false }
-                // A timed grant just ends: "Resume" would turn it into a permanent one.
-                val lasting = on.map { it.first }.filter { states[entry(it)]?.granted == true }
-                changeAll {
-                    val after = on.associate { it.first to setGranted(it.first, false, log = false) }
-                    // Keep only what was really turned off, for adb without the needed permission.
-                    paused = lasting.filter { after[it]?.granted == false }.map { entry(it) }.toSet()
-                    val left = on.filter { after[it.first]?.on != false }
-                    if (left.isEmpty()) ActivityLog.add(ActivityLog.Event.APPS_PAUSED)
-                    else {
-                        // Not "all apps paused": the log names what was turned off, the user sees what was not.
-                        (on - left).forEach { ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, it.second.label) }
-                        showToast(context.getString(R.string.home_apps_still_allowed, left.joinToString { it.second.label }))
-                    }
+        val pause = {
+            // A failed read is not "off": such an app is turned off as well.
+            val on = entries.filter { states[entry(it.first)]?.on != false }
+            // A timed grant just ends: "Resume" would turn it into a permanent one.
+            val lasting = on.map { it.first }.filter { states[entry(it)]?.granted == true }
+            changeAll {
+                val after = on.associate { it.first to setGranted(it.first, false, log = false) }
+                // Keep only what was really turned off, for adb without the needed permission.
+                paused = lasting.filter { after[it]?.granted == false }.map { entry(it) }.toSet()
+                val left = on.filter { after[it.first]?.on != false }
+                if (left.isEmpty()) ActivityLog.add(ActivityLog.Event.APPS_PAUSED)
+                else {
+                    // Not "all apps paused": the log names what was turned off, the user sees what was not.
+                    (on - left).forEach { ActivityLog.add(ActivityLog.Event.ACCESS_REVOKED, it.second.label) }
+                    showToast(context.getString(R.string.home_apps_still_allowed, left.joinToString { it.second.label }))
                 }
-            } else context.confirmGrant(context.getString(R.string.home_apps_resume)) {
+            }
+        }
+
+        chips.more.setOnClickListener {
+            val shown = filterBar.apply(entries) { it.second }.size
+            val locale = context.resources.configuration.locales[0]
+            PopupMenu(context, it, Gravity.END).apply {
+                fun add(label: Int, action: () -> Unit) =
+                    menu.add(bulkLabel(context.getString(label), apps.size, shown, locale)).setOnMenuItemClickListener { action(); true }
+                if (pausedApps.isEmpty() && count > 0) add(R.string.home_apps_pause_all, pause)
+                if (apps.size > 1) add(actionLabel, switchAll)
+            }.show()
+        }
+
+        // While apps are paused, the way back is in plain sight.
+        chips.action.isVisible = false
+        chips.action2.isVisible = pausedApps.isNotEmpty()
+        chips.action2.setText(R.string.home_apps_resume)
+        chips.action2.setOnClickListener {
+            context.confirmGrant(context.getString(R.string.home_apps_resume)) {
                 // Apps that were uninstalled since are not in the list anymore.
                 val installed = apps.filter { entry(it) in pausedApps }
                 changeAll {
@@ -253,6 +267,7 @@ class HomeAppsViewHolder(
         }
         chips.action3.isVisible = selecting
         chips.templates.isVisible = !selecting
+        chips.more.isVisible = !selecting && apps.isNotEmpty() && (apps.size > 1 || pausedApps.isEmpty() && count > 0)
         if (selecting) chips.sort.isVisible = false
         if (selecting) {
             // Only what the search shows: the user does not see the other picked apps.
@@ -313,13 +328,7 @@ class HomeAppsViewHolder(
             // A search may hide every picked app.
             enableActions(picked > 0)
         }
-        if (selecting) showPicked() else {
-            enableActions(true)
-            chips.action.text = bulkLabel(context.getString(actionLabel), entries.size, shown.size, locale)
-            chips.action2.text = context.getString(action2Label).let {
-                if (action2Label == R.string.home_apps_resume) it else bulkLabel(it, entries.size, shown.size, locale)
-            }
-        }
+        if (selecting) showPicked() else enableActions(true)
         for ((pi, app) in shown) {
             val row = HomeAppRowBinding.inflate(LayoutInflater.from(context), binding.rows, false)
             val ai = pi.applicationInfo!!
@@ -342,6 +351,9 @@ class HomeAppsViewHolder(
                 else if (on) scopes[ai.uid]?.let { scopesSummary(context, it.first, it.second) }
                     ?: context.getString(R.string.home_apps_allowed)
                 else context.getString(if (state?.denied == true) R.string.home_apps_denied else R.string.home_apps_wants_access), app)
+                val wants = !on && state?.denied != true
+                row.summary.setTextColor(if (wants) context.getColor(R.color.wants_access) else
+                    MaterialColors.getColor(row.summary, com.google.android.material.R.attr.colorOnSurfaceVariant))
                 // The row must not stay on once the time is over.
                 if (until > 0) row.root.postDelayed({
                     if (row.root.isAttachedToWindow) AuthorizationManager.change({ state(pi) }) { show(lastState(pi)) }
@@ -429,8 +441,8 @@ class CachedAppsViewHolder(binding: HomeSectionBinding, root: View) : HomeSectio
     override fun onBind() {
         @Suppress("UNCHECKED_CAST")
         apps = (data as List<AppEntry>).mapNotNull { app -> info(app)?.let { app to it } }
-        setHeader(R.string.tab_apps, itemView.context.getString(R.string.home_apps_stopped))
         filterBar.show(apps.size)
+        filterBar.summary = itemView.context.getString(R.string.home_apps_stopped)
         bindRows()
     }
 

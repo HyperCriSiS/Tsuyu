@@ -344,8 +344,6 @@
     <string name="tab_apps">Aplikazioak</string>
     <string name="tab_log">Erregistroa</string>
     <string name="tab_tools">Tresnak</string>
-    <string name="home_status_badge_on">Aktibo</string>
-    <string name="home_status_badge_off">Desaktibatuta</string>
     <string name="home_status_stopped_summary">Tsuyu erabiltzen duten aplikazioek martxan dagoen bitartean soilik funtzionatzen dute.</string>
     <string name="home_status_waiting_wifi">Wi-Fiaren zain. Tsuyu automatikoki abiaraziko da Wi-Fira konektatu bezain laster.</string>
     <string name="home_status_boot_started">Abiaraztean automatikoki hasi da, %1$s</string>

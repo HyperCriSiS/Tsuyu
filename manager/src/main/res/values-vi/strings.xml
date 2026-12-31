@@ -344,8 +344,6 @@
     <string name="tab_apps">Ứng dụng</string>
     <string name="tab_log">Log</string>
     <string name="tab_tools">Công cụ</string>
-    <string name="home_status_badge_on">Đang bật</string>
-    <string name="home_status_badge_off">Tắt</string>
     <string name="home_status_stopped_summary">Các ứng dụng dùng Tsuyu chỉ hoạt động khi Tsuyu đang chạy.</string>
     <string name="home_status_waiting_wifi">Đang chờ Wi-Fi. Tsuyu sẽ tự khởi động ngay khi có kết nối Wi-Fi.</string>
     <string name="home_status_boot_started">Tự động khởi động cùng thiết bị, %1$s</string>
