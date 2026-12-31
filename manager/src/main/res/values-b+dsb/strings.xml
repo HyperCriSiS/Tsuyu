@@ -585,4 +585,5 @@
     <string name="log_user_service_failed">%1$s: jogo słužba njejo se startowała</string>
     <string name="notification_auth_signer_title">Nałoženje za awtomatizaciju jo se změniło</string>
     <string name="notification_auth_signer_message">Nałoženje, kótarež jo Intent pósłało, jo hynac signěrowane ako pjerwjej. Jolic jomu dowěriśo, napórajśo Token znowa pód „Intenty pokazaś“.</string>
+    <string name="covered_tap">Wokno drugego nałoženja zakšywa to wokno. Zacyńśo jo a pótusniśo znowego.</string>
 </resources>

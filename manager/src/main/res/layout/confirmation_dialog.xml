@@ -34,6 +34,18 @@
         android:id="@+id/details"
         layout="@layout/app_details" />
 
+    <TextView
+        android:id="@+id/covered_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="16dp"
+        android:text="@string/covered_tap"
+        android:textColor="?colorError"
+        android:visibility="gone" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@android:id/button1"
         style="@style/GrantPermissionsButtons.Primary"

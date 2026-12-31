@@ -582,4 +582,5 @@
     <string name="log_user_service_failed">%1$s: layanannya tidak dapat dimulai</string>
     <string name="notification_auth_signer_title">Aplikasi otomatisasi berubah</string>
     <string name="notification_auth_signer_message">Aplikasi yang mengirim intent ditandatangani secara berbeda dari sebelumnya. Jika Anda memercayainya, buat ulang token di “Lihat intent”.</string>
+    <string name="covered_tap">Jendela aplikasi lain menutupi jendela ini. Tutup lalu ketuk lagi.</string>
 </resources>

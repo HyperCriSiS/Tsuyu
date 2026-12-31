@@ -585,4 +585,5 @@
     <string name="log_user_service_failed">%1$s: storitev aplikacije se ni zagnala</string>
     <string name="notification_auth_signer_title">Aplikacija za avtomatizacijo se je spremenila</string>
     <string name="notification_auth_signer_message">Aplikacija, ki je poslala intent, je podpisana drugače kot prej. Če ji zaupate, znova ustvarite žeton pod »Prikaži intente«.</string>
+    <string name="covered_tap">Okno druge aplikacije prekriva to okno. Zaprite ga in se znova dotaknite.</string>
 </resources>

@@ -59,6 +59,9 @@ public class BinderSender {
         public void onProcessDied(int pid, int uid) {
             LOGGER.d("onProcessDied: pid=%d, uid=%d", pid, uid);
 
+            // Before Android 8 nothing tells of the end of the whole app. Its other processes keep what they have.
+            if (Build.VERSION.SDK_INT < 26) sShizukuService.onAppEnded(uid);
+
             synchronized (PID_LIST) {
                 int index = PID_LIST.indexOf(pid);
                 if (index != -1) {
@@ -116,6 +119,7 @@ public class BinderSender {
 
             uidGone(uid);
             sShizukuService.checkApksSoon();
+            sShizukuService.onAppEnded(uid);
         }
 
         static boolean isActive(int uid) {

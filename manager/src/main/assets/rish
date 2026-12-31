@@ -7,18 +7,13 @@ if [ ! -f "$DEX" ]; then
   exit 1
 fi
 
-if [ $(/system/bin/getprop ro.build.version.sdk) -ge 34 ]; then
-  if [ -w $DEX ]; then
-    echo "On Android 14+, app_process cannot load writable dex."
-    echo "Attempting to remove the write permission..."
-    chmod 400 $DEX
-    if [ -w $DEX ]; then
-      echo "Cannot remove the write permission of $DEX."
-      echo "You can copy to file to terminal app's private directory (/data/data/<package>, so that remove write permission is possible"
-      exit 1
-    else
-      echo "Write permission was removed successfully."
-    fi
+# Android 14 and later refuse a writable dex. On older versions other apps could replace it in a shared folder.
+if [ -w "$DEX" ]; then
+  chmod a-w "$DEX"
+  if [ -w "$DEX" ] && [ "$(/system/bin/id -u)" != 0 ]; then
+    echo "Cannot remove the write permission of $DEX, so other apps may be able to change it." >&2
+    echo "Copy both files to the private folder of the terminal app (/data/data/<package>) and run them there." >&2
+    exit 1
   fi
 fi
 

@@ -5,6 +5,9 @@ final class UnusedGrants {
 
     static final long DAY = 24 * 60 * 60 * 1000L;
 
+    /** How long the running apps have to attach to a new server before a grant can count as unused. */
+    static final long GRACE = 10 * 60 * 1000L;
+
     /** 2025-01-01 UTC. An earlier time comes from a clock that was not set and says nothing. */
     static final long MIN_TIME = 1735689600000L;
 
@@ -25,6 +28,28 @@ final class UnusedGrants {
         }
         long shifted = lastSeen < MIN_TIME || lastSeen > now ? now : Math.min(now, lastUsed + (now - lastSeen));
         return Math.max(lastUsed, shifted);
+    }
+
+    /**
+     * How far the wall clock was set forward since the last look, 0 for less than an hour. Such a time was never lived
+     * through, so no grant counts as unused for it. A clock that was not set before says nothing.
+     */
+    static long clockJump(long wallBefore, long elapsedBefore, long wall, long elapsed) {
+        long jump = (wall - wallBefore) - (elapsed - elapsedBefore);
+        return wallBefore < MIN_TIME || jump < DAY / 24 ? 0 : jump;
+    }
+
+    static long afterJump(long lastUsed, long jump, long now) {
+        return lastUsed < MIN_TIME ? lastUsed : Math.max(lastUsed, Math.min(now, lastUsed + jump));
+    }
+
+    /**
+     * Each hour, because the check also finds the apps that were not running when they were removed or lost the permission.
+     *
+     * @return when to look again, the first time once the running apps had time to attach
+     */
+    static long nextCheck(long uptime) {
+        return uptime < GRACE ? GRACE - uptime : DAY / 24;
     }
 
     /**

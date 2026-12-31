@@ -66,7 +66,7 @@ object ScopeTemplates {
 
     private fun template(json: JsonElement): ScopeTemplate? {
         if (json !is JsonObject) return null
-        val name = (json["name"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.trim()
+        val name = (json["name"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.let(::sanitizeLabel)
             ?.takeIf { it.isNotEmpty() && it.length <= MAX_NAME } ?: return null
         val scopes = (json["scopes"] as? JsonPrimitive)?.takeIf { !it.isString }?.intOrNull?.takeIf { it in 0..Scopes.ALL } ?: return null
         val services = (json["services"] ?: JsonArray(emptyList())).let { it as? JsonArray }?.takeIf { it.size <= Scopes.MAX_SERVICES }?.map {
@@ -103,7 +103,7 @@ object ScopeTemplates {
     }
 
     /** A typed or pasted name on one line. */
-    internal fun cleanName(typed: String) = typed.trim().replace(Regex("\\s+"), " ")
+    internal fun cleanName(typed: String) = sanitizeLabel(typed)
 
     /**
      * Whether another template than the one named [old], which is being changed, has this [name] or one that
@@ -124,7 +124,7 @@ object ScopeTemplates {
     internal fun resolve(value: String?, user: List<ScopeTemplate>): Pair<Int, List<String>>? = when {
         value == null -> null
         value.startsWith(BUILT_IN_PREFIX) -> BUILT_IN.find { it.id == value.removePrefix(BUILT_IN_PREFIX) }?.let { it.scopes to it.services }
-        value.startsWith(USER_PREFIX) -> user.find { it.name == value.removePrefix(USER_PREFIX) }?.let { it.scopes to it.services }
+        value.startsWith(USER_PREFIX) -> user.find { it.name == sanitizeLabel(value.removePrefix(USER_PREFIX)) }?.let { it.scopes to it.services }
         else -> null
     }
 
@@ -137,7 +137,8 @@ object ScopeTemplates {
     }
 
     /** Whether the template of this name is the one for new apps. */
-    fun isForNewApps(name: String) = ShizukuSettings.getPreferences().getString(KEY_NEW_APPS, null) == USER_PREFIX + name
+    fun isForNewApps(name: String) = ShizukuSettings.getPreferences().getString(KEY_NEW_APPS, null)
+        ?.takeIf { it.startsWith(USER_PREFIX) }?.let { sanitizeLabel(it.removePrefix(USER_PREFIX)) } == name
 
     /** Saves [template] over the one named [old], null for a new one. The setting for new apps follows a new name. */
     fun store(old: String?, template: ScopeTemplate) {

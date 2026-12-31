@@ -582,4 +582,5 @@
     <string name="log_user_service_failed">%1$s：其服務未啟動</string>
     <string name="notification_auth_signer_title">自動化應用程式已變更</string>
     <string name="notification_auth_signer_message">傳送 Intent 的應用程式簽署方式與先前不同。如果信任該應用程式，請在「查看 Intent」中重新產生 Token。</string>
+    <string name="covered_tap">其他應用程式的視窗遮住了此視窗。請關閉它，然後再點一次。</string>
 </resources>

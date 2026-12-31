@@ -27,6 +27,12 @@ public final class Scopes {
     private Scopes() {
     }
 
+    /** The manager of the main user manages the apps of every user, one of another user only its own. */
+    static boolean managerMayManage(int managerUid, int uid) {
+        int user = UserHandleCompat.getUserId(managerUid);
+        return user == 0 || user == UserHandleCompat.getUserId(uid);
+    }
+
     /** @param stored the stored scopes of the app, null if it was never limited */
     public static boolean allows(@Nullable Integer stored, int scope) {
         return stored == null || (stored & scope) == scope;

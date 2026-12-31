@@ -127,4 +127,11 @@ class ScopeTemplatesTest {
         assertNull(ScopeTemplates.forNewApp(false, template, template))
         assertEquals("com.example.app:10123", ScopeTemplates.knownKey("com.example.app", 10123))
     }
+
+    @Test
+    fun `a stored name with invisible characters still finds its template`() {
+        val stored = "My\u00a0own\u200f template"
+        val template = ScopeTemplate(ScopeTemplates.cleanName(stored), 3)
+        assertEquals(3, ScopeTemplates.resolve("user:$stored", listOf(template))?.first)
+    }
 }

@@ -32,6 +32,9 @@ public class CallerChecksTest {
             assertTrue(branch, check >= 0);
             assertTrue(branch, read < 0 || check < read);
             assertTrue(branch, create < 0 || check < create);
+            // A manager of another user may not ask about every app.
+            int uid = branch.indexOf("int uid = data.readInt();");
+            assertTrue(branch, uid < 0 || uid < branch.indexOf("enforceManagerFor("));
         }
     }
 
@@ -48,6 +51,8 @@ public class CallerChecksTest {
         String[] methods = source("TsuyuService.java").split("@Override");
         assertTrue(methods.length > 10);
         for (int i = 1; i < methods.length; i++) {
+            // Not a call of the interface but the way to all of them.
+            if (methods[i].contains("public boolean onTransact(")) continue;
             String body = methods[i].substring(methods[i].indexOf('{') + 1).trim();
             // installPackage closes the files it got also when the caller is refused.
             if (body.startsWith("try {")) {
@@ -113,6 +118,16 @@ public class CallerChecksTest {
         assertTrue(refuse >= 0);
         assertTrue(transactRemote.substring(refuse).split("}")[0].contains("throw new SecurityException("));
         assertTrue(refuse < transactRemote.indexOf("targetBinder.transact("));
+
+        // The apps know the server by its call on their callbacks in the same way.
+        int callbacks = transactRemote.indexOf("if (CLIENT_CALLBACKS.contains(targetBinder.getInterfaceDescriptor())) {");
+        assertTrue(callbacks >= 0);
+        assertTrue(transactRemote.substring(callbacks).split("}")[0].contains("throw new SecurityException("));
+        assertTrue(callbacks < transactRemote.indexOf("targetBinder.transact("));
+        for (Class<?> callback : new Class<?>[]{moe.shizuku.server.IShizukuApplication.class,
+                moe.shizuku.server.IShizukuServiceConnection.class, moe.shizuku.server.ITsuyuEventListener.class}) {
+            assertTrue(shared.contains('"' + callback.getName() + '"'));
+        }
 
         // Nothing else of the server writes the descriptor, and the one call is for the manager alone.
         String source = source("ShizukuService.java");

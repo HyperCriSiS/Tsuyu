@@ -584,4 +584,5 @@
     <string name="log_user_service_failed">%1$s: השירות שלה לא הופעל</string>
     <string name="notification_auth_signer_title">אפליקציית האוטומציה השתנתה</string>
     <string name="notification_auth_signer_message">האפליקציה ששלחה את ה-Intent חתומה בצורה אחרת מבעבר. אם היא מהימנה, יש ליצור Token חדש תחת “הצגת Intents”.</string>
+    <string name="covered_tap">חלון של אפליקציה אחרת מכסה את החלון הזה. יש לסגור אותו ולהקיש שוב.</string>
 </resources>

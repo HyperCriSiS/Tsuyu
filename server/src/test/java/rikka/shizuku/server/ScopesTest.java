@@ -153,4 +153,14 @@ public class ScopesTest {
         assertFalse(Scopes.ownUser(10123, -1));
         assertFalse(Scopes.ownUser(1010123, -2));
     }
+
+    @Test
+    public void managerOfAnotherUserManagesOnlyItsOwnApps() {
+        assertTrue(Scopes.managerMayManage(10100, 10200));
+        assertTrue(Scopes.managerMayManage(10100, 1010200));
+        assertTrue(Scopes.managerMayManage(1010100, 1010200));
+        assertFalse(Scopes.managerMayManage(1010100, 10200));
+        assertFalse(Scopes.managerMayManage(1010100, 1110200));
+        assertFalse(Scopes.managerMayManage(1010100, 0));
+    }
 }

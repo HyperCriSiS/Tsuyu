@@ -4,6 +4,7 @@ import android.os.RemoteException;
 import android.os.SystemClock;
 
 import java.util.function.IntConsumer;
+import java.util.function.IntPredicate;
 
 import moe.shizuku.server.IShizukuApplication;
 
@@ -40,6 +41,26 @@ public class ShizukuClientManager extends ClientManager<ShizukuConfigManager> {
             // Ended before it was allowed anything.
         }
         return clientRecord;
+    }
+
+    /**
+     * The last process of the app has ended. The binder an app attaches with is its own choice and may live on in
+     * another process, so "Only this time" does not rely on it.
+     *
+     * @param alive whether a process with this PID still belongs to the app
+     */
+    void onAppEnded(int uid, IntPredicate alive) {
+        boolean ended = false;
+        for (ClientRecord record : findClients(uid)) {
+            if (!alive.test(record.pid)) {
+                ended |= record.allowed;
+                removeClient(record);
+            }
+        }
+        if (ended && !hasAccess(uid)) {
+            LOGGER.i("the access of uid %d has ended with its last process", uid);
+            onAccessEnded.accept(uid);
+        }
     }
 
     private boolean hasAccess(int uid) {

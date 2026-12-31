@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: неговата услуга не се стартуваше</string>
     <string name="notification_auth_signer_title">Апликацијата за автоматизација е променета</string>
     <string name="notification_auth_signer_message">Апликацијата што го испрати intent-от е потпишана поинаку од претходно. Ако ѝ верувате, создадете нов token под „Прикажи intents“.</string>
+    <string name="covered_tap">Прозорец на друга апликација го покрива овој. Затворете го и допрете повторно.</string>
 </resources>

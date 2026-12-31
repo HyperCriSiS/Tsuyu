@@ -584,4 +584,5 @@
     <string name="log_user_service_failed">%1$s: serviciul aplicației nu a pornit</string>
     <string name="notification_auth_signer_title">Aplicația de automatizare s-a schimbat</string>
     <string name="notification_auth_signer_message">Aplicația care a trimis intenția este semnată diferit față de înainte. Dacă ai încredere în ea, generează din nou tokenul la „Afișează intențiile”.</string>
+    <string name="covered_tap">Fereastra altei aplicații o acoperă pe aceasta. Închideți-o și atingeți din nou.</string>
 </resources>

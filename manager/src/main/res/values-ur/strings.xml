@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: اس کی سروس شروع نہیں ہوئی</string>
     <string name="notification_auth_signer_title">آٹومیشن ایپ بدل گئی ہے</string>
     <string name="notification_auth_signer_message">Intent بھیجنے والی ایپ پہلے سے مختلف طریقے سے دستخط شدہ ہے۔ اگر آپ کو اس پر بھروسا ہے تو “Intents دیکھیں” کے تحت Token دوبارہ بنائیں۔</string>
+    <string name="covered_tap">کسی دوسری ایپ کی ونڈو اس کے اوپر ہے۔ اسے بند کریں اور دوبارہ تھپتھپائیں۔</string>
 </resources>

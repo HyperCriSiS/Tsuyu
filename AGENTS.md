@@ -72,3 +72,13 @@ set up. Tests and touched screens alone missed crashes on first use.
 - A release is cut by running `.github/workflows/app.yml` by hand. It tags the
   version, signs the APK with the repository secrets and creates a draft
   release. Releases need the owner's approval first.
+
+## Checksums of the libraries
+
+`gradle/verification-metadata.xml` holds a checksum for each library and plugin, and a build with an unknown one fails.
+After an update of a dependency, add the new ones and look at the diff:
+
+`./gradlew --write-verification-metadata sha256 :manager:assembleRelease :manager:assembleDebug :apicheck:assembleDebug :manager:testDebugUnitTest :server:testDebugUnitTest :starter:testDebugUnitTest :manager:lintDebug :server:lintDebug :starter:lintDebug :shell:lintDebug :common:lintDebug`
+
+`aapt2` differs by system. For a new version add the checksum of the Linux file by hand, which the CI needs. Google
+publishes it next to the file, with `.sha256` at the end.

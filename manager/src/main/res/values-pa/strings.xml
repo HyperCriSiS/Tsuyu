@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: ਇਸਦੀ ਸੇਵਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਈ</string>
     <string name="notification_auth_signer_title">ਆਟੋਮੇਸ਼ਨ ਐਪ ਬਦਲ ਗਈ ਹੈ</string>
     <string name="notification_auth_signer_message">Intent ਭੇਜਣ ਵਾਲੀ ਐਪ ਪਹਿਲਾਂ ਨਾਲੋਂ ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਸਾਈਨ ਕੀਤੀ ਗਈ ਹੈ। ਜੇ ਤੁਹਾਨੂੰ ਇਸ ਉੱਤੇ ਭਰੋਸਾ ਹੈ, ਤਾਂ “Intents ਦੇਖੋ” ਹੇਠ ਟੋਕਨ ਦੁਬਾਰਾ ਬਣਾਓ।</string>
+    <string name="covered_tap">ਕਿਸੇ ਹੋਰ ਐਪ ਦੀ ਵਿੰਡੋ ਇਸਨੂੰ ਢੱਕ ਰਹੀ ਹੈ। ਉਸਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਟੈਪ ਕਰੋ।</string>
 </resources>

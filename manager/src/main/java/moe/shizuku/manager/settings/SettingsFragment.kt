@@ -694,7 +694,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 if (ShizukuSettings.isWatchdogRunning()) WatchdogService.start(requireContext())
             KEY_START_ON_APP_PACKAGES -> updateStartOnAppSummary()
             KEY_TRUSTED_WIFI_ONLY, KEY_KEEP_WIRELESS_DEBUGGING, KEY_TRUSTED_NETWORKS -> TrustedWifi.updateWatch(requireContext())
-            UsageInsight.KEY_ACCESS_LOG, UsageInsight.KEY_REVOKE_UNUSED, ShizukuSettings.Keys.KEY_BLOCK_REQUESTS -> UsageInsight.pushOptions()
+            UsageInsight.KEY_ACCESS_LOG, UsageInsight.KEY_REVOKE_UNUSED, ShizukuSettings.Keys.KEY_BLOCK_REQUESTS, KEY_APP_LOCK -> UsageInsight.pushOptions()
             ShizukuSettings.Keys.KEY_IDLE_STOP -> ShizukuStateMachine.sendIdleTimeout()
             UsageInsight.KEY_INDICATOR -> {
                 UsageInsight.pushOptions()

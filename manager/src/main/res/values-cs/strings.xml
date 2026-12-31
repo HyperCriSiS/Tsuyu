@@ -585,4 +585,5 @@
     <string name="log_user_service_failed">%1$s: její služba se nespustila</string>
     <string name="notification_auth_signer_title">Automatizační aplikace se změnila</string>
     <string name="notification_auth_signer_message">Aplikace, která intent odeslala, je podepsána jinak než dříve. Pokud jí důvěřujete, vygenerujte token znovu pod „Zobrazit intenty“.</string>
+    <string name="covered_tap">Okno jiné aplikace překrývá toto okno. Zavřete ho a klepněte znovu.</string>
 </resources>

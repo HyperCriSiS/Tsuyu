@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppAlertDialogBuilder
@@ -115,7 +116,7 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
                     is Int -> if (key != ShizukuSettings.Keys.KEY_UPDATE_MODE) activity.getString(R.string.revoke_unused_after_days, new)
                         else activity.getString(if (new == ShizukuSettings.UpdateMode.BETA) R.string.settings_update_beta else R.string.settings_update_stable)
                     is String -> ScopeTemplates.title(activity, new) ?: activity.getString(R.string.scope_template_everything)
-                    else -> (new as Set<*>).joinToString().ifEmpty { activity.getString(R.string.off) }
+                    else -> (new as Set<*>).joinToString { sanitizeLabel(it.toString()) }.ifEmpty { activity.getString(R.string.off) }
                 }
             }
             if (plan.restore.isNotEmpty()) {

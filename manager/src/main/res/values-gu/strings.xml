@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: તેની સેવા શરૂ થઈ નહીં</string>
     <string name="notification_auth_signer_title">ઑટોમેશન ઍપ બદલાઈ ગઈ છે</string>
     <string name="notification_auth_signer_message">Intent મોકલનાર ઍપ પહેલાં કરતાં જુદી રીતે સહી કરેલી છે. જો તમને તેના પર વિશ્વાસ હોય, તો “Intent જુઓ” હેઠળ Token ફરી બનાવો.</string>
+    <string name="covered_tap">બીજી ઍપની વિન્ડો આને ઢાંકે છે. તેને બંધ કરો અને ફરી ટૅપ કરો.</string>
 </resources>

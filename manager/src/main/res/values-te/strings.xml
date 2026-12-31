@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: దాని సర్వీస్ ప్రారంభం కాలేదు</string>
     <string name="notification_auth_signer_title">ఆటోమేషన్ యాప్ మారింది</string>
     <string name="notification_auth_signer_message">intentను పంపిన యాప్ ఇంతకు ముందు కంటే వేరే విధంగా సంతకం చేయబడింది. మీరు దానిని విశ్వసిస్తే, “intentలను చూడండి” కింద టోకెన్‌ను మళ్లీ సృష్టించండి.</string>
+    <string name="covered_tap">మరొక యాప్ విండో దీన్ని కప్పి ఉంచింది. దాన్ని మూసివేసి, మళ్లీ నొక్కండి.</string>
 </resources>

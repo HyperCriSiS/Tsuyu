@@ -583,4 +583,5 @@
     <string name="log_user_service_failed">%1$s: el seu servei no s\'ha iniciat</string>
     <string name="notification_auth_signer_title">L\'aplicació d\'automatització ha canviat</string>
     <string name="notification_auth_signer_message">L\'aplicació que ha enviat l\'intent està signada de manera diferent que abans. Si hi confies, torna a generar el token a «Mostra els intents».</string>
+    <string name="covered_tap">La finestra d\'una altra aplicació tapa aquesta. Tanqueu-la i torneu a tocar.</string>
 </resources>

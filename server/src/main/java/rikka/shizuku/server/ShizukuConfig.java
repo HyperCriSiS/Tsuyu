@@ -16,7 +16,7 @@ public class ShizukuConfig {
 
     public static final int LATEST_VERSION = 3;
 
-    /** 0 without a file. Before version 3 a runtime permission alone counted as a grant. */
+    /** Before version 3 a runtime permission alone counted as a grant. */
     @SerializedName("version")
     public int version;
 
@@ -61,6 +61,15 @@ public class ShizukuConfig {
      * is written, so a transient error costs no grant.
      */
     transient boolean loaded = true;
+
+    /** True if this stands in for a file that is gone or damaged, or if there never was one. */
+    transient boolean startedEmpty;
+
+    static ShizukuConfig empty() {
+        ShizukuConfig config = new ShizukuConfig(new ArrayList<>());
+        config.startedEmpty = true;
+        return config;
+    }
 
     static ShizukuConfig notLoaded() {
         ShizukuConfig config = new ShizukuConfig(new ArrayList<>());
@@ -175,7 +184,7 @@ public class ShizukuConfig {
         File aside = new File(damaged.getPath() + ".damaged");
         aside.delete();
         damaged.renameTo(aside);
-        return new ShizukuConfig(new ArrayList<>());
+        return empty();
     }
 
     public ShizukuConfig(@NonNull List<PackageEntry> packages) {
