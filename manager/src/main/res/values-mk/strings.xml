@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">На MIUI и HyperOS вклучете го и \"USB debugging (Security settings)\" и поставете го штедачот на батерија за Tsuyu на \"Без ограничувања\".</string>
     <string name="diagnostics_vendor_samsung">One UI ги става неупотребуваните апликации во мирување. Додајте го Tsuyu во \"Апликации што никогаш не мируваат\" во поставките за батерија.</string>
     <string name="diagnostics_vendor_huawei">EMUI и MagicOS ги затвораат апликациите во позадина. Поставете го Tsuyu на \"Рачно управување\" во управувањето со стартување на апликации и дозволете сè.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS и realme UI ги запираат апликациите во позадина и може да го исклучат безжичното дебагирање. Дозволете активност во позадина за Tsuyu во неговите поставки за батерија. Ако апликациите не добиваат пристап, вклучете „Оневозможи следење дозволи“ во Опции за програмери и рестартирајте го Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS и realme UI ги запираат апликациите во позадина и може да го исклучат безжичното дебагирање. Дозволете активност во позадина за Tsuyu во неговите поставки за батерија. Ако апликациите не добиваат пристап, вклучете „Оневозможи следење дозволи“ (ColorOS 17: \"Disable system optimization\") во Опции за програмери и рестартирајте го Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS и OriginOS ги запираат апликациите во позадина. Дозволете му на Tsuyu висока потрошувачка на енергија во позадина.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS и itel OS ги затвораат апликациите во позадина. Дозволете автоматско стартување за Tsuyu и поставете ја потрошувачката на батерија на \"Неограничено\". Ако спарувањето преку известувањето не функционира, вклучете \"Старо спарување\" во Поставки.</string>
     <string name="settings_advanced">Напредно</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu се стартува…</string>
     <string name="notification_service_start_failed">Tsuyu не можеше да се стартува.</string>
     <string name="start_failed_no_binder">Услугата е стартувана, но не одговори во рок од една минута. Обидете се повторно. Ако тоа се случува секогаш, „Дијагностика“ покажува што му е потребно на вашиот уред.</string>
-    <string name="start_failed_no_binder_oppo">Услугата е стартувана, но не одговори. ColorOS, OxygenOS и realme UI ја блокираат додека не се вклучи „Оневозможи следење дозволи“ во Опции за програмери. Вклучете го, па стартувајте повторно.</string>
+    <string name="start_failed_no_binder_oppo">Услугата е стартувана, но не одговори. ColorOS, OxygenOS и realme UI ја блокираат додека не се вклучи „Оневозможи следење дозволи“ (ColorOS 17: \"Disable system optimization\") во Опции за програмери. Вклучете го, па стартувајте повторно.</string>
     <string name="start_failed_other">„Дијагностика“ покажува што недостасува. Техничките детали се во логот.</string>
     <string name="notification_service_start_no_root">Root-пристапот не е доделен.</string>
     <string name="notification_working">Се работи…</string>

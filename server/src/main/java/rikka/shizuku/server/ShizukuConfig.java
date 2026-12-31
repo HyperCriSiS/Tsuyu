@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ShizukuConfig {
 
@@ -139,10 +140,31 @@ public class ShizukuConfig {
     @Nullable
     static ShizukuConfig parse(Reader reader) {
         try {
-            return new Gson().fromJson(reader, ShizukuConfig.class);
+            ShizukuConfig config = new Gson().fromJson(reader, ShizukuConfig.class);
+            if (config != null) config.dropEmptyEntries();
+            return config;
         } catch (Throwable tr) {
             return null;
         }
+    }
+
+    /** An empty entry would end every start of the server, and says nothing. */
+    private void dropEmptyEntries() {
+        if (timed != null) {
+            timed.removeIf(Objects::isNull);
+            for (TimedEntry entry : timed) dropEmpty(entry.signers);
+        }
+        if (packages == null) return;
+        packages.removeIf(Objects::isNull);
+        for (PackageEntry entry : packages) {
+            dropEmpty(entry.packages);
+            dropEmpty(entry.signers);
+            dropEmpty(entry.services);
+        }
+    }
+
+    private static void dropEmpty(@Nullable List<String> list) {
+        if (list != null) list.removeIf(Objects::isNull);
     }
 
     /**

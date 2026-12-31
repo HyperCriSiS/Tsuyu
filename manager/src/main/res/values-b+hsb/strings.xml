@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">Na MIUI a HyperOS zapinj tež \"USB-wotstronjenje zmylkow (Wěstotne nastajenja)\" a nastaj spórjenje batorije za Tsuyu na \"Žane wobmjezowanja\".</string>
     <string name="diagnostics_vendor_samsung">One UI połožuje njewužiwane nałoženja spać. Přidaj Tsuyu k \"Nałoženja, kotrež ženje njespja\" w nastajenjach batorije.</string>
     <string name="diagnostics_vendor_huawei">EMUI a MagicOS začinjatej nałoženja w pozadku. Nastaj Tsuyu na \"Manuelnje zrjadować\" pod startowanjom nałoženjow a dowoł wšitko.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS a realme UI zastajitej nałoženja w pozadku a móžetej bjezdrótowe wotstronjenje zmylkow wupinyć. Dowoł aktiwitu w pozadku za Tsuyu w jeho nastajenjach batorije. Jeli nałoženja njedóstanu přistup, zapiń \"Dohladowanje prawow znjemóžnić\" we wuwiwarskich opcijach a startuj Tsuyu znowa.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS a realme UI zastajitej nałoženja w pozadku a móžetej bjezdrótowe wotstronjenje zmylkow wupinyć. Dowoł aktiwitu w pozadku za Tsuyu w jeho nastajenjach batorije. Jeli nałoženja njedóstanu přistup, zapiń \"Dohladowanje prawow znjemóžnić\" (ColorOS 17: \"Disable system optimization\") we wuwiwarskich opcijach a startuj Tsuyu znowa.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS a OriginOS zastajitej nałoženja w pozadku. Dowoł wysoke wužiwanje energije w pozadku za Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS a itel OS začinjeja nałoženja w pozadku. Dowol awtomatiski start za Tsuyu a staj wužiwanje batorije na \"Njewobmjezowane\". Jeli zwjazanje ze zdźělenku njefunguje, zapiń \"Stare zwjazanje\" w nastajenjach.</string>
     <string name="settings_advanced">Rozšěrjene</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu so startuje…</string>
     <string name="notification_service_start_failed">Tsuyu njeje so startować móhło.</string>
     <string name="start_failed_no_binder">Słužba je so startowała, ale njeje w běhu jedneje mjeńšiny wotmołwiła. Spytajće hišće raz. Jeli so to kóždy raz stawa, pokazuje Diagnostika, što waš grat trjeba.</string>
-    <string name="start_failed_no_binder_oppo">Słužba je so startowała, ale njeje wotmołwiła. ColorOS, OxygenOS a realme UI ju blokuja, doniž „Dohladowanje prawow znjemóžnić“ we wuwiwarskich opcijach zapinjene njeje. Zapinće to a startujće potom znowa.</string>
+    <string name="start_failed_no_binder_oppo">Słužba je so startowała, ale njeje wotmołwiła. ColorOS, OxygenOS a realme UI ju blokuja, doniž „Dohladowanje prawow znjemóžnić“ (ColorOS 17: \"Disable system optimization\") we wuwiwarskich opcijach zapinjene njeje. Zapinće to a startujće potom znowa.</string>
     <string name="start_failed_other">Diagnostika pokazuje, što faluje. Techniske podrobnosće su w logu.</string>
     <string name="notification_service_start_no_root">Přistup roota njeje so dał.</string>
     <string name="notification_working">Dźěła…</string>

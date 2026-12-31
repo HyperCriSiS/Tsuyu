@@ -82,7 +82,7 @@ internal class AdbRoot(private val context: Context, private val key: AdbKey, po
         } catch (_: IOException) {
         } catch (_: IllegalStateException) {
         }
-        if (tls) findPort()?.let { port = it }
+        if (tls) findPort(context)?.let { port = it }
         return null
     }
 
@@ -106,18 +106,19 @@ internal class AdbRoot(private val context: Context, private val key: AdbKey, po
         output.toString()
     }
 
-    private suspend fun findPort(): Int? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
-        return withTimeoutOrNull(SEARCH_MS) {
-            callbackFlow {
-                val mdns = AdbMdns(context, AdbMdns.TLS_CONNECT) { (_, port) -> if (port > 0) trySend(port) }
-                mdns.start()
-                awaitClose { mdns.stop() }
-            }.first()
-        }
-    }
-
     companion object {
+        /** The port of wireless debugging, null if the search finds none. */
+        suspend fun findPort(context: Context): Int? {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+            return withTimeoutOrNull(SEARCH_MS) {
+                callbackFlow {
+                    val mdns = AdbMdns(context, AdbMdns.TLS_CONNECT) { (_, port) -> if (port > 0) trySend(port) }
+                    mdns.start()
+                    awaitClose { mdns.stop() }
+                }.first()
+            }
+        }
+
         private const val RESTART_WAIT_MS = 25_000L
         private const val RETRY_MS = 700L
         private const val SEARCH_MS = 8_000L

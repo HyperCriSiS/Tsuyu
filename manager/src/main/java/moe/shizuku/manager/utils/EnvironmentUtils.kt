@@ -10,6 +10,7 @@ import android.os.SystemProperties
 import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.ShizukuSettings
 import com.topjohnwu.superuser.Shell
+import java.io.File
 
 private val appContext = ShizukuApplication.appContext
 
@@ -35,9 +36,13 @@ object EnvironmentUtils {
     }
 
     // Known from the first shell on. Asking again would open another one, see [closeRootShell].
+    // Without an su none is opened at all, as it would only stay open as a shell without root.
     fun isRooted(): Boolean {
-        return Shell.isAppGrantedRoot() == true || Shell.getShell().isRoot
+        return Shell.isAppGrantedRoot() == true || hasSu() && Shell.getShell().isRoot
     }
+
+    /** Not remembered: some root managers show their su only to an app that has been allowed. */
+    private fun hasSu(): Boolean = System.getenv("PATH").orEmpty().split(':').any { File(it, "su").canExecute() }
 
     /** Only a start needs root, so its shell does not stay open. What still runs in it ends first. */
     fun closeRootShell() {

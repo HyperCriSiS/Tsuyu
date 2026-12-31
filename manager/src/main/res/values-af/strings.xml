@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">Op MIUI en HyperOS, skakel ook \"USB-ontfouting (Sekuriteitinstellings)\" aan en stel die batterybespaarder vir Tsuyu op \"Geen beperkings\".</string>
     <string name="diagnostics_vendor_samsung">One UI sit ongebruikte programme aan die slaap. Voeg Tsuyu by \"Programme wat nooit slaap nie\" in die battery-instellings.</string>
     <string name="diagnostics_vendor_huawei">EMUI en MagicOS maak agtergrondprogramme toe. Stel Tsuyu op \"Bestuur handmatig\" onder programbegin en laat alles toe.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stop agtergrondprogramme en kan draadlose ontfouting afskakel. Laat agtergrondaktiwiteit vir Tsuyu toe in sy battery-instellings. As programme nie toegang kan kry nie, skakel \"Deaktiveer toestemmingsmonitering\" in Ontwikkelaaropsies aan en herbegin Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stop agtergrondprogramme en kan draadlose ontfouting afskakel. Laat agtergrondaktiwiteit vir Tsuyu toe in sy battery-instellings. As programme nie toegang kan kry nie, skakel \"Deaktiveer toestemmingsmonitering\" (ColorOS 17: \"Disable system optimization\") in Ontwikkelaaropsies aan en herbegin Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS en OriginOS stop agtergrondprogramme. Laat hoë agtergrondkragverbruik vir Tsuyu toe.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS en itel OS maak agtergrondprogramme toe. Laat outomatiese begin vir Tsuyu toe en stel sy batterygebruik op \"Onbeperk\". As koppeling met die kennisgewing nie werk nie, skakel \"Ou koppelmetode\" in Instellings aan.</string>
     <string name="settings_advanced">Gevorderd</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu begin tans…</string>
     <string name="notification_service_start_failed">Tsuyu kon nie begin nie.</string>
     <string name="start_failed_no_binder">Die diens is begin, maar het nie binne \'n minuut geantwoord nie. Probeer weer. As dit elke keer gebeur, wys Diagnostiek wat jou toestel nodig het.</string>
-    <string name="start_failed_no_binder_oppo">Die diens is begin, maar het nie geantwoord nie. ColorOS, OxygenOS en realme UI blokkeer dit totdat \"Deaktiveer toestemmingsmonitering\" in Ontwikkelaaropsies aan is. Skakel dit aan en begin dan weer.</string>
+    <string name="start_failed_no_binder_oppo">Die diens is begin, maar het nie geantwoord nie. ColorOS, OxygenOS en realme UI blokkeer dit totdat \"Deaktiveer toestemmingsmonitering\" (ColorOS 17: \"Disable system optimization\") in Ontwikkelaaropsies aan is. Skakel dit aan en begin dan weer.</string>
     <string name="start_failed_other">Diagnostiek wys wat ontbreek. Die tegniese besonderhede is in die log.</string>
     <string name="notification_service_start_no_root">Root-toegang is nie toegestaan nie.</string>
     <string name="notification_working">Besig…</string>

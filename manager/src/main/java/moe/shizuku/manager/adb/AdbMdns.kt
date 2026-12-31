@@ -9,6 +9,7 @@ import android.os.Looper
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.Observer
+import moe.shizuku.manager.ShizukuApplication
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.NetworkInterface
@@ -23,6 +24,7 @@ class AdbMdns(
     private val observer: Observer<Pair<String, Int>>
 ) {
 
+    @Volatile
     private var serviceName: String? = null
     private val listener = DiscoveryListener(this)
     private val nsdManager: NsdManager = context.applicationContext.getSystemService(NsdManager::class.java)
@@ -30,12 +32,6 @@ class AdbMdns(
         { nsdManager.discoverServices(serviceType, NsdManager.PROTOCOL_DNS_SD, listener) },
         { nsdManager.stopServiceDiscovery(listener) }
     )
-
-    // Before Android 14, NsdManager fails a resolve with FAILURE_ALREADY_ACTIVE while another
-    // one is pending, so services found together are resolved one after another there.
-    private val resolveQueue = SerialQueue<NsdServiceInfo> {
-        nsdManager.resolveService(it, ResolveListener(this, it))
-    }
 
     // What Android 14 and newer is asked right now. It goes on until there is an answer.
     private val resolving = CopyOnWriteArraySet<ResolveListener>()
@@ -86,7 +82,8 @@ class AdbMdns(
             resolving += listener
             nsdManager.resolveService(info, listener)
         } else {
-            resolveQueue.add(info)
+            val resolver = resolvers.take()
+            resolver.resolveService(info, ResolveListener(this, info) { resolvers.give(resolver) })
         }
     }
 
@@ -170,18 +167,17 @@ class AdbMdns(
         }
     }
 
-    internal class ResolveListener(private val adbMdns: AdbMdns, private val info: NsdServiceInfo) : NsdManager.ResolveListener {
+    internal class ResolveListener(
+        private val adbMdns: AdbMdns, private val info: NsdServiceInfo, private val onDone: () -> Unit = {}
+    ) : NsdManager.ResolveListener {
         override fun onResolveFailed(nsdServiceInfo: NsdServiceInfo, i: Int) = onAnswer(null)
 
         override fun onServiceResolved(nsdServiceInfo: NsdServiceInfo) = onAnswer(nsdServiceInfo)
 
         private fun onAnswer(resolved: NsdServiceInfo?) {
             adbMdns.resolving -= this
-            try {
-                adbMdns.onLookedUp(info, resolved)
-            } finally {
-                adbMdns.resolveQueue.done()
-            }
+            onDone()
+            adbMdns.onLookedUp(info, resolved)
         }
     }
 
@@ -193,6 +189,15 @@ class AdbMdns(
 
         @Volatile
         private var keeper: Keeper? = null
+
+        /**
+         * Before Android 14 one NsdManager resolves one service at a time, without a time limit or a way to cancel. A
+         * device that has left without saying so never answers, and would block all others until this process ends.
+         */
+        private val resolvers = Pool {
+            val context = ShizukuApplication.appContext
+            context.createConfigurationContext(context.resources.configuration).getSystemService(NsdManager::class.java)
+        }
     }
 }
 
@@ -304,28 +309,16 @@ internal class DiscoveryState(private val discover: () -> Unit, private val stop
     }
 }
 
-/** Runs [action] for one item at a time; the next item starts when [done] is called. */
-internal class SerialQueue<T>(private val action: (T) -> Unit) {
+/** Hands out what is not in use, and makes another one if there is none. */
+internal class Pool<T>(private val create: () -> T) {
 
-    private val pending = ArrayDeque<T>()
-    private var busy = false
-
-    @Synchronized
-    fun add(item: T) {
-        pending.add(item)
-        next()
-    }
+    private val free = ArrayDeque<T>()
 
     @Synchronized
-    fun done() {
-        busy = false
-        next()
-    }
+    fun take(): T = free.removeFirstOrNull() ?: create()
 
-    private fun next() {
-        if (busy) return
-        val item = pending.removeFirstOrNull() ?: return
-        busy = true
-        action(item)
+    @Synchronized
+    fun give(item: T) {
+        free.add(item)
     }
 }

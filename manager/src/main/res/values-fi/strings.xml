@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">Ota MIUI:ssa ja HyperOS:ssä käyttöön myös \"USB-virheenkorjaus (Suojausasetukset)\" ja aseta Tsuyun akunsäästö tilaan \"Ei rajoituksia\".</string>
     <string name="diagnostics_vendor_samsung">One UI laittaa käyttämättömät sovellukset lepotilaan. Lisää Tsuyu kohtaan \"Sovellukset, jotka eivät koskaan mene lepotilaan\" akkuasetuksissa.</string>
     <string name="diagnostics_vendor_huawei">EMUI ja MagicOS sulkevat taustasovellukset. Aseta Tsuyu tilaan \"Hallitse manuaalisesti\" sovellusten käynnistyksen alla ja salli kaikki.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS ja realme UI pysäyttävät taustasovellukset ja voivat kytkeä langattoman virheenkorjauksen pois. Salli Tsuyun taustatoiminta sen akkuasetuksissa. Jos sovellukset eivät saa käyttöoikeutta, ota Kehittäjäasetuksissa käyttöön \"Poista käyttöoikeuksien valvonta käytöstä\" ja käynnistä Tsuyu uudelleen.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS ja realme UI pysäyttävät taustasovellukset ja voivat kytkeä langattoman virheenkorjauksen pois. Salli Tsuyun taustatoiminta sen akkuasetuksissa. Jos sovellukset eivät saa käyttöoikeutta, ota Kehittäjäasetuksissa käyttöön \"Poista käyttöoikeuksien valvonta käytöstä\" (ColorOS 17: \"Disable system optimization\") ja käynnistä Tsuyu uudelleen.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS ja OriginOS pysäyttävät taustasovellukset. Salli Tsuyulle suuri virrankulutus taustalla.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS ja itel OS sulkevat taustasovelluksia. Salli Tsuyun automaattinen käynnistys ja aseta sen akun käytöksi \"Rajoittamaton\". Jos laiteparin muodostus ilmoituksen avulla ei toimi, ota asetuksissa käyttöön \"Vanha laiteparin muodostus\".</string>
     <string name="settings_advanced">Lisäasetukset</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu käynnistyy…</string>
     <string name="notification_service_start_failed">Tsuyu ei käynnistynyt.</string>
     <string name="start_failed_no_binder">Palvelu käynnistettiin, mutta se ei vastannut minuutin kuluessa. Yritä uudelleen. Jos näin käy joka kerta, Diagnostiikka näyttää, mitä laitteesi tarvitsee.</string>
-    <string name="start_failed_no_binder_oppo">Palvelu käynnistettiin, mutta se ei vastannut. ColorOS, OxygenOS ja realme UI estävät sen, kunnes \"Poista käyttöoikeuksien valvonta käytöstä\" on päällä Kehittäjäasetuksissa. Ota se käyttöön ja käynnistä uudelleen.</string>
+    <string name="start_failed_no_binder_oppo">Palvelu käynnistettiin, mutta se ei vastannut. ColorOS, OxygenOS ja realme UI estävät sen, kunnes \"Poista käyttöoikeuksien valvonta käytöstä\" (ColorOS 17: \"Disable system optimization\") on päällä Kehittäjäasetuksissa. Ota se käyttöön ja käynnistä uudelleen.</string>
     <string name="start_failed_other">Diagnostiikka näyttää, mitä puuttuu. Tekniset tiedot ovat lokissa.</string>
     <string name="notification_service_start_no_root">Root-käyttöoikeutta ei myönnetty.</string>
     <string name="notification_working">Työskennellään…</string>

@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">Aktiviere bei MIUI und HyperOS auch \"USB-Debugging (Sicherheitseinstellungen)\" und stelle den Energiesparmodus für Tsuyu auf \"Keine Einschränkungen\".</string>
     <string name="diagnostics_vendor_samsung">One UI versetzt ungenutzte Apps in den Ruhezustand. Füge Tsuyu in den Akkueinstellungen zu \"Nie schlafende Apps\" hinzu.</string>
     <string name="diagnostics_vendor_huawei">EMUI und MagicOS beenden Apps im Hintergrund. Stelle Tsuyu unter App-Start auf \"Manuell verwalten\" und erlaube alles.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS und realme UI beenden Apps im Hintergrund und schalten womöglich das Debugging über WLAN aus. Erlaube Tsuyu in den Akkueinstellungen die Hintergrundaktivität. Wenn Apps keinen Zugriff erhalten, aktiviere in den Entwickleroptionen \"Berechtigungsüberwachung deaktivieren\" und starte Tsuyu neu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS und realme UI beenden Apps im Hintergrund und schalten womöglich das Debugging über WLAN aus. Erlaube Tsuyu in den Akkueinstellungen die Hintergrundaktivität. Wenn Apps keinen Zugriff erhalten, aktiviere in den Entwickleroptionen \"Berechtigungsüberwachung deaktivieren\" (ColorOS 17: \"Disable system optimization\") und starte Tsuyu neu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS und OriginOS beenden Apps im Hintergrund. Erlaube Tsuyu hohen Stromverbrauch im Hintergrund.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS und itel OS schließen Apps im Hintergrund. Erlaube Tsuyu den Autostart und setze die Akkunutzung auf \"Nicht eingeschränkt\". Wenn die Kopplung über die Benachrichtigung nicht klappt, aktiviere \"Kopplung im Dialog\" in den Einstellungen.</string>
     <string name="settings_advanced">Erweitert</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu startet …</string>
     <string name="notification_service_start_failed">Tsuyu konnte nicht starten.</string>
     <string name="start_failed_no_binder">Der Dienst wurde gestartet, hat aber innerhalb einer Minute nicht geantwortet. Versuche es noch einmal. Passiert das jedes Mal, zeigt die Diagnose, was dein Gerät braucht.</string>
-    <string name="start_failed_no_binder_oppo">Der Dienst wurde gestartet, hat aber nicht geantwortet. ColorOS, OxygenOS und realme UI blockieren ihn, bis in den Entwickleroptionen „Berechtigungsüberwachung deaktivieren“ eingeschaltet ist. Schalte es ein und starte dann erneut.</string>
+    <string name="start_failed_no_binder_oppo">Der Dienst wurde gestartet, hat aber nicht geantwortet. ColorOS, OxygenOS und realme UI blockieren ihn, bis in den Entwickleroptionen „Berechtigungsüberwachung deaktivieren“ (ColorOS 17: \"Disable system optimization\") eingeschaltet ist. Schalte es ein und starte dann erneut.</string>
     <string name="start_failed_other">Die Diagnose zeigt, was fehlt. Die technischen Details stehen im Protokoll.</string>
     <string name="notification_service_start_no_root">Root-Rechte wurden nicht erteilt.</string>
     <string name="notification_working">Läuft …</string>

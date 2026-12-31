@@ -3,6 +3,7 @@ package moe.shizuku.manager.adb
 import android.content.Context
 import android.widget.Toast
 import java.io.EOFException
+import java.io.IOException
 import java.net.SocketException
 import java.net.SocketTimeoutException
 import kotlin.concurrent.thread
@@ -16,6 +17,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.adb.AdbClient
 import moe.shizuku.manager.adb.AdbKey
 import moe.shizuku.manager.adb.PreferenceAdbKeyStore
+import moe.shizuku.manager.home.StartActions
 import moe.shizuku.manager.starter.Starter
 import moe.shizuku.manager.utils.ActivityLog
 import moe.shizuku.manager.utils.AdbEnvironment
@@ -23,22 +25,45 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
-import moe.shizuku.manager.utils.isAdbListening
-import moe.shizuku.manager.utils.isPortListening
+import moe.shizuku.manager.utils.isPortTaken
+import moe.shizuku.manager.utils.knownAdbTcpPort
 import moe.shizuku.manager.utils.UpdateRestart
 import rikka.shizuku.Shizuku
 
 object AdbStarter {
     private const val EXIT_WAIT_MS = 3_000L
+    private const val WIRELESS_WAIT_MS = 15_000L
 
     /**
      * Whether adbd has to start with TLS on [port]. It does for wireless debugging, whose port comes from a search that
      * every app can answer. Asked to sign without TLS, Tsuyu would do that for any app, and the TCP port of adbd takes
-     * the same signature. So only that port, as set in Tsuyu or as adbd reports it, goes without.
+     * the same signature. So only the port that adbd reports goes without.
      */
-    internal fun needsTls(port: Int, tcpSetting: Int, tcpProperty: Int) = port != tcpSetting && port != tcpProperty
+    internal fun needsTls(port: Int, adbTcpPort: Int = knownAdbTcpPort()) = port != adbTcpPort
 
-    private fun needsTls(port: Int) = needsTls(port, ShizukuSettings.getTcpPort(), EnvironmentUtils.getAdbTcpPort())
+    /**
+     * The port of wireless debugging once adbd has restarted for TCP mode, null if there is none. The start goes on there,
+     * because an app could have taken the TCP port before adbd, and without TLS Tsuyu would not notice.
+     */
+    private suspend fun wirelessPortAfterRestart(context: Context, key: AdbKey): Int? {
+        // Android would ask the user for every search.
+        if (StartActions.isLocalNetworkMissing(context)) return null
+        return withTimeoutOrNull(WIRELESS_WAIT_MS) {
+            var found: Int? = null
+            while (found == null) {
+                // The old port may still be known for a moment.
+                delay(500)
+                val port = AdbRoot.findPort(context) ?: break
+                try {
+                    AdbClient("127.0.0.1", port, key, tlsOnly = true).use { it.connect() }
+                    found = port
+                } catch (_: IOException) {
+                } catch (_: IllegalStateException) {
+                }
+            }
+            found
+        }
+    }
 
     // prepareOnly: switch adbd to the TCP port and stop there, without starting the server.
     // Returns the number of the start for ShizukuStateMachine.startEnded, null with prepareOnly.
@@ -61,8 +86,9 @@ object AdbStarter {
                 var activePort = port
                 val tcpMode = ShizukuSettings.getTcpMode()
                 val tcpPort = ShizukuSettings.getTcpPort()
-                // adbd would give up the port it has and wait for the other one for good.
-                val taken = tcpMode && activePort != tcpPort && isPortListening(tcpPort) && !isAdbListening(tcpPort)
+                val startTls = needsTls(port)
+                var tls = startTls
+                val taken = tcpMode && activePort != tcpPort && isPortTaken(tcpPort)
                 if (taken) {
                     if (prepareOnly) throw IllegalStateException("Another program uses port $tcpPort")
                     log?.invoke("Another program uses port $tcpPort. Starting without TCP mode.")
@@ -70,22 +96,23 @@ object AdbStarter {
                 if (tcpMode && activePort != tcpPort && !taken) {
                     log?.invoke("Connecting on port $activePort...")
 
-                    AdbClient("127.0.0.1", activePort, key, needsTls(activePort)).use { client ->
+                    AdbClient("127.0.0.1", activePort, key, tls).use { client ->
                         client.connect()
 
                         log?.invoke("Successfully connected on port $activePort...")
                         log?.invoke("\nRestarting in TCP mode port: $tcpPort")
 
-                        activePort = tcpPort
                         runCatching {
-                            client.command("tcpip:$activePort")
+                            client.command("tcpip:$tcpPort")
                         }.onFailure { if (it !is EOFException && it !is SocketException && it !is SocketTimeoutException && it !is AdbStreamRejectedException) throw it } // Expected when ADB restarts in TCP mode
                     }
+                    val wireless = if (startTls && !prepareOnly) wirelessPortAfterRestart(context, key) else null
+                    activePort = wireless ?: tcpPort
+                    tls = wireless != null
                 }
                 if (prepareOnly) return@withContext
-                ActivityLog.startPath = (if (needsTls(port)) "wireless" else "tcp") + ":$port"
+                ActivityLog.startPath = (if (startTls) "wireless" else "tcp") + ":$port"
         
-                val tls = needsTls(activePort)
                 val adbRoot = AdbRoot(context, key, activePort, tls, log).takeIf { ShizukuSettings.getAdbRoot() }
                 try {
                     val rooted = adbRoot?.begin() == true

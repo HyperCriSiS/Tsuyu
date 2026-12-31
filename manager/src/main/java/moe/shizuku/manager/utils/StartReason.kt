@@ -37,6 +37,9 @@ object StartReason {
         }?.let { ActivityLog.add(it) }
     }
 
+    /** Whether a start with this [reason] has not come up yet, as it may wait for Wi-Fi. */
+    fun isPending(reason: Reason): Boolean = prefs.getString(KEY_PENDING, null)?.startsWith("${reason.name}\t") == true
+
     /** The start that named its reason brought up no server, so the reason must not stick to another one. */
     fun onFailed() = prefs.edit().remove(KEY_PENDING).apply()
 

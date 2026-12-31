@@ -22,6 +22,19 @@ public class ShizukuConfigTest {
     @Rule
     public final TemporaryFolder folder = new TemporaryFolder();
 
+    /** One would end every start of the server. */
+    @Test
+    public void emptyEntriesAreDropped() {
+        ShizukuConfig config = parse("{\"version\":3,\"packages\":[null,{\"uid\":10123,\"flags\":2,\"packages\":[null,\"com.example.app\"],"
+                + "\"signers\":[null],\"services\":[null]}],\"timed\":[null,{\"uid\":10124,\"signers\":[null]}]}");
+        assertEquals(1, config.packages.size());
+        assertEquals(java.util.Collections.singletonList("com.example.app"), config.packages.get(0).packages);
+        assertTrue(config.packages.get(0).signers.isEmpty());
+        assertTrue(config.packages.get(0).services.isEmpty());
+        assertEquals(1, config.timed.size());
+        assertTrue(config.timed.get(0).signers.isEmpty());
+    }
+
     private static ShizukuConfig parse(String json) {
         return ShizukuConfig.parse(new StringReader(json));
     }

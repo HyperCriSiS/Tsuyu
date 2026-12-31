@@ -32,6 +32,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.*
 import androidx.preference.Preference.SummaryProvider
 import androidx.recyclerview.widget.RecyclerView
+import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.app.AppBarActivity
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -202,6 +203,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                             maybeToggleBatterySensitiveSetting(newValue) { result ->
                                 if (result) {
                                     ShizukuSettings.setStartOnBoot(context, newValue)
+                                    // Nor may the one of this boot come up later, once there is Wi-Fi.
+                                    if (!newValue && StartReason.isPending(StartReason.Reason.BOOT)) ShizukuReceiverStarter.cancel(context)
                                     isChecked = ShizukuSettings.getStartOnBoot(context)
                                     syncBootReminder()
                                     if (newValue) (activity as? HomeActivity)?.askForPermissions(localNetwork = true, notifications = true)

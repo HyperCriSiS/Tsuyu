@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">На MIUI и HyperOS также включите \"Отладка по USB (Настройки безопасности)\" и выберите для Tsuyu режим экономии заряда \"Нет ограничений\".</string>
     <string name="diagnostics_vendor_samsung">One UI отправляет неиспользуемые приложения в спящий режим. Добавьте Tsuyu в \"Никогда не спящие приложения\" в настройках батареи.</string>
     <string name="diagnostics_vendor_huawei">EMUI и MagicOS закрывают фоновые приложения. Выберите для Tsuyu \"Управлять вручную\" в настройках запуска приложений и разрешите всё.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS и realme UI останавливают фоновые приложения и могут отключать отладку по Wi-Fi. Разрешите Tsuyu фоновую активность в настройках батареи. Если приложения не получают доступ, включите \"Отключить мониторинг разрешений\" в разделе \"Для разработчиков\" и перезапустите Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS и realme UI останавливают фоновые приложения и могут отключать отладку по Wi-Fi. Разрешите Tsuyu фоновую активность в настройках батареи. Если приложения не получают доступ, включите \"Отключить мониторинг разрешений\" (ColorOS 17: \"Disable system optimization\") в разделе \"Для разработчиков\" и перезапустите Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS и OriginOS останавливают фоновые приложения. Разрешите Tsuyu высокое энергопотребление в фоне.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS и itel OS закрывают фоновые приложения. Разрешите автозапуск для Tsuyu и установите для него расход батареи \"Без ограничений\". Если подключение через уведомление не работает, включите \"Старый способ подключения\" в настройках.</string>
     <string name="settings_advanced">Дополнительно</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu запускается…</string>
     <string name="notification_service_start_failed">Не удалось запустить Tsuyu.</string>
     <string name="start_failed_no_binder">Служба запущена, но не ответила в течение минуты. Повторите попытку. Если это происходит каждый раз, раздел \"Диагностика\" покажет, что нужно вашему устройству.</string>
-    <string name="start_failed_no_binder_oppo">Служба запущена, но не ответила. ColorOS, OxygenOS и realme UI блокируют её, пока в разделе \"Для разработчиков\" не включён параметр \"Отключить мониторинг разрешений\". Включите его и запустите снова.</string>
+    <string name="start_failed_no_binder_oppo">Служба запущена, но не ответила. ColorOS, OxygenOS и realme UI блокируют её, пока в разделе \"Для разработчиков\" не включён параметр \"Отключить мониторинг разрешений\" (ColorOS 17: \"Disable system optimization\"). Включите его и запустите снова.</string>
     <string name="start_failed_other">Раздел \"Диагностика\" покажет, чего не хватает. Технические подробности в журнале.</string>
     <string name="notification_service_start_no_root">Доступ root не предоставлен.</string>
     <string name="notification_working">Выполняется…</string>

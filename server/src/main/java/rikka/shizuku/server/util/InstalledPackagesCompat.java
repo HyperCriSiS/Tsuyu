@@ -1,5 +1,6 @@
 package rikka.shizuku.server.util;
 
+import android.content.pm.IPackageManager;
 import android.content.pm.PackageInfo;
 import android.os.Build;
 import android.util.Log;
@@ -9,11 +10,17 @@ import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.List;
 
+import rikka.hidden.compat.util.SystemServiceBinder;
+
 public final class InstalledPackagesCompat {
 
     private static final String TAG = "InstalledPackagesCompat";
     private static final int ANDROID_13 = 33;
     private static final String PARCELED_LIST_SLICE = "android.content.pm.ParceledListSlice";
+
+    /** In the app, its calls go through the server, see ShizukuSystemApis. */
+    private static final SystemServiceBinder<IPackageManager> PACKAGE_MANAGER =
+            new SystemServiceBinder<>("package", IPackageManager.Stub::asInterface);
 
     private InstalledPackagesCompat() {
     }
@@ -40,7 +47,7 @@ public final class InstalledPackagesCompat {
             Log.d(TAG, "getInstalledPackagesAsUser failed, falling back to hidden API", e);
         }
 
-        Object packageManager = getPackageManager();
+        Object packageManager = PACKAGE_MANAGER.get();
         Method method;
         Object result;
 
@@ -63,14 +70,6 @@ public final class InstalledPackagesCompat {
         }
 
         throw new IllegalStateException("Unsupported getInstalledPackages return type: " + resultClassName);
-    }
-
-    private static Object getPackageManager() throws ReflectiveOperationException {
-        Class<?> servicesClass = Class.forName("rikka.hidden.compat.Services");
-        var field = servicesClass.getDeclaredField("packageManager");
-        field.setAccessible(true);
-        Object service = field.get(null);
-        return service.getClass().getMethod("get").invoke(service);
     }
 
     private static Object getContextPackageManager() throws ReflectiveOperationException {

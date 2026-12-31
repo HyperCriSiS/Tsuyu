@@ -57,7 +57,7 @@ Some manufacturers take rights away from adb. Tsuyu then starts, but apps cannot
 | Device | Option |
 |---|---|
 | Xiaomi, Redmi, POCO | Turn on **USB debugging (Security settings)** |
-| OPPO, OnePlus, realme | Turn on **Disable permission monitoring** |
+| OPPO, OnePlus, realme | Turn on **Disable permission monitoring**. On ColorOS 17 it is called **Disable system optimization** |
 
 Other manufacturers may use other names. On some OnePlus and OPPO devices with Android 17 the option is gone. An app that Tsuyu cannot give the permission to can still be allowed with **Allow anyway**. With root, none of this applies.
 
@@ -143,6 +143,8 @@ Apps can still ask for access, and the tile, the shortcuts and the automation ke
 
 - `rish` opens a shell.
 - `rish -c 'ls /data/local/tmp'` runs a single command.
+
+Jobs of cron and widgets start without some variables of Android that `rish` needs. It then takes them from a terminal session that is open. If there is none, it says so, and you can set `BOOTCLASSPATH` and `DEX2OATBOOTCLASSPATH` in your script. `env` in a terminal shows their values, which change with each system update.
 
 The terminal app asks for access the first time, like any other app. What it left running in the background ends when it loses its access.
 

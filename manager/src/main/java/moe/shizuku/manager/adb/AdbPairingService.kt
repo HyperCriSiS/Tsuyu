@@ -19,6 +19,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import moe.shizuku.manager.MainActivity
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
@@ -38,6 +39,9 @@ class AdbPairingService : Service() {
 
         const val NOTIFICATION_CHANNEL = "adb_pairing"
         const val NOTIFICATION_ID = 1
+
+        // Long enough for a busy phone. After that the result is shown in any case.
+        private const val DETACH_MS = 2_000L
 
         private const val tag = "AdbPairingService"
 
@@ -225,8 +229,8 @@ class AdbPairingService : Service() {
         return workingNotification
     }
 
-    private fun handleResult(success: Boolean, exception: Throwable?) {
-        stopForeground(STOP_FOREGROUND_DETACH)
+    private suspend fun handleResult(success: Boolean, exception: Throwable?) {
+        detachNotification()
         ActivityLog.addPairing(success, exception)
 
         val title: String
@@ -291,6 +295,20 @@ class AdbPairingService : Service() {
                 .build()
         )
         stopSelf()
+    }
+
+    /**
+     * Android posts the notification of the service once more to make it a normal one, a moment after this call. A result
+     * that is posted before that is lost to it, and the pairing seems to go on forever.
+     */
+    private suspend fun detachNotification() {
+        stopForeground(STOP_FOREGROUND_DETACH)
+        val manager = getSystemService(NotificationManager::class.java)
+        withTimeoutOrNull(DETACH_MS) {
+            while (manager.activeNotifications.any {
+                    it.id == NOTIFICATION_ID && it.notification.flags and Notification.FLAG_FOREGROUND_SERVICE != 0
+                }) delay(20)
+        }
     }
 
     private val launchIntent by unsafeLazy {

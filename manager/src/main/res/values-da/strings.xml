@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">På MIUI og HyperOS skal du også slå \"USB-fejlfinding (Sikkerhedsindstillinger)\" til og sætte batterisparer for Tsuyu til \"Ingen begrænsninger\".</string>
     <string name="diagnostics_vendor_samsung">One UI sætter ubrugte apps i dvale. Føj Tsuyu til \"Apps, der aldrig sover\" i batteriindstillingerne.</string>
     <string name="diagnostics_vendor_huawei">EMUI og MagicOS lukker apps i baggrunden. Sæt Tsuyu til \"Administrer manuelt\" under appstart, og tillad alt.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS og realme UI stopper apps i baggrunden og kan slå trådløs fejlfinding fra. Tillad baggrundsaktivitet for Tsuyu i dens batteriindstillinger. Hvis apps ikke kan få adgang, så slå \"Deaktiver overvågning af tilladelser\" til i Udviklerindstillinger, og genstart Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS og realme UI stopper apps i baggrunden og kan slå trådløs fejlfinding fra. Tillad baggrundsaktivitet for Tsuyu i dens batteriindstillinger. Hvis apps ikke kan få adgang, så slå \"Deaktiver overvågning af tilladelser\" (ColorOS 17: \"Disable system optimization\") til i Udviklerindstillinger, og genstart Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS og OriginOS stopper apps i baggrunden. Tillad højt strømforbrug i baggrunden for Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS og itel OS lukker apps i baggrunden. Tillad automatisk start for Tsuyu, og sæt dens batteriforbrug til \"Ubegrænset\". Hvis parring med notifikationen ikke virker, så slå \"Ældre parring\" til i Indstillinger.</string>
     <string name="settings_advanced">Avanceret</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu starter…</string>
     <string name="notification_service_start_failed">Tsuyu kunne ikke starte.</string>
     <string name="start_failed_no_binder">Tjenesten blev startet, men svarede ikke inden for et minut. Prøv igen. Hvis det sker hver gang, viser Diagnostik, hvad din enhed har brug for.</string>
-    <string name="start_failed_no_binder_oppo">Tjenesten blev startet, men svarede ikke. ColorOS, OxygenOS og realme UI blokerer den, indtil “Deaktiver overvågning af tilladelser” er slået til under Udviklerindstillinger. Slå det til, og start igen.</string>
+    <string name="start_failed_no_binder_oppo">Tjenesten blev startet, men svarede ikke. ColorOS, OxygenOS og realme UI blokerer den, indtil “Deaktiver overvågning af tilladelser” (ColorOS 17: \"Disable system optimization\") er slået til under Udviklerindstillinger. Slå det til, og start igen.</string>
     <string name="start_failed_other">Diagnostik viser, hvad der mangler. De tekniske detaljer står i loggen.</string>
     <string name="notification_service_start_no_root">Root-adgang blev ikke givet.</string>
     <string name="notification_working">Arbejder…</string>

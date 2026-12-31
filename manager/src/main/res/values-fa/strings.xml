@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">در MIUI و HyperOS، \"اشکال‌زدایی USB (تنظیمات امنیتی)\" را هم روشن کنید و ذخیره باتری Tsuyu را روی \"بدون محدودیت\" بگذارید.</string>
     <string name="diagnostics_vendor_samsung">One UI برنامه‌های استفاده‌نشده را به خواب می‌برد. در تنظیمات باتری، Tsuyu را به \"برنامه‌های همیشه بیدار\" اضافه کنید.</string>
     <string name="diagnostics_vendor_huawei">EMUI و MagicOS برنامه‌های پس‌زمینه را می‌بندند. Tsuyu را در بخش اجرای برنامه‌ها روی \"مدیریت دستی\" بگذارید و همه چیز را مجاز کنید.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS و realme UI برنامه‌های پس‌زمینه را متوقف می‌کنند و ممکن است اشکال‌زدایی بی‌سیم را خاموش کنند. در تنظیمات باتری Tsuyu، فعالیت در پس‌زمینه را برای آن مجاز کنید. اگر برنامه‌ها دسترسی نمی‌گیرند، \"غیرفعال کردن نظارت بر مجوزها\" را در گزینه‌های توسعه‌دهنده روشن کنید و Tsuyu را دوباره راه‌اندازی کنید.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS و realme UI برنامه‌های پس‌زمینه را متوقف می‌کنند و ممکن است اشکال‌زدایی بی‌سیم را خاموش کنند. در تنظیمات باتری Tsuyu، فعالیت در پس‌زمینه را برای آن مجاز کنید. اگر برنامه‌ها دسترسی نمی‌گیرند، \"غیرفعال کردن نظارت بر مجوزها\" (ColorOS 17: \"Disable system optimization\") را در گزینه‌های توسعه‌دهنده روشن کنید و Tsuyu را دوباره راه‌اندازی کنید.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS و OriginOS برنامه‌های پس‌زمینه را متوقف می‌کنند. مصرف زیاد انرژی در پس‌زمینه را برای Tsuyu مجاز کنید.</string>
     <string name="diagnostics_vendor_transsion">HiOS، XOS و itel OS برنامه‌های پس‌زمینه را می‌بندند. اجازهٔ شروع خودکار را به Tsuyu بدهید و مصرف باتری آن را روی \"بدون محدودیت\" بگذارید. اگر جفت‌سازی از طریق اعلان کار نمی‌کند، \"جفت‌سازی قدیمی\" را در تنظیمات روشن کنید.</string>
     <string name="settings_advanced">پیشرفته</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu در حال شروع است…</string>
     <string name="notification_service_start_failed">Tsuyu شروع نشد.</string>
     <string name="start_failed_no_binder">سرویس راه‌اندازی شد اما ظرف یک دقیقه پاسخ نداد. دوباره امتحان کنید. اگر هر بار این اتفاق می‌افتد، عیب‌یابی نشان می‌دهد دستگاهتان به چه چیزی نیاز دارد.</string>
-    <string name="start_failed_no_binder_oppo">سرویس راه‌اندازی شد اما پاسخ نداد. ColorOS، OxygenOS و realme UI تا زمانی که «غیرفعال کردن نظارت بر مجوزها» در گزینه‌های برنامه‌نویس روشن نشود آن را مسدود می‌کنند. آن را روشن کنید و دوباره شروع کنید.</string>
+    <string name="start_failed_no_binder_oppo">سرویس راه‌اندازی شد اما پاسخ نداد. ColorOS، OxygenOS و realme UI تا زمانی که «غیرفعال کردن نظارت بر مجوزها» (ColorOS 17: \"Disable system optimization\") در گزینه‌های برنامه‌نویس روشن نشود آن را مسدود می‌کنند. آن را روشن کنید و دوباره شروع کنید.</string>
     <string name="start_failed_other">عیب‌یابی نشان می‌دهد چه چیزی کم است. جزئیات فنی در Log است.</string>
     <string name="notification_service_start_no_root">دسترسی root داده نشد.</string>
     <string name="notification_working">در حال کار…</string>
