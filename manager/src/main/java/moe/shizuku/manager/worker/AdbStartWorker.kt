@@ -243,6 +243,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
                 // Queued while there was a Wi-Fi, the worker is not stopped when it goes.
                 val connectivity = applicationContext.getSystemService(ConnectivityManager::class.java)
+                val serverWatch: (ShizukuStateMachine.State) -> Unit = {
+                    if (it == ShizukuStateMachine.State.RUNNING && isNewServer(oldBinder, Shizuku.getBinder())) close(startedElsewhere())
+                }
                 val wifiLost = object : ConnectivityManager.NetworkCallback() {
                     override fun onLost(network: Network) {
                         launch {
@@ -253,6 +256,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     }
                 }
                 connectivity.registerNetworkCallback(anyWifi(), wifiLost)
+                ShizukuStateMachine.addListener(serverWatch)
 
                 if (!SettingsHelper.setWireless(applicationContext, true)) {
                     // It may be on already, so the search goes on.
@@ -267,6 +271,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     timeoutJob?.cancel()
                     cr.unregisterContentObserver(observer)
                     connectivity.unregisterNetworkCallback(wifiLost)
+                    ShizukuStateMachine.removeListener(serverWatch)
                     unlockReceiver?.let { applicationContext.unregisterReceiver(it) }
                     // Without a port the start never comes to switch wireless debugging off again.
                     if (turnsOffAfterSearch(found.get(), wifiWasOn)) SettingsHelper.setWireless(applicationContext, false)
@@ -274,6 +279,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }.first()
             
             BootLog.add(BootLog.Event.PORT_FOUND, port.toString())
+            if (isNewServer(oldBinder, Shizuku.getBinder()?.takeIf { it.isBinderAlive })) throw startedElsewhere()
             start = AdbStarter.startAdb(applicationContext, port, prepareOnly = prepareOnly)
             if (prepareOnly) {
                 // The server stays down. Later starts find the open port and need no Wi-Fi.
@@ -347,6 +353,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
             }
         }
     }
+
+    /** A server came up in another way meanwhile. Going on would end it, so this ends the attempt, which then counts as a success. */
+    private fun startedElsewhere() = TimeoutException("Tsuyu was started in another way")
 
     /** Whether the user stopped this start, or another one took its place. Then it has no say in the notification any more. */
     private fun isCanceled() =

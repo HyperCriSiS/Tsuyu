@@ -16,6 +16,7 @@ import android.icu.util.MeasureUnit
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.Process
 import android.os.SystemClock
 import android.text.InputType
 import android.text.TextUtils
@@ -30,9 +31,14 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.updatePadding
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import android.widget.Toast
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
@@ -43,6 +49,7 @@ import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.utils.Logger.LOGGER
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.ShizukuStateMachine
+import moe.shizuku.manager.utils.ShizukuSystemApis
 import rikka.html.text.HtmlCompat
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
@@ -201,6 +208,26 @@ class RequestPermissionActivity : AppActivity() {
 
     private var dialog: Dialog? = null
 
+    /** Closes the request of an app that is removed meanwhile. Android tells Tsuyu only of some apps, the server knows all. */
+    private suspend fun watchRemovals() {
+        while (true) {
+            delay(1000)
+            val waiting = requests.toList()
+            val gone = withContext(Dispatchers.IO) { waiting.filter(::isRemoved) }
+            // Another one may be on the screen by now.
+            val shown = requests.firstOrNull()
+            requests.removeAll(gone)
+            if (shown != null && shown in gone) dialog?.dismiss()
+        }
+    }
+
+    private fun isRemoved(request: Intent): Boolean {
+        fun uidOf(name: String, uid: Int) = ShizukuSystemApis.getPackageInfo(name, 0, uid / 100000)?.applicationInfo?.uid
+        return uidOf(request.app!!.packageName, request.uid) != request.uid &&
+            // Without an answer about Tsuyu itself it was the question that failed.
+            uidOf(packageName, Process.myUid()) != null
+    }
+
     /** @return false if the answer did not reach the server */
     private fun setResult(request: Intent, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false): Boolean {
         requests.remove(request)
@@ -268,6 +295,7 @@ class RequestPermissionActivity : AppActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { watchRemovals() } }
         receive(savedInstanceState?.getParcelableArrayList<Intent>("requests") ?: listOf(intent))
     }
 
@@ -329,7 +357,8 @@ class RequestPermissionActivity : AppActivity() {
 
         val canGrant = checkSelfPermission(
             onDeny = {
-                requests.firstOrNull()?.let { setResult(it, allowed = false, onetime = true) }
+                // Another app is first when this one was removed.
+                requests.firstOrNull()?.takeIf { it.uid == request.uid }?.let { setResult(it, allowed = false, onetime = true) }
                 showNext()
             },
             onAllowAnyway = { showRequest(request.uid, label, app.packageName, configOnly = true) }

@@ -10,6 +10,17 @@ import android.os.SystemClock;
 import android.util.Log;
 import android.util.Pair;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 import moe.shizuku.api.BinderContainer;
@@ -57,6 +68,14 @@ public class ServiceStarter {
             "--nice-name='%s' moe.shizuku.starter.ServiceStarter " +
             "--manager='%s' --package='%s' --class='%s' --uid=%d%s &";
 
+    // The same with everything but the process name on the standard input, next to the token, see needsShortCommand().
+    private static final String SHORT_USER_SERVICE_CMD_FORMAT = "echo '%s' | CLASSPATH='%s' " + TOKEN_ENV + "='%s' %s%s /system/bin " +
+            "--nice-name='%s' moe.shizuku.starter.ServiceStarter &";
+
+    // What the process name may take of the short command line, in bytes. The rest is about 90.
+    private static final int MAX_PACKAGE_BYTES = 64;
+    private static final int MAX_SUFFIX_BYTES = 40;
+
     // DeathRecipient will automatically be unlinked when all references to the
     // binder is dropped, so we hold the reference here.
     @SuppressWarnings("FieldCanBeLocal")
@@ -65,6 +84,61 @@ public class ServiceStarter {
     /** Between single quotes, what an app chose stays one word of the command, whatever is in it. */
     private static String escape(String value) {
         return value.replace("'", "'\\''");
+    }
+
+    /**
+     * The media encoders of Samsung end a process whose command line is longer than about 256 bytes. The new name does not
+     * make it shorter: the kernel keeps the length it had at the start. Seen up to Android 13, fine from Android 14 on.
+     */
+    public static boolean needsShortCommand(String manufacturer, int sdk) {
+        return "samsung".equalsIgnoreCase(manufacturer) && sdk <= 33;
+    }
+
+    private static String encode(String value) {
+        try {
+            return URLEncoder.encode(value, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    /** The start of the value that takes at most this many bytes. */
+    private static String limit(String value, int maxBytes) {
+        while (value.getBytes(StandardCharsets.UTF_8).length > maxBytes) {
+            value = value.substring(0, value.offsetByCodePoints(value.length(), -1));
+        }
+        return value;
+    }
+
+    public static String shortCommandForUserService(String appProcess, String managerApkPath, String managerPackageName, String id, String token, String packageName, String classname, String processNameSuffix, int callingUid, boolean debug) {
+        List<String> details = new ArrayList<>(Arrays.asList("--token=" + token, "--manager=" + managerPackageName,
+                "--package=" + packageName, "--class=" + classname, "--uid=" + callingUid));
+        if (debug) details.add("--debug-name=" + packageName + ":" + processNameSuffix);
+
+        StringBuilder line = new StringBuilder();
+        for (String detail : details) {
+            // Leaves nothing that means something to a shell, and no space.
+            line.append(line.length() == 0 ? "" : " ").append(encode(detail));
+        }
+        String processName = limit(packageName, MAX_PACKAGE_BYTES) + ":" + limit(String.valueOf(processNameSuffix), MAX_SUFFIX_BYTES);
+        return String.format(Locale.ENGLISH, SHORT_USER_SERVICE_CMD_FORMAT,
+                line, managerApkPath, id, appProcess, debug ? (" " + DEBUG_ARGS) : "", escape(processName));
+    }
+
+    /** The arguments that came with a short command, or null without them. */
+    static String[] readDetails(InputStream in) {
+        try {
+            String line = new BufferedReader(new InputStreamReader(in)).readLine();
+            if (line == null) return null;
+            String[] details = line.split(" ");
+            for (int i = 0; i < details.length; i++) {
+                details[i] = URLDecoder.decode(details[i], "UTF-8");
+            }
+            return details;
+        } catch (IOException | IllegalArgumentException e) {
+            Log.e(TAG, "unable to read what to start", e);
+            return null;
+        }
     }
 
     public static String commandForUserService(String appProcess, String managerApkPath, String managerPackageName, String id, String token, String packageName, String classname, String processNameSuffix, int callingUid, boolean debug) {
@@ -80,6 +154,15 @@ public class ServiceStarter {
     public static void main(String[] args) {
         if (Looper.getMainLooper() == null) {
             Looper.prepareMainLooper();
+        }
+
+        if (args.length == 0) {
+            args = readDetails(System.in);
+            if (args == null) {
+                Log.e(TAG, "started without telling what to start, exiting");
+                System.exit(1);
+                return;
+            }
         }
 
         for (String arg : args) {

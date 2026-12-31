@@ -1,5 +1,6 @@
 package moe.shizuku.manager.adb
 
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -14,19 +15,19 @@ class AdbKeyLoadTest {
 
     @Test
     fun createsAKeyWhenNothingIsStored() {
-        assertEquals("new", loadOrCreate(null, { "old" }, create))
+        assertEquals("new", loadOrCreate(null, false, { "old" }, create))
     }
 
     @Test
     fun usesTheStoredKey() {
-        assertEquals("old", loadOrCreate(byteArrayOf(1), { "old" }, create))
+        assertEquals("old", loadOrCreate(byteArrayOf(1), false, { "old" }, create))
         assertEquals(0, created)
     }
 
     @Test
     fun keepsTheStoredKeyWhenReadingItFails() {
         val e = assertThrows(AdbKeyException::class.java) {
-            loadOrCreate(byteArrayOf(1), { throw ProviderException("Keystore busy") }, create)
+            loadOrCreate(byteArrayOf(1), false, { throw ProviderException("Keystore busy") }, create)
         }
         assertEquals(ProviderException::class.java, e.cause!!.javaClass)
         assertEquals(0, created)
@@ -34,11 +35,24 @@ class AdbKeyLoadTest {
 
     @Test
     fun replacesAKeyWhoseEncryptionKeyIsGone() {
-        assertEquals("new", loadOrCreate(byteArrayOf(1), { throw AEADBadTagException() }, create))
+        assertEquals("new", loadOrCreate(byteArrayOf(1), false, { throw AEADBadTagException() }, create))
+    }
+
+    @Test
+    fun keepsTheStoredKeyWhenTheKeystoreServiceFails() {
+        assertThrows(AdbKeyException::class.java) {
+            loadOrCreate(byteArrayOf(1), false, { throw InvalidKeyException("Keystore operation failed") }, create)
+        }
+        assertEquals(0, created)
+    }
+
+    @Test
+    fun pairingReplacesAKeyThatTheKeystoreServiceCannotRead() {
+        assertEquals("new", loadOrCreate(byteArrayOf(1), true, { throw InvalidKeyException("Keystore operation failed") }, create))
     }
 
     @Test
     fun replacesAKeyWhoseEncryptionKeyIsInvalidated() {
-        assertEquals("new", loadOrCreate(byteArrayOf(1), { throw InvalidKeyException() }, create))
+        assertEquals("new", loadOrCreate(byteArrayOf(1), false, { throw KeyPermanentlyInvalidatedException() }, create))
     }
 }

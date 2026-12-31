@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/icon.svg" alt="Tsuyu icon" width="128"></p>
+<div align="center">
+
+<img src="docs/icon.svg" alt="Tsuyu icon" width="128">
 
 # Tsuyu
 
@@ -9,6 +11,8 @@
 [![Android](https://img.shields.io/badge/Android-7%20to%2018%20Beta%202-3DDC84?logo=android&logoColor=white)](https://github.com/HyperCriSiS/Tsuyu/actions/workflows/emulator.yml)
 [![License](https://img.shields.io/github/license/HyperCriSiS/Tsuyu)](LICENSE)
 [![Languages](https://img.shields.io/badge/Languages-56-blue)](manager/src/main/res)
+
+</div>
 
 Tsuyu lets other apps use system functions with ADB or root privileges, without a computer at hand. It continues [Shizuku](https://github.com/RikkaApps/Shizuku), based on the fork by [thedjchi](https://github.com/thedjchi/Shizuku), and works with every app that supports Shizuku.
 

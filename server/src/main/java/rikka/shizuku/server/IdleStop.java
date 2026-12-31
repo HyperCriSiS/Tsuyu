@@ -15,6 +15,9 @@ final class IdleStop {
     /** While a user service or a remote process lives, the server looks again this often at most. */
     static final long BUSY_CHECK_MS = 5 * 60 * 1000;
 
+    /** How long the manager of each user gets to hear of the end. */
+    static final long TELL_TIMEOUT_MS = 5000;
+
     /** Set while the server is about to exit: it hands out its binder no more. */
     static volatile boolean stopping;
 

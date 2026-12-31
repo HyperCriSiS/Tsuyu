@@ -243,7 +243,7 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
         if (job?.isActive == true) return
         job = viewModelScope.launch(Dispatchers.IO) {
             val key = try {
-                AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku")
+                AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku", forPairing = true)
             } catch (e: Throwable) {
                 e.printStackTrace()
                 onPaired(AdbKeyException(e))

@@ -23,6 +23,8 @@ import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.TrustedWifi
+import moe.shizuku.manager.utils.isAdbListening
+import moe.shizuku.manager.utils.isPortListening
 import moe.shizuku.manager.utils.UpdateRestart
 import rikka.shizuku.Shizuku
 
@@ -59,7 +61,13 @@ object AdbStarter {
                 var activePort = port
                 val tcpMode = ShizukuSettings.getTcpMode()
                 val tcpPort = ShizukuSettings.getTcpPort()
-                if (tcpMode && activePort != tcpPort) {
+                // adbd would give up the port it has and wait for the other one for good.
+                val taken = tcpMode && activePort != tcpPort && isPortListening(tcpPort) && !isAdbListening(tcpPort)
+                if (taken) {
+                    if (prepareOnly) throw IllegalStateException("Another program uses port $tcpPort")
+                    log?.invoke("Another program uses port $tcpPort. Starting without TCP mode.")
+                }
+                if (tcpMode && activePort != tcpPort && !taken) {
                     log?.invoke("Connecting on port $activePort...")
 
                     AdbClient("127.0.0.1", activePort, key, needsTls(activePort)).use { client ->

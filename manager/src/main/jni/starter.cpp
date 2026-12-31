@@ -6,11 +6,13 @@
 #include <ctime>
 #include <cstring>
 #include <libgen.h>
+#include <sys/file.h>
 #include <sys/stat.h>
 #include <sys/system_properties.h>
 #include <cerrno>
 #include <string>
 #include <termios.h>
+#include <paths.h>
 #include "android.h"
 #include "misc.h"
 #include "selinux.h"
@@ -58,9 +60,30 @@ static void drop_inherited_files() {
     closedir(dir);
 }
 
+/**
+ * A terminal app may have set these for its own programs. The server and all commands that apps start through it inherit
+ * them: libraries of that app would be loaded there, and its programs would run in place of those of Android.
+ */
+static void drop_inherited_environment() {
+    for (char **var = environ; *var;) {
+        if (strncmp(*var, "LD_", 3) != 0) {
+            ++var;
+            continue;
+        }
+        std::string name(*var, strcspn(*var, "="));
+        // Moves the ones behind it up.
+        if (unsetenv(name.c_str()) != 0) ++var;
+    }
+    // The programs of an app lie under /data. Those of Android come first then, and the others stay: su may be among them.
+    const char *path = getenv("PATH");
+    if (!path || !strstr(path, "/data/") || strncmp(path, _PATH_DEFPATH, strlen(_PATH_DEFPATH)) == 0) return;
+    setenv("PATH", (_PATH_DEFPATH ":" + std::string(path)).c_str(), true);
+}
+
 static void run_server(const char *dex_path, const char *main_class, const char *process_name) {
     // Set when the shell of an app starts the server, whose children are not that app's. See ClientEnv.java.
     unsetenv("TSUYU_CLIENT_UID");
+    drop_inherited_environment();
     if (setenv("CLASSPATH", dex_path, true)) {
         LOGE("can't set CLASSPATH\n");
         exit(EXIT_FATAL_SET_CLASSPATH);
@@ -214,6 +237,38 @@ static int switch_cgroup() {
     return -1;
 }
 
+/** Any app can give a process of its own the name of the server, but only adb and root start the server. */
+static bool is_server(pid_t pid) {
+    char path[32];
+    snprintf(path, sizeof(path), "/proc/%d", pid);
+    struct stat st{};
+    if (stat(path, &st) != 0 || (st.st_uid != 0 && st.st_uid != 2000)) return false;
+
+    // One more than is read, so that an empty string ends it.
+    char args[4097]{};
+    if (get_proc_name(pid, args, sizeof(args) - 1) != 0) return false;
+    if (strcmp(SERVER_NAME, args) == 0) return true;
+    // app_process takes the name on a moment after its start.
+    for (const char *arg = args; *arg; arg += strlen(arg) + 1) {
+        if (strcmp("--nice-name=" SERVER_NAME, arg) == 0) return true;
+    }
+    return false;
+}
+
+/**
+ * Two starts at once would not see the server of each other, and both would stay. So the second one waits until the first
+ * is over and its server can be told by its command line: the lock is held by this process and by the server up to its exec.
+ */
+static void wait_for_other_starts() {
+    // Apps cannot open the folder, so they cannot hold up a start.
+    int fd = open("/data/local/tmp", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    for (int i = 0; fd != -1 && i < 100; ++i) {
+        if (flock(fd, LOCK_EX | LOCK_NB) == 0) return;
+        usleep(100 * 1000);
+    }
+    printf("warn: can't wait for other starts\n");
+}
+
 int main(int argc, char *argv[]) {
     std::string apk_path;
     for (int i = 0; i < argc; ++i) {
@@ -259,29 +314,6 @@ int main(int argc, char *argv[]) {
     printf("info: starter begin\n");
     fflush(stdout);
 
-    // kill old server
-    printf("info: killing old process...\n");
-    fflush(stdout);
-
-    foreach_proc([](pid_t pid) {
-        if (pid == getpid()) return;
-
-        char name[1024];
-        if (get_proc_name(pid, name, 1024) != 0) return;
-
-        if (strcmp(SERVER_NAME, name) != 0)
-            return;
-
-        if (kill(pid, SIGKILL) == 0)
-            printf("info: killed %d (%s)\n", pid, name);
-        else if (errno == EPERM) {
-            perrorf("fatal: can't kill %d, please try to stop existing Shizuku from app first.\n", pid);
-            exit(EXIT_FATAL_KILL);
-        } else {
-            printf("warn: failed to kill %d (%s)\n", pid, name);
-        }
-    });
-
     if (access(apk_path.c_str(), R_OK) == 0) {
         printf("info: use apk path from argv\n");
         fflush(stdout);
@@ -315,6 +347,26 @@ int main(int argc, char *argv[]) {
         perrorf("fatal: can't access manager %s\n", apk_path.c_str());
         exit(EXIT_FATAL_PM_PATH);
     }
+
+    // Only now: a start that cannot go on must not cost the server that runs.
+    wait_for_other_starts();
+
+    // kill old server
+    printf("info: killing old process...\n");
+    fflush(stdout);
+
+    foreach_proc([](pid_t pid) {
+        if (pid == getpid() || !is_server(pid)) return;
+
+        if (kill(pid, SIGKILL) == 0)
+            printf("info: killed %d (%s)\n", pid, SERVER_NAME);
+        else if (errno == EPERM) {
+            perrorf("fatal: can't kill %d, please try to stop existing Shizuku from app first.\n", pid);
+            exit(EXIT_FATAL_KILL);
+        } else {
+            printf("warn: failed to kill %d (%s)\n", pid, SERVER_NAME);
+        }
+    });
 
     printf("info: starting server...\n");
     fflush(stdout);

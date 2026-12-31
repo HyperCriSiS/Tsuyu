@@ -12,6 +12,10 @@ android {
         buildConfigField "String", "MANAGER_APPLICATION_ID", "\"${project(':manager').android.defaultConfig.applicationId}\""
         buildConfigField "int", "MANAGER_VERSION_CODE", "${rootProject.ext.versionCode}"
     }
+    testOptions {
+        // A binder of our own can be created in a test then.
+        unitTests.returnDefaultValues = true
+    }
     lint {
         baseline = file("lint-baseline.xml")
     }
