@@ -1,6 +1,4 @@
 #include <sys/types.h>
-#include <sys/sendfile.h>
-#include <sys/stat.h>
 #include <zconf.h>
 #include <dirent.h>
 #include <fcntl.h>
@@ -8,7 +6,6 @@
 #include <cstring>
 #include <cstdlib>
 #include <sched.h>
-#include <cctype>
 #include <cerrno>
 #include "misc.h"
 
@@ -43,67 +40,6 @@ int is_num(const char *s) {
     return 1;
 }
 
-int copyfileat(int src_path_fd, const char *src_path, int dst_path_fd, const char *dst_path) {
-    int src_fd;
-    int dst_fd;
-    struct stat stat_buf{};
-    int64_t size_remaining;
-    size_t count;
-    ssize_t result;
-
-    if ((src_fd = openat(src_path_fd, src_path, O_RDONLY)) == -1)
-        return -1;
-
-    if (fstat(src_fd, &stat_buf) == -1)
-        return -1;
-
-    dst_fd = openat(dst_path_fd, dst_path, O_WRONLY | O_CREAT | O_TRUNC, stat_buf.st_mode);
-    if (dst_fd == -1) {
-        close(src_fd);
-        return -1;
-    }
-
-    size_remaining = stat_buf.st_size;
-    for (;;) {
-        if (size_remaining > 0x7ffff000)
-            count = 0x7ffff000;
-        else
-            count = static_cast<size_t>(size_remaining);
-
-        result = sendfile(dst_fd, src_fd, nullptr, count);
-        if (result == -1) {
-            close(src_fd);
-            close(dst_fd);
-            unlink(dst_path);
-            return -1;
-        }
-
-        size_remaining -= result;
-        if (size_remaining == 0) {
-            close(src_fd);
-            close(dst_fd);
-            return 0;
-        }
-    }
-}
-
-int copyfile(const char *src_path, const char *dst_path) {
-    return copyfileat(0, src_path, 0, dst_path);
-}
-
-uintptr_t memsearch(const uintptr_t start, const uintptr_t end, const void *value, size_t size) {
-    uintptr_t _start = start;
-    while (true) {
-        if (_start + size >= end)
-            return 0;
-
-        if (memcmp((const void *) _start, value, size) == 0)
-            return _start;
-
-        _start += 1;
-    }
-}
-
 int switch_mnt_ns(int pid) {
     char mnt[32];
     snprintf(mnt, sizeof(mnt), "/proc/%d/ns/mnt", pid);
@@ -132,41 +68,4 @@ void foreach_proc(foreach_proc_function *func) {
     }
 
     closedir(dir);
-}
-
-char *trim(char *str) {
-    size_t len = 0;
-    char *frontp = str;
-    char *endp = nullptr;
-
-    if (str == nullptr) { return nullptr; }
-    if (str[0] == '\0') { return str; }
-
-    len = strlen(str);
-    endp = str + len;
-
-    /* Move the front and back pointers to address the first non-whitespace
-     * characters from each end.
-     */
-    while (isspace((unsigned char) *frontp)) { ++frontp; }
-    if (endp != frontp) {
-        while (isspace((unsigned char) *(--endp)) && endp != frontp) {}
-    }
-
-    if (str + len - 1 != endp)
-        *(endp + 1) = '\0';
-    else if (frontp != str && endp == frontp)
-        *str = '\0';
-
-    /* Shift the string so that it starts at str so that if it's dynamically
-     * allocated, we can still free it on the returned pointer.  Note the reuse
-     * of endp to mean the front of the string buffer now.
-     */
-    endp = str;
-    if (frontp != str) {
-        while (*frontp) { *endp++ = *frontp++; }
-        *endp = '\0';
-    }
-
-    return str;
 }

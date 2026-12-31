@@ -17,7 +17,6 @@ import org.bouncycastle.asn1.x500.X500Name
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo
 import org.bouncycastle.cert.X509v3CertificateBuilder
 import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter
-import org.bouncycastle.jce.provider.BouncyCastleProvider
 import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder
 
 private val appContext = ShizukuApplication.appContext
@@ -28,11 +27,6 @@ object ApkSigner {
     private const val KEY_PASS = "keypass"
     private const val KEYSTORE_NAME = "signing-key.bks"
     private const val KEYSTORE_PASS = "storepass"
-
-    init {
-        if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null)
-            Security.addProvider(BouncyCastleProvider())
-    }
 
     fun sign(input: File, output: File, key: PrivateKeyEntry) {
         val cert = key.certificate as X509Certificate
@@ -117,7 +111,7 @@ object ApkSigner {
     }
 
     private fun writeKeyStore(pair: PrivateKeyCertificatePair) {
-        val ks = KeyStore.getInstance("BKS", BouncyCastleProvider.PROVIDER_NAME).apply {
+        val ks = KeyStore.getInstance("BKS").apply {
             load(null)
             setKeyEntry(
                 KEY_ALIAS,
@@ -133,7 +127,7 @@ object ApkSigner {
     }
 
     private fun loadKey(file: File = keystoreFile): PrivateKeyEntry {
-        val ks = KeyStore.getInstance("BKS", BouncyCastleProvider.PROVIDER_NAME).apply {
+        val ks = KeyStore.getInstance("BKS").apply {
             file.inputStream().use { load(it, KEYSTORE_PASS.toCharArray()) }
         }
 
