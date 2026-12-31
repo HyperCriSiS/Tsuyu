@@ -42,8 +42,6 @@ With the colors of the system:
 
 <p align="center">
   <img src="docs/screens/system-blue.png" alt="Home screen in dark mode with blue system colors" width="240">
-  <img src="docs/screens/system-green.png" alt="Home screen in light mode with green system colors" width="240">
-  <img src="docs/screens/system-purple.png" alt="Home screen in dark mode with purple system colors" width="240">
 </p>
 
 </details>
