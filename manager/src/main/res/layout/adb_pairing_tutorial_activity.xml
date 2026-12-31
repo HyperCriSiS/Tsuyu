@@ -320,6 +320,14 @@
 
         </LinearLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pair_in_dialog"
+            style="?materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="56dp"
+            android:text="@string/settings_legacy_pairing_summary" />
+
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

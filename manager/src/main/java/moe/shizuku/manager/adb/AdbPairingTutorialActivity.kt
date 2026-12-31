@@ -16,8 +16,10 @@ import androidx.annotation.RequiresApi
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import moe.shizuku.manager.AppConstants
+import moe.shizuku.manager.R
 import moe.shizuku.manager.app.AppBarActivity
 import moe.shizuku.manager.databinding.AdbPairingTutorialActivityBinding
+import moe.shizuku.manager.home.AdbPairDialogFragment
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.SettingsHelper
 import moe.shizuku.manager.utils.SettingsPage
@@ -51,6 +53,12 @@ class AdbPairingTutorialActivity : AppBarActivity() {
 
             developerOptions.setOnClickListener {
                 SettingsHelper.launchOrHighlightWirelessDebugging(context)
+            }
+
+            // For systems whose notifications have no field for the code.
+            pairInDialog.setOnClickListener {
+                stopService(AdbPairingService.startIntent(context))
+                AdbPairDialogFragment().show(supportFragmentManager)
             }
 
             notificationOptions.setOnClickListener {
@@ -95,6 +103,16 @@ class AdbPairingTutorialActivity : AppBarActivity() {
             if (newNotificationEnabled) {
                 startPairingService()
             }
+        }
+    }
+
+    /** The dialog took the place of the notification. Without success the search for it goes on. */
+    fun onPairingDialogClosed(paired: Boolean) {
+        if (paired) {
+            Toast.makeText(this, R.string.notification_adb_pairing_succeed_title, Toast.LENGTH_LONG).show()
+            finish()
+        } else if (notificationEnabled) {
+            startPairingService()
         }
     }
 
