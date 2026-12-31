@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Application
 import android.app.Dialog
 import android.content.ActivityNotFoundException
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build.VERSION_CODES
@@ -46,6 +47,7 @@ import java.net.SocketTimeoutException
 class AdbPairDialogFragment : DialogFragment() {
 
     private lateinit var binding: AdbPairDialogBinding
+    private var paired = false
 
     // Owned by this dialog: each one starts without an old result, and closing it ends discovery and pairing.
     private val viewModel: ViewModel by viewModels()
@@ -153,6 +155,7 @@ class AdbPairDialogFragment : DialogFragment() {
 
         viewModel.result.observe(this) {
             if (it == null) {
+                paired = true
                 dismissAllowingStateLoss()
             } else {
                 when (it) {
@@ -199,6 +202,11 @@ class AdbPairDialogFragment : DialogFragment() {
         binding.text1.isVisible = searching
         binding.text2.isVisible = !inMultiScreenOrDisplay
         dialog.setTitle(if (searching) R.string.dialog_adb_pairing_discovery else R.string.dialog_adb_pairing_title)
+    }
+
+    override fun onDismiss(dialog: DialogInterface) {
+        super.onDismiss(dialog)
+        (activity as? AdbPairingTutorialActivity)?.onPairingDialogClosed(paired)
     }
 
     fun show(fragmentManager: FragmentManager) {
