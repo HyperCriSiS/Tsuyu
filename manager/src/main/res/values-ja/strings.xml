@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyuは、ペア設定の案内と起動時の問題の報告に通知を使用します。</string>
     <string name="diagnostics_hint_boot">起動時の自動開始には、バッテリーの最適化をオフにすることとローカルネットワークへのアクセスも必要です。</string>
     <string name="diagnostics_hint_service">ホーム画面から起動してください。</string>
+    <string name="diagnostics_advanced_protection">高度な保護機能</string>
+    <string name="diagnostics_hint_advanced_protection">Tsuyu が実行されていない間はアップデートをブロックします。</string>
     <string name="diagnostics_usb_default">デフォルトの USB 設定</string>
     <string name="diagnostics_hint_usb_default">画面がロックされるたびにAndroidはUSBを切り替えるため、Tsuyuが停止することがあります。\"データ転送なし\"にすると防げます。</string>
     <string name="usb_default_change_message">\"データ転送なし\"に設定しますか？これにより Tsuyu が停止することがあります。自動で再開しない場合は、もう一度起動してください。\n\n後でUSB経由でファイルをコピーするには、USBの通知で\"ファイル転送\"を選んでください。</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">アップデートをダウンロードできません。インターネット接続とストレージの空き容量を確認してください。</string>
     <string name="update_success">アップデートをインストールしました</string>
     <string name="update_failed">アップデートに失敗しました</string>
+    <string name="update_failed_start">アップデートに失敗しました。Tsuyu を起動してから、もう一度お試しください。</string>
     <string name="toast_shizuku_already_starting">Tsuyu はすでにバックグラウンドで起動中です</string>
     <string name="toast_accessibility_tv_only">このサービスはテレビ専用です</string>
     <string name="toast_pairing_timeout">ペア設定がタイムアウトしました</string>
@@ -533,7 +536,7 @@
     <string name="home_check_death_usb_changed">USB 接続が変わった後に停止しました</string>
     <string name="home_check_death_screen_off">画面がオフになった後に停止しました</string>
     <string name="home_check_death_fix_usb_config">開発者向けオプションで「デフォルトの USB 設定」を「データ転送なし」にしてください。</string>
-    <string name="home_check_death_fix_samsung">設定の「セキュリティおよびプライバシー」で「オートブロッカー」をオフにしてください。</string>
+    <string name="home_check_death_fix_samsung">設定の「セキュリティおよびプライバシー」で「オートブロッカー」をオフにしてください。30 分後に自動でオンに戻ることがあります。</string>
     <string name="home_check_death_fix_xiaomi">開発者向けオプションで「USB デバッグ(セキュリティ設定)」をオンにしてください。</string>
     <string name="home_check_death_fix_screen_off">Tsuyu の設定で「%1$s」をオンにし、Tsuyu の電池の最適化をオフにしてください。</string>
     <string name="settings_category_backup">バックアップ</string>

@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu იყენებს შეტყობინებებს დასაწყვილებლად და გაშვების პრობლემების შესახებ შესატყობინებლად.</string>
     <string name="diagnostics_hint_boot">ჩატვირთვისას გაშვებას სჭირდება ბატარეის ოპტიმიზაციის გამორთვა და ლოკალურ ქსელზე წვდომაც.</string>
     <string name="diagnostics_hint_service">გაუშვით მთავარ ეკრანზე.</string>
+    <string name="diagnostics_advanced_protection">დამატებითი დაცვა</string>
+    <string name="diagnostics_hint_advanced_protection">ბლოკავს განახლებებს, სანამ Tsuyu არ მუშაობს.</string>
     <string name="diagnostics_usb_default">USB-ის ნაგულისხმევი კონფიგურაცია</string>
     <string name="diagnostics_hint_usb_default">Android USB-ს ეკრანის ყოველ დაბლოკვაზე გადართავს და ამან შეიძლება Tsuyu გააჩეროს. „მონაცემთა გადაცემის გარეშე“ ამას თავიდან აგაცილებთ.</string>
     <string name="usb_default_change_message">დაყენდეს „მონაცემთა გადაცემის გარეშე“? ამან შეიძლება Tsuyu გააჩეროს. თუ ის თავისით არ აღდგება, ხელახლა გაუშვით.\n\nმოგვიანებით USB-ით ფაილების დასაკოპირებლად USB-ის შეტყობინებაში აირჩიეთ ფაილების გადაცემა.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">განახლების ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ ინტერნეტთან კავშირი და თავისუფალი მეხსიერება.</string>
     <string name="update_success">განახლება დაყენებულია</string>
     <string name="update_failed">განახლება ვერ შესრულდა</string>
+    <string name="update_failed_start">განახლება ვერ შესრულდა. გაუშვით Tsuyu და სცადეთ ხელახლა.</string>
     <string name="toast_shizuku_already_starting">Tsuyu უკვე ფონურად ეშვება</string>
     <string name="toast_accessibility_tv_only">ეს სერვისი მხოლოდ ტელევიზორებისთვისაა</string>
     <string name="toast_pairing_timeout">დაწყვილების დრო ამოიწურა</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">გაჩერდა USB კავშირის ცვლილების შემდეგ</string>
     <string name="home_check_death_screen_off">გაჩერდა ეკრანის გამორთვის შემდეგ</string>
     <string name="home_check_death_fix_usb_config">დეველოპერის პარამეტრებში USB-ის ნაგულისხმევი კონფიგურაცია დააყენეთ მნიშვნელობაზე მონაცემთა გადაცემის გარეშე.</string>
-    <string name="home_check_death_fix_samsung">პარამეტრებში, განყოფილებაში უსაფრთხოება და კონფიდენციალურობა, გამორთეთ ავტომატური ბლოკირება.</string>
+    <string name="home_check_death_fix_samsung">პარამეტრებში, განყოფილებაში უსაფრთხოება და კონფიდენციალურობა, გამორთეთ ავტომატური ბლოკირება. ის შეიძლება 30 წუთის შემდეგ თავისით ისევ ჩაირთოს.</string>
     <string name="home_check_death_fix_xiaomi">დეველოპერის პარამეტრებში ჩართეთ USB გამართვა (უსაფრთხოების პარამეტრები).</string>
     <string name="home_check_death_fix_screen_off">Tsuyu-ს პარამეტრებში ჩართეთ „%1$s“ და გამორთეთ ბატარეის ოპტიმიზაცია Tsuyu-სთვის.</string>
     <string name="settings_category_backup">სარეზერვო ასლი</string>

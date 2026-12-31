@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu nutzt Benachrichtigungen fürs Koppeln und für Meldungen zu Startproblemen.</string>
     <string name="diagnostics_hint_boot">Start beim Hochfahren braucht außerdem ausgeschaltete Akkuoptimierung und Zugriff auf das lokale Netzwerk.</string>
     <string name="diagnostics_hint_service">Starte es auf dem Startbildschirm.</string>
+    <string name="diagnostics_advanced_protection">Erweitertes Sicherheitsprogramm</string>
+    <string name="diagnostics_hint_advanced_protection">Blockiert Updates, solange Tsuyu nicht läuft.</string>
     <string name="diagnostics_usb_default">Standard-USB-Konfiguration</string>
     <string name="diagnostics_hint_usb_default">Android schaltet USB bei jedem Sperren des Bildschirms um, und das kann Tsuyu stoppen. „Keine Datenübertragung“ verhindert das.</string>
     <string name="usb_default_change_message">Auf „Keine Datenübertragung“ stellen? Das kann Tsuyu stoppen. Falls es nicht von selbst wieder startet, starte es erneut.\n\nUm später Dateien über USB zu kopieren, wähle in der USB-Benachrichtigung die Dateiübertragung.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Update konnte nicht heruntergeladen werden. Prüfe die Internetverbindung und den freien Speicher.</string>
     <string name="update_success">Update installiert</string>
     <string name="update_failed">Update fehlgeschlagen</string>
+    <string name="update_failed_start">Update fehlgeschlagen. Starte Tsuyu und versuche es dann erneut.</string>
     <string name="toast_shizuku_already_starting">Tsuyu startet bereits im Hintergrund</string>
     <string name="toast_accessibility_tv_only">Dieser Dienst ist nur für Fernseher gedacht</string>
     <string name="toast_pairing_timeout">Zeitüberschreitung bei der Kopplung</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Gestoppt, nachdem sich die USB-Verbindung geändert hat</string>
     <string name="home_check_death_screen_off">Gestoppt, nachdem das Display ausgegangen ist</string>
     <string name="home_check_death_fix_usb_config">In den Entwickleroptionen die Standard-USB-Konfiguration auf Keine Datenübertragung stellen.</string>
-    <string name="home_check_death_fix_samsung">In den Einstellungen unter Sicherheit und Datenschutz den Auto-Blocker ausschalten.</string>
+    <string name="home_check_death_fix_samsung">In den Einstellungen unter Sicherheit und Datenschutz den Auto-Blocker ausschalten. Er kann sich nach 30 Minuten selbst wieder einschalten.</string>
     <string name="home_check_death_fix_xiaomi">In den Entwickleroptionen USB-Debugging (Sicherheitseinstellungen) einschalten.</string>
     <string name="home_check_death_fix_screen_off">In den Tsuyu-Einstellungen „%1$s“ einschalten und die Akkuoptimierung für Tsuyu ausschalten.</string>
     <string name="settings_category_backup">Sicherung</string>

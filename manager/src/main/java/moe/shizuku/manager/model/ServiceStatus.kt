@@ -4,8 +4,8 @@ import moe.shizuku.manager.utils.ShizukuStateMachine
 
 data class ServiceStatus(
         val uid: Int = -1,
-        val apiVersion: Int = -1,
-        val patchVersion: Int = -1,
+        /** The app version the service comes from. */
+        val version: String = "",
         val seContext: String? = null,
         val permission: Boolean = false
 ) {

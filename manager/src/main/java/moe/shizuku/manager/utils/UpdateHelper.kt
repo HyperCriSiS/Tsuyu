@@ -3,6 +3,7 @@ package moe.shizuku.manager.utils
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.CoroutineScope
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -13,6 +14,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.UserManager
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
@@ -343,12 +345,29 @@ object UpdateHelper {
     }
 
     private fun askToInstall() {
+        // The switch would be locked, for example by Advanced Protection.
+        if (isInstallingBlocked()) return toastFailed()
         pendingUpdate = true
         appContext.startActivity(
             Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     }
+
+    @SuppressLint("InlinedApi")
+    private fun isInstallingBlocked(): Boolean = appContext.getSystemService(UserManager::class.java).run {
+        hasUserRestriction(UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES) || hasUserRestriction(UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES_GLOBALLY)
+    }
+
+    /**
+     * Android's installer can refuse what the service may still install, as adb does: under Advanced Protection,
+     * and apps that are not registered with Google.
+     */
+    private fun toastFailed(reason: String? = null) =
+        toast(if (ShizukuStateMachine.isRunning() || isCanceled(reason)) R.string.update_failed else R.string.update_failed_start)
+
+    /** INSTALL_FAILED_ABORTED: the user said no. */
+    private fun isCanceled(reason: String?) = "ABORTED" in reason.orEmpty()
 
     /** Checks again, because the offer may be old: another version or another channel may count by now. */
     fun update() = scope.launch {
@@ -399,13 +418,13 @@ object UpdateHelper {
                 appContext.installPackage(apk) { isSuccess, msg ->
                     // The toast has no room for Android's reason, so the activity log keeps it.
                     if (!isSuccess) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, msg.orEmpty())
-                    toast(if (isSuccess) R.string.update_success else R.string.update_failed)
+                    if (isSuccess) toast(R.string.update_success) else toastFailed(msg)
                 }
             }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
-            toast(R.string.update_failed)
+            toastFailed()
         }
     }
 

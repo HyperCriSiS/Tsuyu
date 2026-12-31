@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu, eşleştirme ve başlatma sorunlarını bildirmek için bildirimleri kullanır.</string>
     <string name="diagnostics_hint_boot">Açılışta başlatma için pil optimizasyonunun kapalı olması ve yerel ağ erişimi de gerekir.</string>
     <string name="diagnostics_hint_service">Ana ekrandan başlatın.</string>
+    <string name="diagnostics_advanced_protection">Gelişmiş Koruma</string>
+    <string name="diagnostics_hint_advanced_protection">Tsuyu çalışmıyorken güncellemeleri engeller.</string>
     <string name="diagnostics_usb_default">Varsayılan USB yapılandırması</string>
     <string name="diagnostics_hint_usb_default">Android, ekran her kilitlendiğinde USB\'yi değiştirir ve bu Tsuyu\'yu durdurabilir. \"Veri aktarımı yok\" bunu önler.</string>
     <string name="usb_default_change_message">\"Veri aktarımı yok\" olarak ayarlansın mı? Bu işlem Tsuyu\'yu durdurabilir. Kendiliğinden geri gelmezse yeniden başlatın.\n\nDaha sonra USB ile dosya kopyalamak için USB bildiriminden dosya aktarımını seçin.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Güncelleme indirilemiyor. İnternet bağlantısını ve boş depolama alanını kontrol edin.</string>
     <string name="update_success">Güncelleme yüklendi</string>
     <string name="update_failed">Güncelleme başarısız oldu</string>
+    <string name="update_failed_start">Güncelleme başarısız oldu. Tsuyu\'yu başlatın, ardından yeniden deneyin.</string>
     <string name="toast_shizuku_already_starting">Tsuyu zaten arka planda başlatılıyor</string>
     <string name="toast_accessibility_tv_only">Bu hizmet yalnızca TV\'ler içindir</string>
     <string name="toast_pairing_timeout">Eşleme zaman aşımına uğradı</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">USB bağlantısı değiştikten sonra durdu</string>
     <string name="home_check_death_screen_off">Ekran kapandıktan sonra durdu</string>
     <string name="home_check_death_fix_usb_config">Geliştirici seçeneklerinde Varsayılan USB yapılandırmasını Veri aktarımı yok olarak ayarlayın.</string>
-    <string name="home_check_death_fix_samsung">Ayarlar içinde Güvenlik ve gizlilik altında Otomatik engelleyiciyi kapatın.</string>
+    <string name="home_check_death_fix_samsung">Ayarlar içinde Güvenlik ve gizlilik altında Otomatik engelleyiciyi kapatın. 30 dakika sonra kendiliğinden yeniden açılabilir.</string>
     <string name="home_check_death_fix_xiaomi">Geliştirici seçeneklerinde USB hata ayıklama (Güvenlik ayarları) seçeneğini açın.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu ayarlarında “%1$s” seçeneğini açın ve Tsuyu için pil optimizasyonunu kapatın.</string>
     <string name="settings_category_backup">Yedekleme</string>

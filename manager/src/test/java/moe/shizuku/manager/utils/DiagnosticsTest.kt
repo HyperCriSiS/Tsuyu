@@ -19,7 +19,7 @@ class DiagnosticsTest {
     private val healthy = Diagnostics.Input(
         developerOptions = true, env = env, wirelessSupported = true, onWifi = true, batteryExempt = true,
         notifications = true, localNetwork = true, startOnBoot = true, transport = Transport.WIRELESS,
-        usbSwitches = false,
+        usbSwitches = false, advancedProtection = true,
     )
 
     private fun status(input: Diagnostics.Input) = Diagnostics.evaluate(input).associate { it.id to it.status }
@@ -38,6 +38,13 @@ class DiagnosticsTest {
         val adbOff = env.copy(usbDebugging = false, wirelessDebugging = false)
         assertEquals(Status.OK, status(unreadable.copy(env = adbOff, transport = Transport.TCP))[Id.DEVELOPER_OPTIONS])
         assertEquals(Status.PROBLEM, status(unreadable.copy(env = adbOff, transport = null))[Id.DEVELOPER_OPTIONS])
+    }
+
+    /** The service installs updates even then, Android's installer does not. */
+    @Test
+    fun advancedProtectionOnlyMattersWithoutTheService() {
+        assertEquals(Status.WARNING, status(healthy.copy(transport = null))[Id.ADVANCED_PROTECTION])
+        assertNull(status(healthy.copy(advancedProtection = false))[Id.ADVANCED_PROTECTION])
     }
 
     @Test

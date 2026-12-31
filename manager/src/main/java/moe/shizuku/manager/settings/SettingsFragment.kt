@@ -129,7 +129,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             Backup.setFolder(requireContext(), uri)
             updateBackup()
         }
-        if (key != null) onBackupFolder(key, uri != null)
+        if (key != null) lifecycleScope.launch {
+            // A process that has just started gets the server a moment later.
+            if (uri != null) withTimeoutOrNull(SERVER_WAIT_MS) { while (!ShizukuStateMachine.isRunning()) delay(100) }
+            onBackupFolder(key, uri != null)
+        }
     }
 
     /** Goes on with what the row [key] is for. [chosen] is false if the user canceled. */
@@ -139,10 +143,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             if (!chosen) findPreference<IntegerSimpleMenuPreference>(key)!!.run {
                 value = 0
                 showBackupInterval(value)
+                BackupWorker.schedule(requireContext())
             }
-        } else if (chosen) lifecycleScope.launch {
-            // A process that has just started gets the server a moment later.
-            withTimeoutOrNull(SERVER_WAIT_MS) { while (!ShizukuStateMachine.isRunning()) delay(100) }
+        } else if (chosen) {
             if (key == KEY_BACKUP_NOW) backupNow() else showRestore(requireActivity())
         }
     }

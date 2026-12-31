@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu folosește notificările pentru asociere și pentru a raporta probleme la pornire.</string>
     <string name="diagnostics_hint_boot">Pornirea la boot necesită și optimizarea bateriei dezactivată și acces la rețeaua locală.</string>
     <string name="diagnostics_hint_service">Pornește-l din ecranul principal.</string>
+    <string name="diagnostics_advanced_protection">Protecția avansată</string>
+    <string name="diagnostics_hint_advanced_protection">Blochează actualizările cât timp Tsuyu nu rulează.</string>
     <string name="diagnostics_usb_default">Configurația USB prestabilită</string>
     <string name="diagnostics_hint_usb_default">Android comută USB de fiecare dată când ecranul se blochează, iar asta poate opri Tsuyu. \"Fără transfer de date\" previne acest lucru.</string>
     <string name="usb_default_change_message">Setezi la \"Fără transfer de date\"? Acest lucru poate opri Tsuyu. Dacă nu revine singur, pornește-l din nou.\n\nCa să copiezi mai târziu fișiere prin USB, alege transferul de fișiere în notificarea USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Nu se poate descărca actualizarea. Verifică conexiunea la internet și spațiul de stocare liber.</string>
     <string name="update_success">Actualizare instalată</string>
     <string name="update_failed">Actualizarea a eșuat</string>
+    <string name="update_failed_start">Actualizarea a eșuat. Pornește Tsuyu, apoi încearcă din nou.</string>
     <string name="toast_shizuku_already_starting">Tsuyu pornește deja în fundal</string>
     <string name="toast_accessibility_tv_only">Acest serviciu este destinat doar televizoarelor</string>
     <string name="toast_pairing_timeout">Asocierea a expirat</string>
@@ -535,7 +538,7 @@
     <string name="home_check_death_usb_changed">S-a oprit după schimbarea conexiunii USB</string>
     <string name="home_check_death_screen_off">S-a oprit după stingerea ecranului</string>
     <string name="home_check_death_fix_usb_config">În Opțiuni pentru dezvoltatori, setează Configurația USB prestabilită la Fără transfer de date.</string>
-    <string name="home_check_death_fix_samsung">În Setări, la Securitate și confidențialitate, dezactivează Blocare automată.</string>
+    <string name="home_check_death_fix_samsung">În Setări, la Securitate și confidențialitate, dezactivează Blocare automată. Se poate reactiva singură după 30 de minute.</string>
     <string name="home_check_death_fix_xiaomi">În Opțiuni pentru dezvoltatori, activează Depanare USB (Setări de securitate).</string>
     <string name="home_check_death_fix_screen_off">În setările Tsuyu, activează „%1$s” și dezactivează optimizarea bateriei pentru Tsuyu.</string>
     <string name="settings_category_backup">Copie de rezervă</string>

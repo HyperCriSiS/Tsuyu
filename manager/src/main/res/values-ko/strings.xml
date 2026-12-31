@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu는 페어링 안내와 시작 문제 알림에 알림을 사용합니다.</string>
     <string name="diagnostics_hint_boot">부팅 시 시작을 사용하려면 배터리 최적화를 끄고 로컬 네트워크 접근도 허용해야 합니다.</string>
     <string name="diagnostics_hint_service">홈 화면에서 시작하세요.</string>
+    <string name="diagnostics_advanced_protection">고급 보호</string>
+    <string name="diagnostics_hint_advanced_protection">Tsuyu가 실행 중이 아니면 업데이트를 차단해요.</string>
     <string name="diagnostics_usb_default">기본 USB 설정</string>
     <string name="diagnostics_hint_usb_default">Android는 화면이 잠길 때마다 USB를 전환하며, 이 때문에 Tsuyu가 중지될 수 있습니다. \"데이터 전송 안함\"으로 설정하면 막을 수 있습니다.</string>
     <string name="usb_default_change_message">\"데이터 전송 안함\"으로 설정할까요? 이렇게 하면 Tsuyu가 중지될 수 있습니다. 저절로 다시 시작되지 않으면 다시 시작하세요.\n\n나중에 USB로 파일을 복사하려면 USB 알림에서 파일 전송을 선택하세요.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">업데이트를 다운로드할 수 없어요. 인터넷 연결과 남은 저장 공간을 확인하세요.</string>
     <string name="update_success">업데이트를 설치했어요</string>
     <string name="update_failed">업데이트하지 못했어요</string>
+    <string name="update_failed_start">업데이트하지 못했어요. Tsuyu를 시작한 다음 다시 시도하세요.</string>
     <string name="toast_shizuku_already_starting">Tsuyu가 이미 백그라운드에서 시작 중이에요</string>
     <string name="toast_accessibility_tv_only">이 서비스는 TV 전용이에요</string>
     <string name="toast_pairing_timeout">페어링 시간이 초과되었어요</string>
@@ -533,7 +536,7 @@
     <string name="home_check_death_usb_changed">USB 연결이 바뀐 후 중지됨</string>
     <string name="home_check_death_screen_off">화면이 꺼진 후 중지됨</string>
     <string name="home_check_death_fix_usb_config">개발자 옵션에서 기본 USB 설정을 데이터 전송 안함으로 설정하세요.</string>
-    <string name="home_check_death_fix_samsung">설정의 보안 및 개인정보 보호에서 보안 위험 자동 차단을 끄세요.</string>
+    <string name="home_check_death_fix_samsung">설정의 보안 및 개인정보 보호에서 보안 위험 자동 차단을 끄세요. 30분 후에 저절로 다시 켜질 수 있어요.</string>
     <string name="home_check_death_fix_xiaomi">개발자 옵션에서 USB 디버깅(보안 설정)을 켜세요.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu 설정에서 \"%1$s\"을(를) 켜고 Tsuyu의 배터리 최적화를 끄세요.</string>
     <string name="settings_category_backup">백업</string>

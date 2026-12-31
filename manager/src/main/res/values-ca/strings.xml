@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu utilitza notificacions per a l\'aparellament i per informar de problemes d\'inici.</string>
     <string name="diagnostics_hint_boot">L\'inici en arrencar també requereix desactivar l\'optimització de la bateria i l\'accés a la xarxa local.</string>
     <string name="diagnostics_hint_service">Inicieu-lo a la pantalla d\'inici.</string>
+    <string name="diagnostics_advanced_protection">Protecció avançada</string>
+    <string name="diagnostics_hint_advanced_protection">Bloqueja les actualitzacions mentre Tsuyu no s\'executa.</string>
     <string name="diagnostics_usb_default">Configuració d\'USB predeterminada</string>
     <string name="diagnostics_hint_usb_default">Android canvia el mode USB cada vegada que es bloqueja la pantalla, i això pot aturar Tsuyu. «Sense transferència de dades» ho evita.</string>
     <string name="usb_default_change_message">Voleu definir-ho com a «Sense transferència de dades»? Això pot aturar Tsuyu. Si no torna a engegar-se sol, inicieu-lo de nou.\n\nPer copiar fitxers per USB més endavant, trieu la transferència de fitxers a la notificació d\'USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">No es pot baixar l\'actualització. Comprova la connexió a internet i l\'espai lliure.</string>
     <string name="update_success">Actualització instal·lada</string>
     <string name="update_failed">L\'actualització ha fallat</string>
+    <string name="update_failed_start">L\'actualització ha fallat. Inicieu Tsuyu i torneu-ho a provar.</string>
     <string name="toast_shizuku_already_starting">Tsuyu ja s\'està iniciant en segon pla</string>
     <string name="toast_accessibility_tv_only">Aquest servei només està pensat per a televisors</string>
     <string name="toast_pairing_timeout">S\'ha esgotat el temps de vinculació</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">S\'ha aturat després d\'un canvi de la connexió USB</string>
     <string name="home_check_death_screen_off">S\'ha aturat després d\'apagar-se la pantalla</string>
     <string name="home_check_death_fix_usb_config">A les opcions per a desenvolupadors, defineix Configuració d\'USB predeterminada com a Sense transferència de dades.</string>
-    <string name="home_check_death_fix_samsung">A Configuració, a Seguretat i privadesa, desactiva el Bloqueig automàtic.</string>
+    <string name="home_check_death_fix_samsung">A Configuració, a Seguretat i privadesa, desactiva el Bloqueig automàtic. Es pot tornar a activar sol al cap de 30 minuts.</string>
     <string name="home_check_death_fix_xiaomi">A les opcions per a desenvolupadors, activa Depuració per USB (Configuració de seguretat).</string>
     <string name="home_check_death_fix_screen_off">A la configuració de Tsuyu, activa «%1$s» i desactiva l\'optimització de la bateria per a Tsuyu.</string>
     <string name="settings_category_backup">Còpia de seguretat</string>

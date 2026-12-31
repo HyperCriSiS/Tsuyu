@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu používa upozornenia na párovanie a na hlásenie problémov so spustením.</string>
     <string name="diagnostics_hint_boot">Spustenie pri štarte systému vyžaduje aj vypnutú optimalizáciu batérie a prístup k lokálnej sieti.</string>
     <string name="diagnostics_hint_service">Spustite ho na domovskej obrazovke.</string>
+    <string name="diagnostics_advanced_protection">Rozšírená ochrana</string>
+    <string name="diagnostics_hint_advanced_protection">Blokuje aktualizácie, keď Tsuyu nebeží.</string>
     <string name="diagnostics_usb_default">Predvolená konfigurácia USB</string>
     <string name="diagnostics_hint_usb_default">Android prepne USB pri každom uzamknutí obrazovky a to môže zastaviť Tsuyu. Možnosť \"Žiadny prenos dát\" tomu zabráni.</string>
     <string name="usb_default_change_message">Nastaviť na \"Žiadny prenos dát\"? Môže to zastaviť Tsuyu. Ak sa samo znova nespustí, spustite ho znova.\n\nAk budete neskôr kopírovať súbory cez USB, v upozornení USB vyberte prenos súborov.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Aktualizáciu sa nepodarilo stiahnuť. Skontrolujte pripojenie k internetu a voľné miesto v úložisku.</string>
     <string name="update_success">Aktualizácia je nainštalovaná</string>
     <string name="update_failed">Aktualizácia zlyhala</string>
+    <string name="update_failed_start">Aktualizácia zlyhala. Spustite Tsuyu a skúste to znova.</string>
     <string name="toast_shizuku_already_starting">Tsuyu sa už spúšťa na pozadí</string>
     <string name="toast_accessibility_tv_only">Táto služba je určená iba pre televízory</string>
     <string name="toast_pairing_timeout">Párovanie vypršalo</string>
@@ -536,7 +539,7 @@
     <string name="home_check_death_usb_changed">Zastavené po zmene pripojenia USB</string>
     <string name="home_check_death_screen_off">Zastavené po vypnutí obrazovky</string>
     <string name="home_check_death_fix_usb_config">V Možnostiach pre vývojárov nastavte Predvolenú konfiguráciu USB na Žiadny prenos dát.</string>
-    <string name="home_check_death_fix_samsung">V Nastaveniach v časti Zabezpečenie a súkromie vypnite Automatické blokovanie.</string>
+    <string name="home_check_death_fix_samsung">V Nastaveniach v časti Zabezpečenie a súkromie vypnite Automatické blokovanie. Po 30 minútach sa môže samo znova zapnúť.</string>
     <string name="home_check_death_fix_xiaomi">V Možnostiach pre vývojárov zapnite Ladenie cez USB (Nastavenia zabezpečenia).</string>
     <string name="home_check_death_fix_screen_off">V nastaveniach Tsuyu zapnite „%1$s“ a vypnite optimalizáciu batérie pre Tsuyu.</string>
     <string name="settings_category_backup">Záloha</string>

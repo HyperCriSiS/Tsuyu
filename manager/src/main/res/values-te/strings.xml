@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu జత చేయడానికి, ప్రారంభ సమస్యలను తెలియజేయడానికి నోటిఫికేషన్‌లను ఉపయోగిస్తుంది.</string>
     <string name="diagnostics_hint_boot">బూట్ సమయంలో ప్రారంభానికి బ్యాటరీ ఆప్టిమైజేషన్ ఆఫ్ చేయడం, స్థానిక నెట్‌వర్క్ యాక్సెస్ కూడా అవసరం.</string>
     <string name="diagnostics_hint_service">దీన్ని హోమ్ స్క్రీన్‌లో ప్రారంభించండి.</string>
+    <string name="diagnostics_advanced_protection">అడ్వాన్స్‌డ్ ప్రొటెక్షన్</string>
+    <string name="diagnostics_hint_advanced_protection">Tsuyu అమలులో లేనప్పుడు అప్‌డేట్‌లను బ్లాక్ చేస్తుంది.</string>
     <string name="diagnostics_usb_default">ఆటోమేటిక్ USB కాన్ఫిగరేషన్</string>
     <string name="diagnostics_hint_usb_default">స్క్రీన్ లాక్ అయ్యే ప్రతిసారి Android USBని మారుస్తుంది, దాని వల్ల Tsuyu ఆగిపోవచ్చు. \"డేటా బదిలీ లేదు\" దీన్ని నివారిస్తుంది.</string>
     <string name="usb_default_change_message">దీన్ని \"డేటా బదిలీ లేదు\"కి సెట్ చేయాలా? దీనివల్ల Tsuyu ఆగిపోవచ్చు. అది దానంతట అదే తిరిగి రాకపోతే, మళ్లీ ప్రారంభించండి.\n\nతర్వాత USB ద్వారా ఫైల్‌లను కాపీ చేయడానికి, USB నోటిఫికేషన్‌లో ఫైల్ బదిలీని ఎంచుకోండి.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">అప్‌డేట్‌ను డౌన్‌లోడ్ చేయడం సాధ్యం కాలేదు. ఇంటర్నెట్ కనెక్షన్ మరియు ఖాళీ స్టోరేజ్‌ను తనిఖీ చేయండి.</string>
     <string name="update_success">అప్‌డేట్ ఇన్‌స్టాల్ అయింది</string>
     <string name="update_failed">అప్‌డేట్ విఫలమైంది</string>
+    <string name="update_failed_start">అప్‌డేట్ విఫలమైంది. Tsuyuను ప్రారంభించి, మళ్లీ ప్రయత్నించండి.</string>
     <string name="toast_shizuku_already_starting">Tsuyu ఇప్పటికే బ్యాక్‌గ్రౌండ్‌లో ప్రారంభమవుతోంది</string>
     <string name="toast_accessibility_tv_only">ఈ సేవ టీవీల కోసం మాత్రమే</string>
     <string name="toast_pairing_timeout">జత చేయడం సమయం ముగిసింది</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">USB కనెక్షన్ మారిన తర్వాత ఆగింది</string>
     <string name="home_check_death_screen_off">స్క్రీన్ ఆఫ్ అయిన తర్వాత ఆగింది</string>
     <string name="home_check_death_fix_usb_config">డెవలపర్ ఎంపికలలో ఆటోమేటిక్ USB కాన్ఫిగరేషన్‌ను డేటా బదిలీ లేదు అని సెట్ చేయండి.</string>
-    <string name="home_check_death_fix_samsung">సెట్టింగ్‌లలో సెక్యూరిటీ మరియు గోప్యత కింద ఆటో బ్లాకర్‌ను ఆఫ్ చేయండి.</string>
+    <string name="home_check_death_fix_samsung">సెట్టింగ్‌లలో సెక్యూరిటీ మరియు గోప్యత కింద ఆటో బ్లాకర్‌ను ఆఫ్ చేయండి. ఇది 30 నిమిషాల తర్వాత దానంతట అదే మళ్లీ ఆన్ కావచ్చు.</string>
     <string name="home_check_death_fix_xiaomi">డెవలపర్ ఎంపికలలో USB డీబగ్గింగ్ (సెక్యూరిటీ సెట్టింగ్‌లు) ఆన్ చేయండి.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu సెట్టింగ్‌లలో “%1$s”ను ఆన్ చేసి, Tsuyu కోసం బ్యాటరీ ఆప్టిమైజేషన్‌ను ఆఫ్ చేయండి.</string>
     <string name="settings_category_backup">బ్యాకప్</string>

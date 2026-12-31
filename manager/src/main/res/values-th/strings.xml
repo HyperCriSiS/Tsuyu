@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu ใช้การแจ้งเตือนสำหรับการจับคู่และการรายงานปัญหาตอนเริ่มทำงาน</string>
     <string name="diagnostics_hint_boot">การเริ่มทำงานเมื่อเปิดเครื่องต้องปิดการเพิ่มประสิทธิภาพแบตเตอรี่และอนุญาตการเข้าถึงเครือข่ายภายในด้วย</string>
     <string name="diagnostics_hint_service">เริ่มทำงานได้ที่หน้าจอหลัก</string>
+    <string name="diagnostics_advanced_protection">การปกป้องขั้นสูง</string>
+    <string name="diagnostics_hint_advanced_protection">บล็อกการอัปเดตขณะที่ Tsuyu ไม่ได้ทำงาน</string>
     <string name="diagnostics_usb_default">การกำหนดค่า USB เริ่มต้น</string>
     <string name="diagnostics_hint_usb_default">Android จะสลับ USB ทุกครั้งที่ล็อกหน้าจอ ซึ่งอาจทำให้ Tsuyu หยุดทำงาน การเลือก \"ไม่มีการโอนข้อมูล\" จะป้องกันปัญหานี้</string>
     <string name="usb_default_change_message">ตั้งเป็น \"ไม่มีการโอนข้อมูล\" ไหม การทำเช่นนี้อาจทำให้ Tsuyu หยุดทำงาน หากไม่กลับมาเอง ให้เริ่มใหม่อีกครั้ง\n\nหากต้องการคัดลอกไฟล์ผ่าน USB ในภายหลัง ให้เลือกการโอนไฟล์ในการแจ้งเตือน USB</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">ดาวน์โหลดการอัปเดตไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและพื้นที่เก็บข้อมูลที่ว่าง</string>
     <string name="update_success">ติดตั้งการอัปเดตแล้ว</string>
     <string name="update_failed">อัปเดตไม่สำเร็จ</string>
+    <string name="update_failed_start">อัปเดตไม่สำเร็จ เริ่ม Tsuyu แล้วลองอีกครั้ง</string>
     <string name="toast_shizuku_already_starting">Tsuyu กำลังเริ่มทำงานเบื้องหลังอยู่แล้ว</string>
     <string name="toast_accessibility_tv_only">บริการนี้ใช้กับทีวีเท่านั้น</string>
     <string name="toast_pairing_timeout">การจับคู่หมดเวลา</string>
@@ -533,7 +536,7 @@
     <string name="home_check_death_usb_changed">หยุดทำงานหลังจากการเชื่อมต่อ USB เปลี่ยนไป</string>
     <string name="home_check_death_screen_off">หยุดทำงานหลังจากหน้าจอดับ</string>
     <string name="home_check_death_fix_usb_config">ในตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ ให้ตั้งการกำหนดค่า USB เริ่มต้นเป็นไม่มีการโอนข้อมูล</string>
-    <string name="home_check_death_fix_samsung">ในการตั้งค่า ใต้ความปลอดภัยและความเป็นส่วนตัว ให้ปิดตัวบล็อกอัตโนมัติ</string>
+    <string name="home_check_death_fix_samsung">ในการตั้งค่า ใต้ความปลอดภัยและความเป็นส่วนตัว ให้ปิดตัวบล็อกอัตโนมัติ ฟีเจอร์นี้อาจเปิดเองอีกครั้งหลังผ่านไป 30 นาที</string>
     <string name="home_check_death_fix_xiaomi">ในตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ ให้เปิดการแก้ไขข้อบกพร่องผ่าน USB (การตั้งค่าความปลอดภัย)</string>
     <string name="home_check_death_fix_screen_off">ในการตั้งค่า Tsuyu ให้เปิด \"%1$s\" และปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ Tsuyu</string>
     <string name="settings_category_backup">สำรองข้อมูล</string>

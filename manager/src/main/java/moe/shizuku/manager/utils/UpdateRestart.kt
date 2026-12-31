@@ -32,11 +32,18 @@ object UpdateRestart {
     internal fun mayRetry(appVersion: Int, restartedFor: Int, retriedFor: Int): Boolean =
         restartedFor == appVersion && retriedFor != appVersion
 
+    /** The name of the app version with [code], as build.gradle makes it, without "-tsuyu". Null before 14.2.1, which counted otherwise. */
+    internal fun versionName(code: Int): String? {
+        if (code < 1_402_010_000) return null
+        val version = code / 10000
+        return "${version / 10000}.${version / 100 % 100}.${version % 100}" + if (code % 10000 < 5000) "-beta" else ""
+    }
+
     /** A start by root or by adb replaces only a server of its own kind, not one started in another way. */
     internal fun sameKind(serverUid: Int, root: Boolean): Boolean = serverUid == if (root) 0 else 2000
 
     /** Null for a server that does not know the transaction. Throws when the answer is not readable. */
-    private fun serverVersion(): Int? {
+    internal fun serverVersion(): Int? {
         val data = Parcel.obtain()
         val reply = Parcel.obtain()
         return try {

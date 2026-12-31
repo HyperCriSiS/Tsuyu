@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu использует уведомления для подключения и сообщений о проблемах при запуске.</string>
     <string name="diagnostics_hint_boot">Для запуска при загрузке также нужно отключить оптимизацию батареи и разрешить доступ к локальной сети.</string>
     <string name="diagnostics_hint_service">Запустите его на главном экране.</string>
+    <string name="diagnostics_advanced_protection">Дополнительная защита</string>
+    <string name="diagnostics_hint_advanced_protection">Блокирует обновления, пока Tsuyu не запущен.</string>
     <string name="diagnostics_usb_default">Конфигурация USB по умолчанию</string>
     <string name="diagnostics_hint_usb_default">Android переключает USB при каждой блокировке экрана, и это может остановить Tsuyu. Вариант \"Без передачи данных\" это предотвращает.</string>
     <string name="usb_default_change_message">Выбрать \"Без передачи данных\"? Это может остановить Tsuyu. Если он не запустится сам, запустите его снова.\n\nЧтобы позже копировать файлы по USB, выберите передачу файлов в уведомлении USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Не удалось загрузить обновление. Проверьте подключение к интернету и свободное место.</string>
     <string name="update_success">Обновление установлено</string>
     <string name="update_failed">Не удалось обновить</string>
+    <string name="update_failed_start">Не удалось обновить. Запустите Tsuyu и повторите попытку.</string>
     <string name="toast_shizuku_already_starting">Tsuyu уже запускается в фоне</string>
     <string name="toast_accessibility_tv_only">Эта служба предназначена только для телевизоров</string>
     <string name="toast_pairing_timeout">Время подключения истекло</string>
@@ -536,7 +539,7 @@
     <string name="home_check_death_usb_changed">Остановлен после изменения USB-подключения</string>
     <string name="home_check_death_screen_off">Остановлен после выключения экрана</string>
     <string name="home_check_death_fix_usb_config">В разделе «Для разработчиков» выберите для параметра «Конфигурация USB по умолчанию» значение «Без передачи данных».</string>
-    <string name="home_check_death_fix_samsung">В настройках в разделе «Безопасность и конфиденциальность» отключите автоблокировку.</string>
+    <string name="home_check_death_fix_samsung">В настройках в разделе «Безопасность и конфиденциальность» отключите автоблокировку. Через 30 минут она может снова включиться сама.</string>
     <string name="home_check_death_fix_xiaomi">В разделе «Для разработчиков» включите «Отладка по USB (настройки безопасности)».</string>
     <string name="home_check_death_fix_screen_off">В настройках Tsuyu включите «%1$s» и отключите оптимизацию батареи для Tsuyu.</string>
     <string name="settings_category_backup">Резервная копия</string>

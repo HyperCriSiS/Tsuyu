@@ -7,7 +7,7 @@ object Diagnostics {
 
     enum class Status { OK, WARNING, PROBLEM }
 
-    enum class Id { DEVELOPER_OPTIONS, USB_DEBUGGING, WIRELESS_DEBUGGING, WIFI, USB_DEFAULT, BATTERY, NOTIFICATIONS, LOCAL_NETWORK, START_ON_BOOT, SERVICE }
+    enum class Id { DEVELOPER_OPTIONS, USB_DEBUGGING, WIRELESS_DEBUGGING, WIFI, USB_DEFAULT, BATTERY, NOTIFICATIONS, LOCAL_NETWORK, START_ON_BOOT, ADVANCED_PROTECTION, SERVICE }
 
     enum class Transport { ROOT, TCP, WIRELESS, USB }
 
@@ -22,6 +22,7 @@ object Diagnostics {
      * @param wirelessKnown     false where Android hides whether wireless debugging is on
      * @param wirelessNeeded    start on boot works only if wireless debugging stays on, and it goes off after a start
      * @param usbSwitches       Android switches USB with the screen lock, see [UsbDefault]. Null while not known
+     * @param advancedProtection Advanced Protection is on. Then only the running service can install an update
      * @param transport         how the running service was started, null while it is not running
      */
     data class Input(
@@ -39,6 +40,7 @@ object Diagnostics {
         val wirelessKnown: Boolean = true,
         val wirelessNeeded: Boolean = false,
         val usbSwitches: Boolean? = null,
+        val advancedProtection: Boolean = false,
     )
 
     fun evaluate(input: Input): List<Check> = with(input) {
@@ -76,6 +78,7 @@ object Diagnostics {
                 val ready = batteryExempt && (root || (localNetwork != false && !wirelessNeeded))
                 add(Check(Id.START_ON_BOOT, if (!startOnBoot || ready) Status.OK else Status.PROBLEM))
             }
+            if (advancedProtection) add(Check(Id.ADVANCED_PROTECTION, if (transport != null) Status.OK else Status.WARNING))
             add(Check(Id.SERVICE, if (transport != null) Status.OK else Status.PROBLEM))
         }
     }

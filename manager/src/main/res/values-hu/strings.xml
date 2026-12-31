@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">A Tsuyu értesítéseket használ a párosításhoz és az indítási problémák jelzéséhez.</string>
     <string name="diagnostics_hint_boot">Az indítás rendszerindításkor kikapcsolt akkumulátoroptimalizálást és helyi hálózati hozzáférést is igényel.</string>
     <string name="diagnostics_hint_service">Indítsa el a kezdőképernyőn.</string>
+    <string name="diagnostics_advanced_protection">Speciális védelem</string>
+    <string name="diagnostics_hint_advanced_protection">Letiltja a frissítéseket, amíg a Tsuyu nem fut.</string>
     <string name="diagnostics_usb_default">Alapértelmezett USB-konfiguráció</string>
     <string name="diagnostics_hint_usb_default">Az Android a képernyő minden lezárásakor átkapcsolja az USB-t, és ez leállíthatja a Tsuyut. A „Nincs adatátvitel” beállítás ezt megakadályozza.</string>
     <string name="usb_default_change_message">Beállítja „Nincs adatátvitel” értékre? Ez leállíthatja a Tsuyut. Ha nem indul újra magától, indítsa el ismét.\n\nHa később USB-n keresztül szeretne fájlokat másolni, válassza a fájlátvitelt az USB-értesítésben.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Nem sikerült letölteni a frissítést. Ellenőrizze az internetkapcsolatot és a szabad tárhelyet.</string>
     <string name="update_success">Frissítés telepítve</string>
     <string name="update_failed">A frissítés sikertelen</string>
+    <string name="update_failed_start">A frissítés sikertelen. Indítsa el a Tsuyut, majd próbálja újra.</string>
     <string name="toast_shizuku_already_starting">A Tsuyu már indul a háttérben</string>
     <string name="toast_accessibility_tv_only">Ez a szolgáltatás csak tévékhez készült</string>
     <string name="toast_pairing_timeout">A párosítás időtúllépés miatt megszakadt</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Leállt az USB-kapcsolat megváltozása után</string>
     <string name="home_check_death_screen_off">Leállt a képernyő kikapcsolása után</string>
     <string name="home_check_death_fix_usb_config">A fejlesztői beállítások között állítsa az Alapértelmezett USB-konfigurációt Nincs adatátvitel értékre.</string>
-    <string name="home_check_death_fix_samsung">A Beállításokban, a Biztonság és adatvédelem alatt kapcsolja ki az Automatikus blokkolót.</string>
+    <string name="home_check_death_fix_samsung">A Beállításokban, a Biztonság és adatvédelem alatt kapcsolja ki az Automatikus blokkolót. 30 perc után magától újra bekapcsolhat.</string>
     <string name="home_check_death_fix_xiaomi">A fejlesztői beállítások között kapcsolja be az USB-hibakeresés (Biztonsági beállítások) lehetőséget.</string>
     <string name="home_check_death_fix_screen_off">A Tsuyu beállításaiban kapcsolja be a(z) „%1$s” lehetőséget, és kapcsolja ki az akkumulátoroptimalizálást a Tsuyu számára.</string>
     <string name="settings_category_backup">Biztonsági mentés</string>

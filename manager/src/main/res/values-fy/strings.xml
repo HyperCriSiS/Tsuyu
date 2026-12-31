@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu brûkt meldingen foar keppelje en om startproblemen te melden.</string>
     <string name="diagnostics_hint_boot">Starte by opstarten hat ek batterijoptimalisaasje út en tagong ta lokaal netwurk nedich.</string>
     <string name="diagnostics_hint_service">Start it op it startskerm.</string>
+    <string name="diagnostics_advanced_protection">Avansearre beskerming</string>
+    <string name="diagnostics_hint_advanced_protection">Blokkearret updates wylst Tsuyu net rint.</string>
     <string name="diagnostics_usb_default">Standert USB-konfiguraasje</string>
     <string name="diagnostics_hint_usb_default">Android skeakelt USB om elke kear as it skerm beskoattele wurdt, en dat kin Tsuyu stopje. “Gjin gegevensoerdracht” foarkomt dat.</string>
     <string name="usb_default_change_message">Ynstelle op “Gjin gegevensoerdracht”? Dit kin Tsuyu stopje. As it net út himsels weromkomt, start it dan opnij.\n\nWolle jo letter bestannen fia USB kopiearje, kies dan bestânsoerdracht yn de USB-melding.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Kin de update net downloade. Kontrolearje de ynternetferbining en de frije opslachromte.</string>
     <string name="update_success">Update ynstallearre</string>
     <string name="update_failed">Update mislearre</string>
+    <string name="update_failed_start">Update mislearre. Start Tsuyu en probearje it dan opnij.</string>
     <string name="toast_shizuku_already_starting">Tsuyu wurdt al op de eftergrûn start</string>
     <string name="toast_accessibility_tv_only">Dizze tsjinst is allinnich foar tillefyzjes bedoeld</string>
     <string name="toast_pairing_timeout">Keppelje duorre te lang</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">Stoppe nei\'t de USB-ferbining feroare</string>
     <string name="home_check_death_screen_off">Stoppe nei\'t it skerm útgie</string>
     <string name="home_check_death_fix_usb_config">Stel by Ûntwikkelaarsopsjes Standert USB-konfiguraasje yn op Gjin gegevensoerdracht.</string>
-    <string name="home_check_death_fix_samsung">Skeakelje yn Ynstellingen ûnder Befeiliging en privacy Auto Blocker út.</string>
+    <string name="home_check_death_fix_samsung">Skeakelje yn Ynstellingen ûnder Befeiliging en privacy Auto Blocker út. It kin himsels nei 30 minuten wer ynskeakelje.</string>
     <string name="home_check_death_fix_xiaomi">Skeakelje by Ûntwikkelaarsopsjes USB-debugging (Befeiligingsynstellingen) yn.</string>
     <string name="home_check_death_fix_screen_off">Skeakelje yn de ynstellingen fan Tsuyu “%1$s” yn en skeakelje batterijoptimalisaasje foar Tsuyu út.</string>
     <string name="settings_category_backup">Reservekopy</string>

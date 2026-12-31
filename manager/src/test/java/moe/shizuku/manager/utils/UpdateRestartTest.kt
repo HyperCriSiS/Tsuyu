@@ -1,10 +1,20 @@
 package moe.shizuku.manager.utils
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UpdateRestartTest {
+
+    @Test
+    fun versionNameFromTheCode() {
+        assertEquals("15.1.1", UpdateRestart.versionName(1501015123))
+        assertEquals(null, UpdateRestart.versionName(1452))
+        assertEquals("14.3.3-beta", UpdateRestart.versionName(1403031234))
+        assertEquals(moe.shizuku.manager.BuildConfig.VERSION_NAME.removeSuffix("-tsuyu"),
+            UpdateRestart.versionName(moe.shizuku.manager.BuildConfig.VERSION_CODE))
+    }
 
     @Test
     fun keepsAServerOfTheSameVersion() {

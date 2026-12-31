@@ -30,6 +30,8 @@
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- Lets the permission request dialog and the screens of Tsuyu hide overlays of other apps (Android 12+). -->
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+    <!-- For the diagnostics: Advanced Protection blocks updates through Android's installer (Android 16+). -->
+    <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE" />
     <!-- For the optional screen lock confirmation in the permission request dialog. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
 

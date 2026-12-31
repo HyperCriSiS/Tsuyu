@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu menggunakan pemberitahuan untuk pemasangan dan untuk melaporkan masalah permulaan.</string>
     <string name="diagnostics_hint_boot">Mula semasa but juga memerlukan pengoptimuman bateri dimatikan dan akses rangkaian setempat.</string>
     <string name="diagnostics_hint_service">Mulakannya pada skrin utama.</string>
+    <string name="diagnostics_advanced_protection">Perlindungan Lanjutan</string>
+    <string name="diagnostics_hint_advanced_protection">Menyekat kemas kini semasa Tsuyu tidak berjalan.</string>
     <string name="diagnostics_usb_default">Konfigurasi USB lalai</string>
     <string name="diagnostics_hint_usb_default">Android menukar USB setiap kali skrin dikunci, dan itu boleh menghentikan Tsuyu. \"Tiada pemindahan data\" mengelakkannya.</string>
     <string name="usb_default_change_message">Tetapkannya kepada \"Tiada pemindahan data\"? Ini boleh menghentikan Tsuyu. Jika ia tidak kembali sendiri, mulakannya semula.\n\nUntuk menyalin fail melalui USB kemudian, pilih pemindahan fail dalam pemberitahuan USB.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Tidak dapat memuat turun kemas kini. Semak sambungan internet dan storan kosong.</string>
     <string name="update_success">Kemas kini dipasang</string>
     <string name="update_failed">Kemas kini gagal</string>
+    <string name="update_failed_start">Kemas kini gagal. Mulakan Tsuyu, kemudian cuba lagi.</string>
     <string name="toast_shizuku_already_starting">Tsuyu sudah dimulakan di latar belakang</string>
     <string name="toast_accessibility_tv_only">Perkhidmatan ini hanya untuk TV</string>
     <string name="toast_pairing_timeout">Penggandingan tamat masa</string>
@@ -533,7 +536,7 @@
     <string name="home_check_death_usb_changed">Berhenti selepas sambungan USB berubah</string>
     <string name="home_check_death_screen_off">Berhenti selepas skrin dimatikan</string>
     <string name="home_check_death_fix_usb_config">Dalam Pilihan pembangun, tetapkan Konfigurasi USB lalai kepada Tiada pemindahan data.</string>
-    <string name="home_check_death_fix_samsung">Dalam Tetapan, di bawah Keselamatan dan privasi, matikan Penyekat Auto.</string>
+    <string name="home_check_death_fix_samsung">Dalam Tetapan, di bawah Keselamatan dan privasi, matikan Penyekat Auto. Ciri ini boleh menghidupkan dirinya semula selepas 30 minit.</string>
     <string name="home_check_death_fix_xiaomi">Dalam Pilihan pembangun, hidupkan Penyahpepijatan USB (Tetapan keselamatan).</string>
     <string name="home_check_death_fix_screen_off">Dalam tetapan Tsuyu, hidupkan \"%1$s\" dan matikan pengoptimuman bateri untuk Tsuyu.</string>
     <string name="settings_category_backup">Sandaran</string>

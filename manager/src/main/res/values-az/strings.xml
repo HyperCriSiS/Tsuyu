@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu cütləşmə üçün və başlama problemlərini bildirmək üçün bildirişlərdən istifadə edir.</string>
     <string name="diagnostics_hint_boot">Açılışda başlatma üçün həmçinin batareya optimallaşdırması söndürülməli və yerli şəbəkəyə giriş açıq olmalıdır.</string>
     <string name="diagnostics_hint_service">Əsas ekrandan başladın.</string>
+    <string name="diagnostics_advanced_protection">Qabaqcıl Qoruma</string>
+    <string name="diagnostics_hint_advanced_protection">Tsuyu işləmədikdə yeniləmələri bloklayır.</string>
     <string name="diagnostics_usb_default">Defolt USB konfiqurasiyası</string>
     <string name="diagnostics_hint_usb_default">Android ekran hər kilidləndikdə USB rejimini dəyişir və bu, Tsuyu-nu dayandıra bilər. \"Data ötürülməsi yoxdur\" bunun qarşısını alır.</string>
     <string name="usb_default_change_message">\"Data ötürülməsi yoxdur\" olaraq təyin edilsin? Bu, Tsuyu-nu dayandıra bilər. Özü yenidən işə düşməsə, onu yenidən başladın.\n\nSonradan USB ilə fayl köçürmək üçün USB bildirişində fayl ötürülməsini seçin.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Yeniləməni endirmək mümkün olmadı. İnternet bağlantısını və boş yaddaşı yoxlayın.</string>
     <string name="update_success">Yeniləmə quraşdırıldı</string>
     <string name="update_failed">Yeniləmə uğursuz oldu</string>
+    <string name="update_failed_start">Yeniləmə uğursuz oldu. Tsuyu-nu başladın, sonra yenidən cəhd edin.</string>
     <string name="toast_shizuku_already_starting">Tsuyu artıq arxa planda başlayır</string>
     <string name="toast_accessibility_tv_only">Bu xidmət yalnız televizorlar üçündür</string>
     <string name="toast_pairing_timeout">Cütləşdirmə vaxtı bitdi</string>
@@ -534,7 +537,7 @@
     <string name="home_check_death_usb_changed">USB bağlantısı dəyişdikdən sonra dayandı</string>
     <string name="home_check_death_screen_off">Ekran söndükdən sonra dayandı</string>
     <string name="home_check_death_fix_usb_config">Developer seçimlərində Defolt USB konfiqurasiyasını Data ötürülməsi yoxdur olaraq təyin edin.</string>
-    <string name="home_check_death_fix_samsung">Ayarlarda Təhlükəsizlik və məxfilik bölməsində Avtomatik bloklayıcını söndürün.</string>
+    <string name="home_check_death_fix_samsung">Ayarlarda Təhlükəsizlik və məxfilik bölməsində Avtomatik bloklayıcını söndürün. O, 30 dəqiqədən sonra özü yenidən yana bilər.</string>
     <string name="home_check_death_fix_xiaomi">Developer seçimlərində USB sazlaması (Təhlükəsizlik ayarları) seçimini aktiv edin.</string>
     <string name="home_check_death_fix_screen_off">Tsuyu ayarlarında \"%1$s\" seçimini aktiv edin və Tsuyu üçün batareya optimallaşdırmasını söndürün.</string>
     <string name="settings_category_backup">Ehtiyat nüsxə</string>

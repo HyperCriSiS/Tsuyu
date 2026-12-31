@@ -205,6 +205,8 @@
     <string name="diagnostics_hint_notifications">Tsuyu wužiwa zdźělenki za zwjazanje a za zdźělenje startowych problemow.</string>
     <string name="diagnostics_hint_boot">Start při startowanju systema trjeba tež wupinjene optimowanje batorije a přistup k lokalnej syći.</string>
     <string name="diagnostics_hint_service">Startuj jón na startowej wobrazowce.</string>
+    <string name="diagnostics_advanced_protection">Rozšěrjeny škit</string>
+    <string name="diagnostics_hint_advanced_protection">Blokuje aktualizacije, hdyž Tsuyu njeběži.</string>
     <string name="diagnostics_usb_default">Standardna USB-konfiguracija</string>
     <string name="diagnostics_hint_usb_default">Android přepina USB kóždy raz, hdyž so wobrazowka zawrje, a to móže Tsuyu zastajić. „Žane přenošowanje datow“ to zadźěwa.</string>
     <string name="usb_default_change_message">Na „Žane přenošowanje datow“ stajić? To móže Tsuyu zastajić. Jeli so sam njewróći, startujće jón znowa.\n\nZo byšće pozdźišo dataje přez USB kopěrował, wubjerće w USB-zdźělence přenošowanje datajow.</string>
@@ -243,6 +245,7 @@
     <string name="update_download_failed">Aktualizacija njeda so sćahnyć. Přepruwujće internetny zwisk a swobodny składowak.</string>
     <string name="update_success">Aktualizacija instalowana</string>
     <string name="update_failed">Aktualizacija je so njeporadźiła</string>
+    <string name="update_failed_start">Aktualizacija je so njeporadźiła. Startuj Tsuyu a spytaj hišće raz.</string>
     <string name="toast_shizuku_already_starting">Tsuyu so hižo w pozadku startuje</string>
     <string name="toast_accessibility_tv_only">Tuta słužba je jenož za telewizory myslena</string>
     <string name="toast_pairing_timeout">Čas za zwjazanje je přešoł</string>
@@ -536,7 +539,7 @@
     <string name="home_check_death_usb_changed">Zastajene, po tym zo je so USB-zwisk změnił</string>
     <string name="home_check_death_screen_off">Zastajene, po tym zo je so wobrazowka wupinyła</string>
     <string name="home_check_death_fix_usb_config">Stajće we wuwiwarskich opcijach Standardnu USB-konfiguraciju na Žane přenošowanje datow.</string>
-    <string name="home_check_death_fix_samsung">Wupinće w nastajenjach pod Wěstota a priwatnosć Awtomatiske blokowanje.</string>
+    <string name="home_check_death_fix_samsung">Wupinće w nastajenjach pod Wěstota a priwatnosć Awtomatiske blokowanje. Móže so po 30 mjeńšinach sam zaso zapinyć.</string>
     <string name="home_check_death_fix_xiaomi">Zapinće we wuwiwarskich opcijach USB-debugowanje (Wěstotne nastajenja).</string>
     <string name="home_check_death_fix_screen_off">Zapinće w nastajenjach Tsuyu „%1$s“ a wupinće optimowanje baterije za Tsuyu.</string>
     <string name="settings_category_backup">Zawěsćenje</string>

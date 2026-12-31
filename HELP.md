@@ -16,6 +16,15 @@ Tsuyu needs the rights of adb or root. It gets them in one of three ways:
 
 If a step fails, see [Troubleshooting](#troubleshooting).
 
+### If Android refuses the installation
+
+From 2027 on, Google wants Android to install only apps whose developer is registered with Google. This is planned to reach APKs that you download yourself as well, step by step and country by country. Tsuyu is not registered. You can still install it:
+
+- **From a computer**, without any waiting: `adb install shizuku-v….apk`, with the name of the file you downloaded. Android does not check what adb installs.
+- **On the device**, after allowing apps of unregistered developers once. Android asks you to turn on Developer options, to restart the device and to wait one day. Do this before you uninstall Shizuku, so that you are not without either of them for a day.
+
+While Tsuyu runs, its updates are not affected. See [Updates](#updates).
+
 ## Start on boot
 
 Tsuyu can start itself after a reboot. With root, turning on **Start on boot** is enough. Without root, this needs:
@@ -46,6 +55,7 @@ Tsuyu stops when the system ends its service. Common causes:
 - **Developer options or USB debugging turned off.** Both must stay on while Tsuyu runs.
 - **USB switches when the screen locks.** With any other **Default USB configuration** in Developer options than *No data transfer*, Android restarts adb each time the screen locks. **Diagnostics** in Settings shows this and can change it.
 - **Battery optimization.** Set the battery usage of Tsuyu to *Unrestricted*.
+- **Auto Blocker** on Samsung devices. Turn it off under **Security and privacy** in the settings of the device. Depending on the version of One UI, it turns itself back on after 30 minutes unless you turn that off too.
 - **Restricted adb permissions.** Some manufacturers limit what adb may do. The app shows a hint when it detects this. See [Limited adb permissions](#limited-adb-permissions).
 
 Turn on **Watchdog** in Settings so Tsuyu restarts itself after a crash. **Check that Tsuyu responds** also restarts Tsuyu when it stops responding. It checks every few minutes while the screen is on. With **Also check while the screen is off**, the device wakes briefly for each check. Each crash and restart is listed in the **Log** tab. If you turn USB debugging off yourself, the watchdog turns itself off too and tells you. The notification lets you choose when it comes back: in 30 minutes, in 3 hours, or after the next reboot. After one of the two times Tsuyu also starts again, which turns USB debugging back on.
@@ -163,6 +173,7 @@ Keep both files in the private folder of the terminal app, and export them again
 Tsuyu looks for a new version on its GitHub releases page when you open it, and in the background if you turn on **Search in the background** under **Settings**.
 
 - While Tsuyu runs, its own service installs the update. Android then neither asks for confirmation nor for the permission to install unknown apps. If your device does not let adb install apps, Android asks as usual.
+- If an update fails while Tsuyu is not running, start Tsuyu and try again. Its service installs updates the way adb does. Android allows that even if it refuses apps of unregistered developers, or if **Advanced Protection** is on.
 - **Install updates automatically** does the same without you, for updates found in the background.
 - The service restarts with the new version afterwards. Turn off **Restart service after updates** to do that yourself.
 
@@ -204,7 +215,7 @@ App developers can find the API that Tsuyu offers in [docs/developer-api.md](doc
 
 ## Troubleshooting
 
-**Settings > Diagnostics** checks what Tsuyu needs to start and keep running: Developer options, USB debugging, Wireless debugging, battery optimization, notifications, local network access, start on boot and whether the service runs. Tap a failed check to open the matching system screen. Known issues of some manufacturers are shown there too. **Show report** puts the results together with the device, the versions, the main settings and the last entries of the log, to read, copy or send. It leaves out the names of apps and networks and all addresses.
+**Settings > Diagnostics** checks what Tsuyu needs to start and keep running: Developer options, USB debugging, Wireless debugging, battery optimization, notifications, local network access, start on boot, Advanced Protection if it is on, and whether the service runs. Tap a failed check to open the matching system screen. Known issues of some manufacturers are shown there too. **Show report** puts the results together with the device, the versions, the main settings and the last entries of the log, to read, copy or send. It leaves out the names of apps and networks and all addresses.
 
 Before reporting a bug:
 
