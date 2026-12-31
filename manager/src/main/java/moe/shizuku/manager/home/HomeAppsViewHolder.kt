@@ -1,5 +1,7 @@
 package moe.shizuku.manager.home
 
+import moe.shizuku.manager.app.AppAlertDialogBuilder
+import android.os.Build
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.view.Gravity
@@ -149,7 +151,13 @@ class HomeAppsViewHolder(
         try {
             if (on) {
                 // "Resume" turns back on what was on. Any other grant is a new one and gets the template for new apps.
-                AuthorizationManager.grant(pi.packageName, ai.uid, template = log)
+                try {
+                    AuthorizationManager.grant(pi.packageName, ai.uid, template = log)
+                } catch (e: SecurityException) {
+                    // adb may not grant the permission here. "Resume" only returns what the user had allowed.
+                    if (log) throw e
+                    AuthorizationManager.grant(pi.packageName, ai.uid, configOnly = true)
+                }
                 if (log) ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, label)
                 // Turned on by hand while paused: no longer waiting for "Resume".
                 paused.let { if (entry(pi) in it) paused = it - entry(pi) }
@@ -203,13 +211,21 @@ class HomeAppsViewHolder(
 
         val allGranted = count == apps.size
         val actionLabel = if (allGranted) R.string.home_apps_revoke_all else R.string.home_apps_allow_all
-        val switchAll = {
-            val change = {
+        val switchAll: () -> Unit = {
+            val change: () -> Unit = {
                 // An app with a timed grant shows as on and is skipped: "Turn all on" must not make it permanent.
                 val others = apps.filter { isOn(it) == allGranted }
                 changeAll { others.forEach { setGranted(it, !allGranted) } }
             }
-            if (allGranted) change() else context.confirmGrant(context.getString(actionLabel), change)
+            val grant: () -> Unit = { context.confirmGrant(context.getString(actionLabel), change) }
+            if (allGranted) change()
+            // The entries of the menu can not refuse a tap that goes through the window of another app. This dialog does.
+            else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) AppAlertDialogBuilder(context)
+                .setMessage(actionLabel)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok) { _, _ -> grant() }
+                .show()
+            else grant()
         }
 
         val pause = {
@@ -218,6 +234,8 @@ class HomeAppsViewHolder(
             // A timed grant just ends: "Resume" would turn it into a permanent one.
             val lasting = on.map { it.first }.filter { states[entry(it)]?.granted == true }
             changeAll {
+                // Before the first one: this process may end in between, and "Resume" has to know them.
+                paused = lasting.map { entry(it) }.toSet()
                 val after = on.associate { it.first to setGranted(it.first, false, log = false) }
                 // Keep only what was really turned off, for adb without the needed permission.
                 paused = lasting.filter { after[it]?.granted == false }.map { entry(it) }.toSet()
@@ -230,6 +248,8 @@ class HomeAppsViewHolder(
                 }
             }
         }
+
+        for (chip in listOf(chips.more, chips.action, chips.action2, chips.action3, chips.templates)) chip.refuseCoveredTaps(anywhere = false)
 
         chips.more.setOnClickListener {
             val shown = filterBar.apply(entries) { it.second }.size
@@ -251,7 +271,8 @@ class HomeAppsViewHolder(
                 // Apps that were uninstalled since are not in the list anymore.
                 val installed = apps.filter { entry(it) in pausedApps }
                 changeAll {
-                    val stored = installed.filter { UsageInsight.hasEntry(it.applicationInfo!!.uid) }
+                    // Neither what the user denied since.
+                    val stored = installed.filter { UsageInsight.hasEntry(it.applicationInfo!!.uid) && state(it)?.denied != true }
                     // What could not be turned on stays for the next try.
                     val failed = stored.filterNot { setGranted(it, true, log = false)?.granted == true }
                     paused = failed.map { entry(it) }.toSet()
@@ -365,7 +386,7 @@ class HomeAppsViewHolder(
                 // What the row shows decides, not a new read: once a timed grant has run out, turning off
                 // the row that still shows "on" would otherwise grant for good.
                 val grant = !on
-                val change = {
+                val change: () -> Unit = {
                     if (changing.add(entry(pi))) AuthorizationManager.change({ setGranted(pi, grant) }) {
                         changing -= entry(pi)
                         show(lastState(pi))

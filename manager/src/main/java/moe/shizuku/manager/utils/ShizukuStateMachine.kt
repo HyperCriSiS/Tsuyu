@@ -1,5 +1,8 @@
 package moe.shizuku.manager.utils
 
+import moe.shizuku.manager.receiver.WatchdogReturnReceiver
+import moe.shizuku.manager.service.WatchdogService
+import moe.shizuku.manager.utils.UserHandleCompat
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.app.NotificationManager
 import android.content.Intent
@@ -50,6 +53,11 @@ object ShizukuStateMachine {
     private var state = AtomicReference<State>(State.STOPPED)
     private val listeners = CopyOnWriteArrayList<(State) -> Unit>()
 
+    /** Of the last server that this process has had. */
+    @Volatile
+    private var lastBinder: IBinder? = null
+    private const val OLD_SERVER_MS = 10_000L
+
     init {
         Shizuku.addBinderReceivedListenerSticky(
             Shizuku.OnBinderReceivedListener {
@@ -65,7 +73,15 @@ object ShizukuStateMachine {
                 // Not whenever the state gets RUNNING: a failed start gives it back to the server from before.
                 StartReason.onRunning()
                 set(State.RUNNING)
-                if (!starting) thread { UpdateRestart.check(appContext) }
+                // A process that has just started gets the server that was there before, and a server may send itself again.
+                val binder = Shizuku.getBinder()
+                val isNew = binder !== lastBinder &&
+                    (lastBinder != null || SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() > OLD_SERVER_MS)
+                lastBinder = binder
+                thread {
+                    runCatching { AdbStartWorker.cancelWaiting(appContext, isNew) }
+                    if (!starting) UpdateRestart.check(appContext)
+                }
             }
         )
         Shizuku.addBinderDeadListener(
@@ -133,10 +149,15 @@ object ShizukuStateMachine {
 
     // A deliberate stop: the watchdog must not bring the server back.
     fun stopByUser() {
+        // The server refuses it from a work profile or another user, so nothing may change before either.
+        if (UserHandleCompat.myUserId() != 0) return
         ShizukuSettings.setServerExpectedBoot(-1)
+        // Read before the start is canceled, which ends STARTING on another thread.
+        if (get() == State.STARTING) stopStartUntil = SystemClock.elapsedRealtime() + STOP_START_LIMIT_MS
         // A pending start (after a boot or an update) must not bring it back either.
         ShizukuReceiverStarter.cancel(appContext)
-        if (get() == State.STARTING) stopStartUntil = SystemClock.elapsedRealtime() + STOP_START_LIMIT_MS
+        WatchdogService.onStopByUser(appContext)
+        WatchdogReturnReceiver.onStopByUser()
         // Not pinged, and not asked to exit on this thread: a server that hangs would never answer.
         if (Shizuku.getBinder()?.isBinderAlive != true) {
             // Without a server no death would ever end STOPPING.

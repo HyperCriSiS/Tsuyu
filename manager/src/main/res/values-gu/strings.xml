@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s ચાલી રહ્યું નથી</string>
     <string name="home_status_service_version">વર્ઝન %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[વર્ઝન %2$s, %1$s<br>વર્ઝન %3$s પર અપડેટ કરવા ફરી શરૂ કરો]]></string>
-    <string name="home_adb_title"><![CDATA[કમ્પ્યુટર સાથે જોડીને શરૂ કરો]]></string>
-    <string name="home_adb_description"><![CDATA[root વિના Tsuyu કમ્પ્યુટરથી adb વડે શરૂ થાય છે. ઉપકરણ દર વખતે રીબૂટ થાય પછી ફરી આ કરવું પડે છે. વિગતો માટે <b><a href="%1$s">સહાય</a></b> જુઓ.]]></string>
     <string name="home_adb_button_view_help">સહાય વાંચો</string>
     <string name="start_computer_steps"><![CDATA[1. \"ડેવલપર વિકલ્પો\" માં \"USB ડિબગિંગ\" ચાલુ કરો.<br>2. આ ડિવાઇસને USB કેબલ વડે કમ્પ્યુટર સાથે જોડો અને આ સ્ક્રીન પર કમ્પ્યુટરને મંજૂરી આપો.<br>3. કમ્પ્યુટરના ટર્મિનલમાં આ કમાન્ડ ચલાવો. તેના માટે <a href=\"%2$s\">adb</a> જરૂરી છે.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu ચાલુ થતાં જ આ વિન્ડો બંધ થઈ જશે.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">કૉપિ કરો</string>
     <string name="home_adb_dialog_view_command_button_send">મોકલો</string>
-    <string name="home_wireless_adb_title"><![CDATA[વાયરલેસ ડિબગીંગ વડે શરૂ કરો]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 અને નવા વર્ઝનમાં Tsuyu કમ્પ્યુટર વિના, આ ઉપકરણ પર જ વાયરલેસ ડિબગીંગ વડે શરૂ થઈ શકે છે.<p>પહેલાં પગલાવાર માર્ગદર્શિકા વાંચો.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 પહેલાં વાયરલેસ ડિબગીંગ ફક્ત કમ્પ્યુટરથી ચાલુ કરી શકાય છે.]]></string>
-    <string name="home_wireless_adb_view_guide_button">પગલાવાર માર્ગદર્શિકા</string>
     <string name="dialog_adb_discovery">વાયરલેસ ડિબગીંગ શોધી રહ્યાં છીએ</string>
     <string name="dialog_adb_discovery_message">કૃપા કરીને “ડેવલપર વિકલ્પો”માં “વાયરલેસ ડિબગીંગ” ચાલુ કરો. નેટવર્ક બદલાય ત્યારે તે આપમેળે બંધ થઈ જાય છે.\n\nનોંધ: “ડેવલપર વિકલ્પો” કે “USB ડિબગીંગ” બંધ કરશો નહીં, નહીંતર Tsuyu બંધ થઈ જશે.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">જો શોધ પૂરી ન થાય, તો “વાયરલેસ ડિબગીંગ” બંધ કરીને ફરી ચાલુ કરો.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">કૃપા કરીને પહેલાં સ્પ્લિટ સ્ક્રીન ખોલો.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android માટે જરૂરી છે કે જોડાણનું ડાયલૉગ દેખાતું રહે. ફક્ત સ્પ્લિટ સ્ક્રીનમાં આ ઍપ અને સિસ્ટમ ડાયલૉગ એકસાથે દેખાય છે.</string>
     <string name="adb_error_key_store">વાયરલેસ ડિબગીંગ માટે કી બનાવી શકાતી નથી.\nકદાચ આ ઉપકરણનું KeyStore બગડેલું છે.</string>
-    <string name="adb_stopping_tcp">TCP પોર્ટ બંધ કરી રહ્યાં છીએ</string>
-    <string name="adb_error_stop_tcp">TCP પરનું ADB બંધ કરી શકાતું નથી</string>
+    <string name="adb_error_stop_tcp">ADBનો TCP પોર્ટ બંધ કરી શકાતો નથી. તેને બંધ કરવા માટે USB ડિબગિંગ બંધ કરીને ફરી ચાલુ કરો.</string>
     <string name="adb_pair_required">કૃપા કરીને પહેલાં જોડાણ કરો.</string>
     <string name="enable">ચાલુ કરો</string>
     <string name="development_settings">ડેવલપર વિકલ્પો</string>
     <string name="notification_settings">નોટિફિકેશન સેટિંગ</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu ને તમારા ઉપકરણ સાથે જોડો</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu તરફથી આવતું નોટિફિકેશન તમને જોડાણમાં માર્ગદર્શન આપે છે.</string>
     <string name="adb_pairing_tutorial_content_steps">“ડેવલપર વિકલ્પો” ખોલો, પછી “USB ડિબગીંગ” અને “વાયરલેસ ડિબગીંગ” ચાલુ કરો.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">“વાયરલેસ ડિબગીંગ” લખાણ પર ટૅપ કરો, પછી “પેરિંગ કોડ વડે ડિવાઇસ જોડો” પર ટૅપ કરો. નોટિફિકેશનમાં કોડ દાખલ કરો.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Tsuyu પર પાછા જઈને તેને શરૂ કરો.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu ને સ્થાનિક નેટવર્કની ઍક્સેસ જોઈએ છે. તે નેટવર્ક પરવાનગી વડે નિયંત્રિત થાય છે.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">કેટલીક સિસ્ટમ (જેમ કે MIUI) ફોરગ્રાઉન્ડ સેવા સાથે પણ બૅકગ્રાઉન્ડની ઍપ માટે નેટવર્ક ઍક્સેસ બંધ કરે છે. આવી સિસ્ટમ પર Tsuyu માટે બૅટરી ઑપ્ટિમાઇઝેશન બંધ કરો.</string>
-    <string name="home_root_title"><![CDATA[root સાથે શરૂ કરો]]></string>
-    <string name="home_root_description"><![CDATA[જો તમે Magisk વાપરતા હો, તો %1$s અજમાવી શકો છો. ભવિષ્યમાં root વપરાશકર્તાઓ માટે તે Tsuyu નું સ્થાન લેશે. હાલની ઍપને %2$s વાપરવા માટે નાના ફેરફારો કરવા પડે છે.]]></string>
     <string name="home_root_button_start">શરૂ કરો</string>
-    <string name="home_root_button_restart">ફરી શરૂ કરો</string>
     <string name="home_app_management_title">ઍપ મેનેજમેન્ટ</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[મંજૂર કરેલી ઍપ મેનેજ કરવા ટૅપ કરો]]></string>
     <string name="home_app_management_empty">Shizuku પરવાનગી માગતી કે જાહેર કરતી ઍપ અહીં દેખાશે.</string>
     <string name="home_automation_title">ઑટોમેશન ઍપ વડે Tsuyu નિયંત્રિત કરો</string>
     <string name="home_automation_description">Tasker અને MacroDroid જેવી ઍપ Intent વડે Tsuyu ને આપમેળે શરૂ અને બંધ કરી શકે છે અને તેની સ્થિતિ ચકાસી શકે છે.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">છુપાવો</string>
     <string name="stealth_unhide">બતાવો</string>
     <string name="settings_title">સેટિંગ</string>
-    <string name="settings_behavior">વર્તન</string>
     <string name="settings_category_start">શરૂઆત</string>
     <string name="settings_category_on_demand">જરૂર હોય ત્યારે જ ચલાવો</string>
     <string name="settings_category_on_demand_summary">બંને સાથે, Tsuyu ફક્ત ત્યારે જ ચાલે છે જ્યારે પસંદ કરેલી ઍપને તેની જરૂર હોય.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 કલાક પછી</string>
     <string name="idle_stop_4h">4 કલાક પછી</string>
     <string name="log_idle_stop">નિષ્ક્રિય રહ્યા પછી બંધ થયું</string>
+    <string name="log_access_lost">Tsuyu એ ઍપ ઍક્સેસની તેની સૂચિ ગુમાવી છે. ઍપ્સે ફરીથી પૂછવું પડશે, અને તેમની મર્યાદાઓ જતી રહી છે.</string>
     <string name="settings_remind_after_boot">રીબૂટ પછી શરૂ કરવાનું યાદ અપાવો</string>
     <string name="settings_remind_after_boot_summary_boot">“બૂટ વખતે શરૂ કરો” પોતે જ સમસ્યાઓની જાણ કરે છે</string>
     <string name="notification_service_start_open_app">શરૂ કરવા માટે Tsuyu ખોલો</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">બગની જાણ પહેલાં થઈ ચૂકી છે કે નહીં તે જોવા ^1 શોધો.</string>
     <string name="bug_report_dialog_link_issues">હાલની સમસ્યાઓ</string>
     <string name="bug_report_dialog_method">જો તમારી પાસે ખાતું હોય, તો કૃપા કરીને ^1 પર બગની જાણ કરો.</string>
-    <string name="bug_report_dialog_method_2">નહીંતર તમે ઇમેઇલ મોકલી શકો છો.</string>
-    <string name="bug_report_dialog_button_email">ઇમેઇલ</string>
     <string name="snackbar_invalid_port">પોર્ટ 1 અને 65535 ની વચ્ચે હોવો જોઈએ</string>
     <string name="snackbar_battery_optimization_home">બૂટ વખતે શરૂ કરો અને Watchdog માટે બૅટરી ઑપ્ટિમાઇઝેશન બંધ હોવું જરૂરી છે.</string>
     <string name="snackbar_battery_optimization_settings">આ સુવિધા વાપરવા માટે કૃપા કરીને બૅટરી ઑપ્ટિમાઇઝેશન બંધ કરો.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">અપડેટ કરો</string>
     <string name="check_for_updates">અપડેટ તપાસો</string>
     <string name="update_latest_installed">નવીનતમ વર્ઝન પહેલેથી ઇન્સ્ટૉલ કરેલું છે</string>
-    <string name="update_check_failed">અપડેટ તપાસી શકાયા નથી</string>
+    <string name="update_check_failed">અપડેટ તપાસી શકાયા નથી. ઇન્ટરનેટ કનેક્શન તપાસો અને પછીથી ફરી પ્રયાસ કરો.</string>
     <string name="update_downloading">અપડેટ ડાઉનલોડ થઈ રહ્યું છે…</string>
-    <string name="update_download_failed">અપડેટ ડાઉનલોડ કરી શકાયું નથી</string>
+    <string name="update_download_failed">અપડેટ ડાઉનલોડ કરી શકાયું નથી. ઇન્ટરનેટ કનેક્શન અને ખાલી સ્ટોરેજ તપાસો.</string>
     <string name="update_success">અપડેટ ઇન્સ્ટૉલ થયું</string>
     <string name="update_failed">અપડેટ નિષ્ફળ ગયું</string>
-    <string name="toast_no_email_app">કોઈ ઇમેઇલ ઍપ મળી નથી</string>
     <string name="toast_shizuku_already_starting">Tsuyu પહેલેથી બૅકગ્રાઉન્ડમાં શરૂ થઈ રહ્યું છે</string>
     <string name="toast_accessibility_tv_only">આ સેવા ફક્ત ટીવી માટે છે</string>
     <string name="toast_pairing_timeout">જોડાણનો સમય પૂરો થયો</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">ફેરફારોની યાદી</string>
     <string name="about_dialog_button_close">બંધ કરો</string>
     <string name="about_view_source_code"><![CDATA[%s પર સોર્સ કોડ જુઓ]]></string>
-    <string name="buy_me_a_coffee">મને એક કૉફી અપાવો</string>
     <string name="start">શરૂ કરો</string>
     <string name="stop">બંધ કરો</string>
-    <string name="action_stop">Tsuyu બંધ કરો</string>
     <string name="dialog_stop_message">Tsuyu બંધ થઈ જશે.</string>
-    <string name="notification_channel_service_status">શરૂ કરવાની સ્થિતિ</string>
     <string name="notification_service_starting">Tsuyu શરૂ થઈ રહ્યું છે…</string>
     <string name="notification_service_start_failed">Tsuyu શરૂ થઈ શક્યું નથી.</string>
     <string name="start_failed_no_binder">સેવા શરૂ કરવામાં આવી હતી પરંતુ એક મિનિટમાં જવાબ મળ્યો નહીં. ફરી પ્રયાસ કરો. જો દર વખતે આવું થાય, તો તમારા ડિવાઇસને શેની જરૂર છે તે ડાયગ્નોસ્ટિક્સ બતાવે છે.</string>
     <string name="start_failed_no_binder_oppo">સેવા શરૂ કરવામાં આવી હતી પરંતુ જવાબ મળ્યો નહીં. ડેવલપર વિકલ્પોમાં “પરવાનગી મોનિટરિંગ બંધ કરો” (ColorOS 17: \"Disable system optimization\") ચાલુ ન હોય ત્યાં સુધી ColorOS, OxygenOS અને realme UI તેને બ્લૉક કરે છે. તેને ચાલુ કરો, પછી ફરી શરૂ કરો.</string>
     <string name="start_failed_other">શું ખૂટે છે તે ડાયગ્નોસ્ટિક્સ બતાવે છે. ટેક્નિકલ વિગતો Log માં છે.</string>
     <string name="notification_service_start_no_root">root ઍક્સેસ આપવામાં આવી નથી.</string>
-    <string name="notification_working">કામ ચાલુ છે…</string>
     <string name="notification_channel_adb_pairing">વાયરલેસ ડિબગીંગ જોડાણ</string>
     <string name="notification_adb_pairing_input_paring_code">પેરિંગ કોડ દાખલ કરો</string>
     <string name="notification_adb_pairing_searching_for_service_title">જોડાણ સેવા શોધી રહ્યાં છીએ</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">આગલા પ્રયાસની રાહ જોઈ રહ્યાં છીએ</string>
     <string name="wadb_permission_error_notification_title">પરવાનગી ખૂટે છે</string>
     <string name="wadb_permission_error_notification_content">બૂટ વખતે શરૂ કરવા માટે WRITE_SECURE_SETTINGS પરવાનગી જરૂરી છે. તે કેવી રીતે આપવી તે જોવા ટૅપ કરો.</string>
-    <string name="wadb_notification_channel">ADB વડે આપમેળે શરૂ કરવું</string>
     <string name="watchdog_running">Watchdog ચાલી રહ્યું છે</string>
     <string name="watchdog_turn_off">બંધ કરો</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu ક્રૅશ થયું</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog એ Tsuyu ફરી શરૂ કર્યું. વધુ ક્રૅશ કેવી રીતે અટકાવવા તે જોવા ટૅપ કરો.</string>
+    <string name="watchdog_paused_text">Tsuyu સતત ઘણી વાર બંધ થયું, તેથી Watchdog થોભાવવામાં આવ્યું છે. તે 15 મિનિટ પછી ફરી પ્રયાસ કરશે.</string>
+    <string name="watchdog_turned_off">Watchdog બંધ કરાયું</string>
+    <string name="watchdog_turn_on_again">ફરી ચાલુ કરો:</string>
+    <string name="watchdog_after_reboot">રીસ્ટાર્ટ પછી</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">ચેતવણીઓ બંધ કરો</string>
     <string name="success">સફળ</string>
     <string name="error">ભૂલ</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">ટૂલ</string>
     <string name="home_status_stopped_summary">Tsuyu વાપરતી ઍપ ફક્ત તે ચાલતું હોય ત્યારે જ કામ કરે છે.</string>
+    <string name="home_status_stopped_other_user">મુખ્ય પ્રોફાઇલમાં Tsuyu શરૂ કરો.</string>
     <string name="home_status_waiting_wifi">Wi-Fiની રાહ જોવાઈ રહી છે. Wi-Fi કનેક્ટ થતાં જ Tsuyu આપમેળે શરૂ થશે.</string>
     <string name="home_status_boot_started">બૂટ વખતે આપમેળે શરૂ થયું, %1$s</string>
     <string name="home_status_started_update">અપડેટ પછી ફરી શરૂ થયું, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">બંધ કરો</string>
     <string name="home_setup_title">Tsuyu સેટ કરો</string>
     <string name="home_setup_summary">ફક્ત એક જ વાર જરૂરી.</string>
-    <string name="home_setup_dev_options">ડેવલપર વિકલ્પો ચાલુ કરો</string>
-    <string name="home_setup_dev_options_summary">“ફોન વિશે”માં “બિલ્ડ નંબર” પર સાત વાર ટૅપ કરો.</string>
-    <string name="home_setup_dev_options_done">ડેવલપર વિકલ્પો ચાલુ છે</string>
     <string name="home_setup_pair">આ ઉપકરણ સાથે જોડો</string>
     <string name="home_setup_pair_summary">નોટિફિકેશનમાં વાયરલેસ ડિબગીંગનો પેરિંગ કોડ દાખલ કરો.</string>
     <string name="home_setup_start">Tsuyu શરૂ કરો</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">શરૂ કરવા માટે તૈયાર</string>
     <string name="home_check_title_warning">શરૂ કરતાં પહેલાં</string>
     <string name="home_check_root">root ઍક્સેસ ઉપલબ્ધ છે</string>
-    <string name="home_check_dev_options_off">ડેવલપર વિકલ્પો બંધ છે</string>
     <string name="home_check_wifi">Wi-Fi સાથે કનેક્ટ કરેલું છે</string>
     <string name="home_check_no_wifi">Wi-Fi સાથે કનેક્ટ કરેલું નથી</string>
     <string name="home_check_no_wifi_summary">વાયરલેસ ડિબગીંગ માટે Wi-Fi નેટવર્ક જરૂરી છે.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu લૉક કરો</string>
     <string name="settings_app_lock_summary">Tsuyu ખૂલે ત્યારે અને બૅકગ્રાઉન્ડમાં એક મિનિટ પછી ફરીથી બાયોમેટ્રિક્સ અથવા સ્ક્રીન લૉક માગો</string>
     <string name="settings_announce_state">સ્થિતિના ફેરફારો જાહેર કરો</string>
-    <string name="settings_announce_state_summary">ઑટોમેશન ઍપને \"state\" એક્સ્ટ્રા (running, stopped, crashed) સાથે %1$s બ્રૉડકાસ્ટ મોકલો</string>
-    <string name="stealth_key_saved">સાઇનિંગ કી APKની બાજુમાં %1$s નામે સાચવવામાં આવી છે. છુપાવેલું વર્ઝન તેના પહેલા અપડેટ પહેલાં આ ફાઇલ માગશે. તેને કોઈની સાથે શેર કરશો નહીં.</string>
+    <string name="settings_announce_state_summary">\"state\" એક્સ્ટ્રા (running, stopped, crashed) સાથે %1$s બ્રૉડકાસ્ટ મોકલો. કોઈપણ ઍપ તેને મેળવી શકે છે.</string>
+    <string name="stealth_key_saved">સાઇનિંગ કી APKની બાજુમાં %1$s નામે સાચવવામાં આવી છે. છુપાવેલું વર્ઝન તેના પહેલા અપડેટ પહેલાં આ ફાઇલ માગશે અને તેના વિના પોતાને અપડેટ કરી શકશે નહીં. બીજી ઍપ્સને તે મળવી ન જોઈએ: તેને એવી જગ્યાએ ખસેડો જ્યાંથી તેઓ વાંચી ન શકે.</string>
+    <string name="stealth_key_deleted">Tsuyu પાસે હવે તેની સાઇનિંગ કી છે અને તેણે ફાઇલ કાઢી નાખી છે.</string>
+    <string name="stealth_key_delete">Tsuyu પાસે હવે તેની સાઇનિંગ કી છે. ફાઇલ %1$s કાઢી નાખો, જેથી બીજી કોઈ ઍપ તેને વાપરી ન શકે.</string>
     <string name="stealth_key_needed">છુપાવેલા વર્ઝનને પોતાને અપડેટ કરવા માટે તેની સાઇનિંગ કી જોઈએ છે. APK સાથે સાચવેલી %1$s ફાઇલ પસંદ કરો.</string>
     <string name="stealth_key_mismatch">આ ફાઇલ આ ઍપની સાઇનિંગ કી નથી.</string>
     <string name="notification_channel_auth_errors">પ્રમાણીકરણની ભૂલો</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">શેલ આદેશો</string>
     <string name="access_log_user_service">વપરાશકર્તા સેવા</string>
     <string name="scopes_title">મંજૂર ઍક્સેસ</string>
-    <string name="scopes_note">જે ઍપ શેલ કમાન્ડ અથવા વપરાશકર્તા સેવાઓ વાપરી શકે છે, તે બાકીનું બધું પણ કરી શકે છે. સિસ્ટમ પ્રોપર્ટી બદલવી એ શેલ કમાન્ડ ગણાય છે. તેને વાંચવાની હંમેશા મંજૂરી છે.</string>
+    <string name="scopes_note">જે ઍપ શેલ કમાન્ડ અથવા વપરાશકર્તા સેવાઓ વાપરી શકે છે, તે બાકીનું બધું પણ કરી શકે છે. સિસ્ટમ સેવાઓ વડે પણ તે બાકીનામાંથી મોટાભાગના સુધી પહોંચે છે. સિસ્ટમ પ્રોપર્ટી બદલવી એ શેલ કમાન્ડ ગણાય છે. તેને વાંચવાની હંમેશા મંજૂરી છે.</string>
     <string name="scope_binder">સિસ્ટમ સેવાઓ</string>
     <string name="scope_packages">ઍપ અથવા તેના ભાગોને ફ્રીઝ, છુપાવો, સસ્પેન્ડ અને બંધ કરો</string>
     <string name="scope_install">ઍપ ઇન્સ્ટોલ અને અનઇન્સ્ટોલ કરો</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">ફોન અને મોબાઇલ નેટવર્ક</string>
     <string name="service_sms">ટેક્સ્ટ મેસેજ</string>
     <string name="scopes_services_note">જ્યાં સુધી શેલ આદેશો અથવા વપરાશકર્તા સેવાઓની મંજૂરી છે, ત્યાં સુધી ઍપ આ મર્યાદાને ટાળી શકે છે. મર્યાદા ચોક્કસ લાગુ રહેવી જોઈએ તો બંને બંધ કરો. જોકે, કેટલીક ઍપને કામ કરવા માટે તેમની જરૂર પડે છે.</string>
-    <string name="scopes_not_saved">ફેરફાર સાચવી શકાયો નથી.</string>
+    <string name="scopes_not_saved">ફેરફાર સાચવી શકાયો નથી. તપાસો કે Tsuyu ચાલે છે અને ફરી પ્રયાસ કરો.</string>
     <string name="scope_template">ટેમ્પ્લેટ</string>
     <string name="scope_template_everything">બધું</string>
     <string name="scope_template_no_shell">શેલ વિના</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s Tsuyu વાપરી રહી છે</string>
     <string name="usage_notification_many">%1$d ઍપ Tsuyu વાપરી રહી છે</string>
     <string name="settings_revoke_unused">ન વપરાતી ઍપની ઍક્સેસ રદ કરો</string>
+    <string name="settings_revoke_unused_summary">ફક્ત Tsuyu ચાલતું હોય તે સમય જ ગણાય છે.</string>
     <string name="settings_new_app_template">નવી ઍપ માટે ટેમ્પ્લેટ</string>
     <string name="revoke_unused_after_days">%1$d દિવસ પછી</string>
     <string name="log_access_revoked_unused">%1$s: ઍક્સેસ રદ કરી, લાંબા સમયથી વપરાઈ નથી</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">રિસ્ટોર કરો</string>
     <string name="backup_restore_offer">પહેલાંનું બૅકઅપ ફોલ્ડર મળ્યું છે. રિસ્ટોર કરવું છે?</string>
     <string name="backup_saved">બૅકઅપ સાચવ્યું: %1$s</string>
-    <string name="backup_failed">બૅકઅપ સાચવી શકાયું નથી</string>
+    <string name="backup_failed">બૅકઅપ સાચવી શકાયું નથી. તપાસો કે બૅકઅપ ફોલ્ડર હજી છે અને Tsuyu ચાલે છે.</string>
     <string name="backup_none">કોઈ માન્ય બૅકઅપ મળ્યું નથી</string>
     <string name="backup_empty_folder">ફોલ્ડર \"%1$s\" માં કોઈ બૅકઅપ નથી. તમારા બૅકઅપ ધરાવતો ફોલ્ડર બૅકઅપ ફોલ્ડર માં પસંદ કરો.</string>
     <string name="backup_last">છેલ્લું બૅકઅપ: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">ઑટોમેશન ઍપ બદલાઈ ગઈ છે</string>
     <string name="notification_auth_signer_message">Intent મોકલનાર ઍપ પહેલાં કરતાં જુદી રીતે સહી કરેલી છે. જો તમને તેના પર વિશ્વાસ હોય, તો “Intent જુઓ” હેઠળ Token ફરી બનાવો.</string>
     <string name="covered_tap">બીજી ઍપની વિન્ડો આને ઢાંકે છે. તેને બંધ કરો અને ફરી ટૅપ કરો.</string>
+    <string name="covered_tap_list">અથવા Tsuyu ની સૂચિમાં ઍપને મંજૂરી આપો.</string>
 </resources>

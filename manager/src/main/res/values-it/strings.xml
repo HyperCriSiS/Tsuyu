@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s non è in esecuzione</string>
     <string name="home_status_service_version">Versione %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versione %2$s, %1$s<br>Riavvia per aggiornare alla versione %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Avvia collegandoti a un computer]]></string>
-    <string name="home_adb_description"><![CDATA[Senza root, Tsuyu si avvia con adb da un computer. Questo passaggio serve di nuovo dopo ogni riavvio del dispositivo. Per i dettagli consulta la <b><a href="%1$s">guida</a></b>.]]></string>
     <string name="home_adb_button_view_help">Leggi la guida</string>
     <string name="start_computer_steps"><![CDATA[1. Attiva \"Debug USB\" in \"Opzioni sviluppatore\".<br>2. Collega questo dispositivo al computer con un cavo USB e autorizza il computer su questo schermo.<br>3. Esegui questo comando in un terminale sul computer. Serve <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Questa finestra si chiude quando Tsuyu è in esecuzione.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copia</string>
     <string name="home_adb_dialog_view_command_button_send">Invia</string>
-    <string name="home_wireless_adb_title"><![CDATA[Avvia con il debug wireless]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Da Android 11 in poi, Tsuyu può avviarsi con il debug wireless direttamente su questo dispositivo, senza computer.<p>Leggi prima la guida passo passo.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Prima di Android 11, il debug wireless si può attivare solo da un computer.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Guida passo passo</string>
     <string name="dialog_adb_discovery">Ricerca del debug wireless</string>
     <string name="dialog_adb_discovery_message">Attiva \"Debug wireless\" in \"Opzioni sviluppatore\". Si disattiva da solo quando la rete cambia.\n\nNota: non disattivare \"Opzioni sviluppatore\" o \"Debug USB\", altrimenti Tsuyu si arresta.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Se la ricerca non termina, disattiva e riattiva \"Debug wireless\".</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Apri prima lo schermo diviso.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android richiede che la finestra di accoppiamento resti visibile. Solo lo schermo diviso mostra questa app e la finestra di sistema insieme.</string>
     <string name="adb_error_key_store">Impossibile creare una chiave per il debug wireless.\nIl KeyStore di questo dispositivo potrebbe essere danneggiato.</string>
-    <string name="adb_stopping_tcp">Chiusura della porta TCP</string>
-    <string name="adb_error_stop_tcp">Impossibile arrestare ADB su TCP</string>
+    <string name="adb_error_stop_tcp">Impossibile chiudere la porta TCP di ADB. Disattiva e riattiva il debug USB per chiuderla.</string>
     <string name="adb_pair_required">Esegui prima l\'accoppiamento.</string>
     <string name="enable">Attiva</string>
     <string name="development_settings">Opzioni sviluppatore</string>
     <string name="notification_settings">Impostazioni notifiche</string>
-    <string name="adb_pairing_tutorial_title">Accoppia Tsuyu con il dispositivo</string>
     <string name="adb_pairing_tutorial_content_notification">Una notifica di Tsuyu ti guida durante l\'accoppiamento.</string>
     <string name="adb_pairing_tutorial_content_steps">Apri \"Opzioni sviluppatore\", poi attiva \"Debug USB\" e \"Debug wireless\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tocca il testo \"Debug wireless\", poi tocca \"Accoppia dispositivo con codice di accoppiamento\". Inserisci il codice nella notifica.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Torna a Tsuyu e avvialo.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu ha bisogno di accedere alla rete locale. Lo controlla l\'autorizzazione di rete.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Alcuni sistemi (come MIUI) bloccano l\'accesso alla rete per le app in background, anche con un servizio in primo piano. Su questi sistemi, disattiva l\'ottimizzazione della batteria per Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Avvia con root]]></string>
-    <string name="home_root_description"><![CDATA[Se usi Magisk, puoi provare %1$s. In futuro sostituirà Tsuyu per gli utenti root. Le app esistenti richiedono piccole modifiche per usare %2$s.]]></string>
     <string name="home_root_button_start">Avvia</string>
-    <string name="home_root_button_restart">Riavvia</string>
     <string name="home_app_management_title">Gestione app</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tocca per gestire le app consentite]]></string>
     <string name="home_app_management_empty">Qui compaiono le app che richiedono o dichiarano l\'autorizzazione Shizuku.</string>
     <string name="home_automation_title">Controlla Tsuyu con le app di automazione</string>
     <string name="home_automation_description">App come Tasker e MacroDroid possono avviare e arrestare Tsuyu e verificarne lo stato automaticamente con gli intent.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Nascondi</string>
     <string name="stealth_unhide">Mostra</string>
     <string name="settings_title">Impostazioni</string>
-    <string name="settings_behavior">Comportamento</string>
     <string name="settings_category_start">Avvio</string>
     <string name="settings_category_on_demand">Esegui solo quando serve</string>
     <string name="settings_category_on_demand_summary">Insieme, Tsuyu resta attivo solo finché un\'app scelta ne ha bisogno.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Dopo 1 ora</string>
     <string name="idle_stop_4h">Dopo 4 ore</string>
     <string name="log_idle_stop">Arrestato dopo un periodo di inattività</string>
+    <string name="log_access_lost">Tsuyu ha perso l\'elenco degli accessi delle app. Le app devono chiederlo di nuovo e i loro limiti sono andati persi.</string>
     <string name="settings_remind_after_boot">Ricordami di avviare dopo il riavvio</string>
     <string name="settings_remind_after_boot_summary_boot">«Avvia all\'accensione» segnala da sé i problemi</string>
     <string name="notification_service_start_open_app">Apri Tsuyu per avviarlo</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Cerca tra le ^1 per vedere se il bug è già stato segnalato.</string>
     <string name="bug_report_dialog_link_issues">segnalazioni esistenti</string>
     <string name="bug_report_dialog_method">Se hai un account, segnala il bug su ^1.</string>
-    <string name="bug_report_dialog_method_2">Altrimenti puoi inviare un\'email.</string>
-    <string name="bug_report_dialog_button_email">Email</string>
     <string name="snackbar_invalid_port">La porta deve essere compresa tra 1 e 65535</string>
     <string name="snackbar_battery_optimization_home">Avvia all\'accensione e Watchdog richiedono l\'ottimizzazione della batteria disattivata.</string>
     <string name="snackbar_battery_optimization_settings">Disattiva l\'ottimizzazione della batteria per usare questa funzione.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Aggiorna</string>
     <string name="check_for_updates">Controlla aggiornamenti</string>
     <string name="update_latest_installed">L\'ultima versione è già installata</string>
-    <string name="update_check_failed">Impossibile controllare gli aggiornamenti</string>
+    <string name="update_check_failed">Impossibile controllare gli aggiornamenti. Controlla la connessione a internet e riprova più tardi.</string>
     <string name="update_downloading">Download dell\'aggiornamento…</string>
-    <string name="update_download_failed">Impossibile scaricare l\'aggiornamento</string>
+    <string name="update_download_failed">Impossibile scaricare l\'aggiornamento. Controlla la connessione a internet e lo spazio libero.</string>
     <string name="update_success">Aggiornamento installato</string>
     <string name="update_failed">Aggiornamento non riuscito</string>
-    <string name="toast_no_email_app">Nessuna app email trovata</string>
     <string name="toast_shizuku_already_starting">Tsuyu si sta già avviando in background</string>
     <string name="toast_accessibility_tv_only">Questo servizio è pensato solo per i TV</string>
     <string name="toast_pairing_timeout">Accoppiamento scaduto</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Novità</string>
     <string name="about_dialog_button_close">Chiudi</string>
     <string name="about_view_source_code"><![CDATA[Vedi il codice sorgente su %s]]></string>
-    <string name="buy_me_a_coffee">Offrimi un caffè</string>
     <string name="start">Avvia</string>
     <string name="stop">Arresta</string>
-    <string name="action_stop">Arresta Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu verrà arrestato.</string>
-    <string name="notification_channel_service_status">Stato di avvio</string>
     <string name="notification_service_starting">Avvio di Tsuyu in corso…</string>
     <string name="notification_service_start_failed">Impossibile avviare Tsuyu.</string>
     <string name="start_failed_no_binder">Il servizio è stato avviato ma non ha risposto entro un minuto. Riprova. Se succede ogni volta, Diagnostica mostra cosa serve al tuo dispositivo.</string>
     <string name="start_failed_no_binder_oppo">Il servizio è stato avviato ma non ha risposto. ColorOS, OxygenOS e realme UI lo bloccano finché \"Disattiva monitoraggio autorizzazioni\" (ColorOS 17: \"Disable system optimization\") non è attivo in Opzioni sviluppatore. Attivalo, poi avvia di nuovo.</string>
     <string name="start_failed_other">Diagnostica mostra cosa manca. I dettagli tecnici sono nel log.</string>
     <string name="notification_service_start_no_root">Accesso root non concesso.</string>
-    <string name="notification_working">Operazione in corso…</string>
     <string name="notification_channel_adb_pairing">Accoppiamento debug wireless</string>
     <string name="notification_adb_pairing_input_paring_code">Inserisci il codice di accoppiamento</string>
     <string name="notification_adb_pairing_searching_for_service_title">Ricerca del servizio di accoppiamento</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">In attesa del prossimo tentativo</string>
     <string name="wadb_permission_error_notification_title">Autorizzazione mancante</string>
     <string name="wadb_permission_error_notification_content">L\'avvio all\'accensione richiede l\'autorizzazione WRITE_SECURE_SETTINGS. Tocca per vedere come concederla.</string>
-    <string name="wadb_notification_channel">Avvio automatico tramite ADB</string>
     <string name="watchdog_running">Watchdog in esecuzione</string>
     <string name="watchdog_turn_off">Disattiva</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu si è arrestato in modo anomalo</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog ha riavviato Tsuyu. Tocca per vedere come evitare altri arresti anomali.</string>
+    <string name="watchdog_paused_text">Tsuyu si è arrestato più volte di seguito, quindi Watchdog è in pausa. Riproverà tra 15 minuti.</string>
+    <string name="watchdog_turned_off">Watchdog disattivato</string>
+    <string name="watchdog_turn_on_again">Riattiva:</string>
+    <string name="watchdog_after_reboot">Dopo il riavvio</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Disattiva avvisi</string>
     <string name="success">Operazione riuscita</string>
     <string name="error">Errore</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Strumenti</string>
     <string name="home_status_stopped_summary">Le app che usano Tsuyu funzionano solo mentre è in esecuzione.</string>
+    <string name="home_status_stopped_other_user">Avvia Tsuyu nel profilo principale.</string>
     <string name="home_status_waiting_wifi">In attesa del Wi-Fi. Tsuyu si avvia automaticamente appena il Wi-Fi è connesso.</string>
     <string name="home_status_boot_started">Avviato automaticamente all\'accensione, %1$s</string>
     <string name="home_status_started_update">Riavviato dopo un aggiornamento, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Arresta</string>
     <string name="home_setup_title">Configura Tsuyu</string>
     <string name="home_setup_summary">Serve una sola volta.</string>
-    <string name="home_setup_dev_options">Attiva le opzioni sviluppatore</string>
-    <string name="home_setup_dev_options_summary">In Informazioni sul telefono, tocca sette volte Numero build.</string>
-    <string name="home_setup_dev_options_done">Le opzioni sviluppatore sono attive</string>
     <string name="home_setup_pair">Accoppia con questo dispositivo</string>
     <string name="home_setup_pair_summary">Inserisci nella notifica il codice di accoppiamento del debug wireless.</string>
     <string name="home_setup_start">Avvia Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Pronto per l\'avvio</string>
     <string name="home_check_title_warning">Prima di iniziare</string>
     <string name="home_check_root">L\'accesso root è disponibile</string>
-    <string name="home_check_dev_options_off">Le opzioni sviluppatore sono disattivate</string>
     <string name="home_check_wifi">Connesso al Wi-Fi</string>
     <string name="home_check_no_wifi">Non connesso al Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Il debug wireless richiede una rete Wi-Fi.</string>
@@ -478,8 +459,10 @@
     <string name="settings_app_lock">Blocca Tsuyu</string>
     <string name="settings_app_lock_summary">Richiedi la biometria o il blocco schermo all\'apertura di Tsuyu e di nuovo dopo un minuto in background</string>
     <string name="settings_announce_state">Annuncia i cambi di stato</string>
-    <string name="settings_announce_state_summary">Invia il broadcast %1$s con l\'extra \"state\" (running, stopped, crashed) alle app di automazione</string>
-    <string name="stealth_key_saved">La chiave di firma è stata salvata accanto all\'APK come %1$s. La versione nascosta chiede questo file prima del suo primo aggiornamento. Non condividerlo.</string>
+    <string name="settings_announce_state_summary">Invia il broadcast %1$s con l\'extra \"state\" (running, stopped, crashed). Qualsiasi app può riceverlo.</string>
+    <string name="stealth_key_saved">La chiave di firma è stata salvata accanto all\'APK come %1$s. La versione nascosta chiede questo file prima del suo primo aggiornamento e non può aggiornarsi senza. Le altre app non devono ottenerlo: spostalo in un posto che non possono leggere.</string>
+    <string name="stealth_key_deleted">Ora Tsuyu ha la sua chiave di firma e ha eliminato il file.</string>
+    <string name="stealth_key_delete">Ora Tsuyu ha la sua chiave di firma. Elimina il file %1$s, così nessun\'altra app potrà usarlo.</string>
     <string name="stealth_key_needed">La versione nascosta ha bisogno della sua chiave di firma per aggiornarsi. Scegli il file %1$s salvato insieme all\'APK.</string>
     <string name="stealth_key_mismatch">Questo file non è la chiave di firma di questa app.</string>
     <string name="notification_channel_auth_errors">Errori di autenticazione</string>
@@ -491,7 +474,7 @@
     <string name="access_log_shell">Comandi shell</string>
     <string name="access_log_user_service">Servizio utente</string>
     <string name="scopes_title">Accesso consentito</string>
-    <string name="scopes_note">Un\'app che può usare comandi shell o servizi utente può fare anche tutto il resto. La modifica delle proprietà di sistema conta come comando shell. La loro lettura è sempre consentita.</string>
+    <string name="scopes_note">Un\'app che può usare comandi shell o servizi utente può fare anche tutto il resto. Anche con i servizi di sistema arriva a gran parte del resto. La modifica delle proprietà di sistema conta come comando shell. La loro lettura è sempre consentita.</string>
     <string name="scope_binder">Servizi di sistema</string>
     <string name="scope_packages">Congelare, nascondere, sospendere e arrestare app o loro parti</string>
     <string name="scope_install">Installare e disinstallare app</string>
@@ -525,7 +508,7 @@
     <string name="service_phone">Telefono e rete mobile</string>
     <string name="service_sms">SMS</string>
     <string name="scopes_services_note">Finché sono consentiti comandi shell o servizi utente, un\'app può aggirare questo limite. Disattiva entrambi se il limite deve valere davvero. Alcune app, però, ne hanno bisogno per funzionare.</string>
-    <string name="scopes_not_saved">Impossibile salvare la modifica.</string>
+    <string name="scopes_not_saved">Impossibile salvare la modifica. Controlla che Tsuyu sia in esecuzione e riprova.</string>
     <string name="scope_template">Modello</string>
     <string name="scope_template_everything">Tutto</string>
     <string name="scope_template_no_shell">Senza shell</string>
@@ -547,6 +530,7 @@
     <string name="usage_notification_one">%1$s sta usando Tsuyu</string>
     <string name="usage_notification_many">%1$d app stanno usando Tsuyu</string>
     <string name="settings_revoke_unused">Revoca l\'accesso alle app inutilizzate</string>
+    <string name="settings_revoke_unused_summary">Conta solo il tempo in cui Tsuyu è in esecuzione.</string>
     <string name="settings_new_app_template">Modello per le nuove app</string>
     <string name="revoke_unused_after_days">Dopo %1$d giorni</string>
     <string name="log_access_revoked_unused">%1$s: accesso revocato, non usato da molto tempo</string>
@@ -567,7 +551,7 @@
     <string name="settings_backup_restore">Ripristina</string>
     <string name="backup_restore_offer">È stata trovata una cartella di backup precedente. Ripristinare?</string>
     <string name="backup_saved">Backup salvato: %1$s</string>
-    <string name="backup_failed">Impossibile salvare il backup</string>
+    <string name="backup_failed">Impossibile salvare il backup. Controlla che la cartella di backup esista ancora e che Tsuyu sia in esecuzione.</string>
     <string name="backup_none">Nessun backup valido trovato</string>
     <string name="backup_empty_folder">Nessun backup nella cartella \"%1$s\". Scegli la cartella con i tuoi backup in Cartella dei backup.</string>
     <string name="backup_last">Ultimo backup: %1$s</string>
@@ -585,4 +569,5 @@
     <string name="notification_auth_signer_title">L\'app di automazione è cambiata</string>
     <string name="notification_auth_signer_message">L\'app che ha inviato l\'intent è firmata in modo diverso rispetto a prima. Se ti fidi, rigenera il token in “Mostra intent”.</string>
     <string name="covered_tap">La finestra di un\'altra app copre questa. Chiudila e tocca di nuovo.</string>
+    <string name="covered_tap_list">Oppure consenti l\'app nell\'elenco di Tsuyu.</string>
 </resources>

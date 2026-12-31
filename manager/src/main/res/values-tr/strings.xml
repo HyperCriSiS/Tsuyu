@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s çalışmıyor</string>
     <string name="home_status_service_version">Sürüm %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Sürüm %2$s, %1$s<br>%3$s sürümüne güncellemek için yeniden başlatın]]></string>
-    <string name="home_adb_title"><![CDATA[Bilgisayarla başlat]]></string>
-    <string name="home_adb_description"><![CDATA[Root olmadan Tsuyu, bir bilgisayardan adb ile başlatılır. Bu işlem cihaz her yeniden başladığında tekrar gerekir. Ayrıntılar için <b><a href=\"%1$s\">yardıma</a></b> bakın.]]></string>
     <string name="home_adb_button_view_help">Yardımı oku</string>
     <string name="start_computer_steps"><![CDATA[1. \"Geliştirici seçenekleri\"nde \"USB hata ayıklama\"yı açın.<br>2. Bu cihazı USB kablosuyla bilgisayara bağlayın ve bu ekranda bilgisayara izin verin.<br>3. Bu komutu bilgisayardaki bir terminalde çalıştırın. <a href=\"%2$s\">adb</a> gerektirir.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu çalışmaya başlayınca bu pencere kapanır.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopyala</string>
     <string name="home_adb_dialog_view_command_button_send">Gönder</string>
-    <string name="home_wireless_adb_title"><![CDATA[Kablosuz hata ayıklama ile başlat]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 ve üzerinde Tsuyu, bilgisayar olmadan doğrudan bu cihazda Kablosuz hata ayıklama ile başlatılabilir.<p>Lütfen önce adım adım kılavuzu okuyun.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 öncesinde Kablosuz hata ayıklama yalnızca bir bilgisayardan açılabilir.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Adım adım kılavuz</string>
     <string name="dialog_adb_discovery">Kablosuz hata ayıklama aranıyor</string>
     <string name="dialog_adb_discovery_message">Lütfen “Geliştirici seçenekleri” içinde “Kablosuz hata ayıklama” özelliğini açın. Ağ değiştiğinde kendiliğinden kapanır.\n\nNot: “Geliştirici seçenekleri” veya “USB hata ayıklama” özelliğini kapatmayın, aksi halde Tsuyu durur.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Arama bitmezse “Kablosuz hata ayıklama” özelliğini kapatıp tekrar açın.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Lütfen önce bölünmüş ekranı açın.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android, eşleme penceresinin görünür kalmasını gerektirir. Bu uygulama ve sistem penceresi yalnızca bölünmüş ekranda aynı anda görünebilir.</string>
     <string name="adb_error_key_store">Kablosuz hata ayıklama için anahtar oluşturulamıyor.\nBu cihazın KeyStore\'u bozuk olabilir.</string>
-    <string name="adb_stopping_tcp">TCP portu kapatılıyor</string>
-    <string name="adb_error_stop_tcp">TCP üzerinden ADB durdurulamıyor</string>
+    <string name="adb_error_stop_tcp">ADB\'nin TCP bağlantı noktası kapatılamıyor. Kapatmak için USB hata ayıklamayı kapatıp yeniden açın.</string>
     <string name="adb_pair_required">Lütfen önce eşleyin.</string>
     <string name="enable">Aç</string>
     <string name="development_settings">Geliştirici seçenekleri</string>
     <string name="notification_settings">Bildirim ayarları</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu\'yu cihazınızla eşleyin</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu\'dan gelen bir bildirim, eşleme boyunca size yol gösterir.</string>
     <string name="adb_pairing_tutorial_content_steps">“Geliştirici seçenekleri”ni açın, ardından “USB hata ayıklama” ve “Kablosuz hata ayıklama”yı açın.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">“Kablosuz hata ayıklama” yazısına, ardından “Eşleme koduyla cihazı eşle”ye dokunun. Kodu bildirime girin.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Tsuyu\'ya dönüp başlatın.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu\'nun yerel ağa erişmesi gerekir. Bunu ağ izni denetler.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Bazı sistemler (MIUI gibi), ön plan hizmeti olsa bile arka plandaki uygulamaların ağ erişimini engeller. Bu sistemlerde Tsuyu için pil optimizasyonunu kapatın.</string>
-    <string name="home_root_title"><![CDATA[Root ile başlat]]></string>
-    <string name="home_root_description"><![CDATA[Magisk kullanıyorsanız %1$s uygulamasını deneyebilirsiniz. İleride root kullanıcıları için Tsuyu\'nun yerini alması hedefleniyor. Mevcut uygulamaların %2$s kullanabilmesi için küçük değişiklikler gerekir.]]></string>
     <string name="home_root_button_start">Başlat</string>
-    <string name="home_root_button_restart">Yeniden başlat</string>
     <string name="home_app_management_title">Uygulama yönetimi</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[İzin verilen uygulamaları yönetmek için dokunun]]></string>
     <string name="home_app_management_empty">Shizuku iznini isteyen veya bildiren uygulamalar burada görünür.</string>
     <string name="home_automation_title">Tsuyu\'yu otomasyon uygulamalarıyla kontrol edin</string>
     <string name="home_automation_description">Tasker ve MacroDroid gibi uygulamalar, intent ile Tsuyu\'yu otomatik başlatıp durdurabilir ve durumunu denetleyebilir.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Gizle</string>
     <string name="stealth_unhide">Göster</string>
     <string name="settings_title">Ayarlar</string>
-    <string name="settings_behavior">Davranış</string>
     <string name="settings_category_start">Başlatma</string>
     <string name="settings_category_on_demand">Yalnızca gerektiğinde çalıştır</string>
     <string name="settings_category_on_demand_summary">Birlikte, Tsuyu yalnızca seçilen bir uygulamanın ihtiyacı olduğu sürece çalışır.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 saat sonra</string>
     <string name="idle_stop_4h">4 saat sonra</string>
     <string name="log_idle_stop">Boşta kaldıktan sonra durduruldu</string>
+    <string name="log_access_lost">Tsuyu uygulama erişimi listesini kaybetti. Uygulamaların yeniden istemesi gerekiyor ve sınırları kayboldu.</string>
     <string name="settings_remind_after_boot">Yeniden başlatmadan sonra başlatmayı hatırlat</string>
     <string name="settings_remind_after_boot_summary_boot">“Açılışta başlat” sorunları kendisi bildirir</string>
     <string name="notification_service_start_open_app">Başlatmak için Tsuyu\'yu açın</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Hatanın daha önce bildirilip bildirilmediğini görmek için ^1 arayın.</string>
     <string name="bug_report_dialog_link_issues">mevcut kayıtları</string>
     <string name="bug_report_dialog_method">Hesabınız varsa lütfen hatayı ^1 üzerinden bildirin.</string>
-    <string name="bug_report_dialog_method_2">Yoksa e-posta gönderebilirsiniz.</string>
-    <string name="bug_report_dialog_button_email">E-posta</string>
     <string name="snackbar_invalid_port">Port 1 ile 65535 arasında olmalıdır</string>
     <string name="snackbar_battery_optimization_home">Açılışta başlatma ve Watchdog için pil optimizasyonunun kapalı olması gerekir.</string>
     <string name="snackbar_battery_optimization_settings">Bu özelliği kullanmak için lütfen pil optimizasyonunu kapatın.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Güncelle</string>
     <string name="check_for_updates">Güncellemeleri denetle</string>
     <string name="update_latest_installed">En son sürüm zaten yüklü</string>
-    <string name="update_check_failed">Güncellemeler denetlenemedi</string>
+    <string name="update_check_failed">Güncellemeler denetlenemedi. İnternet bağlantısını kontrol edin ve daha sonra tekrar deneyin.</string>
     <string name="update_downloading">Güncelleme indiriliyor…</string>
-    <string name="update_download_failed">Güncelleme indirilemiyor</string>
+    <string name="update_download_failed">Güncelleme indirilemiyor. İnternet bağlantısını ve boş depolama alanını kontrol edin.</string>
     <string name="update_success">Güncelleme yüklendi</string>
     <string name="update_failed">Güncelleme başarısız oldu</string>
-    <string name="toast_no_email_app">E-posta uygulaması bulunamadı</string>
     <string name="toast_shizuku_already_starting">Tsuyu zaten arka planda başlatılıyor</string>
     <string name="toast_accessibility_tv_only">Bu hizmet yalnızca TV\'ler içindir</string>
     <string name="toast_pairing_timeout">Eşleme zaman aşımına uğradı</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Değişiklikler</string>
     <string name="about_dialog_button_close">Kapat</string>
     <string name="about_view_source_code"><![CDATA[Kaynak kodu %s adresinde görüntüle]]></string>
-    <string name="buy_me_a_coffee">Bana kahve ısmarla</string>
     <string name="start">Başlat</string>
     <string name="stop">Durdur</string>
-    <string name="action_stop">Tsuyu\'yu durdur</string>
     <string name="dialog_stop_message">Tsuyu duracak.</string>
-    <string name="notification_channel_service_status">Başlatma durumu</string>
     <string name="notification_service_starting">Tsuyu başlatılıyor…</string>
     <string name="notification_service_start_failed">Tsuyu başlatılamadı.</string>
     <string name="start_failed_no_binder">Hizmet başlatıldı ancak bir dakika içinde yanıt vermedi. Tekrar deneyin. Bu her seferinde oluyorsa \"Tanılama\" cihazınızın neye ihtiyacı olduğunu gösterir.</string>
     <string name="start_failed_no_binder_oppo">Hizmet başlatıldı ancak yanıt vermedi. ColorOS, OxygenOS ve realme UI, \"Geliştirici seçenekleri\"nde \"İzin izlemeyi devre dışı bırak\" (ColorOS 17: \"Disable system optimization\") açılana kadar hizmeti engeller. Bunu açıp yeniden başlatın.</string>
     <string name="start_failed_other">\"Tanılama\" neyin eksik olduğunu gösterir. Teknik ayrıntılar logda.</string>
     <string name="notification_service_start_no_root">Root erişimi verilmedi.</string>
-    <string name="notification_working">Çalışıyor…</string>
     <string name="notification_channel_adb_pairing">Kablosuz hata ayıklama eşlemesi</string>
     <string name="notification_adb_pairing_input_paring_code">Eşleme kodunu girin</string>
     <string name="notification_adb_pairing_searching_for_service_title">Eşleme hizmeti aranıyor</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Sonraki deneme bekleniyor</string>
     <string name="wadb_permission_error_notification_title">İzin eksik</string>
     <string name="wadb_permission_error_notification_content">Açılışta başlatma için WRITE_SECURE_SETTINGS izni gerekir. Nasıl verileceğini görmek için dokunun.</string>
-    <string name="wadb_notification_channel">ADB ile otomatik başlatma</string>
     <string name="watchdog_running">Watchdog çalışıyor</string>
     <string name="watchdog_turn_off">Kapat</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu çöktü</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog, Tsuyu\'yu yeniden başlattı. Yeni çökmeleri önlemek için dokunun.</string>
+    <string name="watchdog_paused_text">Tsuyu arka arkaya birkaç kez durdu, bu yüzden Watchdog duraklatıldı. 15 dakika sonra yeniden dener.</string>
+    <string name="watchdog_turned_off">Watchdog kapatıldı</string>
+    <string name="watchdog_turn_on_again">Yeniden aç:</string>
+    <string name="watchdog_after_reboot">Yeniden başlattıktan sonra</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Uyarıları kapat</string>
     <string name="success">Başarılı</string>
     <string name="error">Hata</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Araçlar</string>
     <string name="home_status_stopped_summary">Tsuyu kullanan uygulamalar yalnızca o çalışırken işe yarar.</string>
+    <string name="home_status_stopped_other_user">Tsuyu\'yu ana profilde başlatın.</string>
     <string name="home_status_waiting_wifi">Wi-Fi bekleniyor. Wi-Fi bağlanır bağlanmaz Tsuyu otomatik olarak başlar.</string>
     <string name="home_status_boot_started">Açılışta otomatik başlatıldı, %1$s</string>
     <string name="home_status_started_update">Güncellemeden sonra yeniden başlatıldı, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Durdur</string>
     <string name="home_setup_title">Tsuyu\'yu kur</string>
     <string name="home_setup_summary">Yalnızca bir kez gerekir.</string>
-    <string name="home_setup_dev_options">Geliştirici seçeneklerini aç</string>
-    <string name="home_setup_dev_options_summary">Telefon hakkında bölümünde Yapı numarasına yedi kez dokunun.</string>
-    <string name="home_setup_dev_options_done">Geliştirici seçenekleri açık</string>
     <string name="home_setup_pair">Bu cihazla eşle</string>
     <string name="home_setup_pair_summary">Kablosuz hata ayıklamadaki eşleme kodunu bildirime girin.</string>
     <string name="home_setup_start">Tsuyu\'yu başlat</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Başlatmaya hazır</string>
     <string name="home_check_title_warning">Başlamadan önce</string>
     <string name="home_check_root">Root erişimi var</string>
-    <string name="home_check_dev_options_off">Geliştirici seçenekleri kapalı</string>
     <string name="home_check_wifi">Wi-Fi\'ye bağlı</string>
     <string name="home_check_no_wifi">Wi-Fi\'ye bağlı değil</string>
     <string name="home_check_no_wifi_summary">Kablosuz hata ayıklama için bir Wi-Fi ağı gerekir.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu\'yu kilitle</string>
     <string name="settings_app_lock_summary">Tsuyu açıldığında ve arka planda bir dakika kaldıktan sonra yeniden biyometri veya ekran kilidi iste</string>
     <string name="settings_announce_state">Durum değişikliklerini duyur</string>
-    <string name="settings_announce_state_summary">Otomasyon uygulamalarına \"state\" ekstrasıyla (running, stopped, crashed) %1$s yayınını gönder</string>
-    <string name="stealth_key_saved">İmza anahtarı APK\'nın yanına %1$s olarak kaydedildi. Gizli sürüm ilk güncellemesinden önce bu dosyayı ister. Kimseyle paylaşmayın.</string>
+    <string name="settings_announce_state_summary">\"state\" ekstrasıyla (running, stopped, crashed) %1$s yayınını gönder. Her uygulama onu alabilir.</string>
+    <string name="stealth_key_saved">İmza anahtarı APK\'nın yanına %1$s olarak kaydedildi. Gizli sürüm ilk güncellemesinden önce bu dosyayı ister ve onsuz kendini güncelleyemez. Başka uygulamalar onu ele geçirmemeli: onların okuyamayacağı bir yere taşıyın.</string>
+    <string name="stealth_key_deleted">Tsuyu artık imza anahtarını aldı ve dosyayı sildi.</string>
+    <string name="stealth_key_delete">Tsuyu artık imza anahtarını aldı. Başka hiçbir uygulama kullanamasın diye %1$s dosyasını silin.</string>
     <string name="stealth_key_needed">Gizli sürümün kendini güncellemesi için imza anahtarı gerekir. APK ile birlikte kaydedilen %1$s dosyasını seçin.</string>
     <string name="stealth_key_mismatch">Bu dosya bu uygulamanın imza anahtarı değil.</string>
     <string name="notification_channel_auth_errors">Kimlik doğrulama hataları</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Kabuk komutları</string>
     <string name="access_log_user_service">Kullanıcı hizmeti</string>
     <string name="scopes_title">İzin verilen erişim</string>
-    <string name="scopes_note">Kabuk komutlarını veya kullanıcı hizmetlerini kullanabilen bir uygulama diğer her şeyi de yapabilir. Sistem özelliklerini değiştirmek kabuk komutu sayılır. Bunları okumaya her zaman izin verilir.</string>
+    <string name="scopes_note">Kabuk komutlarını veya kullanıcı hizmetlerini kullanabilen bir uygulama diğer her şeyi de yapabilir. Sistem hizmetleriyle de geri kalanın çoğuna erişebilir. Sistem özelliklerini değiştirmek kabuk komutu sayılır. Bunları okumaya her zaman izin verilir.</string>
     <string name="scope_binder">Sistem hizmetleri</string>
     <string name="scope_packages">Uygulamaları veya parçalarını dondur, gizle, askıya al ve durdur</string>
     <string name="scope_install">Uygulamaları yükle ve kaldır</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Telefon ve mobil ağ</string>
     <string name="service_sms">SMS mesajları</string>
     <string name="scopes_services_note">Kabuk komutlarına veya kullanıcı hizmetlerine izin verildiği sürece bir uygulama bu sınırlamayı aşabilir. Sınırlamanın kesin olarak geçerli olması gerekiyorsa ikisini de kapatın. Ancak bazı uygulamaların çalışmak için bunlara ihtiyacı vardır.</string>
-    <string name="scopes_not_saved">Değişiklik kaydedilemedi.</string>
+    <string name="scopes_not_saved">Değişiklik kaydedilemedi. Tsuyu\'nun çalıştığını kontrol edip tekrar deneyin.</string>
     <string name="scope_template">Şablon</string>
     <string name="scope_template_everything">Her şey</string>
     <string name="scope_template_no_shell">Shell yok</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s Tsuyu\'yu kullanıyor</string>
     <string name="usage_notification_many">%1$d uygulama Tsuyu\'yu kullanıyor</string>
     <string name="settings_revoke_unused">Kullanılmayan uygulamaların erişimini kaldır</string>
+    <string name="settings_revoke_unused_summary">Yalnızca Tsuyu\'nun çalıştığı süre sayılır.</string>
     <string name="settings_new_app_template">Yeni uygulamalar için şablon</string>
     <string name="revoke_unused_after_days">%1$d gün sonra</string>
     <string name="log_access_revoked_unused">%1$s: erişim kaldırıldı, uzun süredir kullanılmıyor</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Geri yükle</string>
     <string name="backup_restore_offer">Önceki bir yedekleme klasörü bulundu. Geri yüklensin mi?</string>
     <string name="backup_saved">Yedek kaydedildi: %1$s</string>
-    <string name="backup_failed">Yedek kaydedilemedi</string>
+    <string name="backup_failed">Yedek kaydedilemedi. Yedek klasörünün hâlâ var olduğunu ve Tsuyu\'nun çalıştığını kontrol edin.</string>
     <string name="backup_none">Geçerli bir yedek bulunamadı</string>
     <string name="backup_empty_folder">\"%1$s\" klasöründe yedek yok. Yedeklerinizin bulunduğu klasörü Yedekleme klasörü bölümünden seçin.</string>
     <string name="backup_last">Son yedek: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Otomasyon uygulaması değişti</string>
     <string name="notification_auth_signer_message">Intent\'i gönderen uygulama öncekinden farklı imzalanmış. Uygulamaya güveniyorsanız “Intent\'leri göster” altında token\'ı yeniden oluşturun.</string>
     <string name="covered_tap">Başka bir uygulamanın penceresi bunu kapatıyor. O pencereyi kapatıp yeniden dokunun.</string>
+    <string name="covered_tap_list">Ya da uygulamaya Tsuyu listesinden izin verin.</string>
 </resources>

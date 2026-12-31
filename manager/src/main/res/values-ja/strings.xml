@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$sは実行されていません</string>
     <string name="home_status_service_version">バージョン %2$s、%1$s</string>
     <string name="home_status_service_version_update"><![CDATA[バージョン %2$s、%1$s<br>もう一度起動するとバージョン %3$s に更新されます]]></string>
-    <string name="home_adb_title"><![CDATA[パソコンに接続して起動]]></string>
-    <string name="home_adb_description"><![CDATA[root なしの場合、Tsuyu はパソコンから adb で起動します。デバイスを再起動するたびに、この操作が必要です。詳しくは<b><a href="%1$s">ヘルプ</a></b>をご覧ください。]]></string>
     <string name="home_adb_button_view_help">ヘルプを読む</string>
     <string name="start_computer_steps"><![CDATA[1. \"開発者向けオプション\"で\"USBデバッグ\"をオンにします。<br>2. このデバイスをUSBケーブルでパソコンに接続し、この画面でパソコンを許可します。<br>3. パソコンのターミナルで次のコマンドを実行します。<a href=\"%2$s\">adb</a>が必要です。<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyuが起動すると、このウィンドウは閉じます。]]></string>
     <string name="home_adb_dialog_view_command_copy_button">コピー</string>
     <string name="home_adb_dialog_view_command_button_send">送信</string>
-    <string name="home_wireless_adb_title"><![CDATA[ワイヤレス デバッグで起動]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 以降では、パソコンなしでこのデバイス上のワイヤレス デバッグから Tsuyu を起動できます。<p>先にステップバイステップのガイドをお読みください。]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 より前では、ワイヤレス デバッグはパソコンからしかオンにできません。]]></string>
-    <string name="home_wireless_adb_view_guide_button">ステップバイステップのガイド</string>
     <string name="dialog_adb_discovery">ワイヤレス デバッグを検索しています</string>
     <string name="dialog_adb_discovery_message">「開発者向けオプション」で「ワイヤレス デバッグ」をオンにしてください。ネットワークが変わると自動的にオフになります。\n\n注: 「開発者向けオプション」や「USB デバッグ」をオフにすると、Tsuyu が停止します。</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">検索が終わらない場合は、「ワイヤレス デバッグ」をオフにしてからもう一度オンにしてください。</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">先に分割画面を開いてください。</string>
     <string name="adb_pairing_requires_multi_window_reason">Android では、ペア設定のダイアログを表示したままにする必要があります。このアプリとシステムのダイアログを同時に表示できるのは、分割画面だけです。</string>
     <string name="adb_error_key_store">ワイヤレス デバッグ用のキーを作成できません。\nこのデバイスの KeyStore が壊れている可能性があります。</string>
-    <string name="adb_stopping_tcp">TCP ポートを閉じています</string>
-    <string name="adb_error_stop_tcp">TCP 経由の ADB を停止できません</string>
+    <string name="adb_error_stop_tcp">ADB の TCP ポートを閉じられません。閉じるには、USB デバッグをオフにしてからもう一度オンにしてください。</string>
     <string name="adb_pair_required">先にペア設定してください。</string>
     <string name="enable">オンにする</string>
     <string name="development_settings">開発者向けオプション</string>
     <string name="notification_settings">通知設定</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu をデバイスとペア設定</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu からの通知が、ペア設定の手順を案内します。</string>
     <string name="adb_pairing_tutorial_content_steps">「開発者向けオプション」を開き、「USB デバッグ」と「ワイヤレス デバッグ」をオンにします。</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">「ワイヤレス デバッグ」の文字をタップし、「ペア設定コードによるデバイスのペア設定」をタップします。通知にコードを入力します。</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Tsuyu に戻って起動します。</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu はローカル ネットワークへのアクセスが必要です。これはネットワーク権限で制御されます。</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">一部のシステム (MIUI など) では、フォアグラウンド サービスを使っていても、バックグラウンドのアプリのネットワークアクセスが遮断されます。そのような場合は、Tsuyu のバッテリー最適化をオフにしてください。</string>
-    <string name="home_root_title"><![CDATA[root で起動]]></string>
-    <string name="home_root_description"><![CDATA[Magisk をお使いの場合は、%1$s を試せます。将来、root ユーザー向けに Tsuyu の代わりとなる予定です。既存のアプリが %2$s を使うには、少し変更が必要です。]]></string>
     <string name="home_root_button_start">起動</string>
-    <string name="home_root_button_restart">再起動</string>
     <string name="home_app_management_title">アプリの管理</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[タップして許可済みのアプリを管理]]></string>
     <string name="home_app_management_empty">Shizuku の権限をリクエストまたは宣言しているアプリが、ここに表示されます。</string>
     <string name="home_automation_title">自動化アプリで Tsuyu を操作</string>
     <string name="home_automation_description">Tasker や MacroDroid などのアプリから、インテントで Tsuyu を自動的に起動・停止したり、状態を確認したりできます。</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">隠す</string>
     <string name="stealth_unhide">再表示</string>
     <string name="settings_title">設定</string>
-    <string name="settings_behavior">動作</string>
     <string name="settings_category_start">開始</string>
     <string name="settings_category_on_demand">必要なときだけ実行</string>
     <string name="settings_category_on_demand_summary">両方をオンにすると、選んだアプリが必要とする間だけ Tsuyu が動作します。</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 時間後</string>
     <string name="idle_stop_4h">4 時間後</string>
     <string name="log_idle_stop">アイドル状態が続いたため停止しました</string>
+    <string name="log_access_lost">Tsuyu はアプリのアクセス一覧を失いました。アプリはもう一度リクエストする必要があり、アプリの制限は失われました。</string>
     <string name="settings_remind_after_boot">再起動後に開始するよう通知</string>
     <string name="settings_remind_after_boot_summary_boot">「起動時に開始」が問題を通知します</string>
     <string name="notification_service_start_open_app">Tsuyu を開いて起動してください</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">^1を検索して、バグがすでに報告されていないか確認します。</string>
     <string name="bug_report_dialog_link_issues">既存の Issue</string>
     <string name="bug_report_dialog_method">アカウントをお持ちの場合は、^1でバグを報告してください。</string>
-    <string name="bug_report_dialog_method_2">お持ちでない場合は、メールで送信できます。</string>
-    <string name="bug_report_dialog_button_email">メール</string>
     <string name="snackbar_invalid_port">ポートは 1 から 65535 の間で指定してください</string>
     <string name="snackbar_battery_optimization_home">「起動時に開始」と Watchdog を使うには、バッテリー最適化をオフにする必要があります。</string>
     <string name="snackbar_battery_optimization_settings">この機能を使うには、バッテリー最適化をオフにしてください。</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">更新</string>
     <string name="check_for_updates">アップデートを確認</string>
     <string name="update_latest_installed">すでに最新バージョンです</string>
-    <string name="update_check_failed">アップデートを確認できません</string>
+    <string name="update_check_failed">アップデートを確認できません。インターネット接続を確認して、後でもう一度お試しください。</string>
     <string name="update_downloading">アップデートをダウンロードしています…</string>
-    <string name="update_download_failed">アップデートをダウンロードできません</string>
+    <string name="update_download_failed">アップデートをダウンロードできません。インターネット接続とストレージの空き容量を確認してください。</string>
     <string name="update_success">アップデートをインストールしました</string>
     <string name="update_failed">アップデートに失敗しました</string>
-    <string name="toast_no_email_app">メールアプリが見つかりません</string>
     <string name="toast_shizuku_already_starting">Tsuyu はすでにバックグラウンドで起動中です</string>
     <string name="toast_accessibility_tv_only">このサービスはテレビ専用です</string>
     <string name="toast_pairing_timeout">ペア設定がタイムアウトしました</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">変更履歴</string>
     <string name="about_dialog_button_close">閉じる</string>
     <string name="about_view_source_code"><![CDATA[ソースコードは %s で確認できます]]></string>
-    <string name="buy_me_a_coffee">コーヒーをおごる</string>
     <string name="start">開始</string>
     <string name="stop">停止</string>
-    <string name="action_stop">Tsuyu を停止</string>
     <string name="dialog_stop_message">Tsuyu が停止します。</string>
-    <string name="notification_channel_service_status">起動の状態</string>
     <string name="notification_service_starting">Tsuyu を起動しています…</string>
     <string name="notification_service_start_failed">Tsuyu を起動できませんでした。</string>
     <string name="start_failed_no_binder">サービスは開始されましたが、1分以内に応答がありませんでした。もう一度お試しください。毎回起きる場合は、\"診断\"で端末に必要な設定を確認できます。</string>
     <string name="start_failed_no_binder_oppo">サービスは開始されましたが、応答がありませんでした。ColorOS、OxygenOS、realme UIでは、\"開発者向けオプション\"の\"権限の監視を無効にする\" (ColorOS 17: \"Disable system optimization\")をオンにするまでブロックされます。オンにしてから、もう一度起動してください。</string>
     <string name="start_failed_other">不足している項目は\"診断\"で確認できます。技術的な詳細はログにあります。</string>
     <string name="notification_service_start_no_root">root アクセスが許可されませんでした。</string>
-    <string name="notification_working">処理中…</string>
     <string name="notification_channel_adb_pairing">ワイヤレス デバッグのペア設定</string>
     <string name="notification_adb_pairing_input_paring_code">ペア設定コードを入力</string>
     <string name="notification_adb_pairing_searching_for_service_title">ペア設定サービスを検索しています</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">次の試行を待っています</string>
     <string name="wadb_permission_error_notification_title">権限がありません</string>
     <string name="wadb_permission_error_notification_content">「起動時に開始」には WRITE_SECURE_SETTINGS 権限が必要です。タップして付与の方法を確認してください。</string>
-    <string name="wadb_notification_channel">ADB による自動起動</string>
     <string name="watchdog_running">Watchdog は実行中です</string>
     <string name="watchdog_turn_off">オフにする</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu がクラッシュしました</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog が Tsuyu を再起動しました。タップして、クラッシュを防ぐ方法を確認してください。</string>
+    <string name="watchdog_paused_text">Tsuyu が何度も続けて停止したため、Watchdog は一時停止しました。15 分後にもう一度試します。</string>
+    <string name="watchdog_turned_off">Watchdog をオフにしました</string>
+    <string name="watchdog_turn_on_again">再びオンにする:</string>
+    <string name="watchdog_after_reboot">再起動後</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">通知をオフにする</string>
     <string name="success">成功</string>
     <string name="error">エラー</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">ログ</string>
     <string name="tab_tools">ツール</string>
     <string name="home_status_stopped_summary">Tsuyu を使うアプリは、Tsuyu の実行中のみ動作します。</string>
+    <string name="home_status_stopped_other_user">メイン プロファイルで Tsuyu を起動してください。</string>
     <string name="home_status_waiting_wifi">Wi-Fi を待っています。Wi-Fi に接続すると Tsuyu が自動的に起動します。</string>
     <string name="home_status_boot_started">起動時に自動で開始しました、%1$s</string>
     <string name="home_status_started_update">アップデート後に再起動しました、%1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">停止</string>
     <string name="home_setup_title">Tsuyu のセットアップ</string>
     <string name="home_setup_summary">最初の 1 回だけ必要です。</string>
-    <string name="home_setup_dev_options">開発者向けオプションをオンにする</string>
-    <string name="home_setup_dev_options_summary">「デバイス情報」で「ビルド番号」を 7 回タップします。</string>
-    <string name="home_setup_dev_options_done">開発者向けオプションはオンです</string>
     <string name="home_setup_pair">このデバイスとペア設定</string>
     <string name="home_setup_pair_summary">ワイヤレス デバッグのペア設定コードを、通知に入力します。</string>
     <string name="home_setup_start">Tsuyu を起動</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">起動の準備ができました</string>
     <string name="home_check_title_warning">開始する前に</string>
     <string name="home_check_root">root アクセスを利用できます</string>
-    <string name="home_check_dev_options_off">開発者向けオプションはオフです</string>
     <string name="home_check_wifi">Wi-Fi に接続しています</string>
     <string name="home_check_no_wifi">Wi-Fi に接続していません</string>
     <string name="home_check_no_wifi_summary">ワイヤレス デバッグには Wi-Fi ネットワークが必要です。</string>
@@ -476,8 +457,10 @@
     <string name="settings_app_lock">Tsuyu をロック</string>
     <string name="settings_app_lock_summary">Tsuyu を開くとき、またバックグラウンドで 1 分経過した後に、生体認証または画面ロックを求めます</string>
     <string name="settings_announce_state">状態の変化を通知</string>
-    <string name="settings_announce_state_summary">自動化アプリに、エクストラ \"state\"(running、stopped、crashed)付きのブロードキャスト %1$s を送信します</string>
-    <string name="stealth_key_saved">署名鍵は APK と同じ場所に %1$s として保存されました。隠したバージョンは最初の更新の前にこのファイルを要求します。他人と共有しないでください。</string>
+    <string name="settings_announce_state_summary">エクストラ \"state\"（running、stopped、crashed）付きのブロードキャスト %1$s を送信します。どのアプリでも受信できます。</string>
+    <string name="stealth_key_saved">署名鍵は APK と同じ場所に %1$s として保存されました。隠したバージョンは最初の更新の前にこのファイルを要求し、このファイルがないと自身を更新できません。ほかのアプリに渡してはいけません。ほかのアプリが読み取れない場所に移動してください。</string>
+    <string name="stealth_key_deleted">Tsuyu は署名鍵を取得し、ファイルを削除しました。</string>
+    <string name="stealth_key_delete">Tsuyu は署名鍵を取得しました。ほかのアプリが使えないように、ファイル %1$s を削除してください。</string>
     <string name="stealth_key_needed">隠したバージョンが自身を更新するには署名鍵が必要です。APK と一緒に保存されたファイル %1$s を選択してください。</string>
     <string name="stealth_key_mismatch">このファイルはこのアプリの署名鍵ではありません。</string>
     <string name="notification_channel_auth_errors">認証エラー</string>
@@ -489,7 +472,7 @@
     <string name="access_log_shell">シェルコマンド</string>
     <string name="access_log_user_service">ユーザーサービス</string>
     <string name="scopes_title">許可するアクセス</string>
-    <string name="scopes_note">シェルコマンドまたはユーザーサービスを使えるアプリは、ほかのすべても実行できます。システムプロパティの変更はシェルコマンドとして扱われます。読み取りは常に許可されます。</string>
+    <string name="scopes_note">シェルコマンドまたはユーザーサービスを使えるアプリは、ほかのすべても実行できます。システムサービスでも、残りの大部分を実行できます。システムプロパティの変更はシェルコマンドとして扱われます。読み取りは常に許可されます。</string>
     <string name="scope_binder">システムサービス</string>
     <string name="scope_packages">アプリやその一部の凍結、非表示、一時停止、停止</string>
     <string name="scope_install">アプリのインストールとアンインストール</string>
@@ -523,7 +506,7 @@
     <string name="service_phone">電話とモバイル ネットワーク</string>
     <string name="service_sms">テキスト メッセージ</string>
     <string name="scopes_services_note">シェルコマンドまたはユーザーサービスが許可されている間は、アプリがこの制限を回避できます。制限を確実に効かせたい場合は、両方をオフにしてください。ただし、動作にこれらを必要とするアプリもあります。</string>
-    <string name="scopes_not_saved">変更を保存できませんでした。</string>
+    <string name="scopes_not_saved">変更を保存できませんでした。Tsuyu が実行されていることを確認して、もう一度お試しください。</string>
     <string name="scope_template">テンプレート</string>
     <string name="scope_template_everything">すべて</string>
     <string name="scope_template_no_shell">シェルなし</string>
@@ -545,6 +528,7 @@
     <string name="usage_notification_one">%1$s が Tsuyu を使用中</string>
     <string name="usage_notification_many">%1$d 個のアプリが Tsuyu を使用中</string>
     <string name="settings_revoke_unused">使用していないアプリのアクセスを取り消す</string>
+    <string name="settings_revoke_unused_summary">Tsuyu が実行されている時間だけが数えられます。</string>
     <string name="settings_new_app_template">新しいアプリのテンプレート</string>
     <string name="revoke_unused_after_days">%1$d 日後</string>
     <string name="log_access_revoked_unused">%1$s: 長期間使用されていないためアクセスを取り消し</string>
@@ -565,7 +549,7 @@
     <string name="settings_backup_restore">復元</string>
     <string name="backup_restore_offer">以前のバックアップフォルダが見つかりました。復元しますか？</string>
     <string name="backup_saved">バックアップを保存しました: %1$s</string>
-    <string name="backup_failed">バックアップを保存できませんでした</string>
+    <string name="backup_failed">バックアップを保存できませんでした。バックアップフォルダがまだ存在し、Tsuyu が実行されていることを確認してください。</string>
     <string name="backup_none">有効なバックアップが見つかりません</string>
     <string name="backup_empty_folder">フォルダ \"%1$s\" にバックアップがありません。バックアップを置いたフォルダを「バックアップフォルダ」で選んでください。</string>
     <string name="backup_last">最終バックアップ: %1$s</string>
@@ -583,4 +567,5 @@
     <string name="notification_auth_signer_title">自動化アプリが変更されました</string>
     <string name="notification_auth_signer_message">インテントを送信したアプリの署名が以前と異なります。信頼できる場合は、「インテントを表示」でトークンを再生成してください。</string>
     <string name="covered_tap">別のアプリのウィンドウがこの画面に重なっています。閉じてからもう一度タップしてください。</string>
+    <string name="covered_tap_list">または、Tsuyu のアプリ一覧で許可してください。</string>
 </resources>

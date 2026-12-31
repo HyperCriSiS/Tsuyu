@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s ไม่ได้ทำงาน</string>
     <string name="home_status_service_version">เวอร์ชัน %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[เวอร์ชัน %2$s, %1$s<br>เริ่มอีกครั้งเพื่ออัปเดตเป็นเวอร์ชัน %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[เริ่มจากคอมพิวเตอร์]]></string>
-    <string name="home_adb_description"><![CDATA[หากไม่มี root จะเริ่ม Tsuyu ด้วย adb จากคอมพิวเตอร์ ต้องทำอีกครั้งทุกครั้งที่รีบูตอุปกรณ์ ดูรายละเอียดได้ใน<b><a href="%1$s">ความช่วยเหลือ</a></b>]]></string>
     <string name="home_adb_button_view_help">อ่านความช่วยเหลือ</string>
     <string name="start_computer_steps"><![CDATA[1. เปิด \"การแก้ไขข้อบกพร่อง USB\" ใน \"ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์\"<br>2. เชื่อมต่ออุปกรณ์นี้กับคอมพิวเตอร์ด้วยสาย USB แล้วอนุญาตคอมพิวเตอร์บนหน้าจอนี้<br>3. เรียกใช้คำสั่งนี้ในเทอร์มินัลบนคอมพิวเตอร์ ต้องมี <a href=\"%2$s\">adb</a><br><br><font face=\"monospace\">%1$s</font><br><br>หน้าต่างนี้จะปิดเมื่อ Tsuyu ทำงานแล้ว]]></string>
     <string name="home_adb_dialog_view_command_copy_button">คัดลอก</string>
     <string name="home_adb_dialog_view_command_button_send">ส่ง</string>
-    <string name="home_wireless_adb_title"><![CDATA[เริ่มผ่านการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[ใน Android 11 ขึ้นไป สามารถเริ่ม Tsuyu ผ่านการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายบนอุปกรณ์เครื่องนี้ได้โดยตรง โดยไม่ต้องใช้คอมพิวเตอร์<p>โปรดอ่านคู่มือทีละขั้นตอนก่อน]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[ก่อน Android 11 จะเปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายได้จากคอมพิวเตอร์เท่านั้น]]></string>
-    <string name="home_wireless_adb_view_guide_button">คู่มือทีละขั้นตอน</string>
     <string name="dialog_adb_discovery">กำลังค้นหาการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย</string>
     <string name="dialog_adb_discovery_message">โปรดเปิด “การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย” ใน “ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์” ตัวเลือกนี้จะปิดเองเมื่อเครือข่ายเปลี่ยน\n\nหมายเหตุ: อย่าปิด “ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์” หรือ “การแก้ไขข้อบกพร่องผ่าน USB” มิฉะนั้น Tsuyu จะหยุดทำงาน</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">หากการค้นหาไม่เสร็จสิ้น ให้ปิดแล้วเปิด “การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย” อีกครั้ง</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">โปรดเปิดการแยกหน้าจอก่อน</string>
     <string name="adb_pairing_requires_multi_window_reason">Android กำหนดให้กล่องโต้ตอบการจับคู่ต้องแสดงอยู่ตลอด การแยกหน้าจอเท่านั้นที่แสดงแอปนี้และกล่องโต้ตอบของระบบพร้อมกันได้</string>
     <string name="adb_error_key_store">สร้างคีย์สำหรับการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายไม่ได้\nKeyStore ของอุปกรณ์นี้อาจเสียหาย</string>
-    <string name="adb_stopping_tcp">กำลังปิดพอร์ต TCP</string>
-    <string name="adb_error_stop_tcp">หยุด ADB ผ่าน TCP ไม่ได้</string>
+    <string name="adb_error_stop_tcp">ปิดพอร์ต TCP ของ ADB ไม่ได้ ปิดแล้วเปิดการแก้ไขข้อบกพร่อง USB อีกครั้งเพื่อปิดพอร์ต</string>
     <string name="adb_pair_required">โปรดจับคู่ก่อน</string>
     <string name="enable">เปิด</string>
     <string name="development_settings">ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์</string>
     <string name="notification_settings">การตั้งค่าการแจ้งเตือน</string>
-    <string name="adb_pairing_tutorial_title">จับคู่ Tsuyu กับอุปกรณ์ของคุณ</string>
     <string name="adb_pairing_tutorial_content_notification">การแจ้งเตือนจาก Tsuyu จะแนะนำขั้นตอนการจับคู่</string>
     <string name="adb_pairing_tutorial_content_steps">เปิด “ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์” แล้วเปิด “การแก้ไขข้อบกพร่องผ่าน USB” และ “การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย”</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">แตะข้อความ “การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย” แล้วแตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่” จากนั้นป้อนรหัสในการแจ้งเตือน</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">กลับไปที่ Tsuyu แล้วเริ่มใช้งาน</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu ต้องเข้าถึงเครือข่ายในพื้นที่ ซึ่งควบคุมด้วยสิทธิ์เครือข่าย</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">บางระบบ (เช่น MIUI) บล็อกการเข้าถึงเครือข่ายของแอปที่ทำงานเบื้องหลัง แม้จะมีบริการเบื้องหน้า ในระบบเหล่านี้ให้ปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ Tsuyu</string>
-    <string name="home_root_title"><![CDATA[เริ่มด้วย root]]></string>
-    <string name="home_root_description"><![CDATA[หากใช้ Magisk คุณลองใช้ %1$s ได้ ในอนาคตจะใช้แทน Tsuyu สำหรับผู้ใช้ root แอปที่มีอยู่ต้องปรับเล็กน้อยเพื่อใช้ %2$s]]></string>
     <string name="home_root_button_start">เริ่ม</string>
-    <string name="home_root_button_restart">เริ่มใหม่</string>
     <string name="home_app_management_title">การจัดการแอป</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[แตะเพื่อจัดการแอปที่อนุญาต]]></string>
     <string name="home_app_management_empty">แอปที่ขอหรือประกาศสิทธิ์ Shizuku จะแสดงที่นี่</string>
     <string name="home_automation_title">ควบคุม Tsuyu ด้วยแอปอัตโนมัติ</string>
     <string name="home_automation_description">แอปอย่าง Tasker และ MacroDroid สามารถเริ่มและหยุด Tsuyu และตรวจสอบสถานะโดยอัตโนมัติด้วย intent</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">ซ่อน</string>
     <string name="stealth_unhide">เลิกซ่อน</string>
     <string name="settings_title">การตั้งค่า</string>
-    <string name="settings_behavior">การทำงาน</string>
     <string name="settings_category_start">การเริ่ม</string>
     <string name="settings_category_on_demand">ทำงานเฉพาะเมื่อจำเป็น</string>
     <string name="settings_category_on_demand_summary">เมื่อใช้ทั้งสองอย่าง Tsuyu จะทำงานเฉพาะเมื่อแอปที่เลือกต้องการเท่านั้น</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">หลังจาก 1 ชั่วโมง</string>
     <string name="idle_stop_4h">หลังจาก 4 ชั่วโมง</string>
     <string name="log_idle_stop">หยุดหลังจากไม่มีการใช้งาน</string>
+    <string name="log_access_lost">Tsuyu ทำรายการการเข้าถึงของแอปหาย แอปต้องขอใหม่อีกครั้ง และขีดจำกัดของแอปก็หายไปแล้ว</string>
     <string name="settings_remind_after_boot">เตือนให้เริ่มหลังรีบูต</string>
     <string name="settings_remind_after_boot_summary_boot">“เริ่มเมื่อเปิดเครื่อง” จะแจ้งปัญหาเอง</string>
     <string name="notification_service_start_open_app">เปิด Tsuyu เพื่อเริ่มใช้งาน</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">ค้นหาใน^1 เพื่อดูว่ามีผู้รายงานข้อบกพร่องนี้แล้วหรือไม่</string>
     <string name="bug_report_dialog_link_issues">รายการปัญหาที่มีอยู่</string>
     <string name="bug_report_dialog_method">หากมีบัญชี โปรดรายงานข้อบกพร่องที่ ^1</string>
-    <string name="bug_report_dialog_method_2">หากไม่มี คุณส่งอีเมลได้</string>
-    <string name="bug_report_dialog_button_email">อีเมล</string>
     <string name="snackbar_invalid_port">พอร์ตต้องอยู่ระหว่าง 1 ถึง 65535</string>
     <string name="snackbar_battery_optimization_home">การเริ่มเมื่อเปิดเครื่องและ Watchdog ต้องปิดการเพิ่มประสิทธิภาพแบตเตอรี่</string>
     <string name="snackbar_battery_optimization_settings">โปรดปิดการเพิ่มประสิทธิภาพแบตเตอรี่เพื่อใช้ฟีเจอร์นี้</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">อัปเดต</string>
     <string name="check_for_updates">ตรวจหาการอัปเดต</string>
     <string name="update_latest_installed">ติดตั้งเวอร์ชันล่าสุดแล้ว</string>
-    <string name="update_check_failed">ตรวจหาการอัปเดตไม่ได้</string>
+    <string name="update_check_failed">ตรวจหาการอัปเดตไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้งในภายหลัง</string>
     <string name="update_downloading">กำลังดาวน์โหลดการอัปเดต…</string>
-    <string name="update_download_failed">ดาวน์โหลดการอัปเดตไม่ได้</string>
+    <string name="update_download_failed">ดาวน์โหลดการอัปเดตไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและพื้นที่เก็บข้อมูลที่ว่าง</string>
     <string name="update_success">ติดตั้งการอัปเดตแล้ว</string>
     <string name="update_failed">อัปเดตไม่สำเร็จ</string>
-    <string name="toast_no_email_app">ไม่พบแอปอีเมล</string>
     <string name="toast_shizuku_already_starting">Tsuyu กำลังเริ่มทำงานเบื้องหลังอยู่แล้ว</string>
     <string name="toast_accessibility_tv_only">บริการนี้ใช้กับทีวีเท่านั้น</string>
     <string name="toast_pairing_timeout">การจับคู่หมดเวลา</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">บันทึกการเปลี่ยนแปลง</string>
     <string name="about_dialog_button_close">ปิด</string>
     <string name="about_view_source_code"><![CDATA[ดูซอร์สโค้ดที่ %s]]></string>
-    <string name="buy_me_a_coffee">เลี้ยงกาแฟฉัน</string>
     <string name="start">เริ่ม</string>
     <string name="stop">หยุด</string>
-    <string name="action_stop">หยุด Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu จะหยุดทำงาน</string>
-    <string name="notification_channel_service_status">สถานะการเริ่มทำงาน</string>
     <string name="notification_service_starting">Tsuyu กำลังเริ่มทำงาน…</string>
     <string name="notification_service_start_failed">เริ่ม Tsuyu ไม่ได้</string>
     <string name="start_failed_no_binder">เริ่มบริการแล้วแต่ไม่ตอบสนองภายในหนึ่งนาที ลองอีกครั้ง หากเกิดขึ้นทุกครั้ง \"การวินิจฉัย\" จะแสดงสิ่งที่อุปกรณ์ของคุณต้องการ</string>
     <string name="start_failed_no_binder_oppo">เริ่มบริการแล้วแต่ไม่ตอบสนอง ColorOS, OxygenOS และ realme UI จะบล็อกบริการจนกว่าจะเปิด \"ปิดใช้การตรวจสอบสิทธิ์\" (ColorOS 17: \"Disable system optimization\") ใน \"ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์\" เปิดตัวเลือกนี้แล้วเริ่มใหม่อีกครั้ง</string>
     <string name="start_failed_other">\"การวินิจฉัย\" จะแสดงสิ่งที่ขาดอยู่ รายละเอียดทางเทคนิคอยู่ในบันทึก</string>
     <string name="notification_service_start_no_root">ไม่ได้รับอนุญาตให้เข้าถึง root</string>
-    <string name="notification_working">กำลังทำงาน…</string>
     <string name="notification_channel_adb_pairing">การจับคู่การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สาย</string>
     <string name="notification_adb_pairing_input_paring_code">ป้อนรหัสการจับคู่</string>
     <string name="notification_adb_pairing_searching_for_service_title">กำลังค้นหาบริการจับคู่</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">กำลังรอความพยายามครั้งถัดไป</string>
     <string name="wadb_permission_error_notification_title">ไม่มีสิทธิ์</string>
     <string name="wadb_permission_error_notification_content">การเริ่มเมื่อเปิดเครื่องต้องใช้สิทธิ์ WRITE_SECURE_SETTINGS แตะเพื่อดูวิธีให้สิทธิ์</string>
-    <string name="wadb_notification_channel">การเริ่มอัตโนมัติผ่าน ADB</string>
     <string name="watchdog_running">Watchdog กำลังทำงาน</string>
     <string name="watchdog_turn_off">ปิด</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu หยุดทำงานโดยไม่คาดคิด</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog เริ่ม Tsuyu ใหม่แล้ว แตะเพื่อดูวิธีป้องกันไม่ให้เกิดซ้ำ</string>
+    <string name="watchdog_paused_text">Tsuyu หยุดทำงานหลายครั้งติดต่อกัน Watchdog จึงหยุดพัก จะลองอีกครั้งในอีก 15 นาที</string>
+    <string name="watchdog_turned_off">ปิด Watchdog แล้ว</string>
+    <string name="watchdog_turn_on_again">เปิดอีกครั้ง:</string>
+    <string name="watchdog_after_reboot">หลังรีสตาร์ท</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">ปิดการแจ้งเตือน</string>
     <string name="success">สำเร็จ</string>
     <string name="error">ข้อผิดพลาด</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">บันทึก</string>
     <string name="tab_tools">เครื่องมือ</string>
     <string name="home_status_stopped_summary">แอปที่ใช้ Tsuyu จะทำงานได้เฉพาะเมื่อ Tsuyu ทำงานอยู่</string>
+    <string name="home_status_stopped_other_user">เริ่ม Tsuyu ในโปรไฟล์หลัก</string>
     <string name="home_status_waiting_wifi">กำลังรอ Wi-Fi Tsuyu จะเริ่มทำงานโดยอัตโนมัติเมื่อเชื่อมต่อ Wi-Fi แล้ว</string>
     <string name="home_status_boot_started">เริ่มอัตโนมัติเมื่อเปิดเครื่อง, %1$s</string>
     <string name="home_status_started_update">เริ่มใหม่หลังการอัปเดต, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">หยุด</string>
     <string name="home_setup_title">ตั้งค่า Tsuyu</string>
     <string name="home_setup_summary">ต้องทำเพียงครั้งเดียว</string>
-    <string name="home_setup_dev_options">เปิดตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์</string>
-    <string name="home_setup_dev_options_summary">ใน เกี่ยวกับโทรศัพท์ ให้แตะ หมายเลขบิลด์ เจ็ดครั้ง</string>
-    <string name="home_setup_dev_options_done">เปิดตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์แล้ว</string>
     <string name="home_setup_pair">จับคู่กับอุปกรณ์เครื่องนี้</string>
     <string name="home_setup_pair_summary">ป้อนรหัสการจับคู่จากการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายในการแจ้งเตือน</string>
     <string name="home_setup_start">เริ่ม Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">พร้อมเริ่ม</string>
     <string name="home_check_title_warning">ก่อนเริ่ม</string>
     <string name="home_check_root">สามารถเข้าถึง root ได้</string>
-    <string name="home_check_dev_options_off">ตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ปิดอยู่</string>
     <string name="home_check_wifi">เชื่อมต่อ Wi-Fi แล้ว</string>
     <string name="home_check_no_wifi">ไม่ได้เชื่อมต่อ Wi-Fi</string>
     <string name="home_check_no_wifi_summary">การแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายต้องใช้เครือข่าย Wi-Fi</string>
@@ -476,8 +457,10 @@
     <string name="settings_app_lock">ล็อก Tsuyu</string>
     <string name="settings_app_lock_summary">ขอข้อมูลไบโอเมตริกหรือการล็อกหน้าจอเมื่อเปิด Tsuyu และอีกครั้งหลังจากอยู่ในพื้นหลังหนึ่งนาที</string>
     <string name="settings_announce_state">ประกาศการเปลี่ยนสถานะ</string>
-    <string name="settings_announce_state_summary">ส่งบรอดแคสต์ %1$s พร้อมข้อมูลเพิ่มเติม \"state\" (running, stopped, crashed) ไปยังแอปอัตโนมัติ</string>
-    <string name="stealth_key_saved">บันทึกคีย์ลายเซ็นไว้ข้าง APK ในชื่อ %1$s แล้ว เวอร์ชันที่ซ่อนจะขอไฟล์นี้ก่อนการอัปเดตครั้งแรก อย่าแชร์ไฟล์นี้กับผู้อื่น</string>
+    <string name="settings_announce_state_summary">ส่งบรอดแคสต์ %1$s พร้อมข้อมูลเพิ่มเติม \"state\" (running, stopped, crashed) แอปใดก็รับได้</string>
+    <string name="stealth_key_saved">บันทึกคีย์ลายเซ็นไว้ข้าง APK ในชื่อ %1$s แล้ว เวอร์ชันที่ซ่อนจะขอไฟล์นี้ก่อนการอัปเดตครั้งแรก และจะอัปเดตตัวเองไม่ได้หากไม่มีไฟล์นี้ แอปอื่นต้องไม่ได้ไฟล์นี้ไป ให้ย้ายไปยังที่ที่แอปเหล่านั้นอ่านไม่ได้</string>
+    <string name="stealth_key_deleted">ตอนนี้ Tsuyu มีคีย์ลายเซ็นแล้ว และได้ลบไฟล์แล้ว</string>
+    <string name="stealth_key_delete">ตอนนี้ Tsuyu มีคีย์ลายเซ็นแล้ว ลบไฟล์ %1$s เพื่อไม่ให้แอปอื่นใช้ได้</string>
     <string name="stealth_key_needed">เวอร์ชันที่ซ่อนต้องใช้คีย์ลายเซ็นเพื่ออัปเดตตัวเอง เลือกไฟล์ %1$s ที่บันทึกไว้พร้อมกับ APK</string>
     <string name="stealth_key_mismatch">ไฟล์นี้ไม่ใช่คีย์ลายเซ็นของแอปนี้</string>
     <string name="notification_channel_auth_errors">ข้อผิดพลาดในการตรวจสอบสิทธิ์</string>
@@ -489,7 +472,7 @@
     <string name="access_log_shell">คำสั่งเชลล์</string>
     <string name="access_log_user_service">บริการผู้ใช้</string>
     <string name="scopes_title">การเข้าถึงที่อนุญาต</string>
-    <string name="scopes_note">แอปที่ใช้คำสั่งเชลล์หรือบริการผู้ใช้ได้ จะทำอย่างอื่นทั้งหมดได้ด้วย การเปลี่ยนคุณสมบัติของระบบนับเป็นคำสั่งเชลล์ การอ่านคุณสมบัติเหล่านั้นอนุญาตเสมอ</string>
+    <string name="scopes_note">แอปที่ใช้คำสั่งเชลล์หรือบริการผู้ใช้ได้ จะทำอย่างอื่นทั้งหมดได้ด้วย บริการระบบก็ทำให้เข้าถึงส่วนที่เหลือได้เกือบทั้งหมดด้วย การเปลี่ยนคุณสมบัติของระบบนับเป็นคำสั่งเชลล์ การอ่านคุณสมบัติเหล่านั้นอนุญาตเสมอ</string>
     <string name="scope_binder">บริการระบบ</string>
     <string name="scope_packages">แช่แข็ง ซ่อน ระงับ และหยุดแอปหรือส่วนประกอบของแอป</string>
     <string name="scope_install">ติดตั้งและถอนการติดตั้งแอป</string>
@@ -523,7 +506,7 @@
     <string name="service_phone">โทรศัพท์และเครือข่ายมือถือ</string>
     <string name="service_sms">ข้อความ SMS</string>
     <string name="scopes_services_note">ตราบใดที่อนุญาตคำสั่งเชลล์หรือบริการผู้ใช้ แอปจะเลี่ยงข้อจำกัดนี้ได้ ปิดทั้งสองอย่างหากต้องการให้ข้อจำกัดมีผลจริง แต่บางแอปจำเป็นต้องใช้สิ่งเหล่านี้จึงจะทำงานได้</string>
-    <string name="scopes_not_saved">บันทึกการเปลี่ยนแปลงไม่ได้</string>
+    <string name="scopes_not_saved">บันทึกการเปลี่ยนแปลงไม่ได้ ตรวจสอบว่า Tsuyu กำลังทำงาน แล้วลองอีกครั้ง</string>
     <string name="scope_template">เทมเพลต</string>
     <string name="scope_template_everything">ทั้งหมด</string>
     <string name="scope_template_no_shell">ไม่มี shell</string>
@@ -545,6 +528,7 @@
     <string name="usage_notification_one">%1$s กำลังใช้ Tsuyu</string>
     <string name="usage_notification_many">%1$d แอปกำลังใช้ Tsuyu</string>
     <string name="settings_revoke_unused">ยกเลิกการเข้าถึงของแอปที่ไม่ได้ใช้</string>
+    <string name="settings_revoke_unused_summary">นับเฉพาะเวลาที่ Tsuyu กำลังทำงาน</string>
     <string name="settings_new_app_template">เทมเพลตสำหรับแอปใหม่</string>
     <string name="revoke_unused_after_days">หลังจาก %1$d วัน</string>
     <string name="log_access_revoked_unused">%1$s: ยกเลิกการเข้าถึง ไม่ได้ใช้เป็นเวลานาน</string>
@@ -565,7 +549,7 @@
     <string name="settings_backup_restore">กู้คืน</string>
     <string name="backup_restore_offer">พบโฟลเดอร์สำรองข้อมูลจากก่อนหน้านี้ ต้องการกู้คืนหรือไม่</string>
     <string name="backup_saved">บันทึกข้อมูลสำรองแล้ว: %1$s</string>
-    <string name="backup_failed">ไม่สามารถบันทึกข้อมูลสำรองได้</string>
+    <string name="backup_failed">ไม่สามารถบันทึกข้อมูลสำรองได้ ตรวจสอบว่าโฟลเดอร์สำรองข้อมูลยังอยู่ และ Tsuyu กำลังทำงาน</string>
     <string name="backup_none">ไม่พบข้อมูลสำรองที่ใช้ได้</string>
     <string name="backup_empty_folder">ไม่มีข้อมูลสำรองในโฟลเดอร์ \"%1$s\" เลือกโฟลเดอร์ที่มีข้อมูลสำรองของคุณใน โฟลเดอร์สำรองข้อมูล</string>
     <string name="backup_last">ข้อมูลสำรองล่าสุด: %1$s</string>
@@ -583,4 +567,5 @@
     <string name="notification_auth_signer_title">แอประบบอัตโนมัติมีการเปลี่ยนแปลง</string>
     <string name="notification_auth_signer_message">แอปที่ส่ง intent มีลายเซ็นต่างจากเดิม หากคุณเชื่อถือแอปนี้ ให้สร้างโทเค็นใหม่ใน “ดู intent”</string>
     <string name="covered_tap">หน้าต่างของแอปอื่นบังหน้าต่างนี้อยู่ ปิดหน้าต่างนั้นแล้วแตะอีกครั้ง</string>
+    <string name="covered_tap_list">หรืออนุญาตแอปในรายการแอปของ Tsuyu</string>
 </resources>

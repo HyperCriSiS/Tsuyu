@@ -70,7 +70,8 @@ class HomeAdapter(
                 }
             }
             val apps = appsModel.packages.value?.data
-            if (running && status.permission && apps != null) {
+            // Also where adb may not grant the permission: apps can have access without it, which ends here.
+            if (running && apps != null) {
                 addItem(appsCreator, apps, ID_APPS)
             } else if (!running) {
                 AppsCache.load().takeIf { it.isNotEmpty() }?.let { addItem(CachedAppsViewHolder.CREATOR, it, ID_APPS_CACHED) }

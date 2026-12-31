@@ -1,5 +1,6 @@
 package moe.shizuku.manager
 
+import moe.shizuku.manager.utils.UserHandleCompat
 import androidx.work.WorkManager
 import moe.shizuku.manager.utils.ActivityLog
 import android.app.Application
@@ -19,6 +20,7 @@ import kotlin.concurrent.thread
 import moe.shizuku.manager.ktx.logd
 import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootReminderReceiver
+import moe.shizuku.manager.receiver.WatchdogReturnReceiver
 import moe.shizuku.manager.service.WatchdogService
 import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.DeathCause
@@ -71,17 +73,18 @@ class ShizukuApplication : Application(), androidx.work.Configuration.Provider {
         // Before anything reads the settings, or writes them because a server is there.
         ShizukuSettings.forgetOtherInstallation(context)
         ShizukuSettings.migrateAutomationIntents(context)
-        // The setting travels with a backup, the component state does not.
-        context.packageManager.setComponentEnabled(
-            ComponentName(context, BootReminderReceiver::class.java),
-            ShizukuSettings.getRemindAfterBoot() && !ShizukuSettings.getStartOnBoot(context)
-        )
+        BootReminderReceiver.sync(context)
         runCatching { ActivityLog.onAppStart(context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "") }
         LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
         AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())
 
         DeathCause.watch(context)
-        TrustedWifi.updateWatch(context)
+        // Wireless debugging is one switch for all users, and the main user decides about it.
+        val mainUser = UserHandleCompat.myUserId() == 0
+        if (mainUser) {
+            TrustedWifi.updateWatch(context)
+            TrustedWifi.afterLostSearch(context)
+        }
         Shizuku.addBinderReceivedListenerSticky { UsageInsight.pushOptions() }
         // A restart in the background reads this mode, so it is saved here and not only while the home screen is open.
         Shizuku.addBinderReceivedListenerSticky {
@@ -92,7 +95,7 @@ class ShizukuApplication : Application(), androidx.work.Configuration.Provider {
                 ShizukuSettings.setLastLaunchMode(if (root && !ShizukuSettings.isServerOverAdbRoot()) ShizukuSettings.LaunchMethod.ROOT else ShizukuSettings.LaunchMethod.ADB)
             }
         }
-        Shizuku.addBinderReceivedListenerSticky { TrustedWifi.check(context) }
+        if (mainUser) Shizuku.addBinderReceivedListenerSticky { TrustedWifi.check(context) }
         // The setting comes back on some devices, so it is read again with every server.
         Shizuku.addBinderReceivedListenerSticky { thread { UsbDefault.refresh() } }
         // Loads the state machine: its binder listener replaces a server that an app update left behind.
@@ -101,6 +104,7 @@ class ShizukuApplication : Application(), androidx.work.Configuration.Provider {
         Shizuku.addBinderDeadListener { UsageInsight.showIndicator(emptyList()) }
         UsageInsight.showIndicator(emptyList())
 
+        if (mainUser) WatchdogReturnReceiver.check(context)
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
         // Looks after its work at each start of the app.
         runCatching { WorkManager.getInstance(context) }

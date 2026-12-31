@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s غير قيد التشغيل</string>
     <string name="home_status_service_version">الإصدار %2$s، %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[الإصدار %2$s، %1$s<br>أعِد التشغيل للتحديث إلى الإصدار %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[ابدأ بالاتصال بجهاز كمبيوتر]]></string>
-    <string name="home_adb_description"><![CDATA[بدون root، يتم تشغيل Tsuyu باستخدام adb من جهاز كمبيوتر. يلزم ذلك مرة أخرى بعد كل إعادة تشغيل للجهاز. راجع <b><a href="%1$s">المساعدة</a></b> لمعرفة التفاصيل.]]></string>
     <string name="home_adb_button_view_help">قراءة المساعدة</string>
     <string name="start_computer_steps"><![CDATA[1. فعّل \"تصحيح أخطاء USB\" في \"خيارات المطور\".<br>2. وصّل هذا الجهاز بالكمبيوتر بكابل USB واسمح للكمبيوتر على هذه الشاشة.<br>3. شغّل هذا الأمر في نافذة الأوامر على الكمبيوتر. يتطلب ذلك <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>تُغلق هذه النافذة بمجرد أن يعمل Tsuyu.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">نسخ</string>
     <string name="home_adb_dialog_view_command_button_send">إرسال</string>
-    <string name="home_wireless_adb_title"><![CDATA[التشغيل عبر التصحيح اللاسلكي]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[في Android 11 والإصدارات الأحدث، يمكن تشغيل Tsuyu عبر التصحيح اللاسلكي مباشرةً على هذا الجهاز بدون كمبيوتر.<p>يُرجى قراءة الدليل التفصيلي أولًا.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[قبل Android 11، لا يمكن تفعيل التصحيح اللاسلكي إلا من جهاز كمبيوتر.]]></string>
-    <string name="home_wireless_adb_view_guide_button">دليل خطوة بخطوة</string>
     <string name="dialog_adb_discovery">جارٍ البحث عن التصحيح اللاسلكي</string>
     <string name="dialog_adb_discovery_message">يُرجى تفعيل \"التصحيح اللاسلكي\" في \"خيارات المطور\". يتوقف تلقائيًا عند تغيّر الشبكة.\n\nملاحظة: لا توقف \"خيارات المطور\" أو \"تصحيح أخطاء USB\"، وإلا سيتوقف Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">إذا لم ينتهِ البحث، أوقف \"التصحيح اللاسلكي\" ثم فعّله مرة أخرى.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">يُرجى فتح وضع تقسيم الشاشة أولًا.</string>
     <string name="adb_pairing_requires_multi_window_reason">يشترط Android أن يظل مربع حوار الإقران ظاهرًا. لا يعرض هذا التطبيق ومربع حوار النظام معًا إلا وضع تقسيم الشاشة.</string>
     <string name="adb_error_key_store">يتعذّر إنشاء مفتاح للتصحيح اللاسلكي.\nقد يكون KeyStore في هذا الجهاز معطّلًا.</string>
-    <string name="adb_stopping_tcp">جارٍ إغلاق منفذ TCP</string>
-    <string name="adb_error_stop_tcp">يتعذّر إيقاف ADB عبر TCP</string>
+    <string name="adb_error_stop_tcp">يتعذّر إغلاق منفذ TCP الخاص بـ ADB. أوقف تصحيح أخطاء USB ثم شغّله من جديد لإغلاقه.</string>
     <string name="adb_pair_required">يُرجى الإقران أولًا.</string>
     <string name="enable">تفعيل</string>
     <string name="development_settings">خيارات المطور</string>
     <string name="notification_settings">إعدادات الإشعارات</string>
-    <string name="adb_pairing_tutorial_title">إقران Tsuyu بجهازك</string>
     <string name="adb_pairing_tutorial_content_notification">يرشدك إشعار من Tsuyu خلال عملية الإقران.</string>
     <string name="adb_pairing_tutorial_content_steps">افتح \"خيارات المطور\"، ثم فعّل \"تصحيح أخطاء USB\" و\"التصحيح اللاسلكي\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">المس النص \"التصحيح اللاسلكي\"، ثم المس \"إقران الجهاز باستخدام رمز الإقران\". أدخل الرمز في الإشعار.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">ارجع إلى Tsuyu وابدأ تشغيله.</string>
     <string name="adb_pairing_tutorial_content_network">يحتاج Tsuyu إلى الوصول إلى الشبكة المحلية. يتحكم في ذلك إذن الشبكة.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">تحظر بعض الأنظمة (مثل MIUI) وصول التطبيقات إلى الشبكة في الخلفية، حتى مع وجود خدمة تعمل في المقدمة. في هذه الأنظمة، أوقف تحسين البطارية لتطبيق Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[التشغيل باستخدام root]]></string>
-    <string name="home_root_description"><![CDATA[إذا كنت تستخدم Magisk، يمكنك تجربة %1$s. الهدف منه أن يحل مستقبلًا محل Tsuyu لمستخدمي root. تحتاج التطبيقات الحالية إلى تعديلات بسيطة لاستخدام %2$s.]]></string>
     <string name="home_root_button_start">تشغيل</string>
-    <string name="home_root_button_restart">إعادة التشغيل</string>
     <string name="home_app_management_title">إدارة التطبيقات</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[المس لإدارة التطبيقات المسموح بها]]></string>
     <string name="home_app_management_empty">تظهر هنا التطبيقات التي تطلب إذن Shizuku أو تصرّح به.</string>
     <string name="home_automation_title">التحكم في Tsuyu باستخدام تطبيقات الأتمتة</string>
     <string name="home_automation_description">يمكن لتطبيقات مثل Tasker وMacroDroid تشغيل Tsuyu وإيقافه والتحقق من حالته تلقائيًا باستخدام Intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">إخفاء</string>
     <string name="stealth_unhide">إظهار</string>
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_behavior">السلوك</string>
     <string name="settings_category_start">البدء</string>
     <string name="settings_category_on_demand">التشغيل عند الحاجة فقط</string>
     <string name="settings_category_on_demand_summary">معًا يبقى Tsuyu قيد التشغيل فقط طالما يحتاجه تطبيق مختار.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">بعد ساعة واحدة</string>
     <string name="idle_stop_4h">بعد 4 ساعات</string>
     <string name="log_idle_stop">توقف بعد فترة من عدم النشاط</string>
+    <string name="log_access_lost">فقد Tsuyu قائمة وصول التطبيقات. على التطبيقات أن تطلب الوصول من جديد، وقد زالت قيودها.</string>
     <string name="settings_remind_after_boot">تذكيري بالتشغيل بعد إعادة تشغيل الجهاز</string>
     <string name="settings_remind_after_boot_summary_boot">«التشغيل عند بدء النظام» يبلّغ عن المشكلات بنفسه</string>
     <string name="notification_service_start_open_app">افتح Tsuyu لتشغيله</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">ابحث في ^1 لمعرفة ما إذا كان الخطأ قد تم الإبلاغ عنه من قبل.</string>
     <string name="bug_report_dialog_link_issues">المشكلات الموجودة</string>
     <string name="bug_report_dialog_method">إذا كان لديك حساب، يُرجى الإبلاغ عن الخطأ على ^1.</string>
-    <string name="bug_report_dialog_method_2">وإلا يمكنك إرسال رسالة بريد إلكتروني.</string>
-    <string name="bug_report_dialog_button_email">البريد الإلكتروني</string>
     <string name="snackbar_invalid_port">يجب أن يكون المنفذ بين 1 و65535</string>
     <string name="snackbar_battery_optimization_home">يتطلب التشغيل عند بدء النظام وWatchdog إيقاف تحسين البطارية.</string>
     <string name="snackbar_battery_optimization_settings">يُرجى إيقاف تحسين البطارية لاستخدام هذه الميزة.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">تحديث</string>
     <string name="check_for_updates">البحث عن تحديثات</string>
     <string name="update_latest_installed">أحدث إصدار مثبّت بالفعل</string>
-    <string name="update_check_failed">يتعذّر البحث عن تحديثات</string>
+    <string name="update_check_failed">يتعذّر البحث عن تحديثات. تحقق من الاتصال بالإنترنت وحاول مرة أخرى لاحقًا.</string>
     <string name="update_downloading">جارٍ تنزيل التحديث…</string>
-    <string name="update_download_failed">يتعذّر تنزيل التحديث</string>
+    <string name="update_download_failed">يتعذّر تنزيل التحديث. تحقق من الاتصال بالإنترنت ومساحة التخزين الفارغة.</string>
     <string name="update_success">تم تثبيت التحديث</string>
     <string name="update_failed">تعذّر التحديث</string>
-    <string name="toast_no_email_app">لم يتم العثور على تطبيق بريد إلكتروني</string>
     <string name="toast_shizuku_already_starting">Tsuyu قيد التشغيل بالفعل في الخلفية</string>
     <string name="toast_accessibility_tv_only">هذه الخدمة مخصّصة لأجهزة التلفاز فقط</string>
     <string name="toast_pairing_timeout">انتهت مهلة الإقران</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">سجل التغييرات</string>
     <string name="about_dialog_button_close">إغلاق</string>
     <string name="about_view_source_code"><![CDATA[عرض الشيفرة المصدرية على %s]]></string>
-    <string name="buy_me_a_coffee">اشترِ لي قهوة</string>
     <string name="start">تشغيل</string>
     <string name="stop">إيقاف</string>
-    <string name="action_stop">إيقاف Tsuyu</string>
     <string name="dialog_stop_message">سيتوقف Tsuyu.</string>
-    <string name="notification_channel_service_status">حالة التشغيل</string>
     <string name="notification_service_starting">جارٍ تشغيل Tsuyu…</string>
     <string name="notification_service_start_failed">تعذّر تشغيل Tsuyu.</string>
     <string name="start_failed_no_binder">تم بدء الخدمة لكنها لم تستجب خلال دقيقة. حاول مرة أخرى. إذا تكرر ذلك في كل مرة، ستعرض لك صفحة التشخيص ما يحتاج إليه جهازك.</string>
     <string name="start_failed_no_binder_oppo">تم بدء الخدمة لكنها لم تستجب. يحظرها ColorOS وOxygenOS وrealme UI إلى أن يتم تفعيل \"إيقاف مراقبة الأذونات\" (ColorOS 17: \"Disable system optimization\") في خيارات المطور. فعّله ثم ابدأ من جديد.</string>
     <string name="start_failed_other">تعرض صفحة التشخيص ما ينقص. التفاصيل التقنية في السجل.</string>
     <string name="notification_service_start_no_root">لم يتم منح إذن الوصول إلى root.</string>
-    <string name="notification_working">جارٍ العمل…</string>
     <string name="notification_channel_adb_pairing">إقران التصحيح اللاسلكي</string>
     <string name="notification_adb_pairing_input_paring_code">أدخل رمز الإقران</string>
     <string name="notification_adb_pairing_searching_for_service_title">جارٍ البحث عن خدمة الإقران</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">في انتظار المحاولة التالية</string>
     <string name="wadb_permission_error_notification_title">الإذن غير متوفر</string>
     <string name="wadb_permission_error_notification_content">يحتاج التشغيل عند بدء النظام إلى إذن WRITE_SECURE_SETTINGS. المس لمعرفة كيفية منحه.</string>
-    <string name="wadb_notification_channel">التشغيل التلقائي عبر ADB</string>
     <string name="watchdog_running">Watchdog قيد التشغيل</string>
     <string name="watchdog_turn_off">إيقاف</string>
     <string name="watchdog_shizuku_crashed_title">توقف Tsuyu عن العمل</string>
     <string name="watchdog_shizuku_crashed_text">أعاد Watchdog تشغيل Tsuyu. المس لمعرفة كيفية منع تكرار التعطل.</string>
+    <string name="watchdog_paused_text">توقف Tsuyu عدة مرات متتالية، لذلك توقف Watchdog مؤقتًا. سيحاول مرة أخرى بعد 15 دقيقة.</string>
+    <string name="watchdog_turned_off">تم إيقاف Watchdog</string>
+    <string name="watchdog_turn_on_again">إعادة التشغيل:</string>
+    <string name="watchdog_after_reboot">بعد إعادة تشغيل الجهاز</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">إيقاف التنبيهات</string>
     <string name="success">تم بنجاح</string>
     <string name="error">خطأ</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">السجل</string>
     <string name="tab_tools">الأدوات</string>
     <string name="home_status_stopped_summary">لا تعمل التطبيقات التي تستخدم Tsuyu إلا أثناء تشغيله.</string>
+    <string name="home_status_stopped_other_user">شغّل Tsuyu في الملف الشخصي الرئيسي.</string>
     <string name="home_status_waiting_wifi">في انتظار Wi-Fi. يبدأ Tsuyu تلقائيًا بمجرد الاتصال بشبكة Wi-Fi.</string>
     <string name="home_status_boot_started">تم التشغيل تلقائيًا عند بدء النظام، %1$s</string>
     <string name="home_status_started_update">تمت إعادة التشغيل بعد التحديث، %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">إيقاف</string>
     <string name="home_setup_title">إعداد Tsuyu</string>
     <string name="home_setup_summary">مطلوب مرة واحدة فقط.</string>
-    <string name="home_setup_dev_options">تفعيل خيارات المطور</string>
-    <string name="home_setup_dev_options_summary">في \"حول الهاتف\"، المس \"رقم الإصدار\" سبع مرات.</string>
-    <string name="home_setup_dev_options_done">خيارات المطور مفعّلة</string>
     <string name="home_setup_pair">الإقران بهذا الجهاز</string>
     <string name="home_setup_pair_summary">أدخل رمز الإقران من \"التصحيح اللاسلكي\" في الإشعار.</string>
     <string name="home_setup_start">تشغيل Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">جاهز للتشغيل</string>
     <string name="home_check_title_warning">قبل البدء</string>
     <string name="home_check_root">الوصول إلى root متاح</string>
-    <string name="home_check_dev_options_off">خيارات المطور متوقفة</string>
     <string name="home_check_wifi">متصل بشبكة Wi-Fi</string>
     <string name="home_check_no_wifi">غير متصل بشبكة Wi-Fi</string>
     <string name="home_check_no_wifi_summary">يحتاج التصحيح اللاسلكي إلى شبكة Wi-Fi.</string>
@@ -481,8 +462,10 @@
     <string name="settings_app_lock">قفل Tsuyu</string>
     <string name="settings_app_lock_summary">طلب المقاييس الحيوية أو قفل الشاشة عند فتح Tsuyu، ومرة أخرى بعد دقيقة واحدة في الخلفية</string>
     <string name="settings_announce_state">الإعلان عن تغيّرات الحالة</string>
-    <string name="settings_announce_state_summary">إرسال البث %1$s مع القيمة الإضافية \"state\" (running, stopped, crashed) إلى تطبيقات الأتمتة</string>
-    <string name="stealth_key_saved">تم حفظ مفتاح التوقيع بجانب ملف APK باسم %1$s. تطلب النسخة المخفية هذا الملف قبل أول تحديث لها. لا تشاركه مع أحد.</string>
+    <string name="settings_announce_state_summary">إرسال البث %1$s مع القيمة الإضافية \"state\" (running, stopped, crashed). يمكن لأي تطبيق استقباله.</string>
+    <string name="stealth_key_saved">تم حفظ مفتاح التوقيع بجانب ملف APK باسم %1$s. تطلب النسخة المخفية هذا الملف قبل أول تحديث لها ولا يمكنها تحديث نفسها بدونه. يجب ألا تحصل عليه التطبيقات الأخرى: انقله إلى مكان لا يمكنها قراءته.</string>
+    <string name="stealth_key_deleted">أصبح لدى Tsuyu مفتاح التوقيع الخاص به الآن، وقد حذف الملف.</string>
+    <string name="stealth_key_delete">أصبح لدى Tsuyu مفتاح التوقيع الخاص به الآن. احذف الملف %1$s حتى لا يتمكن أي تطبيق آخر من استخدامه.</string>
     <string name="stealth_key_needed">تحتاج النسخة المخفية إلى مفتاح توقيعها لتحديث نفسها. اختر الملف %1$s الذي حُفظ مع ملف APK.</string>
     <string name="stealth_key_mismatch">هذا الملف ليس مفتاح توقيع هذا التطبيق.</string>
     <string name="notification_channel_auth_errors">أخطاء المصادقة</string>
@@ -494,7 +477,7 @@
     <string name="access_log_shell">أوامر Shell</string>
     <string name="access_log_user_service">خدمة المستخدم</string>
     <string name="scopes_title">الوصول المسموح به</string>
-    <string name="scopes_note">التطبيق الذي يُسمح له بأوامر الصدفة أو خدمات المستخدم يستطيع فعل كل شيء آخر أيضًا. تغيير خصائص النظام يُعدّ أمر صدفة. قراءتها مسموحة دائمًا.</string>
+    <string name="scopes_note">التطبيق الذي يُسمح له بأوامر الصدفة أو خدمات المستخدم يستطيع فعل كل شيء آخر أيضًا. ومع خدمات النظام يصل أيضًا إلى معظم الباقي. تغيير خصائص النظام يُعدّ أمر صدفة. قراءتها مسموحة دائمًا.</string>
     <string name="scope_binder">خدمات النظام</string>
     <string name="scope_packages">تجميد التطبيقات أو أجزائها وإخفاؤها وتعليقها وإيقافها</string>
     <string name="scope_install">تثبيت التطبيقات وإلغاء تثبيتها</string>
@@ -528,7 +511,7 @@
     <string name="service_phone">الهاتف وشبكة الجوّال</string>
     <string name="service_sms">الرسائل النصية</string>
     <string name="scopes_services_note">ما دامت أوامر Shell أو خدمات المستخدم مسموحًا بها، يستطيع التطبيق تجاوز هذا التقييد. أوقف كليهما إذا كان لا بد من سريان التقييد. لكن بعض التطبيقات تحتاج إليهما كي تعمل.</string>
-    <string name="scopes_not_saved">تعذّر حفظ التغيير.</string>
+    <string name="scopes_not_saved">تعذّر حفظ التغيير. تأكد من أن Tsuyu يعمل وحاول مرة أخرى.</string>
     <string name="scope_template">قالب</string>
     <string name="scope_template_everything">كل شيء</string>
     <string name="scope_template_no_shell">بدون shell</string>
@@ -550,6 +533,7 @@
     <string name="usage_notification_one">%1$s يستخدم Tsuyu</string>
     <string name="usage_notification_many">التطبيقات التي تستخدم Tsuyu: %1$d</string>
     <string name="settings_revoke_unused">إزالة الوصول من التطبيقات غير المستخدمة</string>
+    <string name="settings_revoke_unused_summary">لا يُحتسب إلا الوقت الذي يعمل فيه Tsuyu.</string>
     <string name="settings_new_app_template">قالب للتطبيقات الجديدة</string>
     <string name="revoke_unused_after_days">بعد %1$d يومًا</string>
     <string name="log_access_revoked_unused">%1$s: تمت إزالة الوصول لعدم الاستخدام منذ مدة طويلة</string>
@@ -570,7 +554,7 @@
     <string name="settings_backup_restore">استعادة</string>
     <string name="backup_restore_offer">تم العثور على مجلد نسخ احتياطي سابق. هل تريد الاستعادة؟</string>
     <string name="backup_saved">تم حفظ النسخة الاحتياطية: %1$s</string>
-    <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية</string>
+    <string name="backup_failed">تعذّر حفظ النسخة الاحتياطية. تأكد من أن مجلد النسخ الاحتياطي لا يزال موجودًا وأن Tsuyu يعمل.</string>
     <string name="backup_none">لم يُعثر على نسخة احتياطية صالحة</string>
     <string name="backup_empty_folder">لا توجد نسخة احتياطية في المجلد \"%1$s\". اختر المجلد الذي يحتوي على نسخك الاحتياطية ضمن مجلد النسخ الاحتياطي.</string>
     <string name="backup_last">آخر نسخة احتياطية: %1$s</string>
@@ -588,4 +572,5 @@
     <string name="notification_auth_signer_title">تغيّر تطبيق الأتمتة</string>
     <string name="notification_auth_signer_message">التطبيق الذي أرسل Intent موقّع بشكل مختلف عن السابق. إذا كنت تثق به، فأنشئ Token جديدًا ضمن \"عرض Intents\".</string>
     <string name="covered_tap">نافذة تطبيق آخر تغطي هذه النافذة. أغلقها ثم انقر مرة أخرى.</string>
+    <string name="covered_tap_list">أو اسمح للتطبيق من قائمة التطبيقات في Tsuyu.</string>
 </resources>

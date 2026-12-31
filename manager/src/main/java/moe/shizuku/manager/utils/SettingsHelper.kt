@@ -80,6 +80,7 @@ object SettingsHelper {
     fun putGlobal(context: Context, name: String, value: Long): Boolean {
         val cr = context.contentResolver
         if (!isHidden(name) && Settings.Global.getLong(cr, name, Long.MIN_VALUE) == value) return true
+        if (name == Settings.Global.ADB_ENABLED) DeathCause.onOwnUsbDebuggingChange()
         if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) try {
             return Settings.Global.putLong(cr, name, value)
         } catch (e: SecurityException) {

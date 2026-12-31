@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s 실행 중이 아님</string>
     <string name="home_status_service_version">버전 %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[버전 %2$s, %1$s<br>버전 %3$s(으)로 업데이트하려면 다시 시작하세요]]></string>
-    <string name="home_adb_title"><![CDATA[컴퓨터에 연결해서 시작]]></string>
-    <string name="home_adb_description"><![CDATA[root가 없으면 컴퓨터에서 adb로 Tsuyu를 시작해요. 기기를 다시 켤 때마다 이 과정이 필요해요. 자세한 내용은 <b><a href="%1$s">도움말</a></b>을 확인하세요.]]></string>
     <string name="home_adb_button_view_help">도움말 읽기</string>
     <string name="start_computer_steps"><![CDATA[1. \"개발자 옵션\"에서 \"USB 디버깅\"을 켜세요.<br>2. USB 케이블로 이 기기를 컴퓨터에 연결하고 이 화면에서 컴퓨터를 허용하세요.<br>3. 컴퓨터의 터미널에서 다음 명령어를 실행하세요. <a href=\"%2$s\">adb</a>가 필요합니다.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu가 실행되면 이 창은 닫힙니다.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">복사</string>
     <string name="home_adb_dialog_view_command_button_send">보내기</string>
-    <string name="home_wireless_adb_title"><![CDATA[무선 디버깅으로 시작]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 이상에서는 컴퓨터 없이 이 기기에서 바로 무선 디버깅으로 Tsuyu를 시작할 수 있어요.<p>먼저 단계별 가이드를 읽어 보세요.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 이전에는 무선 디버깅을 컴퓨터에서만 켤 수 있어요.]]></string>
-    <string name="home_wireless_adb_view_guide_button">단계별 가이드</string>
     <string name="dialog_adb_discovery">무선 디버깅을 검색하는 중</string>
     <string name="dialog_adb_discovery_message">\"개발자 옵션\"에서 \"무선 디버깅\"을 켜세요. 네트워크가 바뀌면 자동으로 꺼져요.\n\n참고: \"개발자 옵션\"이나 \"USB 디버깅\"을 끄면 Tsuyu가 중지돼요.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">검색이 끝나지 않으면 \"무선 디버깅\"을 껐다가 다시 켜세요.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">먼저 화면 분할을 열어 주세요.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android에서는 페어링 대화상자가 계속 보여야 해요. 이 앱과 시스템 대화상자를 동시에 표시하는 것은 화면 분할뿐이에요.</string>
     <string name="adb_error_key_store">무선 디버깅용 키를 만들 수 없어요.\n이 기기의 KeyStore가 손상되었을 수 있어요.</string>
-    <string name="adb_stopping_tcp">TCP 포트를 닫는 중</string>
-    <string name="adb_error_stop_tcp">TCP를 통한 ADB를 중지할 수 없어요</string>
+    <string name="adb_error_stop_tcp">ADB의 TCP 포트를 닫을 수 없어요. 포트를 닫으려면 USB 디버깅을 껐다가 다시 켜세요.</string>
     <string name="adb_pair_required">먼저 페어링하세요.</string>
     <string name="enable">켜기</string>
     <string name="development_settings">개발자 옵션</string>
     <string name="notification_settings">알림 설정</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu를 기기와 페어링</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu의 알림이 페어링 과정을 안내해요.</string>
     <string name="adb_pairing_tutorial_content_steps">\"개발자 옵션\"을 열고 \"USB 디버깅\"과 \"무선 디버깅\"을 켜세요.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">\"무선 디버깅\" 텍스트를 누른 다음 \"페어링 코드로 기기 페어링\"을 누르세요. 알림에 코드를 입력하세요.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Tsuyu로 돌아가서 시작하세요.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu는 로컬 네트워크에 접근해야 해요. 네트워크 권한으로 제어돼요.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">일부 시스템(MIUI 등)은 포그라운드 서비스를 사용해도 백그라운드 앱의 네트워크 접근을 차단해요. 이런 시스템에서는 Tsuyu의 배터리 최적화를 끄세요.</string>
-    <string name="home_root_title"><![CDATA[root로 시작]]></string>
-    <string name="home_root_description"><![CDATA[Magisk를 사용한다면 %1$s을(를) 사용해 볼 수 있어요. 앞으로 root 사용자를 위해 Tsuyu를 대체할 예정이에요. 기존 앱이 %2$s을(를) 사용하려면 약간의 수정이 필요해요.]]></string>
     <string name="home_root_button_start">시작</string>
-    <string name="home_root_button_restart">다시 시작</string>
     <string name="home_app_management_title">앱 관리</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[눌러서 허용된 앱 관리]]></string>
     <string name="home_app_management_empty">Shizuku 권한을 요청하거나 선언한 앱이 여기에 표시돼요.</string>
     <string name="home_automation_title">자동화 앱으로 Tsuyu 제어</string>
     <string name="home_automation_description">Tasker, MacroDroid 같은 앱에서 인텐트로 Tsuyu를 자동으로 시작하고 중지하며 상태를 확인할 수 있어요.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">숨기기</string>
     <string name="stealth_unhide">다시 표시</string>
     <string name="settings_title">설정</string>
-    <string name="settings_behavior">동작</string>
     <string name="settings_category_start">시작</string>
     <string name="settings_category_on_demand">필요할 때만 실행</string>
     <string name="settings_category_on_demand_summary">함께 켜면 선택한 앱이 필요로 하는 동안에만 Tsuyu가 실행돼요.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1시간 후</string>
     <string name="idle_stop_4h">4시간 후</string>
     <string name="log_idle_stop">유휴 상태가 지속되어 중지됨</string>
+    <string name="log_access_lost">Tsuyu가 앱 접근 목록을 잃었어요. 앱이 다시 요청해야 하며, 앱에 설정한 제한은 사라졌어요.</string>
     <string name="settings_remind_after_boot">재부팅 후 시작하도록 알림</string>
     <string name="settings_remind_after_boot_summary_boot">‘부팅 시 시작’이 문제를 직접 알려 줍니다</string>
     <string name="notification_service_start_open_app">Tsuyu를 열어 시작하세요</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">^1에서 이미 신고된 버그인지 검색해 보세요.</string>
     <string name="bug_report_dialog_link_issues">기존 이슈</string>
     <string name="bug_report_dialog_method">계정이 있다면 ^1에서 버그를 신고해 주세요.</string>
-    <string name="bug_report_dialog_method_2">계정이 없다면 이메일로 보낼 수 있어요.</string>
-    <string name="bug_report_dialog_button_email">이메일</string>
     <string name="snackbar_invalid_port">포트는 1에서 65535 사이여야 해요</string>
     <string name="snackbar_battery_optimization_home">부팅 시 시작과 Watchdog를 사용하려면 배터리 최적화를 꺼야 해요.</string>
     <string name="snackbar_battery_optimization_settings">이 기능을 사용하려면 배터리 최적화를 끄세요.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">업데이트</string>
     <string name="check_for_updates">업데이트 확인</string>
     <string name="update_latest_installed">이미 최신 버전이에요</string>
-    <string name="update_check_failed">업데이트를 확인할 수 없어요</string>
+    <string name="update_check_failed">업데이트를 확인할 수 없어요. 인터넷 연결을 확인하고 나중에 다시 시도하세요.</string>
     <string name="update_downloading">업데이트를 다운로드하는 중…</string>
-    <string name="update_download_failed">업데이트를 다운로드할 수 없어요</string>
+    <string name="update_download_failed">업데이트를 다운로드할 수 없어요. 인터넷 연결과 남은 저장 공간을 확인하세요.</string>
     <string name="update_success">업데이트를 설치했어요</string>
     <string name="update_failed">업데이트하지 못했어요</string>
-    <string name="toast_no_email_app">이메일 앱을 찾을 수 없어요</string>
     <string name="toast_shizuku_already_starting">Tsuyu가 이미 백그라운드에서 시작 중이에요</string>
     <string name="toast_accessibility_tv_only">이 서비스는 TV 전용이에요</string>
     <string name="toast_pairing_timeout">페어링 시간이 초과되었어요</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">변경 사항</string>
     <string name="about_dialog_button_close">닫기</string>
     <string name="about_view_source_code"><![CDATA[%s에서 소스 코드 보기]]></string>
-    <string name="buy_me_a_coffee">커피 한 잔 사 주기</string>
     <string name="start">시작</string>
     <string name="stop">중지</string>
-    <string name="action_stop">Tsuyu 중지</string>
     <string name="dialog_stop_message">Tsuyu가 중지돼요.</string>
-    <string name="notification_channel_service_status">시작 상태</string>
     <string name="notification_service_starting">Tsuyu 시작 중…</string>
     <string name="notification_service_start_failed">Tsuyu를 시작하지 못했어요.</string>
     <string name="start_failed_no_binder">서비스를 시작했지만 1분 안에 응답하지 않았습니다. 다시 시도하세요. 매번 이런 경우 \"진단\"에서 기기에 필요한 설정을 확인할 수 있습니다.</string>
     <string name="start_failed_no_binder_oppo">서비스를 시작했지만 응답하지 않았습니다. ColorOS, OxygenOS, realme UI는 \"개발자 옵션\"에서 \"권한 모니터링 비활성화\" (ColorOS 17: \"Disable system optimization\")를 켤 때까지 서비스를 차단합니다. 켠 다음 다시 시작하세요.</string>
     <string name="start_failed_other">\"진단\"에서 무엇이 빠졌는지 확인할 수 있습니다. 기술적인 세부 정보는 로그에 있습니다.</string>
     <string name="notification_service_start_no_root">root 권한이 허용되지 않았어요.</string>
-    <string name="notification_working">작업 중…</string>
     <string name="notification_channel_adb_pairing">무선 디버깅 페어링</string>
     <string name="notification_adb_pairing_input_paring_code">페어링 코드 입력</string>
     <string name="notification_adb_pairing_searching_for_service_title">페어링 서비스를 검색하는 중</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">다음 시도를 기다리는 중</string>
     <string name="wadb_permission_error_notification_title">권한 없음</string>
     <string name="wadb_permission_error_notification_content">부팅 시 시작에는 WRITE_SECURE_SETTINGS 권한이 필요해요. 눌러서 권한을 부여하는 방법을 확인하세요.</string>
-    <string name="wadb_notification_channel">ADB로 자동 시작</string>
     <string name="watchdog_running">Watchdog 실행 중</string>
     <string name="watchdog_turn_off">끄기</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu가 비정상 종료됨</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog가 Tsuyu를 다시 시작했어요. 눌러서 같은 문제를 막는 방법을 확인하세요.</string>
+    <string name="watchdog_paused_text">Tsuyu가 여러 번 연속으로 중지되어 Watchdog이 일시 중지되었어요. 15분 후에 다시 시도해요.</string>
+    <string name="watchdog_turned_off">Watchdog 꺼짐</string>
+    <string name="watchdog_turn_on_again">다시 켜기:</string>
+    <string name="watchdog_after_reboot">재부팅 후</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">알림 끄기</string>
     <string name="success">성공</string>
     <string name="error">오류</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">로그</string>
     <string name="tab_tools">도구</string>
     <string name="home_status_stopped_summary">Tsuyu를 사용하는 앱은 Tsuyu가 실행되는 동안에만 작동해요.</string>
+    <string name="home_status_stopped_other_user">기본 프로필에서 Tsuyu를 시작하세요.</string>
     <string name="home_status_waiting_wifi">Wi-Fi를 기다리는 중입니다. Wi-Fi에 연결되면 Tsuyu가 자동으로 시작됩니다.</string>
     <string name="home_status_boot_started">부팅 시 자동으로 시작됨, %1$s</string>
     <string name="home_status_started_update">업데이트 후 다시 시작됨, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">중지</string>
     <string name="home_setup_title">Tsuyu 설정</string>
     <string name="home_setup_summary">처음 한 번만 필요해요.</string>
-    <string name="home_setup_dev_options">개발자 옵션 켜기</string>
-    <string name="home_setup_dev_options_summary">휴대전화 정보에서 빌드 번호를 7번 누르세요.</string>
-    <string name="home_setup_dev_options_done">개발자 옵션이 켜져 있어요</string>
     <string name="home_setup_pair">이 기기와 페어링</string>
     <string name="home_setup_pair_summary">무선 디버깅의 페어링 코드를 알림에 입력하세요.</string>
     <string name="home_setup_start">Tsuyu 시작</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">시작할 준비 완료</string>
     <string name="home_check_title_warning">시작하기 전에</string>
     <string name="home_check_root">root 권한을 사용할 수 있어요</string>
-    <string name="home_check_dev_options_off">개발자 옵션이 꺼져 있어요</string>
     <string name="home_check_wifi">Wi-Fi에 연결됨</string>
     <string name="home_check_no_wifi">Wi-Fi에 연결되지 않음</string>
     <string name="home_check_no_wifi_summary">무선 디버깅에는 Wi-Fi 네트워크가 필요해요.</string>
@@ -476,8 +457,10 @@
     <string name="settings_app_lock">Tsuyu 잠금</string>
     <string name="settings_app_lock_summary">Tsuyu를 열 때와 백그라운드에서 1분이 지난 후 다시 생체 인식 또는 화면 잠금을 요청합니다</string>
     <string name="settings_announce_state">상태 변경 알림</string>
-    <string name="settings_announce_state_summary">자동화 앱에 \"state\" 엑스트라(running, stopped, crashed)가 포함된 브로드캐스트 %1$s을(를) 보냅니다</string>
-    <string name="stealth_key_saved">서명 키가 APK 옆에 %1$s(으)로 저장되었어요. 숨겨진 버전은 첫 업데이트 전에 이 파일을 요청해요. 다른 사람과 공유하지 마세요.</string>
+    <string name="settings_announce_state_summary">\"state\" 엑스트라(running, stopped, crashed)가 포함된 브로드캐스트 %1$s을(를) 보냅니다. 모든 앱이 받을 수 있어요.</string>
+    <string name="stealth_key_saved">서명 키가 APK 옆에 %1$s(으)로 저장되었어요. 숨겨진 버전은 첫 업데이트 전에 이 파일을 요청하며, 이 파일 없이는 스스로 업데이트할 수 없어요. 다른 앱이 가져가면 안 되니, 다른 앱이 읽을 수 없는 곳으로 옮기세요.</string>
+    <string name="stealth_key_deleted">Tsuyu가 서명 키를 가져오고 파일을 삭제했어요.</string>
+    <string name="stealth_key_delete">Tsuyu가 서명 키를 가져왔어요. 다른 앱이 사용할 수 없도록 %1$s 파일을 삭제하세요.</string>
     <string name="stealth_key_needed">숨겨진 버전이 스스로 업데이트하려면 서명 키가 필요해요. APK와 함께 저장된 %1$s 파일을 선택하세요.</string>
     <string name="stealth_key_mismatch">이 파일은 이 앱의 서명 키가 아니에요.</string>
     <string name="notification_channel_auth_errors">인증 오류</string>
@@ -489,7 +472,7 @@
     <string name="access_log_shell">셸 명령</string>
     <string name="access_log_user_service">사용자 서비스</string>
     <string name="scopes_title">허용된 액세스</string>
-    <string name="scopes_note">셸 명령이나 사용자 서비스를 쓸 수 있는 앱은 나머지도 모두 할 수 있어요. 시스템 속성 변경은 셸 명령으로 취급돼요. 읽기는 항상 허용돼요.</string>
+    <string name="scopes_note">셸 명령이나 사용자 서비스를 쓸 수 있는 앱은 나머지도 모두 할 수 있어요. 시스템 서비스로도 나머지 대부분을 할 수 있어요. 시스템 속성 변경은 셸 명령으로 취급돼요. 읽기는 항상 허용돼요.</string>
     <string name="scope_binder">시스템 서비스</string>
     <string name="scope_packages">앱 또는 앱 구성요소 동결, 숨김, 일시 중지, 중지</string>
     <string name="scope_install">앱 설치 및 삭제</string>
@@ -523,7 +506,7 @@
     <string name="service_phone">전화 및 모바일 네트워크</string>
     <string name="service_sms">문자 메시지</string>
     <string name="scopes_services_note">셸 명령이나 사용자 서비스가 허용되어 있는 동안에는 앱이 이 제한을 우회할 수 있어요. 제한이 꼭 지켜져야 한다면 둘 다 꺼 주세요. 다만 일부 앱은 작동하려면 이 기능이 필요해요.</string>
-    <string name="scopes_not_saved">변경 사항을 저장하지 못했어요.</string>
+    <string name="scopes_not_saved">변경 사항을 저장하지 못했어요. Tsuyu가 실행 중인지 확인하고 다시 시도하세요.</string>
     <string name="scope_template">템플릿</string>
     <string name="scope_template_everything">모두</string>
     <string name="scope_template_no_shell">셸 제외</string>
@@ -545,6 +528,7 @@
     <string name="usage_notification_one">%1$s 앱이 Tsuyu 사용 중</string>
     <string name="usage_notification_many">앱 %1$d개가 Tsuyu 사용 중</string>
     <string name="settings_revoke_unused">사용하지 않는 앱의 접근 해제</string>
+    <string name="settings_revoke_unused_summary">Tsuyu가 실행 중인 시간만 계산돼요.</string>
     <string name="settings_new_app_template">새 앱용 템플릿</string>
     <string name="revoke_unused_after_days">%1$d일 후</string>
     <string name="log_access_revoked_unused">%1$s: 오랫동안 사용하지 않아 접근 해제됨</string>
@@ -565,7 +549,7 @@
     <string name="settings_backup_restore">복원</string>
     <string name="backup_restore_offer">이전 백업 폴더를 찾았습니다. 복원할까요?</string>
     <string name="backup_saved">백업 저장됨: %1$s</string>
-    <string name="backup_failed">백업을 저장할 수 없습니다</string>
+    <string name="backup_failed">백업을 저장할 수 없습니다. 백업 폴더가 아직 있는지, Tsuyu가 실행 중인지 확인하세요.</string>
     <string name="backup_none">유효한 백업을 찾을 수 없습니다</string>
     <string name="backup_empty_folder">\"%1$s\" 폴더에 백업이 없습니다. 백업 폴더에서 백업이 있는 폴더를 선택하세요.</string>
     <string name="backup_last">마지막 백업: %1$s</string>
@@ -583,4 +567,5 @@
     <string name="notification_auth_signer_title">자동화 앱이 변경됨</string>
     <string name="notification_auth_signer_message">인텐트를 보낸 앱의 서명이 이전과 다릅니다. 앱을 신뢰한다면 \"인텐트 보기\"에서 토큰을 다시 생성하세요.</string>
     <string name="covered_tap">다른 앱의 창이 이 창을 가리고 있습니다. 그 창을 닫고 다시 탭하세요.</string>
+    <string name="covered_tap_list">또는 Tsuyu의 앱 목록에서 앱을 허용하세요.</string>
 </resources>

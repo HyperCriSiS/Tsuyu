@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s გაშვებული არ არის</string>
     <string name="home_status_service_version">ვერსია %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[ვერსია %2$s, %1$s<br>ვერსია %3$s-ზე განახლებისთვის თავიდან გაუშვით]]></string>
-    <string name="home_adb_title"><![CDATA[გაშვება კომპიუტერთან დაკავშირებით]]></string>
-    <string name="home_adb_description"><![CDATA[root-ის გარეშე Tsuyu კომპიუტერიდან adb-ით ეშვება. მოწყობილობის ყოველი გადატვირთვის შემდეგ ეს თავიდან არის საჭირო. დეტალებისთვის იხილეთ <b><a href="%1$s">დახმარება</a></b>.]]></string>
     <string name="home_adb_button_view_help">დახმარების წაკითხვა</string>
     <string name="start_computer_steps"><![CDATA[1. \"დეველოპერის პარამეტრებში\" ჩართეთ \"USB გამართვა\".<br>2. დააკავშირეთ ეს მოწყობილობა კომპიუტერთან USB კაბელით და ამ ეკრანზე დაუშვით კომპიუტერი.<br>3. გაუშვით ეს ბრძანება კომპიუტერის ტერმინალში. მას სჭირდება <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>ეს ფანჯარა დაიხურება, როცა Tsuyu ამუშავდება.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">კოპირება</string>
     <string name="home_adb_dialog_view_command_button_send">გაგზავნა</string>
-    <string name="home_wireless_adb_title"><![CDATA[გაშვება უსადენო გამართვით]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11-სა და უფრო ახალ ვერსიაზე Tsuyu-ს გაშვება უსადენო გამართვით პირდაპირ ამ მოწყობილობაზე შეიძლება, კომპიუტერის გარეშე.<p>ჯერ წაიკითხეთ ეტაპობრივი სახელმძღვანელო.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11-მდე უსადენო გამართვის ჩართვა მხოლოდ კომპიუტერიდან შეიძლება.]]></string>
-    <string name="home_wireless_adb_view_guide_button">ეტაპობრივი სახელმძღვანელო</string>
     <string name="dialog_adb_discovery">მიმდინარეობს უსადენო გამართვის ძიება</string>
     <string name="dialog_adb_discovery_message">ჩართეთ „უსადენო გამართვა“ „დეველოპერის პარამეტრებში“. ქსელის შეცვლისას ის თავისით გამოირთვება.\n\nშენიშვნა: არ გამორთოთ „დეველოპერის პარამეტრები“ ან „USB გამართვა“, თორემ Tsuyu გაჩერდება.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">თუ ძიება არ სრულდება, გამორთეთ და ისევ ჩართეთ „უსადენო გამართვა“.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">ჯერ გახსენით ეკრანის გაყოფა.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android-ს სჭირდება, რომ დაწყვილების დიალოგი ხილული დარჩეს. ამ აპსა და სისტემურ დიალოგს ერთდროულად მხოლოდ ეკრანის გაყოფა აჩვენებს.</string>
     <string name="adb_error_key_store">უსადენო გამართვისთვის გასაღების შექმნა ვერ მოხერხდა.\nშესაძლოა, ამ მოწყობილობის KeyStore დაზიანებულია.</string>
-    <string name="adb_stopping_tcp">მიმდინარეობს TCP პორტის დახურვა</string>
-    <string name="adb_error_stop_tcp">ADB-ის TCP-ით გაჩერება ვერ მოხერხდა</string>
+    <string name="adb_error_stop_tcp">ADB-ის TCP პორტის დახურვა ვერ მოხერხდა. მის დასახურად გამორთეთ და ისევ ჩართეთ USB გამართვა.</string>
     <string name="adb_pair_required">ჯერ დააწყვილეთ.</string>
     <string name="enable">ჩართვა</string>
     <string name="development_settings">დეველოპერის პარამეტრები</string>
     <string name="notification_settings">შეტყობინებების პარამეტრები</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu-ს დაწყვილება მოწყობილობასთან</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu-ს შეტყობინება დაწყვილებაში გაგიძღვებათ.</string>
     <string name="adb_pairing_tutorial_content_steps">გახსენით „დეველოპერის პარამეტრები“ და ჩართეთ „USB გამართვა“ და „უსადენო გამართვა“.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">შეეხეთ წარწერას „უსადენო გამართვა“, შემდეგ შეეხეთ „მოწყობილობის დაწყვილება დაწყვილების კოდით“. შეიყვანეთ კოდი შეტყობინებაში.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">დაბრუნდით Tsuyu-ში და გაუშვით.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu-ს სჭირდება ლოკალურ ქსელზე წვდომა. ამას ქსელის ნებართვა აკონტროლებს.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">ზოგი სისტემა (მაგალითად, MIUI) ფონურ აპებს ქსელზე წვდომას უზღუდავს, წინა პლანის სერვისის შემთხვევაშიც კი. ასეთ სისტემებზე გამორთეთ ბატარეის ოპტიმიზაცია Tsuyu-სთვის.</string>
-    <string name="home_root_title"><![CDATA[გაშვება root-ით]]></string>
-    <string name="home_root_description"><![CDATA[თუ Magisk-ს იყენებთ, შეგიძლიათ სცადოთ %1$s. იგი მომავალში root-მომხმარებლებისთვის Tsuyu-ს ჩაანაცვლებს. არსებულ აპებს %2$s-ის გამოსაყენებლად მცირე ცვლილებები სჭირდებათ.]]></string>
     <string name="home_root_button_start">გაშვება</string>
-    <string name="home_root_button_restart">გადატვირთვა</string>
     <string name="home_app_management_title">აპების მართვა</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[შეეხეთ დაშვებული აპების სამართავად]]></string>
     <string name="home_app_management_empty">აქ გამოჩნდება აპები, რომლებიც Shizuku-ს ნებართვას ითხოვენ ან აცხადებენ.</string>
     <string name="home_automation_title">Tsuyu-ს მართვა ავტომატიზაციის აპებით</string>
     <string name="home_automation_description">აპებს, როგორიცაა Tasker და MacroDroid, შეუძლიათ Tsuyu ავტომატურად გაუშვან, გააჩერონ და მისი სტატუსი შეამოწმონ Intent-ებით.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">დამალვა</string>
     <string name="stealth_unhide">გამოჩენა</string>
     <string name="settings_title">პარამეტრები</string>
-    <string name="settings_behavior">ქცევა</string>
     <string name="settings_category_start">გაშვება</string>
     <string name="settings_category_on_demand">გაშვება მხოლოდ საჭიროებისას</string>
     <string name="settings_category_on_demand_summary">ერთად, Tsuyu მუშაობს მხოლოდ მაშინ, როცა არჩეულ აპს სჭირდება.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 საათის შემდეგ</string>
     <string name="idle_stop_4h">4 საათის შემდეგ</string>
     <string name="log_idle_stop">გაჩერდა უმოქმედობის შემდეგ</string>
+    <string name="log_access_lost">Tsuyu-მ აპების წვდომის სია დაკარგა. აპებმა ხელახლა უნდა მოითხოვონ წვდომა, მათი შეზღუდვები კი გაქრა.</string>
     <string name="settings_remind_after_boot">გადატვირთვის შემდეგ გაშვების შეხსენება</string>
     <string name="settings_remind_after_boot_summary_boot">„გაშვება ჩატვირთვისას“ პრობლემებს თავად გატყობინებთ</string>
     <string name="notification_service_start_open_app">გასაშვებად გახსენით Tsuyu</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">მოძებნეთ ^1, რომ ნახოთ, შეცდომა უკვე ხომ არ არის შეტყობინებული.</string>
     <string name="bug_report_dialog_link_issues">არსებული შეტყობინებები</string>
     <string name="bug_report_dialog_method">თუ ანგარიში გაქვთ, შეცდომის შესახებ შეგვატყობინეთ ^1-ზე.</string>
-    <string name="bug_report_dialog_method_2">თუ არა, შეგიძლიათ ელფოსტა გამოგვიგზავნოთ.</string>
-    <string name="bug_report_dialog_button_email">ელფოსტა</string>
     <string name="snackbar_invalid_port">პორტი უნდა იყოს 1-სა და 65535-ს შორის</string>
     <string name="snackbar_battery_optimization_home">გაშვებას ჩატვირთვისას და Watchdog-ს ბატარეის ოპტიმიზაციის გამორთვა სჭირდება.</string>
     <string name="snackbar_battery_optimization_settings">ამ ფუნქციის გამოსაყენებლად გამორთეთ ბატარეის ოპტიმიზაცია.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">განახლება</string>
     <string name="check_for_updates">განახლებების შემოწმება</string>
     <string name="update_latest_installed">უახლესი ვერსია უკვე დაყენებულია</string>
-    <string name="update_check_failed">განახლებების შემოწმება ვერ მოხერხდა</string>
+    <string name="update_check_failed">განახლებების შემოწმება ვერ მოხერხდა. შეამოწმეთ ინტერნეტთან კავშირი და სცადეთ მოგვიანებით.</string>
     <string name="update_downloading">მიმდინარეობს განახლების ჩამოტვირთვა…</string>
-    <string name="update_download_failed">განახლების ჩამოტვირთვა ვერ მოხერხდა</string>
+    <string name="update_download_failed">განახლების ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ ინტერნეტთან კავშირი და თავისუფალი მეხსიერება.</string>
     <string name="update_success">განახლება დაყენებულია</string>
     <string name="update_failed">განახლება ვერ შესრულდა</string>
-    <string name="toast_no_email_app">ელფოსტის აპი ვერ მოიძებნა</string>
     <string name="toast_shizuku_already_starting">Tsuyu უკვე ფონურად ეშვება</string>
     <string name="toast_accessibility_tv_only">ეს სერვისი მხოლოდ ტელევიზორებისთვისაა</string>
     <string name="toast_pairing_timeout">დაწყვილების დრო ამოიწურა</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">ცვლილებები</string>
     <string name="about_dialog_button_close">დახურვა</string>
     <string name="about_view_source_code"><![CDATA[წყაროს კოდი: %s]]></string>
-    <string name="buy_me_a_coffee">ყავაზე დამპატიჟეთ</string>
     <string name="start">გაშვება</string>
     <string name="stop">გაჩერება</string>
-    <string name="action_stop">Tsuyu-ს გაჩერება</string>
     <string name="dialog_stop_message">Tsuyu გაჩერდება.</string>
-    <string name="notification_channel_service_status">გაშვების სტატუსი</string>
     <string name="notification_service_starting">Tsuyu ეშვება…</string>
     <string name="notification_service_start_failed">Tsuyu-ს გაშვება ვერ მოხერხდა.</string>
     <string name="start_failed_no_binder">სერვისი გაეშვა, მაგრამ ერთი წუთის განმავლობაში არ უპასუხა. სცადეთ ხელახლა. თუ ეს ყოველ ჯერზე ხდება, „დიაგნოსტიკა“ გაჩვენებთ, რა სჭირდება თქვენს მოწყობილობას.</string>
     <string name="start_failed_no_binder_oppo">სერვისი გაეშვა, მაგრამ არ უპასუხა. ColorOS, OxygenOS და realme UI მას ბლოკავს, სანამ დეველოპერის პარამეტრებში „ნებართვების მონიტორინგის გათიშვა“ (ColorOS 17: \"Disable system optimization\") არ ჩაირთვება. ჩართეთ და ხელახლა გაუშვით.</string>
     <string name="start_failed_other">„დიაგნოსტიკა“ გაჩვენებთ, რა აკლია. ტექნიკური დეტალები ჟურნალშია.</string>
     <string name="notification_service_start_no_root">root წვდომა არ მიენიჭა.</string>
-    <string name="notification_working">მიმდინარეობს მუშაობა…</string>
     <string name="notification_channel_adb_pairing">უსადენო გამართვის დაწყვილება</string>
     <string name="notification_adb_pairing_input_paring_code">შეიყვანეთ დაწყვილების კოდი</string>
     <string name="notification_adb_pairing_searching_for_service_title">მიმდინარეობს დაწყვილების სერვისის ძიება</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">შემდეგი მცდელობის მოლოდინი</string>
     <string name="wadb_permission_error_notification_title">ნებართვა აკლია</string>
     <string name="wadb_permission_error_notification_content">გაშვებას ჩატვირთვისას სჭირდება ნებართვა WRITE_SECURE_SETTINGS. შეეხეთ, რომ ნახოთ, როგორ მიანიჭოთ.</string>
-    <string name="wadb_notification_channel">ავტომატური გაშვება ADB-ით</string>
     <string name="watchdog_running">Watchdog მუშაობს</string>
     <string name="watchdog_turn_off">გამორთვა</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu გაუმართავად გაჩერდა</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog-მა Tsuyu გადატვირთა. შეეხეთ, რომ ნახოთ, როგორ აირიდოთ შემდგომი გაუმართაობა.</string>
+    <string name="watchdog_paused_text">Tsuyu ზედიზედ რამდენჯერმე გაჩერდა, ამიტომ Watchdog შეჩერდა. ის 15 წუთში ხელახლა სცდის.</string>
+    <string name="watchdog_turned_off">Watchdog გამოირთო</string>
+    <string name="watchdog_turn_on_again">ხელახლა ჩართვა:</string>
+    <string name="watchdog_after_reboot">გადატვირთვის შემდეგ</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">გაფრთხილებების გამორთვა</string>
     <string name="success">წარმატება</string>
     <string name="error">შეცდომა</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">ჟურნალი</string>
     <string name="tab_tools">ხელსაწყოები</string>
     <string name="home_status_stopped_summary">აპები, რომლებიც Tsuyu-ს იყენებენ, მხოლოდ მისი გაშვებისას მუშაობენ.</string>
+    <string name="home_status_stopped_other_user">გაუშვით Tsuyu მთავარ პროფილში.</string>
     <string name="home_status_waiting_wifi">ელოდება Wi-Fi-ს. Tsuyu ავტომატურად გაეშვება Wi-Fi-თან დაკავშირებისთანავე.</string>
     <string name="home_status_boot_started">ავტომატურად გაეშვა ჩატვირთვისას, %1$s</string>
     <string name="home_status_started_update">გადაიტვირთა განახლების შემდეგ, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">გაჩერება</string>
     <string name="home_setup_title">Tsuyu-ს გამართვა</string>
     <string name="home_setup_summary">საჭიროა მხოლოდ ერთხელ.</string>
-    <string name="home_setup_dev_options">დეველოპერის პარამეტრების ჩართვა</string>
-    <string name="home_setup_dev_options_summary">განყოფილებაში „ტელეფონის შესახებ“ შვიდჯერ შეეხეთ „აწყობის ნომერს“.</string>
-    <string name="home_setup_dev_options_done">დეველოპერის პარამეტრები ჩართულია</string>
     <string name="home_setup_pair">ამ მოწყობილობასთან დაწყვილება</string>
     <string name="home_setup_pair_summary">შეიყვანეთ უსადენო გამართვის დაწყვილების კოდი შეტყობინებაში.</string>
     <string name="home_setup_start">Tsuyu-ს გაშვება</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">გასაშვებად მზადაა</string>
     <string name="home_check_title_warning">დაწყებამდე</string>
     <string name="home_check_root">root წვდომა ხელმისაწვდომია</string>
-    <string name="home_check_dev_options_off">დეველოპერის პარამეტრები გამორთულია</string>
     <string name="home_check_wifi">დაკავშირებულია Wi-Fi-თან</string>
     <string name="home_check_no_wifi">Wi-Fi-თან დაკავშირებული არ არის</string>
     <string name="home_check_no_wifi_summary">უსადენო გამართვას Wi-Fi ქსელი სჭირდება.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu-ს ჩაკეტვა</string>
     <string name="settings_app_lock_summary">ბიომეტრიის ან ეკრანის დაბლოკვის მოთხოვნა Tsuyu-ს გახსნისას და ხელახლა ფონურ რეჟიმში ერთი წუთის შემდეგ</string>
     <string name="settings_announce_state">მდგომარეობის ცვლილებების გამოცხადება</string>
-    <string name="settings_announce_state_summary">ავტომატიზაციის აპებისთვის %1$s მაუწყებლობის გაგზავნა დამატებითი მნიშვნელობით \"state\" (running, stopped, crashed)</string>
-    <string name="stealth_key_saved">ხელმოწერის გასაღები შეინახა APK-ის გვერდით სახელით %1$s. დამალული ვერსია ამ ფაილს პირველი განახლების წინ მოითხოვს. არავის გაუზიაროთ.</string>
+    <string name="settings_announce_state_summary">%1$s მაუწყებლობის გაგზავნა დამატებითი მნიშვნელობით \"state\" (running, stopped, crashed). მისი მიღება ნებისმიერ აპს შეუძლია.</string>
+    <string name="stealth_key_saved">ხელმოწერის გასაღები შეინახა APK-ის გვერდით სახელით %1$s. დამალული ვერსია ამ ფაილს პირველი განახლების წინ მოითხოვს და მის გარეშე თავს ვერ განაახლებს. სხვა აპებმა ის არ უნდა მიიღონ: გადაიტანეთ ისეთ ადგილას, რომლის წაკითხვაც მათ არ შეუძლიათ.</string>
+    <string name="stealth_key_deleted">Tsuyu-ს ახლა აქვს თავისი ხელმოწერის გასაღები და ფაილი წაშალა.</string>
+    <string name="stealth_key_delete">Tsuyu-ს ახლა აქვს თავისი ხელმოწერის გასაღები. წაშალეთ ფაილი %1$s, რათა სხვა აპმა ვერ გამოიყენოს.</string>
     <string name="stealth_key_needed">დამალულ ვერსიას საკუთარი თავის გასაახლებლად ხელმოწერის გასაღები სჭირდება. აირჩიეთ ფაილი %1$s, რომელიც APK-თან ერთად შეინახა.</string>
     <string name="stealth_key_mismatch">ეს ფაილი არ არის ამ აპის ხელმოწერის გასაღები.</string>
     <string name="notification_channel_auth_errors">ავთენტიკაციის შეცდომები</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell-ის ბრძანებები</string>
     <string name="access_log_user_service">მომხმარებლის სერვისი</string>
     <string name="scopes_title">დაშვებული წვდომა</string>
-    <string name="scopes_note">აპს, რომელსაც shell-ის ბრძანებების ან მომხმარებლის სერვისების გამოყენება შეუძლია, სხვა ყველაფრის გაკეთებაც შეუძლია. სისტემის თვისებების შეცვლა shell-ის ბრძანებად ითვლება. მათი წაკითხვა ყოველთვის ნებადართულია.</string>
+    <string name="scopes_note">აპს, რომელსაც shell-ის ბრძანებების ან მომხმარებლის სერვისების გამოყენება შეუძლია, სხვა ყველაფრის გაკეთებაც შეუძლია. სისტემური სერვისებითაც ის დანარჩენის უმეტესობას სწვდება. სისტემის თვისებების შეცვლა shell-ის ბრძანებად ითვლება. მათი წაკითხვა ყოველთვის ნებადართულია.</string>
     <string name="scope_binder">სისტემური სერვისები</string>
     <string name="scope_packages">აპების ან მათი ნაწილების გაყინვა, დამალვა, შეჩერება და გათიშვა</string>
     <string name="scope_install">აპების ინსტალაცია და წაშლა</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">ტელეფონი და მობილური ქსელი</string>
     <string name="service_sms">ტექსტური შეტყობინებები</string>
     <string name="scopes_services_note">სანამ shell-ის ბრძანებები ან მომხმარებლის სერვისები ნებადართულია, აპს ამ შეზღუდვის გვერდის ავლა შეუძლია. თუ შეზღუდვა აუცილებლად უნდა მოქმედებდეს, ორივე გამორთეთ. თუმცა ზოგიერთ აპს მუშაობისთვის ისინი სჭირდება.</string>
-    <string name="scopes_not_saved">ცვლილების შენახვა ვერ მოხერხდა.</string>
+    <string name="scopes_not_saved">ცვლილების შენახვა ვერ მოხერხდა. შეამოწმეთ, რომ Tsuyu მუშაობს, და სცადეთ თავიდან.</string>
     <string name="scope_template">შაბლონი</string>
     <string name="scope_template_everything">ყველაფერი</string>
     <string name="scope_template_no_shell">Shell-ის გარეშე</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s იყენებს Tsuyu-ს</string>
     <string name="usage_notification_many">%1$d აპი იყენებს Tsuyu-ს</string>
     <string name="settings_revoke_unused">გამოუყენებელი აპებისთვის წვდომის გაუქმება</string>
+    <string name="settings_revoke_unused_summary">ითვლება მხოლოდ ის დრო, როცა Tsuyu მუშაობს.</string>
     <string name="settings_new_app_template">შაბლონი ახალი აპებისთვის</string>
     <string name="revoke_unused_after_days">%1$d დღის შემდეგ</string>
     <string name="log_access_revoked_unused">%1$s: წვდომა გაუქმებულია, დიდი ხანია არ გამოუყენებია</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">აღდგენა</string>
     <string name="backup_restore_offer">ნაპოვნია ადრინდელი სარეზერვო ასლების საქაღალდე. აღვადგინოთ?</string>
     <string name="backup_saved">სარეზერვო ასლი შენახულია: %1$s</string>
-    <string name="backup_failed">სარეზერვო ასლის შენახვა ვერ მოხერხდა</string>
+    <string name="backup_failed">სარეზერვო ასლის შენახვა ვერ მოხერხდა. შეამოწმეთ, რომ სარეზერვო ასლების საქაღალდე ისევ არსებობს და Tsuyu მუშაობს.</string>
     <string name="backup_none">მოქმედი სარეზერვო ასლი ვერ მოიძებნა</string>
     <string name="backup_empty_folder">საქაღალდეში \"%1$s\" სარეზერვო ასლი არ არის. აირჩიეთ თქვენი სარეზერვო ასლების საქაღალდე განყოფილებაში სარეზერვო ასლების საქაღალდე.</string>
     <string name="backup_last">ბოლო სარეზერვო ასლი: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">ავტომატიზაციის აპი შეიცვალა</string>
     <string name="notification_auth_signer_message">აპი, რომელმაც Intent გამოგზავნა, ადრინდელისგან განსხვავებულად არის ხელმოწერილი. თუ ენდობით, ხელახლა შექმენით Token აქ: „Intent-ების ჩვენება“.</string>
     <string name="covered_tap">სხვა აპის ფანჯარა ფარავს ამ ფანჯარას. დახურეთ ის და შეეხეთ ხელახლა.</string>
+    <string name="covered_tap_list">ან დაუშვით აპი Tsuyu-ს სიაში.</string>
 </resources>

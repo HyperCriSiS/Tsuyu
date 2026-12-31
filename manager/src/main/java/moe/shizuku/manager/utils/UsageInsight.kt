@@ -1,5 +1,6 @@
 package moe.shizuku.manager.utils
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
@@ -27,6 +28,8 @@ object UsageInsight {
     const val KEY_REVOKE_UNUSED = "revoke_unused"
     private const val CHANNEL = "usage"
     private const val NOTIFICATION_ID = 1451
+    private const val CHANNEL_LOST = "access_lost"
+    private const val NOTIFICATION_ID_LOST = 1452
     private const val WIFI_CHECK_SECONDS = 15L
 
     data class Access(val name: String, val count: Int, val first: Long, val last: Long)
@@ -110,10 +113,37 @@ object UsageInsight {
         extras.getStringArrayList(ServerConstants.EXTRA_SERVICE_FAILED)?.forEach {
             ActivityLog.add(ActivityLog.Event.USER_SERVICE_FAILED, label(it))
         }
+        if (extras.getBoolean(ServerConstants.EXTRA_GRANTS_LOST)) {
+            ActivityLog.add(ActivityLog.Event.ACCESS_LOST)
+            tellGrantsLost()
+        }
         // Waited for: once the call is over, Android may freeze this app again.
         if (extras.getBoolean(ServerConstants.EXTRA_WIFI)) {
             runCatching { TrustedWifi.check(ShizukuApplication.appContext).get(WIFI_CHECK_SECONDS, TimeUnit.SECONDS) }
         }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun tellGrantsLost() {
+        val context = ShizukuApplication.appContext
+        val nm = NotificationManagerCompat.from(context)
+        nm.createNotificationChannel(
+            NotificationChannelCompat.Builder(CHANNEL_LOST, NotificationManagerCompat.IMPORTANCE_DEFAULT)
+                .setName(context.getString(R.string.tab_apps)).build()
+        )
+        val text = context.getString(R.string.log_access_lost)
+        val intent = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val notification = NotificationCompat.Builder(context, CHANNEL_LOST)
+            .setSmallIcon(R.drawable.ic_system_icon)
+            .setContentTitle(context.getString(R.string.app_name))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            .setAutoCancel(true)
+            .build()
+        // Fails without the notification permission. The log has it in any case.
+        runCatching { nm.notify(NOTIFICATION_ID_LOST, notification) }
     }
 
     // An app of another user is not visible here and is shown by its package name.

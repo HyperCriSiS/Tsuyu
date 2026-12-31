@@ -56,7 +56,8 @@ version is in the [tags](https://github.com/HyperCriSiS/Shizuku-API/tags).
 
 A call outside of the scopes left to your app throws a `SecurityException`. The scopes your app holds
 are in the capabilities under `CAPABILITY_SCOPES`. An app the user limited before API 2 gets the scopes of
-API 2 only once the user allows them. `SCOPE_PACKAGES` also covers `setAppHidden` and
+API 2 only once the user allows them. An app with too many calls running at the same time gets an
+`IllegalStateException` ("Too many calls at the same time"). `SCOPE_PACKAGES` also covers `setAppHidden` and
 `setComponentEnabled` since API 2.
 
 ## Detecting Tsuyu

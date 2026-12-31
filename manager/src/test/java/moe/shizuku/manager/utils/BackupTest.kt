@@ -258,9 +258,17 @@ class BackupTest {
         )
         assertEquals(
             mapOf("confirm_grants" to false, "app_lock" to false, "block_requests" to false, "tcp_mode" to true,
-                "keep_wireless_debugging" to true, "trusted_networks" to setOf("home", "cafe")),
+                "keep_wireless_debugging" to true, "trusted_networks" to setOf("home", "cafe"),
+                "idle_stop" to 5),
             Backup.securityChanges(backup, current)
         )
+    }
+
+    @Test
+    fun `the name of a template in a backup is cleaned`() {
+        assertEquals(mapOf("new_app_template" to "user:Reading only"),
+            Backup.settings(mapOf("new_app_template" to "user:Reading\n\u202E only")))
+        assertEquals(mapOf("new_app_template" to ""), Backup.settings(mapOf("new_app_template" to "")))
     }
 
     @Test

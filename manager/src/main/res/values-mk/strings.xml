@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s не работи</string>
     <string name="home_status_service_version">Верзија %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Верзија %2$s, %1$s<br>Стартувајте повторно за ажурирање на верзијата %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Стартување преку компјутер]]></string>
-    <string name="home_adb_description"><![CDATA[Без root, Tsuyu се стартува со adb од компјутер. Тоа е потребно повторно по секое рестартирање на уредот. Погледнете ја <b><a href="%1$s">помошта</a></b> за детали.]]></string>
     <string name="home_adb_button_view_help">Прочитај ја помошта</string>
     <string name="start_computer_steps"><![CDATA[1. Вклучете \"Отстранување грешки преку USB\" во \"Опции за програмери\".<br>2. Поврзете го уредов со компјутерот со USB кабел и дозволете го компјутерот на овој екран.<br>3. Извршете ја оваа команда во терминал на компјутерот. Потребен е <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Овој прозорец се затвора штом Tsuyu ќе се стартува.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Копирај</string>
     <string name="home_adb_dialog_view_command_button_send">Испрати</string>
-    <string name="home_wireless_adb_title"><![CDATA[Стартување преку безжично отстранување грешки]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[На Android 11 и понови верзии, Tsuyu може да се стартува преку безжично отстранување грешки директно на овој уред, без компјутер.<p>Прво прочитајте го водичот чекор по чекор.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Пред Android 11, безжичното отстранување грешки може да се вклучи само од компјутер.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Водич чекор по чекор</string>
     <string name="dialog_adb_discovery">Се бара безжично отстранување грешки</string>
     <string name="dialog_adb_discovery_message">Вклучете „Безжично отстранување грешки“ во „Опции за програмери“. Се исклучува самò кога ќе се промени мрежата.\n\nЗабелешка: Не исклучувајте „Опции за програмери“ или „Отстранување грешки преку USB“, инаку Tsuyu ќе запре.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ако пребарувањето не заврши, исклучете го и повторно вклучете го „Безжично отстранување грешки“.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Прво отворете поделен екран.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android бара дијалогот за спарување да остане видлив. Само поделениот екран ги прикажува оваа апликација и системскиот дијалог истовремено.</string>
     <string name="adb_error_key_store">Не може да се создаде клуч за безжично отстранување грешки.\nKeyStore на овој уред можеби е расипан.</string>
-    <string name="adb_stopping_tcp">Се затвора TCP-портата</string>
-    <string name="adb_error_stop_tcp">Не може да се запре ADB преку TCP</string>
+    <string name="adb_error_stop_tcp">Не може да се затвори TCP-портата на ADB. Исклучете и повторно вклучете USB-дебагирање за да ја затворите.</string>
     <string name="adb_pair_required">Прво спарете.</string>
     <string name="enable">Вклучи</string>
     <string name="development_settings">Опции за програмери</string>
     <string name="notification_settings">Поставки за известувања</string>
-    <string name="adb_pairing_tutorial_title">Спарете го Tsuyu со вашиот уред</string>
     <string name="adb_pairing_tutorial_content_notification">Известување од Tsuyu ве води низ спарувањето.</string>
     <string name="adb_pairing_tutorial_content_steps">Отворете „Опции за програмери“, па вклучете „Отстранување грешки преку USB“ и „Безжично отстранување грешки“.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Допрете го текстот „Безжично отстранување грешки“, па допрете „Спари уред со код за спарување“. Внесете го кодот во известувањето.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Вратете се на Tsuyu и стартувајте го.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu има потреба од пристап до локалната мрежа. Тоа го контролира мрежната дозвола.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Некои системи (како MIUI) го блокираат мрежниот пристап за апликации во заднина, дури и со услуга во преден план. На такви системи, исклучете ја оптимизацијата на батеријата за Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Стартување со root]]></string>
-    <string name="home_root_description"><![CDATA[Ако користите Magisk, можете да го пробате %1$s. Наменето е во иднина да го замени Tsuyu за root-корисници. Постојните апликации бараат мали измени за да користат %2$s.]]></string>
     <string name="home_root_button_start">Стартувај</string>
-    <string name="home_root_button_restart">Рестартирај</string>
     <string name="home_app_management_title">Управување со апликации</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Допрете за управување со дозволените апликации]]></string>
     <string name="home_app_management_empty">Овде се прикажуваат апликациите што ја бараат или ја наведуваат дозволата на Shizuku.</string>
     <string name="home_automation_title">Управувајте со Tsuyu преку апликации за автоматизација</string>
     <string name="home_automation_description">Апликации како Tasker и MacroDroid можат автоматски да го стартуваат и запираат Tsuyu и да го проверуваат неговиот статус со intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Сокриј</string>
     <string name="stealth_unhide">Прикажи</string>
     <string name="settings_title">Поставки</string>
-    <string name="settings_behavior">Однесување</string>
     <string name="settings_category_start">Стартување</string>
     <string name="settings_category_on_demand">Работи само кога е потребно</string>
     <string name="settings_category_on_demand_summary">Заедно, Tsuyu работи само додека избрана апликација има потреба од него.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">По 1 час</string>
     <string name="idle_stop_4h">По 4 часа</string>
     <string name="log_idle_stop">Запрен по неактивност</string>
+    <string name="log_access_lost">Tsuyu го изгуби својот список со пристапи на апликациите. Апликациите мора повторно да побараат пристап, а нивните ограничувања ги нема.</string>
     <string name="settings_remind_after_boot">Потсети ме да стартувам по рестартирање</string>
     <string name="settings_remind_after_boot_summary_boot">„Стартувај при вклучување“ сам пријавува проблеми</string>
     <string name="notification_service_start_open_app">Отворете го Tsuyu за да го стартувате</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Пребарајте ги ^1 за да видите дали грешката е веќе пријавена.</string>
     <string name="bug_report_dialog_link_issues">постојните пријави</string>
     <string name="bug_report_dialog_method">Ако имате сметка, пријавете ја грешката на ^1.</string>
-    <string name="bug_report_dialog_method_2">Инаку можете да испратите е-пошта.</string>
-    <string name="bug_report_dialog_button_email">Е-пошта</string>
     <string name="snackbar_invalid_port">Портата мора да биде меѓу 1 и 65535</string>
     <string name="snackbar_battery_optimization_home">Стартувањето при вклучување и Watchdog бараат исклучена оптимизација на батеријата.</string>
     <string name="snackbar_battery_optimization_settings">Исклучете ја оптимизацијата на батеријата за да ја користите оваа функција.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Ажурирај</string>
     <string name="check_for_updates">Провери за ажурирања</string>
     <string name="update_latest_installed">Најновата верзија е веќе инсталирана</string>
-    <string name="update_check_failed">Не може да се провери за ажурирања</string>
+    <string name="update_check_failed">Не може да се провери за ажурирања. Проверете ја интернет-врската и обидете се повторно подоцна.</string>
     <string name="update_downloading">Се презема ажурирањето…</string>
-    <string name="update_download_failed">Не може да се преземе ажурирањето</string>
+    <string name="update_download_failed">Не може да се преземе ажурирањето. Проверете ја интернет-врската и слободниот простор.</string>
     <string name="update_success">Ажурирањето е инсталирано</string>
     <string name="update_failed">Ажурирањето не успеа</string>
-    <string name="toast_no_email_app">Не е пронајдена апликација за е-пошта</string>
     <string name="toast_shizuku_already_starting">Tsuyu веќе се стартува во заднина</string>
     <string name="toast_accessibility_tv_only">Оваа услуга е наменета само за телевизори</string>
     <string name="toast_pairing_timeout">Спарувањето истече</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Промени</string>
     <string name="about_dialog_button_close">Затвори</string>
     <string name="about_view_source_code"><![CDATA[Погледнете го изворниот код на %s]]></string>
-    <string name="buy_me_a_coffee">Купете ми кафе</string>
      <string name="start">Стартувај</string>
      <string name="stop">Запри</string>
-    <string name="action_stop">Запри го Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu ќе запре.</string>
-    <string name="notification_channel_service_status">Статус на стартување</string>
     <string name="notification_service_starting">Tsuyu се стартува…</string>
     <string name="notification_service_start_failed">Tsuyu не можеше да се стартува.</string>
     <string name="start_failed_no_binder">Услугата е стартувана, но не одговори во рок од една минута. Обидете се повторно. Ако тоа се случува секогаш, „Дијагностика“ покажува што му е потребно на вашиот уред.</string>
     <string name="start_failed_no_binder_oppo">Услугата е стартувана, но не одговори. ColorOS, OxygenOS и realme UI ја блокираат додека не се вклучи „Оневозможи следење дозволи“ (ColorOS 17: \"Disable system optimization\") во Опции за програмери. Вклучете го, па стартувајте повторно.</string>
     <string name="start_failed_other">„Дијагностика“ покажува што недостасува. Техничките детали се во логот.</string>
     <string name="notification_service_start_no_root">Root-пристапот не е доделен.</string>
-    <string name="notification_working">Се работи…</string>
     <string name="notification_channel_adb_pairing">Спарување за безжично отстранување грешки</string>
     <string name="notification_adb_pairing_input_paring_code">Внесете код за спарување</string>
     <string name="notification_adb_pairing_searching_for_service_title">Се бара услуга за спарување</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Се чека следниот обид</string>
     <string name="wadb_permission_error_notification_title">Недостасува дозвола</string>
     <string name="wadb_permission_error_notification_content">Стартувањето при вклучување ја бара дозволата WRITE_SECURE_SETTINGS. Допрете за да видите како да ја доделите.</string>
-    <string name="wadb_notification_channel">Автоматско стартување преку ADB</string>
     <string name="watchdog_running">Watchdog работи</string>
     <string name="watchdog_turn_off">Исклучи</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu падна</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog го рестартираше Tsuyu. Допрете за да видите како да спречите нови падови.</string>
+    <string name="watchdog_paused_text">Tsuyu запре неколку пати по ред, па Watchdog паузира. Ќе се обиде повторно за 15 минути.</string>
+    <string name="watchdog_turned_off">Watchdog е исклучен</string>
+    <string name="watchdog_turn_on_again">Вклучи повторно:</string>
+    <string name="watchdog_after_reboot">По рестартирање</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Исклучи ги известувањата</string>
     <string name="success">Успешно</string>
     <string name="error">Грешка</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Лог</string>
     <string name="tab_tools">Алатки</string>
     <string name="home_status_stopped_summary">Апликациите што го користат Tsuyu работат само додека тој работи.</string>
+    <string name="home_status_stopped_other_user">Стартувајте го Tsuyu во главниот профил.</string>
     <string name="home_status_waiting_wifi">Се чека Wi-Fi. Tsuyu ќе се стартува автоматски штом се поврзе Wi-Fi.</string>
     <string name="home_status_boot_started">Автоматски стартувано при вклучување, %1$s</string>
     <string name="home_status_started_update">Рестартирано по ажурирање, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Запри</string>
     <string name="home_setup_title">Поставете го Tsuyu</string>
     <string name="home_setup_summary">Потребно е само еднаш.</string>
-    <string name="home_setup_dev_options">Вклучете ги опциите за програмери</string>
-    <string name="home_setup_dev_options_summary">Во „За телефонот“ допрете го „Број на верзија“ седум пати.</string>
-    <string name="home_setup_dev_options_done">Опциите за програмери се вклучени</string>
     <string name="home_setup_pair">Спарете со овој уред</string>
     <string name="home_setup_pair_summary">Внесете го кодот за спарување од безжичното отстранување грешки во известувањето.</string>
     <string name="home_setup_start">Стартувајте го Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Подготвено за стартување</string>
     <string name="home_check_title_warning">Пред да започнете</string>
     <string name="home_check_root">Root-пристапот е достапен</string>
-    <string name="home_check_dev_options_off">Опциите за програмери се исклучени</string>
     <string name="home_check_wifi">Поврзано со Wi-Fi</string>
     <string name="home_check_no_wifi">Не е поврзано со Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Безжичното отстранување грешки бара Wi-Fi мрежа.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Заклучи го Tsuyu</string>
     <string name="settings_app_lock_summary">Побарај биометрија или заклучување на екранот кога ќе се отвори Tsuyu и повторно по една минута во заднина</string>
     <string name="settings_announce_state">Објавувај промени на состојбата</string>
-    <string name="settings_announce_state_summary">Испраќај broadcast %1$s со extra \"state\" (running, stopped, crashed) до апликациите за автоматизација</string>
-    <string name="stealth_key_saved">Клучот за потпишување е зачуван покрај APK како %1$s. Скриената верзија ќе ја побара оваа датотека пред првото ажурирање. Не ја споделувајте.</string>
+    <string name="settings_announce_state_summary">Испраќај broadcast %1$s со extra \"state\" (running, stopped, crashed). Секоја апликација може да го прими.</string>
+    <string name="stealth_key_saved">Клучот за потпишување е зачуван покрај APK како %1$s. Скриената верзија ќе ја побара оваа датотека пред првото ажурирање и без неа не може да се ажурира. Другите апликации не смеат да ја добијат: преместете ја на место што тие не можат да го читаат.</string>
+    <string name="stealth_key_deleted">Tsuyu сега го има својот клуч за потпишување и ја избриша датотеката.</string>
+    <string name="stealth_key_delete">Tsuyu сега го има својот клуч за потпишување. Избришете ја датотеката %1$s, за да не може друга апликација да ја користи.</string>
     <string name="stealth_key_needed">На скриената верзија ѝ треба нејзиниот клуч за потпишување за да се ажурира. Изберете ја датотеката %1$s што е зачувана заедно со APK.</string>
     <string name="stealth_key_mismatch">Оваа датотека не е клучот за потпишување на оваа апликација.</string>
     <string name="notification_channel_auth_errors">Грешки при автентикација</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell-команди</string>
     <string name="access_log_user_service">Корисничка услуга</string>
     <string name="scopes_title">Дозволен пристап</string>
-    <string name="scopes_note">Апликација што смее да користи наредби на школката или кориснички услуги може да прави и сè друго. Менувањето системски својства се смета за наредба на школката. Нивното читање е секогаш дозволено.</string>
+    <string name="scopes_note">Апликација што смее да користи наредби на школката или кориснички услуги може да прави и сè друго. И со системските услуги стигнува до поголемиот дел од останатото. Менувањето системски својства се смета за наредба на школката. Нивното читање е секогаш дозволено.</string>
     <string name="scope_binder">Системски услуги</string>
     <string name="scope_packages">Замрзнување, криење, суспендирање и запирање апликации или нивни делови</string>
     <string name="scope_install">Инсталирање и деинсталирање апликации</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Телефон и мобилна мрежа</string>
     <string name="service_sms">Текстуални пораки</string>
     <string name="scopes_services_note">Додека се дозволени Shell-команди или кориснички услуги, апликација може да го заобиколи ова ограничување. Исклучете ги и двете ако ограничувањето мора да важи. Сепак, некои апликации имаат потреба од нив за да работат.</string>
-    <string name="scopes_not_saved">Промената не можеше да се зачува.</string>
+    <string name="scopes_not_saved">Промената не можеше да се зачува. Проверете дали Tsuyu работи и обидете се повторно.</string>
     <string name="scope_template">Шаблон</string>
     <string name="scope_template_everything">Сè</string>
     <string name="scope_template_no_shell">Без shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s го користи Tsuyu</string>
     <string name="usage_notification_many">Апликации што го користат Tsuyu: %1$d</string>
     <string name="settings_revoke_unused">Отстрани пристап од некористени апликации</string>
+    <string name="settings_revoke_unused_summary">Се брои само времето додека Tsuyu работи.</string>
     <string name="settings_new_app_template">Шаблон за нови апликации</string>
     <string name="revoke_unused_after_days">По %1$d дена</string>
     <string name="log_access_revoked_unused">%1$s: пристапот е отстранет, долго не е користен</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Врати</string>
     <string name="backup_restore_offer">Пронајдена е папка со резервни копии од порано. Да се врати?</string>
     <string name="backup_saved">Резервната копија е зачувана: %1$s</string>
-    <string name="backup_failed">Резервната копија не можеше да се зачува</string>
+    <string name="backup_failed">Резервната копија не можеше да се зачува. Проверете дали папката за резервни копии сè уште постои и дали Tsuyu работи.</string>
     <string name="backup_none">Не е пронајдена важечка резервна копија</string>
     <string name="backup_empty_folder">Нема резервна копија во папката \"%1$s\". Изберете ја папката со вашите резервни копии во Папка за резервни копии.</string>
     <string name="backup_last">Последна резервна копија: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Апликацијата за автоматизација е променета</string>
     <string name="notification_auth_signer_message">Апликацијата што го испрати intent-от е потпишана поинаку од претходно. Ако ѝ верувате, создадете нов token под „Прикажи intents“.</string>
     <string name="covered_tap">Прозорец на друга апликација го покрива овој. Затворете го и допрете повторно.</string>
+    <string name="covered_tap_list">Или дозволете ја апликацијата во списокот на Tsuyu.</string>
 </resources>

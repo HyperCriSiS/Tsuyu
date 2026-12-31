@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s rint net</string>
     <string name="home_status_service_version">Ferzje %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Ferzje %2$s, %1$s<br>Start opnij om by te wurkjen nei ferzje %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Starte fan in kompjûter ôf]]></string>
-    <string name="home_adb_description"><![CDATA[Sûnder root wurdt Tsuyu mei adb fan in kompjûter ôf start. Dat is nei elke werstart fan it apparaat wer nedich. Sjoch de <b><a href="%1$s">help</a></b> foar details.]]></string>
     <string name="home_adb_button_view_help">Help lêze</string>
     <string name="start_computer_steps"><![CDATA[1. Set \"USB-debugging\" oan yn \"Untwikkelersopsjes\".<br>2. Ferbyn dit apparaat mei in USB-kabel mei de kompjûter en lit de kompjûter op dit skerm ta.<br>3. Fier dit kommando út yn in terminal op de kompjûter. Dêr is <a href=\"%2$s\">adb</a> foar nedich.<br><br><font face=\"monospace\">%1$s</font><br><br>Dit finster slút sadree\'t Tsuyu draait.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiearje</string>
     <string name="home_adb_dialog_view_command_button_send">Ferstjoere</string>
-    <string name="home_wireless_adb_title"><![CDATA[Starte mei draadloze debugging]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Fan Android 11 ôf kin Tsuyu mei draadloze debugging direkt op dit apparaat starte, sûnder kompjûter.<p>Lês earst de stap-foar-stapgids.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Foar Android 11 kin draadloze debugging allinnich fan in kompjûter ôf ynskeakele wurde.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Stap-foar-stapgids</string>
     <string name="dialog_adb_discovery">Sykje nei draadloze debugging</string>
     <string name="dialog_adb_discovery_message">Skeakelje “Draadloze debugging” yn by “Ûntwikkelaarsopsjes”. It skeakelt himsels út as it netwurk feroaret.\n\nTink derom: Skeakelje “Ûntwikkelaarsopsjes” of “USB-debugging” net út, oars stopt Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">As it sykjen net klear komt, skeakelje “Draadloze debugging” út en wer yn.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Iepenje earst split skerm.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android fereasket dat it keppelingsdialooch sichtber bliuwt. Allinnich yn split skerm binne dizze app en it systeemdialooch tagelyk te sjen.</string>
     <string name="adb_error_key_store">Kin gjin kaai oanmeitsje foar draadloze debugging.\nFermoedlik is de KeyStore fan dit apparaat kapot.</string>
-    <string name="adb_stopping_tcp">TCP-port slute</string>
-    <string name="adb_error_stop_tcp">Kin ADB oer TCP net stopje</string>
+    <string name="adb_error_stop_tcp">Kin de TCP-poarte fan ADB net slute. Set USB-debuggen út en wer oan om dy te sluten.</string>
     <string name="adb_pair_required">Keppelje earst.</string>
     <string name="enable">Ynskeakelje</string>
     <string name="development_settings">Ûntwikkelaarsopsjes</string>
     <string name="notification_settings">Meldingsynstellingen</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu keppelje mei jo apparaat</string>
     <string name="adb_pairing_tutorial_content_notification">In melding fan Tsuyu liedt jo troch it keppeljen.</string>
     <string name="adb_pairing_tutorial_content_steps">Iepenje “Ûntwikkelaarsopsjes” en skeakelje “USB-debugging” en “Draadloze debugging” yn.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tik op de tekst “Draadloze debugging” en dan op “Apparaat keppelje mei keppelingskoade”. Fier de koade yn yn de melding.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Gean werom nei Tsuyu en start it.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu hat tagong ta it lokale netwurk nedich. De netwurktastimming regelet dat.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Guon systemen (lykas MIUI) blokkearje netwurktagong foar apps op de eftergrûn, sels mei in foargrûntsjinst. Skeakelje op dy systemen de batterijoptimalisaasje foar Tsuyu út.</string>
-    <string name="home_root_title"><![CDATA[Starte mei root]]></string>
-    <string name="home_root_description"><![CDATA[As jo Magisk brûke, kinne jo %1$s besykje. It is bedoeld om Tsuyu yn de takomst foar root-brûkers te ferfangen. Besteande apps hawwe lytse oanpassingen nedich om %2$s te brûken.]]></string>
     <string name="home_root_button_start">Starte</string>
-    <string name="home_root_button_restart">Opnij starte</string>
     <string name="home_app_management_title">Appbehear</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tik om tastiene apps te behearen]]></string>
     <string name="home_app_management_empty">Apps dy\'t de Shizuku-tastimming freegje of opjouwe, ferskine hjir.</string>
     <string name="home_automation_title">Tsuyu bestjoere mei automatisearringsapps</string>
     <string name="home_automation_description">Apps lykas Tasker en MacroDroid kinne Tsuyu mei intents automatysk starte en stopje en de status kontrolearje.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Ferbergje</string>
     <string name="stealth_unhide">Sichtber meitsje</string>
     <string name="settings_title">Ynstellingen</string>
-    <string name="settings_behavior">Gedrach</string>
     <string name="settings_category_start">Starte</string>
     <string name="settings_category_on_demand">Allinnich útfiere wannear nedich</string>
     <string name="settings_category_on_demand_summary">Tegearre rint Tsuyu allinnich wylst in keazen app it nedich hat.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Nei 1 oere</string>
     <string name="idle_stop_4h">Nei 4 oeren</string>
     <string name="log_idle_stop">Stoppe nei ynaktiviteit</string>
+    <string name="log_access_lost">Tsuyu is syn list mei app-tagong kwytrekke. Apps moatte opnij freegje, en harren beheinings binne fuort.</string>
     <string name="settings_remind_after_boot">Nei opnij opstarten oan starten herinnerje</string>
     <string name="settings_remind_after_boot_summary_boot">“Starte by opstarten” meldt problemen sels</string>
     <string name="notification_service_start_open_app">Iepenje Tsuyu om it te starten</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Sykje yn de ^1 oft de flater al melden is.</string>
     <string name="bug_report_dialog_link_issues">besteande meldingen</string>
     <string name="bug_report_dialog_method">As jo in account hawwe, meld de flater dan op ^1.</string>
-    <string name="bug_report_dialog_method_2">Oars kinne jo in e-mail stjoere.</string>
-    <string name="bug_report_dialog_button_email">E-mail</string>
     <string name="snackbar_invalid_port">De port moat tusken 1 en 65535 lizze</string>
     <string name="snackbar_battery_optimization_home">Starte by opstarten en Watchdog hawwe batterijoptimalisaasje útskeakele nedich.</string>
     <string name="snackbar_battery_optimization_settings">Skeakelje batterijoptimalisaasje út om dizze funksje te brûken.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Bywurkje</string>
     <string name="check_for_updates">Sykje nei updates</string>
     <string name="update_latest_installed">De nijste ferzje is al ynstallearre</string>
-    <string name="update_check_failed">Sykjen nei updates mislearre</string>
+    <string name="update_check_failed">Sykjen nei updates mislearre. Kontrolearje de ynternetferbining en besykje it letter op \'e nij.</string>
     <string name="update_downloading">Update downloade…</string>
-    <string name="update_download_failed">Kin de update net downloade</string>
+    <string name="update_download_failed">Kin de update net downloade. Kontrolearje de ynternetferbining en de frije opslachromte.</string>
     <string name="update_success">Update ynstallearre</string>
     <string name="update_failed">Update mislearre</string>
-    <string name="toast_no_email_app">Gjin e-mailapp fûn</string>
     <string name="toast_shizuku_already_starting">Tsuyu wurdt al op de eftergrûn start</string>
     <string name="toast_accessibility_tv_only">Dizze tsjinst is allinnich foar tillefyzjes bedoeld</string>
     <string name="toast_pairing_timeout">Keppelje duorre te lang</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Wizigingen</string>
     <string name="about_dialog_button_close">Slute</string>
     <string name="about_view_source_code"><![CDATA[Boarnekoade besjen op %s]]></string>
-    <string name="buy_me_a_coffee">Keapje in kofje foar my</string>
     <string name="start">Starte</string>
     <string name="stop">Stopje</string>
-    <string name="action_stop">Tsuyu stopje</string>
     <string name="dialog_stop_message">Tsuyu wurdt stoppe.</string>
-    <string name="notification_channel_service_status">Startstatus</string>
     <string name="notification_service_starting">Tsuyu start…</string>
     <string name="notification_service_start_failed">Tsuyu koe net starte.</string>
     <string name="start_failed_no_binder">De tsjinst is start, mar hat net binnen in minút antwurde. Besykje it nochris. As it eltse kear bart, lit Diagnoaze sjen wat jo apparaat nedich hat.</string>
     <string name="start_failed_no_binder_oppo">De tsjinst is start, mar hat net antwurde. ColorOS, OxygenOS en realme UI blokkearje him oant “Tastimmingskontrôle útskeakelje” (ColorOS 17: \"Disable system optimization\") oan stiet by Ûntwikkelaarsopsjes. Skeakelje it yn en start dan opnij.</string>
     <string name="start_failed_other">Diagnoaze lit sjen wat ûntbrekt. De technyske details steane yn it log.</string>
     <string name="notification_service_start_no_root">Root-tagong is net jûn.</string>
-    <string name="notification_working">Dwaande…</string>
     <string name="notification_channel_adb_pairing">Keppeling fan draadloze debugging</string>
     <string name="notification_adb_pairing_input_paring_code">Keppelingskoade ynfiere</string>
     <string name="notification_adb_pairing_searching_for_service_title">Sykje nei keppelingstsjinst</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Wachtsje op de folgjende poging</string>
     <string name="wadb_permission_error_notification_title">Tastimming ûntbrekt</string>
     <string name="wadb_permission_error_notification_content">Starte by opstarten hat de tastimming WRITE_SECURE_SETTINGS nedich. Tik om te sjen hoe\'t jo dy jouwe.</string>
-    <string name="wadb_notification_channel">Automatysk starte fia ADB</string>
     <string name="watchdog_running">Watchdog rint</string>
     <string name="watchdog_turn_off">Útskeakelje</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu is crasht</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog hat Tsuyu opnij start. Tik om te sjen hoe\'t jo fierdere crashes foarkomme.</string>
+    <string name="watchdog_paused_text">Tsuyu is in pear kear efterinoar stoppe, dêrom pauzearret Watchdog. Hy probearret it oer 15 minuten opnij.</string>
+    <string name="watchdog_turned_off">Watchdog útskeakele</string>
+    <string name="watchdog_turn_on_again">Wer ynskeakelje:</string>
+    <string name="watchdog_after_reboot">Nei opnij starten</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Warskôgingen útskeakelje</string>
     <string name="success">Slagge</string>
     <string name="error">Flater</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Helpmiddels</string>
     <string name="home_status_stopped_summary">Apps dy\'t Tsuyu brûke, wurkje allinnich as it rint.</string>
+    <string name="home_status_stopped_other_user">Start Tsuyu yn it haadprofyl.</string>
     <string name="home_status_waiting_wifi">Wachtsje op wifi. Tsuyu start automatysk sa gau as wifi ferbûn is.</string>
     <string name="home_status_boot_started">Automatysk start by opstarten, %1$s</string>
     <string name="home_status_started_update">Nei in update opnij start, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Stopje</string>
     <string name="home_setup_title">Tsuyu ynstelle</string>
     <string name="home_setup_summary">Mar ien kear nedich.</string>
-    <string name="home_setup_dev_options">Ûntwikkelaarsopsjes ynskeakelje</string>
-    <string name="home_setup_dev_options_summary">Tik by “Oer de telefoan” sân kear op “Bouwnûmer”.</string>
-    <string name="home_setup_dev_options_done">Ûntwikkelaarsopsjes binne oan</string>
     <string name="home_setup_pair">Keppelje mei dit apparaat</string>
     <string name="home_setup_pair_summary">Fier de keppelingskoade fan draadloze debugging yn yn de melding.</string>
     <string name="home_setup_start">Tsuyu starte</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Klear om te starten</string>
     <string name="home_check_title_warning">Foar it starten</string>
     <string name="home_check_root">Root-tagong is beskikber</string>
-    <string name="home_check_dev_options_off">Ûntwikkelaarsopsjes binne út</string>
     <string name="home_check_wifi">Ferbûn mei wifi</string>
     <string name="home_check_no_wifi">Net ferbûn mei wifi</string>
     <string name="home_check_no_wifi_summary">Draadloze debugging hat in wifi-netwurk nedich.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu beskoattelje</string>
     <string name="settings_app_lock_summary">Freegje om biometry of de skermbeskoatteling as Tsuyu iepenet, en op \'e nij nei ien minút op de eftergrûn</string>
     <string name="settings_announce_state">Steatwizigingen oankundigje</string>
-    <string name="settings_announce_state_summary">Stjoer de broadcast %1$s mei de ekstra \"state\" (running, stopped, crashed) nei automatisearringsapps</string>
-    <string name="stealth_key_saved">De ûndertekeningskaai is neist de APK bewarre as %1$s. De ferburgen ferzje freget foar syn earste update om dit bestân. Diel it net.</string>
+    <string name="settings_announce_state_summary">Stjoer de broadcast %1$s mei de ekstra \"state\" (running, stopped, crashed). Elke app kin it ûntfange.</string>
+    <string name="stealth_key_saved">De ûndertekeningskaai is neist de APK bewarre as %1$s. De ferburgen ferzje freget foar syn earste update om dit bestân en kin himsels sûnder dat net bywurkje. Oare apps meie it net krije: ferpleats it nei in plak dat se net lêze kinne.</string>
+    <string name="stealth_key_deleted">Tsuyu hat no syn ûndertekeningskaai en hat it bestân wiske.</string>
+    <string name="stealth_key_delete">Tsuyu hat no syn ûndertekeningskaai. Wiskje it bestân %1$s, sadat gjin oare app it brûke kin.</string>
     <string name="stealth_key_needed">De ferburgen ferzje hat syn ûndertekeningskaai nedich om himsels by te wurkjen. Kies it bestân %1$s dat tegearre mei de APK bewarre is.</string>
     <string name="stealth_key_mismatch">Dit bestân is net de ûndertekeningskaai fan dizze app.</string>
     <string name="notification_channel_auth_errors">Autentikaasjeflaters</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell-kommando\'s</string>
     <string name="access_log_user_service">Brûkerstsjinst</string>
     <string name="scopes_title">Tastiene tagong</string>
-    <string name="scopes_note">In app dy\'t shell-opdrachten of brûkerstsjinsten brûke mei, kin ek al it oare. It wizigjen fan systeemeigenskippen telt as shell-opdracht. It lêzen dêrfan is altyd tastien.</string>
+    <string name="scopes_note">In app dy\'t shell-opdrachten of brûkerstsjinsten brûke mei, kin ek al it oare. Mei systeemtsjinsten berikt se ek it measte fan de rest. It wizigjen fan systeemeigenskippen telt as shell-opdracht. It lêzen dêrfan is altyd tastien.</string>
     <string name="scope_binder">Systeemtsjinsten</string>
     <string name="scope_packages">Apps of dielen dêrfan befrieze, ferstopje, opskoarte en stopje</string>
     <string name="scope_install">Apps ynstallearje en deïnstallearje</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Tillefoan en mobyl netwurk</string>
     <string name="service_sms">Sms-berjochten</string>
     <string name="scopes_services_note">Salang\'t shell-kommando\'s of brûkerstsjinsten tastien binne, kin in app dizze beheining omsile. Skeakelje beide út as de beheining wis jilde moat. Guon apps hawwe se lykwols nedich om te wurkjen.</string>
-    <string name="scopes_not_saved">De wiziging koe net bewarre wurde.</string>
+    <string name="scopes_not_saved">De wiziging koe net bewarre wurde. Kontrolearje oft Tsuyu rint en besykje it op \'e nij.</string>
     <string name="scope_template">Sjabloan</string>
     <string name="scope_template_everything">Alles</string>
     <string name="scope_template_no_shell">Gjin shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s brûkt Tsuyu</string>
     <string name="usage_notification_many">%1$d apps brûke Tsuyu</string>
     <string name="settings_revoke_unused">Tagong fan net-brûkte apps ynlûke</string>
+    <string name="settings_revoke_unused_summary">Allinnich de tiid dat Tsuyu rint, telt.</string>
     <string name="settings_new_app_template">Sjabloan foar nije apps</string>
     <string name="revoke_unused_after_days">Nei %1$d dagen</string>
     <string name="log_access_revoked_unused">%1$s: tagong ynlutsen, lang net brûkt</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Weromsette</string>
     <string name="backup_restore_offer">Der is in reservekopymap fan earder fûn. Weromsette?</string>
     <string name="backup_saved">Reservekopy bewarre: %1$s</string>
-    <string name="backup_failed">De reservekopy koe net bewarre wurde</string>
+    <string name="backup_failed">De reservekopy koe net bewarre wurde. Kontrolearje oft de reservekopymap noch bestiet en oft Tsuyu rint.</string>
     <string name="backup_none">Gjin jildige reservekopy fûn</string>
     <string name="backup_empty_folder">Gjin reservekopy yn de map \"%1$s\". Kies de map mei jo reservekopyen ûnder Reservekopymap.</string>
     <string name="backup_last">Lêste reservekopy: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Automatisearrings-app is feroare</string>
     <string name="notification_auth_signer_message">De app dy\'t de intent ferstjoerd hat, is oars ûndertekene as earder. As jo de app fertrouwe, meitsje it token dan opnij oan ûnder “Intents toane”.</string>
     <string name="covered_tap">It finster fan in oare app bedekt dit finster. Slút it en tik nochris.</string>
+    <string name="covered_tap_list">Of stean de app ta yn de list fan Tsuyu.</string>
 </resources>

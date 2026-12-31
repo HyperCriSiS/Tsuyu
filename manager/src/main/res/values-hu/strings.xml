@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">A(z) %1$s nem fut</string>
     <string name="home_status_service_version">%2$s verzió, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[%2$s verzió, %1$s<br>Indítsa újra a(z) %3$s verzióra frissítéshez]]></string>
-    <string name="home_adb_title"><![CDATA[Indítás számítógépről]]></string>
-    <string name="home_adb_description"><![CDATA[Root nélkül a Tsuyu-t számítógépről, adb-vel lehet elindítani. Ezt az eszköz minden újraindítása után meg kell ismételni. Részletek a <b><a href="%1$s">súgóban</a></b>.]]></string>
     <string name="home_adb_button_view_help">Súgó megnyitása</string>
     <string name="start_computer_steps"><![CDATA[1. Kapcsolja be az \"USB-hibakeresés\" funkciót a \"Fejlesztői beállítások\" között.<br>2. Csatlakoztassa ezt az eszközt USB-kábellel a számítógéphez, és engedélyezze a számítógépet ezen a képernyőn.<br>3. Futtassa ezt a parancsot a számítógép termináljában. Ehhez <a href=\"%2$s\">adb</a> szükséges.<br><br><font face=\"monospace\">%1$s</font><br><br>Ez az ablak bezárul, amint a Tsuyu fut.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Másolás</string>
     <string name="home_adb_dialog_view_command_button_send">Küldés</string>
-    <string name="home_wireless_adb_title"><![CDATA[Indítás vezeték nélküli hibakereséssel]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11-től a Tsuyu számítógép nélkül, közvetlenül ezen az eszközön is elindítható vezeték nélküli hibakereséssel.<p>Előbb olvassa el a lépésenkénti útmutatót.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 előtt a vezeték nélküli hibakeresést csak számítógépről lehet bekapcsolni.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Lépésenkénti útmutató</string>
     <string name="dialog_adb_discovery">Vezeték nélküli hibakeresés keresése</string>
     <string name="dialog_adb_discovery_message">Kapcsolja be a „Vezeték nélküli hibakeresés” funkciót a „Fejlesztői beállítások” között. A hálózat váltásakor magától kikapcsol.\n\nMegjegyzés: Ne kapcsolja ki a „Fejlesztői beállítások” és az „USB-hibakeresés” funkciót, különben a Tsuyu leáll.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ha a keresés nem fejeződik be, kapcsolja ki, majd be újra a „Vezeték nélküli hibakeresés” funkciót.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Előbb nyissa meg az osztott képernyőt.</string>
     <string name="adb_pairing_requires_multi_window_reason">Az Android megköveteli, hogy a párosítási párbeszédpanel látható maradjon. Csak osztott képernyőn látszik egyszerre ez az alkalmazás és a rendszer párbeszédpanelje.</string>
     <string name="adb_error_key_store">Nem sikerült kulcsot létrehozni a vezeték nélküli hibakereséshez.\nElőfordulhat, hogy az eszköz KeyStore tárolója hibás.</string>
-    <string name="adb_stopping_tcp">TCP-port lezárása</string>
-    <string name="adb_error_stop_tcp">Nem sikerült leállítani az ADB-t TCP-n</string>
+    <string name="adb_error_stop_tcp">Nem sikerült bezárni az ADB TCP-portját. A bezárásához kapcsolja ki, majd be az USB-hibakeresést.</string>
     <string name="adb_pair_required">Előbb párosítson.</string>
     <string name="enable">Bekapcsolás</string>
     <string name="development_settings">Fejlesztői beállítások</string>
     <string name="notification_settings">Értesítési beállítások</string>
-    <string name="adb_pairing_tutorial_title">A Tsuyu párosítása az eszközzel</string>
     <string name="adb_pairing_tutorial_content_notification">A Tsuyu egy értesítéssel végigvezeti a párosításon.</string>
     <string name="adb_pairing_tutorial_content_steps">Nyissa meg a „Fejlesztői beállítások” részt, majd kapcsolja be az „USB-hibakeresés” és a „Vezeték nélküli hibakeresés” funkciót.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Koppintson a „Vezeték nélküli hibakeresés” szövegre, majd az „Eszköz párosítása párosítási kóddal” lehetőségre. Írja be a kódot az értesítésben.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Lépjen vissza a Tsuyu-ba, és indítsa el.</string>
     <string name="adb_pairing_tutorial_content_network">A Tsuyu-nak hozzá kell férnie a helyi hálózathoz. Ezt a hálózati engedély szabályozza.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Egyes rendszerek (például a MIUI) a háttérben futó alkalmazások hálózatát letiltják, előtér-szolgáltatás esetén is. Ezeken kapcsolja ki a Tsuyu akkumulátoroptimalizálását.</string>
-    <string name="home_root_title"><![CDATA[Indítás roottal]]></string>
-    <string name="home_root_description"><![CDATA[Magisk használata esetén kipróbálhatja a(z) %1$s alkalmazást. Hosszú távon a root-felhasználóknál a Tsuyu helyét veheti át. A meglévő alkalmazásokat kisebb módosításokkal fel kell készíteni a(z) %2$s használatára.]]></string>
     <string name="home_root_button_start">Indítás</string>
-    <string name="home_root_button_restart">Újraindítás</string>
     <string name="home_app_management_title">Alkalmazáskezelés</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Koppintson az engedélyezett alkalmazások kezeléséhez]]></string>
     <string name="home_app_management_empty">Itt jelennek meg azok az alkalmazások, amelyek kérik vagy deklarálják a Shizuku-engedélyt.</string>
     <string name="home_automation_title">A Tsuyu vezérlése automatizálási alkalmazásokkal</string>
     <string name="home_automation_description">Az olyan alkalmazások, mint a Tasker és a MacroDroid, intentekkel automatikusan el tudják indítani és le tudják állítani a Tsuyu-t, és le tudják kérdezni az állapotát.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Elrejtés</string>
     <string name="stealth_unhide">Megjelenítés</string>
     <string name="settings_title">Beállítások</string>
-    <string name="settings_behavior">Működés</string>
     <string name="settings_category_start">Indítás</string>
     <string name="settings_category_on_demand">Futtatás csak szükség esetén</string>
     <string name="settings_category_on_demand_summary">A kettő együtt csak addig futtatja a Tsuyut, amíg egy kiválasztott alkalmazásnak szüksége van rá.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 óra után</string>
     <string name="idle_stop_4h">4 óra után</string>
     <string name="log_idle_stop">Tétlenség után leállt</string>
+    <string name="log_access_lost">A Tsuyu elvesztette az alkalmazások hozzáféréseinek listáját. Az alkalmazásoknak újra kérniük kell, és a korlátozásaik elvesztek.</string>
     <string name="settings_remind_after_boot">Emlékeztetés az indításra újraindítás után</string>
     <string name="settings_remind_after_boot_summary_boot">Az „Indítás rendszerindításkor” maga jelzi a problémákat</string>
     <string name="notification_service_start_open_app">Az indításhoz nyissa meg a Tsuyu alkalmazást</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Keressen a ^1 között, nem jelentették-e már a hibát.</string>
     <string name="bug_report_dialog_link_issues">meglévő hibajelentések</string>
     <string name="bug_report_dialog_method">Ha van fiókja, jelentse a hibát itt: ^1.</string>
-    <string name="bug_report_dialog_method_2">Ellenkező esetben küldhet e-mailt.</string>
-    <string name="bug_report_dialog_button_email">E-mail</string>
     <string name="snackbar_invalid_port">A portnak 1 és 65535 között kell lennie</string>
     <string name="snackbar_battery_optimization_home">Az indításhoz rendszerindításkor és a Watchdoghoz ki kell kapcsolni az akkumulátoroptimalizálást.</string>
     <string name="snackbar_battery_optimization_settings">A funkció használatához kapcsolja ki az akkumulátoroptimalizálást.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Frissítés</string>
     <string name="check_for_updates">Frissítések keresése</string>
     <string name="update_latest_installed">A legújabb verzió már telepítve van</string>
-    <string name="update_check_failed">Nem sikerült frissítéseket keresni</string>
+    <string name="update_check_failed">Nem sikerült frissítéseket keresni. Ellenőrizze az internetkapcsolatot, és próbálja újra később.</string>
     <string name="update_downloading">Frissítés letöltése…</string>
-    <string name="update_download_failed">Nem sikerült letölteni a frissítést</string>
+    <string name="update_download_failed">Nem sikerült letölteni a frissítést. Ellenőrizze az internetkapcsolatot és a szabad tárhelyet.</string>
     <string name="update_success">Frissítés telepítve</string>
     <string name="update_failed">A frissítés sikertelen</string>
-    <string name="toast_no_email_app">Nem található e-mail-alkalmazás</string>
     <string name="toast_shizuku_already_starting">A Tsuyu már indul a háttérben</string>
     <string name="toast_accessibility_tv_only">Ez a szolgáltatás csak tévékhez készült</string>
     <string name="toast_pairing_timeout">A párosítás időtúllépés miatt megszakadt</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Változásnapló</string>
     <string name="about_dialog_button_close">Bezárás</string>
     <string name="about_view_source_code"><![CDATA[Forráskód: %s]]></string>
-    <string name="buy_me_a_coffee">Egy kávé a fejlesztőnek</string>
     <string name="start">Indítás</string>
     <string name="stop">Leállítás</string>
-    <string name="action_stop">A Tsuyu leállítása</string>
     <string name="dialog_stop_message">A Tsuyu leáll.</string>
-    <string name="notification_channel_service_status">Indítás állapota</string>
     <string name="notification_service_starting">A Tsuyu indul…</string>
     <string name="notification_service_start_failed">A Tsuyu nem tudott elindulni.</string>
     <string name="start_failed_no_binder">A szolgáltatás elindult, de egy percen belül nem válaszolt. Próbálja újra. Ha ez minden alkalommal megtörténik, a Diagnosztika megmutatja, mire van szüksége az eszközének.</string>
     <string name="start_failed_no_binder_oppo">A szolgáltatás elindult, de nem válaszolt. A ColorOS, az OxygenOS és a realme UI blokkolja, amíg a fejlesztői beállítások között be nem kapcsolja az „Engedélyfigyelés letiltása” (ColorOS 17: \"Disable system optimization\") lehetőséget. Kapcsolja be, majd indítsa el újra.</string>
     <string name="start_failed_other">A Diagnosztika megmutatja, mi hiányzik. A technikai részletek a naplóban vannak.</string>
     <string name="notification_service_start_no_root">A root hozzáférés nem lett megadva.</string>
-    <string name="notification_working">Folyamatban…</string>
     <string name="notification_channel_adb_pairing">Vezeték nélküli hibakeresés párosítása</string>
     <string name="notification_adb_pairing_input_paring_code">Párosítási kód megadása</string>
     <string name="notification_adb_pairing_searching_for_service_title">Párosítási szolgáltatás keresése</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Várakozás a következő próbálkozásra</string>
     <string name="wadb_permission_error_notification_title">Hiányzó engedély</string>
     <string name="wadb_permission_error_notification_content">Az indításhoz rendszerindításkor a WRITE_SECURE_SETTINGS engedély szükséges. Koppintson, hogy megtudja, hogyan adható meg.</string>
-    <string name="wadb_notification_channel">Automatikus indítás ADB-n keresztül</string>
     <string name="watchdog_running">A Watchdog fut</string>
     <string name="watchdog_turn_off">Kikapcsolás</string>
     <string name="watchdog_shizuku_crashed_title">A Tsuyu összeomlott</string>
     <string name="watchdog_shizuku_crashed_text">A Watchdog újraindította a Tsuyu-t. Koppintson, hogy megtudja, hogyan előzhetők meg további összeomlások.</string>
+    <string name="watchdog_paused_text">A Tsuyu többször egymás után leállt, ezért a Watchdog szünetel. 15 perc múlva újra próbálkozik.</string>
+    <string name="watchdog_turned_off">A Watchdog kikapcsolva</string>
+    <string name="watchdog_turn_on_again">Visszakapcsolás:</string>
+    <string name="watchdog_after_reboot">Újraindítás után</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Értesítések kikapcsolása</string>
     <string name="success">Sikeres</string>
     <string name="error">Hiba</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Napló</string>
     <string name="tab_tools">Eszközök</string>
     <string name="home_status_stopped_summary">A Tsuyu-t használó alkalmazások csak akkor működnek, amíg az fut.</string>
+    <string name="home_status_stopped_other_user">Indítsa el a Tsuyut a fő profilban.</string>
     <string name="home_status_waiting_wifi">Várakozás Wi-Fi-re. A Tsuyu automatikusan elindul, amint van Wi-Fi-kapcsolat.</string>
     <string name="home_status_boot_started">Automatikusan elindult rendszerindításkor, %1$s</string>
     <string name="home_status_started_update">Újraindult frissítés után, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Leállítás</string>
     <string name="home_setup_title">A Tsuyu beállítása</string>
     <string name="home_setup_summary">Csak egyszer szükséges.</string>
-    <string name="home_setup_dev_options">Fejlesztői beállítások bekapcsolása</string>
-    <string name="home_setup_dev_options_summary">A „A telefonról” részben koppintson hétszer a „Build szám” elemre.</string>
-    <string name="home_setup_dev_options_done">A fejlesztői beállítások be vannak kapcsolva</string>
     <string name="home_setup_pair">Párosítás ezzel az eszközzel</string>
     <string name="home_setup_pair_summary">Írja be a vezeték nélküli hibakeresés párosítási kódját az értesítésben.</string>
     <string name="home_setup_start">A Tsuyu indítása</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Készen áll az indításra</string>
     <string name="home_check_title_warning">Indítás előtt</string>
     <string name="home_check_root">A root hozzáférés elérhető</string>
-    <string name="home_check_dev_options_off">A fejlesztői beállítások ki vannak kapcsolva</string>
     <string name="home_check_wifi">Wi-Fi-hez csatlakozva</string>
     <string name="home_check_no_wifi">Nincs Wi-Fi-kapcsolat</string>
     <string name="home_check_no_wifi_summary">A vezeték nélküli hibakereséshez Wi-Fi-hálózat kell.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu zárolása</string>
     <string name="settings_app_lock_summary">Biometria vagy képernyőzár kérése a Tsuyu megnyitásakor, majd egy perc háttérben töltött idő után újra</string>
     <string name="settings_announce_state">Állapotváltozások közzététele</string>
-    <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed) az automatizáló alkalmazásoknak</string>
-    <string name="stealth_key_saved">Az aláírókulcs az APK mellé lett mentve %1$s néven. Az elrejtett verzió az első frissítése előtt kéri ezt a fájlt. Ne ossza meg senkivel.</string>
+    <string name="settings_announce_state_summary">A(z) %1$s broadcast küldése a(z) \"state\" extrával (running, stopped, crashed). Bármelyik alkalmazás fogadhatja.</string>
+    <string name="stealth_key_saved">Az aláírókulcs az APK mellé lett mentve %1$s néven. Az elrejtett verzió az első frissítése előtt kéri ezt a fájlt, és nélküle nem tudja frissíteni magát. Más alkalmazások nem juthatnak hozzá: helyezze át olyan helyre, amelyet nem tudnak olvasni.</string>
+    <string name="stealth_key_deleted">A Tsuyu már rendelkezik az aláírókulcsával, és törölte a fájlt.</string>
+    <string name="stealth_key_delete">A Tsuyu már rendelkezik az aláírókulcsával. Törölje a(z) %1$s fájlt, hogy más alkalmazás ne használhassa.</string>
     <string name="stealth_key_needed">Az elrejtett verziónak szüksége van az aláírókulcsára, hogy frissíthesse magát. Válassza ki az APK-val együtt mentett %1$s fájlt.</string>
     <string name="stealth_key_mismatch">Ez a fájl nem ennek az alkalmazásnak az aláírókulcsa.</string>
     <string name="notification_channel_auth_errors">Hitelesítési hibák</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell-parancsok</string>
     <string name="access_log_user_service">Felhasználói szolgáltatás</string>
     <string name="scopes_title">Engedélyezett hozzáférés</string>
-    <string name="scopes_note">Az az alkalmazás, amely shell-parancsokat vagy felhasználói szolgáltatásokat használhat, minden mást is megtehet. A rendszertulajdonságok módosítása shell-parancsnak számít. Az olvasásuk mindig engedélyezett.</string>
+    <string name="scopes_note">Az az alkalmazás, amely shell-parancsokat vagy felhasználói szolgáltatásokat használhat, minden mást is megtehet. A rendszerszolgáltatásokkal a többi nagy részét is eléri. A rendszertulajdonságok módosítása shell-parancsnak számít. Az olvasásuk mindig engedélyezett.</string>
     <string name="scope_binder">Rendszerszolgáltatások</string>
     <string name="scope_packages">Alkalmazások vagy részeik fagyasztása, elrejtése, felfüggesztése és leállítása</string>
     <string name="scope_install">Alkalmazások telepítése és eltávolítása</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Telefon és mobilhálózat</string>
     <string name="service_sms">SMS-üzenetek</string>
     <string name="scopes_services_note">Amíg a shell-parancsok vagy a felhasználói szolgáltatások engedélyezve vannak, egy alkalmazás megkerülheti ezt a korlátozást. Ha a korlátozásnak biztosan érvényesülnie kell, mindkettőt ki kell kapcsolni. Egyes alkalmazásoknak azonban szükségük van rájuk a működéshez.</string>
-    <string name="scopes_not_saved">A módosítást nem sikerült menteni.</string>
+    <string name="scopes_not_saved">A módosítást nem sikerült menteni. Ellenőrizze, hogy a Tsuyu fut-e, és próbálja újra.</string>
     <string name="scope_template">Sablon</string>
     <string name="scope_template_everything">Minden</string>
     <string name="scope_template_no_shell">Shell nélkül</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">A(z) %1$s a Tsuyu-t használja</string>
     <string name="usage_notification_many">%1$d alkalmazás használja a Tsuyu-t</string>
     <string name="settings_revoke_unused">Hozzáférés visszavonása a nem használt alkalmazásoktól</string>
+    <string name="settings_revoke_unused_summary">Csak az az idő számít, amíg a Tsuyu fut.</string>
     <string name="settings_new_app_template">Sablon új alkalmazásokhoz</string>
     <string name="revoke_unused_after_days">%1$d nap után</string>
     <string name="log_access_revoked_unused">%1$s: hozzáférés visszavonva, régóta nem használta</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Visszaállítás</string>
     <string name="backup_restore_offer">Egy korábbi mentési mappa található. Visszaállítja?</string>
     <string name="backup_saved">Mentés elmentve: %1$s</string>
-    <string name="backup_failed">A mentést nem sikerült elmenteni</string>
+    <string name="backup_failed">A mentést nem sikerült elmenteni. Ellenőrizze, hogy a mentési mappa még létezik-e, és hogy a Tsuyu fut-e.</string>
     <string name="backup_none">Nem található érvényes mentés</string>
     <string name="backup_empty_folder">A \"%1$s\" mappában nincs mentés. Válassza ki a mentéseit tartalmazó mappát itt: Mentések mappája.</string>
     <string name="backup_last">Utolsó mentés: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Az automatizáló alkalmazás megváltozott</string>
     <string name="notification_auth_signer_message">Az intentet küldő alkalmazásnak más az aláírása, mint korábban. Ha megbízik benne, generáljon új tokent itt: „Intentek megjelenítése”.</string>
     <string name="covered_tap">Egy másik alkalmazás ablaka eltakarja ezt. Zárja be, és koppintson újra.</string>
+    <string name="covered_tap_list">Vagy engedélyezze az alkalmazást a Tsuyu listájában.</string>
 </resources>

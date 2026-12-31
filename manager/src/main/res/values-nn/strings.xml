@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s køyrer ikkje</string>
     <string name="home_status_service_version">Versjon %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versjon %2$s, %1$s<br>Start på nytt for å oppdatere til versjon %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Start frå ein datamaskin]]></string>
-    <string name="home_adb_description"><![CDATA[Utan root blir Tsuyu starta med adb frå ein datamaskin. Dette må gjerast på nytt etter kvar omstart av eininga. Sjå <b><a href="%1$s">hjelpa</a></b> for meir informasjon.]]></string>
     <string name="home_adb_button_view_help">Les hjelpa</string>
     <string name="start_computer_steps"><![CDATA[1. Slå på \"USB-feilsøking\" i \"Utviklaralternativ\".<br>2. Kople denne eininga til datamaskina med ein USB-kabel, og tillat datamaskina på denne skjermen.<br>3. Køyr denne kommandoen i ein terminal på datamaskina. Han krev <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Dette vindauget blir lukka når Tsuyu køyrer.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopier</string>
     <string name="home_adb_dialog_view_command_button_send">Send</string>
-    <string name="home_wireless_adb_title"><![CDATA[Start via trådlaus feilsøking]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Frå og med Android 11 kan Tsuyu startast via trådlaus feilsøking direkte på denne eininga, utan datamaskin.<p>Les den stegvise rettleiinga først.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Før Android 11 kan trådlaus feilsøking berre slåast på frå ein datamaskin.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Stegvis rettleiing</string>
     <string name="dialog_adb_discovery">Søkjer etter trådlaus feilsøking</string>
     <string name="dialog_adb_discovery_message">Slå på «Trådlaus feilsøking» i «Utviklaralternativ». Han blir slått av automatisk når nettverket endrar seg.\n\nMerk: Ikkje slå av «Utviklaralternativ» eller «USB-feilsøking», elles stoppar Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Viss søket ikkje blir ferdig, slår du «Trådlaus feilsøking» av og på igjen.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Opne delt skjerm først.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android krev at paringsdialogen blir ståande synleg. Berre delt skjerm viser denne appen og systemdialogen samtidig.</string>
     <string name="adb_error_key_store">Kan ikkje opprette ein nøkkel for trådlaus feilsøking.\nKeyStore på denne eininga kan vere øydelagd.</string>
-    <string name="adb_stopping_tcp">Lukkar TCP-port</string>
-    <string name="adb_error_stop_tcp">Kan ikkje stoppe ADB over TCP</string>
+    <string name="adb_error_stop_tcp">Kan ikkje lukke TCP-porten til ADB. Slå USB-feilsøking av og på igjen for å lukke han.</string>
     <string name="adb_pair_required">Par først.</string>
     <string name="enable">Slå på</string>
     <string name="development_settings">Utviklaralternativ</string>
     <string name="notification_settings">Varselinnstillingar</string>
-    <string name="adb_pairing_tutorial_title">Par Tsuyu med eininga di</string>
     <string name="adb_pairing_tutorial_content_notification">Eit varsel frå Tsuyu rettleier deg gjennom paringa.</string>
     <string name="adb_pairing_tutorial_content_steps">Opne «Utviklaralternativ», og slå på «USB-feilsøking» og «Trådlaus feilsøking».</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Trykk på teksten «Trådlaus feilsøking», og trykk deretter på «Par eining med paringskode». Skriv inn koden i varselet.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Gå attende til Tsuyu og start han.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu treng tilgang til det lokale nettverket. Nettverksløyvet styrer dette.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Nokre system (som MIUI) blokkerer nettverkstilgang for appar i bakgrunnen, òg med ei forgrunnsteneste. På slike system må du slå av batterioptimalisering for Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Start med root]]></string>
-    <string name="home_root_description"><![CDATA[Viss du brukar Magisk, kan du prøve %1$s. Det er meint å erstatte Tsuyu for root-brukarar i framtida. Eksisterande appar må tilpassast litt for å bruke %2$s.]]></string>
     <string name="home_root_button_start">Start</string>
-    <string name="home_root_button_restart">Start på nytt</string>
     <string name="home_app_management_title">Apphandtering</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Trykk for å handtere tillatne appar]]></string>
     <string name="home_app_management_empty">Appar som bed om eller oppgir Shizuku-løyvet, blir viste her.</string>
     <string name="home_automation_title">Styr Tsuyu med automatiseringsappar</string>
     <string name="home_automation_description">Appar som Tasker og MacroDroid kan starte og stoppe Tsuyu og sjekke statusen automatisk med intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Skjul</string>
     <string name="stealth_unhide">Vis</string>
     <string name="settings_title">Innstillingar</string>
-    <string name="settings_behavior">Åtferd</string>
     <string name="settings_category_start">Start</string>
     <string name="settings_category_on_demand">Køyr berre ved behov</string>
     <string name="settings_category_on_demand_summary">Saman køyrer Tsuyu berre så lenge ein vald app treng han.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Etter 1 time</string>
     <string name="idle_stop_4h">Etter 4 timar</string>
     <string name="log_idle_stop">Stoppa etter inaktivitet</string>
+    <string name="log_access_lost">Tsuyu har mista lista over apptilgang. Appar må spørje på nytt, og avgrensingane deira er borte.</string>
     <string name="settings_remind_after_boot">Minn meg på å starte etter omstart</string>
     <string name="settings_remind_after_boot_summary_boot">«Start ved oppstart» melder sjølv frå om problem</string>
     <string name="notification_service_start_open_app">Opne Tsuyu for å starte han</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Søk i ^1 for å sjå om feilen allereie er meldt.</string>
     <string name="bug_report_dialog_link_issues">eksisterande saker</string>
     <string name="bug_report_dialog_method">Viss du har ein konto, meld frå om feilen på ^1.</string>
-    <string name="bug_report_dialog_method_2">Elles kan du sende ein e-post.</string>
-    <string name="bug_report_dialog_button_email">E-post</string>
     <string name="snackbar_invalid_port">Porten må vere mellom 1 og 65535</string>
     <string name="snackbar_battery_optimization_home">Start ved oppstart og Watchdog krev at batterioptimalisering er slått av.</string>
     <string name="snackbar_battery_optimization_settings">Slå av batterioptimalisering for å bruke denne funksjonen.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Oppdater</string>
     <string name="check_for_updates">Sjå etter oppdateringar</string>
     <string name="update_latest_installed">Den nyaste versjonen er allereie installert</string>
-    <string name="update_check_failed">Kan ikkje sjå etter oppdateringar</string>
+    <string name="update_check_failed">Kan ikkje sjå etter oppdateringar. Sjekk internettsambandet og prøv igjen seinare.</string>
     <string name="update_downloading">Lastar ned oppdatering …</string>
-    <string name="update_download_failed">Kan ikkje laste ned oppdateringa</string>
+    <string name="update_download_failed">Kan ikkje laste ned oppdateringa. Sjekk internettsambandet og ledig lagringsplass.</string>
     <string name="update_success">Oppdateringa er installert</string>
     <string name="update_failed">Oppdateringa mislukkast</string>
-    <string name="toast_no_email_app">Fann ingen e-postapp</string>
     <string name="toast_shizuku_already_starting">Tsuyu startar allereie i bakgrunnen</string>
     <string name="toast_accessibility_tv_only">Denne tenesta er berre meint for TV-ar</string>
     <string name="toast_pairing_timeout">Paringa tok for lang tid</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Endringslogg</string>
     <string name="about_dialog_button_close">Lukk</string>
     <string name="about_view_source_code"><![CDATA[Sjå kjeldekoden på %s]]></string>
-    <string name="buy_me_a_coffee">Spander ein kaffi</string>
      <string name="start">Start</string>
      <string name="stop">Stopp</string>
-    <string name="action_stop">Stopp Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu stoppar.</string>
-    <string name="notification_channel_service_status">Oppstartsstatus</string>
     <string name="notification_service_starting">Tsuyu startar …</string>
     <string name="notification_service_start_failed">Tsuyu kunne ikkje starte.</string>
     <string name="start_failed_no_binder">Tenesta vart starta, men svarte ikkje innan eitt minutt. Prøv igjen. Viss det skjer kvar gong, viser \"Diagnostikk\" kva eininga di treng.</string>
     <string name="start_failed_no_binder_oppo">Tenesta vart starta, men svarte ikkje. ColorOS, OxygenOS og realme UI blokkerer henne til \"Deaktiver tillatingsovervaking\" (ColorOS 17: \"Disable system optimization\") er slått på i \"Utviklaralternativ\". Slå det på, og start på nytt.</string>
     <string name="start_failed_other">\"Diagnostikk\" viser kva som manglar. Dei tekniske detaljane står i loggen.</string>
     <string name="notification_service_start_no_root">Root-tilgang vart ikkje gitt.</string>
-    <string name="notification_working">Jobbar …</string>
     <string name="notification_channel_adb_pairing">Paring for trådlaus feilsøking</string>
     <string name="notification_adb_pairing_input_paring_code">Skriv inn paringskode</string>
     <string name="notification_adb_pairing_searching_for_service_title">Søkjer etter paringsteneste</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Ventar på neste forsøk</string>
     <string name="wadb_permission_error_notification_title">Løyve manglar</string>
     <string name="wadb_permission_error_notification_content">Start ved oppstart krev løyvet WRITE_SECURE_SETTINGS. Trykk for å sjå korleis du gir det.</string>
-    <string name="wadb_notification_channel">Automatisk start over ADB</string>
     <string name="watchdog_running">Watchdog køyrer</string>
     <string name="watchdog_turn_off">Slå av</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu krasja</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog starta Tsuyu på nytt. Trykk for å sjå korleis du hindrar fleire krasj.</string>
+    <string name="watchdog_paused_text">Tsuyu stoppa fleire gonger på rad, så Watchdog har teke ein pause. Han prøver på nytt om 15 minutt.</string>
+    <string name="watchdog_turned_off">Watchdog er slått av</string>
+    <string name="watchdog_turn_on_again">Slå på att:</string>
+    <string name="watchdog_after_reboot">Etter omstart</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Slå av varsel</string>
     <string name="success">Vellukka</string>
     <string name="error">Feil</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Logg</string>
     <string name="tab_tools">Verktøy</string>
     <string name="home_status_stopped_summary">Appar som brukar Tsuyu fungerer berre medan han køyrer.</string>
+    <string name="home_status_stopped_other_user">Start Tsuyu i hovudprofilen.</string>
     <string name="home_status_waiting_wifi">Ventar på Wi-Fi. Tsuyu startar automatisk så snart Wi-Fi er kopla til.</string>
     <string name="home_status_boot_started">Starta automatisk ved oppstart, %1$s</string>
     <string name="home_status_started_update">Starta på nytt etter ei oppdatering, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Stopp</string>
     <string name="home_setup_title">Set opp Tsuyu</string>
     <string name="home_setup_summary">Trengst berre éin gong.</string>
-    <string name="home_setup_dev_options">Slå på utviklaralternativ</string>
-    <string name="home_setup_dev_options_summary">Trykk sju gonger på Build-nummer under Om telefonen.</string>
-    <string name="home_setup_dev_options_done">Utviklaralternativ er på</string>
     <string name="home_setup_pair">Par med denne eininga</string>
     <string name="home_setup_pair_summary">Skriv inn paringskoden frå trådlaus feilsøking i varselet.</string>
     <string name="home_setup_start">Start Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Klar til start</string>
     <string name="home_check_title_warning">Før du startar</string>
     <string name="home_check_root">Root-tilgang er tilgjengeleg</string>
-    <string name="home_check_dev_options_off">Utviklaralternativ er av</string>
     <string name="home_check_wifi">Kopla til Wi-Fi</string>
     <string name="home_check_no_wifi">Ikkje kopla til Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Trådlaus feilsøking treng eit Wi-Fi-nettverk.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Lås Tsuyu</string>
     <string name="settings_app_lock_summary">Be om biometri eller skjermlåsen når Tsuyu vert opna, og igjen etter eitt minutt i bakgrunnen</string>
     <string name="settings_announce_state">Kunngjer tilstandsendringar</string>
-    <string name="settings_announce_state_summary">Send kringkastinga %1$s med ekstraen \"state\" (running, stopped, crashed) til automatiseringsappar</string>
-    <string name="stealth_key_saved">Signeringsnøkkelen vart lagra ved sida av APK-en som %1$s. Den skjulte versjonen ber om denne fila før den første oppdateringa si. Ikkje del ho.</string>
+    <string name="settings_announce_state_summary">Send kringkastinga %1$s med ekstraen \"state\" (running, stopped, crashed). Alle appar kan ta imot henne.</string>
+    <string name="stealth_key_saved">Signeringsnøkkelen vart lagra ved sida av APK-en som %1$s. Den skjulte versjonen ber om denne fila før den første oppdateringa si og kan ikkje oppdatere seg utan henne. Andre appar må ikkje få tak i henne: flytt henne til ein stad dei ikkje kan lese.</string>
+    <string name="stealth_key_deleted">Tsuyu har no signeringsnøkkelen sin og har sletta fila.</string>
+    <string name="stealth_key_delete">Tsuyu har no signeringsnøkkelen sin. Slett fila %1$s, slik at ingen annan app kan bruke henne.</string>
     <string name="stealth_key_needed">Den skjulte versjonen treng signeringsnøkkelen sin for å oppdatere seg sjølv. Vel fila %1$s som vart lagra saman med APK-en.</string>
     <string name="stealth_key_mismatch">Denne fila er ikkje signeringsnøkkelen til denne appen.</string>
     <string name="notification_channel_auth_errors">Autentiseringsfeil</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell-kommandoar</string>
     <string name="access_log_user_service">Brukarteneste</string>
     <string name="scopes_title">Tillaten tilgang</string>
-    <string name="scopes_note">Ein app som kan bruke skalkommandoar eller brukartenester, kan òg gjere alt det andre. Å endre systemeigenskapar tel som ein skalkommando. Å lese dei er alltid tillate.</string>
+    <string name="scopes_note">Ein app som kan bruke skalkommandoar eller brukartenester, kan òg gjere alt det andre. Med systemtenester når han òg det meste av resten. Å endre systemeigenskapar tel som ein skalkommando. Å lese dei er alltid tillate.</string>
     <string name="scope_binder">Systemtenester</string>
     <string name="scope_packages">Frys, skjul, suspender og stopp appar eller delar av dei</string>
     <string name="scope_install">Installer og avinstaller appar</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Telefon og mobilnettverk</string>
     <string name="service_sms">Tekstmeldingar</string>
     <string name="scopes_services_note">Så lenge shell-kommandoar eller brukartenester er tillatne, kan ein app omgå denne avgrensinga. Slå av begge dersom avgrensinga må halde. Nokre appar treng dei likevel for å fungere.</string>
-    <string name="scopes_not_saved">Endringa kunne ikkje lagrast.</string>
+    <string name="scopes_not_saved">Endringa kunne ikkje lagrast. Sjekk at Tsuyu køyrer, og prøv igjen.</string>
     <string name="scope_template">Mal</string>
     <string name="scope_template_everything">Alt</string>
     <string name="scope_template_no_shell">Ingen shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s brukar Tsuyu</string>
     <string name="usage_notification_many">%1$d appar brukar Tsuyu</string>
     <string name="settings_revoke_unused">Fjern tilgang frå ubrukte appar</string>
+    <string name="settings_revoke_unused_summary">Berre tida medan Tsuyu køyrer, tel.</string>
     <string name="settings_new_app_template">Mal for nye appar</string>
     <string name="revoke_unused_after_days">Etter %1$d dagar</string>
     <string name="log_access_revoked_unused">%1$s: tilgang fjerna, ikkje brukt på lenge</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Gjenopprett</string>
     <string name="backup_restore_offer">Ei tidlegare mappe med tryggingskopiar vart funnen. Gjenopprette?</string>
     <string name="backup_saved">Tryggingskopi lagra: %1$s</string>
-    <string name="backup_failed">Tryggingskopien kunne ikkje lagrast</string>
+    <string name="backup_failed">Tryggingskopien kunne ikkje lagrast. Sjekk at tryggingskopimappa framleis finst og at Tsuyu køyrer.</string>
     <string name="backup_none">Fann ingen gyldig tryggingskopi</string>
     <string name="backup_empty_folder">Ingen tryggingskopiar i mappa \"%1$s\". Vel mappa med tryggingskopiane dine under Mappe for tryggingskopiar.</string>
     <string name="backup_last">Siste tryggingskopi: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Automatiseringsappen er endra</string>
     <string name="notification_auth_signer_message">Appen som sende intenten, er signert annleis enn før. Viss du stolar på han, opprettar du tokenet på nytt under «Vis intents».</string>
     <string name="covered_tap">Vindauget til ein annan app dekkjer dette. Lukk det og trykk på nytt.</string>
+    <string name="covered_tap_list">Eller tillat appen i lista i Tsuyu.</string>
 </resources>

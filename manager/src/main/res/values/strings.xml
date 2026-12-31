@@ -12,18 +12,12 @@
     <string name="home_status_service_version_update"><![CDATA[Version %2$s, %1$s<br>Start again to update to version %3$s]]></string>
 
     <!-- Home - Adb -->
-    <string name="home_adb_title"><![CDATA[Start by connecting to a computer]]></string>
-    <string name="home_adb_description"><![CDATA[Without root, Tsuyu is started with adb from a computer. This is needed again after every reboot of the device. See the <b><a href=\"%1$s\">help</a></b> for details.]]></string>
     <string name="home_adb_button_view_help">Read help</string>
     <string name="start_computer_steps"><![CDATA[1. Turn on \"USB debugging\" in \"Developer options\".<br>2. Connect this device to the computer with a USB cable and allow the computer on this screen.<br>3. Run this command in a terminal on the computer. It needs <a href=\"%2$s\">adb</a>.<br><br><font face="monospace">%1$s</font><br><br>This window closes once Tsuyu runs.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copy</string>
     <string name="home_adb_dialog_view_command_button_send">Send</string>
 
     <!-- Home - Wireless Adb -->
-    <string name="home_wireless_adb_title"><![CDATA[Start via Wireless debugging]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[On Android 11 and newer, Tsuyu can start through Wireless debugging directly on this device, without a computer.<p>Please read the step-by-step guide first.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Before Android 11, Wireless debugging can only be turned on from a computer.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Step-by-step guide</string>
 
     <!-- Adb -->
     <string name="dialog_adb_discovery">Searching for Wireless debugging</string>
@@ -48,13 +42,11 @@
     <string name="adb_pairing_requires_multi_window">Please open split screen first.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android requires the pairing dialog to stay visible. Only split screen shows this app and the system dialog at the same time.</string>
     <string name="adb_error_key_store">Can\'t create a key for Wireless debugging.\nThe KeyStore of this device may be broken.</string>
-    <string name="adb_stopping_tcp">Closing TCP port</string>
-    <string name="adb_error_stop_tcp">Can\'t stop ADB over TCP</string>
+    <string name="adb_error_stop_tcp">Can\'t close the TCP port of ADB. Turn USB debugging off and on to close it.</string>
     <string name="adb_pair_required">Please pair first.</string>
     <string name="enable">Turn on</string>
     <string name="development_settings">Developer options</string>
     <string name="notification_settings">Notification settings</string>
-    <string name="adb_pairing_tutorial_title">Pair Tsuyu with your device</string>
     <string name="adb_pairing_tutorial_content_notification">A notification from Tsuyu guides you through pairing.</string>
     <string name="adb_pairing_tutorial_content_steps">Open \"Developer options\", then turn on \"USB debugging\" and \"Wireless debugging\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tap the text \"Wireless debugging\", then tap \"Pair device with pairing code\". Enter the code in the notification.</string>
@@ -66,14 +58,10 @@
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Some systems (such as MIUI) block network access for apps in the background, even with a foreground service. On these systems, turn off battery optimization for Tsuyu.</string>
 
     <!-- Home - Root -->
-    <string name="home_root_title"><![CDATA[Start with root]]></string>
-    <string name="home_root_description"><![CDATA[If you use Magisk, you can try %1$s. It is meant to replace Tsuyu for root users in the future. Existing apps need small changes to use %2$s.]]></string>
     <string name="home_root_button_start">Start</string>
-    <string name="home_root_button_restart">Restart</string>
 
     <!-- Home - Application management -->
     <string name="home_app_management_title">App management</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tap to manage allowed apps]]></string>
     <string name="home_app_management_empty">Apps that request or declare the Shizuku permission appear here.</string>
 
     <!-- Home - Automation -->
@@ -152,7 +140,6 @@
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
-    <string name="settings_behavior">Behavior</string>
     <string name="settings_category_start">Start</string>
     <string name="settings_category_on_demand">Run only when needed</string>
     <string name="settings_category_on_demand_summary">Both together keep Tsuyu running only while a chosen app needs it.</string>
@@ -187,6 +174,7 @@
     <string name="idle_stop_1h">After 1 hour</string>
     <string name="idle_stop_4h">After 4 hours</string>
     <string name="log_idle_stop">Stopped after being idle</string>
+    <string name="log_access_lost">Tsuyu lost its list of app access. Apps have to ask again, and their limits are gone.</string>
     <string name="settings_remind_after_boot">Remind me to start after reboot</string>
     <string name="settings_remind_after_boot_summary_boot">Start on boot reports problems itself</string>
     <string name="notification_service_start_open_app">Open Tsuyu to start it</string>
@@ -281,8 +269,6 @@
     <string name="bug_report_dialog_issues">Search the ^1 to see whether the bug was already reported.</string>
     <string name="bug_report_dialog_link_issues">existing issues</string>
     <string name="bug_report_dialog_method">If you have an account, please report the bug on ^1.</string>
-    <string name="bug_report_dialog_method_2">Otherwise, you can send an email.</string>
-    <string name="bug_report_dialog_button_email">Email</string>
 
     <!-- Snackbar -->
     <string name="snackbar_invalid_port">Port must be between 1 and 65535</string>
@@ -295,14 +281,13 @@
     <!-- Updates -->
     <string name="check_for_updates">Check for updates</string>
     <string name="update_latest_installed">The latest version is already installed</string>
-    <string name="update_check_failed">Unable to check for updates</string>
+    <string name="update_check_failed">Unable to check for updates. Check the internet connection and try again later.</string>
     <string name="update_downloading">Downloading update…</string>
-    <string name="update_download_failed">Can\'t download the update</string>
+    <string name="update_download_failed">Can\'t download the update. Check the internet connection and the free storage.</string>
     <string name="update_success">Update installed</string>
     <string name="update_failed">Update failed</string>
 
     <!-- Toast -->
-    <string name="toast_no_email_app">No email app found</string>
     <string name="toast_shizuku_already_starting">Tsuyu is already starting in the background</string>
     <string name="toast_accessibility_tv_only">This service is meant for TVs only</string>
     <string name="toast_pairing_timeout">Pairing timed out</string>
@@ -318,23 +303,19 @@
     <string name="action_changelog">Changelog</string>
     <string name="about_dialog_button_close">Close</string>
     <string name="about_view_source_code"><![CDATA[View source code at %s]]></string>
-    <string name="buy_me_a_coffee">Buy me a coffee</string>
 
     <!-- Start/Stop -->
      <string name="start">Start</string>
      <string name="stop">Stop</string>
-    <string name="action_stop">Stop Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu will stop.</string>
 
     <!-- Notification -->
-    <string name="notification_channel_service_status">Start status</string>
     <string name="notification_service_starting">Tsuyu is starting…</string>
     <string name="notification_service_start_failed">Tsuyu could not start.</string>
     <string name="start_failed_no_binder">The service was started but did not answer within a minute. Try again. If it happens every time, Diagnostics shows what your device needs.</string>
     <string name="start_failed_no_binder_oppo">The service was started but did not answer. ColorOS, OxygenOS and realme UI block it until \"Disable permission monitoring\" (ColorOS 17: \"Disable system optimization\") is on in Developer options. Turn it on, then start again.</string>
     <string name="start_failed_other">Diagnostics shows what is missing. The technical details are in the log.</string>
     <string name="notification_service_start_no_root">Root access was not granted.</string>
-    <string name="notification_working">Working…</string>
     <string name="notification_channel_adb_pairing">Wireless debugging pairing</string>
     <string name="notification_adb_pairing_input_paring_code">Enter pairing code</string>
     <string name="notification_adb_pairing_searching_for_service_title">Searching for pairing service</string>
@@ -371,7 +352,6 @@
     <string name="grant_dialog_button_deny_always">Deny and don\'t ask again</string>
 
     <!-- Starter -->
-    <string name="starting_root_shell" translatable="false">Starting root shell…</string>
     <string name="start_with_root_failed">Can\'t start: root access was not granted, or this device is not rooted.</string>
 
     <!-- WADB Starter -->
@@ -380,13 +360,16 @@
     <string name="wadb_notification_retry">Waiting for the next attempt</string>
     <string name="wadb_permission_error_notification_title">Permission missing</string>
     <string name="wadb_permission_error_notification_content">Start on boot needs the WRITE_SECURE_SETTINGS permission. Tap to see how to grant it.</string>
-    <string name="wadb_notification_channel">Automatic start over ADB</string>
 
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog is running</string>
     <string name="watchdog_turn_off">Turn off</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu crashed</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog restarted Tsuyu. Tap to see how to prevent further crashes.</string>
+    <string name="watchdog_paused_text">Tsuyu stopped several times in a row, so the watchdog paused. It tries again in 15 minutes.</string>
+    <string name="watchdog_turned_off">Watchdog turned off</string>
+    <string name="watchdog_turn_on_again">Turn on again:</string>
+    <string name="watchdog_after_reboot">After reboot</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Turn off alerts</string>
 
     <!-- Misc -->
@@ -411,6 +394,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Tools</string>
     <string name="home_status_stopped_summary">Apps that use Tsuyu work only while it runs.</string>
+    <string name="home_status_stopped_other_user">Start Tsuyu in the main profile.</string>
     <string name="home_status_waiting_wifi">Waiting for Wi-Fi. Tsuyu starts automatically once Wi-Fi is connected.</string>
     <string name="home_status_boot_started">Started on boot, %1$s</string>
     <string name="home_status_started_update">Restarted after an update, %1$s</string>
@@ -425,9 +409,6 @@
     <string name="action_stop_short">Stop</string>
     <string name="home_setup_title">Set up Tsuyu</string>
     <string name="home_setup_summary">Needed only once.</string>
-    <string name="home_setup_dev_options">Turn on developer options</string>
-    <string name="home_setup_dev_options_summary">In About phone, tap Build number seven times.</string>
-    <string name="home_setup_dev_options_done">Developer options are on</string>
     <string name="home_setup_pair">Pair with this device</string>
     <string name="home_setup_pair_summary">Enter the pairing code from Wireless debugging in the notification.</string>
     <string name="home_setup_start">Start Tsuyu</string>
@@ -435,7 +416,6 @@
     <string name="home_check_title">Ready to start</string>
     <string name="home_check_title_warning">Before you start</string>
     <string name="home_check_root">Root access is available</string>
-    <string name="home_check_dev_options_off">Developer options are off</string>
     <string name="home_check_wifi">Connected to Wi-Fi</string>
     <string name="home_check_no_wifi">Not connected to Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Wireless debugging needs a Wi-Fi network.</string>
@@ -550,8 +530,10 @@
     <string name="settings_app_lock">Lock Tsuyu</string>
     <string name="settings_app_lock_summary">Ask for biometrics or the screen lock when Tsuyu opens, and again after one minute in the background</string>
     <string name="settings_announce_state">Announce state changes</string>
-    <string name="settings_announce_state_summary">Send the broadcast %1$s with the extra \"state\" (running, stopped, crashed) to automation apps</string>
-    <string name="stealth_key_saved">The signing key was saved next to the APK as %1$s. The hidden version asks for this file before its first update. Do not share it.</string>
+    <string name="settings_announce_state_summary">Send the broadcast %1$s with the extra \"state\" (running, stopped, crashed). Any app can receive it.</string>
+    <string name="stealth_key_saved">The signing key was saved next to the APK as %1$s. The hidden version asks for this file before its first update and cannot update itself without it. Other apps must not get it: move it to a place that they cannot read.</string>
+    <string name="stealth_key_deleted">Tsuyu has its signing key now and deleted the file.</string>
+    <string name="stealth_key_delete">Tsuyu has its signing key now. Delete the file %1$s, so that no other app can use it.</string>
     <string name="stealth_key_needed">The hidden version needs its signing key to update itself. Choose the file %1$s that was saved together with the APK.</string>
     <string name="stealth_key_mismatch">This file is not the signing key of this app.</string>
     <string name="notification_channel_auth_errors">Authentication errors</string>
@@ -563,7 +545,7 @@
     <string name="access_log_shell">Shell commands</string>
     <string name="access_log_user_service">User service</string>
     <string name="scopes_title">Allowed access</string>
-    <string name="scopes_note">An app that may run shell commands or user services can do everything else too. Changing system properties counts as a shell command. Reading them is always allowed.</string>
+    <string name="scopes_note">An app that may run shell commands or user services can do everything else too. With system services it reaches most of the rest as well. Changing system properties counts as a shell command. Reading them is always allowed.</string>
     <string name="scope_binder">System services</string>
     <string name="scope_packages">Freeze, hide, suspend and stop apps or their parts</string>
     <string name="scope_install">Install and uninstall apps</string>
@@ -597,7 +579,7 @@
     <string name="service_phone">Phone and mobile network</string>
     <string name="service_sms">Text messages</string>
     <string name="scopes_services_note">While shell commands or user services are allowed, an app can get around this limit. Turn both off if the limit must hold. Some apps need them to work, though.</string>
-    <string name="scopes_not_saved">The change could not be saved.</string>
+    <string name="scopes_not_saved">The change could not be saved. Check that Tsuyu runs and try again.</string>
     <string name="scope_template">Template</string>
     <string name="scope_template_everything">Everything</string>
     <string name="scope_template_no_shell">No shell</string>
@@ -619,6 +601,7 @@
     <string name="usage_notification_one">%1$s is using Tsuyu</string>
     <string name="usage_notification_many">%1$d apps are using Tsuyu</string>
     <string name="settings_revoke_unused">Remove access from unused apps</string>
+    <string name="settings_revoke_unused_summary">Only the time while Tsuyu runs counts.</string>
     <string name="settings_new_app_template">Template for new apps</string>
     <string name="revoke_unused_after_days">After %1$d days</string>
     <string name="log_access_revoked_unused">%1$s: access removed, not used for a long time</string>
@@ -632,7 +615,7 @@
     <string name="settings_backup_restore">Restore</string>
     <string name="backup_restore_offer">A backup folder from before was found. Restore?</string>
     <string name="backup_saved">Backup saved: %1$s</string>
-    <string name="backup_failed">The backup could not be saved</string>
+    <string name="backup_failed">The backup could not be saved. Check that the backup folder still exists and that Tsuyu runs.</string>
     <string name="backup_none">No valid backup found</string>
     <string name="backup_empty_folder">No backup in the folder \"%1$s\". Choose the folder with your backups under Backup folder.</string>
     <string name="backup_last">Last backup: %1$s</string>
@@ -650,4 +633,5 @@
     <string name="notification_auth_signer_title">Automation app changed</string>
     <string name="notification_auth_signer_message">The app that sent the intent is signed differently than before. If you trust it, regenerate the token under “View intents”.</string>
     <string name="covered_tap">The window of another app covers this one. Close it and tap again.</string>
+    <string name="covered_tap_list">Or allow the app in the app list of Tsuyu.</string>
 </resources>

@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s tidak berjalan</string>
     <string name="home_status_service_version">Versi %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versi %2$s, %1$s<br>Mulakan semula untuk mengemas kini kepada versi %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Mulakan dengan komputer]]></string>
-    <string name="home_adb_description"><![CDATA[Tanpa root, Tsuyu dimulakan dengan adb dari komputer. Ini perlu dilakukan lagi selepas setiap mula semula peranti. Lihat <b><a href="%1$s">bantuan</a></b> untuk butiran.]]></string>
     <string name="home_adb_button_view_help">Baca bantuan</string>
     <string name="start_computer_steps"><![CDATA[1. Hidupkan \"Penyahpepijatan USB\" dalam \"Pilihan pembangun\".<br>2. Sambungkan peranti ini ke komputer dengan kabel USB dan benarkan komputer pada skrin ini.<br>3. Jalankan arahan ini dalam terminal pada komputer. Ia memerlukan <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Tetingkap ini ditutup sebaik sahaja Tsuyu berjalan.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Salin</string>
     <string name="home_adb_dialog_view_command_button_send">Hantar</string>
-    <string name="home_wireless_adb_title"><![CDATA[Mulakan melalui Penyahpepijatan wayarles]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Pada Android 11 dan lebih baharu, Tsuyu boleh dimulakan melalui Penyahpepijatan wayarles terus pada peranti ini, tanpa komputer.<p>Baca panduan langkah demi langkah dahulu.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Sebelum Android 11, Penyahpepijatan wayarles hanya boleh dihidupkan dari komputer.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Panduan langkah demi langkah</string>
     <string name="dialog_adb_discovery">Mencari Penyahpepijatan wayarles</string>
     <string name="dialog_adb_discovery_message">Hidupkan \"Penyahpepijatan wayarles\" dalam \"Pilihan pembangun\". Ia akan mati sendiri apabila rangkaian berubah.\n\nNota: Jangan matikan \"Pilihan pembangun\" atau \"Penyahpepijatan USB\", jika tidak Tsuyu akan berhenti.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jika carian tidak selesai, matikan dan hidupkan semula \"Penyahpepijatan wayarles\".</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Sila buka skrin pisah dahulu.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android memerlukan dialog penggandingan kekal kelihatan. Hanya skrin pisah memaparkan apl ini dan dialog sistem pada masa yang sama.</string>
     <string name="adb_error_key_store">Tidak dapat mencipta kunci untuk Penyahpepijatan wayarles.\nKeyStore peranti ini mungkin rosak.</string>
-    <string name="adb_stopping_tcp">Menutup port TCP</string>
-    <string name="adb_error_stop_tcp">Tidak dapat menghentikan ADB melalui TCP</string>
+    <string name="adb_error_stop_tcp">Tidak dapat menutup port TCP ADB. Matikan dan hidupkan semula penyahpepijatan USB untuk menutupnya.</string>
     <string name="adb_pair_required">Sila gandingkan dahulu.</string>
     <string name="enable">Hidupkan</string>
     <string name="development_settings">Pilihan pembangun</string>
     <string name="notification_settings">Tetapan pemberitahuan</string>
-    <string name="adb_pairing_tutorial_title">Gandingkan Tsuyu dengan peranti anda</string>
     <string name="adb_pairing_tutorial_content_notification">Pemberitahuan daripada Tsuyu membimbing anda sepanjang penggandingan.</string>
     <string name="adb_pairing_tutorial_content_steps">Buka \"Pilihan pembangun\", kemudian hidupkan \"Penyahpepijatan USB\" dan \"Penyahpepijatan wayarles\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Ketik teks \"Penyahpepijatan wayarles\", kemudian ketik \"Gandingkan peranti dengan kod penggandingan\". Masukkan kod dalam pemberitahuan.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Kembali ke Tsuyu dan mulakannya.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu memerlukan akses kepada rangkaian setempat. Kebenaran rangkaian mengawal perkara ini.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sesetengah sistem (seperti MIUI) menyekat akses rangkaian untuk apl di latar belakang, walaupun dengan perkhidmatan latar depan. Pada sistem ini, matikan pengoptimuman bateri untuk Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Mulakan dengan root]]></string>
-    <string name="home_root_description"><![CDATA[Jika anda menggunakan Magisk, anda boleh mencuba %1$s. Ia bertujuan menggantikan Tsuyu untuk pengguna root pada masa hadapan. Apl sedia ada memerlukan sedikit perubahan untuk menggunakan %2$s.]]></string>
     <string name="home_root_button_start">Mula</string>
-    <string name="home_root_button_restart">Mulakan semula</string>
     <string name="home_app_management_title">Pengurusan apl</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Ketik untuk mengurus apl yang dibenarkan]]></string>
     <string name="home_app_management_empty">Apl yang meminta atau mengisytiharkan kebenaran Shizuku dipaparkan di sini.</string>
     <string name="home_automation_title">Kawal Tsuyu dengan apl automasi</string>
     <string name="home_automation_description">Apl seperti Tasker dan MacroDroid boleh memulakan dan menghentikan Tsuyu serta menyemak statusnya secara automatik dengan intent.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Sembunyikan</string>
     <string name="stealth_unhide">Nyahsembunyi</string>
     <string name="settings_title">Tetapan</string>
-    <string name="settings_behavior">Tingkah laku</string>
     <string name="settings_category_start">Mula</string>
     <string name="settings_category_on_demand">Jalankan hanya apabila diperlukan</string>
     <string name="settings_category_on_demand_summary">Bersama-sama, Tsuyu hanya berjalan selagi apl pilihan memerlukannya.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Selepas 1 jam</string>
     <string name="idle_stop_4h">Selepas 4 jam</string>
     <string name="log_idle_stop">Dihentikan selepas melahu</string>
+    <string name="log_access_lost">Tsuyu telah kehilangan senarai akses aplnya. Apl perlu meminta semula, dan hadnya telah hilang.</string>
     <string name="settings_remind_after_boot">Ingatkan saya untuk mula selepas but semula</string>
     <string name="settings_remind_after_boot_summary_boot">“Mula semasa but” melaporkan masalah sendiri</string>
     <string name="notification_service_start_open_app">Buka Tsuyu untuk memulakannya</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Cari dalam ^1 untuk melihat sama ada pepijat telah dilaporkan.</string>
     <string name="bug_report_dialog_link_issues">isu sedia ada</string>
     <string name="bug_report_dialog_method">Jika anda mempunyai akaun, sila laporkan pepijat di ^1.</string>
-    <string name="bug_report_dialog_method_2">Jika tidak, anda boleh menghantar e-mel.</string>
-    <string name="bug_report_dialog_button_email">E-mel</string>
     <string name="snackbar_invalid_port">Port mestilah antara 1 dan 65535</string>
     <string name="snackbar_battery_optimization_home">Mula semasa but dan Watchdog memerlukan pengoptimuman bateri dimatikan.</string>
     <string name="snackbar_battery_optimization_settings">Sila matikan pengoptimuman bateri untuk menggunakan ciri ini.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Kemas kini</string>
     <string name="check_for_updates">Semak kemas kini</string>
     <string name="update_latest_installed">Versi terkini telah pun dipasang</string>
-    <string name="update_check_failed">Tidak dapat menyemak kemas kini</string>
+    <string name="update_check_failed">Tidak dapat menyemak kemas kini. Semak sambungan internet dan cuba lagi nanti.</string>
     <string name="update_downloading">Memuat turun kemas kini…</string>
-    <string name="update_download_failed">Tidak dapat memuat turun kemas kini</string>
+    <string name="update_download_failed">Tidak dapat memuat turun kemas kini. Semak sambungan internet dan storan kosong.</string>
     <string name="update_success">Kemas kini dipasang</string>
     <string name="update_failed">Kemas kini gagal</string>
-    <string name="toast_no_email_app">Tiada apl e-mel ditemui</string>
     <string name="toast_shizuku_already_starting">Tsuyu sudah dimulakan di latar belakang</string>
     <string name="toast_accessibility_tv_only">Perkhidmatan ini hanya untuk TV</string>
     <string name="toast_pairing_timeout">Penggandingan tamat masa</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Log perubahan</string>
     <string name="about_dialog_button_close">Tutup</string>
     <string name="about_view_source_code"><![CDATA[Lihat kod sumber di %s]]></string>
-    <string name="buy_me_a_coffee">Belanja saya kopi</string>
      <string name="start">Mula</string>
      <string name="stop">Henti</string>
-    <string name="action_stop">Hentikan Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu akan berhenti.</string>
-    <string name="notification_channel_service_status">Status permulaan</string>
     <string name="notification_service_starting">Tsuyu sedang dimulakan…</string>
     <string name="notification_service_start_failed">Tsuyu tidak dapat dimulakan.</string>
     <string name="start_failed_no_binder">Perkhidmatan telah dimulakan tetapi tidak menjawab dalam masa seminit. Cuba lagi. Jika ini berlaku setiap kali, \"Diagnostik\" menunjukkan perkara yang diperlukan peranti anda.</string>
     <string name="start_failed_no_binder_oppo">Perkhidmatan telah dimulakan tetapi tidak menjawab. ColorOS, OxygenOS dan realme UI menyekatnya sehingga \"Lumpuhkan pemantauan kebenaran\" (ColorOS 17: \"Disable system optimization\") dihidupkan dalam \"Pilihan pembangun\". Hidupkannya, kemudian mulakan semula.</string>
     <string name="start_failed_other">\"Diagnostik\" menunjukkan apa yang tiada. Butiran teknikal ada dalam log.</string>
     <string name="notification_service_start_no_root">Akses root tidak diberikan.</string>
-    <string name="notification_working">Sedang berjalan…</string>
     <string name="notification_channel_adb_pairing">Penggandingan Penyahpepijatan wayarles</string>
     <string name="notification_adb_pairing_input_paring_code">Masukkan kod penggandingan</string>
     <string name="notification_adb_pairing_searching_for_service_title">Mencari perkhidmatan penggandingan</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Menunggu percubaan seterusnya</string>
     <string name="wadb_permission_error_notification_title">Kebenaran tiada</string>
     <string name="wadb_permission_error_notification_content">Mula semasa but memerlukan kebenaran WRITE_SECURE_SETTINGS. Ketik untuk melihat cara memberikannya.</string>
-    <string name="wadb_notification_channel">Permulaan automatik melalui ADB</string>
     <string name="watchdog_running">Watchdog sedang berjalan</string>
     <string name="watchdog_turn_off">Matikan</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu ranap</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog telah memulakan semula Tsuyu. Ketik untuk melihat cara mengelakkan ranap seterusnya.</string>
+    <string name="watchdog_paused_text">Tsuyu berhenti beberapa kali berturut-turut, jadi Watchdog dijeda. Ia akan mencuba lagi dalam 15 minit.</string>
+    <string name="watchdog_turned_off">Watchdog dimatikan</string>
+    <string name="watchdog_turn_on_again">Hidupkan semula:</string>
+    <string name="watchdog_after_reboot">Selepas but semula</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Matikan makluman</string>
     <string name="success">Berjaya</string>
     <string name="error">Ralat</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Alat</string>
     <string name="home_status_stopped_summary">Apl yang menggunakan Tsuyu hanya berfungsi semasa ia berjalan.</string>
+    <string name="home_status_stopped_other_user">Mulakan Tsuyu dalam profil utama.</string>
     <string name="home_status_waiting_wifi">Menunggu Wi-Fi. Tsuyu bermula secara automatik sebaik sahaja Wi-Fi disambungkan.</string>
     <string name="home_status_boot_started">Dimulakan secara automatik semasa but, %1$s</string>
     <string name="home_status_started_update">Dimulakan semula selepas kemas kini, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Henti</string>
     <string name="home_setup_title">Sediakan Tsuyu</string>
     <string name="home_setup_summary">Hanya perlu sekali.</string>
-    <string name="home_setup_dev_options">Hidupkan pilihan pembangun</string>
-    <string name="home_setup_dev_options_summary">Dalam Perihal telefon, ketik Nombor binaan tujuh kali.</string>
-    <string name="home_setup_dev_options_done">Pilihan pembangun dihidupkan</string>
     <string name="home_setup_pair">Gandingkan dengan peranti ini</string>
     <string name="home_setup_pair_summary">Masukkan kod penggandingan daripada Penyahpepijatan wayarles dalam pemberitahuan.</string>
     <string name="home_setup_start">Mulakan Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Sedia untuk dimulakan</string>
     <string name="home_check_title_warning">Sebelum anda bermula</string>
     <string name="home_check_root">Akses root tersedia</string>
-    <string name="home_check_dev_options_off">Pilihan pembangun dimatikan</string>
     <string name="home_check_wifi">Disambungkan ke Wi-Fi</string>
     <string name="home_check_no_wifi">Tidak disambungkan ke Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Penyahpepijatan wayarles memerlukan rangkaian Wi-Fi.</string>
@@ -476,8 +457,10 @@
     <string name="settings_app_lock">Kunci Tsuyu</string>
     <string name="settings_app_lock_summary">Minta biometrik atau kunci skrin apabila Tsuyu dibuka, dan sekali lagi selepas satu minit di latar belakang</string>
     <string name="settings_announce_state">Umumkan perubahan keadaan</string>
-    <string name="settings_announce_state_summary">Hantar siaran %1$s dengan tambahan \"state\" (running, stopped, crashed) kepada apl automasi</string>
-    <string name="stealth_key_saved">Kunci tandatangan disimpan di sebelah APK sebagai %1$s. Versi tersembunyi meminta fail ini sebelum kemas kini pertamanya. Jangan kongsikannya.</string>
+    <string name="settings_announce_state_summary">Hantar siaran %1$s dengan tambahan \"state\" (running, stopped, crashed). Mana-mana apl boleh menerimanya.</string>
+    <string name="stealth_key_saved">Kunci tandatangan disimpan di sebelah APK sebagai %1$s. Versi tersembunyi meminta fail ini sebelum kemas kini pertamanya dan tidak boleh mengemas kini dirinya tanpa fail ini. Apl lain tidak boleh memperolehnya: alihkannya ke tempat yang tidak dapat dibaca oleh apl tersebut.</string>
+    <string name="stealth_key_deleted">Tsuyu kini sudah mempunyai kunci tandatangannya dan telah memadamkan fail tersebut.</string>
+    <string name="stealth_key_delete">Tsuyu kini sudah mempunyai kunci tandatangannya. Padamkan fail %1$s supaya tiada apl lain boleh menggunakannya.</string>
     <string name="stealth_key_needed">Versi tersembunyi memerlukan kunci tandatangannya untuk mengemas kini dirinya. Pilih fail %1$s yang disimpan bersama APK.</string>
     <string name="stealth_key_mismatch">Fail ini bukan kunci tandatangan apl ini.</string>
     <string name="notification_channel_auth_errors">Ralat pengesahan</string>
@@ -489,7 +472,7 @@
     <string name="access_log_shell">Perintah shell</string>
     <string name="access_log_user_service">Perkhidmatan pengguna</string>
     <string name="scopes_title">Akses yang dibenarkan</string>
-    <string name="scopes_note">Apl yang boleh menggunakan perintah shell atau perkhidmatan pengguna juga boleh melakukan semua perkara lain. Mengubah sifat sistem dikira sebagai perintah shell. Membacanya sentiasa dibenarkan.</string>
+    <string name="scopes_note">Apl yang boleh menggunakan perintah shell atau perkhidmatan pengguna juga boleh melakukan semua perkara lain. Dengan perkhidmatan sistem, apl itu juga mencapai kebanyakan yang selebihnya. Mengubah sifat sistem dikira sebagai perintah shell. Membacanya sentiasa dibenarkan.</string>
     <string name="scope_binder">Perkhidmatan sistem</string>
     <string name="scope_packages">Bekukan, sembunyi, gantung dan hentikan apl atau bahagiannya</string>
     <string name="scope_install">Pasang dan nyahpasang apl</string>
@@ -523,7 +506,7 @@
     <string name="service_phone">Telefon dan rangkaian mudah alih</string>
     <string name="service_sms">Mesej teks</string>
     <string name="scopes_services_note">Selagi perintah shell atau perkhidmatan pengguna dibenarkan, apl boleh memintas had ini. Matikan kedua-duanya jika had itu mesti berkuat kuasa. Namun, sesetengah apl memerlukannya untuk berfungsi.</string>
-    <string name="scopes_not_saved">Perubahan tidak dapat disimpan.</string>
+    <string name="scopes_not_saved">Perubahan tidak dapat disimpan. Pastikan Tsuyu sedang berjalan dan cuba lagi.</string>
     <string name="scope_template">Templat</string>
     <string name="scope_template_everything">Semua</string>
     <string name="scope_template_no_shell">Tanpa shell</string>
@@ -545,6 +528,7 @@
     <string name="usage_notification_one">%1$s sedang menggunakan Tsuyu</string>
     <string name="usage_notification_many">%1$d apl sedang menggunakan Tsuyu</string>
     <string name="settings_revoke_unused">Alih keluar akses daripada apl yang tidak digunakan</string>
+    <string name="settings_revoke_unused_summary">Hanya masa semasa Tsuyu berjalan dikira.</string>
     <string name="settings_new_app_template">Templat untuk apl baharu</string>
     <string name="revoke_unused_after_days">Selepas %1$d hari</string>
     <string name="log_access_revoked_unused">%1$s: akses dialih keluar, sudah lama tidak digunakan</string>
@@ -565,7 +549,7 @@
     <string name="settings_backup_restore">Pulihkan</string>
     <string name="backup_restore_offer">Folder sandaran dari sebelum ini ditemui. Pulihkan?</string>
     <string name="backup_saved">Sandaran disimpan: %1$s</string>
-    <string name="backup_failed">Sandaran tidak dapat disimpan</string>
+    <string name="backup_failed">Sandaran tidak dapat disimpan. Pastikan folder sandaran masih wujud dan Tsuyu sedang berjalan.</string>
     <string name="backup_none">Tiada sandaran yang sah ditemui</string>
     <string name="backup_empty_folder">Tiada sandaran dalam folder \"%1$s\". Pilih folder yang mengandungi sandaran anda di bawah Folder sandaran.</string>
     <string name="backup_last">Sandaran terakhir: %1$s</string>
@@ -583,4 +567,5 @@
     <string name="notification_auth_signer_title">Apl automasi telah berubah</string>
     <string name="notification_auth_signer_message">Apl yang menghantar intent ditandatangani secara berbeza daripada sebelum ini. Jika anda mempercayainya, jana semula token di bawah \"Lihat intent\".</string>
     <string name="covered_tap">Tetingkap apl lain menutupi tetingkap ini. Tutupnya dan ketik lagi.</string>
+    <string name="covered_tap_list">Atau benarkan apl dalam senarai Tsuyu.</string>
 </resources>

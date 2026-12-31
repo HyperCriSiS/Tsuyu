@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s läuft nicht</string>
     <string name="home_status_service_version">Version %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Version %2$s, %1$s<br>Zum Aktualisieren auf Version %3$s erneut starten]]></string>
-    <string name="home_adb_title"><![CDATA[Über einen Computer starten]]></string>
-    <string name="home_adb_description"><![CDATA[Ohne Root wird Tsuyu über adb von einem Computer aus gestartet. Das ist nach jedem Neustart des Geräts erneut nötig. Mehr dazu in der <b><a href="%1$s">Hilfe</a></b>.]]></string>
     <string name="home_adb_button_view_help">Hilfe lesen</string>
     <string name="start_computer_steps"><![CDATA[1. Aktiviere \"USB-Debugging\" in den \"Entwickleroptionen\".<br>2. Verbinde dieses Gerät per USB-Kabel mit dem Computer und erlaube den Computer auf diesem Bildschirm.<br>3. Führe diesen Befehl in einem Terminal auf dem Computer aus. Dafür wird <a href=\"%2$s\">adb</a> benötigt.<br><br><font face=\"monospace\">%1$s</font><br><br>Dieses Fenster schließt sich, sobald Tsuyu läuft.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopieren</string>
     <string name="home_adb_dialog_view_command_button_send">Senden</string>
-    <string name="home_wireless_adb_title"><![CDATA[Mit Debugging über WLAN starten]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Ab Android 11 lässt sich Tsuyu mit Debugging über WLAN direkt auf dem Gerät starten, ohne Computer.<p>Bitte zuerst die Anleitung ansehen.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Vor Android 11 lässt sich Debugging über WLAN nur über einen Computer einschalten.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Anleitung</string>
     <string name="dialog_adb_discovery">Debugging über WLAN wird gesucht</string>
     <string name="dialog_adb_discovery_message">Bitte „Debugging über WLAN“ in den Entwickleroptionen einschalten. Es schaltet sich automatisch aus, wenn das Netzwerk wechselt.\n\nHinweis: Entwickleroptionen und USB-Debugging nicht ausschalten, sonst wird Tsuyu beendet.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Falls die Suche nicht endet, Debugging über WLAN aus- und wieder einschalten.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Bitte zuerst den geteilten Bildschirm öffnen.</string>
     <string name="adb_pairing_requires_multi_window_reason">Das System verlangt, dass der Kopplungsdialog sichtbar bleibt. Nur mit geteiltem Bildschirm sind diese App und der Systemdialog gleichzeitig zu sehen.</string>
     <string name="adb_error_key_store">Für Debugging über WLAN konnte kein Schlüssel erzeugt werden.\nVermutlich ist der KeyStore dieses Geräts defekt.</string>
-    <string name="adb_stopping_tcp">TCP-Port wird geschlossen</string>
-    <string name="adb_error_stop_tcp">ADB über TCP konnte nicht beendet werden</string>
+    <string name="adb_error_stop_tcp">Der TCP-Port von ADB konnte nicht geschlossen werden. Schalte USB-Debugging aus und wieder ein, um ihn zu schließen.</string>
     <string name="adb_pair_required">Bitte zuerst koppeln.</string>
     <string name="enable">Einschalten</string>
     <string name="development_settings">Entwickleroptionen</string>
     <string name="notification_settings">Benachrichtigungen</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu mit dem Gerät koppeln</string>
     <string name="adb_pairing_tutorial_content_notification">Eine Benachrichtigung von Tsuyu führt durch die Kopplung.</string>
     <string name="adb_pairing_tutorial_content_steps">Entwickleroptionen öffnen und USB-Debugging und Debugging über WLAN einschalten.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Auf den Text „Debugging über WLAN“ tippen, dann „Gerät über Kopplungscode koppeln“ antippen. Den Code in der Benachrichtigung eingeben.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Zurück zu Tsuyu wechseln und Tsuyu starten.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu braucht Zugriff auf das lokale Netzwerk. Das regelt die Netzwerkberechtigung.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Manche Systeme (etwa MIUI) sperren den Netzwerkzugriff für Apps im Hintergrund, auch mit Vordergrunddienst. Dort bitte die Akkuoptimierung für Tsuyu ausschalten.</string>
-    <string name="home_root_title"><![CDATA[Starten (mit Root)]]></string>
-    <string name="home_root_description"><![CDATA[Mit Magisk lässt sich %1$s ausprobieren. Für Root-Nutzer soll es Tsuyu später ersetzen. Bestehende Apps müssen dafür leicht angepasst werden, um %2$s zu nutzen.]]></string>
     <string name="home_root_button_start">Starten</string>
-    <string name="home_root_button_restart">Neu starten</string>
     <string name="home_app_management_title">App-Verwaltung</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tippen, um freigegebene Apps zu verwalten]]></string>
     <string name="home_app_management_empty">Hier erscheinen Apps, die die Shizuku-Berechtigung anfragen oder angeben.</string>
     <string name="home_automation_title">Tsuyu mit Automatisierungs-Apps steuern</string>
     <string name="home_automation_description">Apps wie Tasker und MacroDroid können Tsuyu per Intent automatisch starten, stoppen und dessen Status abfragen.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Verbergen</string>
     <string name="stealth_unhide">Sichtbar machen</string>
     <string name="settings_title">Einstellungen</string>
-    <string name="settings_behavior">Verhalten</string>
     <string name="settings_category_start">Start</string>
     <string name="settings_category_on_demand">Nur bei Bedarf ausführen</string>
     <string name="settings_category_on_demand_summary">Beide zusammen lassen Tsuyu nur laufen, solange eine ausgewählte App es benötigt.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Nach 1 Stunde</string>
     <string name="idle_stop_4h">Nach 4 Stunden</string>
     <string name="log_idle_stop">Nach Inaktivität gestoppt</string>
+    <string name="log_access_lost">Tsuyu hat die Liste der App-Zugriffe verloren. Apps müssen neu fragen, und ihre Grenzen sind weg.</string>
     <string name="settings_remind_after_boot">Nach einem Neustart ans Starten erinnern</string>
     <string name="settings_remind_after_boot_summary_boot">„Beim Booten starten“ meldet Probleme selbst</string>
     <string name="notification_service_start_open_app">Tsuyu öffnen, um es zu starten</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">In den ^1 nachsehen, ob der Fehler schon gemeldet ist.</string>
     <string name="bug_report_dialog_link_issues">bestehenden Meldungen</string>
     <string name="bug_report_dialog_method">Wer ein Konto hat, meldet den Fehler bitte auf ^1.</string>
-    <string name="bug_report_dialog_method_2">Sonst ist eine E-Mail möglich.</string>
-    <string name="bug_report_dialog_button_email">E-Mail</string>
     <string name="snackbar_invalid_port">Der Port muss zwischen 1 und 65535 liegen</string>
     <string name="snackbar_battery_optimization_home">Für Start beim Booten und Watchdog muss die Akkuoptimierung aus sein.</string>
     <string name="snackbar_battery_optimization_settings">Für diese Funktion bitte die Akkuoptimierung ausschalten.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Aktualisieren</string>
     <string name="check_for_updates">Nach Updates suchen</string>
     <string name="update_latest_installed">Die neueste Version ist bereits installiert</string>
-    <string name="update_check_failed">Suche nach Updates fehlgeschlagen</string>
+    <string name="update_check_failed">Suche nach Updates fehlgeschlagen. Prüfe die Internetverbindung und versuche es später noch einmal.</string>
     <string name="update_downloading">Update wird heruntergeladen …</string>
-    <string name="update_download_failed">Update konnte nicht heruntergeladen werden</string>
+    <string name="update_download_failed">Update konnte nicht heruntergeladen werden. Prüfe die Internetverbindung und den freien Speicher.</string>
     <string name="update_success">Update installiert</string>
     <string name="update_failed">Update fehlgeschlagen</string>
-    <string name="toast_no_email_app">Keine E-Mail-App gefunden</string>
     <string name="toast_shizuku_already_starting">Tsuyu startet bereits im Hintergrund</string>
     <string name="toast_accessibility_tv_only">Dieser Dienst ist nur für Fernseher gedacht</string>
     <string name="toast_pairing_timeout">Zeitüberschreitung bei der Kopplung</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Änderungen</string>
     <string name="about_dialog_button_close">Schließen</string>
     <string name="about_view_source_code"><![CDATA[Quelltext auf %s]]></string>
-    <string name="buy_me_a_coffee">Einen Kaffee spendieren</string>
     <string name="start">Starten</string>
     <string name="stop">Stoppen</string>
-    <string name="action_stop">Tsuyu stoppen</string>
     <string name="dialog_stop_message">Tsuyu wird gestoppt.</string>
-    <string name="notification_channel_service_status">Startstatus</string>
     <string name="notification_service_starting">Tsuyu startet …</string>
     <string name="notification_service_start_failed">Tsuyu konnte nicht starten.</string>
     <string name="start_failed_no_binder">Der Dienst wurde gestartet, hat aber innerhalb einer Minute nicht geantwortet. Versuche es noch einmal. Passiert das jedes Mal, zeigt die Diagnose, was dein Gerät braucht.</string>
     <string name="start_failed_no_binder_oppo">Der Dienst wurde gestartet, hat aber nicht geantwortet. ColorOS, OxygenOS und realme UI blockieren ihn, bis in den Entwickleroptionen „Berechtigungsüberwachung deaktivieren“ (ColorOS 17: \"Disable system optimization\") eingeschaltet ist. Schalte es ein und starte dann erneut.</string>
     <string name="start_failed_other">Die Diagnose zeigt, was fehlt. Die technischen Details stehen im Protokoll.</string>
     <string name="notification_service_start_no_root">Root-Rechte wurden nicht erteilt.</string>
-    <string name="notification_working">Läuft …</string>
     <string name="notification_channel_adb_pairing">Kopplung für Debugging über WLAN</string>
     <string name="notification_adb_pairing_input_paring_code">Kopplungscode eingeben</string>
     <string name="notification_adb_pairing_searching_for_service_title">Kopplungsdienst wird gesucht</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Wartet auf nächsten Versuch</string>
     <string name="wadb_permission_error_notification_title">Berechtigung fehlt</string>
     <string name="wadb_permission_error_notification_content">Für den Start beim Booten braucht Tsuyu WRITE_SECURE_SETTINGS. Tippen, um zu sehen, wie sie erteilt wird.</string>
-    <string name="wadb_notification_channel">Automatischer Start über ADB</string>
     <string name="watchdog_running">Watchdog läuft</string>
     <string name="watchdog_turn_off">Ausschalten</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu ist abgestürzt</string>
     <string name="watchdog_shizuku_crashed_text">Der Watchdog hat Tsuyu neu gestartet. Tippen, um zu sehen, wie sich weitere Abstürze vermeiden lassen.</string>
+    <string name="watchdog_paused_text">Tsuyu wurde mehrmals kurz nacheinander beendet, deshalb macht der Watchdog Pause. Er versucht es in 15 Minuten wieder.</string>
+    <string name="watchdog_turned_off">Watchdog ausgeschaltet</string>
+    <string name="watchdog_turn_on_again">Wieder einschalten:</string>
+    <string name="watchdog_after_reboot">Nach Neustart</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Hinweise ausschalten</string>
     <string name="success">Erfolgreich</string>
     <string name="error">Fehler</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Protokoll</string>
     <string name="tab_tools">Werkzeuge</string>
     <string name="home_status_stopped_summary">Apps, die Tsuyu nutzen, funktionieren nur, solange es läuft.</string>
+    <string name="home_status_stopped_other_user">Starte Tsuyu im Hauptprofil.</string>
     <string name="home_status_waiting_wifi">Wartet auf WLAN. Tsuyu startet automatisch, sobald WLAN verbunden ist.</string>
     <string name="home_status_boot_started">Beim Booten automatisch gestartet, %1$s</string>
     <string name="home_status_started_update">Nach einem Update neu gestartet, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Stoppen</string>
     <string name="home_setup_title">Tsuyu einrichten</string>
     <string name="home_setup_summary">Nur einmal nötig.</string>
-    <string name="home_setup_dev_options">Entwickleroptionen einschalten</string>
-    <string name="home_setup_dev_options_summary">Unter „Über das Telefon“ siebenmal auf „Build-Nummer“ tippen.</string>
-    <string name="home_setup_dev_options_done">Entwickleroptionen sind an</string>
     <string name="home_setup_pair">Mit diesem Gerät koppeln</string>
     <string name="home_setup_pair_summary">Den Kopplungscode aus „Debugging über WLAN“ in die Benachrichtigung eingeben.</string>
     <string name="home_setup_start">Tsuyu starten</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Bereit zum Start</string>
     <string name="home_check_title_warning">Vor dem Start</string>
     <string name="home_check_root">Root-Zugriff ist verfügbar</string>
-    <string name="home_check_dev_options_off">Entwickleroptionen sind aus</string>
     <string name="home_check_wifi">Mit WLAN verbunden</string>
     <string name="home_check_no_wifi">Nicht mit WLAN verbunden</string>
     <string name="home_check_no_wifi_summary">Debugging über WLAN braucht eine WLAN-Verbindung.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu sperren</string>
     <string name="settings_app_lock_summary">Biometrie oder Displaysperre abfragen, wenn Tsuyu geöffnet wird, und erneut nach einer Minute im Hintergrund</string>
     <string name="settings_announce_state">Statusänderungen melden</string>
-    <string name="settings_announce_state_summary">Broadcast %1$s mit dem Extra \"state\" (running, stopped, crashed) an Automatisierungs-Apps senden</string>
-    <string name="stealth_key_saved">Der Signaturschlüssel wurde neben der APK als %1$s gespeichert. Die verborgene Version fragt vor ihrem ersten Update nach dieser Datei. Gib sie nicht weiter.</string>
+    <string name="settings_announce_state_summary">Broadcast %1$s mit dem Extra \"state\" (running, stopped, crashed) senden. Jede App kann ihn empfangen.</string>
+    <string name="stealth_key_saved">Der Signaturschlüssel wurde neben der APK als %1$s gespeichert. Die verborgene Version fragt vor ihrem ersten Update nach dieser Datei und kann sich ohne sie nicht aktualisieren. Andere Apps dürfen sie nicht bekommen: Verschiebe sie an einen Ort, den sie nicht lesen können.</string>
+    <string name="stealth_key_deleted">Tsuyu hat jetzt seinen Signaturschlüssel und hat die Datei gelöscht.</string>
+    <string name="stealth_key_delete">Tsuyu hat jetzt seinen Signaturschlüssel. Lösche die Datei %1$s, damit keine andere App sie benutzen kann.</string>
     <string name="stealth_key_needed">Die verborgene Version braucht ihren Signaturschlüssel, um sich zu aktualisieren. Wähle die Datei %1$s, die zusammen mit der APK gespeichert wurde.</string>
     <string name="stealth_key_mismatch">Diese Datei ist nicht der Signaturschlüssel dieser App.</string>
     <string name="notification_channel_auth_errors">Authentifizierungsfehler</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell-Befehle</string>
     <string name="access_log_user_service">Benutzerdienst</string>
     <string name="scopes_title">Erlaubter Zugriff</string>
-    <string name="scopes_note">Eine App, die Shell-Befehle oder Benutzerdienste nutzen darf, kann auch alles andere. Das Ändern von Systemeigenschaften zählt als Shell-Befehl. Das Lesen ist immer erlaubt.</string>
+    <string name="scopes_note">Eine App, die Shell-Befehle oder Benutzerdienste nutzen darf, kann auch alles andere. Auch mit Systemdiensten erreicht sie das meiste davon. Das Ändern von Systemeigenschaften zählt als Shell-Befehl. Das Lesen ist immer erlaubt.</string>
     <string name="scope_binder">Systemdienste</string>
     <string name="scope_packages">Apps oder Teile davon einfrieren, verstecken, pausieren und stoppen</string>
     <string name="scope_install">Apps installieren und deinstallieren</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Telefon und Mobilfunknetz</string>
     <string name="service_sms">SMS</string>
     <string name="scopes_services_note">Solange Shell-Befehle oder Benutzerdienste erlaubt sind, kann eine App diese Beschränkung umgehen. Schalte beides aus, wenn sie sicher gelten soll. Manche Apps brauchen aber eines davon oder beides, um zu funktionieren.</string>
-    <string name="scopes_not_saved">Die Änderung konnte nicht gespeichert werden.</string>
+    <string name="scopes_not_saved">Die Änderung konnte nicht gespeichert werden. Prüfe, ob Tsuyu läuft, und versuche es noch einmal.</string>
     <string name="scope_template">Vorlage</string>
     <string name="scope_template_everything">Alles</string>
     <string name="scope_template_no_shell">Keine Shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s nutzt Tsuyu</string>
     <string name="usage_notification_many">%1$d Apps nutzen Tsuyu</string>
     <string name="settings_revoke_unused">Ungenutzten Apps den Zugriff entziehen</string>
+    <string name="settings_revoke_unused_summary">Es zählt nur die Zeit, in der Tsuyu läuft.</string>
     <string name="settings_new_app_template">Vorlage für neue Apps</string>
     <string name="revoke_unused_after_days">Nach %1$d Tagen</string>
     <string name="log_access_revoked_unused">%1$s: Zugriff entzogen, lange nicht genutzt</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Wiederherstellen</string>
     <string name="backup_restore_offer">Ein Sicherungsordner von früher wurde gefunden. Wiederherstellen?</string>
     <string name="backup_saved">Sicherung gespeichert: %1$s</string>
-    <string name="backup_failed">Die Sicherung konnte nicht gespeichert werden</string>
+    <string name="backup_failed">Die Sicherung konnte nicht gespeichert werden. Prüfe, ob der Sicherungsordner noch existiert und Tsuyu läuft.</string>
     <string name="backup_none">Keine gültige Sicherung gefunden</string>
     <string name="backup_empty_folder">Keine Sicherung im Ordner \"%1$s\". Wähle unter Sicherungsordner den Ordner mit deinen Sicherungen.</string>
     <string name="backup_last">Letzte Sicherung: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Automatisierungs-App hat sich geändert</string>
     <string name="notification_auth_signer_message">Die App, die den Intent gesendet hat, ist anders signiert als zuvor. Ist sie vertrauenswürdig, das Token unter „Intents anzeigen“ neu erzeugen.</string>
     <string name="covered_tap">Das Fenster einer anderen App verdeckt dieses. Schließe es und tippe noch einmal.</string>
+    <string name="covered_tap_list">Oder erlaube die App in der App-Liste von Tsuyu.</string>
 </resources>

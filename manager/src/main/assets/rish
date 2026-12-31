@@ -10,9 +10,12 @@ fi
 # Android 14 and later refuse a writable dex. On older versions other apps could replace it in a shared folder.
 # Root may always write, so the mode counts and not what this user may do.
 writable() {
-  case "$(/system/bin/stat -c %A "$DEX" 2>/dev/null)" in
-    *w*) return 0 ;;
+  case "$(/system/bin/stat -c '%u %A' "$DEX" 2>/dev/null)" in
     "") [ -w "$DEX" ] ;;
+    *" -"????w*|*" -"???????w*) return 0 ;;
+    # Only root can change it, which no other app is.
+    "0 -"?w*) [ -O "$DEX" ] ;;
+    *" -"?w*) return 0 ;;
     *) return 1 ;;
   esac
 }

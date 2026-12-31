@@ -42,6 +42,9 @@ class StarterActivity : AppBarActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // The process ended in the middle of a start. The port of that time may be closed by now.
+        if (savedInstanceState != null && !viewModel.started && !intent.getBooleanExtra(EXTRA_IS_ROOT, false)) return finish()
+
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setHomeAsUpIndicator(R.drawable.ic_close_24)
 
@@ -81,7 +84,7 @@ class StarterActivity : AppBarActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus && !hasStarted) {
+        if (hasFocus && !hasStarted && !isFinishing) {
             hasStarted = true
             viewModel.start(
                 intent.getBooleanExtra(EXTRA_IS_ROOT, false),
@@ -124,7 +127,8 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
         log(error = throwable)
     }
 
-    private var started = false
+    var started = false
+        private set
 
     fun start(root: Boolean, port: Int) {
         if (started) return

@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s לא פועל</string>
     <string name="home_status_service_version">גרסה %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[גרסה %2$s, %1$s<br>יש להפעיל שוב כדי לעדכן לגרסה %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[הפעלה מתוך מחשב]]></string>
-    <string name="home_adb_description"><![CDATA[ללא root, Tsuyu מופעל באמצעות adb ממחשב. צריך לעשות זאת שוב אחרי כל הפעלה מחדש של המכשיר. פרטים נוספים ב<b><a href="%1$s">עזרה</a></b>.]]></string>
     <string name="home_adb_button_view_help">קריאת העזרה</string>
     <string name="start_computer_steps"><![CDATA[1. הפעילו את \"ניפוי באגים ב-USB\" ב\"אפשרויות למפתחים\".<br>2. חברו את המכשיר הזה למחשב בכבל USB ואשרו את המחשב במסך הזה.<br>3. הריצו את הפקודה הזו במסוף במחשב. נדרש <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>החלון הזה ייסגר כש-Tsuyu יפעל.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">העתקה</string>
     <string name="home_adb_dialog_view_command_button_send">שליחה</string>
-    <string name="home_wireless_adb_title"><![CDATA[הפעלה באמצעות ניפוי באגים אלחוטי]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[מ-Android 11 ואילך אפשר להפעיל את Tsuyu באמצעות ניפוי באגים אלחוטי ישירות במכשיר הזה, בלי מחשב.<p>כדאי לקרוא קודם את המדריך שלב אחר שלב.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[לפני Android 11 אפשר להפעיל ניפוי באגים אלחוטי רק ממחשב.]]></string>
-    <string name="home_wireless_adb_view_guide_button">מדריך שלב אחר שלב</string>
     <string name="dialog_adb_discovery">מחפש ניפוי באגים אלחוטי</string>
     <string name="dialog_adb_discovery_message">יש להפעיל את \"ניפוי באגים אלחוטי\" ב\"אפשרויות מפתחים\". הוא מתכבה מעצמו כשהרשת משתנה.\n\nהערה: אין לכבות את \"אפשרויות מפתחים\" או את \"ניפוי באגים ב-USB\", אחרת Tsuyu ייעצר.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">אם החיפוש לא מסתיים, יש לכבות את \"ניפוי באגים אלחוטי\" ולהפעיל אותו שוב.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">יש לפתוח קודם מסך מפוצל.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android דורש שחלון ההתאמה יישאר גלוי. רק במסך מפוצל אפשר לראות בו-זמנית את האפליקציה הזו ואת חלון המערכת.</string>
     <string name="adb_error_key_store">לא ניתן ליצור מפתח לניפוי באגים אלחוטי.\nייתכן ש-KeyStore של המכשיר הזה פגום.</string>
-    <string name="adb_stopping_tcp">סוגר יציאת TCP</string>
-    <string name="adb_error_stop_tcp">לא ניתן לעצור את ADB דרך TCP</string>
+    <string name="adb_error_stop_tcp">לא ניתן לסגור את יציאת ה-TCP של ADB. כבו והפעילו מחדש את ניפוי באגים ב-USB כדי לסגור אותה.</string>
     <string name="adb_pair_required">יש לבצע התאמה קודם.</string>
     <string name="enable">הפעלה</string>
     <string name="development_settings">אפשרויות מפתחים</string>
     <string name="notification_settings">הגדרות התראות</string>
-    <string name="adb_pairing_tutorial_title">התאמת Tsuyu למכשיר</string>
     <string name="adb_pairing_tutorial_content_notification">התראה מ-Tsuyu מנחה בתהליך ההתאמה.</string>
     <string name="adb_pairing_tutorial_content_steps">פותחים את \"אפשרויות מפתחים\" ומפעילים את \"ניפוי באגים ב-USB\" ואת \"ניפוי באגים אלחוטי\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">מקישים על הטקסט \"ניפוי באגים אלחוטי\" ואז על \"התאמת מכשיר באמצעות קוד התאמה\". מזינים את הקוד בהתראה.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">חוזרים אל Tsuyu ומפעילים אותו.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu צריך גישה לרשת המקומית. הרשאת הרשת שולטת בכך.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">חלק מהמערכות (כמו MIUI) חוסמות גישה לרשת לאפליקציות ברקע, גם עם שירות בחזית. במערכות כאלה יש לכבות את אופטימיזציית הסוללה עבור Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[הפעלה עם root]]></string>
-    <string name="home_root_description"><![CDATA[אם משתמשים ב-Magisk, אפשר לנסות את %1$s. הוא נועד להחליף בעתיד את Tsuyu עבור משתמשי root. אפליקציות קיימות צריכות שינויים קטנים כדי להשתמש ב-%2$s.]]></string>
     <string name="home_root_button_start">הפעלה</string>
-    <string name="home_root_button_restart">הפעלה מחדש</string>
     <string name="home_app_management_title">ניהול אפליקציות</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[הקשה לניהול אפליקציות מורשות]]></string>
     <string name="home_app_management_empty">אפליקציות שמבקשות או מצהירות על הרשאת Shizuku יופיעו כאן.</string>
     <string name="home_automation_title">שליטה ב-Tsuyu באמצעות אפליקציות אוטומציה</string>
     <string name="home_automation_description">אפליקציות כמו Tasker ו-MacroDroid יכולות להפעיל ולעצור את Tsuyu ולבדוק את הסטטוס שלו אוטומטית באמצעות Intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">הסתרה</string>
     <string name="stealth_unhide">ביטול הסתרה</string>
     <string name="settings_title">הגדרות</string>
-    <string name="settings_behavior">התנהגות</string>
     <string name="settings_category_start">הפעלה</string>
     <string name="settings_category_on_demand">הרצה רק בעת הצורך</string>
     <string name="settings_category_on_demand_summary">יחד, Tsuyu פועל רק כל עוד אפליקציה שנבחרה צריכה אותו.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">אחרי שעה אחת</string>
     <string name="idle_stop_4h">אחרי 4 שעות</string>
     <string name="log_idle_stop">נעצר לאחר חוסר פעילות</string>
+    <string name="log_access_lost">Tsuyu איבד את רשימת הגישה של האפליקציות. האפליקציות צריכות לבקש שוב, וההגבלות שלהן נמחקו.</string>
     <string name="settings_remind_after_boot">תזכורת להפעלה לאחר אתחול</string>
     <string name="settings_remind_after_boot_summary_boot">„הפעלה באתחול” מדווחת על בעיות בעצמה</string>
     <string name="notification_service_start_open_app">יש לפתוח את Tsuyu כדי להפעיל אותו</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">לחפש ב-^1 אם הבאג כבר דווח.</string>
     <string name="bug_report_dialog_link_issues">דיווחים קיימים</string>
     <string name="bug_report_dialog_method">למי שיש חשבון, אפשר לדווח על הבאג ב-^1.</string>
-    <string name="bug_report_dialog_method_2">אחרת אפשר לשלוח אימייל.</string>
-    <string name="bug_report_dialog_button_email">אימייל</string>
     <string name="snackbar_invalid_port">היציאה חייבת להיות בין 1 ל-65535</string>
     <string name="snackbar_battery_optimization_home">הפעלה באתחול ו-Watchdog דורשים שאופטימיזציית הסוללה תהיה כבויה.</string>
     <string name="snackbar_battery_optimization_settings">כדי להשתמש בתכונה הזו, יש לכבות את אופטימיזציית הסוללה.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">עדכון</string>
     <string name="check_for_updates">בדיקת עדכונים</string>
     <string name="update_latest_installed">הגרסה האחרונה כבר מותקנת</string>
-    <string name="update_check_failed">לא ניתן לבדוק עדכונים</string>
+    <string name="update_check_failed">לא ניתן לבדוק עדכונים. בדקו את החיבור לאינטרנט ונסו שוב מאוחר יותר.</string>
     <string name="update_downloading">מוריד עדכון…</string>
-    <string name="update_download_failed">לא ניתן להוריד את העדכון</string>
+    <string name="update_download_failed">לא ניתן להוריד את העדכון. בדקו את החיבור לאינטרנט ואת שטח האחסון הפנוי.</string>
     <string name="update_success">העדכון הותקן</string>
     <string name="update_failed">העדכון נכשל</string>
-    <string name="toast_no_email_app">לא נמצאה אפליקציית אימייל</string>
     <string name="toast_shizuku_already_starting">Tsuyu כבר עולה ברקע</string>
     <string name="toast_accessibility_tv_only">השירות הזה מיועד לטלוויזיות בלבד</string>
     <string name="toast_pairing_timeout">הזמן שהוקצב להתאמה פג</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">יומן שינויים</string>
     <string name="about_dialog_button_close">סגירה</string>
     <string name="about_view_source_code"><![CDATA[הצגת קוד המקור ב-%s]]></string>
-    <string name="buy_me_a_coffee">לקנות לי קפה</string>
     <string name="start">הפעלה</string>
     <string name="stop">עצירה</string>
-    <string name="action_stop">עצירת Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu ייעצר.</string>
-    <string name="notification_channel_service_status">סטטוס הפעלה</string>
     <string name="notification_service_starting">Tsuyu עולה…</string>
     <string name="notification_service_start_failed">Tsuyu לא הצליח לעלות.</string>
     <string name="start_failed_no_binder">השירות הופעל אבל לא הגיב תוך דקה. נסו שוב. אם זה קורה בכל פעם, במסך האבחון תראו מה המכשיר שלכם צריך.</string>
     <string name="start_failed_no_binder_oppo">השירות הופעל אבל לא הגיב. ColorOS, OxygenOS ו-realme UI חוסמים אותו עד שהאפשרות \"השבתת ניטור ההרשאות\" (ColorOS 17: \"Disable system optimization\") מופעלת באפשרויות מפתחים. הפעילו אותה ואז הפעילו שוב.</string>
     <string name="start_failed_other">במסך האבחון תראו מה חסר. הפרטים הטכניים נמצאים ב-Log.</string>
     <string name="notification_service_start_no_root">הגישה ל-root לא אושרה.</string>
-    <string name="notification_working">מעבד…</string>
     <string name="notification_channel_adb_pairing">התאמה לניפוי באגים אלחוטי</string>
     <string name="notification_adb_pairing_input_paring_code">הזנת קוד התאמה</string>
     <string name="notification_adb_pairing_searching_for_service_title">מחפש שירות התאמה</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">ממתין לניסיון הבא</string>
     <string name="wadb_permission_error_notification_title">חסרה הרשאה</string>
     <string name="wadb_permission_error_notification_content">הפעלה באתחול דורשת את ההרשאה WRITE_SECURE_SETTINGS. הקשה להצגת הדרך להעניק אותה.</string>
-    <string name="wadb_notification_channel">הפעלה אוטומטית דרך ADB</string>
     <string name="watchdog_running">Watchdog פועל</string>
     <string name="watchdog_turn_off">כיבוי</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu קרס</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog הפעיל מחדש את Tsuyu. הקשה להצגת הדרך למנוע קריסות נוספות.</string>
+    <string name="watchdog_paused_text">Tsuyu נעצר כמה פעמים ברצף, ולכן Watchdog הושהה. הוא ינסה שוב בעוד 15 דקות.</string>
+    <string name="watchdog_turned_off">Watchdog כובה</string>
+    <string name="watchdog_turn_on_again">הפעלה מחדש:</string>
+    <string name="watchdog_after_reboot">אחרי הפעלה מחדש של המכשיר</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">כיבוי התראות</string>
     <string name="success">הצלחה</string>
     <string name="error">שגיאה</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">כלים</string>
     <string name="home_status_stopped_summary">אפליקציות שמשתמשות ב-Tsuyu פועלות רק כל עוד הוא פועל.</string>
+    <string name="home_status_stopped_other_user">יש להפעיל את Tsuyu בפרופיל הראשי.</string>
     <string name="home_status_waiting_wifi">ממתין ל-Wi-Fi. ‏Tsuyu יופעל אוטומטית ברגע שיהיה חיבור ל-Wi-Fi.</string>
     <string name="home_status_boot_started">הופעל אוטומטית באתחול, %1$s</string>
     <string name="home_status_started_update">הופעל מחדש לאחר עדכון, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">עצירה</string>
     <string name="home_setup_title">הגדרת Tsuyu</string>
     <string name="home_setup_summary">נדרש פעם אחת בלבד.</string>
-    <string name="home_setup_dev_options">הפעלת אפשרויות מפתחים</string>
-    <string name="home_setup_dev_options_summary">ב\"מידע על הטלפון\", מקישים שבע פעמים על \"מספר Build\".</string>
-    <string name="home_setup_dev_options_done">אפשרויות מפתחים מופעלות</string>
     <string name="home_setup_pair">התאמה למכשיר הזה</string>
     <string name="home_setup_pair_summary">מזינים בהתראה את קוד ההתאמה מניפוי באגים אלחוטי.</string>
     <string name="home_setup_start">הפעלת Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">מוכן להפעלה</string>
     <string name="home_check_title_warning">לפני שמתחילים</string>
     <string name="home_check_root">יש גישה ל-root</string>
-    <string name="home_check_dev_options_off">אפשרויות מפתחים כבויות</string>
     <string name="home_check_wifi">מחובר ל-Wi-Fi</string>
     <string name="home_check_no_wifi">לא מחובר ל-Wi-Fi</string>
     <string name="home_check_no_wifi_summary">ניפוי באגים אלחוטי דורש רשת Wi-Fi.</string>
@@ -478,8 +459,10 @@
     <string name="settings_app_lock">נעילת Tsuyu</string>
     <string name="settings_app_lock_summary">בקשת זיהוי ביומטרי או נעילת המסך כאשר Tsuyu נפתחת, ושוב לאחר דקה ברקע</string>
     <string name="settings_announce_state">הכרזה על שינויי מצב</string>
-    <string name="settings_announce_state_summary">שליחת השידור %1$s עם התוספת \"state\" (running, stopped, crashed) לאפליקציות אוטומציה</string>
-    <string name="stealth_key_saved">מפתח החתימה נשמר לצד ה-APK בשם %1$s. הגרסה המוסתרת תבקש את הקובץ הזה לפני העדכון הראשון שלה. אין לשתף אותו.</string>
+    <string name="settings_announce_state_summary">שליחת השידור %1$s עם התוספת \"state\" (running, stopped, crashed). כל אפליקציה יכולה לקבל אותו.</string>
+    <string name="stealth_key_saved">מפתח החתימה נשמר לצד ה-APK בשם %1$s. הגרסה המוסתרת תבקש את הקובץ הזה לפני העדכון הראשון שלה, ואינה יכולה לעדכן את עצמה בלעדיו. אסור שאפליקציות אחרות ישיגו אותו: העבירו אותו למקום שהן לא יכולות לקרוא.</string>
+    <string name="stealth_key_deleted">ל-Tsuyu יש עכשיו מפתח החתימה שלו, והוא מחק את הקובץ.</string>
+    <string name="stealth_key_delete">ל-Tsuyu יש עכשיו מפתח החתימה שלו. מחקו את הקובץ %1$s, כדי שאף אפליקציה אחרת לא תוכל להשתמש בו.</string>
     <string name="stealth_key_needed">הגרסה המוסתרת צריכה את מפתח החתימה שלה כדי לעדכן את עצמה. יש לבחור את הקובץ %1$s שנשמר יחד עם ה-APK.</string>
     <string name="stealth_key_mismatch">הקובץ הזה אינו מפתח החתימה של האפליקציה הזו.</string>
     <string name="notification_channel_auth_errors">שגיאות אימות</string>
@@ -491,7 +474,7 @@
     <string name="access_log_shell">פקודות Shell</string>
     <string name="access_log_user_service">שירות משתמש</string>
     <string name="scopes_title">גישה מותרת</string>
-    <string name="scopes_note">אפליקציה שמותר לה להשתמש בפקודות מעטפת או בשירותי משתמש יכולה לעשות גם את כל השאר. שינוי מאפייני מערכת נחשב לפקודת מעטפת. קריאתם מותרת תמיד.</string>
+    <string name="scopes_note">אפליקציה שמותר לה להשתמש בפקודות מעטפת או בשירותי משתמש יכולה לעשות גם את כל השאר. גם באמצעות שירותי מערכת היא מגיעה לרוב השאר. שינוי מאפייני מערכת נחשב לפקודת מעטפת. קריאתם מותרת תמיד.</string>
     <string name="scope_binder">שירותי מערכת</string>
     <string name="scope_packages">הקפאה, הסתרה, השהיה ועצירה של אפליקציות או של חלקים מהן</string>
     <string name="scope_install">התקנה והסרה של אפליקציות</string>
@@ -525,7 +508,7 @@
     <string name="service_phone">טלפון ורשת סלולרית</string>
     <string name="service_sms">הודעות SMS</string>
     <string name="scopes_services_note">כל עוד פקודות Shell או שירותי משתמש מותרים, אפליקציה יכולה לעקוף את ההגבלה הזו. יש לכבות את שניהם אם ההגבלה חייבת לחול. עם זאת, יש אפליקציות שזקוקות להם כדי לפעול.</string>
-    <string name="scopes_not_saved">לא ניתן היה לשמור את השינוי.</string>
+    <string name="scopes_not_saved">לא ניתן היה לשמור את השינוי. בדקו ש-Tsuyu פועל ונסו שוב.</string>
     <string name="scope_template">תבנית</string>
     <string name="scope_template_everything">הכול</string>
     <string name="scope_template_no_shell">ללא shell</string>
@@ -547,6 +530,7 @@
     <string name="usage_notification_one">%1$s משתמשת ב-Tsuyu</string>
     <string name="usage_notification_many">אפליקציות שמשתמשות ב-Tsuyu: %1$d</string>
     <string name="settings_revoke_unused">ביטול הגישה של אפליקציות שאינן בשימוש</string>
+    <string name="settings_revoke_unused_summary">רק הזמן שבו Tsuyu פועל נספר.</string>
     <string name="settings_new_app_template">תבנית לאפליקציות חדשות</string>
     <string name="revoke_unused_after_days">אחרי %1$d ימים</string>
     <string name="log_access_revoked_unused">%1$s: הגישה בוטלה, לא הייתה בשימוש זמן רב</string>
@@ -567,7 +551,7 @@
     <string name="settings_backup_restore">שחזור</string>
     <string name="backup_restore_offer">נמצאה תיקיית גיבוי מהעבר. לשחזר?</string>
     <string name="backup_saved">הגיבוי נשמר: %1$s</string>
-    <string name="backup_failed">לא ניתן היה לשמור את הגיבוי</string>
+    <string name="backup_failed">לא ניתן היה לשמור את הגיבוי. בדקו שתיקיית הגיבוי עדיין קיימת וש-Tsuyu פועל.</string>
     <string name="backup_none">לא נמצא גיבוי תקין</string>
     <string name="backup_empty_folder">אין גיבוי בתיקייה \"%1$s\". בחרו את התיקייה עם הגיבויים שלכם תחת תיקיית גיבוי.</string>
     <string name="backup_last">הגיבוי האחרון: %1$s</string>
@@ -585,4 +569,5 @@
     <string name="notification_auth_signer_title">אפליקציית האוטומציה השתנתה</string>
     <string name="notification_auth_signer_message">האפליקציה ששלחה את ה-Intent חתומה בצורה אחרת מבעבר. אם היא מהימנה, יש ליצור Token חדש תחת “הצגת Intents”.</string>
     <string name="covered_tap">חלון של אפליקציה אחרת מכסה את החלון הזה. יש לסגור אותו ולהקיש שוב.</string>
+    <string name="covered_tap_list">או אשרו את האפליקציה ברשימה של Tsuyu.</string>
 </resources>

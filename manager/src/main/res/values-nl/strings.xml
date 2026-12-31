@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s is niet actief</string>
     <string name="home_status_service_version">Versie %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versie %2$s, %1$s<br>Start opnieuw om bij te werken naar versie %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Starten via een computer]]></string>
-    <string name="home_adb_description"><![CDATA[Zonder root wordt Tsuyu met adb vanaf een computer gestart. Dit is na elke herstart van het apparaat opnieuw nodig. Zie de <b><a href="%1$s">help</a></b> voor meer informatie.]]></string>
     <string name="home_adb_button_view_help">Help lezen</string>
     <string name="start_computer_steps"><![CDATA[1. Zet \"USB-foutopsporing\" aan in \"Ontwikkelaarsopties\".<br>2. Sluit dit apparaat met een USB-kabel aan op de computer en sta de computer op dit scherm toe.<br>3. Voer deze opdracht uit in een terminal op de computer. Daarvoor is <a href=\"%2$s\">adb</a> nodig.<br><br><font face=\"monospace\">%1$s</font><br><br>Dit venster sluit zodra Tsuyu draait.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiëren</string>
     <string name="home_adb_dialog_view_command_button_send">Verzenden</string>
-    <string name="home_wireless_adb_title"><![CDATA[Starten via draadloze foutopsporing]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Vanaf Android 11 kan Tsuyu via draadloze foutopsporing direct op dit apparaat starten, zonder computer.<p>Lees eerst de stapsgewijze handleiding.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Vóór Android 11 kan draadloze foutopsporing alleen vanaf een computer worden ingeschakeld.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Stapsgewijze handleiding</string>
     <string name="dialog_adb_discovery">Zoeken naar draadloze foutopsporing</string>
     <string name="dialog_adb_discovery_message">Schakel \"Draadloze foutopsporing\" in bij \"Ontwikkelaarsopties\". Het wordt automatisch uitgeschakeld als het netwerk verandert.\n\nLet op: schakel \"Ontwikkelaarsopties\" of \"USB-foutopsporing\" niet uit, anders stopt Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Als het zoeken niet eindigt, schakel \"Draadloze foutopsporing\" dan uit en weer in.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Open eerst gesplitst scherm.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android vereist dat het koppelvenster zichtbaar blijft. Alleen in gesplitst scherm zijn deze app en het systeemvenster tegelijk te zien.</string>
     <string name="adb_error_key_store">Kan geen sleutel voor draadloze foutopsporing maken.\nDe KeyStore van dit apparaat is mogelijk defect.</string>
-    <string name="adb_stopping_tcp">TCP-poort sluiten</string>
-    <string name="adb_error_stop_tcp">Kan ADB via TCP niet stoppen</string>
+    <string name="adb_error_stop_tcp">Kan de TCP-poort van ADB niet sluiten. Zet USB-foutopsporing uit en weer aan om hem te sluiten.</string>
     <string name="adb_pair_required">Koppel eerst.</string>
     <string name="enable">Inschakelen</string>
     <string name="development_settings">Ontwikkelaarsopties</string>
     <string name="notification_settings">Meldingsinstellingen</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu met je apparaat koppelen</string>
     <string name="adb_pairing_tutorial_content_notification">Een melding van Tsuyu begeleidt je bij het koppelen.</string>
     <string name="adb_pairing_tutorial_content_steps">Open \"Ontwikkelaarsopties\" en schakel \"USB-foutopsporing\" en \"Draadloze foutopsporing\" in.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tik op de tekst \"Draadloze foutopsporing\" en tik op \"Apparaat koppelen met koppelingscode\". Voer de code in via de melding.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Ga terug naar Tsuyu en start het.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu heeft toegang tot het lokale netwerk nodig. Dit wordt geregeld door de netwerkmachtiging.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sommige systemen (zoals MIUI) blokkeren de netwerktoegang van apps op de achtergrond, ook met een voorgrondservice. Schakel op deze systemen de batterijoptimalisatie voor Tsuyu uit.</string>
-    <string name="home_root_title"><![CDATA[Starten met root]]></string>
-    <string name="home_root_description"><![CDATA[Als je Magisk gebruikt, kun je %1$s proberen. Het is bedoeld om Tsuyu in de toekomst te vervangen voor rootgebruikers. Bestaande apps moeten licht worden aangepast om %2$s te gebruiken.]]></string>
     <string name="home_root_button_start">Starten</string>
-    <string name="home_root_button_restart">Opnieuw starten</string>
     <string name="home_app_management_title">Appbeheer</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tik om toegestane apps te beheren]]></string>
     <string name="home_app_management_empty">Apps die de Shizuku-machtiging aanvragen of vermelden, verschijnen hier.</string>
     <string name="home_automation_title">Tsuyu bedienen met automatiseringsapps</string>
     <string name="home_automation_description">Apps zoals Tasker en MacroDroid kunnen Tsuyu automatisch starten en stoppen en de status ervan opvragen met intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Verbergen</string>
     <string name="stealth_unhide">Zichtbaar maken</string>
     <string name="settings_title">Instellingen</string>
-    <string name="settings_behavior">Gedrag</string>
     <string name="settings_category_start">Starten</string>
     <string name="settings_category_on_demand">Alleen uitvoeren wanneer nodig</string>
     <string name="settings_category_on_demand_summary">Samen draait Tsuyu alleen zolang een gekozen app het nodig heeft.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Na 1 uur</string>
     <string name="idle_stop_4h">Na 4 uur</string>
     <string name="log_idle_stop">Gestopt na inactiviteit</string>
+    <string name="log_access_lost">Tsuyu is de lijst met app-toegang kwijtgeraakt. Apps moeten opnieuw om toegang vragen en hun beperkingen zijn verdwenen.</string>
     <string name="settings_remind_after_boot">Herinneren aan starten na opnieuw opstarten</string>
     <string name="settings_remind_after_boot_summary_boot">“Starten bij opstarten” meldt problemen zelf</string>
     <string name="notification_service_start_open_app">Open Tsuyu om het te starten</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Doorzoek de ^1 om te zien of de bug al is gemeld.</string>
     <string name="bug_report_dialog_link_issues">bestaande meldingen</string>
     <string name="bug_report_dialog_method">Als je een account hebt, meld de bug dan op ^1.</string>
-    <string name="bug_report_dialog_method_2">Anders kun je een e-mail sturen.</string>
-    <string name="bug_report_dialog_button_email">E-mail</string>
     <string name="snackbar_invalid_port">De poort moet tussen 1 en 65535 liggen</string>
     <string name="snackbar_battery_optimization_home">Starten bij opstarten en Watchdog vereisen dat batterijoptimalisatie is uitgeschakeld.</string>
     <string name="snackbar_battery_optimization_settings">Schakel batterijoptimalisatie uit om deze functie te gebruiken.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Bijwerken</string>
     <string name="check_for_updates">Controleren op updates</string>
     <string name="update_latest_installed">De nieuwste versie is al geïnstalleerd</string>
-    <string name="update_check_failed">Kan niet controleren op updates</string>
+    <string name="update_check_failed">Kan niet controleren op updates. Controleer de internetverbinding en probeer het later opnieuw.</string>
     <string name="update_downloading">Update downloaden…</string>
-    <string name="update_download_failed">Kan de update niet downloaden</string>
+    <string name="update_download_failed">Kan de update niet downloaden. Controleer de internetverbinding en de vrije opslagruimte.</string>
     <string name="update_success">Update geïnstalleerd</string>
     <string name="update_failed">Update mislukt</string>
-    <string name="toast_no_email_app">Geen e-mailapp gevonden</string>
     <string name="toast_shizuku_already_starting">Tsuyu wordt al op de achtergrond gestart</string>
     <string name="toast_accessibility_tv_only">Deze service is alleen bedoeld voor tv\'s</string>
     <string name="toast_pairing_timeout">Time-out bij koppelen</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Wijzigingen</string>
     <string name="about_dialog_button_close">Sluiten</string>
     <string name="about_view_source_code"><![CDATA[Bekijk de broncode op %s]]></string>
-    <string name="buy_me_a_coffee">Trakteer me op een kop koffie</string>
      <string name="start">Starten</string>
      <string name="stop">Stoppen</string>
-    <string name="action_stop">Tsuyu stoppen</string>
     <string name="dialog_stop_message">Tsuyu wordt gestopt.</string>
-    <string name="notification_channel_service_status">Startstatus</string>
     <string name="notification_service_starting">Tsuyu wordt gestart…</string>
     <string name="notification_service_start_failed">Tsuyu kan niet starten.</string>
     <string name="start_failed_no_binder">De service is gestart, maar reageerde niet binnen een minuut. Probeer het opnieuw. Gebeurt dit elke keer, dan laat \"Diagnose\" zien wat je apparaat nodig heeft.</string>
     <string name="start_failed_no_binder_oppo">De service is gestart, maar reageerde niet. ColorOS, OxygenOS en realme UI blokkeren die totdat \"Toestemmingscontrole uitschakelen\" (ColorOS 17: \"Disable system optimization\") aanstaat in \"Ontwikkelaarsopties\". Zet dit aan en start daarna opnieuw.</string>
     <string name="start_failed_other">\"Diagnose\" laat zien wat er ontbreekt. De technische details staan in de log.</string>
     <string name="notification_service_start_no_root">Rootrechten zijn niet verleend.</string>
-    <string name="notification_working">Bezig…</string>
     <string name="notification_channel_adb_pairing">Koppelen voor draadloze foutopsporing</string>
     <string name="notification_adb_pairing_input_paring_code">Koppelingscode invoeren</string>
     <string name="notification_adb_pairing_searching_for_service_title">Zoeken naar koppelservice</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Wachten op de volgende poging</string>
     <string name="wadb_permission_error_notification_title">Machtiging ontbreekt</string>
     <string name="wadb_permission_error_notification_content">Starten bij opstarten vereist de machtiging WRITE_SECURE_SETTINGS. Tik om te zien hoe je die verleent.</string>
-    <string name="wadb_notification_channel">Automatisch starten via ADB</string>
     <string name="watchdog_running">Watchdog is actief</string>
     <string name="watchdog_turn_off">Uitschakelen</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu is gecrasht</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog heeft Tsuyu opnieuw gestart. Tik om te zien hoe je verdere crashes voorkomt.</string>
+    <string name="watchdog_paused_text">Tsuyu is meerdere keren achter elkaar gestopt, daarom pauzeert Watchdog. Hij probeert het over 15 minuten opnieuw.</string>
+    <string name="watchdog_turned_off">Watchdog uitgeschakeld</string>
+    <string name="watchdog_turn_on_again">Weer inschakelen:</string>
+    <string name="watchdog_after_reboot">Na opnieuw opstarten</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Waarschuwingen uitschakelen</string>
     <string name="success">Gelukt</string>
     <string name="error">Fout</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Hulpmiddelen</string>
     <string name="home_status_stopped_summary">Apps die Tsuyu gebruiken, werken alleen zolang het actief is.</string>
+    <string name="home_status_stopped_other_user">Start Tsuyu in het hoofdprofiel.</string>
     <string name="home_status_waiting_wifi">Wachten op wifi. Tsuyu start automatisch zodra er verbinding is met wifi.</string>
     <string name="home_status_boot_started">Automatisch gestart bij opstarten, %1$s</string>
     <string name="home_status_started_update">Opnieuw gestart na een update, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Stoppen</string>
     <string name="home_setup_title">Tsuyu instellen</string>
     <string name="home_setup_summary">Slechts één keer nodig.</string>
-    <string name="home_setup_dev_options">Ontwikkelaarsopties inschakelen</string>
-    <string name="home_setup_dev_options_summary">Tik bij Over de telefoon zeven keer op Buildnummer.</string>
-    <string name="home_setup_dev_options_done">Ontwikkelaarsopties zijn ingeschakeld</string>
     <string name="home_setup_pair">Koppelen met dit apparaat</string>
     <string name="home_setup_pair_summary">Voer de koppelingscode van draadloze foutopsporing in via de melding.</string>
     <string name="home_setup_start">Tsuyu starten</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Klaar om te starten</string>
     <string name="home_check_title_warning">Voordat je start</string>
     <string name="home_check_root">Roottoegang is beschikbaar</string>
-    <string name="home_check_dev_options_off">Ontwikkelaarsopties zijn uitgeschakeld</string>
     <string name="home_check_wifi">Verbonden met wifi</string>
     <string name="home_check_no_wifi">Niet verbonden met wifi</string>
     <string name="home_check_no_wifi_summary">Draadloze foutopsporing heeft een wifi-netwerk nodig.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu vergrendelen</string>
     <string name="settings_app_lock_summary">Vraag om biometrie of de schermvergrendeling wanneer Tsuyu wordt geopend, en opnieuw na een minuut op de achtergrond</string>
     <string name="settings_announce_state">Statuswijzigingen aankondigen</string>
-    <string name="settings_announce_state_summary">Stuur de broadcast %1$s met de extra \"state\" (running, stopped, crashed) naar automatiseringsapps</string>
-    <string name="stealth_key_saved">De ondertekeningssleutel is naast de APK opgeslagen als %1$s. De verborgen versie vraagt om dit bestand vóór de eerste update. Deel het niet.</string>
+    <string name="settings_announce_state_summary">Stuur de broadcast %1$s met de extra \"state\" (running, stopped, crashed). Elke app kan die ontvangen.</string>
+    <string name="stealth_key_saved">De ondertekeningssleutel is naast de APK opgeslagen als %1$s. De verborgen versie vraagt om dit bestand vóór de eerste update en kan zichzelf niet bijwerken zonder. Andere apps mogen het niet krijgen: verplaats het naar een plek die ze niet kunnen lezen.</string>
+    <string name="stealth_key_deleted">Tsuyu heeft nu zijn ondertekeningssleutel en heeft het bestand verwijderd.</string>
+    <string name="stealth_key_delete">Tsuyu heeft nu zijn ondertekeningssleutel. Verwijder het bestand %1$s, zodat geen andere app het kan gebruiken.</string>
     <string name="stealth_key_needed">De verborgen versie heeft de ondertekeningssleutel nodig om zichzelf bij te werken. Kies het bestand %1$s dat samen met de APK is opgeslagen.</string>
     <string name="stealth_key_mismatch">Dit bestand is niet de ondertekeningssleutel van deze app.</string>
     <string name="notification_channel_auth_errors">Authenticatiefouten</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell-opdrachten</string>
     <string name="access_log_user_service">Gebruikersservice</string>
     <string name="scopes_title">Toegestane toegang</string>
-    <string name="scopes_note">Een app die shell-opdrachten of gebruikersservices mag gebruiken, kan ook al het andere. Het wijzigen van systeemeigenschappen telt als shell-opdracht. Het lezen ervan is altijd toegestaan.</string>
+    <string name="scopes_note">Een app die shell-opdrachten of gebruikersservices mag gebruiken, kan ook al het andere. Ook met systeemservices komt ze bij het meeste daarvan. Het wijzigen van systeemeigenschappen telt als shell-opdracht. Het lezen ervan is altijd toegestaan.</string>
     <string name="scope_binder">Systeemservices</string>
     <string name="scope_packages">Apps of onderdelen ervan bevriezen, verbergen, opschorten en stoppen</string>
     <string name="scope_install">Apps installeren en verwijderen</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Telefoon en mobiel netwerk</string>
     <string name="service_sms">Sms-berichten</string>
     <string name="scopes_services_note">Zolang shell-opdrachten of gebruikersservices zijn toegestaan, kan een app deze beperking omzeilen. Schakel beide uit als de beperking echt moet gelden. Sommige apps hebben ze echter nodig om te werken.</string>
-    <string name="scopes_not_saved">De wijziging kon niet worden opgeslagen.</string>
+    <string name="scopes_not_saved">De wijziging kon niet worden opgeslagen. Controleer of Tsuyu actief is en probeer het opnieuw.</string>
     <string name="scope_template">Sjabloon</string>
     <string name="scope_template_everything">Alles</string>
     <string name="scope_template_no_shell">Geen shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s gebruikt Tsuyu</string>
     <string name="usage_notification_many">%1$d apps gebruiken Tsuyu</string>
     <string name="settings_revoke_unused">Toegang van ongebruikte apps intrekken</string>
+    <string name="settings_revoke_unused_summary">Alleen de tijd dat Tsuyu actief is, telt mee.</string>
     <string name="settings_new_app_template">Sjabloon voor nieuwe apps</string>
     <string name="revoke_unused_after_days">Na %1$d dagen</string>
     <string name="log_access_revoked_unused">%1$s: toegang ingetrokken, lang niet gebruikt</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Herstellen</string>
     <string name="backup_restore_offer">Er is een back-upmap van eerder gevonden. Herstellen?</string>
     <string name="backup_saved">Back-up opgeslagen: %1$s</string>
-    <string name="backup_failed">De back-up kon niet worden opgeslagen</string>
+    <string name="backup_failed">De back-up kon niet worden opgeslagen. Controleer of de back-upmap nog bestaat en of Tsuyu actief is.</string>
     <string name="backup_none">Geen geldige back-up gevonden</string>
     <string name="backup_empty_folder">Geen back-up in de map \"%1$s\". Kies de map met je back-ups onder Back-upmap.</string>
     <string name="backup_last">Laatste back-up: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Automatiseringsapp is gewijzigd</string>
     <string name="notification_auth_signer_message">De app die de intent heeft verzonden, is anders ondertekend dan voorheen. Als je de app vertrouwt, genereer het token dan opnieuw onder \"Intents tonen\".</string>
     <string name="covered_tap">Het venster van een andere app bedekt dit venster. Sluit het en tik opnieuw.</string>
+    <string name="covered_tap_list">Of sta de app toe in de lijst van Tsuyu.</string>
 </resources>

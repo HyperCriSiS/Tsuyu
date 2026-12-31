@@ -30,7 +30,7 @@ object ScopeTemplates {
     private const val KEY_KNOWN = "known_apps"
     const val MAX = 50
     private const val BUILT_IN_PREFIX = "builtin:"
-    private const val USER_PREFIX = "user:"
+    internal const val USER_PREFIX = "user:"
 
     /** Fixed: [id] is stored by the setting for new apps and never changes. */
     class BuiltIn(val id: String, val title: Int, val scopes: Int, val services: List<String> = emptyList())
@@ -132,7 +132,7 @@ object ScopeTemplates {
     fun title(context: Context, value: String?): String? = when {
         value == null -> null
         value.startsWith(BUILT_IN_PREFIX) -> BUILT_IN.find { it.id == value.removePrefix(BUILT_IN_PREFIX) }?.let { context.getString(it.title) }
-        value.startsWith(USER_PREFIX) -> value.removePrefix(USER_PREFIX)
+        value.startsWith(USER_PREFIX) -> sanitizeLabel(value.removePrefix(USER_PREFIX))
         else -> null
     }
 

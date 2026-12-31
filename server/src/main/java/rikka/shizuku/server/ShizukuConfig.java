@@ -65,6 +65,10 @@ public class ShizukuConfig {
     /** True if this stands in for a file that is gone or damaged, or if there never was one. */
     transient boolean startedEmpty;
 
+    /** Whether apps lost their access with the file, which the manager has not been told yet. Stored: this server may end first. */
+    @SerializedName("grantsLost")
+    boolean grantsLost;
+
     static ShizukuConfig empty() {
         ShizukuConfig config = new ShizukuConfig(new ArrayList<>());
         config.startedEmpty = true;
@@ -184,7 +188,10 @@ public class ShizukuConfig {
         File aside = new File(damaged.getPath() + ".damaged");
         aside.delete();
         damaged.renameTo(aside);
-        return empty();
+        ShizukuConfig config = empty();
+        // Unlike a file that is not there, this one held what the user had chosen.
+        config.grantsLost = true;
+        return config;
     }
 
     public ShizukuConfig(@NonNull List<PackageEntry> packages) {

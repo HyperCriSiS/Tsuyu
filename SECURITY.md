@@ -22,7 +22,7 @@ Tsuyu provides access to **ADB-level and/or root-level privileges**, so security
 
 When reporting a vulnerability, you may include any of the following:
 
-- Detailed step-by-step reproduction instructions (including granular or 1-by-2 steps)
+- Detailed step-by-step reproduction instructions
 - Screenshots or screen recordings
 - Logs or crash output
 - Proof-of-concept (PoC) code

@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s نہیں چل رہا</string>
     <string name="home_status_service_version">ورژن %2$s، %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[ورژن %2$s، %1$s<br>ورژن %3$s پر اپ ڈیٹ کرنے کے لیے دوبارہ شروع کریں]]></string>
-    <string name="home_adb_title"><![CDATA[کمپیوٹر کے ذریعے شروع کریں]]></string>
-    <string name="home_adb_description"><![CDATA[Root کے بغیر Tsuyu کو کمپیوٹر سے adb کے ذریعے شروع کیا جاتا ہے۔ ڈیوائس کے ہر ری بوٹ کے بعد یہ دوبارہ کرنا پڑتا ہے۔ تفصیل کے لیے <b><a href=\"%1$s\">مدد</a></b> دیکھیں۔]]></string>
     <string name="home_adb_button_view_help">مدد پڑھیں</string>
     <string name="start_computer_steps"><![CDATA[1. \"ڈیولپر کے اختیارات\" میں \"USB ڈیبگنگ\" آن کریں۔<br>2. اس آلے کو USB کیبل سے کمپیوٹر سے جوڑیں اور اس اسکرین پر کمپیوٹر کو اجازت دیں۔<br>3. کمپیوٹر کے ٹرمینل میں یہ کمانڈ چلائیں۔ اس کے لیے <a href=\"%2$s\">adb</a> درکار ہے۔<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu کے چلتے ہی یہ ونڈو بند ہو جاتی ہے۔]]></string>
     <string name="home_adb_dialog_view_command_copy_button">کاپی کریں</string>
     <string name="home_adb_dialog_view_command_button_send">بھیجیں</string>
-    <string name="home_wireless_adb_title"><![CDATA[وائرلیس ڈیبگنگ کے ذریعے شروع کریں]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 اور نئے ورژن پر Tsuyu کو کمپیوٹر کے بغیر اسی ڈیوائس پر وائرلیس ڈیبگنگ کے ذریعے شروع کیا جا سکتا ہے۔<p>براہ کرم پہلے مرحلہ وار گائیڈ پڑھیں۔]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 سے پہلے وائرلیس ڈیبگنگ صرف کمپیوٹر سے آن کی جا سکتی ہے۔]]></string>
-    <string name="home_wireless_adb_view_guide_button">مرحلہ وار گائیڈ</string>
     <string name="dialog_adb_discovery">وائرلیس ڈیبگنگ تلاش کی جا رہی ہے</string>
     <string name="dialog_adb_discovery_message">براہ کرم “ڈویلپر کے اختیارات” میں “وائرلیس ڈیبگنگ” آن کریں۔ نیٹ ورک بدلنے پر یہ خود بخود بند ہو جاتی ہے۔\n\nنوٹ: “ڈویلپر کے اختیارات” یا “USB ڈیبگنگ” بند نہ کریں، ورنہ Tsuyu رک جائے گا۔</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">اگر تلاش مکمل نہ ہو تو “وائرلیس ڈیبگنگ” بند کر کے دوبارہ آن کریں۔</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">براہ کرم پہلے اسپلٹ اسکرین کھولیں۔</string>
     <string name="adb_pairing_requires_multi_window_reason">Android کا تقاضا ہے کہ جوڑی بنانے کا ڈائیلاگ نظر آتا رہے۔ صرف اسپلٹ اسکرین میں یہ ایپ اور سسٹم ڈائیلاگ ایک ساتھ دکھائی دیتے ہیں۔</string>
     <string name="adb_error_key_store">وائرلیس ڈیبگنگ کے لیے کلید نہیں بن سکی۔\nہو سکتا ہے اس ڈیوائس کا KeyStore خراب ہو۔</string>
-    <string name="adb_stopping_tcp">TCP پورٹ بند کی جا رہی ہے</string>
-    <string name="adb_error_stop_tcp">TCP پر ADB کو روکا نہیں جا سکا</string>
+    <string name="adb_error_stop_tcp">ADB کی TCP پورٹ بند نہیں ہو سکی۔ اسے بند کرنے کے لیے USB ڈیبگنگ بند کر کے دوبارہ آن کریں۔</string>
     <string name="adb_pair_required">براہ کرم پہلے جوڑی بنائیں۔</string>
     <string name="enable">آن کریں</string>
     <string name="development_settings">ڈویلپر کے اختیارات</string>
     <string name="notification_settings">اطلاعات کی ترتیبات</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu کو اپنی ڈیوائس کے ساتھ جوڑیں</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu کی ایک اطلاع جوڑی بنانے میں آپ کی رہنمائی کرتی ہے۔</string>
     <string name="adb_pairing_tutorial_content_steps">“ڈویلپر کے اختیارات” کھولیں، پھر “USB ڈیبگنگ” اور “وائرلیس ڈیبگنگ” آن کریں۔</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">“وائرلیس ڈیبگنگ” کے متن پر ٹیپ کریں، پھر “جوڑی بنانے کے کوڈ کے ساتھ ڈیوائس جوڑیں” پر ٹیپ کریں۔ کوڈ اطلاع میں درج کریں۔</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Tsuyu پر واپس جائیں اور اسے شروع کریں۔</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu کو مقامی نیٹ ورک تک رسائی چاہیے۔ اسے نیٹ ورک کی اجازت کنٹرول کرتی ہے۔</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">کچھ سسٹمز (جیسے MIUI) فورگراؤنڈ سروس کے باوجود بیک گراؤنڈ ایپس کی نیٹ ورک تک رسائی روک دیتے ہیں۔ ایسے سسٹمز پر Tsuyu کے لیے بیٹری آپٹیمائزیشن بند کریں۔</string>
-    <string name="home_root_title"><![CDATA[Root کے ساتھ شروع کریں]]></string>
-    <string name="home_root_description"><![CDATA[اگر آپ Magisk استعمال کرتے ہیں تو %1$s آزما سکتے ہیں۔ اس کا مقصد مستقبل میں root صارفین کے لیے Tsuyu کی جگہ لینا ہے۔ موجودہ ایپس کو %2$s استعمال کرنے کے لیے چھوٹی تبدیلیاں درکار ہیں۔]]></string>
     <string name="home_root_button_start">شروع کریں</string>
-    <string name="home_root_button_restart">دوبارہ شروع کریں</string>
     <string name="home_app_management_title">ایپس کا انتظام</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[اجازت یافتہ ایپس کا انتظام کرنے کے لیے ٹیپ کریں]]></string>
     <string name="home_app_management_empty">جو ایپس Shizuku کی اجازت مانگتی یا ظاہر کرتی ہیں وہ یہاں نظر آتی ہیں۔</string>
     <string name="home_automation_title">آٹومیشن ایپس سے Tsuyu کو کنٹرول کریں</string>
     <string name="home_automation_description">Tasker اور MacroDroid جیسی ایپس Intents کے ذریعے Tsuyu کو خود بخود شروع اور بند کر سکتی ہیں اور اس کی حالت چیک کر سکتی ہیں۔</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">چھپائیں</string>
     <string name="stealth_unhide">ظاہر کریں</string>
     <string name="settings_title">ترتیبات</string>
-    <string name="settings_behavior">رویہ</string>
     <string name="settings_category_start">آغاز</string>
     <string name="settings_category_on_demand">صرف ضرورت کے وقت چلائیں</string>
     <string name="settings_category_on_demand_summary">دونوں مل کر Tsuyu کو صرف اس وقت تک چلاتے ہیں جب تک کسی منتخب ایپ کو اس کی ضرورت ہو۔</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 گھنٹے بعد</string>
     <string name="idle_stop_4h">4 گھنٹے بعد</string>
     <string name="log_idle_stop">غیر فعال رہنے کے بعد رک گیا</string>
+    <string name="log_access_lost">Tsuyu کی ایپ رسائی کی فہرست ضائع ہو گئی۔ ایپس کو دوبارہ اجازت مانگنی ہوگی، اور ان کی حدود ختم ہو گئی ہیں۔</string>
     <string name="settings_remind_after_boot">ری بوٹ کے بعد شروع کرنے کی یاد دہانی کرائیں</string>
     <string name="settings_remind_after_boot_summary_boot">«بوٹ پر شروع کریں» مسائل کی اطلاع خود دیتا ہے</string>
     <string name="notification_service_start_open_app">شروع کرنے کے لیے Tsuyu کھولیں</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">یہ دیکھنے کے لیے ^1 تلاش کریں کہ خرابی کی اطلاع پہلے ہی دی جا چکی ہے یا نہیں۔</string>
     <string name="bug_report_dialog_link_issues">موجودہ رپورٹس</string>
     <string name="bug_report_dialog_method">اگر آپ کا اکاؤنٹ ہے تو براہ کرم خرابی کی اطلاع ^1 پر دیں۔</string>
-    <string name="bug_report_dialog_method_2">ورنہ آپ ای میل بھیج سکتے ہیں۔</string>
-    <string name="bug_report_dialog_button_email">ای میل</string>
     <string name="snackbar_invalid_port">پورٹ 1 اور 65535 کے درمیان ہونی چاہیے</string>
     <string name="snackbar_battery_optimization_home">بوٹ پر شروع کرنے اور Watchdog کے لیے بیٹری آپٹیمائزیشن بند ہونی چاہیے۔</string>
     <string name="snackbar_battery_optimization_settings">اس خصوصیت کو استعمال کرنے کے لیے براہ کرم بیٹری آپٹیمائزیشن بند کریں۔</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">اپ ڈیٹ کریں</string>
     <string name="check_for_updates">اپ ڈیٹس چیک کریں</string>
     <string name="update_latest_installed">تازہ ترین ورژن پہلے ہی انسٹال ہے</string>
-    <string name="update_check_failed">اپ ڈیٹس چیک نہیں ہو سکیں</string>
+    <string name="update_check_failed">اپ ڈیٹس چیک نہیں ہو سکیں۔ انٹرنیٹ کنکشن چیک کریں اور بعد میں دوبارہ کوشش کریں۔</string>
     <string name="update_downloading">اپ ڈیٹ ڈاؤن لوڈ ہو رہی ہے…</string>
-    <string name="update_download_failed">اپ ڈیٹ ڈاؤن لوڈ نہیں ہو سکی</string>
+    <string name="update_download_failed">اپ ڈیٹ ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ کنکشن اور خالی اسٹوریج چیک کریں۔</string>
     <string name="update_success">اپ ڈیٹ انسٹال ہو گئی</string>
     <string name="update_failed">اپ ڈیٹ ناکام ہو گئی</string>
-    <string name="toast_no_email_app">کوئی ای میل ایپ نہیں ملی</string>
     <string name="toast_shizuku_already_starting">Tsuyu پہلے ہی بیک گراؤنڈ میں شروع ہو رہا ہے</string>
     <string name="toast_accessibility_tv_only">یہ سروس صرف ٹی وی کے لیے ہے</string>
     <string name="toast_pairing_timeout">جوڑی بنانے کا وقت ختم ہو گیا</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">تبدیلیاں</string>
     <string name="about_dialog_button_close">بند کریں</string>
     <string name="about_view_source_code"><![CDATA[سورس کوڈ %s پر دیکھیں]]></string>
-    <string name="buy_me_a_coffee">مجھے ایک کافی پلائیں</string>
     <string name="start">شروع کریں</string>
     <string name="stop">روکیں</string>
-    <string name="action_stop">Tsuyu روکیں</string>
     <string name="dialog_stop_message">Tsuyu رک جائے گا۔</string>
-    <string name="notification_channel_service_status">آغاز کی حالت</string>
     <string name="notification_service_starting">Tsuyu شروع ہو رہا ہے…</string>
     <string name="notification_service_start_failed">Tsuyu شروع نہیں ہو سکا۔</string>
     <string name="start_failed_no_binder">سروس شروع کی گئی لیکن ایک منٹ کے اندر جواب نہیں ملا۔ دوبارہ کوشش کریں۔ اگر ہر بار ایسا ہو تو \"تشخیص\" بتاتی ہے کہ آپ کے آلے کو کس چیز کی ضرورت ہے۔</string>
     <string name="start_failed_no_binder_oppo">سروس شروع کی گئی لیکن جواب نہیں ملا۔ ColorOS، OxygenOS اور realme UI اسے اس وقت تک بلاک رکھتے ہیں جب تک \"ڈیولپر کے اختیارات\" میں \"اجازت کی نگرانی غیر فعال کریں\" (ColorOS 17: \"Disable system optimization\") آن نہ ہو۔ اسے آن کریں، پھر دوبارہ شروع کریں۔</string>
     <string name="start_failed_other">\"تشخیص\" بتاتی ہے کہ کیا کمی ہے۔ تکنیکی تفصیلات Log میں ہیں۔</string>
     <string name="notification_service_start_no_root">Root تک رسائی نہیں دی گئی۔</string>
-    <string name="notification_working">کام جاری ہے…</string>
     <string name="notification_channel_adb_pairing">وائرلیس ڈیبگنگ کی جوڑی بنانا</string>
     <string name="notification_adb_pairing_input_paring_code">جوڑی بنانے کا کوڈ درج کریں</string>
     <string name="notification_adb_pairing_searching_for_service_title">جوڑی بنانے کی سروس تلاش کی جا رہی ہے</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">اگلی کوشش کا انتظار ہے</string>
     <string name="wadb_permission_error_notification_title">اجازت موجود نہیں</string>
     <string name="wadb_permission_error_notification_content">بوٹ پر شروع کرنے کے لیے WRITE_SECURE_SETTINGS کی اجازت درکار ہے۔ یہ اجازت دینے کا طریقہ دیکھنے کے لیے ٹیپ کریں۔</string>
-    <string name="wadb_notification_channel">ADB کے ذریعے خودکار آغاز</string>
     <string name="watchdog_running">Watchdog چل رہا ہے</string>
     <string name="watchdog_turn_off">بند کریں</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu کریش ہو گیا</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog نے Tsuyu کو دوبارہ شروع کیا۔ مزید کریش روکنے کا طریقہ دیکھنے کے لیے ٹیپ کریں۔</string>
+    <string name="watchdog_paused_text">Tsuyu لگاتار کئی بار بند ہوا، اس لیے Watchdog رک گیا ہے۔ یہ 15 منٹ بعد دوبارہ کوشش کرے گا۔</string>
+    <string name="watchdog_turned_off">Watchdog بند کر دیا گیا</string>
+    <string name="watchdog_turn_on_again">دوبارہ آن کریں:</string>
+    <string name="watchdog_after_reboot">ری سٹارٹ کے بعد</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">الرٹس بند کریں</string>
     <string name="success">کامیاب</string>
     <string name="error">خرابی</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">ٹولز</string>
     <string name="home_status_stopped_summary">Tsuyu استعمال کرنے والی ایپس صرف اسی وقت کام کرتی ہیں جب وہ چل رہا ہو۔</string>
+    <string name="home_status_stopped_other_user">مرکزی پروفائل میں Tsuyu شروع کریں۔</string>
     <string name="home_status_waiting_wifi">Wi-Fi کا انتظار ہے۔ Wi-Fi منسلک ہوتے ہی Tsuyu خود بخود شروع ہو جائے گا۔</string>
     <string name="home_status_boot_started">بوٹ پر خود بخود شروع ہوا، %1$s</string>
     <string name="home_status_started_update">اپ ڈیٹ کے بعد دوبارہ شروع ہوا، %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">روکیں</string>
     <string name="home_setup_title">Tsuyu سیٹ اپ کریں</string>
     <string name="home_setup_summary">صرف ایک بار ضروری ہے۔</string>
-    <string name="home_setup_dev_options">ڈویلپر کے اختیارات آن کریں</string>
-    <string name="home_setup_dev_options_summary">“فون کے بارے میں” میں بلڈ نمبر پر سات بار ٹیپ کریں۔</string>
-    <string name="home_setup_dev_options_done">ڈویلپر کے اختیارات آن ہیں</string>
     <string name="home_setup_pair">اس ڈیوائس کے ساتھ جوڑی بنائیں</string>
     <string name="home_setup_pair_summary">وائرلیس ڈیبگنگ سے جوڑی بنانے کا کوڈ اطلاع میں درج کریں۔</string>
     <string name="home_setup_start">Tsuyu شروع کریں</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">شروع کرنے کے لیے تیار</string>
     <string name="home_check_title_warning">شروع کرنے سے پہلے</string>
     <string name="home_check_root">Root تک رسائی دستیاب ہے</string>
-    <string name="home_check_dev_options_off">ڈویلپر کے اختیارات بند ہیں</string>
     <string name="home_check_wifi">Wi-Fi سے منسلک ہے</string>
     <string name="home_check_no_wifi">Wi-Fi سے منسلک نہیں ہے</string>
     <string name="home_check_no_wifi_summary">وائرلیس ڈیبگنگ کو Wi-Fi نیٹ ورک چاہیے۔</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu کو لاک کریں</string>
     <string name="settings_app_lock_summary">Tsuyu کھلنے پر اور پس منظر میں ایک منٹ کے بعد دوبارہ بایومیٹرکس یا اسکرین لاک طلب کریں</string>
     <string name="settings_announce_state">حالت کی تبدیلیوں کا اعلان کریں</string>
-    <string name="settings_announce_state_summary">آٹومیشن ایپس کو اضافی قدر \"state\" (running, stopped, crashed) کے ساتھ براڈکاسٹ %1$s بھیجیں</string>
-    <string name="stealth_key_saved">دستخطی کلید APK کے ساتھ %1$s کے نام سے محفوظ کر دی گئی ہے۔ چھپا ہوا ورژن اپنی پہلی اپ ڈیٹ سے پہلے یہ فائل مانگے گا۔ اسے کسی کے ساتھ شیئر نہ کریں۔</string>
+    <string name="settings_announce_state_summary">اضافی قدر \"state\" (running, stopped, crashed) کے ساتھ براڈکاسٹ %1$s بھیجیں۔ کوئی بھی ایپ اسے وصول کر سکتی ہے۔</string>
+    <string name="stealth_key_saved">دستخطی کلید APK کے ساتھ %1$s کے نام سے محفوظ کر دی گئی ہے۔ چھپا ہوا ورژن اپنی پہلی اپ ڈیٹ سے پہلے یہ فائل مانگے گا اور اس کے بغیر خود کو اپ ڈیٹ نہیں کر سکتا۔ دوسری ایپس کو یہ نہیں ملنی چاہیے: اسے ایسی جگہ منتقل کریں جہاں سے وہ اسے پڑھ نہ سکیں۔</string>
+    <string name="stealth_key_deleted">Tsuyu کے پاس اب اپنی دستخطی کلید ہے اور اس نے فائل حذف کر دی ہے۔</string>
+    <string name="stealth_key_delete">Tsuyu کے پاس اب اپنی دستخطی کلید ہے۔ فائل %1$s حذف کریں تاکہ کوئی اور ایپ اسے استعمال نہ کر سکے۔</string>
     <string name="stealth_key_needed">چھپے ہوئے ورژن کو خود کو اپ ڈیٹ کرنے کے لیے اپنی دستخطی کلید درکار ہے۔ APK کے ساتھ محفوظ کی گئی فائل %1$s منتخب کریں۔</string>
     <string name="stealth_key_mismatch">یہ فائل اس ایپ کی دستخطی کلید نہیں ہے۔</string>
     <string name="notification_channel_auth_errors">تصدیق کی خرابیاں</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">شیل کمانڈز</string>
     <string name="access_log_user_service">یوزر سروس</string>
     <string name="scopes_title">اجازت یافتہ رسائی</string>
-    <string name="scopes_note">جو ایپ شیل کمانڈز یا یوزر سروسز استعمال کر سکتی ہے، وہ باقی سب کچھ بھی کر سکتی ہے۔ سسٹم پراپرٹیز بدلنا شیل کمانڈ شمار ہوتا ہے۔ انہیں پڑھنے کی ہمیشہ اجازت ہے۔</string>
+    <string name="scopes_note">جو ایپ شیل کمانڈز یا یوزر سروسز استعمال کر سکتی ہے، وہ باقی سب کچھ بھی کر سکتی ہے۔ سسٹم سروسز کے ذریعے بھی وہ باقی میں سے زیادہ تر تک پہنچ جاتی ہے۔ سسٹم پراپرٹیز بدلنا شیل کمانڈ شمار ہوتا ہے۔ انہیں پڑھنے کی ہمیشہ اجازت ہے۔</string>
     <string name="scope_binder">سسٹم سروسز</string>
     <string name="scope_packages">ایپس یا ان کے حصوں کو منجمد، چھپائیں، معطل اور بند کریں</string>
     <string name="scope_install">ایپس انسٹال اور ان انسٹال کریں</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">فون اور موبائل نیٹ ورک</string>
     <string name="service_sms">ٹیکسٹ پیغامات</string>
     <string name="scopes_services_note">جب تک شیل کمانڈز یا یوزر سروسز کی اجازت ہے، ایپ اس حد سے بچ سکتی ہے۔ اگر حد کا لازماً برقرار رہنا ضروری ہے تو دونوں بند کریں۔ تاہم کچھ ایپس کو کام کرنے کے لیے ان کی ضرورت ہوتی ہے۔</string>
-    <string name="scopes_not_saved">تبدیلی محفوظ نہیں ہو سکی۔</string>
+    <string name="scopes_not_saved">تبدیلی محفوظ نہیں ہو سکی۔ چیک کریں کہ Tsuyu چل رہا ہے اور دوبارہ کوشش کریں۔</string>
     <string name="scope_template">ٹیمپلیٹ</string>
     <string name="scope_template_everything">سب کچھ</string>
     <string name="scope_template_no_shell">شیل کے بغیر</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s Tsuyu استعمال کر رہی ہے</string>
     <string name="usage_notification_many">%1$d ایپس Tsuyu استعمال کر رہی ہیں</string>
     <string name="settings_revoke_unused">غیر استعمال شدہ ایپس کی رسائی ختم کریں</string>
+    <string name="settings_revoke_unused_summary">صرف وہ وقت شمار ہوتا ہے جب Tsuyu چل رہا ہو۔</string>
     <string name="settings_new_app_template">نئی ایپس کے لیے ٹیمپلیٹ</string>
     <string name="revoke_unused_after_days">%1$d دن بعد</string>
     <string name="log_access_revoked_unused">%1$s: رسائی ختم کر دی گئی، طویل عرصے سے استعمال نہیں ہوئی</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">بحال کریں</string>
     <string name="backup_restore_offer">پہلے کا ایک بیک اپ فولڈر ملا ہے۔ بحال کریں؟</string>
     <string name="backup_saved">بیک اپ محفوظ ہو گیا: %1$s</string>
-    <string name="backup_failed">بیک اپ محفوظ نہیں ہو سکا</string>
+    <string name="backup_failed">بیک اپ محفوظ نہیں ہو سکا۔ چیک کریں کہ بیک اپ فولڈر اب بھی موجود ہے اور Tsuyu چل رہا ہے۔</string>
     <string name="backup_none">کوئی درست بیک اپ نہیں ملا</string>
     <string name="backup_empty_folder">فولڈر \"%1$s\" میں کوئی بیک اپ نہیں ہے۔ اپنے بیک اپ والا فولڈر بیک اپ فولڈر کے تحت منتخب کریں۔</string>
     <string name="backup_last">آخری بیک اپ: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">آٹومیشن ایپ بدل گئی ہے</string>
     <string name="notification_auth_signer_message">Intent بھیجنے والی ایپ پہلے سے مختلف طریقے سے دستخط شدہ ہے۔ اگر آپ کو اس پر بھروسا ہے تو “Intents دیکھیں” کے تحت Token دوبارہ بنائیں۔</string>
     <string name="covered_tap">کسی دوسری ایپ کی ونڈو اس کے اوپر ہے۔ اسے بند کریں اور دوبارہ تھپتھپائیں۔</string>
+    <string name="covered_tap_list">یا Tsuyu کی فہرست میں ایپ کو اجازت دیں۔</string>
 </resources>

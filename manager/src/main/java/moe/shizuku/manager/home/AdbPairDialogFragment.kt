@@ -206,7 +206,8 @@ class AdbPairDialogFragment : DialogFragment() {
 
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
-        (activity as? AdbPairingTutorialActivity)?.onPairingDialogClosed(paired)
+        // Not when the guide is only built anew, as for the split screen: the dialog comes back then.
+        if (paired || !isStateSaved) (activity as? AdbPairingTutorialActivity)?.onPairingDialogClosed(paired)
     }
 
     fun show(fragmentManager: FragmentManager) {

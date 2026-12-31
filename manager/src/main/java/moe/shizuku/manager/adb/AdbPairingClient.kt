@@ -191,7 +191,7 @@ class AdbPairingClient(private val host: String, private val port: Int, private 
         inputStream = DataInputStream(sslSocket.inputStream)
         outputStream = DataOutputStream(sslSocket.outputStream)
 
-        val pairCodeBytes = pairCode.toByteArray()
+        val pairCodeBytes = pairingDigits(pairCode).toByteArray()
         // The public API exists from Android 12; older versions only have the hidden Conscrypt one.
         val keyMaterial = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             SSLSockets.exportKeyingMaterial(sslSocket, kExportedKeyLabel, null, kExportedKeySize)
@@ -296,3 +296,6 @@ class AdbPairingClient(private val host: String, private val port: Int, private 
         external fun available(): Boolean
     }
 }
+
+/** The code as Android shows it: some keyboards type the digits of their own script. */
+internal fun pairingDigits(code: String): String = code.filter(Char::isDigit).map { Character.digit(it, 10) }.joinToString("")

@@ -1,10 +1,15 @@
 package moe.shizuku.manager.utils
 
+import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.database.ContentObserver
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import moe.shizuku.manager.R
@@ -39,13 +44,36 @@ enum class DeathCause(val title: Int) {
     companion object {
         /** How long after a USB change or screen off a death still counts as its result. */
         const val WINDOW_MS = 15_000L
+        private const val OWN_CHANGE_MS = 2_000L
         private const val USB_STATE = "android.hardware.usb.action.USB_STATE"
         private val XIAOMI = setOf("xiaomi", "redmi", "poco")
 
         // Uptime of the last event, or a value far in the past. Only known while the app process lives.
         @Volatile private var usbChangedAt = Long.MIN_VALUE / 2
         @Volatile private var screenOffAt = Long.MIN_VALUE / 2
+        @Volatile private var usbDebuggingChangedAt = Long.MIN_VALUE / 2
+        @Volatile private var ownChangeAt = Long.MIN_VALUE / 2
         @Volatile private var watchedSince = Long.MAX_VALUE / 2
+
+        /** Tsuyu itself is about to switch USB debugging. */
+        fun onOwnUsbDebuggingChange() {
+            ownChangeAt = SystemClock.elapsedRealtime()
+        }
+
+        /**
+         * Whether the server ended because someone just switched USB debugging off. Android and manufacturers switch
+         * it, too, but hardly while the device is in use. [on] is null where Android hides the setting. Wireless
+         * debugging does not count: Android turns that off whenever the Wi-Fi is gone.
+         */
+        internal fun isTurnedOffByUser(on: Boolean?, inUse: Boolean, now: Long, changedAt: Long): Boolean =
+            on != true && inUse && now - changedAt in 0..WINDOW_MS
+
+        fun isTurnedOffByUser(context: Context): Boolean = isTurnedOffByUser(
+            SettingsHelper.isUsbOn(context),
+            context.getSystemService(PowerManager::class.java).isInteractive &&
+                !context.getSystemService(KeyguardManager::class.java).isKeyguardLocked,
+            SystemClock.elapsedRealtime(), usbDebuggingChangedAt
+        )
 
         /**
          * [watched] is whether the app process was kept alive up to the death. A cached process gets its
@@ -70,6 +98,14 @@ enum class DeathCause(val title: Int) {
                     else if (!isInitialStickyBroadcast) usbChangedAt = now
                 }
             }
+            context.contentResolver.registerContentObserver(
+                Settings.Global.getUriFor(Settings.Global.ADB_ENABLED), false,
+                object : ContentObserver(Handler(Looper.getMainLooper())) {
+                    override fun onChange(selfChange: Boolean) {
+                        val now = SystemClock.elapsedRealtime()
+                        if (now - ownChangeAt > OWN_CHANGE_MS) usbDebuggingChangedAt = now
+                    }
+                })
             val filter = IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(USB_STATE) }
             // Both are protected system broadcasts. Below Android 13 the AndroidX helper would demand a
             // permission the manifest removes, so use the plain call there.

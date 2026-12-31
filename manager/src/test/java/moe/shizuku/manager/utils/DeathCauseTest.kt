@@ -1,6 +1,8 @@
 package moe.shizuku.manager.utils
 
 import moe.shizuku.manager.R
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -70,5 +72,17 @@ class DeathCauseTest {
     fun logDetailRoundTrips() {
         assertEquals(DeathCause.USB_CHANGED, DeathCause.of(DeathCause.USB_CHANGED.name))
         assertNull(DeathCause.of(""))
+    }
+
+    @Test
+    fun `only USB debugging switched off on a device in use counts as the wish of the user`() {
+        val now = 100_000L
+        assertTrue(DeathCause.isTurnedOffByUser(on = false, inUse = true, now, now - 1_000))
+        // Android 17 hides the value.
+        assertTrue(DeathCause.isTurnedOffByUser(on = null, inUse = true, now, now - 1_000))
+        assertFalse(DeathCause.isTurnedOffByUser(on = true, inUse = true, now, now - 1_000))
+        assertFalse(DeathCause.isTurnedOffByUser(on = false, inUse = false, now, now - 1_000))
+        // It was off before, and the server ended with wireless debugging.
+        assertFalse(DeathCause.isTurnedOffByUser(on = false, inUse = true, now, Long.MIN_VALUE / 2))
     }
 }

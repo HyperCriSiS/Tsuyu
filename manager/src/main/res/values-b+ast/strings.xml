@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s nun ta executándose</string>
     <string name="home_status_service_version">Versión %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versión %2$s, %1$s<br>Aniciar otra vez p\'anovar a la versión %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Aniciar conectándose a un ordenador]]></string>
-    <string name="home_adb_description"><![CDATA[Ensin root, Tsuyu anícia con adb dende un ordenador. Esto vuelve ser necesario tres cada reaniciu del preséu. Consulta l\'<b><a href="%1$s">ayuda</a></b> pa más detalles.]]></string>
     <string name="home_adb_button_view_help">Lleer l\'ayuda</string>
     <string name="start_computer_steps"><![CDATA[1. Activa la \"Depuración USB\" nes \"Opciones de desendolcador\".<br>2. Conecta esti preséu al ordenador con un cable USB y permite l\'ordenador nesta pantalla.<br>3. Executa esti comandu nuna terminal nel ordenador. Fai falta <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Esta ventana zarra namás que Tsuyu tea executándose.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copiar</string>
     <string name="home_adb_dialog_view_command_button_send">Unviar</string>
-    <string name="home_wireless_adb_title"><![CDATA[Aniciar per aciu de la depuración inalámbrica]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Dende Android 11, Tsuyu pue aniciase per aciu de la depuración inalámbrica direutamente nesti preséu, ensin ordenador.<p>Llee primero la guía pasu a pasu.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Enantes d\'Android 11, la depuración inalámbrica namás pue activase dende un ordenador.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Guía pasu a pasu</string>
     <string name="dialog_adb_discovery">Guetando la depuración inalámbrica</string>
     <string name="dialog_adb_discovery_message">Activa la \"Depuración inalámbrica\" nes \"Opciones de desendolcador\". Desactívase sola cuando camuda la rede.\n\nAvisu: nun desactives les \"Opciones de desendolcador\" nin la \"Depuración USB\", o Tsuyu va parar.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si la gueta nun acaba, desactiva la \"Depuración inalámbrica\" y vuelvi activala.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Abri primero la pantalla estremada.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android esixe que\'l diálogu d\'enllaz siga visible. Namás la pantalla estremada amuesa esta aplicación y el diálogu del sistema al empar.</string>
     <string name="adb_error_key_store">Nun se pue crear una clave pa la depuración inalámbrica.\nPue qu\'el KeyStore d\'esti preséu tea toyíu.</string>
-    <string name="adb_stopping_tcp">Zarrando\'l puertu TCP</string>
-    <string name="adb_error_stop_tcp">Nun se pue parar ADB per TCP</string>
+    <string name="adb_error_stop_tcp">Nun se pue zarrar el puertu TCP d\'ADB. Desactiva y volvi activar la depuración per USB pa zarralu.</string>
     <string name="adb_pair_required">Enllaza primero.</string>
     <string name="enable">Activar</string>
     <string name="development_settings">Opciones de desendolcador</string>
     <string name="notification_settings">Axustes de notificaciones</string>
-    <string name="adb_pairing_tutorial_title">Enllazar Tsuyu col preséu</string>
     <string name="adb_pairing_tutorial_content_notification">Una notificación de Tsuyu guíate pel enllaz.</string>
     <string name="adb_pairing_tutorial_content_steps">Abri les \"Opciones de desendolcador\" y activa la \"Depuración USB\" y la \"Depuración inalámbrica\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Toca\'l testu \"Depuración inalámbrica\" y depués \"Enllazar preséu con códigu d\'enllaz\". Introduz el códigu na notificación.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Vuelvi a Tsuyu y anícialu.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu necesita accesu a la rede llocal. El permisu de rede controla esto.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Dellos sistemes (como MIUI) bloquien l\'accesu a la rede a les aplicaciones en segundu planu, magar tengan un serviciu en primer planu. Nesos sistemes, desactiva l\'optimización de batería pa Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Aniciar con root]]></string>
-    <string name="home_root_description"><![CDATA[Si uses Magisk, pues prebar %1$s. Ta pensáu pa que nel futuru troquie a Tsuyu pa los usuarios de root. Les aplicaciones esistentes necesiten cambeos pequeños pa usar %2$s.]]></string>
     <string name="home_root_button_start">Aniciar</string>
-    <string name="home_root_button_restart">Reaniciar</string>
     <string name="home_app_management_title">Xestión d\'aplicaciones</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Toca pa xestionar les aplicaciones permitíes]]></string>
     <string name="home_app_management_empty">Equí apaecen les aplicaciones que piden o declaren el permisu de Shizuku.</string>
     <string name="home_automation_title">Controla Tsuyu con aplicaciones d\'automatización</string>
     <string name="home_automation_description">Aplicaciones como Tasker y MacroDroid puen aniciar y parar Tsuyu y comprobar el so estáu automáticamente con intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Anubrir</string>
     <string name="stealth_unhide">Desanubrir</string>
     <string name="settings_title">Axustes</string>
-    <string name="settings_behavior">Comportamientu</string>
     <string name="settings_category_start">Aniciu</string>
     <string name="settings_category_on_demand">Executar namás cuando faiga falta</string>
     <string name="settings_category_on_demand_summary">Xuntos, Tsuyu namás funciona mentanto una aplicación escoyida lu precise.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Dempués d\'1 hora</string>
     <string name="idle_stop_4h">Dempués de 4 hores</string>
     <string name="log_idle_stop">Paró tres un periodu d\'inactividá</string>
+    <string name="log_access_lost">Tsuyu perdió la llista d\'accesos de les aplicaciones. Les aplicaciones tienen de volver pidilu y les sos llendes desapaecieron.</string>
     <string name="settings_remind_after_boot">Recordame aniciar tres reaniciar el preséu</string>
     <string name="settings_remind_after_boot_summary_boot">«Aniciar al arrancar» yá avisa de los problemes</string>
     <string name="notification_service_start_open_app">Abri Tsuyu p\'anicialu</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Gueta ente los ^1 pa ver si\'l fallu yá s\'informó.</string>
     <string name="bug_report_dialog_link_issues">problemes esistentes</string>
     <string name="bug_report_dialog_method">Si tienes una cuenta, informa del fallu en ^1.</string>
-    <string name="bug_report_dialog_method_2">Si non, pues unviar un corréu electrónicu.</string>
-    <string name="bug_report_dialog_button_email">Corréu electrónicu</string>
     <string name="snackbar_invalid_port">El puertu tien de tar ente 1 y 65535</string>
     <string name="snackbar_battery_optimization_home">Aniciar al arrancar y Watchdog necesiten l\'optimización de batería desactivada.</string>
     <string name="snackbar_battery_optimization_settings">Desactiva l\'optimización de batería p\'usar esta función.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Anovar</string>
     <string name="check_for_updates">Buscar anovamientos</string>
     <string name="update_latest_installed">Yá ta instalada la versión más recién</string>
-    <string name="update_check_failed">Nun se puen buscar anovamientos</string>
+    <string name="update_check_failed">Nun se puen buscar anovamientos. Comprueba la conexón a internet y volvi tentalo más sero.</string>
     <string name="update_downloading">Baxando l\'anovamientu…</string>
-    <string name="update_download_failed">Nun se pue baxar l\'anovamientu</string>
+    <string name="update_download_failed">Nun se pue baxar l\'anovamientu. Comprueba la conexón a internet y l\'almacenamientu llibre.</string>
     <string name="update_success">Anovamientu instaláu</string>
     <string name="update_failed">Falló l\'anovamientu</string>
-    <string name="toast_no_email_app">Nun s\'alcontró nenguna aplicación de corréu</string>
     <string name="toast_shizuku_already_starting">Tsuyu yá s\'anicia en segundu planu</string>
     <string name="toast_accessibility_tv_only">Esti serviciu ta pensáu namás pa televisores</string>
     <string name="toast_pairing_timeout">Escosó\'l tiempu del enllaz</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Rexistru de cambeos</string>
     <string name="about_dialog_button_close">Zarrar</string>
     <string name="about_view_source_code"><![CDATA[Ver el códigu fonte en %s]]></string>
-    <string name="buy_me_a_coffee">Convidame a un café</string>
     <string name="start">Aniciar</string>
     <string name="stop">Parar</string>
-    <string name="action_stop">Parar Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu va parar.</string>
-    <string name="notification_channel_service_status">Estáu del aniciu</string>
     <string name="notification_service_starting">Tsuyu ta aniciándose…</string>
     <string name="notification_service_start_failed">Tsuyu nun pudo aniciase.</string>
     <string name="start_failed_no_binder">El serviciu anicióse pero nun respondió nun minutu. Volvi tentalo. Si pasa siempres, Diagnósticu amuesa lo que necesita\'l to preséu.</string>
     <string name="start_failed_no_binder_oppo">El serviciu anicióse pero nun respondió. ColorOS, OxygenOS y realme UI bloquiénlu fasta que \"Desactivar la supervisión de permisos\" (ColorOS 17: \"Disable system optimization\") tea activao nes Opciones de desendolcador. Actívalo y vuelvi aniciar.</string>
     <string name="start_failed_other">Diagnósticu amuesa lo que falta. Los detalles téunicos tán nel rexistru.</string>
     <string name="notification_service_start_no_root">Nun se concedió l\'accesu root.</string>
-    <string name="notification_working">Trabayando…</string>
     <string name="notification_channel_adb_pairing">Enllaz de la depuración inalámbrica</string>
     <string name="notification_adb_pairing_input_paring_code">Introduz el códigu d\'enllaz</string>
     <string name="notification_adb_pairing_searching_for_service_title">Guetando\'l serviciu d\'enllaz</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Esperando al siguiente intentu</string>
     <string name="wadb_permission_error_notification_title">Falta un permisu</string>
     <string name="wadb_permission_error_notification_content">L\'aniciu al arrancar necesita el permisu WRITE_SECURE_SETTINGS. Toca pa ver cómo concedelu.</string>
-    <string name="wadb_notification_channel">Aniciu automáticu per ADB</string>
     <string name="watchdog_running">Watchdog ta executándose</string>
     <string name="watchdog_turn_off">Desactivar</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu falló</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog reanició Tsuyu. Toca pa ver cómo evitar más fallos.</string>
+    <string name="watchdog_paused_text">Tsuyu paróse delles vegaes siguíes, polo que Watchdog fixo una posa. Vuelve intentalo en 15 minutos.</string>
+    <string name="watchdog_turned_off">Watchdog desactivóse</string>
+    <string name="watchdog_turn_on_again">Volver activar:</string>
+    <string name="watchdog_after_reboot">Tres reaniciar</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Desactivar les alertes</string>
     <string name="success">Correutu</string>
     <string name="error">Error</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Rexistru</string>
     <string name="tab_tools">Ferramientes</string>
     <string name="home_status_stopped_summary">Les aplicaciones que usen Tsuyu namás funcionen mentanto s\'executa.</string>
+    <string name="home_status_stopped_other_user">Anicia Tsuyu nel perfil principal.</string>
     <string name="home_status_waiting_wifi">Esperando pol Wi-Fi. Tsuyu aníciase automáticamente en cuantes se conecte al Wi-Fi.</string>
     <string name="home_status_boot_started">Aniciáu automáticamente al arrancar, %1$s</string>
     <string name="home_status_started_update">Reaniciáu tres un anovamientu, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Parar</string>
     <string name="home_setup_title">Configurar Tsuyu</string>
     <string name="home_setup_summary">Namás fai falta una vegada.</string>
-    <string name="home_setup_dev_options">Activar les opciones de desendolcador</string>
-    <string name="home_setup_dev_options_summary">En Tocante al teléfonu, toca siete vegaes el Númberu de compilación.</string>
-    <string name="home_setup_dev_options_done">Les opciones de desendolcador tán activaes</string>
     <string name="home_setup_pair">Enllazar con esti preséu</string>
     <string name="home_setup_pair_summary">Introduz na notificación el códigu d\'enllaz de la depuración inalámbrica.</string>
     <string name="home_setup_start">Aniciar Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Preparáu pa aniciar</string>
     <string name="home_check_title_warning">Enantes d\'aniciar</string>
     <string name="home_check_root">L\'accesu root ta disponible</string>
-    <string name="home_check_dev_options_off">Les opciones de desendolcador tán desactivaes</string>
     <string name="home_check_wifi">Conectáu al Wi-Fi</string>
     <string name="home_check_no_wifi">Nun ta conectáu al Wi-Fi</string>
     <string name="home_check_no_wifi_summary">La depuración inalámbrica necesita una rede Wi-Fi.</string>
@@ -478,8 +459,10 @@
     <string name="settings_app_lock">Bloquiar Tsuyu</string>
     <string name="settings_app_lock_summary">Pidir la biometría o\'l bloquéu de pantalla al abrir Tsuyu, y otra vez tres un minutu en segundu planu</string>
     <string name="settings_announce_state">Anunciar los cambeos d\'estáu</string>
-    <string name="settings_announce_state_summary">Unviar la emisión %1$s col extra \"state\" (running, stopped, crashed) a les aplicaciones d\'automatización</string>
-    <string name="stealth_key_saved">La clave de robla guardóse xunto al APK como %1$s. La versión anubrida pide esti ficheru enantes del primer anovamientu. Nun lu compartas.</string>
+    <string name="settings_announce_state_summary">Unviar la emisión %1$s col extra \"state\" (running, stopped, crashed). Cualesquier aplicación pue recibila.</string>
+    <string name="stealth_key_saved">La clave de robla guardóse xunto al APK como %1$s. La versión anubrida pide esti ficheru enantes del primer anovamientu y nun pue anovase ensin él. Les demás aplicaciones nun tienen de tener accesu a él: muévilu a un sitiu que nun puean lleer.</string>
+    <string name="stealth_key_deleted">Tsuyu yá tien la so clave de robla y desanició\'l ficheru.</string>
+    <string name="stealth_key_delete">Tsuyu yá tien la so clave de robla. Desanicia\'l ficheru %1$s pa que nenguna otra aplicación pueda usalu.</string>
     <string name="stealth_key_needed">La versión anubrida precisa la so clave de robla p\'anovase. Escueyi\'l ficheru %1$s que se guardó xunto al APK.</string>
     <string name="stealth_key_mismatch">Esti ficheru nun ye la clave de robla d\'esta aplicación.</string>
     <string name="notification_channel_auth_errors">Errores d\'autenticación</string>
@@ -491,7 +474,7 @@
     <string name="access_log_shell">Comandos de shell</string>
     <string name="access_log_user_service">Serviciu d\'usuariu</string>
     <string name="scopes_title">Accesu permitíu</string>
-    <string name="scopes_note">Una aplicación que pue usar comandos de shell o servicios d\'usuariu pue facer tamién tolo demás. Camudar propiedaes del sistema cunta como comandu de shell. Lleeles ta siempres permitío.</string>
+    <string name="scopes_note">Una aplicación que pue usar comandos de shell o servicios d\'usuariu pue facer tamién tolo demás. Colos servicios del sistema tamién llega a la mayor parte del restu. Camudar propiedaes del sistema cunta como comandu de shell. Lleeles ta siempres permitío.</string>
     <string name="scope_binder">Servicios del sistema</string>
     <string name="scope_packages">Conxelar, anubrir, suspender y parar aplicaciones o les sos partes</string>
     <string name="scope_install">Instalar y desinstalar aplicaciones</string>
@@ -525,7 +508,7 @@
     <string name="service_phone">Teléfonu y rede móvil</string>
     <string name="service_sms">Mensaxes de testu</string>
     <string name="scopes_services_note">Mentes tean permitíos los comandos de shell o los servicios d\'usuariu, una aplicación pue saltase esta llimitación. Desactiva dambos si la llimitación tien de cumplise. Con too, delles aplicaciones precísenlos pa funcionar.</string>
-    <string name="scopes_not_saved">Nun se pudo guardar el cambéu.</string>
+    <string name="scopes_not_saved">Nun se pudo guardar el cambéu. Comprueba que Tsuyu ta executándose y volvi tentalo.</string>
     <string name="scope_template">Plantía</string>
     <string name="scope_template_everything">Too</string>
     <string name="scope_template_no_shell">Ensin shell</string>
@@ -547,6 +530,7 @@
     <string name="usage_notification_one">%1$s ta usando Tsuyu</string>
     <string name="usage_notification_many">%1$d aplicaciones tán usando Tsuyu</string>
     <string name="settings_revoke_unused">Quitar l\'accesu a les aplicaciones ensin usar</string>
+    <string name="settings_revoke_unused_summary">Namái cunta\'l tiempu nel que Tsuyu ta executándose.</string>
     <string name="settings_new_app_template">Plantía pa les aplicaciones nueves</string>
     <string name="revoke_unused_after_days">Dempués de %1$d díes</string>
     <string name="log_access_revoked_unused">%1$s: accesu quitáu, ensin usar dende hai tiempu</string>
@@ -567,7 +551,7 @@
     <string name="settings_backup_restore">Restaurar</string>
     <string name="backup_restore_offer">Atopóse una carpeta de copies de seguranza d\'enantes. ¿Restaurar?</string>
     <string name="backup_saved">Copia guardada: %1$s</string>
-    <string name="backup_failed">Nun se pudo guardar la copia de seguranza</string>
+    <string name="backup_failed">Nun se pudo guardar la copia de seguranza. Comprueba que la carpeta de copies entá esiste y que Tsuyu ta executándose.</string>
     <string name="backup_none">Nun s\'atopó nenguna copia de seguranza válida</string>
     <string name="backup_empty_folder">Nun hai nenguna copia de seguranza na carpeta \"%1$s\". Escueye la carpeta coles tos copies de seguranza en Carpeta de copies de seguranza.</string>
     <string name="backup_last">Última copia: %1$s</string>
@@ -585,4 +569,5 @@
     <string name="notification_auth_signer_title">L\'aplicación d\'automatización camudó</string>
     <string name="notification_auth_signer_message">L\'aplicación qu\'unvió l\'intent ta roblada d\'otra manera qu\'enantes. Si t\'enfotes nella, xenera\'l token otra vez en \"Ver los intents\".</string>
     <string name="covered_tap">La ventana d\'otra aplicación tapa esta. Ciérrala y toca otra vegada.</string>
+    <string name="covered_tap_list">O permite l\'aplicación na llista de Tsuyu.</string>
 </resources>

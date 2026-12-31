@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s no s\'està executant</string>
     <string name="home_status_service_version">Versió %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versió %2$s, %1$s<br>Torna a iniciar per actualitzar a la versió %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Inicia des d\'un ordinador]]></string>
-    <string name="home_adb_description"><![CDATA[Sense root, Tsuyu s\'inicia amb adb des d\'un ordinador. Això cal fer-ho de nou cada cop que es reinicia el dispositiu. Consulta l\'<b><a href="%1$s">ajuda</a></b> per a més detalls.]]></string>
     <string name="home_adb_button_view_help">Llegeix l\'ajuda</string>
     <string name="start_computer_steps"><![CDATA[1. Activeu la \"Depuració USB\" a \"Opcions per a desenvolupadors\".<br>2. Connecteu aquest dispositiu a l\'ordinador amb un cable USB i permeteu l\'ordinador en aquesta pantalla.<br>3. Executeu aquesta ordre en un terminal a l\'ordinador. Cal <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Aquesta finestra es tanca quan Tsuyu s\'estigui executant.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copia</string>
     <string name="home_adb_dialog_view_command_button_send">Envia</string>
-    <string name="home_wireless_adb_title"><![CDATA[Inicia amb la depuració sense fil]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[A Android 11 i posterior, Tsuyu es pot iniciar amb la depuració sense fil directament en aquest dispositiu, sense ordinador.<p>Llegeix primer la guia pas a pas.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Abans d\'Android 11, la depuració sense fil només es pot activar des d\'un ordinador.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Guia pas a pas</string>
     <string name="dialog_adb_discovery">S\'està cercant la depuració sense fil</string>
     <string name="dialog_adb_discovery_message">Activa la «Depuració sense fil» a les «Opcions per a desenvolupadors». Es desactiva sola quan canvia la xarxa.\n\nNota: no desactivis les «Opcions per a desenvolupadors» ni la «Depuració per USB», o Tsuyu s\'aturarà.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Si la cerca no acaba, desactiva i torna a activar la «Depuració sense fil».</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Obre primer la pantalla dividida.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android exigeix que el diàleg de vinculació continuï visible. Només la pantalla dividida mostra aquesta aplicació i el diàleg del sistema alhora.</string>
     <string name="adb_error_key_store">No es pot crear una clau per a la depuració sense fil.\nÉs possible que el KeyStore d\'aquest dispositiu estigui malmès.</string>
-    <string name="adb_stopping_tcp">S\'està tancant el port TCP</string>
-    <string name="adb_error_stop_tcp">No es pot aturar ADB per TCP</string>
+    <string name="adb_error_stop_tcp">No es pot tancar el port TCP d\'ADB. Desactiva i torna a activar la depuració per USB per tancar-lo.</string>
     <string name="adb_pair_required">Vincula primer.</string>
     <string name="enable">Activa</string>
     <string name="development_settings">Opcions per a desenvolupadors</string>
     <string name="notification_settings">Configuració de notificacions</string>
-    <string name="adb_pairing_tutorial_title">Vincula Tsuyu amb el dispositiu</string>
     <string name="adb_pairing_tutorial_content_notification">Una notificació de Tsuyu et guia durant la vinculació.</string>
     <string name="adb_pairing_tutorial_content_steps">Obre les «Opcions per a desenvolupadors» i activa la «Depuració per USB» i la «Depuració sense fil».</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Toca el text «Depuració sense fil» i, després, «Vincula el dispositiu amb un codi de vinculació». Introdueix el codi a la notificació.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Torna a Tsuyu i inicia\'l.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu necessita accés a la xarxa local. El permís de xarxa ho controla.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Alguns sistemes (com MIUI) bloquegen l\'accés a la xarxa a les aplicacions en segon pla, fins i tot amb un servei en primer pla. En aquests sistemes, desactiva l\'optimització de la bateria per a Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Inicia amb root]]></string>
-    <string name="home_root_description"><![CDATA[Si fas servir Magisk, pots provar %1$s. Està pensat per substituir Tsuyu per als usuaris de root en el futur. Les aplicacions existents necessiten petits canvis per fer servir %2$s.]]></string>
     <string name="home_root_button_start">Inicia</string>
-    <string name="home_root_button_restart">Reinicia</string>
     <string name="home_app_management_title">Gestió d\'aplicacions</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Toca per gestionar les aplicacions permeses]]></string>
     <string name="home_app_management_empty">Aquí apareixen les aplicacions que sol·liciten o declaren el permís de Shizuku.</string>
     <string name="home_automation_title">Controla Tsuyu amb aplicacions d\'automatització</string>
     <string name="home_automation_description">Aplicacions com Tasker i MacroDroid poden iniciar i aturar Tsuyu i comprovar-ne l\'estat automàticament amb intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Amaga</string>
     <string name="stealth_unhide">Mostra</string>
     <string name="settings_title">Configuració</string>
-    <string name="settings_behavior">Comportament</string>
     <string name="settings_category_start">Inici</string>
     <string name="settings_category_on_demand">Executa només quan calgui</string>
     <string name="settings_category_on_demand_summary">Junts, Tsuyu només funciona mentre una aplicació triada el necessita.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Després d\'1 hora</string>
     <string name="idle_stop_4h">Després de 4 hores</string>
     <string name="log_idle_stop">Aturat després d\'un període d\'inactivitat</string>
+    <string name="log_access_lost">Tsuyu ha perdut la llista d\'accessos de les aplicacions. Les aplicacions l\'han de tornar a demanar i els seus límits han desaparegut.</string>
     <string name="settings_remind_after_boot">Recorda\'m que l\'iniciï després de reiniciar</string>
     <string name="settings_remind_after_boot_summary_boot">«Inicia en arrencar» ja informa dels problemes</string>
     <string name="notification_service_start_open_app">Obre Tsuyu per iniciar-lo</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Cerca als ^1 per saber si l\'error ja s\'ha informat.</string>
     <string name="bug_report_dialog_link_issues">problemes existents</string>
     <string name="bug_report_dialog_method">Si tens un compte, informa de l\'error a ^1.</string>
-    <string name="bug_report_dialog_method_2">Si no, pots enviar un correu electrònic.</string>
-    <string name="bug_report_dialog_button_email">Correu electrònic</string>
     <string name="snackbar_invalid_port">El port ha d\'estar entre 1 i 65535</string>
     <string name="snackbar_battery_optimization_home">Inicia en arrencar i Watchdog necessiten que l\'optimització de la bateria estigui desactivada.</string>
     <string name="snackbar_battery_optimization_settings">Desactiva l\'optimització de la bateria per fer servir aquesta funció.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Actualitza</string>
     <string name="check_for_updates">Cerca actualitzacions</string>
     <string name="update_latest_installed">La darrera versió ja està instal·lada</string>
-    <string name="update_check_failed">No s\'han pogut cercar actualitzacions</string>
+    <string name="update_check_failed">No s\'han pogut cercar actualitzacions. Comprova la connexió a internet i torna-ho a provar més tard.</string>
     <string name="update_downloading">S\'està baixant l\'actualització…</string>
-    <string name="update_download_failed">No es pot baixar l\'actualització</string>
+    <string name="update_download_failed">No es pot baixar l\'actualització. Comprova la connexió a internet i l\'espai lliure.</string>
     <string name="update_success">Actualització instal·lada</string>
     <string name="update_failed">L\'actualització ha fallat</string>
-    <string name="toast_no_email_app">No s\'ha trobat cap aplicació de correu</string>
     <string name="toast_shizuku_already_starting">Tsuyu ja s\'està iniciant en segon pla</string>
     <string name="toast_accessibility_tv_only">Aquest servei només està pensat per a televisors</string>
     <string name="toast_pairing_timeout">S\'ha esgotat el temps de vinculació</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Registre de canvis</string>
     <string name="about_dialog_button_close">Tanca</string>
     <string name="about_view_source_code"><![CDATA[Consulta el codi font a %s]]></string>
-    <string name="buy_me_a_coffee">Convida\'m a un cafè</string>
     <string name="start">Inicia</string>
     <string name="stop">Atura</string>
-    <string name="action_stop">Atura Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu s\'aturarà.</string>
-    <string name="notification_channel_service_status">Estat d\'inici</string>
     <string name="notification_service_starting">Tsuyu s\'està iniciant…</string>
     <string name="notification_service_start_failed">Tsuyu no s\'ha pogut iniciar.</string>
     <string name="start_failed_no_binder">El servei s\'ha iniciat, però no ha respost en un minut. Torneu-ho a provar. Si passa cada vegada, Diagnòstic mostra què necessita el vostre dispositiu.</string>
     <string name="start_failed_no_binder_oppo">El servei s\'ha iniciat, però no ha respost. ColorOS, OxygenOS i realme UI el bloquegen fins que «Desactiva la supervisió de permisos» (ColorOS 17: \"Disable system optimization\") estigui activat a les Opcions per a desenvolupadors. Activeu-ho i torneu a iniciar.</string>
     <string name="start_failed_other">Diagnòstic mostra què falta. Els detalls tècnics són al registre.</string>
     <string name="notification_service_start_no_root">No s\'ha concedit l\'accés root.</string>
-    <string name="notification_working">Treballant…</string>
     <string name="notification_channel_adb_pairing">Vinculació de la depuració sense fil</string>
     <string name="notification_adb_pairing_input_paring_code">Introdueix el codi de vinculació</string>
     <string name="notification_adb_pairing_searching_for_service_title">S\'està cercant el servei de vinculació</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Esperant el pròxim intent</string>
     <string name="wadb_permission_error_notification_title">Falta un permís</string>
     <string name="wadb_permission_error_notification_content">L\'inici en arrencar necessita el permís WRITE_SECURE_SETTINGS. Toca per veure com concedir-lo.</string>
-    <string name="wadb_notification_channel">Inici automàtic per ADB</string>
     <string name="watchdog_running">Watchdog s\'està executant</string>
     <string name="watchdog_turn_off">Desactiva</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu ha fallat</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog ha reiniciat Tsuyu. Toca per veure com evitar més errors.</string>
+    <string name="watchdog_paused_text">Tsuyu s\'ha aturat diverses vegades seguides, així que Watchdog s\'ha posat en pausa. Ho tornarà a provar d\'aquí a 15 minuts.</string>
+    <string name="watchdog_turned_off">Watchdog s\'ha desactivat</string>
+    <string name="watchdog_turn_on_again">Torna a activar:</string>
+    <string name="watchdog_after_reboot">Després de reiniciar</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Desactiva les alertes</string>
     <string name="success">Correcte</string>
     <string name="error">Error</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Registre</string>
     <string name="tab_tools">Eines</string>
     <string name="home_status_stopped_summary">Les aplicacions que fan servir Tsuyu només funcionen mentre s\'executa.</string>
+    <string name="home_status_stopped_other_user">Inicieu Tsuyu al perfil principal.</string>
     <string name="home_status_waiting_wifi">S\'està esperant el Wi-Fi. Tsuyu s\'iniciarà automàticament quan es connecti al Wi-Fi.</string>
     <string name="home_status_boot_started">Iniciat automàticament en arrencar, %1$s</string>
     <string name="home_status_started_update">Reiniciat després d\'una actualització, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Atura</string>
     <string name="home_setup_title">Configura Tsuyu</string>
     <string name="home_setup_summary">Només cal fer-ho una vegada.</string>
-    <string name="home_setup_dev_options">Activa les opcions per a desenvolupadors</string>
-    <string name="home_setup_dev_options_summary">A Informació del telèfon, toca set vegades el Número de compilació.</string>
-    <string name="home_setup_dev_options_done">Les opcions per a desenvolupadors estan activades</string>
     <string name="home_setup_pair">Vincula amb aquest dispositiu</string>
     <string name="home_setup_pair_summary">Introdueix a la notificació el codi de vinculació de la depuració sense fil.</string>
     <string name="home_setup_start">Inicia Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">A punt per iniciar</string>
     <string name="home_check_title_warning">Abans de començar</string>
     <string name="home_check_root">L\'accés root està disponible</string>
-    <string name="home_check_dev_options_off">Les opcions per a desenvolupadors estan desactivades</string>
     <string name="home_check_wifi">Connectat al Wi-Fi</string>
     <string name="home_check_no_wifi">No connectat al Wi-Fi</string>
     <string name="home_check_no_wifi_summary">La depuració sense fil necessita una xarxa Wi-Fi.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Bloca Tsuyu</string>
     <string name="settings_app_lock_summary">Demana la biometria o el bloqueig de pantalla en obrir Tsuyu, i de nou després d\'un minut en segon pla</string>
     <string name="settings_announce_state">Anuncia els canvis d\'estat</string>
-    <string name="settings_announce_state_summary">Envia l\'emissió %1$s amb l\'extra \"state\" (running, stopped, crashed) a les aplicacions d\'automatització</string>
-    <string name="stealth_key_saved">La clau de signatura s\'ha desat al costat de l\'APK com a %1$s. La versió amagada demana aquest fitxer abans de la primera actualització. No el comparteixis.</string>
+    <string name="settings_announce_state_summary">Envia l\'emissió %1$s amb l\'extra \"state\" (running, stopped, crashed). Qualsevol aplicació la pot rebre.</string>
+    <string name="stealth_key_saved">La clau de signatura s\'ha desat al costat de l\'APK com a %1$s. La versió amagada demana aquest fitxer abans de la primera actualització i no es pot actualitzar sense ell. Les altres aplicacions no l\'han d\'obtenir: mou-lo a un lloc que no puguin llegir.</string>
+    <string name="stealth_key_deleted">Tsuyu ja té la seva clau de signatura i ha suprimit el fitxer.</string>
+    <string name="stealth_key_delete">Tsuyu ja té la seva clau de signatura. Suprimeix el fitxer %1$s perquè cap altra aplicació no el pugui utilitzar.</string>
     <string name="stealth_key_needed">La versió amagada necessita la seva clau de signatura per actualitzar-se. Tria el fitxer %1$s que es va desar juntament amb l\'APK.</string>
     <string name="stealth_key_mismatch">Aquest fitxer no és la clau de signatura d\'aquesta aplicació.</string>
     <string name="notification_channel_auth_errors">Errors d\'autenticació</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Ordres de shell</string>
     <string name="access_log_user_service">Servei d\'usuari</string>
     <string name="scopes_title">Accés permès</string>
-    <string name="scopes_note">Una aplicació que pot utilitzar ordres de shell o serveis d\'usuari també pot fer tota la resta. Canviar propietats del sistema compta com una ordre de shell. Llegir-les sempre està permès.</string>
+    <string name="scopes_note">Una aplicació que pot utilitzar ordres de shell o serveis d\'usuari també pot fer tota la resta. Amb els serveis del sistema també arriba a la major part de la resta. Canviar propietats del sistema compta com una ordre de shell. Llegir-les sempre està permès.</string>
     <string name="scope_binder">Serveis del sistema</string>
     <string name="scope_packages">Congelar, amagar, suspendre i aturar aplicacions o les seves parts</string>
     <string name="scope_install">Instal·lar i desinstal·lar aplicacions</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Telèfon i xarxa mòbil</string>
     <string name="service_sms">Missatges de text</string>
     <string name="scopes_services_note">Mentre es permetin ordres de shell o serveis d\'usuari, una aplicació pot eludir aquest límit. Desactiveu-los tots dos si el límit s\'ha de complir. Tanmateix, algunes aplicacions els necessiten per funcionar.</string>
-    <string name="scopes_not_saved">No s\'ha pogut desar el canvi.</string>
+    <string name="scopes_not_saved">No s\'ha pogut desar el canvi. Comprova que Tsuyu s\'està executant i torna-ho a provar.</string>
     <string name="scope_template">Plantilla</string>
     <string name="scope_template_everything">Tot</string>
     <string name="scope_template_no_shell">Sense shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s està utilitzant Tsuyu</string>
     <string name="usage_notification_many">%1$d aplicacions estan utilitzant Tsuyu</string>
     <string name="settings_revoke_unused">Retira l\'accés de les aplicacions no utilitzades</string>
+    <string name="settings_revoke_unused_summary">Només compta el temps en què Tsuyu s\'està executant.</string>
     <string name="settings_new_app_template">Plantilla per a aplicacions noves</string>
     <string name="revoke_unused_after_days">Després de %1$d dies</string>
     <string name="log_access_revoked_unused">%1$s: accés retirat, no s\'ha utilitzat des de fa temps</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Restaura</string>
     <string name="backup_restore_offer">S\'ha trobat una carpeta de còpies de seguretat d\'abans. Voleu restaurar?</string>
     <string name="backup_saved">Còpia de seguretat desada: %1$s</string>
-    <string name="backup_failed">No s\'ha pogut desar la còpia de seguretat</string>
+    <string name="backup_failed">No s\'ha pogut desar la còpia de seguretat. Comprova que la carpeta de còpies encara existeix i que Tsuyu s\'està executant.</string>
     <string name="backup_none">No s\'ha trobat cap còpia de seguretat vàlida</string>
     <string name="backup_empty_folder">No hi ha cap còpia de seguretat a la carpeta \"%1$s\". Trieu la carpeta amb les vostres còpies de seguretat a Carpeta de còpies de seguretat.</string>
     <string name="backup_last">Última còpia de seguretat: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">L\'aplicació d\'automatització ha canviat</string>
     <string name="notification_auth_signer_message">L\'aplicació que ha enviat l\'intent està signada de manera diferent que abans. Si hi confies, torna a generar el token a «Mostra els intents».</string>
     <string name="covered_tap">La finestra d\'una altra aplicació tapa aquesta. Tanqueu-la i torneu a tocar.</string>
+    <string name="covered_tap_list">O permeteu l\'aplicació a la llista de Tsuyu.</string>
 </resources>

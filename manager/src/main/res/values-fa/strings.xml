@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s در حال اجرا نیست</string>
     <string name="home_status_service_version">نسخه %2$s، %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[نسخه %2$s، %1$s<br>برای به‌روزرسانی به نسخه %3$s دوباره شروع کنید]]></string>
-    <string name="home_adb_title"><![CDATA[شروع از طریق رایانه]]></string>
-    <string name="home_adb_description"><![CDATA[بدون root، Tsuyu با adb از یک رایانه شروع می‌شود. این کار پس از هر راه‌اندازی مجدد دستگاه دوباره لازم است. برای جزئیات، <b><a href="%1$s">راهنما</a></b> را ببینید.]]></string>
     <string name="home_adb_button_view_help">خواندن راهنما</string>
     <string name="start_computer_steps"><![CDATA[1. \"اشکال‌زدایی USB\" را در \"گزینه‌های توسعه‌دهنده\" روشن کنید.<br>2. این دستگاه را با کابل USB به رایانه وصل کنید و در همین صفحه به رایانه اجازه دهید.<br>3. این فرمان را در پایانهٔ رایانه اجرا کنید. برای آن <a href=\"%2$s\">adb</a> لازم است.<br><br><font face=\"monospace\">%1$s</font><br><br>وقتی Tsuyu اجرا شود، این پنجره بسته می‌شود.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">کپی</string>
     <string name="home_adb_dialog_view_command_button_send">ارسال</string>
-    <string name="home_wireless_adb_title"><![CDATA[شروع با اشکال‌زدایی بی‌سیم]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[در Android 11 و جدیدتر، Tsuyu می‌تواند با اشکال‌زدایی بی‌سیم مستقیماً روی همین دستگاه و بدون رایانه شروع شود.<p>لطفاً ابتدا راهنمای گام‌به‌گام را بخوانید.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[پیش از Android 11، اشکال‌زدایی بی‌سیم را فقط از طریق رایانه می‌توان روشن کرد.]]></string>
-    <string name="home_wireless_adb_view_guide_button">راهنمای گام‌به‌گام</string>
     <string name="dialog_adb_discovery">در حال جست‌وجوی اشکال‌زدایی بی‌سیم</string>
     <string name="dialog_adb_discovery_message">لطفاً «اشکال‌زدایی بی‌سیم» را در «گزینه‌های برنامه‌نویس» روشن کنید. با تغییر شبکه، خودش خاموش می‌شود.\n\nنکته: «گزینه‌های برنامه‌نویس» یا «اشکال‌زدایی USB» را خاموش نکنید، وگرنه Tsuyu متوقف می‌شود.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">اگر جست‌وجو تمام نشد، «اشکال‌زدایی بی‌سیم» را خاموش و دوباره روشن کنید.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">لطفاً ابتدا صفحه تقسیم‌شده را باز کنید.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android لازم می‌داند که پنجره جفت‌سازی قابل‌مشاهده بماند. فقط در صفحه تقسیم‌شده این برنامه و پنجره سیستم هم‌زمان دیده می‌شوند.</string>
     <string name="adb_error_key_store">ساخت کلید برای اشکال‌زدایی بی‌سیم ممکن نیست.\nشاید KeyStore این دستگاه خراب باشد.</string>
-    <string name="adb_stopping_tcp">در حال بستن TCP port</string>
-    <string name="adb_error_stop_tcp">توقف ADB روی TCP ممکن نیست</string>
+    <string name="adb_error_stop_tcp">بستن درگاه TCP مربوط به ADB ممکن نیست. برای بستن آن، اشکال‌زدایی USB را خاموش و دوباره روشن کنید.</string>
     <string name="adb_pair_required">لطفاً ابتدا جفت‌سازی کنید.</string>
     <string name="enable">روشن کردن</string>
     <string name="development_settings">گزینه‌های برنامه‌نویس</string>
     <string name="notification_settings">تنظیمات اعلان</string>
-    <string name="adb_pairing_tutorial_title">جفت کردن Tsuyu با دستگاه</string>
     <string name="adb_pairing_tutorial_content_notification">اعلانی از Tsuyu شما را در جفت‌سازی راهنمایی می‌کند.</string>
     <string name="adb_pairing_tutorial_content_steps">«گزینه‌های برنامه‌نویس» را باز کنید و «اشکال‌زدایی USB» و «اشکال‌زدایی بی‌سیم» را روشن کنید.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">روی متن «اشکال‌زدایی بی‌سیم» و سپس روی «جفت کردن دستگاه با کد جفت‌سازی» ضربه بزنید. کد را در اعلان وارد کنید.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">به Tsuyu برگردید و آن را شروع کنید.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu به شبکه محلی دسترسی نیاز دارد. این دسترسی را مجوز شبکه کنترل می‌کند.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">برخی سیستم‌ها (مانند MIUI) دسترسی برنامه‌های پس‌زمینه به شبکه را حتی با سرویس پیش‌زمینه مسدود می‌کنند. در این سیستم‌ها، بهینه‌سازی باتری را برای Tsuyu خاموش کنید.</string>
-    <string name="home_root_title"><![CDATA[شروع با root]]></string>
-    <string name="home_root_description"><![CDATA[اگر از Magisk استفاده می‌کنید، می‌توانید %1$s را امتحان کنید. قرار است در آینده برای کاربران root جایگزین Tsuyu شود. برنامه‌های موجود برای استفاده از %2$s به تغییرات کوچکی نیاز دارند.]]></string>
     <string name="home_root_button_start">شروع</string>
-    <string name="home_root_button_restart">راه‌اندازی مجدد</string>
     <string name="home_app_management_title">مدیریت برنامه‌ها</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[برای مدیریت برنامه‌های مجاز ضربه بزنید]]></string>
     <string name="home_app_management_empty">برنامه‌هایی که مجوز Shizuku را درخواست یا اعلام می‌کنند اینجا نمایش داده می‌شوند.</string>
     <string name="home_automation_title">کنترل Tsuyu با برنامه‌های خودکارسازی</string>
     <string name="home_automation_description">برنامه‌هایی مانند Tasker و MacroDroid می‌توانند Tsuyu را با intent به‌طور خودکار شروع و متوقف کنند و وضعیت آن را بررسی کنند.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">پنهان کردن</string>
     <string name="stealth_unhide">نمایان کردن</string>
     <string name="settings_title">تنظیمات</string>
-    <string name="settings_behavior">رفتار</string>
     <string name="settings_category_start">شروع</string>
     <string name="settings_category_on_demand">اجرا فقط هنگام نیاز</string>
     <string name="settings_category_on_demand_summary">با هم، Tsuyu فقط تا وقتی اجرا می‌شود که یک برنامه انتخاب‌شده به آن نیاز دارد.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">پس از ۱ ساعت</string>
     <string name="idle_stop_4h">پس از ۴ ساعت</string>
     <string name="log_idle_stop">پس از بی‌کاری متوقف شد</string>
+    <string name="log_access_lost">Tsuyu فهرست دسترسی برنامه‌ها را از دست داد. برنامه‌ها باید دوباره درخواست دهند و محدودیت‌هایشان از بین رفته است.</string>
     <string name="settings_remind_after_boot">یادآوری شروع پس از راه‌اندازی مجدد</string>
     <string name="settings_remind_after_boot_summary_boot">«شروع هنگام راه‌اندازی» خودش مشکلات را گزارش می‌کند</string>
     <string name="notification_service_start_open_app">برای شروع، Tsuyu را باز کنید</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">در ^1 جست‌وجو کنید که آیا اشکال قبلاً گزارش شده است.</string>
     <string name="bug_report_dialog_link_issues">گزارش‌های موجود</string>
     <string name="bug_report_dialog_method">اگر حساب کاربری دارید، لطفاً اشکال را در ^1 گزارش کنید.</string>
-    <string name="bug_report_dialog_method_2">در غیر این صورت می‌توانید ایمیل بفرستید.</string>
-    <string name="bug_report_dialog_button_email">ایمیل</string>
     <string name="snackbar_invalid_port">port باید بین 1 و 65535 باشد</string>
     <string name="snackbar_battery_optimization_home">«شروع هنگام راه‌اندازی» و Watchdog به خاموش بودن بهینه‌سازی باتری نیاز دارند.</string>
     <string name="snackbar_battery_optimization_settings">برای استفاده از این قابلیت، لطفاً بهینه‌سازی باتری را خاموش کنید.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">به‌روزرسانی</string>
     <string name="check_for_updates">بررسی به‌روزرسانی</string>
     <string name="update_latest_installed">آخرین نسخه از قبل نصب شده است</string>
-    <string name="update_check_failed">بررسی به‌روزرسانی ممکن نشد</string>
+    <string name="update_check_failed">بررسی به‌روزرسانی ممکن نشد. اتصال اینترنت را بررسی کنید و بعداً دوباره تلاش کنید.</string>
     <string name="update_downloading">در حال دانلود به‌روزرسانی…</string>
-    <string name="update_download_failed">دانلود به‌روزرسانی ممکن نیست</string>
+    <string name="update_download_failed">دانلود به‌روزرسانی ممکن نیست. اتصال اینترنت و فضای خالی ذخیره‌سازی را بررسی کنید.</string>
     <string name="update_success">به‌روزرسانی نصب شد</string>
     <string name="update_failed">به‌روزرسانی ناموفق بود</string>
-    <string name="toast_no_email_app">برنامه ایمیلی پیدا نشد</string>
     <string name="toast_shizuku_already_starting">Tsuyu از قبل در پس‌زمینه در حال شروع است</string>
     <string name="toast_accessibility_tv_only">این سرویس فقط برای تلویزیون‌هاست</string>
     <string name="toast_pairing_timeout">زمان جفت‌سازی تمام شد</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">تغییرات</string>
     <string name="about_dialog_button_close">بستن</string>
     <string name="about_view_source_code"><![CDATA[مشاهده کد منبع در %s]]></string>
-    <string name="buy_me_a_coffee">یک قهوه به من هدیه بدهید</string>
     <string name="start">شروع</string>
     <string name="stop">توقف</string>
-    <string name="action_stop">توقف Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu متوقف می‌شود.</string>
-    <string name="notification_channel_service_status">وضعیت شروع</string>
     <string name="notification_service_starting">Tsuyu در حال شروع است…</string>
     <string name="notification_service_start_failed">Tsuyu شروع نشد.</string>
     <string name="start_failed_no_binder">سرویس راه‌اندازی شد اما ظرف یک دقیقه پاسخ نداد. دوباره امتحان کنید. اگر هر بار این اتفاق می‌افتد، عیب‌یابی نشان می‌دهد دستگاهتان به چه چیزی نیاز دارد.</string>
     <string name="start_failed_no_binder_oppo">سرویس راه‌اندازی شد اما پاسخ نداد. ColorOS، OxygenOS و realme UI تا زمانی که «غیرفعال کردن نظارت بر مجوزها» (ColorOS 17: \"Disable system optimization\") در گزینه‌های برنامه‌نویس روشن نشود آن را مسدود می‌کنند. آن را روشن کنید و دوباره شروع کنید.</string>
     <string name="start_failed_other">عیب‌یابی نشان می‌دهد چه چیزی کم است. جزئیات فنی در Log است.</string>
     <string name="notification_service_start_no_root">دسترسی root داده نشد.</string>
-    <string name="notification_working">در حال کار…</string>
     <string name="notification_channel_adb_pairing">جفت‌سازی اشکال‌زدایی بی‌سیم</string>
     <string name="notification_adb_pairing_input_paring_code">وارد کردن کد جفت‌سازی</string>
     <string name="notification_adb_pairing_searching_for_service_title">در حال جست‌وجوی سرویس جفت‌سازی</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">در انتظار تلاش بعدی</string>
     <string name="wadb_permission_error_notification_title">مجوز وجود ندارد</string>
     <string name="wadb_permission_error_notification_content">«شروع هنگام راه‌اندازی» به مجوز WRITE_SECURE_SETTINGS نیاز دارد. برای دیدن روش اعطای آن ضربه بزنید.</string>
-    <string name="wadb_notification_channel">شروع خودکار از طریق ADB</string>
     <string name="watchdog_running">Watchdog در حال اجراست</string>
     <string name="watchdog_turn_off">خاموش کردن</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu از کار افتاد</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog، Tsuyu را دوباره شروع کرد. برای دیدن روش جلوگیری از خرابی‌های بعدی ضربه بزنید.</string>
+    <string name="watchdog_paused_text">Tsuyu چند بار پشت سر هم متوقف شد، به همین دلیل Watchdog مکث کرده است. ۱۵ دقیقهٔ دیگر دوباره تلاش می‌کند.</string>
+    <string name="watchdog_turned_off">Watchdog خاموش شد</string>
+    <string name="watchdog_turn_on_again">روشن کردن دوباره:</string>
+    <string name="watchdog_after_reboot">پس از راه‌اندازی مجدد</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">خاموش کردن هشدارها</string>
     <string name="success">موفق</string>
     <string name="error">خطا</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">ابزارها</string>
     <string name="home_status_stopped_summary">برنامه‌هایی که از Tsuyu استفاده می‌کنند فقط تا زمانی که اجرا شود کار می‌کنند.</string>
+    <string name="home_status_stopped_other_user">Tsuyu را در نمایهٔ اصلی اجرا کنید.</string>
     <string name="home_status_waiting_wifi">در انتظار Wi-Fi. Tsuyu به‌محض وصل شدن Wi-Fi خودکار شروع می‌شود.</string>
     <string name="home_status_boot_started">هنگام راه‌اندازی به‌طور خودکار شروع شد، %1$s</string>
     <string name="home_status_started_update">پس از به‌روزرسانی دوباره راه‌اندازی شد، %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">توقف</string>
     <string name="home_setup_title">راه‌اندازی Tsuyu</string>
     <string name="home_setup_summary">فقط یک بار لازم است.</string>
-    <string name="home_setup_dev_options">روشن کردن گزینه‌های برنامه‌نویس</string>
-    <string name="home_setup_dev_options_summary">در «درباره تلفن»، هفت بار روی «شماره ساخت» ضربه بزنید.</string>
-    <string name="home_setup_dev_options_done">گزینه‌های برنامه‌نویس روشن است</string>
     <string name="home_setup_pair">جفت‌سازی با این دستگاه</string>
     <string name="home_setup_pair_summary">کد جفت‌سازی اشکال‌زدایی بی‌سیم را در اعلان وارد کنید.</string>
     <string name="home_setup_start">شروع Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">آماده شروع</string>
     <string name="home_check_title_warning">پیش از شروع</string>
     <string name="home_check_root">دسترسی root در دسترس است</string>
-    <string name="home_check_dev_options_off">گزینه‌های برنامه‌نویس خاموش است</string>
     <string name="home_check_wifi">به Wi-Fi وصل است</string>
     <string name="home_check_no_wifi">به Wi-Fi وصل نیست</string>
     <string name="home_check_no_wifi_summary">اشکال‌زدایی بی‌سیم به شبکه Wi-Fi نیاز دارد.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">قفل کردن Tsuyu</string>
     <string name="settings_app_lock_summary">هنگام باز شدن Tsuyu و دوباره پس از یک دقیقه در پس‌زمینه، زیست‌سنجشی یا قفل صفحه درخواست شود</string>
     <string name="settings_announce_state">اعلام تغییرات وضعیت</string>
-    <string name="settings_announce_state_summary">ارسال همه‌پخشی %1$s با مقدار اضافی \"state\" (running, stopped, crashed) به برنامه‌های خودکارسازی</string>
-    <string name="stealth_key_saved">کلید امضا در کنار APK با نام %1$s ذخیره شد. نسخه پنهان پیش از اولین به‌روزرسانی این فایل را می‌خواهد. آن را با کسی به اشتراک نگذارید.</string>
+    <string name="settings_announce_state_summary">ارسال همه‌پخشی %1$s با مقدار اضافی \"state\" (running, stopped, crashed). هر برنامه‌ای می‌تواند آن را دریافت کند.</string>
+    <string name="stealth_key_saved">کلید امضا در کنار APK با نام %1$s ذخیره شد. نسخه پنهان پیش از اولین به‌روزرسانی این فایل را می‌خواهد و بدون آن نمی‌تواند خود را به‌روزرسانی کند. برنامه‌های دیگر نباید به آن دست یابند: آن را به جایی منتقل کنید که نتوانند بخوانند.</string>
+    <string name="stealth_key_deleted">اکنون Tsuyu کلید امضای خود را دارد و فایل را حذف کرد.</string>
+    <string name="stealth_key_delete">اکنون Tsuyu کلید امضای خود را دارد. فایل %1$s را حذف کنید تا هیچ برنامهٔ دیگری نتواند از آن استفاده کند.</string>
     <string name="stealth_key_needed">نسخه پنهان برای به‌روزرسانی خود به کلید امضایش نیاز دارد. فایل %1$s را که همراه APK ذخیره شده است انتخاب کنید.</string>
     <string name="stealth_key_mismatch">این فایل کلید امضای این برنامه نیست.</string>
     <string name="notification_channel_auth_errors">خطاهای احراز هویت</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">فرمان‌های Shell</string>
     <string name="access_log_user_service">سرویس کاربر</string>
     <string name="scopes_title">دسترسی مجاز</string>
-    <string name="scopes_note">برنامه‌ای که اجازهٔ استفاده از فرمان‌های پوسته یا سرویس‌های کاربر را دارد، می‌تواند هر کار دیگری را هم انجام دهد. تغییر ویژگی‌های سیستم یک فرمان پوسته به شمار می‌آید. خواندن آن‌ها همیشه مجاز است.</string>
+    <string name="scopes_note">برنامه‌ای که اجازهٔ استفاده از فرمان‌های پوسته یا سرویس‌های کاربر را دارد، می‌تواند هر کار دیگری را هم انجام دهد. با سرویس‌های سیستم هم به بیشتر موارد دیگر دسترسی پیدا می‌کند. تغییر ویژگی‌های سیستم یک فرمان پوسته به شمار می‌آید. خواندن آن‌ها همیشه مجاز است.</string>
     <string name="scope_binder">سرویس‌های سیستم</string>
     <string name="scope_packages">منجمد کردن، پنهان کردن، تعلیق و توقف برنامه‌ها یا بخش‌های آن‌ها</string>
     <string name="scope_install">نصب و حذف نصب برنامه‌ها</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">تلفن و شبکه تلفن همراه</string>
     <string name="service_sms">پیامک‌ها</string>
     <string name="scopes_services_note">تا وقتی فرمان‌های Shell یا سرویس‌های کاربر مجاز باشند، برنامه می‌تواند این محدودیت را دور بزند. اگر محدودیت حتماً باید برقرار بماند، هر دو را خاموش کنید. با این حال، برخی برنامه‌ها برای کار کردن به آن‌ها نیاز دارند.</string>
-    <string name="scopes_not_saved">تغییر ذخیره نشد.</string>
+    <string name="scopes_not_saved">تغییر ذخیره نشد. بررسی کنید که Tsuyu در حال اجرا باشد و دوباره تلاش کنید.</string>
     <string name="scope_template">الگو</string>
     <string name="scope_template_everything">همه‌چیز</string>
     <string name="scope_template_no_shell">بدون shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s در حال استفاده از Tsuyu است</string>
     <string name="usage_notification_many">%1$d برنامه در حال استفاده از Tsuyu هستند</string>
     <string name="settings_revoke_unused">لغو دسترسی برنامه‌های استفاده‌نشده</string>
+    <string name="settings_revoke_unused_summary">فقط زمانی که Tsuyu در حال اجراست حساب می‌شود.</string>
     <string name="settings_new_app_template">الگو برای برنامه‌های جدید</string>
     <string name="revoke_unused_after_days">پس از %1$d روز</string>
     <string name="log_access_revoked_unused">%1$s: دسترسی لغو شد، مدت زیادی استفاده نشده است</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">بازیابی</string>
     <string name="backup_restore_offer">یک پوشهٔ پشتیبان از قبل پیدا شد. بازیابی شود؟</string>
     <string name="backup_saved">پشتیبان ذخیره شد: %1$s</string>
-    <string name="backup_failed">پشتیبان ذخیره نشد</string>
+    <string name="backup_failed">پشتیبان ذخیره نشد. بررسی کنید که پوشهٔ پشتیبان هنوز وجود داشته باشد و Tsuyu در حال اجرا باشد.</string>
     <string name="backup_none">هیچ پشتیبان معتبری پیدا نشد</string>
     <string name="backup_empty_folder">هیچ پشتیبانی در پوشه \"%1$s\" نیست. پوشهٔ حاوی پشتیبان‌هایتان را در پوشهٔ پشتیبان انتخاب کنید.</string>
     <string name="backup_last">آخرین پشتیبان: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">برنامهٔ خودکارسازی تغییر کرده است</string>
     <string name="notification_auth_signer_message">برنامه‌ای که intent را فرستاده با امضایی متفاوت از قبل امضا شده است. اگر به آن اعتماد دارید، token را در «نمایش intentها» دوباره بسازید.</string>
     <string name="covered_tap">پنجرهٔ برنامهٔ دیگری روی این پنجره است. آن را ببندید و دوباره ضربه بزنید.</string>
+    <string name="covered_tap_list">یا برنامه را در فهرست Tsuyu مجاز کنید.</string>
 </resources>

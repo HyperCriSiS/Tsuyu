@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s tidak berjalan</string>
     <string name="home_status_service_version">Versi %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versi %2$s, %1$s<br>Mulai lagi untuk memperbarui ke versi %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Mulai dengan menyambungkan ke komputer]]></string>
-    <string name="home_adb_description"><![CDATA[Tanpa root, Tsuyu dimulai dengan adb dari komputer. Langkah ini perlu diulang setiap kali perangkat dihidupkan ulang. Lihat <b><a href="%1$s">bantuan</a></b> untuk detailnya.]]></string>
     <string name="home_adb_button_view_help">Baca bantuan</string>
     <string name="start_computer_steps"><![CDATA[1. Aktifkan \"Debugging USB\" di \"Opsi pengembang\".<br>2. Sambungkan perangkat ini ke komputer dengan kabel USB dan izinkan komputer tersebut di layar ini.<br>3. Jalankan perintah ini di terminal pada komputer. Diperlukan <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Jendela ini tertutup setelah Tsuyu berjalan.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Salin</string>
     <string name="home_adb_dialog_view_command_button_send">Kirim</string>
-    <string name="home_wireless_adb_title"><![CDATA[Mulai lewat Proses debug nirkabel]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Di Android 11 dan yang lebih baru, Tsuyu dapat dimulai lewat Proses debug nirkabel langsung di perangkat ini, tanpa komputer.<p>Baca panduan langkah demi langkah terlebih dahulu.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Sebelum Android 11, Proses debug nirkabel hanya dapat diaktifkan dari komputer.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Panduan langkah demi langkah</string>
     <string name="dialog_adb_discovery">Mencari Proses debug nirkabel</string>
     <string name="dialog_adb_discovery_message">Aktifkan \"Proses debug nirkabel\" di \"Opsi developer\". Fitur ini nonaktif sendiri saat jaringan berubah.\n\nCatatan: Jangan nonaktifkan \"Opsi developer\" atau \"Proses debug USB\", atau Tsuyu akan berhenti.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jika pencarian tidak selesai, nonaktifkan lalu aktifkan lagi \"Proses debug nirkabel\".</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Buka layar terpisah terlebih dahulu.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android mengharuskan dialog penyambungan tetap terlihat. Hanya layar terpisah yang menampilkan aplikasi ini dan dialog sistem secara bersamaan.</string>
     <string name="adb_error_key_store">Tidak dapat membuat kunci untuk Proses debug nirkabel.\nKeyStore perangkat ini mungkin rusak.</string>
-    <string name="adb_stopping_tcp">Menutup port TCP</string>
-    <string name="adb_error_stop_tcp">Tidak dapat menghentikan ADB melalui TCP</string>
+    <string name="adb_error_stop_tcp">Tidak dapat menutup port TCP ADB. Matikan lalu nyalakan lagi debugging USB untuk menutupnya.</string>
     <string name="adb_pair_required">Sambungkan terlebih dahulu.</string>
     <string name="enable">Aktifkan</string>
     <string name="development_settings">Opsi developer</string>
     <string name="notification_settings">Setelan notifikasi</string>
-    <string name="adb_pairing_tutorial_title">Sambungkan Tsuyu dengan perangkat Anda</string>
     <string name="adb_pairing_tutorial_content_notification">Notifikasi dari Tsuyu memandu Anda selama penyambungan.</string>
     <string name="adb_pairing_tutorial_content_steps">Buka \"Opsi developer\", lalu aktifkan \"Proses debug USB\" dan \"Proses debug nirkabel\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Ketuk teks \"Proses debug nirkabel\", lalu ketuk \"Sambungkan perangkat dengan kode penyambungan\". Masukkan kode di notifikasi.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Kembali ke Tsuyu lalu mulai.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu memerlukan akses ke jaringan lokal. Izin jaringan mengaturnya.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Beberapa sistem (seperti MIUI) memblokir akses jaringan untuk aplikasi di latar belakang, bahkan dengan layanan latar depan. Di sistem seperti ini, nonaktifkan pengoptimalan baterai untuk Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Mulai dengan root]]></string>
-    <string name="home_root_description"><![CDATA[Jika Anda memakai Magisk, Anda dapat mencoba %1$s. Ini dirancang untuk menggantikan Tsuyu bagi pengguna root di masa depan. Aplikasi yang ada memerlukan sedikit perubahan agar dapat memakai %2$s.]]></string>
     <string name="home_root_button_start">Mulai</string>
-    <string name="home_root_button_restart">Mulai ulang</string>
     <string name="home_app_management_title">Pengelolaan aplikasi</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Ketuk untuk mengelola aplikasi yang diizinkan]]></string>
     <string name="home_app_management_empty">Aplikasi yang meminta atau mendeklarasikan izin Shizuku muncul di sini.</string>
     <string name="home_automation_title">Kendalikan Tsuyu dengan aplikasi otomatisasi</string>
     <string name="home_automation_description">Aplikasi seperti Tasker dan MacroDroid dapat memulai dan menghentikan Tsuyu serta memeriksa statusnya secara otomatis dengan intent.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Sembunyikan</string>
     <string name="stealth_unhide">Tampilkan</string>
     <string name="settings_title">Setelan</string>
-    <string name="settings_behavior">Perilaku</string>
     <string name="settings_category_start">Mulai</string>
     <string name="settings_category_on_demand">Jalankan hanya saat diperlukan</string>
     <string name="settings_category_on_demand_summary">Bersama-sama, Tsuyu hanya berjalan selama aplikasi pilihan membutuhkannya.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Setelah 1 jam</string>
     <string name="idle_stop_4h">Setelah 4 jam</string>
     <string name="log_idle_stop">Dihentikan setelah tidak aktif</string>
+    <string name="log_access_lost">Tsuyu kehilangan daftar akses aplikasinya. Aplikasi harus meminta lagi, dan batasannya sudah hilang.</string>
     <string name="settings_remind_after_boot">Ingatkan saya untuk memulai setelah perangkat dimulai ulang</string>
     <string name="settings_remind_after_boot_summary_boot">“Mulai saat perangkat dihidupkan” melaporkan masalah sendiri</string>
     <string name="notification_service_start_open_app">Buka Tsuyu untuk memulainya</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Telusuri ^1 untuk melihat apakah bug sudah dilaporkan.</string>
     <string name="bug_report_dialog_link_issues">laporan yang ada</string>
     <string name="bug_report_dialog_method">Jika Anda punya akun, laporkan bug di ^1.</string>
-    <string name="bug_report_dialog_method_2">Jika tidak, Anda dapat mengirim email.</string>
-    <string name="bug_report_dialog_button_email">Email</string>
     <string name="snackbar_invalid_port">Port harus antara 1 dan 65535</string>
     <string name="snackbar_battery_optimization_home">Mulai saat perangkat dihidupkan dan Watchdog memerlukan pengoptimalan baterai yang dinonaktifkan.</string>
     <string name="snackbar_battery_optimization_settings">Nonaktifkan pengoptimalan baterai untuk memakai fitur ini.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Perbarui</string>
     <string name="check_for_updates">Periksa pembaruan</string>
     <string name="update_latest_installed">Versi terbaru sudah terinstal</string>
-    <string name="update_check_failed">Tidak dapat memeriksa pembaruan</string>
+    <string name="update_check_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi internet dan coba lagi nanti.</string>
     <string name="update_downloading">Mengunduh pembaruan…</string>
-    <string name="update_download_failed">Tidak dapat mengunduh pembaruan</string>
+    <string name="update_download_failed">Tidak dapat mengunduh pembaruan. Periksa koneksi internet dan penyimpanan yang tersisa.</string>
     <string name="update_success">Pembaruan terinstal</string>
     <string name="update_failed">Pembaruan gagal</string>
-    <string name="toast_no_email_app">Aplikasi email tidak ditemukan</string>
     <string name="toast_shizuku_already_starting">Tsuyu sudah dimulai di latar belakang</string>
     <string name="toast_accessibility_tv_only">Layanan ini hanya untuk TV</string>
     <string name="toast_pairing_timeout">Waktu penyambungan habis</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Catatan perubahan</string>
     <string name="about_dialog_button_close">Tutup</string>
     <string name="about_view_source_code"><![CDATA[Lihat kode sumber di %s]]></string>
-    <string name="buy_me_a_coffee">Traktir saya kopi</string>
     <string name="start">Mulai</string>
     <string name="stop">Berhenti</string>
-    <string name="action_stop">Hentikan Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu akan berhenti.</string>
-    <string name="notification_channel_service_status">Status mulai</string>
     <string name="notification_service_starting">Tsuyu sedang dimulai…</string>
     <string name="notification_service_start_failed">Tsuyu tidak dapat dimulai.</string>
     <string name="start_failed_no_binder">Layanan sudah dimulai tetapi tidak merespons dalam satu menit. Coba lagi. Jika selalu terjadi, Diagnostik menunjukkan apa yang dibutuhkan perangkat Anda.</string>
     <string name="start_failed_no_binder_oppo">Layanan sudah dimulai tetapi tidak merespons. ColorOS, OxygenOS, dan realme UI memblokirnya sampai \"Nonaktifkan pemantauan izin\" (ColorOS 17: \"Disable system optimization\") diaktifkan di Opsi developer. Aktifkan, lalu mulai lagi.</string>
     <string name="start_failed_other">Diagnostik menunjukkan apa yang kurang. Detail teknisnya ada di log.</string>
     <string name="notification_service_start_no_root">Akses root tidak diberikan.</string>
-    <string name="notification_working">Sedang bekerja…</string>
     <string name="notification_channel_adb_pairing">Penyambungan Proses debug nirkabel</string>
     <string name="notification_adb_pairing_input_paring_code">Masukkan kode penyambungan</string>
     <string name="notification_adb_pairing_searching_for_service_title">Mencari layanan penyambungan</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Menunggu percobaan berikutnya</string>
     <string name="wadb_permission_error_notification_title">Izin tidak ada</string>
     <string name="wadb_permission_error_notification_content">Mulai saat perangkat dihidupkan memerlukan izin WRITE_SECURE_SETTINGS. Ketuk untuk melihat cara memberikannya.</string>
-    <string name="wadb_notification_channel">Mulai otomatis lewat ADB</string>
     <string name="watchdog_running">Watchdog berjalan</string>
     <string name="watchdog_turn_off">Nonaktifkan</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu mengalami crash</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog memulai ulang Tsuyu. Ketuk untuk melihat cara mencegah crash berikutnya.</string>
+    <string name="watchdog_paused_text">Tsuyu berhenti beberapa kali berturut-turut, sehingga Watchdog dijeda. Watchdog akan mencoba lagi dalam 15 menit.</string>
+    <string name="watchdog_turned_off">Watchdog dinonaktifkan</string>
+    <string name="watchdog_turn_on_again">Aktifkan lagi:</string>
+    <string name="watchdog_after_reboot">Setelah mulai ulang</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Nonaktifkan peringatan</string>
     <string name="success">Berhasil</string>
     <string name="error">Error</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Alat</string>
     <string name="home_status_stopped_summary">Aplikasi yang memakai Tsuyu hanya berfungsi saat Tsuyu berjalan.</string>
+    <string name="home_status_stopped_other_user">Mulai Tsuyu di profil utama.</string>
     <string name="home_status_waiting_wifi">Menunggu Wi-Fi. Tsuyu otomatis dimulai setelah Wi-Fi terhubung.</string>
     <string name="home_status_boot_started">Dimulai otomatis saat perangkat dihidupkan, %1$s</string>
     <string name="home_status_started_update">Dimulai ulang setelah pembaruan, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Berhenti</string>
     <string name="home_setup_title">Siapkan Tsuyu</string>
     <string name="home_setup_summary">Hanya perlu sekali.</string>
-    <string name="home_setup_dev_options">Aktifkan opsi developer</string>
-    <string name="home_setup_dev_options_summary">Di Tentang ponsel, ketuk Nomor build tujuh kali.</string>
-    <string name="home_setup_dev_options_done">Opsi developer aktif</string>
     <string name="home_setup_pair">Sambungkan dengan perangkat ini</string>
     <string name="home_setup_pair_summary">Masukkan kode penyambungan dari Proses debug nirkabel di notifikasi.</string>
     <string name="home_setup_start">Mulai Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Siap dimulai</string>
     <string name="home_check_title_warning">Sebelum memulai</string>
     <string name="home_check_root">Akses root tersedia</string>
-    <string name="home_check_dev_options_off">Opsi developer nonaktif</string>
     <string name="home_check_wifi">Terhubung ke Wi-Fi</string>
     <string name="home_check_no_wifi">Tidak terhubung ke Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Proses debug nirkabel memerlukan jaringan Wi-Fi.</string>
@@ -476,8 +457,10 @@
     <string name="settings_app_lock">Kunci Tsuyu</string>
     <string name="settings_app_lock_summary">Minta biometrik atau kunci layar saat Tsuyu dibuka, dan lagi setelah satu menit di latar belakang</string>
     <string name="settings_announce_state">Umumkan perubahan status</string>
-    <string name="settings_announce_state_summary">Kirim siaran %1$s dengan ekstra \"state\" (running, stopped, crashed) ke aplikasi otomatisasi</string>
-    <string name="stealth_key_saved">Kunci penanda tangan disimpan di samping APK sebagai %1$s. Versi tersembunyi meminta file ini sebelum pembaruan pertamanya. Jangan bagikan file ini.</string>
+    <string name="settings_announce_state_summary">Kirim siaran %1$s dengan ekstra \"state\" (running, stopped, crashed). Aplikasi apa pun dapat menerimanya.</string>
+    <string name="stealth_key_saved">Kunci penanda tangan disimpan di samping APK sebagai %1$s. Versi tersembunyi meminta file ini sebelum pembaruan pertamanya dan tidak dapat memperbarui dirinya tanpa file ini. Aplikasi lain tidak boleh mendapatkannya: pindahkan ke tempat yang tidak dapat mereka baca.</string>
+    <string name="stealth_key_deleted">Tsuyu sekarang sudah memiliki kunci penanda tangannya dan telah menghapus file tersebut.</string>
+    <string name="stealth_key_delete">Tsuyu sekarang sudah memiliki kunci penanda tangannya. Hapus file %1$s agar tidak ada aplikasi lain yang dapat memakainya.</string>
     <string name="stealth_key_needed">Versi tersembunyi memerlukan kunci penanda tangannya untuk memperbarui diri. Pilih file %1$s yang disimpan bersama APK.</string>
     <string name="stealth_key_mismatch">File ini bukan kunci penanda tangan aplikasi ini.</string>
     <string name="notification_channel_auth_errors">Kesalahan autentikasi</string>
@@ -489,7 +472,7 @@
     <string name="access_log_shell">Perintah shell</string>
     <string name="access_log_user_service">Layanan pengguna</string>
     <string name="scopes_title">Akses yang diizinkan</string>
-    <string name="scopes_note">Aplikasi yang boleh memakai perintah shell atau layanan pengguna juga dapat melakukan semua hal lainnya. Mengubah properti sistem dihitung sebagai perintah shell. Membacanya selalu diizinkan.</string>
+    <string name="scopes_note">Aplikasi yang boleh memakai perintah shell atau layanan pengguna juga dapat melakukan semua hal lainnya. Dengan layanan sistem, aplikasi juga menjangkau sebagian besar sisanya. Mengubah properti sistem dihitung sebagai perintah shell. Membacanya selalu diizinkan.</string>
     <string name="scope_binder">Layanan sistem</string>
     <string name="scope_packages">Bekukan, sembunyikan, tangguhkan, dan hentikan aplikasi atau bagiannya</string>
     <string name="scope_install">Pasang dan copot aplikasi</string>
@@ -523,7 +506,7 @@
     <string name="service_phone">Telepon dan jaringan seluler</string>
     <string name="service_sms">Pesan SMS</string>
     <string name="scopes_services_note">Selama perintah shell atau layanan pengguna diizinkan, aplikasi dapat mengakali batasan ini. Matikan keduanya jika batasan harus benar-benar berlaku. Namun, beberapa aplikasi memerlukannya agar dapat berfungsi.</string>
-    <string name="scopes_not_saved">Perubahan tidak dapat disimpan.</string>
+    <string name="scopes_not_saved">Perubahan tidak dapat disimpan. Periksa apakah Tsuyu berjalan, lalu coba lagi.</string>
     <string name="scope_template">Templat</string>
     <string name="scope_template_everything">Semua</string>
     <string name="scope_template_no_shell">Tanpa shell</string>
@@ -545,6 +528,7 @@
     <string name="usage_notification_one">%1$s sedang menggunakan Tsuyu</string>
     <string name="usage_notification_many">%1$d aplikasi sedang menggunakan Tsuyu</string>
     <string name="settings_revoke_unused">Cabut akses dari aplikasi yang tidak digunakan</string>
+    <string name="settings_revoke_unused_summary">Hanya waktu saat Tsuyu berjalan yang dihitung.</string>
     <string name="settings_new_app_template">Templat untuk aplikasi baru</string>
     <string name="revoke_unused_after_days">Setelah %1$d hari</string>
     <string name="log_access_revoked_unused">%1$s: akses dicabut, sudah lama tidak digunakan</string>
@@ -565,7 +549,7 @@
     <string name="settings_backup_restore">Pulihkan</string>
     <string name="backup_restore_offer">Folder cadangan dari sebelumnya ditemukan. Pulihkan?</string>
     <string name="backup_saved">Cadangan disimpan: %1$s</string>
-    <string name="backup_failed">Cadangan tidak dapat disimpan</string>
+    <string name="backup_failed">Cadangan tidak dapat disimpan. Periksa apakah folder cadangan masih ada dan Tsuyu berjalan.</string>
     <string name="backup_none">Tidak ada cadangan yang valid</string>
     <string name="backup_empty_folder">Tidak ada cadangan di folder \"%1$s\". Pilih folder berisi cadangan Anda di Folder cadangan.</string>
     <string name="backup_last">Cadangan terakhir: %1$s</string>
@@ -583,4 +567,5 @@
     <string name="notification_auth_signer_title">Aplikasi otomatisasi berubah</string>
     <string name="notification_auth_signer_message">Aplikasi yang mengirim intent ditandatangani secara berbeda dari sebelumnya. Jika Anda memercayainya, buat ulang token di “Lihat intent”.</string>
     <string name="covered_tap">Jendela aplikasi lain menutupi jendela ini. Tutup lalu ketuk lagi.</string>
+    <string name="covered_tap_list">Atau izinkan aplikasi di daftar Tsuyu.</string>
 </resources>
