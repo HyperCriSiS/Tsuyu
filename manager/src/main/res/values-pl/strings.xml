@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu potrzebuje dostępu do sieci lokalnej. Kontroluje to uprawnienie sieciowe.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Niektóre systemy (np. MIUI) blokują dostęp do sieci aplikacjom działającym w tle, nawet z usługą pierwszoplanową. W takim przypadku wyłącz optymalizację baterii dla Tsuyu.</string>
     <string name="home_root_button_start">Uruchom</string>
-    <string name="home_app_management_title">Zarządzanie aplikacjami</string>
-    <string name="home_app_management_empty">Tutaj pojawią się aplikacje, które żądają uprawnienia Shizuku lub je deklarują.</string>
     <string name="home_automation_title">Steruj Tsuyu za pomocą aplikacji do automatyzacji</string>
     <string name="home_automation_description">Aplikacje takie jak Tasker i MacroDroid mogą automatycznie uruchamiać i zatrzymywać Tsuyu oraz sprawdzać jego stan za pomocą intencji.</string>
     <string name="home_automation_description_device_restriction">Aby używać intencji uruchamiania na tym urządzeniu, najpierw włącz ADB przez TCP, wykonując %1$s z komputera.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Uprawnienia adb są ograniczone</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Producent urządzenia najprawdopodobniej ogranicza uprawnienia adb.<p>Rozwiązanie dla Twojego systemu może znajdować się w <b><a href="%1$s">tym dokumencie</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* wymaga, aby Tsuyu działało z rootem</string>
-    <string name="app_management_toggle_all">Przełącz wszystkie</string>
     <string name="home_terminal_title">Używaj Tsuyu w aplikacjach terminala</string>
     <string name="home_terminal_description">Uruchamiaj polecenia shell w aplikacjach terminala przez Tsuyu</string>
     <string name="terminal_tutorial_miui">Użytkownicy zgłaszają, że MIUI psuje Storage Access Framework, z którego korzysta eksport.</string>

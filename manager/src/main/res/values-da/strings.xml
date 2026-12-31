@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu har brug for adgang til det lokale netværk. Det styres af netværkstilladelsen.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Nogle systemer (f.eks. MIUI) blokerer netværksadgang for apps i baggrunden, selv med en forgrundstjeneste. På sådanne systemer skal du slå batterioptimering fra for Tsuyu.</string>
     <string name="home_root_button_start">Start</string>
-    <string name="home_app_management_title">Apphåndtering</string>
-    <string name="home_app_management_empty">Apps, der anmoder om eller angiver Shizuku-tilladelsen, vises her.</string>
     <string name="home_automation_title">Styr Tsuyu med automatiseringsapps</string>
     <string name="home_automation_description">Apps som Tasker og MacroDroid kan starte og stoppe Tsuyu og tjekke dens status automatisk med intents.</string>
     <string name="home_automation_description_device_restriction">For at bruge start-intentet på denne enhed skal du først slå ADB over TCP til ved at køre %1$s fra en computer.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb-tilladelser er begrænsede</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Din enheds producent begrænser sandsynligvis adb-tilladelser.<p>En løsning til dit system findes måske i <b><a href="%1$s">dette dokument</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* kræver, at Tsuyu kører med root</string>
-    <string name="app_management_toggle_all">Skift alle</string>
     <string name="home_terminal_title">Brug Tsuyu i terminalapps</string>
     <string name="home_terminal_description">Kør shell-kommandoer i terminalapps via Tsuyu</string>
     <string name="terminal_tutorial_miui">Brugere melder, at MIUI ødelægger Storage Access Framework, som eksporten bruger.</string>

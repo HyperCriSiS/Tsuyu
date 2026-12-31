@@ -3,6 +3,7 @@ package moe.shizuku.manager.service
 import moe.shizuku.manager.receiver.WatchdogReturnReceiver
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.RestartBrake
+import android.content.res.Configuration
 import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationManager
@@ -254,6 +255,27 @@ class WatchdogService : Service() {
         registerReceiver(screenReceiver, IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) })
     }
 
+    private fun showRunning() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(
+                NOTIFICATION_ID_WATCHDOG,
+                buildNotification(),
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            )
+        } else {
+            startForeground(
+                NOTIFICATION_ID_WATCHDOG,
+                buildNotification()
+            )
+        }
+    }
+
+    /** Its notification may be in another language now. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (isRunning.get()) showRunning()
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == "ACTION_STOP_SERVICE") {
             // Clear the running flag first so the settings switch reads the new state.
@@ -275,18 +297,7 @@ class WatchdogService : Service() {
             retryAfterPause()
             return START_STICKY
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(
-                NOTIFICATION_ID_WATCHDOG,
-                buildNotification(),
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
-            )
-        } else {
-            startForeground(
-                NOTIFICATION_ID_WATCHDOG,
-                buildNotification()
-            )
-        }
+        showRunning()
         handler.removeCallbacks(startupCheck)
         handler.postDelayed(startupCheck, STARTUP_CHECK_DELAY_MS)
         // A freshly started manager may not have the binder of a running server yet.

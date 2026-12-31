@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu trjeba přistup k lokalnej syći. Dowolnosć za syć to nastaja.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Někotre systemy (na přikład MIUI) blokuja přistup k syći za nałožki w pozadku, tež z słužbu w předku. Na tajkich systemach baterisku optimizaciju za Tsuyu wupinće.</string>
     <string name="home_root_button_start">Startować</string>
-    <string name="home_app_management_title">Zrjadowanje nałožkow</string>
-    <string name="home_app_management_empty">Nałožki, kotrež dowolnosć Shizuku žadaja abo podawaja, so tu zjewja.</string>
     <string name="home_automation_title">Tsuyu z nałožkami awtomatizacije kontrolować</string>
     <string name="home_automation_description">Nałožki kaž Tasker a MacroDroid móža Tsuyu z Intentami awtomatisce startować, zastajeć a jeho status kontrolować.</string>
     <string name="home_automation_description_device_restriction">Zo byšće startowy Intent na tutym graće wužiwał, zapinće prjedy ADB přez TCP, mjeztym zo %1$s z kompjutera wuwjedźeće.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Dowolnosće adb su wobmjezowane</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Zhotowjer wašeho grata dowolnosće adb najskerje wobmjezuje.<p>Rozrisanje za waš system móže so w <b><a href="%1$s">tutym dokumenće</a></b> namakać.]]></string>
     <string name="app_management_item_summary_requires_root">* trjeba, zo Tsuyu z rootom běži</string>
-    <string name="app_management_toggle_all">Wšě přepinyć</string>
     <string name="home_terminal_title">Tsuyu w terminalnych nałožkach wužiwać</string>
     <string name="home_terminal_description">Přikazy Shell w terminalnych nałožkach přez Tsuyu wuwjesć</string>
     <string name="terminal_tutorial_miui">Wužiwarjo rozprawjeja, zo MIUI Storage Access Framework, kotryž eksport wužiwa, kazy.</string>

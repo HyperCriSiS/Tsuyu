@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu потрібен доступ до локальної мережі. Його контролює дозвіл на мережу.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Деякі системи (як-от MIUI) блокують доступ до мережі для застосунків у фоновому режимі, навіть із фоновою службою. У таких системах вимкніть оптимізацію використання заряду батареї для Tsuyu.</string>
     <string name="home_root_button_start">Запустити</string>
-    <string name="home_app_management_title">Керування застосунками</string>
-    <string name="home_app_management_empty">Тут з’являються застосунки, які запитують або оголошують дозвіл Shizuku.</string>
     <string name="home_automation_title">Керування Tsuyu з застосунків автоматизації</string>
     <string name="home_automation_description">Застосунки на кшталт Tasker і MacroDroid можуть автоматично запускати й зупиняти Tsuyu та перевіряти його стан через інтенти.</string>
     <string name="home_automation_description_device_restriction">Щоб використовувати інтент запуску на цьому пристрої, спершу ввімкніть ADB через TCP, виконавши %1$s з комп’ютера.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Дозволи adb обмежені</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Імовірно, виробник пристрою обмежує дозволи adb.<p>Рішення для вашої системи може бути в <b><a href=\"%1$s\">цьому документі</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* потрібно, щоб Tsuyu працював із root</string>
-    <string name="app_management_toggle_all">Перемкнути всі</string>
     <string name="home_terminal_title">Tsuyu в застосунках терміналу</string>
     <string name="home_terminal_description">Виконуйте команди shell в застосунках терміналу через Tsuyu</string>
     <string name="terminal_tutorial_miui">Користувачі повідомляють, що MIUI ламає Storage Access Framework, який використовується для експорту.</string>

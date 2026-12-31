@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyuకు లోకల్ నెట్‌వర్క్ యాక్సెస్ అవసరం. నెట్‌వర్క్ అనుమతి దీన్ని నియంత్రిస్తుంది.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">కొన్ని సిస్టమ్‌లు (MIUI వంటివి) ఫోర్‌గ్రౌండ్ సేవ ఉన్నా, బ్యాక్‌గ్రౌండ్‌లోని యాప్‌లకు నెట్‌వర్క్ యాక్సెస్‌ను బ్లాక్ చేస్తాయి. అలాంటి సిస్టమ్‌లలో, Tsuyuకు బ్యాటరీ ఆప్టిమైజేషన్‌ను ఆఫ్ చేయండి.</string>
     <string name="home_root_button_start">ప్రారంభించు</string>
-    <string name="home_app_management_title">యాప్ నిర్వహణ</string>
-    <string name="home_app_management_empty">Shizuku అనుమతిని అభ్యర్థించే లేదా ప్రకటించే యాప్‌లు ఇక్కడ కనిపిస్తాయి.</string>
     <string name="home_automation_title">ఆటోమేషన్ యాప్‌లతో Tsuyuను నియంత్రించండి</string>
     <string name="home_automation_description">Tasker, MacroDroid వంటి యాప్‌లు intentలతో Tsuyuను ఆటోమేటిక్‌గా ప్రారంభించగలవు, ఆపగలవు, దాని స్థితిని తనిఖీ చేయగలవు.</string>
     <string name="home_automation_description_device_restriction">ఈ పరికరంలో ప్రారంభ intent ఉపయోగించడానికి, ముందుగా కంప్యూటర్ నుండి %1$s రన్ చేసి TCP ద్వారా ADBని ఆన్ చేయండి.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb అనుమతులు పరిమితం చేయబడ్డాయి</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[మీ పరికర తయారీదారు బహుశా adb అనుమతులను పరిమితం చేస్తున్నారు.<p>మీ సిస్టమ్‌కు పరిష్కారం <b><a href="%1$s">ఈ డాక్యుమెంట్‌లో</a></b> ఉండవచ్చు.]]></string>
     <string name="app_management_item_summary_requires_root">* Tsuyu root‌తో రన్ అవుతూ ఉండాలి</string>
-    <string name="app_management_toggle_all">అన్నింటినీ మార్చు</string>
     <string name="home_terminal_title">టెర్మినల్ యాప్‌లలో Tsuyuను ఉపయోగించండి</string>
     <string name="home_terminal_description">Tsuyu ద్వారా టెర్మినల్ యాప్‌లలో shell కమాండ్‌లను రన్ చేయండి</string>
     <string name="terminal_tutorial_miui">ఎగుమతి ఉపయోగించే Storage Access Frameworkను MIUI పాడు చేస్తోందని వినియోగదారులు చెబుతున్నారు.</string>

@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu cần truy cập mạng cục bộ. Quyền mạng kiểm soát việc này.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Một số hệ thống (như MIUI) chặn truy cập mạng của ứng dụng chạy nền, kể cả khi có dịch vụ nền trước. Trên các hệ thống này, hãy tắt tối ưu hóa pin cho Tsuyu.</string>
     <string name="home_root_button_start">Khởi động</string>
-    <string name="home_app_management_title">Quản lý ứng dụng</string>
-    <string name="home_app_management_empty">Các ứng dụng yêu cầu hoặc khai báo quyền Shizuku sẽ hiện ở đây.</string>
     <string name="home_automation_title">Điều khiển Tsuyu bằng ứng dụng tự động hóa</string>
     <string name="home_automation_description">Các ứng dụng như Tasker và MacroDroid có thể tự động khởi động, dừng Tsuyu và kiểm tra trạng thái của nó bằng Intent.</string>
     <string name="home_automation_description_device_restriction">Để dùng Intent khởi động trên thiết bị này, trước tiên hãy bật ADB qua TCP bằng cách chạy %1$s từ máy tính.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Quyền adb bị hạn chế</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Nhiều khả năng nhà sản xuất thiết bị đã hạn chế quyền adb.<p>Giải pháp cho hệ thống của bạn có thể nằm trong <b><a href=\"%1$s\">tài liệu này</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* yêu cầu Tsuyu chạy với root</string>
-    <string name="app_management_toggle_all">Đổi tất cả</string>
     <string name="home_terminal_title">Dùng Tsuyu trong ứng dụng Terminal</string>
     <string name="home_terminal_description">Chạy lệnh Shell trong ứng dụng Terminal thông qua Tsuyu</string>
     <string name="terminal_tutorial_miui">Người dùng cho biết MIUI làm hỏng Storage Access Framework mà tính năng xuất tệp sử dụng.</string>

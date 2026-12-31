@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu ha bisogno di accedere alla rete locale. Lo controlla l\'autorizzazione di rete.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Alcuni sistemi (come MIUI) bloccano l\'accesso alla rete per le app in background, anche con un servizio in primo piano. Su questi sistemi, disattiva l\'ottimizzazione della batteria per Tsuyu.</string>
     <string name="home_root_button_start">Avvia</string>
-    <string name="home_app_management_title">Gestione app</string>
-    <string name="home_app_management_empty">Qui compaiono le app che richiedono o dichiarano l\'autorizzazione Shizuku.</string>
     <string name="home_automation_title">Controlla Tsuyu con le app di automazione</string>
     <string name="home_automation_description">App come Tasker e MacroDroid possono avviare e arrestare Tsuyu e verificarne lo stato automaticamente con gli intent.</string>
     <string name="home_automation_description_device_restriction">Per usare l\'intent di avvio su questo dispositivo, attiva prima ADB su TCP eseguendo %1$s da un computer.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Autorizzazioni adb limitate</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Il produttore del dispositivo molto probabilmente limita le autorizzazioni di adb.<p>Una soluzione per il tuo sistema potrebbe trovarsi in <b><a href="%1$s">questo documento</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* richiede che Tsuyu sia in esecuzione con root</string>
-    <string name="app_management_toggle_all">Inverti tutto</string>
     <string name="home_terminal_title">Usa Tsuyu nelle app terminale</string>
     <string name="home_terminal_description">Esegui comandi shell nelle app terminale tramite Tsuyu</string>
     <string name="terminal_tutorial_miui">Gli utenti segnalano che MIUI danneggia lo Storage Access Framework, usato per l\'esportazione.</string>

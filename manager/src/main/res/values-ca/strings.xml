@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu necessita accés a la xarxa local. El permís de xarxa ho controla.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Alguns sistemes (com MIUI) bloquegen l\'accés a la xarxa a les aplicacions en segon pla, fins i tot amb un servei en primer pla. En aquests sistemes, desactiva l\'optimització de la bateria per a Tsuyu.</string>
     <string name="home_root_button_start">Inicia</string>
-    <string name="home_app_management_title">Gestió d\'aplicacions</string>
-    <string name="home_app_management_empty">Aquí apareixen les aplicacions que sol·liciten o declaren el permís de Shizuku.</string>
     <string name="home_automation_title">Controla Tsuyu amb aplicacions d\'automatització</string>
     <string name="home_automation_description">Aplicacions com Tasker i MacroDroid poden iniciar i aturar Tsuyu i comprovar-ne l\'estat automàticament amb intents.</string>
     <string name="home_automation_description_device_restriction">Per fer servir l\'intent d\'inici en aquest dispositiu, activa primer ADB per TCP executant %1$s des d\'un ordinador.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Els permisos d\'adb estan limitats</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Probablement el fabricant del dispositiu limita els permisos d\'adb.<p>Pots trobar una solució per al teu sistema en <b><a href="%1$s">aquest document</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* requereix que Tsuyu s\'executi amb root</string>
-    <string name="app_management_toggle_all">Commuta-ho tot</string>
     <string name="home_terminal_title">Fes servir Tsuyu a les aplicacions de terminal</string>
     <string name="home_terminal_description">Executa ordres de shell a les aplicacions de terminal mitjançant Tsuyu</string>
     <string name="terminal_tutorial_miui">Els usuaris informen que MIUI trenca el Storage Access Framework, que l\'exportació fa servir.</string>

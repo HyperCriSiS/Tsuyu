@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">O Tsuyu precisa de acesso à rede local. A permissão de rede controla isso.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Alguns sistemas (como o MIUI) bloqueiam o acesso à rede para apps em segundo plano, mesmo com um serviço em primeiro plano. Nesses sistemas, desative a otimização da bateria para o Tsuyu.</string>
     <string name="home_root_button_start">Iniciar</string>
-    <string name="home_app_management_title">Gestão de apps</string>
-    <string name="home_app_management_empty">As apps que pedem ou declaram a permissão do Shizuku aparecem aqui.</string>
     <string name="home_automation_title">Controlar o Tsuyu com apps de automação</string>
     <string name="home_automation_description">Apps como Tasker e MacroDroid podem iniciar e parar o Tsuyu e verificar o status dele automaticamente com intents.</string>
     <string name="home_automation_description_device_restriction">Para usar a intent de início neste dispositivo, ative primeiro o ADB por TCP ao executar %1$s num computador.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">As permissões do adb são limitadas</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[O fabricante do seu dispositivo provavelmente limita as permissões do adb.<p>Uma solução para o seu sistema pode estar em <b><a href="%1$s">este documento</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* exige que o Tsuyu seja executado com root</string>
-    <string name="app_management_toggle_all">Alternar tudo</string>
     <string name="home_terminal_title">Usar o Tsuyu em apps de terminal</string>
     <string name="home_terminal_description">Execute comandos shell em apps de terminal por meio do Tsuyu</string>
     <string name="terminal_tutorial_miui">Utilizadores relatam que o MIUI quebra o Storage Access Framework, que a exportação utiliza.</string>

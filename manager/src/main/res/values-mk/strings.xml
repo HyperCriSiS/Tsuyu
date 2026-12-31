@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu има потреба од пристап до локалната мрежа. Тоа го контролира мрежната дозвола.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Некои системи (како MIUI) го блокираат мрежниот пристап за апликации во заднина, дури и со услуга во преден план. На такви системи, исклучете ја оптимизацијата на батеријата за Tsuyu.</string>
     <string name="home_root_button_start">Стартувај</string>
-    <string name="home_app_management_title">Управување со апликации</string>
-    <string name="home_app_management_empty">Овде се прикажуваат апликациите што ја бараат или ја наведуваат дозволата на Shizuku.</string>
     <string name="home_automation_title">Управувајте со Tsuyu преку апликации за автоматизација</string>
     <string name="home_automation_description">Апликации како Tasker и MacroDroid можат автоматски да го стартуваат и запираат Tsuyu и да го проверуваат неговиот статус со intents.</string>
     <string name="home_automation_description_device_restriction">За да го користите intent-от за стартување на овој уред, прво вклучете ADB преку TCP со извршување на %1$s од компјутер.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb-дозволите се ограничени</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Производителот на вашиот уред најверојатно ги ограничува adb-дозволите.<p>Решение за вашиот систем можеби има во <b><a href="%1$s">овој документ</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* бара Tsuyu да работи со root</string>
-    <string name="app_management_toggle_all">Префрли ги сите</string>
     <string name="home_terminal_title">Користете го Tsuyu во апликации за терминал</string>
     <string name="home_terminal_description">Извршувајте shell-команди во апликации за терминал преку Tsuyu</string>
     <string name="terminal_tutorial_miui">Корисниците пријавуваат дека MIUI го расипува Storage Access Framework, што го користи извозот.</string>

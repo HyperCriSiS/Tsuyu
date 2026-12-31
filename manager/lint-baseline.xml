@@ -414,16 +414,6 @@
             column="13"/>
     </issue>
 
-    <issue
-        id="Typos"
-        message="Repeated word &quot;die&quot; in message: possible typo"
-        errorLine1="    &lt;string name=&quot;home_app_management_empty&quot;>Hier erscheinen Apps, die die Shizuku-Berechtigung anfragen oder angeben.&lt;/string>"
-        errorLine2="                                                                   ^">
-        <location
-            file="src/main/res/values-de/strings.xml"
-            line="60"
-            column="68"/>
-    </issue>
 
     <issue
         id="Typos"
@@ -590,27 +580,7 @@
             column="10"/>
     </issue>
 
-    <issue
-        id="NotifyDataSetChanged"
-        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
-        errorLine1="        adapter.notifyDataSetChanged()"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/management/ApplicationManagementActivity.kt"
-            line="101"
-            column="9"/>
-    </issue>
 
-    <issue
-        id="NotifyDataSetChanged"
-        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
-        errorLine1="        notifyDataSetChanged();"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/management/AppsAdapter.java"
-            line="42"
-            column="9"/>
-    </issue>
 
     <issue
         id="NotifyDataSetChanged"
@@ -784,16 +754,6 @@
             column="19"/>
     </issue>
 
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `String.htmlEncode` instead?"
-        errorLine1="                            &quot;&lt;p>&quot; + TextUtils.htmlEncode(context.getString(R.string.adb_limited_allow_anyway_note)))"
-        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/moe/shizuku/manager/management/AppViewHolder.kt"
-            line="70"
-            column="37"/>
-    </issue>
 
     <issue
         id="UseKtx"

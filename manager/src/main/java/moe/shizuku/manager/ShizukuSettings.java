@@ -510,7 +510,8 @@ public class ShizukuSettings {
 
     public static Locale getLocale() {
         String tag = getPreferences().getString(Keys.KEY_LANGUAGE, null);
-        if (TextUtils.isEmpty(tag) || "SYSTEM".equals(tag)) {
+        // From Android 13 on the choice is in the default already, see AppLanguage.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || TextUtils.isEmpty(tag) || "SYSTEM".equals(tag)) {
             return Locale.getDefault();
         }
         return Locale.forLanguageTag(tag);

@@ -32,6 +32,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.*
 import androidx.preference.Preference.SummaryProvider
 import androidx.recyclerview.widget.RecyclerView
+import moe.shizuku.manager.utils.AppLanguage
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.app.AppBarActivity
@@ -87,7 +88,15 @@ import rikka.recyclerview.addEdgeSpacing
 import rikka.recyclerview.addItemSpacing
 import rikka.recyclerview.fixEdgeEffect
 import rikka.shizuku.manager.ShizukuLocales
+import android.widget.TextView
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.*
+
+private const val KEY_BACKUP_NOW = "backup_now"
+private const val STATE_AFTER_BATTERY = "after_battery"
+private const val STATE_AFTER_FOLDER = "after_backup_folder"
+private const val SERVER_WAIT_MS = 3_000L
 
 class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener {
 
@@ -110,31 +119,58 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
     private var batteryOptimizationContinuation: CancellableContinuation<Boolean>? = null
 
-    // What to do once the user has chosen a backup folder, or canceled (false).
-    private var afterBackupFolder: ((Boolean) -> Unit)? = null
+    // The settings that wait for an answer of Android. By key, because the screen may be built anew until then.
+    private var afterBattery: String? = null
+    private var afterBackupFolder: String? = null
     private val backupFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        val then = afterBackupFolder
+        val key = afterBackupFolder
         afterBackupFolder = null
         if (uri != null) {
             Backup.setFolder(requireContext(), uri)
             updateBackup()
         }
-        then?.invoke(uri != null)
+        if (key != null) onBackupFolder(key, uri != null)
     }
 
-    private fun withBackupFolder(then: (Boolean) -> Unit) {
-        if (Backup.hasAccess(requireContext())) return then(true)
-        afterBackupFolder = then
+    /** Goes on with what the row [key] is for. [chosen] is false if the user canceled. */
+    private fun onBackupFolder(key: String, chosen: Boolean) {
+        if (key == Backup.KEY_INTERVAL) {
+            // Without a folder they stay off.
+            if (!chosen) findPreference<IntegerSimpleMenuPreference>(key)!!.run {
+                value = 0
+                showBackupInterval(value)
+            }
+        } else if (chosen) lifecycleScope.launch {
+            // A process that has just started gets the server a moment later.
+            withTimeoutOrNull(SERVER_WAIT_MS) { while (!ShizukuStateMachine.isRunning()) delay(100) }
+            if (key == KEY_BACKUP_NOW) backupNow() else showRestore(requireActivity())
+        }
+    }
+
+    private fun showBackupInterval(value: Int) {
+        findPreference<Preference>(Backup.KEY_INTERVAL)!!.summary = if (value == Backup.CUSTOM)
+            getString(R.string.backup_interval_custom_title) + ": " + Backup.customDays() else "%s"
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_AFTER_BATTERY, afterBattery)
+        outState.putString(STATE_AFTER_FOLDER, afterBackupFolder)
+    }
+
+    private fun withBackupFolder(key: String) {
+        if (Backup.hasAccess(requireContext())) return onBackupFolder(key, true)
+        afterBackupFolder = key
         if (requireContext().tryToOpen { backupFolder.launch(Backup.folderDocument()) }) return
         afterBackupFolder = null
         // Not at once: the setting that asked is still about to store its new value.
-        requireView().post { if (isAdded) then(false) }
+        requireView().post { if (isAdded) onBackupFolder(key, false) }
     }
 
     private fun updateBackup() {
         findPreference<Preference>("backup_folder")!!.summary =
             Backup.folder()?.takeIf { Backup.hasAccess(requireContext()) }?.lastPathSegment?.substringAfterLast(':')
-        findPreference<Preference>("backup_now")!!.summary = Backup.lastFile()?.let { getString(R.string.backup_last, Backup.label(it)) }
+        findPreference<Preference>(KEY_BACKUP_NOW)!!.summary = Backup.lastFile()?.let { getString(R.string.backup_last, Backup.label(it)) }
     }
 
     private fun backupNow() {
@@ -163,6 +199,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         val context = requireContext()
+        afterBattery = savedInstanceState?.getString(STATE_AFTER_BATTERY)
+        afterBackupFolder = savedInstanceState?.getString(STATE_AFTER_FOLDER)
 
         preferenceManager.setStorageDeviceProtected()
         preferenceManager.sharedPreferencesName = ShizukuSettings.NAME
@@ -170,7 +208,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         setPreferencesFromResource(R.xml.settings, null)
         // Rows without a switch open something, except the note and the backup, which is made right away.
         for (category in preferenceScreen.children.filterIsInstance<PreferenceCategory>()) {
-            category.children.filter { it !is TwoStatePreference && it.isSelectable && it.key != "backup_now" }
+            category.children.filter { it !is TwoStatePreference && it.isSelectable && it.key != KEY_BACKUP_NOW }
                 .forEach { it.widgetLayoutResource = R.layout.preference_chevron }
         }
 
@@ -191,8 +229,16 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         batteryOptimizationListener = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             val accepted = SettingsHelper.isIgnoringBatteryOptimizations(requireContext())
             // The wait may have ended already: a second answer crashed the app after "Allow".
-            batteryOptimizationContinuation?.takeIf { it.isActive }?.resume(accepted)
+            val waiting = batteryOptimizationContinuation
+            val key = afterBattery
             batteryOptimizationContinuation = null
+            afterBattery = null
+            if (waiting?.isActive == true) waiting.resume(accepted)
+            // The screen was built anew meanwhile, and nobody waits any more.
+            else if (waiting == null && accepted) when (key) {
+                KEY_START_ON_BOOT -> setStartOnBoot(true)
+                KEY_WATCHDOG -> setWatchdog(true)
+            }
         }
 
         startOnBootPreference.apply {
@@ -206,16 +252,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 setOnPreferenceChangeListener { _, newValue ->
                     if (newValue is Boolean) {
                         val doToggle = {
-                            maybeToggleBatterySensitiveSetting(newValue) { result ->
-                                if (result) {
-                                    ShizukuSettings.setStartOnBoot(context, newValue)
-                                    // Nor may the one of this boot come up later, once there is Wi-Fi.
-                                    if (!newValue && StartReason.isPending(StartReason.Reason.BOOT)) ShizukuReceiverStarter.cancel(context)
-                                    isChecked = ShizukuSettings.getStartOnBoot(context)
-                                    syncBootReminder()
-                                    if (newValue) (activity as? HomeActivity)?.askForPermissions(localNetwork = true, notifications = true)
-                                    warnStartOnBoot()
-                                }
+                            maybeToggleBatterySensitiveSetting(KEY_START_ON_BOOT, newValue) { result ->
+                                if (result) setStartOnBoot(newValue)
                             }
                         }
 
@@ -259,12 +297,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
             setOnPreferenceChangeListener { _, newValue ->
                 if (newValue is Boolean) {
-                    maybeToggleBatterySensitiveSetting(newValue) { result ->
-                        if (result) {
-                            ShizukuSettings.setWatchdog(context, newValue)
-                            isChecked = newValue
-                            if (newValue) askForNotifications()
-                        }
+                    maybeToggleBatterySensitiveSetting(KEY_WATCHDOG, newValue) { result ->
+                        if (result) setWatchdog(newValue)
                     }
                 }
                 false
@@ -477,13 +511,17 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
 
         languagePreference.setOnPreferenceChangeListener { _, newValue ->
-            if (newValue is String) {
+            if (newValue is String) AppLanguage.set(context, newValue)
+            // From Android 13 on Android draws the screens anew.
+            if (newValue is String && Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 val locale: Locale = if ("SYSTEM" == newValue) {
                     LocaleDelegate.systemLocale
                 } else {
                     Locale.forLanguageTag(newValue)
                 }
                 LocaleDelegate.defaultLocale = locale
+                // Shows its notification anew.
+                if (ShizukuSettings.getWatchdog()) WatchdogService.start(context)
                 activity?.recreate()
             }
             true
@@ -574,41 +612,29 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             context.tryToOpen { backupFolder.launch(Backup.folderDocument()) }
             true
         }
-        findPreference<Preference>("backup_now")!!.setOnPreferenceClickListener {
-            withBackupFolder { if (it) backupNow() }
+        findPreference<Preference>(KEY_BACKUP_NOW)!!.setOnPreferenceClickListener {
+            withBackupFolder(KEY_BACKUP_NOW)
             true
         }
         findPreference<Preference>("backup_restore")!!.setOnPreferenceClickListener {
-            withBackupFolder { if (it) showRestore(requireActivity()) }
+            withBackupFolder(it.key)
             true
         }
         findPreference<IntegerSimpleMenuPreference>(Backup.KEY_KEEP)!!.entries = arrayOf<CharSequence>("1", "3", "5", "10", "30")
         findPreference<IntegerSimpleMenuPreference>(Backup.KEY_INTERVAL)!!.apply {
-            fun showSummary(value: Int) {
-                summary = if (value == Backup.CUSTOM)
-                    getString(R.string.backup_interval_custom_title) + ": " + Backup.customDays() else "%s"
-            }
-            showSummary(value)
-            // Automatic backups need a folder: ask for one right away, and without one they stay off.
-            val needFolder = {
-                withBackupFolder { chosen ->
-                    if (!chosen) {
-                        value = 0
-                        showSummary(value)
-                    }
-                }
-            }
+            showBackupInterval(value)
             setOnPreferenceChangeListener { _, newValue ->
                 if (newValue != Backup.CUSTOM) {
-                    showSummary(newValue as Int)
-                    if (newValue != 0) needFolder()
+                    showBackupInterval(newValue as Int)
+                    // Automatic backups need a folder: ask for one right away.
+                    if (newValue != 0) withBackupFolder(Backup.KEY_INTERVAL)
                     return@setOnPreferenceChangeListener true
                 }
                 askNumber(R.string.backup_interval_custom_title, Backup.customDays(), 1..Backup.MAX_DAYS) { days ->
                     ShizukuSettings.getPreferences().edit().putInt(Backup.KEY_INTERVAL_CUSTOM, days).apply()
                     value = Backup.CUSTOM
-                    showSummary(value)
-                    needFolder()
+                    showBackupInterval(value)
+                    withBackupFolder(Backup.KEY_INTERVAL)
                 }
                 false
             }
@@ -969,7 +995,25 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
     }
 
+    private fun setStartOnBoot(on: Boolean) {
+        val context = requireContext()
+        ShizukuSettings.setStartOnBoot(context, on)
+        // Nor may the one of this boot come up later, once there is Wi-Fi.
+        if (!on && StartReason.isPending(StartReason.Reason.BOOT)) ShizukuReceiverStarter.cancel(context)
+        startOnBootPreference.isChecked = ShizukuSettings.getStartOnBoot(context)
+        syncBootReminder()
+        if (on) (activity as? HomeActivity)?.askForPermissions(localNetwork = true, notifications = true)
+        warnStartOnBoot()
+    }
+
+    private fun setWatchdog(on: Boolean) {
+        ShizukuSettings.setWatchdog(requireContext(), on)
+        watchdogPreference.isChecked = on
+        if (on) askForNotifications()
+    }
+
     private fun maybeToggleBatterySensitiveSetting (
+        key: String,
         newValue: Boolean,
         onResult: (Boolean) -> Unit
     ) {
@@ -992,6 +1036,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                     actionText = context.getString(R.string.snackbar_action_fix),
                     action = {
                         // Some devices have no such dialog: then the snackbar ends the wait as for a dismissal.
+                        afterBattery = key
                         fixing = runCatching { SettingsHelper.requestIgnoreBatteryOptimizations(context, batteryOptimizationListener) }.isSuccess
                     },
                     onDismiss = { if (!fixing && continuation.isActive) continuation.resume(false) }
@@ -1008,6 +1053,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         languagePreference.entries = displayLocaleTags
         languagePreference.entryValues = localeTags
 
+        AppLanguage.fromAndroid(requireContext(), localeTags.map { it.toString() })?.let { languagePreference.value = it }
         val currentLocaleTag = languagePreference.value
         val currentLocaleIndex = localeTags.indexOf(currentLocaleTag)
         val currentLocale = ShizukuSettings.getLocale()
@@ -1071,6 +1117,14 @@ private val MISSING_LANGUAGE_NAMES = mapOf("cak" to "Kaqchikel")
 /** Cards, insets and edge effect shared by the settings screens. */
 internal fun RecyclerView.applySettingsInsets() {
     addItemDecoration(SettingsCards(context))
+    // The library ends a text after ten lines, which with large text cuts off warnings.
+    addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
+        override fun onChildViewAttachedToWindow(view: View) {
+            view.findViewById<TextView>(android.R.id.summary)?.maxLines = Int.MAX_VALUE
+        }
+
+        override fun onChildViewDetachedFromWindow(view: View) = Unit
+    })
     ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
         val systemBarsInsets = insets.getInsets(Type.systemBars() or Type.displayCutout())
         addItemSpacing(

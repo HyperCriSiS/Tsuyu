@@ -1,10 +1,20 @@
 package moe.shizuku.manager.management
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.TimeZone
 
 class AppsFilterTest {
+
+    @Test
+    fun largeTextOnASmallScreenIsNarrow() {
+        assertFalse(isNarrow(360, 1f))
+        assertFalse(isNarrow(411, 1.15f))
+        assertTrue(isNarrow(360, 1.3f))
+        assertTrue(isNarrow(411, 2f))
+    }
 
     private val apps = listOf(
         AppEntry("com.example.zebra", "Zebra", true),

@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyuk sare lokalerako sarbidea behar du. Sare-baimenak kontrolatzen du hori.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sistema batzuek (MIUI, adibidez) atzeko planoko aplikazioen sare-sarbidea blokeatzen dute, aurreko planoko zerbitzuarekin ere. Sistema horietan, desaktibatu Tsuyurentzako bateria-optimizazioa.</string>
     <string name="home_root_button_start">Hasi</string>
-    <string name="home_app_management_title">Aplikazioen kudeaketa</string>
-    <string name="home_app_management_empty">Shizuku baimena eskatzen edo aitortzen duten aplikazioak hemen agertzen dira.</string>
     <string name="home_automation_title">Kontrolatu Tsuyu automatizazio-aplikazioekin</string>
     <string name="home_automation_description">Tasker eta MacroDroid bezalako aplikazioek Tsuyu automatikoki has eta gelditu dezakete, eta haren egoera egiaztatu, intent-ekin.</string>
     <string name="home_automation_description_device_restriction">Gailu honetan hasierako intent-a erabiltzeko, aktibatu lehenik TCP bidezko ADB, ordenagailu batetik %1$s exekutatuz.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb baimenak mugatuta daude</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Seguruenik zure gailuaren fabrikatzaileak adb baimenak mugatzen ditu.<p>Zure sistemarako konponbide bat <b><a href="%1$s">dokumentu honetan</a></b> egon daiteke.]]></string>
     <string name="app_management_item_summary_requires_root">* Tsuyu rootarekin exekutatzea behar du</string>
-    <string name="app_management_toggle_all">Txandakatu guztiak</string>
     <string name="home_terminal_title">Erabili Tsuyu terminal-aplikazioetan</string>
     <string name="home_terminal_description">Exekutatu shell komandoak terminal-aplikazioetan Tsuyuren bidez</string>
     <string name="terminal_tutorial_miui">Erabiltzaileek diotenez, MIUIk hondatu egiten du Storage Access Framework, esportazioak erabiltzen duena.</string>

@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu necesita accesu a la rede llocal. El permisu de rede controla esto.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Dellos sistemes (como MIUI) bloquien l\'accesu a la rede a les aplicaciones en segundu planu, magar tengan un serviciu en primer planu. Nesos sistemes, desactiva l\'optimización de batería pa Tsuyu.</string>
     <string name="home_root_button_start">Aniciar</string>
-    <string name="home_app_management_title">Xestión d\'aplicaciones</string>
-    <string name="home_app_management_empty">Equí apaecen les aplicaciones que piden o declaren el permisu de Shizuku.</string>
     <string name="home_automation_title">Controla Tsuyu con aplicaciones d\'automatización</string>
     <string name="home_automation_description">Aplicaciones como Tasker y MacroDroid puen aniciar y parar Tsuyu y comprobar el so estáu automáticamente con intents.</string>
     <string name="home_automation_description_device_restriction">Pa usar l\'intent d\'aniciu nesti preséu, activa primero ADB per TCP executando %1$s dende un ordenador.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Los permisos d\'adb tán llimitaos</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Seique\'l fabricante del preséu llimita los permisos d\'adb.<p>Pue qu\'haya una solución pal to sistema en <b><a href="%1$s">esti documentu</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* requier que Tsuyu s\'execute con root</string>
-    <string name="app_management_toggle_all">Alternar too</string>
     <string name="home_terminal_title">Usar Tsuyu n\'aplicaciones de terminal</string>
     <string name="home_terminal_description">Executa comandos de shell n\'aplicaciones de terminal per aciu de Tsuyu</string>
     <string name="terminal_tutorial_miui">Los usuarios informen de que MIUI ropiella\'l Storage Access Framework, que usa la esportación.</string>

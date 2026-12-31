@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu کو مقامی نیٹ ورک تک رسائی چاہیے۔ اسے نیٹ ورک کی اجازت کنٹرول کرتی ہے۔</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">کچھ سسٹمز (جیسے MIUI) فورگراؤنڈ سروس کے باوجود بیک گراؤنڈ ایپس کی نیٹ ورک تک رسائی روک دیتے ہیں۔ ایسے سسٹمز پر Tsuyu کے لیے بیٹری آپٹیمائزیشن بند کریں۔</string>
     <string name="home_root_button_start">شروع کریں</string>
-    <string name="home_app_management_title">ایپس کا انتظام</string>
-    <string name="home_app_management_empty">جو ایپس Shizuku کی اجازت مانگتی یا ظاہر کرتی ہیں وہ یہاں نظر آتی ہیں۔</string>
     <string name="home_automation_title">آٹومیشن ایپس سے Tsuyu کو کنٹرول کریں</string>
     <string name="home_automation_description">Tasker اور MacroDroid جیسی ایپس Intents کے ذریعے Tsuyu کو خود بخود شروع اور بند کر سکتی ہیں اور اس کی حالت چیک کر سکتی ہیں۔</string>
     <string name="home_automation_description_device_restriction">اس ڈیوائس پر اسٹارٹ Intent استعمال کرنے کے لیے پہلے کمپیوٹر سے %1$s چلا کر TCP پر ADB آن کریں۔</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb کی اجازتیں محدود ہیں</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[غالباً آپ کی ڈیوائس بنانے والا adb کی اجازتیں محدود کرتا ہے۔<p>آپ کے سسٹم کا حل شاید <b><a href=\"%1$s\">اس دستاویز</a></b> میں موجود ہو۔]]></string>
     <string name="app_management_item_summary_requires_root">* اس کے لیے ضروری ہے کہ Tsuyu root کے ساتھ چل رہا ہو</string>
-    <string name="app_management_toggle_all">سب بدلیں</string>
     <string name="home_terminal_title">ٹرمینل ایپس میں Tsuyu استعمال کریں</string>
     <string name="home_terminal_description">Tsuyu کے ذریعے ٹرمینل ایپس میں Shell کمانڈز چلائیں</string>
     <string name="terminal_tutorial_miui">صارفین بتاتے ہیں کہ MIUI اس Storage Access Framework کو خراب کر دیتا ہے جسے ایکسپورٹ استعمال کرتا ہے۔</string>

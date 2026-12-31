@@ -1,5 +1,6 @@
 package moe.shizuku.manager.management
 
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import android.app.Application
 import android.content.Context
@@ -32,8 +33,12 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
 
     private val latest = AtomicInteger()
 
+    /** A load of the list has not delivered it yet. If a load of the count replaces it, that one brings the list as well. */
+    private val listDue = AtomicBoolean()
+
     fun load(onlyCount: Boolean = false) {
         // An older load that takes longer must not bring its older state back.
+        if (!onlyCount) listDue.set(true)
         val load = latest.incrementAndGet()
         viewModelScope.launch(Dispatchers.IO) {
             try {
@@ -55,7 +60,7 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
                 // The lists show the names of other users, and must not ask the server for them. A profile may be new since.
                 ShizukuSystemApis.getUsers(useCache = false)
                 if (load != latest.get()) return@launch
-                if (!onlyCount) _packages.postValue(Resource.success(list))
+                if (listDue.getAndSet(false)) _packages.postValue(Resource.success(list))
                 _grantedCount.postValue(Resource.success(count))
             } catch (e: CancellationException) {
 

@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu treba pristup lokalnoj mreži. To se kontroliše dozvolom za mrežu.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Neki sistemi (kao MIUI) blokiraju pristup mreži aplikacijama u pozadini, čak i s uslugom u prvom planu. Na takvim sistemima isključite optimizaciju baterije za Tsuyu.</string>
     <string name="home_root_button_start">Pokreni</string>
-    <string name="home_app_management_title">Upravljanje aplikacijama</string>
-    <string name="home_app_management_empty">Ovdje se prikazuju aplikacije koje traže ili navode Shizuku dozvolu.</string>
     <string name="home_automation_title">Upravljanje aplikacijom Tsuyu putem aplikacija za automatizaciju</string>
     <string name="home_automation_description">Aplikacije kao što su Tasker i MacroDroid mogu automatski pokretati i zaustavljati Tsuyu i provjeravati njegov status pomoću intenta.</string>
     <string name="home_automation_description_device_restriction">Da biste na ovom uređaju koristili intent za pokretanje, prvo uključite ADB preko TCP-a pokretanjem %1$s s računara.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb dozvole su ograničene</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Proizvođač uređaja najvjerovatnije ograničava adb dozvole.<p>Rješenje za vaš sistem možda se nalazi u <b><a href="%1$s">ovom dokumentu</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* zahtijeva da Tsuyu radi s rootom</string>
-    <string name="app_management_toggle_all">Prebaci sve</string>
     <string name="home_terminal_title">Koristite Tsuyu u aplikacijama terminala</string>
     <string name="home_terminal_description">Pokrećite shell naredbe u aplikacijama terminala putem aplikacije Tsuyu</string>
     <string name="terminal_tutorial_miui">Korisnici navode da MIUI kvari Storage Access Framework, koji se koristi pri izvozu.</string>

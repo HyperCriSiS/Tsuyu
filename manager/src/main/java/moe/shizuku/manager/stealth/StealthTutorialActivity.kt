@@ -42,43 +42,29 @@ class StealthTutorialActivity : AppBarActivity() {
 
         with(binding) {
             viewModel.uiState.observe(this@StealthTutorialActivity) { state ->
-                val isLoadingOrPending = (state is UiState.Loading || state is UiState.Pending)
-                fab.isInvisible = isLoadingOrPending
-                loadingFab.isVisible = isLoadingOrPending
+                fab.isInvisible = state is UiState.Loading
+                loadingFab.isVisible = state is UiState.Loading
 
                 when (state) {
                     is UiState.Idle -> {
-                        val action = state.action
-
-                        packageNameContainer.isVisible = (action == Action.HIDE)
-                        if (packageNameContainer.isVisible) makeNavBarTransparent()
-
-                        fab.update(action)
-                        fab.setOnClickListener { onClick(action) }
+                        show(state.action)
                     }
 
-                    is UiState.Loading -> null
+                    is UiState.Loading -> Unit
 
-                    is UiState.Pending -> {
-                        try {
-                            val apk = state.apk
-                            when (state.apkType) {
-                                // Already written to the chosen folder and read back.
-                                ApkType.CLONE -> {
-                                    viewModel.refresh()
-                                    showUninstallDialog()
-                                }
-
-                                ApkType.STUB -> {
-                                    installPackage(apk) { isSuccess, msg -> handleInstallerResult(isSuccess, msg) }
-                                }
-                            }
-                        } catch (e: Exception) {
-                            viewModel.refresh()
-                            showErrorDialog(e)
-                        }
+                    // Each of these is told once, also when the screen is drawn anew. The question stays until it is answered.
+                    is UiState.Cloned -> {
+                        show(Action.HIDE)
+                        showUninstallDialog()
                     }
-                    is UiState.Error -> showErrorDialog(state.error)
+                    is UiState.Done -> {
+                        viewModel.refresh()
+                        Toast.makeText(this@StealthTutorialActivity, R.string.success, Toast.LENGTH_SHORT).show()
+                    }
+                    is UiState.Error -> {
+                        viewModel.refresh()
+                        showErrorDialog(state.error)
+                    }
                 }
             }
 
@@ -135,6 +121,14 @@ class StealthTutorialActivity : AppBarActivity() {
         }
     }
 
+    private fun show(action: Action) = with(binding) {
+        packageNameContainer.isVisible = (action == Action.HIDE)
+        if (packageNameContainer.isVisible) makeNavBarTransparent()
+
+        fab.update(action)
+        fab.setOnClickListener { onClick(action) }
+    }
+
     private fun onClick(action: Action) {
         when (action) {
             Action.HIDE -> {
@@ -148,7 +142,7 @@ class StealthTutorialActivity : AppBarActivity() {
                 showChooseFolderDialog()
             }
             Action.UNHIDE -> viewModel.createApk(ApkType.STUB)
-            Action.REHIDE -> uninstallPackage(ORIGINAL_PACKAGE_NAME)  { isSuccess, msg -> handleInstallerResult(isSuccess, msg) }
+            Action.REHIDE -> viewModel.uninstallOriginal()
         }
     }
 
@@ -178,20 +172,8 @@ class StealthTutorialActivity : AppBarActivity() {
             .setPositiveButton(R.string.stealth_uninstall) { _, _ ->
                 uninstallPackage(packageName)
             }.setNegativeButton(android.R.string.cancel, null)
+            .setOnDismissListener { viewModel.refresh() }
             .show()
-    }
-
-    private fun handleInstallerResult(isSuccess: Boolean, msg: String?) {
-        // The result can arrive after this screen is gone.
-        if (isDestroyed) return
-        viewModel.refresh()
-        if (isSuccess) {
-            Toast.makeText(
-                this,
-                getString(R.string.success),
-                Toast.LENGTH_SHORT,
-            ).show()
-        } else showErrorDialog(Exception(msg ?: "Unknown error"))
     }
 
     private fun showErrorDialog(error: Exception) {

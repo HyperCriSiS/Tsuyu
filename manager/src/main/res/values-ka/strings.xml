@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu-ს სჭირდება ლოკალურ ქსელზე წვდომა. ამას ქსელის ნებართვა აკონტროლებს.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">ზოგი სისტემა (მაგალითად, MIUI) ფონურ აპებს ქსელზე წვდომას უზღუდავს, წინა პლანის სერვისის შემთხვევაშიც კი. ასეთ სისტემებზე გამორთეთ ბატარეის ოპტიმიზაცია Tsuyu-სთვის.</string>
     <string name="home_root_button_start">გაშვება</string>
-    <string name="home_app_management_title">აპების მართვა</string>
-    <string name="home_app_management_empty">აქ გამოჩნდება აპები, რომლებიც Shizuku-ს ნებართვას ითხოვენ ან აცხადებენ.</string>
     <string name="home_automation_title">Tsuyu-ს მართვა ავტომატიზაციის აპებით</string>
     <string name="home_automation_description">აპებს, როგორიცაა Tasker და MacroDroid, შეუძლიათ Tsuyu ავტომატურად გაუშვან, გააჩერონ და მისი სტატუსი შეამოწმონ Intent-ებით.</string>
     <string name="home_automation_description_device_restriction">ამ მოწყობილობაზე გაშვების Intent-ის გამოსაყენებლად ჯერ ჩართეთ ADB TCP-ით: გაუშვით %1$s კომპიუტერიდან.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb-ის ნებართვები შეზღუდულია</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[მოწყობილობის მწარმოებელმა, სავარაუდოდ, adb-ის ნებართვები შეზღუდა.<p>თქვენი სისტემისთვის გამოსავალი შეიძლება იყოს <b><a href="%1$s">ამ დოკუმენტში</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* საჭიროებს, რომ Tsuyu root-ით მუშაობდეს</string>
-    <string name="app_management_toggle_all">ყველას გადართვა</string>
     <string name="home_terminal_title">Tsuyu-ს გამოყენება Terminal აპებში</string>
     <string name="home_terminal_description">Shell ბრძანებების გაშვება Terminal აპებში Tsuyu-ს მეშვეობით</string>
     <string name="terminal_tutorial_miui">მომხმარებლები იუწყებიან, რომ MIUI არღვევს Storage Access Framework-ს, რომელსაც ექსპორტი იყენებს.</string>

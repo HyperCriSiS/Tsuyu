@@ -61,8 +61,6 @@
     <string name="home_root_button_start">Start</string>
 
     <!-- Home - Application management -->
-    <string name="home_app_management_title">App management</string>
-    <string name="home_app_management_empty">Apps that request or declare the Shizuku permission appear here.</string>
 
     <!-- Home - Automation -->
     <string name="home_automation_title">Control Tsuyu with automation apps</string>
@@ -101,7 +99,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb permissions are limited</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Your device manufacturer most likely limits adb permissions.<p>A solution for your system may be in <b><a href=\"%1$s\">this document</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* requires Tsuyu to run with root</string>
-    <string name="app_management_toggle_all">Toggle all</string>
 
     <!-- Terminal -->
     <string name="home_terminal_title">Use Tsuyu in terminal apps</string>
