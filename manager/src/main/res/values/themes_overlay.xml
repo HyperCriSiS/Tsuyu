@@ -8,6 +8,10 @@
         <item name="android:colorBackground">@android:color/black</item>
         <item name="colorSurface">@android:color/black</item>
         <item name="colorSurfaceContainerLow">?colorSurfaceContainerLowest</item>
+        <!-- The bar with the tabs -->
+        <item name="colorSurfaceContainer">?colorSurfaceContainerLowest</item>
+        <!-- Menus and dialogs, a little lighter than the cards they lie on -->
+        <item name="colorSurfaceContainerHigh">#14181E</item>
     </style>
 
     <!-- With system colors the gold parts follow the dynamic palette -->

@@ -32,13 +32,14 @@ object WhatsNew {
 
     private val LINK = Regex("""\[([^\]]+)]\([^)]*\)""")
     private val BOLD = Regex("""\*\*(.+?)\*\*""")
+    private val CODE = Regex("""`([^`]+)`""")
     private val HEADING = Regex("""#+\s+(.*)""")
     private val BULLET = Regex("""[-*]\s+(.*)""")
 
-    /** The Markdown of a release as simple HTML: bold headings and bold text, bullets, and links as their text. */
+    /** The Markdown of a release as simple HTML: bold headings and bold text, code, bullets, and links as their text. */
     fun toHtml(markdown: String): String = markdown.trim().lines().joinToString("<br>") { raw ->
         val line = raw.trim().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-            .replace(LINK, "$1").replace(BOLD, "<b>$1</b>")
+            .replace(LINK, "$1").replace(BOLD, "<b>$1</b>").replace(CODE, "<tt>$1</tt>")
         HEADING.matchEntire(line)?.let { "<b>${it.groupValues[1]}</b>" }
             ?: BULLET.matchEntire(line)?.let { "\u2022 ${it.groupValues[1]}" }
             ?: line

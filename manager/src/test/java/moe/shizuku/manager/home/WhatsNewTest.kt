@@ -53,6 +53,9 @@ class WhatsNewTest {
     }
 
     @Test
+    fun codeLosesItsMarks() = assertEquals("The <tt>rish</tt> command", WhatsNew.toHtml("The `rish` command"))
+
+    @Test
     fun headingsBulletsBoldAndLinksBecomeSimpleHtml() = assertEquals(
         "Intro<br><br><b>Fixes</b><br>\u2022 <b>Pairing</b> stops, see the guide<br>\u2022 Second",
         WhatsNew.toHtml("Intro\r\n\r\n## Fixes\r\n- **Pairing** stops, see [the guide](https://example.com/a)\n  * Second\n"),
