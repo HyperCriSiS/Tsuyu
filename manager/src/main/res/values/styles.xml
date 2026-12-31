@@ -130,6 +130,15 @@
         <item name="android:popupBackground">@drawable/popup_background</item>
     </style>
 
+    <!-- Replaces the style of the library for the choices in the settings. -->
+    <style name="Widget.Preference.SimpleMenuPreference.PopupMenu.Material3" parent="@style/Widget.Preference.SimpleMenuPreference.PopupMenu">
+        <item name="android:popupBackground">@drawable/popup_background_list</item>
+    </style>
+
+    <style name="PopupMenu.Overflow" parent="Widget.Material3.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/popup_background</item>
+    </style>
+
     <!-- Small buttons next to a title. The insets make them easier to hit than they look. -->
     <style name="ChipButton" parent="SecondaryButton">
         <item name="android:insetTop">6dp</item>
