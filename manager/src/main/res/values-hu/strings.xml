@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">MIUI és HyperOS rendszeren kapcsolja be az \"USB-hibakeresés (Biztonsági beállítások)\" lehetőséget is, és állítsa a Tsuyu akkumulátorkímélőjét \"Nincs korlátozás\" értékre.</string>
     <string name="diagnostics_vendor_samsung">A One UI alvó módba teszi a nem használt alkalmazásokat. Adja hozzá a Tsuyut a \"Soha nem alvó alkalmazások\" listához az akkumulátor beállításaiban.</string>
     <string name="diagnostics_vendor_huawei">Az EMUI és a MagicOS bezárja a háttéralkalmazásokat. Állítsa a Tsuyut \"Kézi kezelés\" értékre az alkalmazásindításnál, és engedélyezzen mindent.</string>
-    <string name="diagnostics_vendor_oppo">A ColorOS és a realme UI leállítja a háttéralkalmazásokat, és kikapcsolhatja a vezeték nélküli hibakeresést. Engedélyezze a háttértevékenységet a Tsuyunak az akkumulátorbeállításaiban. Ha az alkalmazások nem kapnak hozzáférést, kapcsolja be az \"Engedélyfigyelés letiltása\" beállítást a Fejlesztői beállításokban, és indítsa újra a Tsuyut.</string>
+    <string name="diagnostics_vendor_oppo">A ColorOS és a realme UI leállítja a háttéralkalmazásokat, és kikapcsolhatja a vezeték nélküli hibakeresést. Engedélyezze a háttértevékenységet a Tsuyunak az akkumulátorbeállításaiban. Ha az alkalmazások nem kapnak hozzáférést, kapcsolja be az \"Engedélyfigyelés letiltása\" (ColorOS 17: \"Disable system optimization\") beállítást a Fejlesztői beállításokban, és indítsa újra a Tsuyut.</string>
     <string name="diagnostics_vendor_vivo">A Funtouch OS és az OriginOS leállítja a háttéralkalmazásokat. Engedélyezze a Tsuyunak a magas háttér-energiafelhasználást.</string>
     <string name="diagnostics_vendor_transsion">A HiOS, az XOS és az itel OS bezárja a háttéralkalmazásokat. Engedélyezze a Tsuyu automatikus indítását, és állítsa az akkumulátorhasználatát \"Korlátlan\" értékre. Ha az értesítéses párosítás nem működik, kapcsolja be a \"Régi típusú párosítás\" lehetőséget a Beállításokban.</string>
     <string name="settings_advanced">Speciális</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">A Tsuyu indul…</string>
     <string name="notification_service_start_failed">A Tsuyu nem tudott elindulni.</string>
     <string name="start_failed_no_binder">A szolgáltatás elindult, de egy percen belül nem válaszolt. Próbálja újra. Ha ez minden alkalommal megtörténik, a Diagnosztika megmutatja, mire van szüksége az eszközének.</string>
-    <string name="start_failed_no_binder_oppo">A szolgáltatás elindult, de nem válaszolt. A ColorOS, az OxygenOS és a realme UI blokkolja, amíg a fejlesztői beállítások között be nem kapcsolja az „Engedélyfigyelés letiltása” lehetőséget. Kapcsolja be, majd indítsa el újra.</string>
+    <string name="start_failed_no_binder_oppo">A szolgáltatás elindult, de nem válaszolt. A ColorOS, az OxygenOS és a realme UI blokkolja, amíg a fejlesztői beállítások között be nem kapcsolja az „Engedélyfigyelés letiltása” (ColorOS 17: \"Disable system optimization\") lehetőséget. Kapcsolja be, majd indítsa el újra.</string>
     <string name="start_failed_other">A Diagnosztika megmutatja, mi hiányzik. A technikai részletek a naplóban vannak.</string>
     <string name="notification_service_start_no_root">A root hozzáférés nem lett megadva.</string>
     <string name="notification_working">Folyamatban…</string>

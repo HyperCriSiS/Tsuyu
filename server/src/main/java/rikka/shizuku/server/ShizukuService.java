@@ -36,6 +36,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.security.SecureRandom;
@@ -195,6 +196,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         });
 
         BinderSender.register(this);
+        startAnewWithSystem();
 
         // For the timed grants the last server left.
         mainHandler.post(timedGrantsCheck);
@@ -202,6 +204,41 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             sendBinderToManager();
             sendBinderToClient();
         });
+    }
+
+    /**
+     * The system can restart without the device. This process then goes on, but the new system does not know it, and it
+     * talks to the old one. So it starts its successor, which ends it, as after an update.
+     */
+    private static void startAnewWithSystem() {
+        IBinder system = ServiceManager.getService(Context.ACTIVITY_SERVICE);
+        IBinder.DeathRecipient onDeath = () -> new Thread(() -> {
+            LOGGER.w("the system restarts");
+            ApplicationInfo ai;
+            int waited = 0;
+            do {
+                // Also when the device shuts down, where nothing comes back and this process ends.
+                SystemClock.sleep(1000);
+                IBinder activity = ServiceManager.getService(Context.ACTIVITY_SERVICE);
+                IBinder packages = ServiceManager.getService("package");
+                ai = activity == null || packages == null || !activity.isBinderAlive() || !packages.isBinderAlive()
+                        ? null : getManagerApplicationInfo();
+                // Before the first app runs, the system refuses to pass on the binder, and all apps seem to run. Some
+                // systems never tell which ones do.
+            } while (ai == null || RunningPackages.get() == null && ++waited < 60);
+            try {
+                // Without output: this process, which would read it, ends in the middle.
+                new ProcessBuilder("sh", "-c", "exec \"$0\" \"$1\" >/dev/null 2>&1",
+                        ai.nativeLibraryDir + "/libshizuku.so", "--apk=" + ai.sourceDir).start();
+            } catch (IOException e) {
+                LOGGER.e(e, "start after a restart of the system");
+            }
+        }).start();
+        try {
+            system.linkToDeath(onDeath, 0);
+        } catch (RemoteException e) {
+            onDeath.binderDied();
+        }
     }
 
     private static final long APK_CHECK_DELAY_MS = 3_000;

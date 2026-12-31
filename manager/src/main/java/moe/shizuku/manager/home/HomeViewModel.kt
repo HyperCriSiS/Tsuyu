@@ -8,9 +8,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.CancellationException
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.Manifest
 import moe.shizuku.manager.ShizukuSettings
@@ -38,6 +39,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _shouldShowUninstallDialog = MutableLiveData<Boolean>(false)
     val shouldShowUninstallDialog: LiveData<Boolean> = _shouldShowUninstallDialog
+
+    private val latest = AtomicInteger()
 
     private fun load(): ServiceStatus {
         // In certain cases when user re-installs Shizuku with different package name (e.g., when using stealth mode), the system doesn't recognize the Shizuku permission.
@@ -79,15 +82,17 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun reload() {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val status = load()
-                _serviceStatus.postValue(Resource.success(status))
-            } catch (e: CancellationException) {
-
-            } catch (e: Throwable) {
-                _serviceStatus.postValue(Resource.error(e, ServiceStatus()))
+        val turn = latest.incrementAndGet()
+        viewModelScope.launch {
+            val status = withContext(Dispatchers.IO) {
+                try {
+                    Resource.success(load())
+                } catch (e: Throwable) {
+                    Resource.error(e, ServiceStatus())
+                }
             }
+            // One that took longer must not replace the state that was read after it.
+            if (turn == latest.get()) _serviceStatus.value = status
         }
     }
 

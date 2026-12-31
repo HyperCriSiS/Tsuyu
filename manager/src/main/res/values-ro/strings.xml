@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">Pe MIUI și HyperOS, activează și \"Depanare USB (Setări de securitate)\" și setează economisirea bateriei pentru Tsuyu la \"Fără restricții\".</string>
     <string name="diagnostics_vendor_samsung">One UI adoarme aplicațiile nefolosite. Adaugă Tsuyu la \"Aplicații care nu adorm niciodată\" în setările bateriei.</string>
     <string name="diagnostics_vendor_huawei">EMUI și MagicOS închid aplicațiile din fundal. Setează Tsuyu la \"Gestionare manuală\" la lansarea aplicațiilor și permite tot.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS și realme UI opresc aplicațiile din fundal și pot dezactiva depanarea wireless. Permite activitatea în fundal pentru Tsuyu în setările bateriei. Dacă aplicațiile nu pot obține acces, activează \"Dezactivează monitorizarea permisiunilor\" în Opțiuni dezvoltator și repornește Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS și realme UI opresc aplicațiile din fundal și pot dezactiva depanarea wireless. Permite activitatea în fundal pentru Tsuyu în setările bateriei. Dacă aplicațiile nu pot obține acces, activează \"Dezactivează monitorizarea permisiunilor\" (ColorOS 17: \"Disable system optimization\") în Opțiuni dezvoltator și repornește Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS și OriginOS opresc aplicațiile din fundal. Permite consum ridicat de energie în fundal pentru Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS și itel OS închid aplicațiile din fundal. Permite pornirea automată pentru Tsuyu și setează utilizarea bateriei la \"Nerestricționat\". Dacă asocierea prin notificare nu funcționează, activează \"Asociere clasică\" în Setări.</string>
     <string name="settings_advanced">Avansat</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu pornește…</string>
     <string name="notification_service_start_failed">Tsuyu nu a putut porni.</string>
     <string name="start_failed_no_binder">Serviciul a fost pornit, dar nu a răspuns într-un minut. Încearcă din nou. Dacă se întâmplă de fiecare dată, \"Diagnosticare\" arată de ce are nevoie dispozitivul tău.</string>
-    <string name="start_failed_no_binder_oppo">Serviciul a fost pornit, dar nu a răspuns. ColorOS, OxygenOS și realme UI îl blochează până când \"Dezactivează monitorizarea permisiunilor\" este activată în \"Opțiuni dezvoltator\". Activeaz-o, apoi pornește din nou.</string>
+    <string name="start_failed_no_binder_oppo">Serviciul a fost pornit, dar nu a răspuns. ColorOS, OxygenOS și realme UI îl blochează până când \"Dezactivează monitorizarea permisiunilor\" (ColorOS 17: \"Disable system optimization\") este activată în \"Opțiuni dezvoltator\". Activeaz-o, apoi pornește din nou.</string>
     <string name="start_failed_other">\"Diagnosticare\" arată ce lipsește. Detaliile tehnice sunt în jurnal.</string>
     <string name="notification_service_start_no_root">Accesul root nu a fost acordat.</string>
     <string name="notification_working">Se lucrează…</string>

@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">Deg MIUI d HyperOS, rmed daɣen \"Asewk USB (Iɣewwaṛen n tɣellist)\" sakin sbadu asekles n tbaṭri n Tsuyu ɣer \"Ulac tilisa\".</string>
     <string name="diagnostics_vendor_samsung">One UI teǧǧa isnasen ur nettwaseqdac ad ṭṭsen. Rnu Tsuyu ɣer \"Isnasen ur ṭṭasen ara\" deg yiɣewwaṛen n tbaṭri.</string>
     <string name="diagnostics_vendor_huawei">EMUI d MagicOS ttmedlen isnasen n ugilal. Sbadu Tsuyu ɣer \"Sefrek s ufus\" deg usenker n usnas sakin eǧǧ yal ayen.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS d realme UI ssbedden isnasen n ugilal yerna zemren ad ssensen usewk war aserdun. Eǧǧ armud deg ugilal i Tsuyu deg yiɣewwaṛen n tbaṭri-ines. Ma ur zmiren ara yisnasen ad awḍen ɣer unekcum, rmed \"Sens aḍfaṛ n tsirag\" deg yiwellihen n uneflay syen ales asenker n Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS d realme UI ssbedden isnasen n ugilal yerna zemren ad ssensen usewk war aserdun. Eǧǧ armud deg ugilal i Tsuyu deg yiɣewwaṛen n tbaṭri-ines. Ma ur zmiren ara yisnasen ad awḍen ɣer unekcum, rmed \"Sens aḍfaṛ n tsirag\" (ColorOS 17: \"Disable system optimization\") deg yiwellihen n uneflay syen ales asenker n Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS d OriginOS ssbedden isnasen n ugilal. Eǧǧ aseqdec ameqqran n tazmert deg ugilal i Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS d itel OS medlen isnasen n ugilal. Sireg asenker awurman i Tsuyu syen sbadu aseqdec n tbaṭri-ines ɣer \"War tilist\". Ma ur teddi ara tzmilt s yilɣa, rmed \"Tazmilt taqburt\" deg yiɣewwaṛen.</string>
     <string name="settings_advanced">Leqqayen</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu yettabdu…</string>
     <string name="notification_service_start_failed">Tsuyu ur yezmir ara ad ibdu.</string>
     <string name="start_failed_no_binder">Ameẓlu yebda maca ur d-yerri ara deg yiwet n tesdat. Ɛreḍ tikkelt-nniḍen. Ma yeḍra-d yal tikkelt, Asenqed ad d-isken ayen i yesra yibenk-ik.</string>
-    <string name="start_failed_no_binder_oppo">Ameẓlu yebda maca ur d-yerri ara. ColorOS, OxygenOS d realme UI sewḥalen-t alamma yermed \"Sens aḍfaṛ n tsirag\" deg Iɣewwaren n uneflay. Rmed-it, syen ales asenker.</string>
+    <string name="start_failed_no_binder_oppo">Ameẓlu yebda maca ur d-yerri ara. ColorOS, OxygenOS d realme UI sewḥalen-t alamma yermed \"Sens aḍfaṛ n tsirag\" (ColorOS 17: \"Disable system optimization\") deg Iɣewwaren n uneflay. Rmed-it, syen ales asenker.</string>
     <string name="start_failed_other">Asenqed ad d-isken ayen ixuṣṣen. Talqayt tatiknikant tella deg uɣmis.</string>
     <string name="notification_service_start_no_root">Anekcum n root ur yettwasireg ara.</string>
     <string name="notification_working">Yettwaxdam…</string>

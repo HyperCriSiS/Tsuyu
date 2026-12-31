@@ -265,7 +265,7 @@
     <string name="diagnostics_vendor_xiaomi">On MIUI and HyperOS, also turn on \"USB debugging (Security settings)\" and set the battery saver for Tsuyu to \"No restrictions\".</string>
     <string name="diagnostics_vendor_samsung">One UI puts unused apps to sleep. Add Tsuyu to \"Never sleeping apps\" in the battery settings.</string>
     <string name="diagnostics_vendor_huawei">EMUI and MagicOS close background apps. Set Tsuyu to \"Manage manually\" under app launch and allow everything.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS and realme UI stop background apps and may turn off wireless debugging. Allow background activity for Tsuyu in its battery settings. If apps cannot get access, turn on \"Disable permission monitoring\" in Developer options and restart Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS and realme UI stop background apps and may turn off wireless debugging. Allow background activity for Tsuyu in its battery settings. If apps cannot get access, turn on \"Disable permission monitoring\" (ColorOS 17: \"Disable system optimization\") in Developer options and restart Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS and OriginOS stop background apps. Allow high background power use for Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS and itel OS close background apps. Allow auto-start for Tsuyu and set its battery usage to \"Unrestricted\". If pairing with the notification does not work, turn on \"Legacy pairing\" in Settings.</string>
     <string name="settings_advanced">Advanced</string>
@@ -331,7 +331,7 @@
     <string name="notification_service_starting">Tsuyu is starting…</string>
     <string name="notification_service_start_failed">Tsuyu could not start.</string>
     <string name="start_failed_no_binder">The service was started but did not answer within a minute. Try again. If it happens every time, Diagnostics shows what your device needs.</string>
-    <string name="start_failed_no_binder_oppo">The service was started but did not answer. ColorOS, OxygenOS and realme UI block it until \"Disable permission monitoring\" is on in Developer options. Turn it on, then start again.</string>
+    <string name="start_failed_no_binder_oppo">The service was started but did not answer. ColorOS, OxygenOS and realme UI block it until \"Disable permission monitoring\" (ColorOS 17: \"Disable system optimization\") is on in Developer options. Turn it on, then start again.</string>
     <string name="start_failed_other">Diagnostics shows what is missing. The technical details are in the log.</string>
     <string name="notification_service_start_no_root">Root access was not granted.</string>
     <string name="notification_working">Working…</string>

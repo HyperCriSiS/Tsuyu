@@ -7,16 +7,10 @@ import org.junit.Test
 class AdbStarterTest {
 
     @Test
-    fun aPortThatWasOnlyFoundHasToSpeakTls() {
-        assertTrue(AdbStarter.needsTls(41234, tcpSetting = 5555, tcpProperty = -1))
-        assertTrue("next to an open TCP port", AdbStarter.needsTls(41234, tcpSetting = 5555, tcpProperty = 5555))
-    }
-
-    @Test
-    fun theTcpPortOfAdbdHasNoTls() {
-        // An emulator does not report it. A TV and Android 10 have no other port.
-        assertFalse("the one set in Tsuyu", AdbStarter.needsTls(5555, tcpSetting = 5555, tcpProperty = -1))
-        assertFalse("another one, opened from a computer", AdbStarter.needsTls(5556, tcpSetting = 5555, tcpProperty = 5556))
-        assertFalse("the one set in Tsuyu, once adbd has moved there", AdbStarter.needsTls(5555, tcpSetting = 5555, tcpProperty = 5556))
+    fun onlyThePortThatAdbdReportsGoesWithoutTls() {
+        assertTrue(AdbStarter.needsTls(41234, adbTcpPort = -1))
+        assertTrue("next to an open TCP port", AdbStarter.needsTls(41234, adbTcpPort = 5555))
+        assertTrue("the one set in Tsuyu, which an app may have", AdbStarter.needsTls(5555, adbTcpPort = -1))
+        assertFalse(AdbStarter.needsTls(5555, adbTcpPort = 5555))
     }
 }

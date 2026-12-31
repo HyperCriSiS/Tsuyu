@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">MIUI와 HyperOS에서는 \"USB 디버깅(보안 설정)\"도 켜고 Tsuyu의 절전 모드를 \"제한 없음\"으로 설정하세요.</string>
     <string name="diagnostics_vendor_samsung">One UI는 사용하지 않는 앱을 절전 상태로 전환합니다. 배터리 설정의 \"절전 모드 제외 앱\"에 Tsuyu를 추가하세요.</string>
     <string name="diagnostics_vendor_huawei">EMUI와 MagicOS는 백그라운드 앱을 종료합니다. 앱 실행 관리에서 Tsuyu를 \"수동 관리\"로 설정하고 모두 허용하세요.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS와 realme UI는 백그라운드 앱을 중지하고 무선 디버깅을 끌 수 있습니다. 배터리 설정에서 Tsuyu의 백그라운드 활동을 허용하세요. 앱이 접근 권한을 얻지 못하면 개발자 옵션에서 \"권한 모니터링 비활성화\"를 켜고 Tsuyu를 다시 시작하세요.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS와 realme UI는 백그라운드 앱을 중지하고 무선 디버깅을 끌 수 있습니다. 배터리 설정에서 Tsuyu의 백그라운드 활동을 허용하세요. 앱이 접근 권한을 얻지 못하면 개발자 옵션에서 \"권한 모니터링 비활성화\" (ColorOS 17: \"Disable system optimization\")를 켜고 Tsuyu를 다시 시작하세요.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS와 OriginOS는 백그라운드 앱을 중지합니다. Tsuyu에 높은 백그라운드 전력 사용을 허용하세요.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS, itel OS는 백그라운드 앱을 종료합니다. Tsuyu의 자동 시작을 허용하고 배터리 사용량을 \"제한 없음\"으로 설정하세요. 알림으로 페어링이 되지 않으면 설정에서 \"기존 페어링 방식\"을 켜세요.</string>
     <string name="settings_advanced">고급</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu 시작 중…</string>
     <string name="notification_service_start_failed">Tsuyu를 시작하지 못했어요.</string>
     <string name="start_failed_no_binder">서비스를 시작했지만 1분 안에 응답하지 않았습니다. 다시 시도하세요. 매번 이런 경우 \"진단\"에서 기기에 필요한 설정을 확인할 수 있습니다.</string>
-    <string name="start_failed_no_binder_oppo">서비스를 시작했지만 응답하지 않았습니다. ColorOS, OxygenOS, realme UI는 \"개발자 옵션\"에서 \"권한 모니터링 비활성화\"를 켤 때까지 서비스를 차단합니다. 켠 다음 다시 시작하세요.</string>
+    <string name="start_failed_no_binder_oppo">서비스를 시작했지만 응답하지 않았습니다. ColorOS, OxygenOS, realme UI는 \"개발자 옵션\"에서 \"권한 모니터링 비활성화\" (ColorOS 17: \"Disable system optimization\")를 켤 때까지 서비스를 차단합니다. 켠 다음 다시 시작하세요.</string>
     <string name="start_failed_other">\"진단\"에서 무엇이 빠졌는지 확인할 수 있습니다. 기술적인 세부 정보는 로그에 있습니다.</string>
     <string name="notification_service_start_no_root">root 권한이 허용되지 않았어요.</string>
     <string name="notification_working">작업 중…</string>

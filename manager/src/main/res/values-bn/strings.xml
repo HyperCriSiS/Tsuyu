@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">MIUI ও HyperOS-এ \"USB ডিবাগিং (নিরাপত্তা সেটিংস)\"-ও চালু করুন এবং Tsuyu-এর ব্যাটারি সেভার \"কোনো বিধিনিষেধ নেই\"-তে সেট করুন।</string>
     <string name="diagnostics_vendor_samsung">One UI ব্যবহার না হওয়া অ্যাপগুলোকে ঘুম পাড়িয়ে দেয়। ব্যাটারি সেটিংসে Tsuyu-কে \"কখনও ঘুমায় না এমন অ্যাপ\"-এ যোগ করুন।</string>
     <string name="diagnostics_vendor_huawei">EMUI ও MagicOS ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয়। অ্যাপ লঞ্চের অধীনে Tsuyu-কে \"ম্যানুয়ালি পরিচালনা করুন\"-এ সেট করুন এবং সবকিছুর অনুমতি দিন।</string>
-    <string name="diagnostics_vendor_oppo">ColorOS ও realme UI ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয় এবং ওয়্যারলেস ডিবাগিং বন্ধ করে দিতে পারে। Tsuyu-এর ব্যাটারি সেটিংসে তার জন্য ব্যাকগ্রাউন্ড অ্যাক্টিভিটির অনুমতি দিন। অ্যাপগুলো অ্যাক্সেস না পেলে, ডেভেলপার বিকল্পে \"অনুমতি পর্যবেক্ষণ বন্ধ করুন\" চালু করে Tsuyu আবার চালু করুন।</string>
+    <string name="diagnostics_vendor_oppo">ColorOS ও realme UI ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয় এবং ওয়্যারলেস ডিবাগিং বন্ধ করে দিতে পারে। Tsuyu-এর ব্যাটারি সেটিংসে তার জন্য ব্যাকগ্রাউন্ড অ্যাক্টিভিটির অনুমতি দিন। অ্যাপগুলো অ্যাক্সেস না পেলে, ডেভেলপার বিকল্পে \"অনুমতি পর্যবেক্ষণ বন্ধ করুন\" (ColorOS 17: \"Disable system optimization\") চালু করে Tsuyu আবার চালু করুন।</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS ও OriginOS ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয়। Tsuyu-কে ব্যাকগ্রাউন্ডে বেশি ব্যাটারি ব্যবহারের অনুমতি দিন।</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS ও itel OS ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয়। Tsuyu-কে স্বয়ংক্রিয়ভাবে চালু হওয়ার অনুমতি দিন এবং এর ব্যাটারি ব্যবহার \"সীমাবদ্ধ নয়\" করুন। নোটিফিকেশন দিয়ে পেয়ারিং কাজ না করলে, সেটিংসে \"পুরনো পেয়ারিং পদ্ধতি\" চালু করুন।</string>
     <string name="settings_advanced">উন্নত</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu চালু হচ্ছে…</string>
     <string name="notification_service_start_failed">Tsuyu চালু করা যায়নি।</string>
     <string name="start_failed_no_binder">পরিষেবাটি চালু করা হয়েছিল, কিন্তু এক মিনিটের মধ্যে সাড়া দেয়নি। আবার চেষ্টা করুন। প্রতিবার এমন হলে, আপনার ডিভাইসের কী প্রয়োজন তা ডায়াগনস্টিকস দেখাবে।</string>
-    <string name="start_failed_no_binder_oppo">পরিষেবাটি চালু করা হয়েছিল, কিন্তু সাড়া দেয়নি। ডেভেলপার বিকল্পে \"অনুমতি পর্যবেক্ষণ বন্ধ করুন\" চালু না করা পর্যন্ত ColorOS, OxygenOS ও realme UI এটিকে ব্লক করে রাখে। এটি চালু করে আবার শুরু করুন।</string>
+    <string name="start_failed_no_binder_oppo">পরিষেবাটি চালু করা হয়েছিল, কিন্তু সাড়া দেয়নি। ডেভেলপার বিকল্পে \"অনুমতি পর্যবেক্ষণ বন্ধ করুন\" (ColorOS 17: \"Disable system optimization\") চালু না করা পর্যন্ত ColorOS, OxygenOS ও realme UI এটিকে ব্লক করে রাখে। এটি চালু করে আবার শুরু করুন।</string>
     <string name="start_failed_other">কী নেই তা ডায়াগনস্টিকস দেখাবে। প্রযুক্তিগত বিবরণ লগে আছে।</string>
     <string name="notification_service_start_no_root">root অ্যাক্সেস দেওয়া হয়নি।</string>
     <string name="notification_working">কাজ চলছে…</string>

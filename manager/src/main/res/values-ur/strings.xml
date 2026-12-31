@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">MIUI اور HyperOS پر \"USB debugging (Security settings)\" بھی آن کریں اور Tsuyu کے لیے بیٹری سیور کو \"کوئی پابندی نہیں\" پر سیٹ کریں۔</string>
     <string name="diagnostics_vendor_samsung">One UI غیر استعمال شدہ ایپس کو سلیپ میں ڈال دیتا ہے۔ بیٹری کی ترتیبات میں Tsuyu کو \"کبھی نہ سونے والی ایپس\" میں شامل کریں۔</string>
     <string name="diagnostics_vendor_huawei">EMUI اور MagicOS بیک گراؤنڈ ایپس کو بند کر دیتے ہیں۔ ایپ لانچ کے تحت Tsuyu کو \"دستی طور پر منظم کریں\" پر سیٹ کریں اور سب کچھ کی اجازت دیں۔</string>
-    <string name="diagnostics_vendor_oppo">ColorOS اور realme UI بیک گراؤنڈ ایپس کو روک دیتے ہیں اور وائرلیس ڈیبگنگ بند کر سکتے ہیں۔ بیٹری کی ترتیبات میں Tsuyu کے لیے بیک گراؤنڈ سرگرمی کی اجازت دیں۔ اگر ایپس کو رسائی نہ ملے تو \"ڈیولپر کے اختیارات\" میں \"اجازت کی نگرانی غیر فعال کریں\" آن کریں اور Tsuyu کو دوبارہ شروع کریں۔</string>
+    <string name="diagnostics_vendor_oppo">ColorOS اور realme UI بیک گراؤنڈ ایپس کو روک دیتے ہیں اور وائرلیس ڈیبگنگ بند کر سکتے ہیں۔ بیٹری کی ترتیبات میں Tsuyu کے لیے بیک گراؤنڈ سرگرمی کی اجازت دیں۔ اگر ایپس کو رسائی نہ ملے تو \"ڈیولپر کے اختیارات\" میں \"اجازت کی نگرانی غیر فعال کریں\" (ColorOS 17: \"Disable system optimization\") آن کریں اور Tsuyu کو دوبارہ شروع کریں۔</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS اور OriginOS بیک گراؤنڈ ایپس کو روک دیتے ہیں۔ Tsuyu کے لیے بیک گراؤنڈ میں زیادہ بجلی کے استعمال کی اجازت دیں۔</string>
     <string name="diagnostics_vendor_transsion">HiOS، XOS اور itel OS بیک گراؤنڈ ایپس کو بند کر دیتے ہیں۔ Tsuyu کو آٹو اسٹارٹ کی اجازت دیں اور اس کا بیٹری استعمال \"غیر محدود\" پر سیٹ کریں۔ اگر اطلاع کے ذریعے جوڑی بنانا کام نہ کرے تو ترتیبات میں \"پرانا طریقۂ جوڑی بنانا\" آن کریں۔</string>
     <string name="settings_advanced">جدید</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu شروع ہو رہا ہے…</string>
     <string name="notification_service_start_failed">Tsuyu شروع نہیں ہو سکا۔</string>
     <string name="start_failed_no_binder">سروس شروع کی گئی لیکن ایک منٹ کے اندر جواب نہیں ملا۔ دوبارہ کوشش کریں۔ اگر ہر بار ایسا ہو تو \"تشخیص\" بتاتی ہے کہ آپ کے آلے کو کس چیز کی ضرورت ہے۔</string>
-    <string name="start_failed_no_binder_oppo">سروس شروع کی گئی لیکن جواب نہیں ملا۔ ColorOS، OxygenOS اور realme UI اسے اس وقت تک بلاک رکھتے ہیں جب تک \"ڈیولپر کے اختیارات\" میں \"اجازت کی نگرانی غیر فعال کریں\" آن نہ ہو۔ اسے آن کریں، پھر دوبارہ شروع کریں۔</string>
+    <string name="start_failed_no_binder_oppo">سروس شروع کی گئی لیکن جواب نہیں ملا۔ ColorOS، OxygenOS اور realme UI اسے اس وقت تک بلاک رکھتے ہیں جب تک \"ڈیولپر کے اختیارات\" میں \"اجازت کی نگرانی غیر فعال کریں\" (ColorOS 17: \"Disable system optimization\") آن نہ ہو۔ اسے آن کریں، پھر دوبارہ شروع کریں۔</string>
     <string name="start_failed_other">\"تشخیص\" بتاتی ہے کہ کیا کمی ہے۔ تکنیکی تفصیلات Log میں ہیں۔</string>
     <string name="notification_service_start_no_root">Root تک رسائی نہیں دی گئی۔</string>
     <string name="notification_working">کام جاری ہے…</string>

@@ -4,10 +4,7 @@ import java.net.InetAddress
 import java.net.ServerSocket
 import kotlin.concurrent.thread
 import kotlinx.coroutines.runBlocking
-import moe.shizuku.manager.adb.AdbMessage
-import moe.shizuku.manager.adb.AdbProtocol.A_AUTH
-import moe.shizuku.manager.adb.AdbProtocol.A_CNXN
-import moe.shizuku.manager.adb.AdbProtocol.A_STLS
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -46,35 +43,24 @@ class PortProbeTest {
         }
     }
 
-    /** A server that answers every connection with [answer] once it was asked. */
-    private fun answersWith(answer: ByteArray, check: suspend (Int) -> Unit) = ServerSocket(0, 5, loopback).use { server ->
-        thread {
-            runCatching {
-                while (true) server.accept().use {
-                    // The name "host::" is the last that comes.
-                    while (it.getInputStream().read() != ':'.code) Unit
-                    it.getOutputStream().write(answer)
-                }
-            }
+    /** An app can answer like adbd, so the answer does not count. */
+    @Test
+    fun aPortThatAdbdDoesNotReportIsTaken() = runBlocking {
+        ServerSocket(0, 5, loopback).use { server ->
+            assertTrue(isPortTaken(server.localPort, adbPort = -1))
+            assertTrue(isPortTaken(server.localPort, adbPort = server.localPort + 1))
+            assertFalse(isPortTaken(server.localPort, adbPort = server.localPort))
         }
-        runBlocking { check(server.localPort) }
+        assertFalse(isPortTaken(freePort(), adbPort = -1))
     }
 
     @Test
-    fun knowsAdbFromAnotherProgram() {
-        for (command in listOf(A_CNXN, A_AUTH, A_STLS)) {
-            answersWith(AdbMessage(command, 1, 0, "token").toByteArray()) { assertTrue(isAdbListening(it)) }
-        }
-        answersWith("HTTP/1.1 400 Bad Request\r\n\r\n".toByteArray()) {
-            assertTrue(isPortListening(it))
-            assertFalse(isAdbListening(it))
-        }
-    }
-
-    @Test
-    fun aProgramThatSaysNothingIsNotAdb() = runBlocking {
-        ServerSocket(0, 5, loopback).use { assertFalse(isAdbListening(it.localPort)) }
-        assertFalse(isAdbListening(freePort()))
+    fun onlyAnEmulatorHasAPortThatIsNotReported() {
+        assertEquals(-1, knownAdbTcpPort(-1, "qcom"))
+        assertEquals(0, knownAdbTcpPort(0, "qcom"))
+        assertEquals(5556, knownAdbTcpPort(5556, "qcom"))
+        assertEquals(5555, knownAdbTcpPort(-1, "ranchu"))
+        assertEquals(5556, knownAdbTcpPort(5556, "ranchu"))
     }
 
     @Test

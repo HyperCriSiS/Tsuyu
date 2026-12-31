@@ -183,7 +183,16 @@ class WatchdogService : Service() {
         armLivenessCheck()
         if (it == ShizukuStateMachine.State.CRASHED) {
             recovering = true
-            worker.execute { ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG) }
+            getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Tsuyu:crash")
+                .acquire(REPLACED_LIMIT_MS + 2_000)
+            worker.execute {
+                // A start from a computer ends the server that runs, and its own one comes a moment later.
+                val limit = SystemClock.elapsedRealtime() + REPLACED_LIMIT_MS
+                while (ShizukuStateMachine.get() == ShizukuStateMachine.State.CRASHED && SystemClock.elapsedRealtime() < limit) Thread.sleep(100)
+                if (ShizukuStateMachine.get() == ShizukuStateMachine.State.CRASHED) {
+                    ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
+                }
+            }
         } else if (it == ShizukuStateMachine.State.RUNNING && recovering) {
             recovering = false
             // Not when the user started it in the end.
@@ -326,6 +335,9 @@ class WatchdogService : Service() {
         // The checks and starts block (root shell, WorkManager database, usage events), so they stay
         // off the main thread, and run one after another so that two of them never start twice.
         private val worker = Executors.newSingleThreadExecutor()
+
+        /** How long a server that replaces the one that ended may take to come up. */
+        private const val REPLACED_LIMIT_MS = 3_000L
 
         // The server whose liveness call has not returned yet. Outlives the service, like the thread of the call.
         private val probing = AtomicReference<IBinder?>()

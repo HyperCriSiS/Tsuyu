@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">Zet op MIUI en HyperOS ook \"USB-foutopsporing (Beveiligingsinstellingen)\" aan en stel de batterijbesparing voor Tsuyu in op \"Geen beperkingen\".</string>
     <string name="diagnostics_vendor_samsung">One UI zet ongebruikte apps in slaapstand. Voeg Tsuyu toe aan \"Apps die nooit slapen\" in de batterij-instellingen.</string>
     <string name="diagnostics_vendor_huawei">EMUI en MagicOS sluiten apps op de achtergrond. Stel Tsuyu in op \"Handmatig beheren\" onder app-start en sta alles toe.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stoppen apps op de achtergrond en kunnen draadloze foutopsporing uitzetten. Sta achtergrondactiviteit voor Tsuyu toe in de batterij-instellingen. Als apps geen toegang krijgen, zet dan \"Toestemmingscontrole uitschakelen\" aan in Ontwikkelaarsopties en start Tsuyu opnieuw.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS en realme UI stoppen apps op de achtergrond en kunnen draadloze foutopsporing uitzetten. Sta achtergrondactiviteit voor Tsuyu toe in de batterij-instellingen. Als apps geen toegang krijgen, zet dan \"Toestemmingscontrole uitschakelen\" (ColorOS 17: \"Disable system optimization\") aan in Ontwikkelaarsopties en start Tsuyu opnieuw.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS en OriginOS stoppen apps op de achtergrond. Sta hoog stroomverbruik op de achtergrond toe voor Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS en itel OS sluiten apps op de achtergrond. Sta automatisch starten toe voor Tsuyu en stel het batterijgebruik in op \"Onbeperkt\". Werkt koppelen via de melding niet, zet dan \"Oude koppelmethode\" aan in Instellingen.</string>
     <string name="settings_advanced">Geavanceerd</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu wordt gestart…</string>
     <string name="notification_service_start_failed">Tsuyu kan niet starten.</string>
     <string name="start_failed_no_binder">De service is gestart, maar reageerde niet binnen een minuut. Probeer het opnieuw. Gebeurt dit elke keer, dan laat \"Diagnose\" zien wat je apparaat nodig heeft.</string>
-    <string name="start_failed_no_binder_oppo">De service is gestart, maar reageerde niet. ColorOS, OxygenOS en realme UI blokkeren die totdat \"Toestemmingscontrole uitschakelen\" aanstaat in \"Ontwikkelaarsopties\". Zet dit aan en start daarna opnieuw.</string>
+    <string name="start_failed_no_binder_oppo">De service is gestart, maar reageerde niet. ColorOS, OxygenOS en realme UI blokkeren die totdat \"Toestemmingscontrole uitschakelen\" (ColorOS 17: \"Disable system optimization\") aanstaat in \"Ontwikkelaarsopties\". Zet dit aan en start daarna opnieuw.</string>
     <string name="start_failed_other">\"Diagnose\" laat zien wat er ontbreekt. De technische details staan in de log.</string>
     <string name="notification_service_start_no_root">Rootrechten zijn niet verleend.</string>
     <string name="notification_working">Bezig…</string>

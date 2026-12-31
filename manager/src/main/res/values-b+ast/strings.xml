@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">En MIUI y HyperOS, activa tamién \"Depuración USB (Axustes de seguridá)\" y establez l\'aforrador de batería de Tsuyu en \"Ensin restricciones\".</string>
     <string name="diagnostics_vendor_samsung">One UI pon les aplicaciones ensin usu a dormir. Amiesta Tsuyu a \"Aplicaciones que nunca duermen\" nos axustes de batería.</string>
     <string name="diagnostics_vendor_huawei">EMUI y MagicOS zarren les aplicaciones en segundu planu. Establez Tsuyu en \"Xestionar manualmente\" n\'aniciu d\'aplicaciones y permite too.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS y realme UI paren les aplicaciones en segundu planu y puen desactivar la depuración inalámbrica. Permite l\'actividá en segundu planu pa Tsuyu nos sos axustes de batería. Si les aplicaciones nun puen consiguir accesu, activa \"Desactivar la supervisión de permisos\" nes opciones de desendolcador y reanicia Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS y realme UI paren les aplicaciones en segundu planu y puen desactivar la depuración inalámbrica. Permite l\'actividá en segundu planu pa Tsuyu nos sos axustes de batería. Si les aplicaciones nun puen consiguir accesu, activa \"Desactivar la supervisión de permisos\" (ColorOS 17: \"Disable system optimization\") nes opciones de desendolcador y reanicia Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS y OriginOS paren les aplicaciones en segundu planu. Permite un conseumu altu d\'enerxía en segundu planu pa Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS y itel OS zarren les aplicaciones en segundu planu. Permite l\'aniciu automáticu de Tsuyu y pon l\'usu de batería en \"Ensin restricciones\". Si l\'enllaz cola notificación nun funciona, activa \"Enllaz clásicu\" nos axustes.</string>
     <string name="settings_advanced">Avanzao</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu ta aniciándose…</string>
     <string name="notification_service_start_failed">Tsuyu nun pudo aniciase.</string>
     <string name="start_failed_no_binder">El serviciu anicióse pero nun respondió nun minutu. Volvi tentalo. Si pasa siempres, Diagnósticu amuesa lo que necesita\'l to preséu.</string>
-    <string name="start_failed_no_binder_oppo">El serviciu anicióse pero nun respondió. ColorOS, OxygenOS y realme UI bloquiénlu fasta que \"Desactivar la supervisión de permisos\" tea activao nes Opciones de desendolcador. Actívalo y vuelvi aniciar.</string>
+    <string name="start_failed_no_binder_oppo">El serviciu anicióse pero nun respondió. ColorOS, OxygenOS y realme UI bloquiénlu fasta que \"Desactivar la supervisión de permisos\" (ColorOS 17: \"Disable system optimization\") tea activao nes Opciones de desendolcador. Actívalo y vuelvi aniciar.</string>
     <string name="start_failed_other">Diagnósticu amuesa lo que falta. Los detalles téunicos tán nel rexistru.</string>
     <string name="notification_service_start_no_root">Nun se concedió l\'accesu root.</string>
     <string name="notification_working">Trabayando…</string>

@@ -43,8 +43,8 @@ data class AdbEnvironment(
     val tcpPortPending get() = tcpProperty > 0 && tcpProperty != tcpSetting
 
     /**
-     * Without a TCP port only wireless debugging is left, and that needs Wi-Fi. As in [startStep], a port that
-     * adbd does not report counts once it answers.
+     * Without a TCP port only wireless debugging is left, and that needs Wi-Fi. As in [startStep], the port of an
+     * emulator counts, which does not report it.
      */
     val wifiRequired get() = !tcpMode || (tcpProperty <= 0 && listeningPort == null)
 
@@ -82,11 +82,11 @@ data class AdbEnvironment(
             return if (env.tcpMode && env.tcpProperty <= 0) runBlocking { probe(context) } else env
         }
 
-        /** [read] with the port adbd really listens on. In TCP mode the chosen port counts even when adbd does not report it. */
+        /** [read] with the port adbd really listens on. */
         suspend fun probe(context: Context): AdbEnvironment {
             val env = read(context)
             return env.copy(
-                listeningPort = if (env.tcpMode) findListeningAdbTcpPort(env.tcpSetting)
+                listeningPort = if (env.tcpMode) findListeningAdbTcpPort()
                 else env.tcpProperty.takeIf { it > 0 && isPortListening(it) }
             )
         }

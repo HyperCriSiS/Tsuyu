@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">在 MIUI 和 HyperOS 上，還需開啟\"USB 偵錯（安全性設定）\"，並將 Tsuyu 的省電模式設為\"無限制\"。</string>
     <string name="diagnostics_vendor_samsung">One UI 會讓未使用的應用程式進入休眠。請在電池設定中將 Tsuyu 加入\"永不休眠的應用程式\"。</string>
     <string name="diagnostics_vendor_huawei">EMUI 和 MagicOS 會關閉背景應用程式。請在應用程式啟動管理中將 Tsuyu 設為\"手動管理\"並允許所有選項。</string>
-    <string name="diagnostics_vendor_oppo">ColorOS 和 realme UI 會停止背景應用程式，並可能關閉無線偵錯。請在電池設定中允許 Tsuyu 背景活動。如果應用程式無法取得存取權，請在開發人員選項中開啟\"停用權限監控\"，然後重新啟動 Tsuyu。</string>
+    <string name="diagnostics_vendor_oppo">ColorOS 和 realme UI 會停止背景應用程式，並可能關閉無線偵錯。請在電池設定中允許 Tsuyu 背景活動。如果應用程式無法取得存取權，請在開發人員選項中開啟\"停用權限監控\" (ColorOS 17: \"Disable system optimization\")，然後重新啟動 Tsuyu。</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS 和 OriginOS 會停止背景應用程式。請允許 Tsuyu 在背景高耗電執行。</string>
     <string name="diagnostics_vendor_transsion">HiOS、XOS 和 itel OS 會關閉背景應用程式。請允許 Tsuyu 自動啟動，並將其電池用量設為\"不受限制\"。如果無法透過通知配對，請在設定中開啟\"傳統配對\"。</string>
     <string name="settings_advanced">進階</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu 正在啟動…</string>
     <string name="notification_service_start_failed">Tsuyu 無法啟動。</string>
     <string name="start_failed_no_binder">服務已啟動，但一分鐘內沒有回應。請再試一次。如果每次都這樣，\"診斷\"會顯示您的裝置需要什麼。</string>
-    <string name="start_failed_no_binder_oppo">服務已啟動，但沒有回應。在\"開發人員選項\"中開啟\"停用權限監控\"之前，ColorOS、OxygenOS 和 realme UI 會封鎖該服務。請開啟後重新啟動。</string>
+    <string name="start_failed_no_binder_oppo">服務已啟動，但沒有回應。在\"開發人員選項\"中開啟\"停用權限監控\" (ColorOS 17: \"Disable system optimization\")之前，ColorOS、OxygenOS 和 realme UI 會封鎖該服務。請開啟後重新啟動。</string>
     <string name="start_failed_other">\"診斷\"會顯示缺少什麼。技術詳細資料在記錄中。</string>
     <string name="notification_service_start_no_root">未取得 root 權限。</string>
     <string name="notification_working">處理中…</string>

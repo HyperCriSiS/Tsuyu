@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">Ar MIUI agus HyperOS, cuir \"Dífhabhtú USB (Socruithe slándála)\" air freisin agus socraigh sábhálaí ceallraí Tsuyu go \"Gan srianta\".</string>
     <string name="diagnostics_vendor_samsung">Cuireann One UI aipeanna nach n-úsáidtear a chodladh. Cuir Tsuyu le \"Aipeanna nach gcodlaíonn choíche\" sna socruithe ceallraí.</string>
     <string name="diagnostics_vendor_huawei">Dúnann EMUI agus MagicOS aipeanna cúlra. Socraigh Tsuyu go \"Bainistigh de láimh\" faoi sheoladh aipeanna agus ceadaigh gach rud.</string>
-    <string name="diagnostics_vendor_oppo">Stopann ColorOS agus realme UI aipeanna cúlra agus d\'fhéadfaidís an dífhabhtú gan sreang a mhúchadh. Ceadaigh gníomhaíocht chúlra do Tsuyu ina shocruithe ceallraí. Mura féidir le haipeanna rochtain a fháil, cuir \"Díchumasaigh monatóireacht ceadanna\" air sna Roghanna forbróra agus atosaigh Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">Stopann ColorOS agus realme UI aipeanna cúlra agus d\'fhéadfaidís an dífhabhtú gan sreang a mhúchadh. Ceadaigh gníomhaíocht chúlra do Tsuyu ina shocruithe ceallraí. Mura féidir le haipeanna rochtain a fháil, cuir \"Díchumasaigh monatóireacht ceadanna\" (ColorOS 17: \"Disable system optimization\") air sna Roghanna forbróra agus atosaigh Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Stopann Funtouch OS agus OriginOS aipeanna cúlra. Ceadaigh úsáid ard cumhachta sa chúlra do Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">Dúnann HiOS, XOS agus itel OS aipeanna cúlra. Ceadaigh tosú uathoibríoch do Tsuyu agus socraigh a úsáid ceallraí go \"Gan srian\". Mura n-oibríonn péireáil leis an bhfógra, cuir \"Seanphéireáil\" air sna Socruithe.</string>
     <string name="settings_advanced">Casta</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu ag tosú…</string>
     <string name="notification_service_start_failed">Níorbh fhéidir Tsuyu a thosú.</string>
     <string name="start_failed_no_binder">Tosaíodh an tseirbhís ach níor fhreagair sí laistigh de nóiméad. Bain triail eile as. Má tharlaíonn sé gach uair, taispeánann Diagnóisic cad a theastaíonn ó do ghléas.</string>
-    <string name="start_failed_no_binder_oppo">Tosaíodh an tseirbhís ach níor fhreagair sí. Cuireann ColorOS, OxygenOS agus realme UI bac uirthi go dtí go mbíonn “Díchumasaigh monatóireacht ceadanna” air faoi Roghanna forbróra. Cas air é, ansin tosaigh arís.</string>
+    <string name="start_failed_no_binder_oppo">Tosaíodh an tseirbhís ach níor fhreagair sí. Cuireann ColorOS, OxygenOS agus realme UI bac uirthi go dtí go mbíonn “Díchumasaigh monatóireacht ceadanna” (ColorOS 17: \"Disable system optimization\") air faoi Roghanna forbróra. Cas air é, ansin tosaigh arís.</string>
     <string name="start_failed_other">Taispeánann Diagnóisic cad atá in easnamh. Tá na sonraí teicniúla sa log.</string>
     <string name="notification_service_start_no_root">Níor deonaíodh rochtain root.</string>
     <string name="notification_working">Ag obair…</string>

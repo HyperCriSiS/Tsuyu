@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">No MIUI e no HyperOS, ative também \"Depuração USB (Configurações de segurança)\" e defina a economia de bateria do Tsuyu como \"Sem restrições\".</string>
     <string name="diagnostics_vendor_samsung">A One UI coloca apps não usados em repouso. Adicione o Tsuyu a \"Apps que nunca entram em repouso\" nas configurações da bateria.</string>
     <string name="diagnostics_vendor_huawei">EMUI e MagicOS fecham apps em segundo plano. Defina o Tsuyu como \"Gerenciar manualmente\" em inicialização de apps e permita tudo.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS e realme UI interrompem apps em segundo plano e podem desativar a depuração sem fio. Permita atividade em segundo plano para o Tsuyu nas configurações da bateria. Se os apps não conseguirem acesso, ative \"Desativar monitoramento de permissões\" nas Opções do desenvolvedor e reinicie o Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS e realme UI interrompem apps em segundo plano e podem desativar a depuração sem fio. Permita atividade em segundo plano para o Tsuyu nas configurações da bateria. Se os apps não conseguirem acesso, ative \"Desativar monitoramento de permissões\" (ColorOS 17: \"Disable system optimization\") nas Opções do desenvolvedor e reinicie o Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS e OriginOS interrompem apps em segundo plano. Permita alto consumo de energia em segundo plano para o Tsuyu.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS e itel OS fecham apps em segundo plano. Permita a inicialização automática do Tsuyu e defina o uso de bateria dele como \"Sem restrições\". Se o pareamento pela notificação não funcionar, ative \"Pareamento clássico\" nas Configurações.</string>
     <string name="settings_advanced">Avançado</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Iniciando o Tsuyu…</string>
     <string name="notification_service_start_failed">Não foi possível iniciar o Tsuyu.</string>
     <string name="start_failed_no_binder">O serviço foi iniciado, mas não respondeu em um minuto. Tente de novo. Se isso acontecer sempre, \"Diagnóstico\" mostra o que seu dispositivo precisa.</string>
-    <string name="start_failed_no_binder_oppo">O serviço foi iniciado, mas não respondeu. ColorOS, OxygenOS e realme UI o bloqueiam até que \"Desativar monitoramento de permissões\" esteja ativado nas \"Opções do desenvolvedor\". Ative a opção e inicie de novo.</string>
+    <string name="start_failed_no_binder_oppo">O serviço foi iniciado, mas não respondeu. ColorOS, OxygenOS e realme UI o bloqueiam até que \"Desativar monitoramento de permissões\" (ColorOS 17: \"Disable system optimization\") esteja ativado nas \"Opções do desenvolvedor\". Ative a opção e inicie de novo.</string>
     <string name="start_failed_other">\"Diagnóstico\" mostra o que está faltando. Os detalhes técnicos estão no registro.</string>
     <string name="notification_service_start_no_root">O acesso root não foi concedido.</string>
     <string name="notification_working">Em andamento…</string>

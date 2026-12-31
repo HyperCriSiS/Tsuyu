@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">MIUI-სა და HyperOS-ზე ასევე ჩართეთ \"USB debugging (Security settings)\" და Tsuyu-სთვის ბატარეის დამზოგველი დააყენეთ \"შეზღუდვების გარეშე\".</string>
     <string name="diagnostics_vendor_samsung">One UI იძინებს გამოუყენებელ აპებს. დაამატეთ Tsuyu ბატარეის პარამეტრებში \"არასდროს მძინარე აპებში\".</string>
     <string name="diagnostics_vendor_huawei">EMUI და MagicOS ხურავენ ფონურ აპებს. აპის გაშვების პარამეტრებში Tsuyu-ს დაუყენეთ \"ხელით მართვა\" და ყველაფერი დაუშვით.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS და realme UI აჩერებენ ფონურ აპებს და შეიძლება გამორთონ უსადენო გამართვა. ბატარეის პარამეტრებში Tsuyu-ს ფონური აქტივობა დაუშვით. თუ აპები წვდომას ვერ იღებენ, დეველოპერის პარამეტრებში ჩართეთ \"ნებართვების მონიტორინგის გათიშვა\" და ხელახლა გაუშვით Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS და realme UI აჩერებენ ფონურ აპებს და შეიძლება გამორთონ უსადენო გამართვა. ბატარეის პარამეტრებში Tsuyu-ს ფონური აქტივობა დაუშვით. თუ აპები წვდომას ვერ იღებენ, დეველოპერის პარამეტრებში ჩართეთ \"ნებართვების მონიტორინგის გათიშვა\" (ColorOS 17: \"Disable system optimization\") და ხელახლა გაუშვით Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS და OriginOS აჩერებენ ფონურ აპებს. Tsuyu-ს დაუშვით ფონზე მაღალი ენერგომოხმარება.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS და itel OS ხურავენ ფონურ აპებს. დაუშვით Tsuyu-ს ავტომატური გაშვება და ბატარეის მოხმარება დააყენეთ \"შეუზღუდავზე\". თუ შეტყობინებით დაწყვილება არ მუშაობს, პარამეტრებში ჩართეთ \"ძველი დაწყვილება\".</string>
     <string name="settings_advanced">დამატებითი</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu ეშვება…</string>
     <string name="notification_service_start_failed">Tsuyu-ს გაშვება ვერ მოხერხდა.</string>
     <string name="start_failed_no_binder">სერვისი გაეშვა, მაგრამ ერთი წუთის განმავლობაში არ უპასუხა. სცადეთ ხელახლა. თუ ეს ყოველ ჯერზე ხდება, „დიაგნოსტიკა“ გაჩვენებთ, რა სჭირდება თქვენს მოწყობილობას.</string>
-    <string name="start_failed_no_binder_oppo">სერვისი გაეშვა, მაგრამ არ უპასუხა. ColorOS, OxygenOS და realme UI მას ბლოკავს, სანამ დეველოპერის პარამეტრებში „ნებართვების მონიტორინგის გათიშვა“ არ ჩაირთვება. ჩართეთ და ხელახლა გაუშვით.</string>
+    <string name="start_failed_no_binder_oppo">სერვისი გაეშვა, მაგრამ არ უპასუხა. ColorOS, OxygenOS და realme UI მას ბლოკავს, სანამ დეველოპერის პარამეტრებში „ნებართვების მონიტორინგის გათიშვა“ (ColorOS 17: \"Disable system optimization\") არ ჩაირთვება. ჩართეთ და ხელახლა გაუშვით.</string>
     <string name="start_failed_other">„დიაგნოსტიკა“ გაჩვენებთ, რა აკლია. ტექნიკური დეტალები ჟურნალშია.</string>
     <string name="notification_service_start_no_root">root წვდომა არ მიენიჭა.</string>
     <string name="notification_working">მიმდინარეობს მუშაობა…</string>

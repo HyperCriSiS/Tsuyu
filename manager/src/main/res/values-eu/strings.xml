@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">MIUI eta HyperOS-en, aktibatu \"USB arazketa (Segurtasun-ezarpenak)\" ere, eta ezarri Tsuyu-ren bateria-aurrezlea \"Murrizketarik ez\" aukeran.</string>
     <string name="diagnostics_vendor_samsung">One UI-k erabiltzen ez diren aplikazioak lotan jartzen ditu. Gehitu Tsuyu \"Inoiz lo egiten ez duten aplikazioak\" atalean, bateria-ezarpenetan.</string>
     <string name="diagnostics_vendor_huawei">EMUI eta MagicOS-ek atzeko planoko aplikazioak ixten dituzte. Ezarri Tsuyu \"Kudeatu eskuz\" aukeran aplikazioen abiaraztean eta baimendu dena.</string>
-    <string name="diagnostics_vendor_oppo">ColorOS eta realme UI-k atzeko planoko aplikazioak gelditzen dituzte eta hari gabeko arazketa desaktibatu dezakete. Baimendu atzeko planoko jarduera Tsuyu-rentzat bere bateria-ezarpenetan. Aplikazioek sarbiderik lortu ezin badute, aktibatu \"Desgaitu baimenen monitorizazioa\" garatzaileentzako aukeretan eta berrabiarazi Tsuyu.</string>
+    <string name="diagnostics_vendor_oppo">ColorOS eta realme UI-k atzeko planoko aplikazioak gelditzen dituzte eta hari gabeko arazketa desaktibatu dezakete. Baimendu atzeko planoko jarduera Tsuyu-rentzat bere bateria-ezarpenetan. Aplikazioek sarbiderik lortu ezin badute, aktibatu \"Desgaitu baimenen monitorizazioa\" (ColorOS 17: \"Disable system optimization\") garatzaileentzako aukeretan eta berrabiarazi Tsuyu.</string>
     <string name="diagnostics_vendor_vivo">Funtouch OS eta OriginOS-ek atzeko planoko aplikazioak gelditzen dituzte. Baimendu atzeko planoko energia-kontsumo handia Tsuyu-rentzat.</string>
     <string name="diagnostics_vendor_transsion">HiOS, XOS eta itel OS sistemek atzeko planoko aplikazioak ixten dituzte. Baimendu Tsuyu automatikoki abiaraztea eta ezarri bere bateria-erabilera \"Murrizketarik gabe\" gisa. Jakinarazpen bidezko parekatzeak funtzionatzen ez badu, aktibatu \"Parekatze zaharra\" ezarpenetan.</string>
     <string name="settings_advanced">Aurreratua</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu hasten…</string>
     <string name="notification_service_start_failed">Tsuyu ezin izan da hasi.</string>
     <string name="start_failed_no_binder">Zerbitzua abiarazi da, baina ez du erantzun minutu batean. Saiatu berriro. Beti gertatzen bada, Diagnostikoa atalak zure gailuak zer behar duen erakusten du.</string>
-    <string name="start_failed_no_binder_oppo">Zerbitzua abiarazi da, baina ez du erantzun. ColorOS, OxygenOS eta realme UI-k blokeatu egiten dute \"Garatzaileentzako aukerak\" atalean \"Desgaitu baimenen monitorizazioa\" aktibatu arte. Aktibatu eta abiarazi berriro.</string>
+    <string name="start_failed_no_binder_oppo">Zerbitzua abiarazi da, baina ez du erantzun. ColorOS, OxygenOS eta realme UI-k blokeatu egiten dute \"Garatzaileentzako aukerak\" atalean \"Desgaitu baimenen monitorizazioa\" (ColorOS 17: \"Disable system optimization\") aktibatu arte. Aktibatu eta abiarazi berriro.</string>
     <string name="start_failed_other">Diagnostikoa atalak zer falta den erakusten du. Xehetasun teknikoak erregistroan daude.</string>
     <string name="notification_service_start_no_root">Ez da root sarbiderik eman.</string>
     <string name="notification_working">Lanean…</string>

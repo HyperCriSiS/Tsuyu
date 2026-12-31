@@ -231,7 +231,7 @@
     <string name="diagnostics_vendor_xiaomi">MIUIとHyperOSでは、\"USBデバッグ(セキュリティ設定)\"もオンにし、Tsuyuの省電力設定を\"制限なし\"にしてください。</string>
     <string name="diagnostics_vendor_samsung">One UIは使われていないアプリをスリープ状態にします。バッテリー設定の\"スリープしないアプリ\"にTsuyuを追加してください。</string>
     <string name="diagnostics_vendor_huawei">EMUIとMagicOSはバックグラウンドのアプリを終了します。アプリの起動管理でTsuyuを\"手動で管理\"にし、すべて許可してください。</string>
-    <string name="diagnostics_vendor_oppo">ColorOSとrealme UIはバックグラウンドのアプリを停止し、ワイヤレスデバッグをオフにすることがあります。バッテリー設定でTsuyuのバックグラウンド動作を許可してください。アプリがアクセスできない場合は、開発者向けオプションで\"権限の監視を無効にする\"をオンにして、Tsuyuを再起動してください。</string>
+    <string name="diagnostics_vendor_oppo">ColorOSとrealme UIはバックグラウンドのアプリを停止し、ワイヤレスデバッグをオフにすることがあります。バッテリー設定でTsuyuのバックグラウンド動作を許可してください。アプリがアクセスできない場合は、開発者向けオプションで\"権限の監視を無効にする\" (ColorOS 17: \"Disable system optimization\")をオンにして、Tsuyuを再起動してください。</string>
     <string name="diagnostics_vendor_vivo">Funtouch OSとOriginOSはバックグラウンドのアプリを停止します。Tsuyuにバックグラウンドでの高消費電力を許可してください。</string>
     <string name="diagnostics_vendor_transsion">HiOS、XOS、itel OSはバックグラウンドのアプリを終了します。Tsuyuの自動起動を許可し、バッテリー使用量を\"制限なし\"に設定してください。通知を使ったペア設定ができない場合は、設定で\"従来のペア設定\"をオンにしてください。</string>
     <string name="settings_advanced">詳細設定</string>
@@ -281,7 +281,7 @@
     <string name="notification_service_starting">Tsuyu を起動しています…</string>
     <string name="notification_service_start_failed">Tsuyu を起動できませんでした。</string>
     <string name="start_failed_no_binder">サービスは開始されましたが、1分以内に応答がありませんでした。もう一度お試しください。毎回起きる場合は、\"診断\"で端末に必要な設定を確認できます。</string>
-    <string name="start_failed_no_binder_oppo">サービスは開始されましたが、応答がありませんでした。ColorOS、OxygenOS、realme UIでは、\"開発者向けオプション\"の\"権限の監視を無効にする\"をオンにするまでブロックされます。オンにしてから、もう一度起動してください。</string>
+    <string name="start_failed_no_binder_oppo">サービスは開始されましたが、応答がありませんでした。ColorOS、OxygenOS、realme UIでは、\"開発者向けオプション\"の\"権限の監視を無効にする\" (ColorOS 17: \"Disable system optimization\")をオンにするまでブロックされます。オンにしてから、もう一度起動してください。</string>
     <string name="start_failed_other">不足している項目は\"診断\"で確認できます。技術的な詳細はログにあります。</string>
     <string name="notification_service_start_no_root">root アクセスが許可されませんでした。</string>
     <string name="notification_working">処理中…</string>

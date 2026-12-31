@@ -1,5 +1,6 @@
 package moe.shizuku.manager
 
+import androidx.work.WorkManager
 import moe.shizuku.manager.utils.ActivityLog
 import android.app.Application
 import android.content.ComponentName
@@ -7,6 +8,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Looper
+import android.os.UserManager
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import com.topjohnwu.superuser.Shell
@@ -31,7 +33,7 @@ import rikka.core.util.BuildUtils.atLeast30
 import rikka.material.app.LocaleDelegate
 import rikka.shizuku.Shizuku
 
-class ShizukuApplication : Application() {
+class ShizukuApplication : Application(), androidx.work.Configuration.Provider {
 
     companion object {
 
@@ -100,6 +102,8 @@ class ShizukuApplication : Application() {
         UsageInsight.showIndicator(emptyList())
 
         if(ShizukuSettings.getWatchdog()) WatchdogService.start(context)
+        // Looks after its work at each start of the app.
+        runCatching { WorkManager.getInstance(context) }
         // A reinstall or a restore of the settings brings the intervals back, but not their scheduled work.
         if (Backup.intervalDays() > 0) runCatching {
             Backup.stopWithoutFolder(context)
@@ -107,6 +111,16 @@ class ShizukuApplication : Application() {
         }
         if (UpdateCheckWorker.isEnabled()) runCatching { UpdateCheckWorker.schedule(context) }
     }
+
+    /**
+     * WorkManager asks for this when it is first needed. The server can start this process before the user is unlocked,
+     * where WorkManager cannot work, and the same process then goes on after that.
+     */
+    override val workManagerConfiguration: androidx.work.Configuration
+        get() {
+            check(getSystemService(UserManager::class.java).isUserUnlocked) { "locked" }
+            return androidx.work.Configuration.Builder().build()
+        }
 
     override fun onCreate() {
         super.onCreate()
