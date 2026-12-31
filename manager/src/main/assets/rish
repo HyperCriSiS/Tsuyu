@@ -3,20 +3,48 @@ BASEDIR=$(dirname "$0")
 DEX="$BASEDIR"/rish_shizuku.dex
 
 if [ ! -f "$DEX" ]; then
-  echo "Cannot find $DEX, please check the tutorial in Shizuku app"
+  echo "Cannot find $DEX, see Terminal apps in Tsuyu"
   exit 1
 fi
 
 # Android 14 and later refuse a writable dex. On older versions other apps could replace it in a shared folder.
-if [ -w "$DEX" ]; then
+# Root may always write, so the mode counts and not what this user may do.
+writable() {
+  case "$(/system/bin/stat -c %A "$DEX" 2>/dev/null)" in
+    *w*) return 0 ;;
+    "") [ -w "$DEX" ] ;;
+    *) return 1 ;;
+  esac
+}
+if writable; then
   chmod a-w "$DEX"
-  if [ -w "$DEX" ] && [ "$(/system/bin/id -u)" != 0 ]; then
+  if writable; then
     echo "Cannot remove the write permission of $DEX, so other apps may be able to change it." >&2
     echo "Copy both files to the private folder of the terminal app (/data/data/<package>) and run them there." >&2
     exit 1
   fi
 fi
 
-# Replace "PKG" with the application id of your terminal app and "MANAGER_PKG" with the application id of Shizuku
+# Replace "PKG" with the application id of your terminal app and "MANAGER_PKG" with the one of Tsuyu
 [ -z "$RISH_APPLICATION_ID" ] && export RISH_APPLICATION_ID="PKG" && export MANAGER_APPLICATION_ID="MANAGER_PKG"
+
+# cron jobs and widgets start without the variables that app_process needs. Without them it ends and says nothing.
+for v in ANDROID_ROOT=/system ANDROID_DATA=/data ANDROID_RUNTIME_ROOT=/apex/com.android.runtime ANDROID_ART_ROOT=/apex/com.android.art \
+  ANDROID_I18N_ROOT=/apex/com.android.i18n ANDROID_TZDATA_ROOT=/apex/com.android.tzdata; do
+  eval "[ -z \"\$${v%%=*}\" ]" && [ -d "${v#*=}" ] && export "$v"
+done
+# These two differ on each system. Another process of the terminal app has them, if one may be read.
+if [ -z "$BOOTCLASSPATH" ]; then
+  for e in /proc/[0-9]*/environ; do
+    # Not from another app, which could name code of its own. Only root can read those.
+    [ -O "$e" ] || continue
+    for v in $(/system/bin/tr '\0' '\n' 2>/dev/null < "$e" | /system/bin/grep -E '^(DEX2OAT)?BOOTCLASSPATH='); do export "$v"; done
+    [ -n "$BOOTCLASSPATH" ] && break
+  done 2>/dev/null
+  if [ -z "$BOOTCLASSPATH" ]; then
+    echo "BOOTCLASSPATH is not set. Open a terminal session, or set BOOTCLASSPATH and DEX2OATBOOTCLASSPATH to the values that env shows there." >&2
+    exit 1
+  fi
+fi
+
 /system/bin/app_process -Djava.class.path="$DEX" /system/bin --nice-name=rish rikka.shizuku.shell.ShizukuShellLoader "$@"

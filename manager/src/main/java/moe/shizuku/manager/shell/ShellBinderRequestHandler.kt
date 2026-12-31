@@ -10,7 +10,7 @@ import rikka.shizuku.Shizuku
 
 object ShellBinderRequestHandler {
 
-    // rish gives up after 5 seconds.
+    // rish asks a second time after 4 seconds and gives up after 9.
     private const val BINDER_WAIT_MS = 4_000L
 
     /** Not for the main thread: the request may have started this process, see [ShizukuStateMachine.awaitBinder]. */
