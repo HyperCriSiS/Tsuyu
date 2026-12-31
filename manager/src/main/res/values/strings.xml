@@ -410,8 +410,6 @@
     <string name="tab_apps">Apps</string>
     <string name="tab_log">Log</string>
     <string name="tab_tools">Tools</string>
-    <string name="home_status_badge_on">Active</string>
-    <string name="home_status_badge_off">Off</string>
     <string name="home_status_stopped_summary">Apps that use Tsuyu work only while it runs.</string>
     <string name="home_status_waiting_wifi">Waiting for Wi-Fi. Tsuyu starts automatically once Wi-Fi is connected.</string>
     <string name="home_status_boot_started">Started on boot, %1$s</string>

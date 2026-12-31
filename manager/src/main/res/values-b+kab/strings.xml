@@ -344,8 +344,6 @@
     <string name="tab_apps">Isnasen</string>
     <string name="tab_log">Aɣmis</string>
     <string name="tab_tools">Ifecka</string>
-    <string name="home_status_badge_on">Yermed</string>
-    <string name="home_status_badge_off">Insa</string>
     <string name="home_status_stopped_summary">Isnasen i yesseqdacen Tsuyu ddan kan ma iteddu Tsuyu.</string>
     <string name="home_status_waiting_wifi">Yettraǧu Wi-Fi. Tsuyu ad yebdu s wudem awurman mi ara yeqqen Wi-Fi.</string>
     <string name="home_status_boot_started">Yebda s wudem awurman deg uselkem, %1$s</string>

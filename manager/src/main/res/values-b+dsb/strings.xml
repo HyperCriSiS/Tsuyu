@@ -344,8 +344,6 @@
     <string name="tab_apps">Aplikacije</string>
     <string name="tab_log">Protokol</string>
     <string name="tab_tools">Rědy</string>
-    <string name="home_status_badge_on">Aktiwny</string>
-    <string name="home_status_badge_off">Wótšaltowany</string>
     <string name="home_status_stopped_summary">Aplikacije, kótarež Tsuyu wužywaju, funkcioněruju jano, mjaztym až Tsuyu běžy.</string>
     <string name="home_status_waiting_wifi">Caka se na Wi-Fi. Tsuyu startujo awtomatiski, gaž jo Wi-Fi zwězany.</string>
     <string name="home_status_boot_started">Awtomatiski pśi startowanju systema zachopjony, %1$s</string>

@@ -344,8 +344,6 @@
     <string name="tab_apps">యాప్‌లు</string>
     <string name="tab_log">లాగ్</string>
     <string name="tab_tools">సాధనాలు</string>
-    <string name="home_status_badge_on">యాక్టివ్</string>
-    <string name="home_status_badge_off">ఆఫ్</string>
     <string name="home_status_stopped_summary">Tsuyuను ఉపయోగించే యాప్‌లు అది రన్ అవుతున్నప్పుడు మాత్రమే పని చేస్తాయి.</string>
     <string name="home_status_waiting_wifi">Wi-Fi కోసం వేచి ఉంది. Wi-Fi కనెక్ట్ అయిన వెంటనే Tsuyu ఆటోమేటిక్‌గా ప్రారంభమవుతుంది.</string>
     <string name="home_status_boot_started">బూట్ అయినప్పుడు ఆటోమేటిక్‌గా ప్రారంభమైంది, %1$s</string>

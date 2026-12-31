@@ -23,6 +23,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withStarted
 import androidx.recyclerview.widget.RecyclerView
@@ -211,8 +212,11 @@ abstract class HomeActivity : AppBarActivity() {
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         if (ShizukuStateMachine.isRunning()) {
-            checkServerStatus()
-            appsModel.load()
+            // Out of sight there is nothing to show, and onResume loads both.
+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                checkServerStatus()
+                appsModel.load()
+            }
             runOnUiThread {
                 offerRestore()
                 offerStartOnBoot()
@@ -220,6 +224,8 @@ abstract class HomeActivity : AppBarActivity() {
         } else if (ShizukuStateMachine.isDead() || it == ShizukuStateMachine.State.STOPPING) {
             // A service that hangs may stay on its way out. The card then offers to start again.
             checkServerStatus()
+        } else if (it == ShizukuStateMachine.State.STARTING) {
+            runOnUiThread { updateTabs() }
         }
     }
 
@@ -270,6 +276,7 @@ abstract class HomeActivity : AppBarActivity() {
                 tapped = false)
         }
 
+        // Comes after every load, also after one of the packages.
         appsModel.grantedCount.observe(this) {
             if (it.status == Status.SUCCESS) {
                 updateTabs()
@@ -278,10 +285,6 @@ abstract class HomeActivity : AppBarActivity() {
 
         // The status says when a start waits for Wi-Fi, and has to forget it when that is canceled.
         AdbStartWorker.changes(this).observe(this) { updateTabs() }
-
-        appsModel.packages.observe(this) {
-            if (it.status == Status.SUCCESS) updateTabs()
-        }
 
         UpdateHelper.signingKeyRequest = signingKeyRequest
 

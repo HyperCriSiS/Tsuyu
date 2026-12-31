@@ -23,7 +23,7 @@
             android:textAlignment="viewStart"
             android:textDirection="locale"
             android:id="@android:id/text1"
-            style="@style/CardTitle"
+            style="@style/ToolTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:duplicateParentState="true"

@@ -344,8 +344,6 @@
     <string name="tab_apps">Застосунки</string>
     <string name="tab_log">Журнал</string>
     <string name="tab_tools">Інструменти</string>
-    <string name="home_status_badge_on">Активно</string>
-    <string name="home_status_badge_off">Вимкнено</string>
     <string name="home_status_stopped_summary">Застосунки, що використовують Tsuyu, працюють лише поки він запущений.</string>
     <string name="home_status_waiting_wifi">Очікування Wi-Fi. Tsuyu запуститься автоматично, щойно з\'явиться підключення до Wi-Fi.</string>
     <string name="home_status_boot_started">Автоматично запущено під час завантаження, %1$s</string>

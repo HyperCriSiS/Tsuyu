@@ -23,6 +23,8 @@
         <item name="shapeAppearanceSmallComponent">?shapeAppearanceCornerSmall</item>
         <item name="materialButtonStyle">@style/PrimaryButton</item>
         <item name="materialSwitchStyle">@style/Switch</item>
+        <item name="popupMenuStyle">@style/PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/PopupMenu</item>
         <item name="materialCardViewFilledStyle">@style/FilledCard</item>
         <item name="selectableItemBackground">@drawable/selectable_item_background</item>
         <item name="android:selectableItemBackground">@drawable/selectable_item_background</item>
@@ -125,6 +127,8 @@
         <item name="shapeAppearanceSmallComponent">?shapeAppearanceCornerSmall</item>
         <item name="materialButtonStyle">@style/PrimaryButton</item>
         <item name="materialSwitchStyle">@style/Switch</item>
+        <item name="popupMenuStyle">@style/PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/PopupMenu</item>
         <item name="materialCardViewFilledStyle">@style/FilledCard</item>
         <item name="selectableItemBackground">@drawable/selectable_item_background</item>
         <item name="android:selectableItemBackground">@drawable/selectable_item_background</item>
@@ -142,11 +146,11 @@
         <item name="goldAccentFillEndColor">#8F7646</item>
         <item name="goldAccentStrokeColor">@android:color/transparent</item>
         <item name="goldAccentInkColor">?goldInkColor</item>
-        <item name="switchCheckedTrackStartColor">#11161D</item>
-        <item name="switchCheckedTrackEndColor">#11161D</item>
-        <item name="switchCheckedStrokeColor">?goldColor</item>
-        <item name="switchCheckedThumbStartColor">?goldColor</item>
-        <item name="switchCheckedThumbEndColor">?goldColor</item>
+        <item name="switchCheckedTrackStartColor">#30302E</item>
+        <item name="switchCheckedTrackEndColor">#30302E</item>
+        <item name="switchCheckedStrokeColor">?goldHighlightColor</item>
+        <item name="switchCheckedThumbStartColor">?goldHighlightColor</item>
+        <item name="switchCheckedThumbEndColor">#8F7646</item>
 
         <item name="materialButtonOutlinedStyle">@style/SecondaryButton</item>
         <item name="secondaryButtonBackgroundColor">#11161D</item>
@@ -162,6 +166,8 @@
     <style name="Theme" parent="Base.AppTheme" />
 
     <style name="AppTheme.PreferenceThemeOverlay" parent="@style/PreferenceThemeOverlay.Rikka.Material3">
+        <item name="preferenceCategoryTitleTextAppearance">@style/SettingsHeading</item>
+        <item name="preferenceCategoryTitleTextColor">?colorOnPrimaryContainer</item>
         <item name="switchPreferenceCompatStyle">@style/Preference.Rikka.MateriaSwitchPreference</item>
     </style>
 

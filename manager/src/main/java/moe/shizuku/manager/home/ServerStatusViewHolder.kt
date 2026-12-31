@@ -21,6 +21,7 @@ import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeServerStatusBinding
 import moe.shizuku.manager.model.ServiceStatus
 import moe.shizuku.manager.ktx.toHtml
+import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.UserHandleCompat
@@ -39,6 +40,7 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         fun creator(scope: CoroutineScope) = Creator<ServiceStatus> { inflater: LayoutInflater, parent: ViewGroup? ->
             val outer = HomeItemContainerBinding.inflate(inflater, parent, false)
             val inner = HomeServerStatusBinding.inflate(inflater, outer.root, true)
+            outer.fitSection()
             ServerStatusViewHolder(inner, outer.root, scope)
         }
     }
@@ -65,13 +67,22 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
             else AppCompatResources.getColorStateList(context, R.color.card_stroke_color)
         )
 
-        binding.title.text = context.getString(
-            if (running) R.string.home_status_service_is_running else R.string.home_status_service_not_running,
-            context.getString(R.string.app_name)
+        val starting = ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING
+        binding.title.text = when {
+            starting -> context.getString(R.string.notification_service_starting)
+            running -> context.getString(R.string.home_status_service_is_running, context.getString(R.string.app_name))
+            else -> context.getString(R.string.home_status_service_not_running, context.getString(R.string.app_name))
+        }
+        binding.icon.setImageResource(
+            when {
+                starting -> R.drawable.ic_logo_starting
+                running -> R.drawable.ic_logo_running
+                else -> R.drawable.ic_logo_stopped
+            }
         )
-        binding.badge.setText(if (running) R.string.home_status_badge_on else R.string.home_status_badge_off)
-        binding.badge.isActivated = running
+        binding.icon.isActivated = running && !starting
 
+        binding.text1.isVisible = running || !starting
         binding.text1.text = if (running) {
             val user = if (status.uid == 0) "root" else "adb"
             val version = "${status.apiVersion}.${status.patchVersion}"

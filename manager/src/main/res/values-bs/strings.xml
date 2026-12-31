@@ -344,8 +344,6 @@
     <string name="tab_apps">Aplikacije</string>
     <string name="tab_log">Zapisnik</string>
     <string name="tab_tools">Alati</string>
-    <string name="home_status_badge_on">Aktivno</string>
-    <string name="home_status_badge_off">Isključeno</string>
     <string name="home_status_stopped_summary">Aplikacije koje koriste Tsuyu rade samo dok je on pokrenut.</string>
     <string name="home_status_waiting_wifi">Čeka se Wi-Fi. Tsuyu se pokreće automatski čim se poveže Wi-Fi.</string>
     <string name="home_status_boot_started">Automatski pokrenut pri podizanju sistema, %1$s</string>

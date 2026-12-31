@@ -344,8 +344,6 @@
     <string name="tab_apps">Apps</string>
     <string name="tab_log">Protokoll</string>
     <string name="tab_tools">Werkzeuge</string>
-    <string name="home_status_badge_on">Aktiv</string>
-    <string name="home_status_badge_off">Aus</string>
     <string name="home_status_stopped_summary">Apps, die Tsuyu nutzen, funktionieren nur, solange es läuft.</string>
     <string name="home_status_waiting_wifi">Wartet auf WLAN. Tsuyu startet automatisch, sobald WLAN verbunden ist.</string>
     <string name="home_status_boot_started">Beim Booten automatisch gestartet, %1$s</string>

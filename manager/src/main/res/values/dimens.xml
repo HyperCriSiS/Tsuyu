@@ -5,6 +5,10 @@
 
     <dimen name="card_stroke_width">1dp</dimen>
     <dimen name="card_spacing">8dp</dimen>
+    <!-- The same as the rows of the settings, so the content of all tabs starts at one line. -->
+    <dimen name="card_padding">16dp</dimen>
+    <!-- Above content that is centered in a taller line and so has room of its own. -->
+    <dimen name="card_padding_top_centered">12dp</dimen>
     <dimen name="list_item_spacing">16dp</dimen>
 
     <dimen name="margin_horizontal">16dp</dimen>
@@ -16,4 +20,6 @@
     <dimen name="default_app_icon_size">40dp</dimen>
     <dimen name="home_icon_padding">16dp</dimen>
 
+    <!-- Where the line between two rows starts: after the icon (36dp) and its distance to the text. -->
+    <dimen name="divider_inset">52dp</dimen>
 </resources>

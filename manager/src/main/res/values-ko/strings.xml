@@ -344,8 +344,6 @@
     <string name="tab_apps">앱</string>
     <string name="tab_log">로그</string>
     <string name="tab_tools">도구</string>
-    <string name="home_status_badge_on">사용 중</string>
-    <string name="home_status_badge_off">꺼짐</string>
     <string name="home_status_stopped_summary">Tsuyu를 사용하는 앱은 Tsuyu가 실행되는 동안에만 작동해요.</string>
     <string name="home_status_waiting_wifi">Wi-Fi를 기다리는 중입니다. Wi-Fi에 연결되면 Tsuyu가 자동으로 시작됩니다.</string>
     <string name="home_status_boot_started">부팅 시 자동으로 시작됨, %1$s</string>
