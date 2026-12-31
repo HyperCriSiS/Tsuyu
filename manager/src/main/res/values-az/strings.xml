@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu yerli şəbəkəyə giriş tələb edir. Bunu şəbəkə icazəsi idarə edir.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Bəzi sistemlər (məsələn, MIUI) ön plan xidməti olsa belə, arxa plandakı tətbiqlərin şəbəkə girişini bloklayır. Belə sistemlərdə Tsuyu üçün batareya optimallaşdırmasını söndürün.</string>
     <string name="home_root_button_start">Başlat</string>
-    <string name="home_app_management_title">Tətbiq idarəetməsi</string>
-    <string name="home_app_management_empty">Shizuku icazəsini tələb edən və ya elan edən tətbiqlər burada görünür.</string>
     <string name="home_automation_title">Tsuyu tətbiqini avtomatlaşdırma tətbiqləri ilə idarə edin</string>
     <string name="home_automation_description">Tasker və MacroDroid kimi tətbiqlər Tsuyu tətbiqini intent ilə avtomatik başlada, dayandıra və statusunu yoxlaya bilər.</string>
     <string name="home_automation_description_device_restriction">Bu cihazda başlatma intentindən istifadə etmək üçün əvvəlcə kompüterdən %1$s icra edərək TCP üzərindən ADB-ni aktiv edin.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb icazələri məhduddur</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Cihaz istehsalçısı çox güman ki, adb icazələrini məhdudlaşdırır.<p>Sisteminiz üçün həll <b><a href="%1$s">bu sənəddə</a></b> ola bilər.]]></string>
     <string name="app_management_item_summary_requires_root">* Tsuyu tətbiqinin root ilə işləməsini tələb edir</string>
-    <string name="app_management_toggle_all">Hamısını dəyiş</string>
     <string name="home_terminal_title">Tsuyu tətbiqini terminal tətbiqlərində istifadə edin</string>
     <string name="home_terminal_description">Terminal tətbiqlərində shell əmrlərini Tsuyu vasitəsilə icra edin</string>
     <string name="terminal_tutorial_miui">İstifadəçilər MIUI-nin ixracın istifadə etdiyi Storage Access Framework-ü pozduğunu bildirir.</string>

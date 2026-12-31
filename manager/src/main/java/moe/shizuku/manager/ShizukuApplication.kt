@@ -22,6 +22,7 @@ import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootReminderReceiver
 import moe.shizuku.manager.receiver.WatchdogReturnReceiver
 import moe.shizuku.manager.service.WatchdogService
+import moe.shizuku.manager.utils.AppLanguage
 import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.DeathCause
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -75,6 +76,7 @@ class ShizukuApplication : Application(), androidx.work.Configuration.Provider {
         ShizukuSettings.migrateAutomationIntents(context)
         BootReminderReceiver.sync(context)
         runCatching { ActivityLog.onAppStart(context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "") }
+        AppLanguage.init(context)
         LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
         AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())
 
@@ -137,6 +139,7 @@ class ShizukuApplication : Application(), androidx.work.Configuration.Provider {
     /** Android can change the language while the app runs, and the screens it then draws anew take theirs from here. */
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        AppLanguage.init(this)
         LocaleDelegate.systemLocale = Locale.getDefault()
         LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
     }

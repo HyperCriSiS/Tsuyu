@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu ต้องเข้าถึงเครือข่ายในพื้นที่ ซึ่งควบคุมด้วยสิทธิ์เครือข่าย</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">บางระบบ (เช่น MIUI) บล็อกการเข้าถึงเครือข่ายของแอปที่ทำงานเบื้องหลัง แม้จะมีบริการเบื้องหน้า ในระบบเหล่านี้ให้ปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ Tsuyu</string>
     <string name="home_root_button_start">เริ่ม</string>
-    <string name="home_app_management_title">การจัดการแอป</string>
-    <string name="home_app_management_empty">แอปที่ขอหรือประกาศสิทธิ์ Shizuku จะแสดงที่นี่</string>
     <string name="home_automation_title">ควบคุม Tsuyu ด้วยแอปอัตโนมัติ</string>
     <string name="home_automation_description">แอปอย่าง Tasker และ MacroDroid สามารถเริ่มและหยุด Tsuyu และตรวจสอบสถานะโดยอัตโนมัติด้วย intent</string>
     <string name="home_automation_description_device_restriction">หากต้องการใช้ intent เริ่มต้นบนอุปกรณ์นี้ ให้เปิด ADB ผ่าน TCP ก่อนโดยเรียกใช้ %1$s จากคอมพิวเตอร์</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">สิทธิ์ adb ถูกจำกัด</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[ผู้ผลิตอุปกรณ์น่าจะจำกัดสิทธิ์ adb<p>อาจมีวิธีแก้สำหรับระบบของคุณใน<b><a href="%1$s">เอกสารนี้</a></b>]]></string>
     <string name="app_management_item_summary_requires_root">* ต้องให้ Tsuyu ทำงานด้วย root</string>
-    <string name="app_management_toggle_all">สลับทั้งหมด</string>
     <string name="home_terminal_title">ใช้ Tsuyu ในแอปเทอร์มินัล</string>
     <string name="home_terminal_description">เรียกใช้คำสั่ง shell ในแอปเทอร์มินัลผ่าน Tsuyu</string>
     <string name="terminal_tutorial_miui">ผู้ใช้รายงานว่า MIUI ทำให้ Storage Access Framework ซึ่งการส่งออกใช้อยู่เสียหาย</string>

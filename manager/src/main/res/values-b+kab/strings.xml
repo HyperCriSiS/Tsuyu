@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu teḥwaǧ anekcum ɣer uzeṭṭa adigan. Turagt n uzeṭṭa ara t-yeḥkemen.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Kra n yinagrawen (am MIUI) ad ssewḥen anekcum ɣer uzeṭṭa i yisnasen deg ugilal, ɣas ma llan d tanamit n zdat. Deg yinagrawen-a, sens aseggem n tbaṭṭirit i Tsuyu.</string>
     <string name="home_root_button_start">Bdu</string>
-    <string name="home_app_management_title">Tuwaɣra n yisnasen</string>
-    <string name="home_app_management_empty">Isnasen i yeṭṭalben neɣ i d-yettasfen turagt n Shizuku ad d-banen dagi.</string>
     <string name="home_automation_title">Ṭṭef Tsuyu s yisnasen n usnerni awurman</string>
     <string name="home_automation_description">Isnasen am Tasker d MacroDroid zemren ad bdun neɣ ad ḥebsen Tsuyu, d ad ssenqden addad-is, s wudem awurman s yintent.</string>
     <string name="home_automation_description_device_restriction">I useqdec n yintent n tebdart ɣef yibenk-a, rmed qbel ADB ɣef TCP s tselkant n %1$s seg uselkim.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Tisirag n adb ttwasɛeddint</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Amnekfi n yibenk-ik yezmer isɛedda tisirag n adb.<p>Tifrat i unagraw-ik tezmer ad tili deg <b><a href="%1$s">isemli-a</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* yesra ad yeddu Tsuyu s root</string>
-    <string name="app_management_toggle_all">Snifel akk</string>
     <string name="home_terminal_title">Seqdec Tsuyu deg yisnasen n terminal</string>
     <string name="home_terminal_description">Selkem tiludna n shell deg yisnasen n terminal s Tsuyu</string>
     <string name="terminal_tutorial_miui">Iseqdacen ssawalen belli MIUI isexṣer Storage Access Framework, i d-yesseqdac usifeḍ.</string>

@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">A Tsuyu-nak hozzá kell férnie a helyi hálózathoz. Ezt a hálózati engedély szabályozza.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Egyes rendszerek (például a MIUI) a háttérben futó alkalmazások hálózatát letiltják, előtér-szolgáltatás esetén is. Ezeken kapcsolja ki a Tsuyu akkumulátoroptimalizálását.</string>
     <string name="home_root_button_start">Indítás</string>
-    <string name="home_app_management_title">Alkalmazáskezelés</string>
-    <string name="home_app_management_empty">Itt jelennek meg azok az alkalmazások, amelyek kérik vagy deklarálják a Shizuku-engedélyt.</string>
     <string name="home_automation_title">A Tsuyu vezérlése automatizálási alkalmazásokkal</string>
     <string name="home_automation_description">Az olyan alkalmazások, mint a Tasker és a MacroDroid, intentekkel automatikusan el tudják indítani és le tudják állítani a Tsuyu-t, és le tudják kérdezni az állapotát.</string>
     <string name="home_automation_description_device_restriction">Az indítási intent ezen az eszközön való használatához előbb kapcsolja be az ADB-t TCP-n: futtassa a(z) %1$s parancsot számítógépről.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Az adb-jogosultságok korlátozottak</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Az eszköz gyártója valószínűleg korlátozza az adb-jogosultságokat.<p>A rendszerére megoldást <b><a href="%1$s">ebben a dokumentumban</a></b> találhat.]]></string>
     <string name="app_management_item_summary_requires_root">* a Tsuyu-nak roottal kell futnia</string>
-    <string name="app_management_toggle_all">Összes váltása</string>
     <string name="home_terminal_title">A Tsuyu használata terminálalkalmazásokban</string>
     <string name="home_terminal_description">Shell-parancsok futtatása terminálalkalmazásokban a Tsuyu-n keresztül</string>
     <string name="terminal_tutorial_miui">A felhasználók szerint a MIUI elrontja a Storage Access Frameworköt, amelyet az exportálás használ.</string>

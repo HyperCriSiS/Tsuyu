@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu are nevoie de acces la rețeaua locală. Permisiunea de rețea controlează acest lucru.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Unele sisteme (precum MIUI) blochează accesul la rețea pentru aplicațiile din fundal, chiar și cu un serviciu în prim-plan. Pe aceste sisteme, dezactivează optimizarea bateriei pentru Tsuyu.</string>
     <string name="home_root_button_start">Pornește</string>
-    <string name="home_app_management_title">Gestionarea aplicațiilor</string>
-    <string name="home_app_management_empty">Aici apar aplicațiile care solicită sau declară permisiunea Shizuku.</string>
     <string name="home_automation_title">Controlează Tsuyu cu aplicații de automatizare</string>
     <string name="home_automation_description">Aplicații precum Tasker și MacroDroid pot porni și opri Tsuyu și îi pot verifica starea automat cu intenții.</string>
     <string name="home_automation_description_device_restriction">Pentru a folosi intenția de pornire pe acest dispozitiv, activează mai întâi ADB prin TCP rulând %1$s de la un computer.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Permisiunile adb sunt limitate</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Producătorul dispozitivului limitează cel mai probabil permisiunile adb.<p>O soluție pentru sistemul tău se poate afla în <b><a href="%1$s">acest document</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* necesită ca Tsuyu să ruleze cu root</string>
-    <string name="app_management_toggle_all">Comută toate</string>
     <string name="home_terminal_title">Folosește Tsuyu în aplicații de terminal</string>
     <string name="home_terminal_description">Rulează comenzi shell în aplicații de terminal prin Tsuyu</string>
     <string name="terminal_tutorial_miui">Utilizatorii raportează că MIUI strică Storage Access Framework, pe care îl folosește exportul.</string>

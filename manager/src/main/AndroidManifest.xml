@@ -139,9 +139,6 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false" />
         <activity
-            android:name=".management.ApplicationManagementActivity"
-            android:label="@string/home_app_management_title" />
-        <activity
             android:name=".adb.AdbPairingTutorialActivity"
             android:label="@string/adb_pairing" />
         <activity

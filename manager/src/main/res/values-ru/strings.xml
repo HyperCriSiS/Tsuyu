@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu нужен доступ к локальной сети. Он управляется разрешением на доступ к сети.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Некоторые системы (например, MIUI) блокируют доступ к сети для приложений в фоновом режиме, даже если работает служба переднего плана. В таких системах отключите оптимизацию батареи для Tsuyu.</string>
     <string name="home_root_button_start">Запустить</string>
-    <string name="home_app_management_title">Управление приложениями</string>
-    <string name="home_app_management_empty">Здесь появятся приложения, которые запрашивают или объявляют разрешение Shizuku.</string>
     <string name="home_automation_title">Управление Tsuyu из приложений автоматизации</string>
     <string name="home_automation_description">Приложения вроде Tasker и MacroDroid могут автоматически запускать и останавливать Tsuyu и проверять его состояние с помощью intent.</string>
     <string name="home_automation_description_device_restriction">Чтобы использовать intent запуска на этом устройстве, сначала включите ADB через TCP, выполнив %1$s с компьютера.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Разрешения adb ограничены</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Скорее всего, производитель устройства ограничивает разрешения adb.<p>Решение для вашей системы может быть в <b><a href="%1$s">этом документе</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* требуется, чтобы Tsuyu работал с root</string>
-    <string name="app_management_toggle_all">Переключить все</string>
     <string name="home_terminal_title">Tsuyu в приложениях-терминалах</string>
     <string name="home_terminal_description">Выполняйте команды shell в приложениях-терминалах через Tsuyu</string>
     <string name="terminal_tutorial_miui">Пользователи сообщают, что в MIUI не работает Storage Access Framework, который нужен для экспорта.</string>

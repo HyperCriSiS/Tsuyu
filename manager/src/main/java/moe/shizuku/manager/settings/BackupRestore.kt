@@ -28,6 +28,7 @@ import moe.shizuku.manager.ktx.setComponentEnabled
 import moe.shizuku.manager.receiver.BootReminderReceiver
 import moe.shizuku.manager.receiver.ShizukuReceiverStarter
 import moe.shizuku.manager.utils.ActivityLog
+import moe.shizuku.manager.utils.AppLanguage
 import moe.shizuku.manager.utils.Backup
 import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.ShizukuStateMachine
@@ -189,6 +190,7 @@ private fun applySettings(activity: FragmentActivity, keys: Set<String>, tcpMode
     TrustedWifi.updateWatch(activity)
     UsageInsight.pushOptions()
     ShizukuStateMachine.sendIdleTimeout()
+    if (ShizukuSettings.Keys.KEY_LANGUAGE in keys) AppLanguage.set(activity, prefs.getString(ShizukuSettings.Keys.KEY_LANGUAGE, null))
     LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
     fun redraw() {
         AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())

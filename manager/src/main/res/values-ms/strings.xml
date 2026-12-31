@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu memerlukan akses kepada rangkaian setempat. Kebenaran rangkaian mengawal perkara ini.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sesetengah sistem (seperti MIUI) menyekat akses rangkaian untuk apl di latar belakang, walaupun dengan perkhidmatan latar depan. Pada sistem ini, matikan pengoptimuman bateri untuk Tsuyu.</string>
     <string name="home_root_button_start">Mula</string>
-    <string name="home_app_management_title">Pengurusan apl</string>
-    <string name="home_app_management_empty">Apl yang meminta atau mengisytiharkan kebenaran Shizuku dipaparkan di sini.</string>
     <string name="home_automation_title">Kawal Tsuyu dengan apl automasi</string>
     <string name="home_automation_description">Apl seperti Tasker dan MacroDroid boleh memulakan dan menghentikan Tsuyu serta menyemak statusnya secara automatik dengan intent.</string>
     <string name="home_automation_description_device_restriction">Untuk menggunakan intent mula pada peranti ini, hidupkan dahulu ADB melalui TCP dengan menjalankan %1$s dari komputer.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Kebenaran adb terhad</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Pengeluar peranti anda berkemungkinan menyekat kebenaran adb.<p>Penyelesaian untuk sistem anda mungkin ada dalam <b><a href="%1$s">dokumen ini</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* memerlukan Tsuyu berjalan dengan root</string>
-    <string name="app_management_toggle_all">Togol semua</string>
     <string name="home_terminal_title">Gunakan Tsuyu dalam apl terminal</string>
     <string name="home_terminal_description">Jalankan arahan shell dalam apl terminal melalui Tsuyu</string>
     <string name="terminal_tutorial_miui">Pengguna melaporkan MIUI merosakkan Storage Access Framework, yang digunakan oleh eksport.</string>

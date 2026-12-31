@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu heeft toegang tot het lokale netwerk nodig. Dit wordt geregeld door de netwerkmachtiging.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sommige systemen (zoals MIUI) blokkeren de netwerktoegang van apps op de achtergrond, ook met een voorgrondservice. Schakel op deze systemen de batterijoptimalisatie voor Tsuyu uit.</string>
     <string name="home_root_button_start">Starten</string>
-    <string name="home_app_management_title">Appbeheer</string>
-    <string name="home_app_management_empty">Apps die de Shizuku-machtiging aanvragen of vermelden, verschijnen hier.</string>
     <string name="home_automation_title">Tsuyu bedienen met automatiseringsapps</string>
     <string name="home_automation_description">Apps zoals Tasker en MacroDroid kunnen Tsuyu automatisch starten en stoppen en de status ervan opvragen met intents.</string>
     <string name="home_automation_description_device_restriction">Om de start-intent op dit apparaat te gebruiken, moet je eerst ADB via TCP inschakelen door %1$s vanaf een computer uit te voeren.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb-machtigingen zijn beperkt</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[De fabrikant van je apparaat beperkt waarschijnlijk de adb-machtigingen.<p>Een oplossing voor jouw systeem staat mogelijk in <b><a href="%1$s">dit document</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* vereist dat Tsuyu met root draait</string>
-    <string name="app_management_toggle_all">Alles omschakelen</string>
     <string name="home_terminal_title">Tsuyu gebruiken in terminal-apps</string>
     <string name="home_terminal_description">Voer shell-opdrachten uit in terminal-apps via Tsuyu</string>
     <string name="terminal_tutorial_miui">Gebruikers melden dat MIUI het Storage Access Framework verstoort, dat de export gebruikt.</string>

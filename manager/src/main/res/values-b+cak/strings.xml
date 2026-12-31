@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu nrajo\' ri ch\'akulaj local. Ri permiso de red nuchajij re.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Jujun sistemas (achi\'el MIUI) nikitz\'apij ri ch\'akulaj chike ri app pa ri k\'o chi rij, achi\'el chi nik\'o jun servicio pa ri nab\'ey. Pa re taq sistema re\', tachupu\' ri optimización de batería richin Tsuyu.</string>
     <string name="home_root_button_start">Tikirisaj</string>
-    <string name="home_app_management_title">Rub\'anik ri app</string>
-    <string name="home_app_management_empty">Waral nikik\'üt ri app chi nikajo\' o nikik\'üt ri permiso Shizuku.</string>
     <string name="home_automation_title">Tichajij Tsuyu rik\'in app richin automatización</string>
     <string name="home_automation_description">Ri app achi\'el Tasker y MacroDroid nikitikïr nikikirisaj y nikik\'isa\' Tsuyu y nikitz\'ët ri rub\'anik rakän rik\'in intents.</string>
     <string name="home_automation_description_device_restriction">Richin nawokisaj ri intent richin kirisaj pa re samajib\'äl re\', nab\'ey tayaka\' ADB pa TCP, nakanöj %1$s pa jun kematz\'ib\'.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Ri permisos adb k\'o rujuch\'</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Ri ajb\'anöl richin ri samajib\'äl nrajo\' nuchajij ri permisos adb.<p>Qa k\'o jun b\'ey richin ri sistema pa <b><a href="%1$s">re wuj re\'</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* nrajo\' chi Tsuyu nichakun rik\'in root</string>
-    <string name="app_management_toggle_all">Tajalon ronojel</string>
     <string name="home_terminal_title">Tawokisaj Tsuyu pa ri app de terminal</string>
     <string name="home_terminal_description">Takanöj taqoj shell pa ri app de terminal rik\'in Tsuyu</string>
     <string name="terminal_tutorial_miui">Ri ajsamajel nikitzijoj chi MIUI nuq\'ejelaj ri Storage Access Framework, chi nuwokisaj ri exportación.</string>

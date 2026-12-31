@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu het toegang tot die plaaslike netwerk nodig. Die netwerktoestemming beheer dit.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sommige stelsels (soos MIUI) blokkeer netwerktoegang vir programme op die agtergrond, selfs met \'n voorgronddiens. Skakel op hierdie stelsels batteryoptimering vir Tsuyu af.</string>
     <string name="home_root_button_start">Begin</string>
-    <string name="home_app_management_title">Programbestuur</string>
-    <string name="home_app_management_empty">Programme wat die Shizuku-toestemming versoek of verklaar, verskyn hier.</string>
     <string name="home_automation_title">Beheer Tsuyu met outomatiseringsprogramme</string>
     <string name="home_automation_description">Programme soos Tasker en MacroDroid kan Tsuyu outomaties met intents begin en stop en sy status nagaan.</string>
     <string name="home_automation_description_device_restriction">Om die begin-intent op hierdie toestel te gebruik, skakel eers ADB oor TCP aan deur %1$s vanaf \'n rekenaar uit te voer.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb-toestemmings is beperk</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Jou toestelvervaardiger beperk heel waarskynlik adb-toestemmings.<p>\'n Oplossing vir jou stelsel is dalk in <b><a href="%1$s">hierdie dokument</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* vereis dat Tsuyu met root loop</string>
-    <string name="app_management_toggle_all">Wissel almal</string>
     <string name="home_terminal_title">Gebruik Tsuyu in terminaalprogramme</string>
     <string name="home_terminal_description">Voer shell-opdragte in terminaalprogramme deur Tsuyu uit</string>
     <string name="terminal_tutorial_miui">Gebruikers meld dat MIUI die Storage Access Framework breek, wat die uitvoer gebruik.</string>

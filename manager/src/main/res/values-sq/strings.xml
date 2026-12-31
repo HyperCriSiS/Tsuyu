@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu ka nevojë për qasje në rrjetin lokal. Këtë e kontrollon leja e rrjetit.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Disa sisteme (si MIUI) e bllokojnë qasjen në rrjet për aplikacionet në sfond, edhe me shërbim në plan të parë. Në këto sisteme, çaktivizoni optimizimin e baterisë për Tsuyu.</string>
     <string name="home_root_button_start">Nise</string>
-    <string name="home_app_management_title">Menaxhimi i aplikacioneve</string>
-    <string name="home_app_management_empty">Këtu shfaqen aplikacionet që kërkojnë ose deklarojnë lejen e Shizuku.</string>
     <string name="home_automation_title">Kontrolloni Tsuyu me aplikacione automatizimi</string>
     <string name="home_automation_description">Aplikacione si Tasker dhe MacroDroid mund ta nisin dhe ta ndalojnë Tsuyu dhe të kontrollojnë gjendjen e tij automatikisht me intente.</string>
     <string name="home_automation_description_device_restriction">Për të përdorur intentin e nisjes në këtë pajisje, aktivizoni fillimisht ADB mbi TCP duke ekzekutuar %1$s nga një kompjuter.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Lejet e adb janë të kufizuara</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Prodhuesi i pajisjes ka gjasa që i kufizon lejet e adb.<p>Një zgjidhje për sistemin tuaj mund të gjendet në <b><a href="%1$s">këtë dokument</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* kërkon që Tsuyu të ekzekutohet me root</string>
-    <string name="app_management_toggle_all">Ndërro të gjitha</string>
     <string name="home_terminal_title">Përdorni Tsuyu në aplikacionet terminal</string>
     <string name="home_terminal_description">Ekzekutoni komanda shell në aplikacionet terminal përmes Tsuyu</string>
     <string name="terminal_tutorial_miui">Përdoruesit raportojnë se MIUI e prish Storage Access Framework, të cilin e përdor eksportimi.</string>

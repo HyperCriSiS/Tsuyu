@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Το Tsuyu χρειάζεται πρόσβαση στο τοπικό δίκτυο. Την ελέγχει η άδεια δικτύου.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Ορισμένα συστήματα (όπως το MIUI) αποκλείουν την πρόσβαση στο δίκτυο για εφαρμογές στο παρασκήνιο, ακόμη και με υπηρεσία προσκηνίου. Σε αυτά τα συστήματα, απενεργοποιήστε τη βελτιστοποίηση μπαταρίας για το Tsuyu.</string>
     <string name="home_root_button_start">Έναρξη</string>
-    <string name="home_app_management_title">Διαχείριση εφαρμογών</string>
-    <string name="home_app_management_empty">Εδώ εμφανίζονται οι εφαρμογές που ζητούν ή δηλώνουν την άδεια Shizuku.</string>
     <string name="home_automation_title">Έλεγχος του Tsuyu με εφαρμογές αυτοματισμού</string>
     <string name="home_automation_description">Εφαρμογές όπως το Tasker και το MacroDroid μπορούν να ξεκινούν και να σταματούν το Tsuyu και να ελέγχουν την κατάστασή του αυτόματα με intents.</string>
     <string name="home_automation_description_device_restriction">Για να χρησιμοποιήσετε το intent έναρξης σε αυτή τη συσκευή, ενεργοποιήστε πρώτα το ADB μέσω TCP εκτελώντας %1$s από υπολογιστή.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Τα δικαιώματα του adb είναι περιορισμένα</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Ο κατασκευαστής της συσκευής σας πιθανότατα περιορίζει τα δικαιώματα του adb.<p>Μια λύση για το σύστημά σας μπορεί να υπάρχει σε <b><a href="%1$s">αυτό το έγγραφο</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* απαιτεί το Tsuyu να εκτελείται με root</string>
-    <string name="app_management_toggle_all">Εναλλαγή όλων</string>
     <string name="home_terminal_title">Χρήση του Tsuyu σε εφαρμογές τερματικού</string>
     <string name="home_terminal_description">Εκτέλεση εντολών shell σε εφαρμογές τερματικού μέσω του Tsuyu</string>
     <string name="terminal_tutorial_miui">Χρήστες αναφέρουν ότι το MIUI χαλά το Storage Access Framework, που χρησιμοποιεί η εξαγωγή.</string>

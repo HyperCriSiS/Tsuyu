@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu memerlukan akses ke jaringan lokal. Izin jaringan mengaturnya.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Beberapa sistem (seperti MIUI) memblokir akses jaringan untuk aplikasi di latar belakang, bahkan dengan layanan latar depan. Di sistem seperti ini, nonaktifkan pengoptimalan baterai untuk Tsuyu.</string>
     <string name="home_root_button_start">Mulai</string>
-    <string name="home_app_management_title">Pengelolaan aplikasi</string>
-    <string name="home_app_management_empty">Aplikasi yang meminta atau mendeklarasikan izin Shizuku muncul di sini.</string>
     <string name="home_automation_title">Kendalikan Tsuyu dengan aplikasi otomatisasi</string>
     <string name="home_automation_description">Aplikasi seperti Tasker dan MacroDroid dapat memulai dan menghentikan Tsuyu serta memeriksa statusnya secara otomatis dengan intent.</string>
     <string name="home_automation_description_device_restriction">Untuk memakai intent mulai di perangkat ini, aktifkan dulu ADB melalui TCP dengan menjalankan %1$s dari komputer.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Izin adb dibatasi</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Produsen perangkat Anda kemungkinan besar membatasi izin adb.<p>Solusi untuk sistem Anda mungkin ada di <b><a href="%1$s">dokumen ini</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* memerlukan Tsuyu berjalan dengan root</string>
-    <string name="app_management_toggle_all">Ubah semua</string>
     <string name="home_terminal_title">Gunakan Tsuyu di aplikasi terminal</string>
     <string name="home_terminal_description">Jalankan perintah shell di aplikasi terminal lewat Tsuyu</string>
     <string name="terminal_tutorial_miui">Pengguna melaporkan bahwa MIUI merusak Storage Access Framework, yang dipakai untuk ekspor.</string>

@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu ਨੂੰ ਲੋਕਲ ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੈ। ਨੈੱਟਵਰਕ ਇਜਾਜ਼ਤ ਇਸਨੂੰ ਕੰਟਰੋਲ ਕਰਦੀ ਹੈ।</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">ਕੁਝ ਸਿਸਟਮ (ਜਿਵੇਂ MIUI) ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲ ਰਹੀਆਂ ਐਪਾਂ ਲਈ ਨੈੱਟਵਰਕ ਪਹੁੰਚ ਰੋਕ ਦਿੰਦੇ ਹਨ, ਭਾਵੇਂ ਫੋਰਗ੍ਰਾਊਂਡ ਸੇਵਾ ਹੋਵੇ। ਅਜਿਹੇ ਸਿਸਟਮਾਂ ਵਿੱਚ Tsuyu ਲਈ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਬੰਦ ਕਰੋ।</string>
     <string name="home_root_button_start">ਸ਼ੁਰੂ ਕਰੋ</string>
-    <string name="home_app_management_title">ਐਪ ਪ੍ਰਬੰਧਨ</string>
-    <string name="home_app_management_empty">ਜਿਹੜੀਆਂ ਐਪਾਂ Shizuku ਇਜਾਜ਼ਤ ਮੰਗਦੀਆਂ ਜਾਂ ਐਲਾਨ ਕਰਦੀਆਂ ਹਨ, ਉਹ ਇੱਥੇ ਦਿਸਦੀਆਂ ਹਨ।</string>
     <string name="home_automation_title">ਆਟੋਮੇਸ਼ਨ ਐਪਾਂ ਨਾਲ Tsuyu ਨੂੰ ਕੰਟਰੋਲ ਕਰੋ</string>
     <string name="home_automation_description">Tasker ਅਤੇ MacroDroid ਵਰਗੀਆਂ ਐਪਾਂ intents ਨਾਲ Tsuyu ਨੂੰ ਆਪਣੇ-ਆਪ ਸ਼ੁਰੂ ਅਤੇ ਬੰਦ ਕਰ ਸਕਦੀਆਂ ਹਨ ਅਤੇ ਉਸ ਦੀ ਸਥਿਤੀ ਜਾਂਚ ਸਕਦੀਆਂ ਹਨ।</string>
     <string name="home_automation_description_device_restriction">ਇਸ ਡੀਵਾਈਸ ਉੱਤੇ ਸ਼ੁਰੂ ਕਰਨ ਵਾਲਾ intent ਵਰਤਣ ਲਈ, ਪਹਿਲਾਂ ਕੰਪਿਊਟਰ ਤੋਂ %1$s ਚਲਾ ਕੇ TCP ਉੱਤੇ ADB ਚਾਲੂ ਕਰੋ।</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb ਇਜਾਜ਼ਤਾਂ ਸੀਮਤ ਹਨ</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[ਸੰਭਵ ਹੈ ਕਿ ਤੁਹਾਡੇ ਡੀਵਾਈਸ ਦਾ ਨਿਰਮਾਤਾ adb ਇਜਾਜ਼ਤਾਂ ਨੂੰ ਸੀਮਤ ਕਰਦਾ ਹੈ।<p>ਤੁਹਾਡੇ ਸਿਸਟਮ ਦਾ ਹੱਲ <b><a href="%1$s">ਇਸ ਦਸਤਾਵੇਜ਼</a></b> ਵਿੱਚ ਹੋ ਸਕਦਾ ਹੈ।]]></string>
     <string name="app_management_item_summary_requires_root">* ਲਈ Tsuyu ਦਾ root ਨਾਲ ਚੱਲਣਾ ਜ਼ਰੂਰੀ ਹੈ</string>
-    <string name="app_management_toggle_all">ਸਭ ਟੌਗਲ ਕਰੋ</string>
     <string name="home_terminal_title">ਟਰਮੀਨਲ ਐਪਾਂ ਵਿੱਚ Tsuyu ਵਰਤੋ</string>
     <string name="home_terminal_description">Tsuyu ਰਾਹੀਂ ਟਰਮੀਨਲ ਐਪਾਂ ਵਿੱਚ shell ਕਮਾਂਡਾਂ ਚਲਾਓ</string>
     <string name="terminal_tutorial_miui">ਵਰਤੋਂਕਾਰ ਦੱਸਦੇ ਹਨ ਕਿ MIUI Storage Access Framework ਨੂੰ ਖਰਾਬ ਕਰ ਦਿੰਦਾ ਹੈ, ਜਿਸਨੂੰ ਐਕਸਪੋਰਟ ਵਰਤਦਾ ਹੈ।</string>

@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -24,10 +25,11 @@ sealed class UiState {
 
     object Loading : UiState()
 
-    data class Pending(
-        val apk: File,
-        val apkType: ApkType
-    ) : UiState()
+    /** The copy is written to the chosen folder and read back. */
+    object Cloned : UiState()
+
+    /** Android has installed or uninstalled the original. */
+    object Done : UiState()
 
     data class Error(
         val error: Exception,
@@ -47,6 +49,7 @@ enum class ApkType {
 
 class StealthTutorialViewModel(
     application: Application,
+    private val savedState: SavedStateHandle,
 ) : AndroidViewModel(application) {
     private val app: Application = getApplication()
     private val appContext = app.applicationContext
@@ -54,7 +57,10 @@ class StealthTutorialViewModel(
     private val _uiState = MutableLiveData<UiState>(UiState.Idle(Action.HIDE))
     val uiState: LiveData<UiState> = _uiState
 
-    private var _packageName: String? = null
+    // Android may end the process while the folder is chosen.
+    private var cloneName: String?
+        get() = savedState["package_name"]
+        set(value) = savedState.set("package_name", value)
 
     private fun isShizukuHidden() =
         runCatching {
@@ -74,7 +80,7 @@ class StealthTutorialViewModel(
     }
 
     fun setPackageName(packageName: String? = null) {
-        _packageName = packageName ?: app.packageName.appendRandomSuffix()
+        cloneName = packageName ?: app.packageName.appendRandomSuffix()
     }
 
     /** [outDir] is the folder a clone is saved to. It travels with the job, so a rotation cannot lose it. */
@@ -83,33 +89,37 @@ class StealthTutorialViewModel(
             try {
                 _uiState.postValue(UiState.Loading)
 
-                val apk =
-                    when (apkType) {
-                        ApkType.CLONE -> {
-                            File(app.applicationInfo.sourceDir)
-                                .changePackageName(_packageName!!, maybeCreateSigningKey = true)
-                                .also {
-                                    val apkDoc = export(it, outDir!!, "application/vnd.android.package-archive", buildApkFilename())
-                                    // The copy signs its own updates with this key and asks for the file then.
-                                    try {
-                                        export(ApkSigner.keystoreFile, outDir, "application/octet-stream", signingKeyFilename())
-                                    } catch (e: Exception) {
-                                        // Without its key the APK cannot update itself, so do not leave it behind.
-                                        runCatching { DocumentsContract.deleteDocument(app.contentResolver, apkDoc) }
-                                        throw e
-                                    }
+                when (apkType) {
+                    ApkType.CLONE -> {
+                        File(app.applicationInfo.sourceDir)
+                            .changePackageName(cloneName!!, maybeCreateSigningKey = true)
+                            .also {
+                                val apkDoc = export(it, outDir!!, "application/vnd.android.package-archive", buildApkFilename())
+                                // The copy signs its own updates with this key and asks for the file then.
+                                try {
+                                    export(ApkSigner.keystoreFile, outDir, "application/octet-stream", signingKeyFilename())
+                                } catch (e: Exception) {
+                                    // Without its key the APK cannot update itself, so do not leave it behind.
+                                    runCatching { DocumentsContract.deleteDocument(app.contentResolver, apkDoc) }
+                                    throw e
                                 }
-                        }
-                        ApkType.STUB -> createStubApk(ORIGINAL_PACKAGE_NAME)
+                            }
+                        _uiState.postValue(UiState.Cloned)
                     }
-
-                _uiState.postValue(UiState.Pending(apk, apkType))
+                    ApkType.STUB -> app.installPackage(createStubApk(ORIGINAL_PACKAGE_NAME), cb = ::onInstallerResult)
+                }
             } catch (e: Exception) {
                 _uiState.postValue(UiState.Error(e))
                 Log.e("StealthTutorialViewModel", "Error creating APK", e)
             }
         }
     }
+
+    fun uninstallOriginal() = app.uninstallPackage(ORIGINAL_PACKAGE_NAME, ::onInstallerResult)
+
+    /** Kept here: the screen may be drawn anew while Android asks. */
+    private fun onInstallerResult(isSuccess: Boolean, msg: String?) =
+        _uiState.postValue(if (isSuccess) UiState.Done else UiState.Error(Exception(msg ?: "Unknown error")))
 
     private fun export(file: File, dir: Uri, mimeType: String, name: String): Uri {
         val resolver = app.contentResolver

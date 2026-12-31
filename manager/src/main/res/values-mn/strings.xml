@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu-д дотоод сүлжээнд хандах эрх хэрэгтэй. Үүнийг сүлжээний зөвшөөрөл хянадаг.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Зарим систем (MIUI гэх мэт) нь урд талын үйлчилгээтэй байсан ч дэвсгэр дээрх аппуудын сүлжээний хандалтыг хаадаг. Ийм системд Tsuyu-ийн батерейны оновчлолыг унтраана уу.</string>
     <string name="home_root_button_start">Эхлүүлэх</string>
-    <string name="home_app_management_title">Аппын удирдлага</string>
-    <string name="home_app_management_empty">Shizuku-ийн зөвшөөрлийг хүсдэг эсвэл зарладаг аппууд энд харагдана.</string>
     <string name="home_automation_title">Tsuyu-г автоматжуулалтын аппуудаар удирдах</string>
     <string name="home_automation_description">Tasker, MacroDroid зэрэг аппууд intent ашиглан Tsuyu-г автоматаар эхлүүлж, зогсоож, төлвийг нь шалгаж чадна.</string>
     <string name="home_automation_description_device_restriction">Энэ төхөөрөмж дээр эхлүүлэх intent-ийг ашиглахын тулд эхлээд компьютероос %1$s ажиллуулж TCP дээрх ADB-г асаана уу.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb зөвшөөрөл хязгаарлагдсан</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Таны төхөөрөмжийн үйлдвэрлэгч adb зөвшөөрлийг хязгаарласан байх магадлалтай.<p>Таны системд тохирох шийдэл <b><a href="%1$s">энэ баримтад</a></b> байж болно.]]></string>
     <string name="app_management_item_summary_requires_root">* Tsuyu root-оор ажиллахыг шаарддаг</string>
-    <string name="app_management_toggle_all">Бүгдийг сэлгэх</string>
     <string name="home_terminal_title">Tsuyu-г терминал аппуудад ашиглах</string>
     <string name="home_terminal_description">Терминал аппуудад Tsuyu-аар shell тушаал ажиллуулах</string>
     <string name="terminal_tutorial_miui">MIUI нь экспортод ашиглагддаг Storage Access Framework-ийг эвддэг гэж хэрэглэгчид мэдээлдэг.</string>

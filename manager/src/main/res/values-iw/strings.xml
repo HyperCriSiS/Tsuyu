@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu צריך גישה לרשת המקומית. הרשאת הרשת שולטת בכך.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">חלק מהמערכות (כמו MIUI) חוסמות גישה לרשת לאפליקציות ברקע, גם עם שירות בחזית. במערכות כאלה יש לכבות את אופטימיזציית הסוללה עבור Tsuyu.</string>
     <string name="home_root_button_start">הפעלה</string>
-    <string name="home_app_management_title">ניהול אפליקציות</string>
-    <string name="home_app_management_empty">אפליקציות שמבקשות או מצהירות על הרשאת Shizuku יופיעו כאן.</string>
     <string name="home_automation_title">שליטה ב-Tsuyu באמצעות אפליקציות אוטומציה</string>
     <string name="home_automation_description">אפליקציות כמו Tasker ו-MacroDroid יכולות להפעיל ולעצור את Tsuyu ולבדוק את הסטטוס שלו אוטומטית באמצעות Intents.</string>
     <string name="home_automation_description_device_restriction">כדי להשתמש ב-Intent ההפעלה במכשיר הזה, יש להפעיל קודם את ADB דרך TCP על ידי הרצת %1$s ממחשב.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">הרשאות adb מוגבלות</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[סביר שיצרן המכשיר מגביל את הרשאות adb.<p>פתרון למערכת שלך עשוי להופיע ב<b><a href="%1$s">מסמך הזה</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* דורש ש-Tsuyu יפעל עם root</string>
-    <string name="app_management_toggle_all">החלפת מצב לכולן</string>
     <string name="home_terminal_title">שימוש ב-Tsuyu באפליקציות Terminal</string>
     <string name="home_terminal_description">הרצת פקודות Shell באפליקציות Terminal דרך Tsuyu</string>
     <string name="terminal_tutorial_miui">משתמשים מדווחים ש-MIUI פוגעת ב-Storage Access Framework, שבו הייצוא משתמש.</string>

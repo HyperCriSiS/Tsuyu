@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu\'nun yerel ağa erişmesi gerekir. Bunu ağ izni denetler.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Bazı sistemler (MIUI gibi), ön plan hizmeti olsa bile arka plandaki uygulamaların ağ erişimini engeller. Bu sistemlerde Tsuyu için pil optimizasyonunu kapatın.</string>
     <string name="home_root_button_start">Başlat</string>
-    <string name="home_app_management_title">Uygulama yönetimi</string>
-    <string name="home_app_management_empty">Shizuku iznini isteyen veya bildiren uygulamalar burada görünür.</string>
     <string name="home_automation_title">Tsuyu\'yu otomasyon uygulamalarıyla kontrol edin</string>
     <string name="home_automation_description">Tasker ve MacroDroid gibi uygulamalar, intent ile Tsuyu\'yu otomatik başlatıp durdurabilir ve durumunu denetleyebilir.</string>
     <string name="home_automation_description_device_restriction">Bu cihazda başlatma intent\'ini kullanmak için önce bir bilgisayardan %1$s çalıştırarak TCP üzerinden ADB\'yi açın.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb izinleri kısıtlı</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Cihaz üreticiniz büyük olasılıkla adb izinlerini kısıtlıyor.<p>Sisteminiz için bir çözüm <b><a href=\"%1$s\">bu belgede</a></b> olabilir.]]></string>
     <string name="app_management_item_summary_requires_root">* Tsuyu\'nun root ile çalışmasını gerektirir</string>
-    <string name="app_management_toggle_all">Tümünü değiştir</string>
     <string name="home_terminal_title">Tsuyu\'yu terminal uygulamalarında kullanın</string>
     <string name="home_terminal_description">Terminal uygulamalarında Tsuyu ile shell komutları çalıştırın</string>
     <string name="terminal_tutorial_miui">Kullanıcılar, MIUI\'nin dışa aktarmanın kullandığı Storage Access Framework\'ü bozduğunu bildiriyor.</string>

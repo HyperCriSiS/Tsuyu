@@ -106,6 +106,9 @@ private fun lastUsedText(context: Context, time: Long): String? {
     }
 }
 
+/** Whether the title of the list needs the room that the name of a button takes. */
+internal fun isNarrow(widthDp: Int, fontScale: Float) = widthDp / fontScale < 320
+
 /** The search field and the sort choice above an apps list. The sort choice is remembered. */
 class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
 
@@ -139,6 +142,12 @@ class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
         binding.root.context.asActivity<ComponentActivity>().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStop(owner: LifecycleOwner) = order.renew()
         })
+        val config = binding.root.resources.configuration
+        if (isNarrow(config.screenWidthDp, config.fontScale)) binding.templates.run {
+            contentDescription = text
+            text = null
+            iconPadding = 0
+        }
         showSort()
         val open = { _: Any ->
             PopupMenu(binding.sort.context, binding.sort, Gravity.END).apply {
@@ -160,10 +169,8 @@ class AppsFilterBar(val binding: AppsFilterBarBinding, onChange: () -> Unit) {
     private fun showSort() {
         val context = binding.sort.context
         // Next to a title there is no room for the order. The summary names it there, unless it is the usual one.
-        if (binding.header.isVisible) {
-            binding.sort.iconPadding = 0
-            showSummary()
-        } else binding.sort.setText(sort.title)
+        binding.sort.iconPadding = 0
+        showSummary()
         // A screen reader says what the button is for, not only the order.
         binding.sort.contentDescription = context.getString(R.string.apps_sort) + ": " + context.getString(sort.title)
     }

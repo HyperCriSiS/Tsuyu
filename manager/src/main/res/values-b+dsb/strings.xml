@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu trjeba pśistup k lokalnej seśi. Dowólnosć za seś to kontrolěrujo.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Někótare systemy (na pśikład MIUI) blokěruju aplikacijam we pozadku pśistup k seśi, samo ze słužbu w pśedgrunźe. Na take systemy wótšaltujśo optimizěrowanje bateriji za Tsuyu.</string>
     <string name="home_root_button_start">Zachopiś</string>
-    <string name="home_app_management_title">Zastojanje aplikacijow</string>
-    <string name="home_app_management_empty">How se aplikacije pokazuju, kótarež wó dowólnosć Shizuku pšosyju abo ju datuju.</string>
     <string name="home_automation_title">Tsuyu z aplikacijami za awtomatizaciju wóźiś</string>
     <string name="home_automation_description">Aplikacije ako Tasker a MacroDroid mógu Tsuyu z Intentami awtomatiski zachopiś, zastajiś a jogo status kontrolěrowaś.</string>
     <string name="home_automation_description_device_restriction">Aby wužywał startowy Intent na toś tom rěźe, zašaltujśo nejpjerwjej ADB pśez TCP, z tym až wuwjedźośo %1$s z licadła.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb-dowólnosći su wobgranicowane</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Wuznosaŕ wašogo rěda nejskerjej adb-dowólnosći wobgranicujo.<p>Rozwězanje za waš system namakajośo snaź w <b><a href="%1$s">toś tom dokumenśe</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* wužaduju, až Tsuyu z rootom běžy</string>
-    <string name="app_management_toggle_all">Wšykno pśešaltowaś</string>
     <string name="home_terminal_title">Tsuyu w terminalowych aplikacijach wužywaś</string>
     <string name="home_terminal_description">Shell-pśikazy w terminalowych aplikacijach pśez Tsuyu wuwjasć</string>
     <string name="terminal_tutorial_miui">Wužywarje wopśimuju, až MIUI Storage Access Framework, kótaryž eksport wužywa, wobškóźujo.</string>

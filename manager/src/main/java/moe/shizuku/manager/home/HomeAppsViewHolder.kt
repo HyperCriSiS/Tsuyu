@@ -22,7 +22,9 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.SnackbarHelper
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.authorization.ScopeTemplates
+import moe.shizuku.manager.authorization.adbLimitedDialog
 import moe.shizuku.manager.authorization.confirmGrant
+import moe.shizuku.manager.authorization.labelWithUser
 import moe.shizuku.manager.authorization.sanitizeLabel
 import moe.shizuku.manager.databinding.HomeAppRowBinding
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
@@ -36,6 +38,7 @@ import moe.shizuku.manager.utils.UsageInsight
 import moe.shizuku.manager.utils.UserHandleCompat
 import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
+import rikka.shizuku.Shizuku
 import java.io.File
 import java.util.Locale
 import rikka.recyclerview.BaseViewHolder.Creator
@@ -133,10 +136,7 @@ class HomeAppsViewHolder(
     private fun label(pi: PackageInfo): String {
         val ai = pi.applicationInfo!!
         val label = sanitizeLabel(ai.loadLabel(itemView.context.packageManager)).ifEmpty { pi.packageName }
-        val userId = UserHandleCompat.getUserId(ai.uid)
-        if (userId == UserHandleCompat.myUserId()) return label
-        val user = runCatching { ShizukuSystemApis.getUserInfo(userId).name }.getOrNull()
-        return if (user == null) "$label ($userId)" else "$label - $user ($userId)"
+        return labelWithUser(label, ai.uid)
     }
 
     /** The apps that "Pause all" turned off, so that "Resume" turns exactly these back on. */
@@ -144,15 +144,21 @@ class HomeAppsViewHolder(
         get() = ShizukuSettings.getPreferences().getStringSet("paused_apps", emptySet())!!
         set(value) = ShizukuSettings.getPreferences().edit().putStringSet("paused_apps", value).apply()
 
-    /** Changes the access and reads it again. Only inside [AuthorizationManager.change]. */
-    private fun setGranted(pi: PackageInfo, on: Boolean, log: Boolean = true): AuthorizationManager.GrantState? {
+    /**
+     * Changes the access and reads it again. Only inside [AuthorizationManager.change].
+     *
+     * @param configOnly grant without the runtime permission
+     * @param onLimited adb may not grant the runtime permission here
+     */
+    private fun setGranted(pi: PackageInfo, on: Boolean, log: Boolean = true, configOnly: Boolean = false,
+                           onLimited: () -> Unit = {}): AuthorizationManager.GrantState? {
         val ai = pi.applicationInfo!!
         val label = ai.loadLabel(itemView.context.packageManager).toString()
         try {
             if (on) {
                 // "Resume" turns back on what was on. Any other grant is a new one and gets the template for new apps.
                 try {
-                    AuthorizationManager.grant(pi.packageName, ai.uid, template = log)
+                    AuthorizationManager.grant(pi.packageName, ai.uid, configOnly, template = log)
                 } catch (e: SecurityException) {
                     // adb may not grant the permission here. "Resume" only returns what the user had allowed.
                     if (log) throw e
@@ -167,8 +173,9 @@ class HomeAppsViewHolder(
             }
         } catch (e: AuthorizationManager.TemplateNotAppliedException) {
             showToast(itemView.context.getString(R.string.scopes_not_saved))
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
             // adb without the needed permission (the card above explains this), or the service died.
+            if (on && e is SecurityException && runCatching { Shizuku.getUid() }.getOrDefault(0) != 0) onLimited()
         }
         return state(pi)
     }
@@ -357,6 +364,7 @@ class HomeAppsViewHolder(
             row.title.text = app.label
             AppIconCache.loadIconBitmapAsync(context, ai, ai.uid / 100000, row.icon)
 
+            val needsRoot = ai.metaData?.getBoolean("moe.shizuku.client.V3_REQUIRES_ROOT") == true
             var on = false
             // Set while the code moves the switch, so only the user's tap or drag changes the access.
             var showing = false
@@ -368,11 +376,12 @@ class HomeAppsViewHolder(
                 showing = false
                 val until = state?.timedUntil ?: 0
                 // The app may use another language than the system, so format with the app's locale.
-                filterBar.showSummary(row.summary, if (until > 0) context.getString(R.string.home_apps_allowed_until,
+                val access = if (until > 0) context.getString(R.string.home_apps_allowed_until,
                     java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, locale).format(until))
                 else if (on) scopes[ai.uid]?.let { scopesSummary(context, it.first, it.second) }
                     ?: context.getString(R.string.home_apps_allowed)
-                else context.getString(if (state?.denied == true) R.string.home_apps_denied else R.string.home_apps_wants_access), app)
+                else context.getString(if (state?.denied == true) R.string.home_apps_denied else R.string.home_apps_wants_access)
+                filterBar.showSummary(row.summary, if (needsRoot) "$access\n${context.getString(R.string.app_management_item_summary_requires_root)}" else access, app)
                 val wants = !on && state?.denied != true
                 row.summary.setTextColor(if (wants) context.getColor(R.color.wants_access) else
                     MaterialColors.getColor(row.summary, com.google.android.material.R.attr.colorOnSurfaceVariant))
@@ -386,16 +395,21 @@ class HomeAppsViewHolder(
                 // What the row shows decides, not a new read: once a timed grant has run out, turning off
                 // the row that still shows "on" would otherwise grant for good.
                 val grant = !on
-                val change: () -> Unit = {
-                    if (changing.add(entry(pi))) AuthorizationManager.change({ setGranted(pi, grant) }) {
+                fun change(configOnly: Boolean = false) {
+                    var limited = false
+                    if (changing.add(entry(pi))) AuthorizationManager.change({
+                        setGranted(pi, grant, configOnly = configOnly) { limited = true }
+                    }) {
                         changing -= entry(pi)
                         show(lastState(pi))
                         onChanged()
+                        // The activity may be gone by now.
+                        if (limited) runCatching { context.adbLimitedDialog { change(configOnly = true) }.show() }
                     }
                 }
                 // A tap or drag has moved the switch already. It follows once the screen lock is passed and the server has answered.
                 show(states[entry(pi)])
-                if (grant) context.confirmGrant(app.label, change) else change()
+                if (grant) context.confirmGrant(app.label) { change() } else change()
             }
             // With the access log on, the row shows it. Otherwise a tap on an app with access opens
             // its scopes, and on any other app it turns the access on. The switch always changes the access,

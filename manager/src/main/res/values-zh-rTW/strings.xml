@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu 需要存取區域網路，這由網路權限控制。</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">部分系統（例如 MIUI）即使有前景服務，也會封鎖背景應用程式的網路存取。在這類系統上，請關閉 Tsuyu 的電池最佳化。</string>
     <string name="home_root_button_start">啟動</string>
-    <string name="home_app_management_title">應用程式管理</string>
-    <string name="home_app_management_empty">要求或宣告 Shizuku 權限的應用程式會顯示在這裡。</string>
     <string name="home_automation_title">用自動化應用程式控制 Tsuyu</string>
     <string name="home_automation_description">Tasker、MacroDroid 等應用程式可以透過 Intent 自動啟動和停止 Tsuyu，並查詢其狀態。</string>
     <string name="home_automation_description_device_restriction">若要在這部裝置上使用啟動 Intent，請先在電腦上執行 %1$s，開啟透過 TCP 的 ADB。</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb 權限受到限制</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[裝置製造商很可能限制了 adb 權限。<p>適用於你系統的解決方法可能在<b><a href=\"%1$s\">這份文件</a></b>中。]]></string>
     <string name="app_management_item_summary_requires_root">* 需要 Tsuyu 以 root 執行</string>
-    <string name="app_management_toggle_all">全部切換</string>
     <string name="home_terminal_title">在終端機應用程式中使用 Tsuyu</string>
     <string name="home_terminal_description">透過 Tsuyu 在終端機應用程式中執行 Shell 指令</string>
     <string name="terminal_tutorial_miui">有使用者回報，MIUI 會破壞匯出功能所使用的儲存空間存取框架。</string>

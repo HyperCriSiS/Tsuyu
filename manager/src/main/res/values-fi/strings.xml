@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu tarvitsee pääsyn lähiverkkoon. Sitä ohjaa verkkolupa.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Jotkin järjestelmät (kuten MIUI) estävät taustasovellusten verkon käytön, vaikka käytössä olisi etualan palvelu. Poista näissä järjestelmissä akun optimointi käytöstä Tsuyulta.</string>
     <string name="home_root_button_start">Käynnistä</string>
-    <string name="home_app_management_title">Sovellusten hallinta</string>
-    <string name="home_app_management_empty">Tähän tulevat sovellukset, jotka pyytävät tai ilmoittavat Shizuku-lupaa.</string>
     <string name="home_automation_title">Ohjaa Tsuyua automaatiosovelluksilla</string>
     <string name="home_automation_description">Sovellukset kuten Tasker ja MacroDroid voivat käynnistää ja pysäyttää Tsuyun sekä tarkistaa sen tilan automaattisesti intenteillä.</string>
     <string name="home_automation_description_device_restriction">Jotta käynnistysintentiä voi käyttää tällä laitteella, ota ensin käyttöön ADB TCP:n yli suorittamalla %1$s tietokoneelta.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">adb-oikeuksia on rajoitettu</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Laitteen valmistaja todennäköisesti rajoittaa adb-oikeuksia.<p>Ratkaisu omaan järjestelmääsi voi löytyä <b><a href="%1$s">tästä asiakirjasta</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* edellyttää, että Tsuyu on käynnissä rootilla</string>
-    <string name="app_management_toggle_all">Vaihda kaikki</string>
     <string name="home_terminal_title">Käytä Tsuyua pääte-sovelluksissa</string>
     <string name="home_terminal_description">Suorita shell-komentoja pääte-sovelluksissa Tsuyun kautta</string>
     <string name="terminal_tutorial_miui">Käyttäjien mukaan MIUI rikkoo Storage Access Frameworkin, jota vienti käyttää.</string>

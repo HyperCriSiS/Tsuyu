@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Teastaíonn rochtain ar an líonra áitiúil ó Tsuyu. Rialaíonn an cead líonra é seo.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Cuireann roinnt córas (mar MIUI) bac ar rochtain líonra do aipeanna sa chúlra, fiú le seirbhís tulra. Ar na córais seo, cas as optamú ceallraí do Tsuyu.</string>
     <string name="home_root_button_start">Tosaigh</string>
-    <string name="home_app_management_title">Bainistiú aipeanna</string>
-    <string name="home_app_management_empty">Taispeántar anseo aipeanna a iarrann nó a dhearbhaíonn an cead Shizuku.</string>
     <string name="home_automation_title">Rialaigh Tsuyu le haipeanna uathoibrithe</string>
     <string name="home_automation_description">Is féidir le haipeanna mar Tasker agus MacroDroid Tsuyu a thosú agus a stopadh agus a stádas a sheiceáil go huathoibríoch le intinní.</string>
     <string name="home_automation_description_device_restriction">Chun an intinn tosaithe a úsáid ar an ngléas seo, cas ADB thar TCP air ar dtús trí %1$s a rith ó ríomhaire.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Tá ceadanna adb teoranta</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Is dócha go gcuireann déantóir do ghléis srian ar cheadanna adb.<p>B\'fhéidir go bhfuil réiteach do do chóras sa <b><a href="%1$s">doiciméad seo</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* teastaíonn go mbeadh Tsuyu ag rith le root</string>
-    <string name="app_management_toggle_all">Scoránaigh gach ceann</string>
     <string name="home_terminal_title">Úsáid Tsuyu in aipeanna teirminéil</string>
     <string name="home_terminal_description">Rith orduithe shell in aipeanna teirminéil trí Tsuyu</string>
     <string name="terminal_tutorial_miui">Tuairiscíonn úsáideoirí go mbriseann MIUI an Storage Access Framework, a úsáideann an easpórtáil.</string>

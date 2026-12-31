@@ -45,8 +45,6 @@
     <string name="adb_pairing_tutorial_content_network">Tsuyu potřebuje přístup k místní síti. Řídí ho oprávnění k síti.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Některé systémy (například MIUI) blokují aplikacím na pozadí přístup k síti, i když běží jako služba v popředí. V takových systémech vypněte pro Tsuyu optimalizaci baterie.</string>
     <string name="home_root_button_start">Spustit</string>
-    <string name="home_app_management_title">Správa aplikací</string>
-    <string name="home_app_management_empty">Zde se zobrazí aplikace, které žádají o oprávnění Shizuku nebo ho uvádějí.</string>
     <string name="home_automation_title">Ovládání Tsuyu pomocí automatizačních aplikací</string>
     <string name="home_automation_description">Aplikace jako Tasker a MacroDroid mohou Tsuyu automaticky spouštět, zastavovat a zjišťovat jeho stav pomocí intentů.</string>
     <string name="home_automation_description_device_restriction">Chcete-li v tomto zařízení použít intent pro spuštění, nejprve zapněte ADB přes TCP spuštěním %1$s z počítače.</string>
@@ -73,7 +71,6 @@
     <string name="app_management_dialog_adb_is_limited_title">Oprávnění adb jsou omezena</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Výrobce zařízení pravděpodobně omezuje oprávnění adb.<p>Řešení pro váš systém může být v <b><a href="%1$s">tomto dokumentu</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* vyžaduje, aby Tsuyu běžel s rootem</string>
-    <string name="app_management_toggle_all">Přepnout vše</string>
     <string name="home_terminal_title">Používání Tsuyu v aplikacích terminálu</string>
     <string name="home_terminal_description">Spouštějte příkazy shellu v aplikacích terminálu přes Tsuyu</string>
     <string name="terminal_tutorial_miui">Uživatelé hlásí, že MIUI poškozuje Storage Access Framework, který export používá.</string>

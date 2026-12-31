@@ -1,5 +1,6 @@
 package moe.shizuku.manager.authorization
 
+import moe.shizuku.manager.utils.UserHandleCompat
 import android.graphics.Rect
 import kotlinx.coroutines.CompletableDeferred
 import kotlin.concurrent.thread
@@ -103,6 +104,18 @@ internal class TapGuard {
     fun counts(now: Long) = since?.let { now - it >= TAP_GUARD_MS } == true
 }
 
+/** Names the user or profile of an app that is not in the own one, where the same app may be as well. */
+internal fun labelWithUser(label: String, userId: Int, ownUserId: Int, userName: (Int) -> String?): String {
+    if (userId == ownUserId) return label
+    val user = userName(userId)
+    return if (user == null) "$label ($userId)" else "$label - $user ($userId)"
+}
+
+internal fun labelWithUser(label: String, uid: Int): String =
+    labelWithUser(label, UserHandleCompat.getUserId(uid), UserHandleCompat.myUserId()) {
+        runCatching { ShizukuSystemApis.getUserInfo(it).name }.getOrNull()
+    }
+
 /** Makes an app label safe to show: it comes from the requesting app and may try to spoof the dialog. */
 internal fun sanitizeLabel(label: CharSequence): String {
     val clean = label
@@ -194,6 +207,18 @@ internal fun Context.confirmGrant(label: String, onConfirmed: () -> Unit) {
     }
 }
 
+/** Explains that adb may not grant runtime permissions here and offers "Allow anyway". Not shown yet. */
+internal fun Context.adbLimitedDialog(onAllowAnyway: () -> Unit): AlertDialog = AppAlertDialogBuilder(this)
+    .setTitle(R.string.app_management_dialog_adb_is_limited_title)
+    .setMessage((getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB_PERMISSION) +
+        "<p>" + TextUtils.htmlEncode(getString(R.string.adb_limited_allow_anyway_note)))
+        .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
+    .setPositiveButton(android.R.string.ok, null)
+    .setNeutralButton(R.string.adb_limited_allow_anyway) { _, _ -> onAllowAnyway() }
+    .create().apply {
+        setOnShowListener { findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance() }
+    }
+
 private val Intent.uid get() = getIntExtra("uid", -1)
 private val Intent.pid get() = getIntExtra("pid", -1)
 private val Intent.requestCode get() = getIntExtra("requestCode", -1)
@@ -280,23 +305,14 @@ class RequestPermissionActivity : AppActivity() {
         }
     }
 
-    /** Explains that adb may not grant runtime permissions here and offers "Allow anyway". One of the callbacks runs later. */
+    /** See [adbLimitedDialog]. One of the callbacks runs later. */
     private fun explainLimits(onDeny: () -> Unit, onAllowAnyway: () -> Unit) {
         var allowAnyway = false
-        val dialog = AppAlertDialogBuilder(this)
-                .setIcon(R.drawable.ic_logo)
-                .setTitle("${getString(R.string.service_name)}: ${getString(R.string.app_management_dialog_adb_is_limited_title)}")
-                .setMessage((getString(R.string.app_management_dialog_adb_is_limited_message, Helps.ADB_PERMISSION) +
-                    "<p>" + TextUtils.htmlEncode(getString(R.string.adb_limited_allow_anyway_note)))
-                    .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE))
-                .setPositiveButton(android.R.string.ok, null)
-                .setNeutralButton(R.string.adb_limited_allow_anyway) { _, _ -> allowAnyway = true }
-                .setOnDismissListener { if (allowAnyway) onAllowAnyway() else onDeny() }
-                .create()
+        val dialog = adbLimitedDialog { allowAnyway = true }
+        dialog.setIcon(R.drawable.ic_logo)
+        dialog.setTitle("${getString(R.string.service_name)}: ${getString(R.string.app_management_dialog_adb_is_limited_title)}")
+        dialog.setOnDismissListener { if (allowAnyway) onAllowAnyway() else onDeny() }
         this.dialog = dialog
-        dialog.setOnShowListener {
-            (it as AlertDialog).findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
-        }
         try {
             dialog.show()
         } catch (ignored: Throwable) {
@@ -405,10 +421,11 @@ class RequestPermissionActivity : AppActivity() {
         // server may hang. Then nobody takes an answer either.
         asking = true
         lifecycleScope.launch {
-            val read = CompletableDeferred<Pair<Boolean, AppDetails?>?>()
+            val read = CompletableDeferred<Triple<String, Boolean, AppDetails?>?>()
             thread {
                 read.complete(runCatching {
-                    Pair(
+                    Triple(
+                        labelWithUser(label, request.uid),
                         Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED,
                         // Without the details of one app the others still get their answer.
                         runCatching { readAppDetails(applicationContext, app.packageName, request.uid / 100000) }.getOrNull(),
@@ -423,7 +440,7 @@ class RequestPermissionActivity : AppActivity() {
             }
             // The app may be gone by now, or have asked again.
             else if (requests.firstOrNull() !== request) showNext()
-            else ask(request, label, answer.first, answer.second)
+            else ask(request, answer.first, answer.second, answer.third)
         }
     }
 

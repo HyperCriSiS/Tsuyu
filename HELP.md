@@ -101,7 +101,9 @@ When an app loses its access or gets fewer rights, everything it started through
 
 If Tsuyu says that it lost its list of app access, the file with the access of all apps was gone or damaged when the service started. The apps ask again. If you have a backup, **Restore** brings their access and limits back.
 
-In a work profile and for other users, Tsuyu manages the apps there and uses the service of the main user. Start and stop it in the main profile.
+In a work profile and for other users, Tsuyu manages the apps there and uses the service of the main user. Start and stop it in the main profile. A request names the profile if it comes from another one.
+
+A few apps share a user ID in Android. They get access together.
 
 - **System services**: call Android's system services directly.
 - **Shell commands**: run commands with adb or root rights.
