@@ -37,6 +37,12 @@ public class ShizukuShellLoader {
         @Override
         protected boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
             if (code == 1) {
+                // The answer names the code that runs here, with the access of the terminal app.
+                if (!isManager(Binder.getCallingUid())) {
+                    System.err.println("Ignored an answer that did not come from Tsuyu");
+                    System.err.flush();
+                    return true;
+                }
                 IBinder binder = data.readStrongBinder();
 
                 String sourceDir = data.readString();
@@ -52,6 +58,17 @@ public class ShizukuShellLoader {
             return super.onTransact(code, data, reply, flags);
         }
     };
+
+    /** From Android 11 on the system may hide the manager from the terminal app. There the request goes to no other app. */
+    private static boolean isManager(int uid) {
+        var packages = PackageManagerApis.getPackagesForUidNoThrow(uid);
+        return packages.isEmpty() || packages.contains(managerApplicationId());
+    }
+
+    private static String managerApplicationId() {
+        String id = System.getenv("MANAGER_APPLICATION_ID");
+        return TextUtils.isEmpty(id) || "MANAGER_PKG".equals(id) ? BuildConfig.MANAGER_APPLICATION_ID : id;
+    }
 
     private static IActivityManager getActivityManager() {
         IBinder amBinder = ServiceManager.getService("activity");
@@ -69,7 +86,7 @@ public class ShizukuShellLoader {
             getActivityManager().startActivityAsUser(null, callingPackage, request, null, null, null, 0, 0, null, null, Os.getuid() / 100000);
         } catch (Throwable e) {
             // Then the answer to the broadcast may still come, or the timeout does.
-            System.err.println("Unable to open Shizuku: " + e.getMessage());
+            System.err.println("Unable to open Tsuyu: " + e.getMessage());
             System.err.flush();
         }
     }
@@ -78,13 +95,8 @@ public class ShizukuShellLoader {
         Bundle data = new Bundle();
         data.putBinder("binder", receiverBinder);
 
-        String managerApplicationId = System.getenv("MANAGER_APPLICATION_ID");
-        if (TextUtils.isEmpty(managerApplicationId) || "MANAGER_PKG".equals(managerApplicationId)) {
-            managerApplicationId = BuildConfig.MANAGER_APPLICATION_ID;
-        }
-
         Intent intent = new Intent("rikka.shizuku.intent.action.REQUEST_BINDER")
-                .setPackage(managerApplicationId)
+                .setPackage(managerApplicationId())
                 .addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
                 .putExtra("data", data);
 
@@ -104,19 +116,7 @@ public class ShizukuShellLoader {
                 throw e;
             }
 
-            System.err.println("broadcastIntent fails on Android 8.0 or 8.1, fallback to startActivity");
-            System.err.flush();
-
-            Intent activityIntent = Intent.createChooser(
-                    new Intent("rikka.shizuku.intent.action.REQUEST_BINDER")
-                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT)
-                            .putExtra("data", data),
-                    "Request binder from Shizuku"
-            );
-
-            am.startActivityAsUser(null, callingPackage, activityIntent, null, null, null, 0, 0, null, null, Os.getuid() / 100000);
+            requestThroughActivity(intent);
         }
         return intent;
     }
@@ -142,7 +142,7 @@ public class ShizukuShellLoader {
                     .invoke(null, args, callingPackage, binder, handler);
         } catch (ClassNotFoundException tr) {
             System.err.println("Class not found");
-            System.err.println("Make sure you have Shizuku v12.0.0 or above installed");
+            System.err.println("Make sure that Tsuyu is installed and up to date");
             System.err.flush();
             System.exit(1);
         } catch (Throwable tr) {
@@ -189,9 +189,9 @@ public class ShizukuShellLoader {
         requestTimeout = () -> abort(
                 String.format(
                         "Request timeout. " +
-                        "If you are using stealth mode, MANAGER_APPLICATION_ID may not be correct. Please set this environment variable in rish to the package name of Shizuku.\n" +
-                        "Otherwise, the connection between the current app (%1$s) and Shizuku app may be blocked by your system. " +
-                        "Please disable all battery optimization features for both current app (%1$s) and Shizuku app.",
+                        "If Tsuyu is hidden, MANAGER_APPLICATION_ID may not be correct. Please set this environment variable in rish to the package name of Tsuyu.\n" +
+                        "Otherwise, the connection between the current app (%1$s) and Tsuyu may be blocked by your system. " +
+                        "Please disable all battery optimization features for both current app (%1$s) and Tsuyu.",
                         packageName)
         );
         handler.postDelayed(requestTimeout, 9000);
