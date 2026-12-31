@@ -236,6 +236,7 @@ def update():
     open_tsuyu()
     wait("first screen of the old version", lambda: find("Pair", "Settings"))
     adb("install", "-r", NEW, timeout=180, check=True)
+    time.sleep(3)  # Android 10 stops the app once more shortly after the update.
     open_tsuyu()
     wait("first screen of the new version", lambda: find("Pair", "Settings"))
     # Not a failure when they stay away: GitHub may refuse the runner, and an unreleased version has none.
@@ -487,10 +488,11 @@ def api(unsupported=UNSUPPORTED_WITHOUT_ROOT):
     done = re.search("DONE.*", log)
     if unexpected or not done:
         raise Failed("\n".join(unexpected) or log)
-    # Only the user service that never answers runs into the time limit of its start, not one that ended before.
-    late = shell("logcat -d -s UserServiceRecord:W").count("is not started in")
-    if late != 1:
-        raise Failed(f"{late} user services ran into the time limit of their start, expected: 1")
+    # Only the user service that breaks is reported, not one the app gave up before, and none waits for its time limit.
+    record = shell("logcat -d -s UserServiceRecord:W")
+    broken, late = record.count("ended before it was ready"), record.count("is not started in")
+    if (broken, late) != (1, 0):
+        raise Failed(f"{broken} user services ended while they started, expected: 1, and {late} ran into the time limit, expected: 0")
     # The checker has unbound from this user service without removing it, so it has to end with the checker.
     service = f"pidof {CHECKER}:plain"
     if not shell(service).strip():
@@ -500,7 +502,8 @@ def api(unsupported=UNSUPPORTED_WITHOUT_ROOT):
     return done[0] + (f", known: {'; '.join(failures)}" if failures else "")
 
 
-def restart_device():
+def shut_down():
+    """Restarts the device and returns as soon as Android is down."""
     # The log ends with the boot.
     check_crashes()
     before = shell("cat /proc/sys/kernel/random/boot_id").strip()
@@ -508,6 +511,10 @@ def restart_device():
     shell("svc power reboot")
     wait("shutdown", lambda: shell("cat /proc/sys/kernel/random/boot_id", timeout=10).strip() not in ("", before)
          and "error" not in shell("echo", timeout=10), 300, 3)
+
+
+def restart_device():
+    shut_down()
     booted()
 
 
@@ -520,6 +527,113 @@ def reboot():
     wait("'Started on boot' on the home screen", says_started_on_boot)
     keeps_access()
     return f"{took:.0f} s after the boot"
+
+
+def boot_start_canceled():
+    """A start on boot that waits for Wi-Fi must not come up any more once the setting is off."""
+    def waiting():
+        return "Waiting for Wi-Fi" in shell("dumpsys notification --noredact")
+
+    shell("svc wifi disable; sleep 3")
+    try:
+        restart_device()
+        wait("start on boot waiting for Wi-Fi", waiting, 120, 3)
+        # Not through a force stop, which would end the start as well.
+        open_tab("Settings", "Start on boot")
+        set_switch("Start on boot", False)
+        wait("end of the waiting start", lambda: not waiting(), 20)
+    finally:
+        shell("svc wifi enable; cmd wifi connect-network AndroidWifi open")
+    time.sleep(45)
+    if server():
+        raise Failed("the canceled start came up with Wi-Fi")
+    start_on_boot()
+    start_from_computer()
+
+
+def waiting_start_ends():
+    """A start that waits for Wi-Fi is over once Tsuyu was started in another way, also when that one is stopped again."""
+    def waiting():
+        return "Waiting for Wi-Fi" in shell("dumpsys notification --noredact")
+
+    shell("svc wifi disable; sleep 3")
+    try:
+        restart_device()
+        wait("start on boot waiting for Wi-Fi", waiting, 120, 3)
+        start_from_computer()
+        wait("end of the waiting start", lambda: not waiting(), 20)
+        time.sleep(3)
+        stop()
+    finally:
+        shell("svc wifi enable; cmd wifi connect-network AndroidWifi open")
+    time.sleep(45)
+    if server():
+        raise Failed("the start that waited came up with Wi-Fi after the stop")
+    start_from_computer()
+
+
+def usb_debugging_off():
+    """Who turns USB debugging off wants it off. The watchdog must not turn it on again, and says that it is off."""
+    pid = server()
+    if not pid:
+        raise Failed("no server to begin with")
+    # Turning it off cuts this connection as well, so the device does the rest alone and turns it on again.
+    shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; input keyevent KEYCODE_HOME")
+    # Android ends all that adb started along with it, so it leaves that group first.
+    script = ("echo 0 > /sys/fs/cgroup/cgroup.procs; settings put global adb_enabled 0; sleep 25; settings get global adb_enabled > /data/local/tmp/usb_off; "
+              "dumpsys notification --noredact | grep -F android.title= >> /data/local/tmp/usb_off; settings put global adb_enabled 1")
+    shell(f"rm -f /data/local/tmp/usb_off; su 0 setsid sh -c '{script}' > /dev/null 2>&1 < /dev/null &")
+    time.sleep(35)
+    subprocess.run(["adb", "wait-for-device"], timeout=60)
+    result = shell("cat /data/local/tmp/usb_off")
+    if not result.startswith("0"):
+        raise Failed("USB debugging came back on: " + result[:200])
+    if "Watchdog turned off" not in result:
+        raise Failed("nothing tells that the watchdog is off: " + result[:300])
+    if server():
+        raise Failed("the server runs again")
+    # The answer in the notification. Its time is half an hour away, so the clock of the choice is turned back.
+    shell("cmd statusbar expand-notifications")
+    wait("choices in the notification", lambda: find("In 30 minutes") or tap_if_there("Expand") and False, 30)
+    tap("In 30 minutes")
+    wait("time of the return in the notification",
+         lambda: "Turn on again: In 30 minutes" in shell("dumpsys notification --noredact"), 20)
+    shell("cmd statusbar collapse")
+    if "WatchdogReturnReceiver" not in shell(f"dumpsys alarm | grep -A 12 {TSUYU}"):
+        raise Failed("no alarm brings the watchdog back")
+    prefs = shell(f"su 0 grep -rl watchdog_return_at /data/user_de/0/{TSUYU} /data/user/0/{TSUYU}").split()[0]
+    shell(f"am force-stop {TSUYU}; su 0 sed -i 's/name=\"watchdog_return_at\" value=\"[0-9]*\"/name=\"watchdog_return_at\" value=\"1\"/' {prefs}")
+    open_tsuyu()
+    wait_server("server after the chosen time", 90)
+    wait("watchdog after the chosen time", lambda: "WatchdogService" in shell(f"dumpsys activity services {TSUYU}"), 20)
+
+
+def start_before_unlock():
+    """The server starts Tsuyu before the first unlock, where the watchdog cannot run yet. It has to come after that."""
+    def watchdog_runs():
+        return "WatchdogService" in shell(f"dumpsys activity services {TSUYU}")
+
+    open_settings()
+    set_switch("Watchdog", True)
+    # It starts the watchdog too, once the user is unlocked.
+    set_switch("Start on boot", False)
+    shell("locksettings set-pin 1234")
+    try:
+        shut_down()
+        adb("wait-for-device", timeout=300, check=True)
+        wait("boot", lambda: shell("getprop sys.boot_completed", timeout=10).strip() == "1", 300, 3)
+        start_from_computer()
+        process = wait("Tsuyu before the unlock", lambda: shell(f"pidof {TSUYU}").strip(), 30)
+        if "RUNNING_LOCKED" not in shell("am get-started-user-state 0"):
+            raise Failed("the user is unlocked already")
+        shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; sleep 2; input text 1234; input keyevent KEYCODE_ENTER")
+        wait("unlock", lambda: "RUNNING_UNLOCKED" in shell("am get-started-user-state 0"), 60)
+        wait("the watchdog after the unlock", watchdog_runs, 30)
+        if shell(f"pidof {TSUYU}").strip() != process:
+            raise Failed("Tsuyu started anew at the unlock, so this proves nothing")
+    finally:
+        shell("locksettings clear --old 1234")
+    start_on_boot()
 
 
 def boot_after_force_stop():
@@ -548,14 +662,39 @@ def stays_up():
 
 def damaged_config():
     """A file that was cut off costs the access once. What the user allows after that is stored again."""
+    before = logged("ACCESS_LOST")
     shell(f"kill -9 {server()}; head -c 40 {CONFIG} > {CONFIG}.cut && mv {CONFIG}.cut {CONFIG}", check=True)
     start_from_computer()
     # In its start the server takes the permission from the apps it does not know, which ends them.
     open_tab("Status", "Tsuyu is running")
+    wait("lost access in the log", lambda: logged("ACCESS_LOST") > before, 20)
     ask_for_access("Allow all the time")
     time.sleep(2)
     shell(f"kill -9 {server()}")
     start_from_computer()
+    keeps_access()
+
+
+def empty_entries_in_config():
+    """An empty entry must not keep the server from starting."""
+    pid = server()
+    shell(f"kill -9 {pid}; sed -i 's/\"packages\":\\[/\"packages\":[null,/' {CONFIG}", check=True)
+    if "[null," not in shell(f"cat {CONFIG}"):
+        raise Failed("the config has no empty entry")
+    start_from_computer()
+    keeps_access()
+
+
+def missing_config():
+    """Without the file no app has access, although Android still knows the permission. Before, every app got all rights."""
+    before = logged("ACCESS_LOST")
+    shell(f"kill -9 {server()}; rm {CONFIG}")
+    start_from_computer()
+    open_tab("Status", "Tsuyu is running")
+    wait("end of the permission", lambda: "API_V23: granted=true" not in shell(f"dumpsys package {CHECKER}"), 20)
+    wait("lost access in the log", lambda: logged("ACCESS_LOST") == before + 1, 20)
+    ask_for_access("Allow all the time")
+    time.sleep(2)
     keeps_access()
 
 
@@ -875,6 +1014,57 @@ def terminal():
         raise Failed(f"rish answered without the broadcast: {out}")
 
 
+def rish_without_environment():
+    """A job of cron and a widget start rish without the variables of Android."""
+    push_rish()
+    with tempfile.TemporaryDirectory() as folder:
+        adb("push", zipfile.ZipFile(NEW).extract("assets/rish", folder), "/data/local/tmp/rish.sh", check=True)
+    files = f"/data/data/{CHECKER}/files"
+    shell(f"run-as {CHECKER} sh -c 'cat > {files}/rish; cp {files}/rish.dex {files}/rish_shizuku.dex; chmod 400 {files}/rish_shizuku.dex' "
+          "< /data/local/tmp/rish.sh", check=True)
+    bare = f"env -i RISH_APPLICATION_ID={CHECKER} /system/bin/sh {files}/rish -c \"id -u\""
+    out = shell(f"run-as {CHECKER} sh -c '{bare}; echo exit=$?'")
+    if out.split()[-2:] != ["2000", "exit=0"]:
+        raise Failed(f"with another process to ask, rish answered: {out}")
+    # Without a shell around it, nobody has the variables.
+    out = shell(f"am force-stop {CHECKER}; run-as {CHECKER} {bare}; echo exit=$?")
+    if "BOOTCLASSPATH is not set" not in out or "exit=1" not in out:
+        raise Failed(f"without the variables, rish answered: {out}")
+
+
+def rish_in_shared_folder():
+    """There other apps could replace the dex, also for root, which may write everywhere."""
+    folder = "/sdcard/Download/rish-test"
+    with tempfile.TemporaryDirectory() as local:
+        archive = zipfile.ZipFile(NEW)
+        shell(f"mkdir -p {folder}")
+        for name in "rish", "rish_shizuku.dex":
+            adb("push", archive.extract(f"assets/{name}", local), f"{folder}/{name}", check=True)
+    try:
+        for prefix in "", "su 0 ":
+            out = shell(f"{prefix}sh {folder}/rish -c 'id -u' 2>&1; echo exit=$?")
+            if "Cannot remove the write permission" not in out or "exit=1" not in out:
+                raise Failed(f"{prefix}rish in a shared folder answered: {out}")
+    finally:
+        shell(f"rm -r {folder}")
+
+
+def system_restarts():
+    """The system restarts without the device. The service goes on and has to become known to the new system."""
+    old = server()
+    before = shell("pidof system_server").strip()
+    shell("su 0 kill -9 $(pidof system_server)")
+    wait("new system", lambda: shell("pidof system_server").strip() not in ("", before), 60, 2)
+    booted()
+    wait("new server", lambda: server() not in ("", None, old), 60, 2)
+    # It comes to the front last, over what was opened before.
+    wait("home screen", lambda: "auncher" in shell("wm dismiss-keyguard; dumpsys window | grep mCurrentFocus"), 90, 2)
+    if "before system ready" in shell(f"logcat -d --pid={server()}"):
+        raise Failed("the server came too early for the system")
+    open_tab("Status", "Tsuyu is running")
+    keeps_access()
+
+
 def rish(command):
     return shell(f"""run-as {CHECKER} sh -c 'RISH_APPLICATION_ID={CHECKER} /system/bin/app_process """
                  f"""-Djava.class.path=/data/data/{CHECKER}/files/rish.dex /system/bin --nice-name=rish """
@@ -956,10 +1146,27 @@ def revoked_in_android():
     time.sleep(3)
     if shell(left).strip() != "1":
         raise Failed("no command that runs on")
+    # Android ends the app, which tells the server.
+    shell(f"am start -W -n {CHECKER}/.CheckActivity --ez idle true")
     shell(f"pm revoke {CHECKER} moe.shizuku.manager.permission.API_V23", check=True)
+    wait("end of the command after the access was taken away in Android", lambda: shell(left).strip() == "0", 20)
     ask_for_access("Allow all the time")
-    if shell(left).strip() != "0":
-        raise Failed("a command outlived the access that was taken away in Android")
+
+
+def uninstalled_app():
+    """Nothing of an app that was uninstalled stays: neither its access nor a command."""
+    left = "ps -A -o ARGS | grep -c '^sleep 7778'"
+    push_rish()
+    rish("nohup sleep 7778 >/dev/null 2>&1 &")
+    time.sleep(3)
+    if shell(left).strip() != "1" or not stored_access():
+        raise Failed("no command that runs on, or no stored access")
+    shell(f"am start -W -n {CHECKER}/.CheckActivity --ez idle true")
+    adb("uninstall", CHECKER, check=True)
+    wait("end of the command after its app was uninstalled", lambda: shell(left).strip() == "0", 30)
+    wait("end of the stored access", lambda: CHECKER not in shell(f"cat {CONFIG}"), 30)
+    install_checker()
+    ask_for_access("Allow all the time")
 
 
 def force_stop_holds():
@@ -1041,6 +1248,7 @@ def named_service():
     if not reached or reached[1].split() != ["package"]:
         raise Failed(f"with access to the package service only, the app reaches: {reached and reached[1]}")
     open_tab("Status", "Tsuyu is running")
+    tap("Apps: More options")
     tap("Pause active")
     wait("end of the access of all apps", lambda: "API_V23: granted=true" not in shell(f"dumpsys package {CHECKER}"), 10)
     tap("Resume")
@@ -1299,6 +1507,53 @@ def nothing_found():
         rules("D")
 
 
+def lost_search():
+    """The process ends in a search, and Tsuyu is only opened after that: wireless debugging must not stay on."""
+    def wireless():
+        return shell("settings get global adb_wifi_enabled").strip()
+
+    stop()
+    if keeps_wireless():
+        start()
+        return
+    wait("wireless debugging off while Tsuyu is stopped", lambda: wireless() == "0", 30)
+    with nothing_found():
+        open_tab("Status", "Start")
+        tap("Start")
+        wait("wireless debugging on for the search", lambda: wireless() == "1", 15)
+        time.sleep(1)
+        shell(f"su 0 kill -9 $(pidof {TSUYU})")
+        time.sleep(2)
+        open_tsuyu()
+        # From Android 17 on only a server may turn it off.
+        if int(shell("getprop ro.build.version.sdk")) < 37:
+            wait("wireless debugging off after the lost search", lambda: wireless() == "0", 30)
+    start()
+    wait("wireless debugging off after the start", lambda: wireless() == "0", 60)
+
+
+def covered_question():
+    """Another app dims the screen. Before Android 12 its window stays over the question of Tsuyu."""
+    def ask():
+        shell(f"am force-stop {CHECKER}; pm revoke {CHECKER} moe.shizuku.manager.permission.API_V23")
+        time.sleep(2)
+        shell(f"am start -W -n {CHECKER}/.CheckActivity --ez cover true")
+        wait("question", lambda: find("Allow all the time"), 40)
+        time.sleep(3)
+
+    shell(f"appops set {CHECKER} SYSTEM_ALERT_WINDOW allow")
+    try:
+        ask()
+        tap("Allow all the time")
+        wait("hint about the window of another app", lambda: any("covers this one" in node[0] for node in nodes()), 10)
+        tap("Deny")
+        wait("end of the question", lambda: not find("Allow all the time"), 10)
+    finally:
+        shell(f"am force-stop {CHECKER}; appops set {CHECKER} SYSTEM_ALERT_WINDOW default")
+    ask_for_access("Allow all the time")
+    keeps_access()
+
+
 def start_error():
     """What the user reads when a start fails, and what the report of the diagnostics says about it."""
     def wireless(value, when):
@@ -1374,6 +1629,50 @@ def without_local_network():
         shell(f"pm grant {permission}")
 
 
+def pairing_guide_rotates():
+    """The dialog of the pairing guide asks for the split screen, which builds the guide anew. That must neither start
+    the search of the notification next to it nor, without access to the local network, end Tsuyu."""
+    permission = f"{TSUYU} android.permission.ACCESS_LOCAL_NETWORK"
+    denied = int(shell("getprop ro.build.version.sdk")) >= 37
+
+    def searches():
+        return "Searching for pairing service" in shell("dumpsys notification --noredact | grep -F android.title=")
+
+    def refuse_picker():
+        # Without the access Android 17 shows its own device picker for each search.
+        if denied:
+            time.sleep(3)
+            tap_if_there("Don't connect")
+            time.sleep(1)
+
+    def rotate(to):
+        pid = shell(f"pidof {TSUYU}")
+        shell(f"settings put system accelerometer_rotation 0; settings put system user_rotation {to}; sleep 5")
+        refuse_picker()
+        if shell(f"pidof {TSUYU}") != pid:
+            raise Failed("Tsuyu ended when the screen was turned")
+        if "AdbPairingTutorialActivity" not in shell("dumpsys activity activities | grep topResumedActivity"):
+            raise Failed("the pairing guide is gone after the screen was turned")
+        if searches():
+            raise Failed("the notification searches next to the dialog after the screen was turned")
+
+    try:
+        if denied:
+            shell(f"pm revoke {permission}; pm set-permission-flags {permission} user-set user-fixed; am force-stop {TSUYU}")
+        open_tsuyu()
+        shell(f"su 0 am start -n {TSUYU}/moe.shizuku.manager.adb.AdbPairingTutorialActivity")
+        refuse_picker()
+        tap("Enter the pairing code in a dialog instead of a notification")
+        refuse_picker()
+        wait("end of the search by the notification", lambda: not searches(), 20)
+        rotate(1)
+        rotate(0)
+    finally:
+        shell(f"settings put system user_rotation 0; input keyevent KEYCODE_BACK; input keyevent KEYCODE_BACK; am force-stop {TSUYU}")
+        if denied:
+            shell(f"pm clear-permission-flags {permission} user-set user-fixed; pm grant {permission}")
+
+
 def usb_setting():
     """With another default than "No data transfer" Android restarts adb when the screen locks, and the server dies."""
     def functions():
@@ -1417,6 +1716,24 @@ def update_while_running():
     shell("svc wifi enable; cmd wifi connect-network AndroidWifi open")
     start_is_over()
     time.sleep(5)
+
+
+def old_server_after_update():
+    """Without the restart after an update the old server goes on, and Tsuyu says so."""
+    adb("uninstall", TSUYU, check=True)
+    wait("end of the server", lambda: not server(), 30, 2)
+    adb("install", OLD, timeout=180, check=True)
+    old = version().removesuffix("-tsuyu")
+    start_from_computer()
+    open_settings()
+    set_switch("Restart service after updates", False)
+    pid = server()
+    adb("install", "-r", NEW, timeout=180, check=True)
+    time.sleep(3)
+    open_tsuyu()
+    wait("version of the old server", lambda: any(old in node[0] and "Start again to update" in node[0] for node in nodes()), 30)
+    if server() != pid:
+        raise Failed("the server was replaced although the switch is off")
 
 
 ENDLESS = "/endless.apk"
@@ -1493,6 +1810,55 @@ def update_server():
         adb("reverse", "--remove", "tcp:8443")
         each_view(f"umount {store}")
         server.shutdown()
+
+
+def advanced_protection():
+    """Android's installer refuses updates under Advanced Protection. The running server still installs them."""
+    def installed():
+        return re.search(r"lastUpdateTime=(.*)", shell(f"dumpsys package {TSUYU}"))[1].strip()
+
+    def check_for_update():
+        # Otherwise the diagnostics stay in front.
+        shell(f"am force-stop {TSUYU}")
+        open_tsuyu()
+        tap("More options")
+        tap("About")
+        tap("Check for updates")
+
+    if "set-protection-enabled" not in shell("cmd advanced_protection help"):
+        print("  no Advanced Protection before Android 16")
+        return
+    shell("cmd advanced_protection set-protection-enabled true")
+    try:
+        with update_server():
+            before = installed()
+            check_for_update()
+            wait("update by the server", lambda: installed() != before, 90)
+            wait("'running' after the update", lambda: find("Tsuyu is running"), 60)
+
+            open_settings()
+            tap_row("Diagnostics")
+            wait("Advanced Protection in the diagnostics", lambda: find("Advanced Protection"), 20)
+            if find("Blocks updates while Tsuyu is not running."):
+                raise Failed("the diagnostics warn although the server can install updates")
+            shell(f"am force-stop {TSUYU}")
+            stop()
+            open_settings()
+            tap_row("Diagnostics")
+            wait("warning about Advanced Protection", lambda: find("Blocks updates while Tsuyu is not running."), 20)
+            before = installed()
+            check_for_update()
+            # The switch for unknown apps would be locked, so Tsuyu must not lead there.
+            time.sleep(8)
+            if TSUYU not in shell("dumpsys activity activities | grep topResumedActivity"):
+                raise Failed("Tsuyu opened a settings page that Advanced Protection locks")
+            if installed() != before:
+                raise Failed("the update was installed without the server")
+            # It stays open and would cover the home screen.
+            tap_if_there("Close")
+    finally:
+        shell("cmd advanced_protection set-protection-enabled false")
+    start()
 
 
 def update_itself():
@@ -1684,6 +2050,53 @@ def watchdog():
         raise Failed("the reason of a canceled start is shown for a server from a computer")
 
 
+def watchdog_pauses():
+    """A server that ends right after each start would be started forever, with a notification each time."""
+    for _ in range(2):
+        pid = server()
+        shell(f"kill -9 {pid}")
+        new_server(pid, "server restarted by the watchdog")
+        # Tsuyu has to know the server before it ends again.
+        time.sleep(5)
+    shell(f"kill -9 {server()}")
+    time.sleep(45)
+    if server():
+        raise Failed("the watchdog goes on although the server ended three times in a row")
+    if "watchdog paused" not in shell("dumpsys notification --noredact"):
+        raise Failed("nothing tells that the watchdog paused")
+    # The pause ends by itself. The alarm for it is 15 minutes away, so its work is asked for right now.
+    if "ACTION_RETRY" not in shell(f"dumpsys alarm | grep -A 12 {TSUYU}"):
+        raise Failed("no alarm ends the pause")
+    shell(f"su 0 am startservice -n {TSUYU}/moe.shizuku.manager.service.WatchdogService -a ACTION_RETRY")
+    pid = wait_server("server after the pause", 90)
+    time.sleep(5)
+    shell(f"kill -9 {pid}")
+    time.sleep(30)
+    if server():
+        raise Failed("the watchdog does not pause again after a server that ended quickly once more")
+    # A stop on purpose holds, so nothing may promise or make another try.
+    allow_intents()("Stop")
+    time.sleep(3)
+    if "watchdog paused" in shell("dumpsys notification --noredact"):
+        raise Failed("a stop during the pause does not end it")
+    start_from_computer()
+    time.sleep(5)
+    pid = server()
+    shell(f"kill -9 {pid}")
+    new_server(pid, "server restarted by the watchdog after a start by the user")
+    # Tsuyu has to know this one, or the start of the watchdog counts for the next.
+    time.sleep(5)
+    # Such a start over a running server is no crash, and the watchdog must not start one more over it.
+    start_from_computer()
+    pid = server()
+    time.sleep(10)
+    if server() != pid:
+        raise Failed("the watchdog replaced the server that was started from a computer")
+    open_tab("Status", "Tsuyu API check")
+    if any("Restarted by the watchdog" in node[0] for node in nodes()):
+        raise Failed("a start from a computer counts as one by the watchdog")
+
+
 def wifi_without_internet():
     """Next to mobile data such a Wi-Fi is never the default network, but wireless debugging works over it. The start
     has to use one that is there, and one that comes while it waits, as after a boot."""
@@ -1720,6 +2133,8 @@ def wifi_without_internet():
     finally:
         internet(True)
         shell("svc wifi disable; sleep 3; svc wifi enable; cmd wifi connect-network AndroidWifi open")
+    start_from_computer()
+    time.sleep(5)
 
 
 def other_ways():
@@ -1803,7 +2218,7 @@ def other_ways():
         wait_server(f"server started with the {way} right after a stop", 20)
         time.sleep(3)
     # In a process that has just started, which gets the service only a moment later.
-    shell(f"am force-stop {TSUYU}; {shortcut('VIEW')}")
+    shell(f"am force-stop {TSUYU}; {shortcut('MAIN')}")
     wait("app in the list behind the shortcut", lambda: find("Tsuyu API check"), 30)
 
 
@@ -1814,6 +2229,8 @@ def hanging_server():
         shell("input tap 540 200; sleep 7")
         check_crashes()
 
+    # The step before may have scrolled the settings.
+    shell(f"am force-stop {TSUYU}")
     open_tab("Status", "Tsuyu API check")
     pid = server()
     shell(f"kill -STOP {pid}")
@@ -1823,6 +2240,7 @@ def hanging_server():
         responds()
         shell("cmd uimode night yes; sleep 2; cmd uimode night no; sleep 2")
         responds()
+        tap("Apps: More options")
         tap("Pause active")
         responds()
         # A setting that the server has to know as well. In this process, a new one would not get to know of the server.
@@ -2042,6 +2460,12 @@ def hidden_version():
     pick_folder("TsuyuHidden")
     wait("hidden copy", lambda: ".apk" in shell(f"ls {folder}"), 120, 3)
     wait("question about the uninstall", lambda: find("Uninstall required"), 60)
+    shell("cmd uimode night yes")
+    time.sleep(3)
+    still_asks = find("Uninstall required")
+    shell("cmd uimode night no")
+    if not still_asks:
+        raise Failed("the question about the uninstall went away with the light screen")
     adb("uninstall", TSUYU, check=True)
     wait("end of the server", lambda: not server(), 30, 2)
     shell(f"cp {folder}/*.apk /data/local/tmp/hidden.apk; pm install /data/local/tmp/hidden.apk", timeout=180, check=True)
@@ -2141,13 +2565,51 @@ def language_in_android():
         shell(f"cmd locale set-app-locales {TSUYU} --user 0")
 
 
+def language_of_notifications():
+    """The language chosen in Tsuyu counts for its notifications too, also for one that is there already."""
+    def shown(text):
+        return text in shell("dumpsys notification --noredact")
+
+    def open_in_german():
+        shell(f"am force-stop {TSUYU}")
+        open_tab("Einstellungen", "Beim Booten starten")
+
+    def choose(row, language):
+        # The heading of the group is the same word.
+        _, x, y, _ = [node for node in scroll_to(row)[1] if node[0] == row][-1]
+        # The list opens at the current language, so go to its top.
+        shell(f"input tap {x} {y}; sleep 2; input swipe 540 600 540 2000 200; input swipe 540 600 540 2000 200; sleep 1")
+        # Each entry has its own name first, and then the one in the current language.
+        entry = wait(language, lambda: next((node for node in nodes() if re.split(r"\W*\n", node[0].strip("\u200e\u200f"))[0] == language), None), 10)
+        shell(f"input tap {entry[1]} {entry[2]}")
+
+    # Without it the switch asks for it first.
+    shell(f"cmd deviceidle whitelist +{TSUYU}")
+    open_settings()
+    set_switch("Watchdog", True)
+    wait("notification of the watchdog", lambda: shown("Watchdog is running"), 20)
+    # The list is searched downwards only.
+    open_settings()
+    choose("Language", "Deutsch")
+    try:
+        wait("notification in German", lambda: shown("Watchdog l\u00e4uft"), 20)
+        open_in_german()
+        wait("notification in German after a new start of the app", lambda: shown("Watchdog l\u00e4uft"), 20)
+    finally:
+        open_in_german()
+        choose("Sprache", "Wie System")
+    wait("notification in the language of the system again", lambda: shown("Watchdog is running"), 20)
+    open_settings()
+    set_switch("Watchdog", False)
+
+
 def last_used(unused):
     """The order by the last use puts the app that used its access above the unused one and says when that was, also
     after a restart of the server."""
     if not has_access():
         raise Failed("the checker has no access")
     open_tab("Status", "Tsuyu is running")
-    tap("By name")
+    tap("Sort order: By name")
     tap("Last used")
 
     def order():
@@ -2163,7 +2625,7 @@ def last_used(unused):
     start_from_computer()
     open_tab("Status", "Tsuyu is running")
     wait("same order after a restart of the server", order, 20)
-    tap("Last used")
+    tap("Sort order: Last used")
     tap("By name")
     wait("rows without a time", lambda: find(unused) and not any("\nToday" in node[0] for node in nodes()), 10)
 
@@ -2192,14 +2654,18 @@ def cloned_app():
         shell(f"pm remove-user {user}", timeout=120)
 
 
-def pick_folder(folder):
-    """In the folder picker of Android, which starts anywhere."""
+def pick_folder(folder, anew=False):
+    """In the folder picker of Android, which starts anywhere. [anew]: the screen that asked changes meanwhile."""
     for _ in range(6):
         on_screen = {node[0] for node in nodes()}
         if f"Files in {folder}" in on_screen:
             break
         if not tap_if_there(folder) and not tap_if_there("Documents"):
             tap_if_there("Show roots")
+    if anew:
+        # Android draws the screen behind anew once it is back.
+        shell("cmd uimode night yes")
+        time.sleep(1)
     tap("Use this folder")
     tap("Allow")
 
@@ -2220,10 +2686,12 @@ def backup():
     set_switch("Watchdog", True)
     set_switch("Start when a chosen app opens", True)
     set_switch("Show app search", True)
-    tap_row("Backup folder")
-    pick_folder("TsuyuTest")
     tap_row("Back up now")
-    wait("file of the backup", lambda: shell("ls /sdcard/Documents/TsuyuTest").strip())
+    try:
+        pick_folder("TsuyuTest", anew=True)
+        wait("file of the backup", lambda: shell("ls /sdcard/Documents/TsuyuTest").strip())
+    finally:
+        shell("cmd uimode night no")
 
 
 def automatic_backup():
@@ -2482,19 +2950,19 @@ def root_from_app():
 SETUP = [prepare, update, pair, tls_only, start, start_on_boot]
 GROUPS = {
     "quick": SETUP + [api, starts_at_once, service_ends, reboot, stays_up, uninstall, start_from_computer, boot_offer, reinstall],
-    "access": SETUP + [api, timed_access, other_answers, block_requests, app_lock, language_in_android, terminal, commands_end, revoke_is_no_force_stop, hanging_app, force_stop_holds, other_signer, revoked_in_android, revoke_while_hanging, automation, settings, work_profile, cloned_app, wireless_modes, trusted_wifi_asleep],
+    "access": SETUP + [api, timed_access, other_answers, block_requests, app_lock, language_in_android, language_of_notifications, terminal, rish_without_environment, rish_in_shared_folder, commands_end, revoke_is_no_force_stop, hanging_app, force_stop_holds, other_signer, revoked_in_android, uninstalled_app, revoke_while_hanging, automation, settings, work_profile, cloned_app, wireless_modes, trusted_wifi_asleep],
     # Waits most of the time, so it takes what found no place in the others.
-    "idle": SETUP + [api, refused_exemption, templates, named_service, start_error, without_local_network, usb_setting, search_fails,
-             update_itself, idle_stop],
+    "idle": SETUP + [api, refused_exemption, templates, named_service, start_error, lost_search, without_local_network, pairing_guide_rotates, usb_setting, search_fails,
+             update_itself, advanced_protection, idle_stop],
     # For Android before 11, which has no wireless debugging.
-    "old": [prepare, update, start_from_computer, api, starts_at_once, service_ends, terminal, revoke_is_no_force_stop, templates, named_service,
+    "old": [prepare, update, start_from_computer, api, starts_at_once, service_ends, language_of_notifications, terminal, rish_without_environment, rish_in_shared_folder, revoked_in_android, uninstalled_app, system_restarts, revoke_is_no_force_stop, covered_question, templates, named_service,
             before_wireless_debugging, update_itself,
             uninstall, start_from_computer, reinstall],
     # The watchdog stays on for the steps after it, which need it.
-    "recovery": SETUP + [api, reboot, stays_up, damaged_config, unseen_restart, boot_after_force_stop, watchdog, wifi_without_internet,
+    "recovery": SETUP + [api, reboot, boot_start_canceled, waiting_start_ends, stays_up, empty_entries_in_config, damaged_config, missing_config, unseen_restart, system_restarts, boot_after_force_stop, watchdog, watchdog_pauses, usb_debugging_off, start_before_unlock, wifi_without_internet,
                  other_ways, start_on_app, hanging_server, adb_root, tcp_mode],
     "lifecycle": SETUP + [api, backup, automatic_backup, android_backup, clear_storage, uninstall, start_from_computer, boot_offer, restore, reinstall,
-                          start_from_computer, root, root_from_app, update_while_running, update_open_app, reminder, update_keeps_access, hidden_version],
+                          start_from_computer, root, root_from_app, update_while_running, update_open_app, reminder, update_keeps_access, old_server_after_update, hidden_version],
 }
 
 

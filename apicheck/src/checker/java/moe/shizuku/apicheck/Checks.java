@@ -148,6 +148,7 @@ public class Checks {
             otherUser();
             waitingCommands();
             endedUserService();
+            sharedUserService();
             forgedService();
             userServices();
             namedUserService();
@@ -363,15 +364,18 @@ public class Checks {
 
     /** Every command that an app waits for holds a call to the server. That must leave room for the calls of others. */
     private void waitingCommands() throws Exception {
-        for (int i = 0; i < 20; i++) {
-            new Thread(() -> quietly(() -> newProcess("sleep", "10").waitFor())).start();
+        // More than the server has threads.
+        for (int i = 0; i < 70; i++) {
+            new Thread(() -> quietly(() -> newProcess("sleep", "6").waitFor())).start();
         }
         Thread.sleep(2_000);
         CountDownLatch answered = new CountDownLatch(1);
         new Thread(() -> {
             if (Shizuku.pingBinder()) answered.countDown();
         }).start();
-        check("answer while an app waits for 20 commands", answered.await(5, TimeUnit.SECONDS), "within 5 s");
+        check("answer while an app waits for 70 commands", answered.await(3, TimeUnit.SECONDS), "within 3 s");
+        // The next calls of this app are refused as long as the commands take up its share.
+        Thread.sleep(5_000);
     }
 
     private void extension() throws RemoteException {
@@ -610,6 +614,46 @@ public class Checks {
         }
     }
 
+    /** Two places of an app use the same service. One of them ends its connection, and the other still hears of the end. */
+    private void sharedUserService() throws InterruptedException {
+        LinkedBlockingQueue<String> events = new LinkedBlockingQueue<>();
+        class Place implements ServiceConnection {
+            final String place;
+            volatile IBinder service;
+
+            Place(String place) {
+                this.place = place;
+            }
+
+            @Override
+            public void onServiceConnected(ComponentName name, IBinder binder) {
+                service = binder;
+                events.add(place + " connected");
+            }
+
+            @Override
+            public void onServiceDisconnected(ComponentName name) {
+                events.add(place + " disconnected");
+            }
+        }
+        Place first = new Place("first");
+        Place second = new Place("second");
+        Shizuku.bindUserService(plain, first);
+        check("first place connected", "first connected".equals(events.poll(30, TimeUnit.SECONDS)), "");
+        Shizuku.bindUserService(plain, second);
+        long end = System.currentTimeMillis() + 10_000;
+        while (second.service == null && System.currentTimeMillis() < end) Thread.sleep(100);
+        check("second place connected", second.service != null, "");
+        Shizuku.unbindUserService(plain, first, false);
+        // As an app does that ends it in onStop and in onDestroy.
+        Shizuku.unbindUserService(plain, first, false);
+        events.clear();
+        quietly(() -> CheckUserService.run(second.service, "kill -9 $PPID"));
+        String event = events.poll(12, TimeUnit.SECONDS);
+        check("only the other place hears of the end", "second disconnected".equals(event) && events.poll(1, TimeUnit.SECONDS) == null, event);
+        quietly(() -> Shizuku.unbindUserService(plain, second, true));
+    }
+
     /** An app that keeps its user service running binds it again once it hears of the end. The server may not know yet. */
     private void endedUserService() throws InterruptedException {
         LinkedBlockingQueue<IBinder> found = new LinkedBlockingQueue<>();
@@ -685,7 +729,7 @@ public class Checks {
                 gone.countDown();
             }
         });
-        check("user service that fails is reported", gone.await(40, TimeUnit.SECONDS), "within 40 s");
+        check("user service that fails is reported", gone.await(20, TimeUnit.SECONDS), "within 20 s");
     }
 
     private Shizuku.UserServiceArgs userService(String tag, boolean daemon) {
