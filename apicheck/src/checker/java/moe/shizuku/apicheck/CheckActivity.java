@@ -2,9 +2,12 @@ package moe.shizuku.apicheck;
 
 import android.app.Activity;
 import android.content.pm.PackageManager;
+import android.graphics.PixelFormat;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.View;
+import android.view.WindowManager;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -17,7 +20,8 @@ import rikka.shizuku.Shizuku;
  * check with the tag "TsuyuApiCheck". Needs the Shizuku permission from Tsuyu and the APK of the target flavor at
  * files/target.apk. Started with "am start -n moe.shizuku.apicheck/.CheckActivity". With "--ez access true" it only
  * tells what access it has, with "--ez daemon true" it leaves a user service that outlives it, and "--ei code 2" sets
- * the code of its request.
+ * the code of its request. With "--ez cover true" it lays a window over the screen that lets taps through, as an app that
+ * dims the screen does.
  */
 public class CheckActivity extends Activity implements Checks.Output {
 
@@ -45,6 +49,7 @@ public class CheckActivity extends Activity implements Checks.Output {
         if (savedInstanceState != null) return;
         // A step only needs this app to run.
         if (getIntent().getBooleanExtra("idle", false)) return;
+        if (getIntent().getBooleanExtra("cover", false)) cover();
         // Also while the service does not know this process yet, a moment after its start.
         if (!answers()) {
             note("Tsuyu is not running");
@@ -58,6 +63,17 @@ public class CheckActivity extends Activity implements Checks.Output {
                 note("DONE passed=" + passed + " failed=" + failed);
             }).start();
         }
+    }
+
+    /** Stays until the process ends. */
+    private void cover() {
+        View view = new View(getApplicationContext());
+        view.setBackgroundColor(0x40000000);
+        getApplicationContext().getSystemService(WindowManager.class).addView(view, new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT));
     }
 
     /** Asking for the permission fails until the service knows this process. */
