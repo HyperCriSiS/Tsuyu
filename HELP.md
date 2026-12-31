@@ -20,7 +20,7 @@ If a step fails, see [Troubleshooting](#troubleshooting).
 
 Tsuyu can start itself after a reboot. With root, turning on **Start on boot** is enough. Without root, this needs:
 
-- Android 11 or newer. On Android TV, Android 13 or newer.
+- Android 11 or newer. Android TV works with any version: before Android 13 it uses **Network debugging**, which has to stay on.
 - A Wi-Fi connection. Without Wi-Fi, Tsuyu waits and starts once a network is connected.
 - Pairing with Wireless debugging, done once in the app.
 - Battery optimization turned off for Tsuyu. The app asks for this when you turn on **Start on boot**.
@@ -48,7 +48,9 @@ Tsuyu stops when the system ends its service. Common causes:
 - **Battery optimization.** Set the battery usage of Tsuyu to *Unrestricted*.
 - **Restricted adb permissions.** Some manufacturers limit what adb may do. The app shows a hint when it detects this. See [Limited adb permissions](#limited-adb-permissions).
 
-Turn on **Watchdog** in Settings so Tsuyu restarts itself after a crash. **Check that Tsuyu responds** also restarts Tsuyu when it stops responding. It checks every few minutes while the screen is on. With **Also check while the screen is off**, the device wakes briefly for each check. Each crash and restart is listed in the **Log** tab.
+Turn on **Watchdog** in Settings so Tsuyu restarts itself after a crash. **Check that Tsuyu responds** also restarts Tsuyu when it stops responding. It checks every few minutes while the screen is on. With **Also check while the screen is off**, the device wakes briefly for each check. Each crash and restart is listed in the **Log** tab. If you turn USB debugging off yourself, the watchdog turns itself off too and tells you. The notification lets you choose when it comes back: in 30 minutes, in 3 hours, or after the next reboot. After one of the two times Tsuyu also starts again, which turns USB debugging back on.
+
+If Tsuyu stops three times in a row, each time soon after its start, the watchdog pauses and tells you. It tries again every 15 minutes, and goes on as usual once Tsuyu stays or you start it yourself.
 
 ## Limited adb permissions
 
@@ -95,7 +97,11 @@ adb tcpip 5555
 
 Tap an allowed app in the list on the home screen to see and limit what it may use. With the access log on, a tap opens the log instead, which leads to the permissions. Long-press apps to select several of them and turn them on or off, or apply a template to all of them at once. The top of the dialog shows where the app was installed from, when, and the start of its signing certificate, as in an access request.
 
-When an app loses its access or gets fewer rights, everything it started through Tsuyu ends, also commands that run in the background of a terminal. Allowing it again does not start them again.
+When an app loses its access or gets fewer rights, everything it started through Tsuyu ends, also commands that run in the background of a terminal. Allowing it again does not start them again. Tsuyu also closes the app itself, so save your work before a timed access runs out. An app that had shell or user service access can hide a process from this. If you do not trust it anymore, restart the device. On Android 7 and 8, scripts without an interpreter line are not covered.
+
+If Tsuyu says that it lost its list of app access, the file with the access of all apps was gone or damaged when the service started. The apps ask again. If you have a backup, **Restore** brings their access and limits back.
+
+In a work profile and for other users, Tsuyu manages the apps there and uses the service of the main user. Start and stop it in the main profile.
 
 - **System services**: call Android's system services directly.
 - **Shell commands**: run commands with adb or root rights.
@@ -148,6 +154,8 @@ Jobs of cron and widgets start without some variables of Android that `rish` nee
 
 The terminal app asks for access the first time, like any other app. What it left running in the background ends when it loses its access.
 
+Keep both files in the private folder of the terminal app, and export them again after an update of Tsuyu.
+
 ## Updates
 
 Tsuyu looks for a new version on its GitHub releases page when you open it, and in the background if you turn on **Search in the background** under **Settings**.
@@ -156,6 +164,8 @@ Tsuyu looks for a new version on its GitHub releases page when you open it, and 
 - **Install updates automatically** does the same without you, for updates found in the background.
 - The service restarts with the new version afterwards. Turn off **Restart service after updates** to do that yourself.
 
+A hidden version of Tsuyu signs its own updates. Before the first one it asks for the key file that was saved while hiding, keeps the key and deletes the file. If you clear the data of the hidden version, hide Tsuyu again.
+
 ## Backup and restore
 
 Settings under **Backup** saves Tsuyu's settings and the permanent access of apps as a file:
@@ -163,7 +173,7 @@ Settings under **Backup** saves Tsuyu's settings and the permanent access of app
 - **Backup folder**: the folder for the files. Keep it private, it lists your trusted networks and the apps with access.
 - **Back up now** saves a file at once. **Automatic backup** does it daily, weekly, monthly or at a custom interval. Paused apps are not in the file, so tap **Resume** before you make one.
 - **Keep backups** sets how many files are kept (default 5). Older files of Tsuyu are deleted, except the one you restored last; other files in the folder are never touched.
-- **Restore** shows what will change before anything happens. Access comes back only for apps that are installed and signed with the same certificate as before. Other apps are listed as skipped. Restoring does not take access away from apps that are not in the file.
+- **Restore** lists the apps that get access and the protection settings that change before anything happens. The other settings are replaced. Access comes back only for apps that are installed and signed with the same certificate as before. Other apps are listed as skipped. Restoring does not take access away from apps that are not in the file.
 
 Android's own backup, if you use it, also holds the settings of Tsuyu, its log with the names of apps and the names of trusted networks.
 

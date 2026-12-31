@@ -1,5 +1,6 @@
 package moe.shizuku.manager.worker
 
+import moe.shizuku.manager.utils.StartReason
 import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -80,6 +81,12 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val force = inputData.getBoolean(KEY_FORCE, false)
         val kind = Kind(prepareOnly, force)
         var start: Int? = null
+        // WorkManager keeps a start that waits over a reboot. Then only "Start on boot" may start, with one of its own.
+        val boot = ShizukuStateMachine.currentBoot()
+        if (inputData.getInt(KEY_BOOT, boot) != boot && !ShizukuSettings.getStartOnBoot(applicationContext)) {
+            StartReason.onFailed()
+            return Result.failure()
+        }
         // A cold process gets the binder of a running server a moment after it starts.
         while (!force && !Shizuku.pingBinder() && SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() < BINDER_WAIT_MS) delay(100)
         // Read before the binder: a server that exits in between would look like one that runs.
@@ -121,7 +128,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             val port = env.tcpPort ?: callbackFlow {
                 // Where Android hides the state, a search that finds nothing leaves it on only if it may stay on anywhere.
-                val wifiWasOn = SettingsHelper.isWirelessOn(applicationContext) ?: (TrustedWifi.mode() == TrustedWifi.Mode.ALWAYS)
+                // It may also be on from a search whose process ended before it could turn it off.
+                val wifiWasOn = (SettingsHelper.isWirelessOn(applicationContext) ?: (TrustedWifi.mode() == TrustedWifi.Mode.ALWAYS)) &&
+                    !ShizukuSettings.getWirelessOnForSearch()
                 var locked = false
                 fun timeout() = if (locked) WirelessLockedException(applicationContext.getString(R.string.wireless_debugging_locked))
                     else TimeoutException("Timed out during mDNS port discovery")
@@ -258,6 +267,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 connectivity.registerNetworkCallback(anyWifi(), wifiLost)
                 ShizukuStateMachine.addListener(serverWatch)
 
+                if (!wifiWasOn) TrustedWifi.onSearch()
                 if (!SettingsHelper.setWireless(applicationContext, true)) {
                     // It may be on already, so the search goes on.
                     if (SettingsHelper.needsWirelessOn(applicationContext)) locked = true
@@ -275,17 +285,23 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     unlockReceiver?.let { applicationContext.unregisterReceiver(it) }
                     // Without a port the start never comes to switch wireless debugging off again.
                     if (turnsOffAfterSearch(found.get(), wifiWasOn)) SettingsHelper.setWireless(applicationContext, false)
+                    if (!found.get()) ShizukuSettings.setWirelessOnForSearch(false)
                 }
             }.first()
             
             BootLog.add(BootLog.Event.PORT_FOUND, port.toString())
-            if (isNewServer(oldBinder, Shizuku.getBinder()?.takeIf { it.isBinderAlive })) throw startedElsewhere()
+            if (isNewServer(oldBinder, Shizuku.getBinder()?.takeIf { it.isBinderAlive })) {
+                if (ShizukuSettings.getWirelessOnForSearch()) TrustedWifi.afterStart(applicationContext)
+                throw startedElsewhere()
+            }
             start = AdbStarter.startAdb(applicationContext, port, prepareOnly = prepareOnly)
             if (prepareOnly) {
                 // The server stays down. Later starts find the open port and need no Wi-Fi.
                 if (!isPortListening(ShizukuSettings.getTcpPort(), waitMs = 5_000)) {
                     throw IllegalStateException("The TCP port did not open")
                 }
+                // No server came of it that the reason could belong to.
+                StartReason.onFailed()
             } else {
                 Starter.waitForBinder()
                 BootLog.add(BootLog.Event.STARTED)
@@ -422,7 +438,9 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             val request = OneTimeWorkRequestBuilder<AdbStartWorker>()
                 .setConstraints(constraints)
-                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_START_ID to startId))
+                .setInputData(workDataOf(KEY_PREPARE_ONLY to prepareOnly, KEY_FORCE to force, KEY_START_ID to startId,
+                    KEY_BOOT to ShizukuStateMachine.currentBoot()))
+                .apply { if (force) addTag(KEY_FORCE) }
                 .build()
 
             WorkManager.getInstance(context).enqueueUniqueWork(
@@ -456,6 +474,22 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 (it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED) && it.constraints != Constraints.NONE
             } && !TrustedWifi.isOnWifi(context)
 
+        /**
+         * A server came up. A start that still waits would bring it back after a stop, or replace it. Blocks briefly on the
+         * WorkManager database. [isNew]: it is not the one that a waiting restart is to replace.
+         */
+        fun cancelWaiting(context: Context, isNew: Boolean) {
+            val manager = WorkManager.getInstance(context)
+            val waiting = manager.getWorkInfosForUniqueWork("adb_start_worker").get().filter { !it.state.isFinished }
+            if (!isObsolete(waiting.map { it.state }, force = waiting.any { KEY_FORCE in it.tags }, isNew = isNew)) return
+            manager.cancelUniqueWork("adb_start_worker")
+            BootLog.add(BootLog.Event.STARTED, "already running")
+        }
+
+        /** One that runs ends by itself, and may be what brought the server up. */
+        internal fun isObsolete(states: List<WorkInfo.State>, force: Boolean, isNew: Boolean): Boolean =
+            states.isNotEmpty() && WorkInfo.State.RUNNING !in states && (isNew || !force)
+
         internal fun turnsOffAfterSearch(found: Boolean, wasOn: Boolean): Boolean = !found && !wasOn
 
         internal fun isNewServer(before: Any?, now: Any?): Boolean = now != null && now !== before
@@ -468,6 +502,7 @@ class AdbStartWorker(context: Context, params: WorkerParameters) : CoroutineWork
         private const val KEY_PREPARE_ONLY = "prepare_only"
         private const val KEY_FORCE = "force"
         private const val KEY_START_ID = "start_id"
+        private const val KEY_BOOT = "boot"
         private const val BINDER_WAIT_MS = 2_000L
         private const val MAX_WADB_TOGGLES = 2
         private const val AUTH_TIMEOUT_MS = 120_000L

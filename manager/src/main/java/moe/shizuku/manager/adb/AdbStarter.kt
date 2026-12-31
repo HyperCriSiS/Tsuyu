@@ -33,6 +33,7 @@ import rikka.shizuku.Shizuku
 object AdbStarter {
     private const val EXIT_WAIT_MS = 3_000L
     private const val WIRELESS_WAIT_MS = 15_000L
+    private const val PORT_NAMED_MS = 3_000L
 
     /**
      * Whether adbd has to start with TLS on [port]. It does for wireless debugging, whose port comes from a search that
@@ -108,7 +109,9 @@ object AdbStarter {
                     }
                     val wireless = if (startTls && !prepareOnly) wirelessPortAfterRestart(context, key) else null
                     activePort = wireless ?: tcpPort
-                    tls = wireless != null
+                    // Android names the port shortly after the command. One that it does not name could be any app's.
+                    if (wireless == null) withTimeoutOrNull(PORT_NAMED_MS) { while (needsTls(tcpPort)) delay(100) }
+                    tls = wireless != null || needsTls(tcpPort)
                 }
                 if (prepareOnly) return@withContext
                 ActivityLog.startPath = (if (startTls) "wireless" else "tcp") + ":$port"
@@ -178,7 +181,7 @@ object AdbStarter {
                         is AdbKeyException -> context.getString(R.string.adb_error_key_store)
                         else -> it.message
                     }
-                    Toast.makeText(context, context.getString(R.string.adb_error_stop_tcp) + ". ${errorMsg}", Toast.LENGTH_LONG)
+                    Toast.makeText(context, listOfNotNull(context.getString(R.string.adb_error_stop_tcp), errorMsg).joinToString(" "), Toast.LENGTH_LONG)
                         .show()
                 }
             }

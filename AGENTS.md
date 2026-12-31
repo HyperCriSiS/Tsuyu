@@ -31,7 +31,7 @@
 
 A change counts as checked only when:
 
-1. `./gradlew :manager:testDebugUnitTest :manager:assembleDebug` passes.
+1. `./gradlew :manager:testDebugUnitTest :server:testDebugUnitTest :starter:testDebugUnitTest :manager:assembleDebug` passes.
 2. The debug APK was installed on an emulator or device and every touched
    screen or flow was exercised there.
 
@@ -49,7 +49,7 @@ A change counts as checked only when:
   work profile, an update that Tsuyu installs itself and more.
 - `workflow_dispatch`: the full run on any image name from `sdkmanager --list`. Do this before a release.
 - A bug that a user could hit gets a step of its own. `KNOWN_API_FAILURES` lists the API checks that may fail.
-- Not covered: removing unused access (the server waits a day for it), TVs, how things look, real phones.
+- Not covered: removing unused access (needs a clock that is a month ahead), TVs, how things look, real phones.
 
 ## Release check from scratch
 

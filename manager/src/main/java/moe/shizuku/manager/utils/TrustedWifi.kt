@@ -116,6 +116,9 @@ object TrustedWifi {
         return !default.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) && !default.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
     }
 
+    /** Wireless debugging is one for the whole device. Another user may have these settings from a backup. */
+    private val isMainUser get() = UserHandleCompat.myUserId() == 0
+
     private var callback: ConnectivityManager.NetworkCallback? = null
 
     /**
@@ -125,6 +128,7 @@ object TrustedWifi {
      */
     @Synchronized
     fun updateWatch(context: Context) {
+        if (!isMainUser) return
         val appContext = context.applicationContext
         val cm = appContext.getSystemService(ConnectivityManager::class.java)
         val active = mode() == Mode.TRUSTED
@@ -148,11 +152,29 @@ object TrustedWifi {
         check(appContext)
     }
 
+    @Volatile
+    private var searched = false
+
+    /** A search turns wireless debugging on. Kept until it is settled whether it goes off again: the process may end first. */
+    fun onSearch() {
+        searched = true
+        ShizukuSettings.setWirelessOnForSearch(true)
+    }
+
+    /** At the start of the process: the one before may have ended in a search or a start, and left wireless debugging on. */
+    fun afterLostSearch(context: Context) {
+        if (ShizukuSettings.getWirelessOnForSearch()) turnOff(context) { !searched }
+    }
+
     /** After a start, even a failed one: wireless debugging goes off again unless it is to stay on here. */
-    fun afterStart(context: Context) {
+    fun afterStart(context: Context) = turnOff(context) { true }
+
+    /** [wanted]: false once a new search needs it on. */
+    private fun turnOff(context: Context, wanted: () -> Boolean) {
+        if (!isMainUser) return
         if (mode() == Mode.OFF && Build.VERSION.SDK_INT < 37 &&
             context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
-            SettingsHelper.setWireless(context, false)
+            if (SettingsHelper.setWireless(context, false)) ShizukuSettings.setWirelessOnForSearch(false)
             return
         }
         // Without the permission only the server can do this. The first one grants it, some devices refuse that.
@@ -162,20 +184,34 @@ object TrustedWifi {
             val end = SystemClock.elapsedRealtime() + SERVER_WAIT_MS
             // Not pinged: an old server that hangs would never answer.
             fun running() = Shizuku.getBinder()?.isBinderAlive == true
-            while (mode() != Mode.ALWAYS && !running() && SystemClock.elapsedRealtime() < end) Thread.sleep(200)
-            when (mode()) {
+            while (wanted() && mode() != Mode.ALWAYS && !running() && SystemClock.elapsedRealtime() < end) Thread.sleep(200)
+            if (!wanted()) return@execute
+            val settled = when (mode()) {
                 // A restart may still find the old server, which ends in the middle of it: tried again with the new one.
-                Mode.OFF -> while (!SettingsHelper.setWireless(context, false) && mode() == Mode.OFF &&
-                    SystemClock.elapsedRealtime() < end) Thread.sleep(500)
+                Mode.OFF -> {
+                    var off = SettingsHelper.setWireless(context, false)
+                    while (!off && wanted() && mode() == Mode.OFF && SystemClock.elapsedRealtime() < end) {
+                        Thread.sleep(500)
+                        off = SettingsHelper.setWireless(context, false)
+                    }
+                    off
+                }
                 // With a server, check() decides. Without one the network is unknown.
-                Mode.TRUSTED -> if (!running() && SettingsHelper.setWireless(context, false)) setRestore(true)
-                Mode.ALWAYS -> Unit
+                Mode.TRUSTED -> running() || SettingsHelper.setWireless(context, false).also { if (it) setRestore(true) }
+                Mode.ALWAYS -> true
+            }
+            if (wanted()) {
+                if (settled) ShizukuSettings.setWirelessOnForSearch(false)
+            } else if (settled && mode() != Mode.ALWAYS) {
+                // A search began meanwhile and needs it.
+                SettingsHelper.setWireless(context, true)
             }
         }
     }
 
     /** The device is on a network that is not trusted, and no server is left to find that out. */
     fun leaveTrusted(context: Context) = worker.execute {
+        if (!isMainUser) return@execute
         if (SettingsHelper.setWireless(context, false)) setRestore(true)
     }
 
@@ -184,6 +220,7 @@ object TrustedWifi {
 
     /** Applies the mode to the network the device is on now. Does nothing without a server. */
     fun check(context: Context): Future<*> = worker.submit {
+        if (!isMainUser) return@submit
         val wasOn = ShizukuSettings.getPreferences().getBoolean(KEY_RESTORE, false)
         // Where no later start could turn it on, it goes on as soon as a server runs.
         val restore = wasOn || SettingsHelper.needsWirelessOn(context)

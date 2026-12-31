@@ -66,6 +66,7 @@ public class ShizukuConfigTest {
         Files.write(aside.toPath(), "older".getBytes());
 
         ShizukuConfig config = ShizukuConfig.inPlaceOf(file);
+        assertTrue("the manager has to tell", config.grantsLost);
         assertTrue(config.loaded);
         assertTrue(config.packages.isEmpty());
         // An older version would take over every runtime permission as a grant.

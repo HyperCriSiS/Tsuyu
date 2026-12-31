@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s ne deluje</string>
     <string name="home_status_service_version">Različica %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Različica %2$s, %1$s<br>Za posodobitev na različico %3$s znova zaženite]]></string>
-    <string name="home_adb_title"><![CDATA[Zagon z računalnika]]></string>
-    <string name="home_adb_description"><![CDATA[Brez root se Tsuyu zažene z adb iz računalnika. To je treba ponoviti po vsakem vnovičnem zagonu naprave. Podrobnosti so v <b><a href="%1$s">pomoči</a></b>.]]></string>
     <string name="home_adb_button_view_help">Preberi pomoč</string>
     <string name="start_computer_steps"><![CDATA[1. V \"Možnosti za razvijalce\" vklopite \"Odpravljanje napak prek USB\".<br>2. To napravo s kablom USB povežite z računalnikom in na tem zaslonu dovolite računalnik.<br>3. Ta ukaz zaženite v terminalu na računalniku. Zanj potrebujete <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>To okno se zapre, ko se Tsuyu zažene.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiraj</string>
     <string name="home_adb_dialog_view_command_button_send">Pošlji</string>
-    <string name="home_wireless_adb_title"><![CDATA[Zagon prek brezžičnega odpravljanja napak]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[V Androidu 11 ali novejšem lahko Tsuyu zaženete prek brezžičnega odpravljanja napak neposredno v tej napravi, brez računalnika.<p>Najprej preberite podroben vodnik.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Pred Androidom 11 je brezžično odpravljanje napak mogoče vklopiti samo z računalnika.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Podroben vodnik</string>
     <string name="dialog_adb_discovery">Iskanje brezžičnega odpravljanja napak</string>
     <string name="dialog_adb_discovery_message">V možnostih za razvijalce vklopite »Brezžično odpravljanje napak«. Ob spremembi omrežja se samo izklopi.\n\nOpomba: Ne izklapljajte možnosti za razvijalce ali odpravljanja napak prek USB, sicer se bo Tsuyu ustavila.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Če se iskanje ne konča, izklopite brezžično odpravljanje napak in ga znova vklopite.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Najprej odprite razdeljen zaslon.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android zahteva, da pogovorno okno za seznanjanje ostane vidno. To aplikacijo in sistemsko okno hkrati prikaže samo razdeljen zaslon.</string>
     <string name="adb_error_key_store">Ključa za brezžično odpravljanje napak ni bilo mogoče ustvariti.\nKeyStore te naprave je morda pokvarjen.</string>
-    <string name="adb_stopping_tcp">Zapiranje vrat TCP</string>
-    <string name="adb_error_stop_tcp">ADB prek TCP ni bilo mogoče ustaviti</string>
+    <string name="adb_error_stop_tcp">Vrat TCP za ADB ni bilo mogoče zapreti. Zaprete jih tako, da izklopite in znova vklopite odpravljanje napak prek USB.</string>
     <string name="adb_pair_required">Najprej izvedite seznanitev.</string>
     <string name="enable">Vklopi</string>
     <string name="development_settings">Možnosti za razvijalce</string>
     <string name="notification_settings">Nastavitve obvestil</string>
-    <string name="adb_pairing_tutorial_title">Seznanitev Tsuyu z napravo</string>
     <string name="adb_pairing_tutorial_content_notification">Skozi seznanjanje vas vodi obvestilo Tsuyu.</string>
     <string name="adb_pairing_tutorial_content_steps">Odprite možnosti za razvijalce ter vklopite odpravljanje napak prek USB in brezžično odpravljanje napak.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tapnite besedilo »Brezžično odpravljanje napak« in nato »Seznani napravo s kodo za seznanitev«. Kodo vnesite v obvestilu.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Vrnite se v Tsuyu in jo zaženite.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu potrebuje dostop do lokalnega omrežja. To nadzoruje dovoljenje za omrežje.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Nekateri sistemi (na primer MIUI) aplikacijam v ozadju blokirajo dostop do omrežja, tudi če imajo storitev v ospredju. V takih sistemih za Tsuyu izklopite optimizacijo baterije.</string>
-    <string name="home_root_title"><![CDATA[Zagon z root]]></string>
-    <string name="home_root_description"><![CDATA[Če uporabljate Magisk, lahko preizkusite %1$s. V prihodnje naj bi nadomestil Tsuyu za uporabnike z root. Obstoječe aplikacije je treba za uporabo %2$s rahlo prilagoditi.]]></string>
     <string name="home_root_button_start">Zaženi</string>
-    <string name="home_root_button_restart">Znova zaženi</string>
     <string name="home_app_management_title">Upravljanje aplikacij</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tapnite za upravljanje dovoljenih aplikacij]]></string>
     <string name="home_app_management_empty">Tukaj se prikažejo aplikacije, ki zahtevajo ali navajajo dovoljenje Shizuku.</string>
     <string name="home_automation_title">Upravljanje Tsuyu z aplikacijami za avtomatizacijo</string>
     <string name="home_automation_description">Aplikacije, kot sta Tasker in MacroDroid, lahko Tsuyu samodejno zaženejo in ustavijo ter preverijo njegovo stanje z intenti.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Skrij</string>
     <string name="stealth_unhide">Pokaži</string>
     <string name="settings_title">Nastavitve</string>
-    <string name="settings_behavior">Vedenje</string>
     <string name="settings_category_start">Zagon</string>
     <string name="settings_category_on_demand">Zaženi samo po potrebi</string>
     <string name="settings_category_on_demand_summary">Skupaj Tsuyu deluje samo, dokler ga izbrana aplikacija potrebuje.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Po 1 uri</string>
     <string name="idle_stop_4h">Po 4 urah</string>
     <string name="log_idle_stop">Ustavljeno po nedejavnosti</string>
+    <string name="log_access_lost">Tsuyu je izgubil seznam dostopov aplikacij. Aplikacije morajo znova prositi za dostop, njihovih omejitev pa ni več.</string>
     <string name="settings_remind_after_boot">Opomni me na zagon po ponovnem zagonu naprave</string>
     <string name="settings_remind_after_boot_summary_boot">»Zaženi ob zagonu naprave« težave sporoča sam</string>
     <string name="notification_service_start_open_app">Odprite Tsuyu, da ga zaženete</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Poiščite med ^1, ali je bila napaka že prijavljena.</string>
     <string name="bug_report_dialog_link_issues">obstoječimi prijavami</string>
     <string name="bug_report_dialog_method">Če imate račun, napako prijavite na ^1.</string>
-    <string name="bug_report_dialog_method_2">Sicer lahko pošljete e-pošto.</string>
-    <string name="bug_report_dialog_button_email">E-pošta</string>
     <string name="snackbar_invalid_port">Vrata morajo biti med 1 in 65535</string>
     <string name="snackbar_battery_optimization_home">Zagon ob zagonu naprave in Watchdog zahtevata izklopljeno optimizacijo baterije.</string>
     <string name="snackbar_battery_optimization_settings">Če želite uporabljati to funkcijo, izklopite optimizacijo baterije.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Posodobi</string>
     <string name="check_for_updates">Preveri posodobitve</string>
     <string name="update_latest_installed">Najnovejša različica je že nameščena</string>
-    <string name="update_check_failed">Posodobitev ni bilo mogoče preveriti</string>
+    <string name="update_check_failed">Posodobitev ni bilo mogoče preveriti. Preverite internetno povezavo in poskusite znova pozneje.</string>
     <string name="update_downloading">Prenašanje posodobitve …</string>
-    <string name="update_download_failed">Posodobitve ni bilo mogoče prenesti</string>
+    <string name="update_download_failed">Posodobitve ni bilo mogoče prenesti. Preverite internetno povezavo in prost prostor za shranjevanje.</string>
     <string name="update_success">Posodobitev je nameščena</string>
     <string name="update_failed">Posodobitev ni uspela</string>
-    <string name="toast_no_email_app">Aplikacije za e-pošto ni bilo mogoče najti</string>
     <string name="toast_shizuku_already_starting">Tsuyu se že zaganja v ozadju</string>
     <string name="toast_accessibility_tv_only">Ta storitev je namenjena samo televizorjem</string>
     <string name="toast_pairing_timeout">Časovna omejitev seznanjanja je potekla</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Dnevnik sprememb</string>
     <string name="about_dialog_button_close">Zapri</string>
     <string name="about_view_source_code"><![CDATA[Izvorna koda na %s]]></string>
-    <string name="buy_me_a_coffee">Kupi mi kavo</string>
     <string name="start">Zaženi</string>
     <string name="stop">Ustavi</string>
-    <string name="action_stop">Ustavi Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu se bo ustavila.</string>
-    <string name="notification_channel_service_status">Stanje zagona</string>
     <string name="notification_service_starting">Tsuyu se zaganja …</string>
     <string name="notification_service_start_failed">Tsuyu se ni uspela zagnati.</string>
     <string name="start_failed_no_binder">Storitev se je zagnala, vendar se v eni minuti ni odzvala. Poskusite znova. Če se to zgodi vsakič, \"Diagnostika\" pokaže, kaj potrebuje vaša naprava.</string>
     <string name="start_failed_no_binder_oppo">Storitev se je zagnala, vendar se ni odzvala. ColorOS, OxygenOS in realme UI jo blokirajo, dokler v \"Možnosti za razvijalce\" ne vklopite možnosti \"Onemogoči spremljanje dovoljenj\" (ColorOS 17: \"Disable system optimization\"). Vklopite jo in nato znova zaženite.</string>
     <string name="start_failed_other">\"Diagnostika\" pokaže, kaj manjka. Tehnične podrobnosti so v dnevniku.</string>
     <string name="notification_service_start_no_root">Dostop root ni bil odobren.</string>
-    <string name="notification_working">Delovanje …</string>
     <string name="notification_channel_adb_pairing">Seznanjanje za brezžično odpravljanje napak</string>
     <string name="notification_adb_pairing_input_paring_code">Vnesite kodo za seznanitev</string>
     <string name="notification_adb_pairing_searching_for_service_title">Iskanje storitve za seznanjanje</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Čakanje na naslednji poskus</string>
     <string name="wadb_permission_error_notification_title">Manjka dovoljenje</string>
     <string name="wadb_permission_error_notification_content">Zagon ob zagonu naprave zahteva dovoljenje WRITE_SECURE_SETTINGS. Tapnite, da vidite, kako ga podeliti.</string>
-    <string name="wadb_notification_channel">Samodejni zagon prek ADB</string>
     <string name="watchdog_running">Watchdog deluje</string>
     <string name="watchdog_turn_off">Izklopi</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu se je sesula</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog je znova zagnal Tsuyu. Tapnite, da vidite, kako preprečiti nadaljnja sesutja.</string>
+    <string name="watchdog_paused_text">Tsuyu se je večkrat zapored ustavil, zato je Watchdog začasno ustavljen. Znova bo poskusil čez 15 minut.</string>
+    <string name="watchdog_turned_off">Watchdog je izklopljen</string>
+    <string name="watchdog_turn_on_again">Znova vklopi:</string>
+    <string name="watchdog_after_reboot">Po vnovičnem zagonu</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Izklopi opozorila</string>
     <string name="success">Uspeh</string>
     <string name="error">Napaka</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Dnevnik</string>
     <string name="tab_tools">Orodja</string>
     <string name="home_status_stopped_summary">Aplikacije, ki uporabljajo Tsuyu, delujejo samo, dokler ta deluje.</string>
+    <string name="home_status_stopped_other_user">Zaženite Tsuyu v glavnem profilu.</string>
     <string name="home_status_waiting_wifi">Čakanje na Wi-Fi. Tsuyu se samodejno zažene, ko bo Wi-Fi povezan.</string>
     <string name="home_status_boot_started">Samodejno zagnana ob zagonu naprave, %1$s</string>
     <string name="home_status_started_update">Znova zagnana po posodobitvi, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Ustavi</string>
     <string name="home_setup_title">Nastavitev Tsuyu</string>
     <string name="home_setup_summary">Potrebno samo enkrat.</string>
-    <string name="home_setup_dev_options">Vklopite možnosti za razvijalce</string>
-    <string name="home_setup_dev_options_summary">V razdelku O telefonu sedemkrat tapnite Številka zgradbe.</string>
-    <string name="home_setup_dev_options_done">Možnosti za razvijalce so vklopljene</string>
     <string name="home_setup_pair">Seznanitev s to napravo</string>
     <string name="home_setup_pair_summary">V obvestilu vnesite kodo za seznanitev iz brezžičnega odpravljanja napak.</string>
     <string name="home_setup_start">Zaženite Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Pripravljeno za zagon</string>
     <string name="home_check_title_warning">Preden začnete</string>
     <string name="home_check_root">Dostop root je na voljo</string>
-    <string name="home_check_dev_options_off">Možnosti za razvijalce so izklopljene</string>
     <string name="home_check_wifi">Povezano z Wi-Fi</string>
     <string name="home_check_no_wifi">Ni povezave z Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Brezžično odpravljanje napak potrebuje omrežje Wi-Fi.</string>
@@ -479,8 +460,10 @@
     <string name="settings_app_lock">Zakleni Tsuyu</string>
     <string name="settings_app_lock_summary">Zahtevaj biometrijo ali zaklepanje zaslona ob odprtju aplikacije Tsuyu in znova po eni minuti v ozadju</string>
     <string name="settings_announce_state">Objavljaj spremembe stanja</string>
-    <string name="settings_announce_state_summary">Pošiljaj oddajo %1$s z dodatkom \"state\" (running, stopped, crashed) aplikacijam za avtomatizacijo</string>
-    <string name="stealth_key_saved">Ključ za podpisovanje je bil shranjen poleg APK-ja kot %1$s. Skrita različica bo to datoteko zahtevala pred prvo posodobitvijo. Ne delite je z nikomer.</string>
+    <string name="settings_announce_state_summary">Pošiljaj oddajo %1$s z dodatkom \"state\" (running, stopped, crashed). Prejme jo lahko katera koli aplikacija.</string>
+    <string name="stealth_key_saved">Ključ za podpisovanje je bil shranjen poleg APK-ja kot %1$s. Skrita različica bo to datoteko zahtevala pred prvo posodobitvijo in se brez nje ne more posodobiti. Druge aplikacije je ne smejo dobiti: premaknite jo na mesto, ki ga ne morejo brati.</string>
+    <string name="stealth_key_deleted">Tsuyu ima zdaj svoj ključ za podpisovanje in je datoteko izbrisal.</string>
+    <string name="stealth_key_delete">Tsuyu ima zdaj svoj ključ za podpisovanje. Izbrišite datoteko %1$s, da je ne more uporabiti nobena druga aplikacija.</string>
     <string name="stealth_key_needed">Skrita različica za posodobitev potrebuje svoj ključ za podpisovanje. Izberite datoteko %1$s, ki je bila shranjena skupaj z APK-jem.</string>
     <string name="stealth_key_mismatch">Ta datoteka ni ključ za podpisovanje te aplikacije.</string>
     <string name="notification_channel_auth_errors">Napake pri preverjanju pristnosti</string>
@@ -492,7 +475,7 @@
     <string name="access_log_shell">Ukazi lupine</string>
     <string name="access_log_user_service">Uporabniška storitev</string>
     <string name="scopes_title">Dovoljen dostop</string>
-    <string name="scopes_note">Aplikacija, ki sme uporabljati ukaze lupine ali uporabniške storitve, lahko počne tudi vse drugo. Spreminjanje sistemskih lastnosti šteje kot ukaz lupine. Njihovo branje je vedno dovoljeno.</string>
+    <string name="scopes_note">Aplikacija, ki sme uporabljati ukaze lupine ali uporabniške storitve, lahko počne tudi vse drugo. Tudi s sistemskimi storitvami doseže večino preostalega. Spreminjanje sistemskih lastnosti šteje kot ukaz lupine. Njihovo branje je vedno dovoljeno.</string>
     <string name="scope_binder">Sistemske storitve</string>
     <string name="scope_packages">Zamrznitev, skrivanje, začasna ustavitev in ustavitev aplikacij ali njihovih delov</string>
     <string name="scope_install">Nameščanje in odstranjevanje aplikacij</string>
@@ -526,7 +509,7 @@
     <string name="service_phone">Telefon in mobilno omrežje</string>
     <string name="service_sms">Sporočila SMS</string>
     <string name="scopes_services_note">Dokler so dovoljeni ukazi lupine ali uporabniške storitve, lahko aplikacija to omejitev zaobide. Če mora omejitev zanesljivo veljati, izklopite oboje. Nekatere aplikacije pa jih potrebujejo za delovanje.</string>
-    <string name="scopes_not_saved">Spremembe ni bilo mogoče shraniti.</string>
+    <string name="scopes_not_saved">Spremembe ni bilo mogoče shraniti. Preverite, ali Tsuyu deluje, in poskusite znova.</string>
     <string name="scope_template">Predloga</string>
     <string name="scope_template_everything">Vse</string>
     <string name="scope_template_no_shell">Brez lupine</string>
@@ -548,6 +531,7 @@
     <string name="usage_notification_one">%1$s uporablja Tsuyu</string>
     <string name="usage_notification_many">Aplikacije, ki uporabljajo Tsuyu: %1$d</string>
     <string name="settings_revoke_unused">Odvzemi dostop neuporabljenim aplikacijam</string>
+    <string name="settings_revoke_unused_summary">Šteje samo čas, ko Tsuyu deluje.</string>
     <string name="settings_new_app_template">Predloga za nove aplikacije</string>
     <string name="revoke_unused_after_days">Po %1$d dneh</string>
     <string name="log_access_revoked_unused">%1$s: dostop odvzet, dolgo ni bil uporabljen</string>
@@ -568,7 +552,7 @@
     <string name="settings_backup_restore">Obnovi</string>
     <string name="backup_restore_offer">Najdena je bila prejšnja mapa z varnostnimi kopijami. Želite obnoviti?</string>
     <string name="backup_saved">Varnostna kopija shranjena: %1$s</string>
-    <string name="backup_failed">Varnostne kopije ni bilo mogoče shraniti</string>
+    <string name="backup_failed">Varnostne kopije ni bilo mogoče shraniti. Preverite, ali mapa za varnostne kopije še obstaja in ali Tsuyu deluje.</string>
     <string name="backup_none">Veljavne varnostne kopije ni bilo mogoče najti</string>
     <string name="backup_empty_folder">V mapi \"%1$s\" ni varnostne kopije. Izberite mapo s svojimi varnostnimi kopijami v razdelku Mapa za varnostne kopije.</string>
     <string name="backup_last">Zadnja varnostna kopija: %1$s</string>
@@ -586,4 +570,5 @@
     <string name="notification_auth_signer_title">Aplikacija za avtomatizacijo se je spremenila</string>
     <string name="notification_auth_signer_message">Aplikacija, ki je poslala intent, je podpisana drugače kot prej. Če ji zaupate, znova ustvarite žeton pod »Prikaži intente«.</string>
     <string name="covered_tap">Okno druge aplikacije prekriva to okno. Zaprite ga in se znova dotaknite.</string>
+    <string name="covered_tap_list">Ali pa dovolite aplikacijo na seznamu v Tsuyu.</string>
 </resources>

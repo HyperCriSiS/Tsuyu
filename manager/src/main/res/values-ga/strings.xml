@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">Níl %1$s ag rith</string>
     <string name="home_status_service_version">Leagan %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Leagan %2$s, %1$s<br>Tosaigh arís chun nuashonrú go leagan %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Tosaigh ó ríomhaire]]></string>
-    <string name="home_adb_description"><![CDATA[Gan root, tosaítear Tsuyu le adb ó ríomhaire. Tá sé seo riachtanach arís tar éis gach atosaithe den ghléas. Féach an <b><a href="%1$s">chabhair</a></b> le haghaidh sonraí.]]></string>
     <string name="home_adb_button_view_help">Léigh an chabhair</string>
     <string name="start_computer_steps"><![CDATA[1. Cuir \"Dífhabhtú USB\" air in \"Roghanna forbróra\".<br>2. Ceangail an gléas seo leis an ríomhaire le cábla USB agus ceadaigh an ríomhaire ar an scáileán seo.<br>3. Rith an t-ordú seo i dteirminéal ar an ríomhaire. Tá <a href=\"%2$s\">adb</a> ag teastáil uaidh.<br><br><font face=\"monospace\">%1$s</font><br><br>Dúnann an fhuinneog seo a luaithe a bhíonn Tsuyu ar siúl.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Cóipeáil</string>
     <string name="home_adb_dialog_view_command_button_send">Seol</string>
-    <string name="home_wireless_adb_title"><![CDATA[Tosaigh trí dhífhabhtú gan sreang]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Ar Android 11 agus níos nuaí, is féidir Tsuyu a thosú trí dhífhabhtú gan sreang go díreach ar an ngléas seo, gan ríomhaire.<p>Léigh an treoir céim ar chéim ar dtús.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Roimh Android 11, ní féidir dífhabhtú gan sreang a chur air ach ó ríomhaire.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Treoir céim ar chéim</string>
     <string name="dialog_adb_discovery">Ag cuardach dífhabhtú gan sreang</string>
     <string name="dialog_adb_discovery_message">Cuir “Dífhabhtú gan sreang” air faoi “Roghanna forbróra”. Casann sé as é féin nuair a athraíonn an líonra.\n\nNóta: ná cas as “Roghanna forbróra” ná “Dífhabhtú USB”, nó stopfaidh Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Mura gcríochnaíonn an cuardach, cas “Dífhabhtú gan sreang” as agus air arís.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Oscail scáileán scoilte ar dtús.</string>
     <string name="adb_pairing_requires_multi_window_reason">Éilíonn Android go bhfanfaidh an dialóg péireála le feiceáil. Ní thaispeánann ach scáileán scoilte an aip seo agus an dialóg chórais san am céanna.</string>
     <string name="adb_error_key_store">Ní féidir eochair a chruthú le haghaidh dífhabhtú gan sreang.\nB\'fhéidir go bhfuil KeyStore an ghléis seo briste.</string>
-    <string name="adb_stopping_tcp">Ag dúnadh phort TCP</string>
-    <string name="adb_error_stop_tcp">Ní féidir ADB thar TCP a stopadh</string>
+    <string name="adb_error_stop_tcp">Ní féidir port TCP ADB a dhúnadh. Múch dífhabhtú USB agus cuir ar siúl arís é chun é a dhúnadh.</string>
     <string name="adb_pair_required">Déan péireáil ar dtús.</string>
     <string name="enable">Cas air</string>
     <string name="development_settings">Roghanna forbróra</string>
     <string name="notification_settings">Socruithe fógraí</string>
-    <string name="adb_pairing_tutorial_title">Cuir Tsuyu i bpéire le do ghléas</string>
     <string name="adb_pairing_tutorial_content_notification">Treoraíonn fógra ó Tsuyu thú tríd an bpéireáil.</string>
     <string name="adb_pairing_tutorial_content_steps">Oscail “Roghanna forbróra”, ansin cas “Dífhabhtú USB” agus “Dífhabhtú gan sreang” air.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tapáil an téacs “Dífhabhtú gan sreang”, ansin tapáil “Cuir gléas i bpéire le cód péireála”. Cuir isteach an cód sa fhógra.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Téigh ar ais go Tsuyu agus tosaigh é.</string>
     <string name="adb_pairing_tutorial_content_network">Teastaíonn rochtain ar an líonra áitiúil ó Tsuyu. Rialaíonn an cead líonra é seo.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Cuireann roinnt córas (mar MIUI) bac ar rochtain líonra do aipeanna sa chúlra, fiú le seirbhís tulra. Ar na córais seo, cas as optamú ceallraí do Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Tosaigh le root]]></string>
-    <string name="home_root_description"><![CDATA[Má úsáideann tú Magisk, is féidir leat %1$s a thriail. Tá sé beartaithe go gcuirfidh sé Tsuyu in ionad d\'úsáideoirí root amach anseo. Teastaíonn athruithe beaga ó aipeanna atá ann cheana chun %2$s a úsáid.]]></string>
     <string name="home_root_button_start">Tosaigh</string>
-    <string name="home_root_button_restart">Atosaigh</string>
     <string name="home_app_management_title">Bainistiú aipeanna</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tapáil chun aipeanna ceadaithe a bhainistiú]]></string>
     <string name="home_app_management_empty">Taispeántar anseo aipeanna a iarrann nó a dhearbhaíonn an cead Shizuku.</string>
     <string name="home_automation_title">Rialaigh Tsuyu le haipeanna uathoibrithe</string>
     <string name="home_automation_description">Is féidir le haipeanna mar Tasker agus MacroDroid Tsuyu a thosú agus a stopadh agus a stádas a sheiceáil go huathoibríoch le intinní.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Folaigh</string>
     <string name="stealth_unhide">Nocht</string>
     <string name="settings_title">Socruithe</string>
-    <string name="settings_behavior">Iompar</string>
     <string name="settings_category_start">Tosú</string>
     <string name="settings_category_on_demand">Rith nuair is gá amháin</string>
     <string name="settings_category_on_demand_summary">Le chéile, ní ritheann Tsuyu ach fad a theastaíonn sé ó aip roghnaithe.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Tar éis 1 uair an chloig</string>
     <string name="idle_stop_4h">Tar éis 4 uair an chloig</string>
     <string name="log_idle_stop">Stoptha tar éis tréimhse díomhaoin</string>
+    <string name="log_access_lost">Chaill Tsuyu a liosta de rochtain aipeanna. Caithfidh aipeanna iarraidh arís, agus tá a dteorainneacha imithe.</string>
     <string name="settings_remind_after_boot">Cuir i gcuimhne dom tosú tar éis atosaithe</string>
     <string name="settings_remind_after_boot_summary_boot">Tuairiscíonn “Tosaigh ag an tosú” fadhbanna é féin</string>
     <string name="notification_service_start_open_app">Oscail Tsuyu chun é a thosú</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Cuardaigh na ^1 chun a fheiceáil an bhfuil an fabht tuairiscithe cheana.</string>
     <string name="bug_report_dialog_link_issues">saincheisteanna atá ann cheana</string>
     <string name="bug_report_dialog_method">Má tá cuntas agat, tuairiscigh an fabht ar ^1.</string>
-    <string name="bug_report_dialog_method_2">Seachas sin, is féidir leat ríomhphost a sheoladh.</string>
-    <string name="bug_report_dialog_button_email">Ríomhphost</string>
     <string name="snackbar_invalid_port">Ní mór don phort a bheith idir 1 agus 65535</string>
     <string name="snackbar_battery_optimization_home">Teastaíonn optamú ceallraí a bheith casta as le haghaidh Tosaigh ag an tosú agus Watchdog.</string>
     <string name="snackbar_battery_optimization_settings">Cas as optamú ceallraí chun an ghné seo a úsáid.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Nuashonraigh</string>
     <string name="check_for_updates">Seiceáil le haghaidh nuashonruithe</string>
     <string name="update_latest_installed">Tá an leagan is déanaí suiteáilte cheana</string>
-    <string name="update_check_failed">Ní féidir nuashonruithe a sheiceáil</string>
+    <string name="update_check_failed">Ní féidir nuashonruithe a sheiceáil. Seiceáil an nasc idirlín agus bain triail eile as ar ball.</string>
     <string name="update_downloading">Ag íoslódáil nuashonraithe…</string>
-    <string name="update_download_failed">Ní féidir an nuashonrú a íoslódáil</string>
+    <string name="update_download_failed">Ní féidir an nuashonrú a íoslódáil. Seiceáil an nasc idirlín agus an stóras saor.</string>
     <string name="update_success">Nuashonrú suiteáilte</string>
     <string name="update_failed">Theip ar an nuashonrú</string>
-    <string name="toast_no_email_app">Níor aimsíodh aip ríomhphoist</string>
     <string name="toast_shizuku_already_starting">Tá Tsuyu ag tosú cheana sa chúlra</string>
     <string name="toast_accessibility_tv_only">Tá an tseirbhís seo ceaptha do theilifíseáin amháin</string>
     <string name="toast_pairing_timeout">Chuaigh an phéireáil in éag</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Logán athruithe</string>
     <string name="about_dialog_button_close">Dún</string>
     <string name="about_view_source_code"><![CDATA[Féach ar an bhfoinse-chód ag %s]]></string>
-    <string name="buy_me_a_coffee">Ceannaigh caife dom</string>
     <string name="start">Tosaigh</string>
     <string name="stop">Stop</string>
-    <string name="action_stop">Stop Tsuyu</string>
     <string name="dialog_stop_message">Stopfaidh Tsuyu.</string>
-    <string name="notification_channel_service_status">Stádas tosaithe</string>
     <string name="notification_service_starting">Tsuyu ag tosú…</string>
     <string name="notification_service_start_failed">Níorbh fhéidir Tsuyu a thosú.</string>
     <string name="start_failed_no_binder">Tosaíodh an tseirbhís ach níor fhreagair sí laistigh de nóiméad. Bain triail eile as. Má tharlaíonn sé gach uair, taispeánann Diagnóisic cad a theastaíonn ó do ghléas.</string>
     <string name="start_failed_no_binder_oppo">Tosaíodh an tseirbhís ach níor fhreagair sí. Cuireann ColorOS, OxygenOS agus realme UI bac uirthi go dtí go mbíonn “Díchumasaigh monatóireacht ceadanna” (ColorOS 17: \"Disable system optimization\") air faoi Roghanna forbróra. Cas air é, ansin tosaigh arís.</string>
     <string name="start_failed_other">Taispeánann Diagnóisic cad atá in easnamh. Tá na sonraí teicniúla sa log.</string>
     <string name="notification_service_start_no_root">Níor deonaíodh rochtain root.</string>
-    <string name="notification_working">Ag obair…</string>
     <string name="notification_channel_adb_pairing">Péireáil dífhabhtaithe gan sreang</string>
     <string name="notification_adb_pairing_input_paring_code">Cuir isteach an cód péireála</string>
     <string name="notification_adb_pairing_searching_for_service_title">Ag cuardach seirbhíse péireála</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Ag fanacht leis an gcéad iarracht eile</string>
     <string name="wadb_permission_error_notification_title">Cead ar iarraidh</string>
     <string name="wadb_permission_error_notification_content">Teastaíonn an cead WRITE_SECURE_SETTINGS le haghaidh Tosaigh ag an tosú. Tapáil chun a fheiceáil conas é a dheonú.</string>
-    <string name="wadb_notification_channel">Tosú uathoibríoch thar ADB</string>
     <string name="watchdog_running">Tá Watchdog ag rith</string>
     <string name="watchdog_turn_off">Cas as</string>
     <string name="watchdog_shizuku_crashed_title">Thuairteann Tsuyu</string>
     <string name="watchdog_shizuku_crashed_text">D\'atosaigh Watchdog Tsuyu. Tapáil chun a fheiceáil conas tuairteanna eile a sheachaint.</string>
+    <string name="watchdog_paused_text">Stad Tsuyu roinnt uaireanta as a chéile, mar sin chuir Watchdog sos air féin. Bainfidh sé triail eile as i gceann 15 nóiméad.</string>
+    <string name="watchdog_turned_off">Tá Watchdog casta as</string>
+    <string name="watchdog_turn_on_again">Cas air arís:</string>
+    <string name="watchdog_after_reboot">Tar éis atosaithe</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Cas as fógraí</string>
     <string name="success">D\'éirigh leis</string>
     <string name="error">Earráid</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Uirlisí</string>
     <string name="home_status_stopped_summary">Ní oibríonn aipeanna a úsáideann Tsuyu ach nuair atá sé ag rith.</string>
+    <string name="home_status_stopped_other_user">Tosaigh Tsuyu sa phríomhphróifíl.</string>
     <string name="home_status_waiting_wifi">Ag fanacht le Wi-Fi. Tosóidh Tsuyu go huathoibríoch nuair a bheidh Wi-Fi ceangailte.</string>
     <string name="home_status_boot_started">Tosaithe go huathoibríoch ag an tosú, %1$s</string>
     <string name="home_status_started_update">Atosaithe tar éis nuashonraithe, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Stop</string>
     <string name="home_setup_title">Socraigh Tsuyu</string>
     <string name="home_setup_summary">Ní theastaíonn ach uair amháin.</string>
-    <string name="home_setup_dev_options">Cas roghanna forbróra air</string>
-    <string name="home_setup_dev_options_summary">Faoi “Maidir leis an bhfón”, tapáil “Uimhir tógála” seacht n-uaire.</string>
-    <string name="home_setup_dev_options_done">Tá roghanna forbróra casta air</string>
     <string name="home_setup_pair">Péireáil leis an ngléas seo</string>
     <string name="home_setup_pair_summary">Cuir isteach an cód péireála ó dhífhabhtú gan sreang sa fhógra.</string>
     <string name="home_setup_start">Tosaigh Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Réidh le tosú</string>
     <string name="home_check_title_warning">Sula dtosaíonn tú</string>
     <string name="home_check_root">Tá rochtain root ar fáil</string>
-    <string name="home_check_dev_options_off">Tá roghanna forbróra casta as</string>
     <string name="home_check_wifi">Ceangailte le Wi-Fi</string>
     <string name="home_check_no_wifi">Gan cheangal le Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Teastaíonn líonra Wi-Fi ó dhífhabhtú gan sreang.</string>
@@ -480,8 +461,10 @@
     <string name="settings_app_lock">Cuir Tsuyu faoi ghlas</string>
     <string name="settings_app_lock_summary">Iarr bithmhéadracht nó an glas scáileáin nuair a osclaítear Tsuyu, agus arís tar éis nóiméad amháin sa chúlra</string>
     <string name="settings_announce_state">Fógair athruithe stádais</string>
-    <string name="settings_announce_state_summary">Seol an craoladh %1$s leis an mbreis \"state\" (running, stopped, crashed) chuig aipeanna uathoibrithe</string>
-    <string name="stealth_key_saved">Sábháladh an eochair shínithe in aice leis an APK mar %1$s. Iarrfaidh an leagan i bhfolach an comhad seo roimh a chéad nuashonrú. Ná roinn é.</string>
+    <string name="settings_announce_state_summary">Seol an craoladh %1$s leis an mbreis \"state\" (running, stopped, crashed). Is féidir le haip ar bith é a fháil.</string>
+    <string name="stealth_key_saved">Sábháladh an eochair shínithe in aice leis an APK mar %1$s. Iarrfaidh an leagan i bhfolach an comhad seo roimh a chéad nuashonrú agus ní féidir leis é féin a nuashonrú gan é. Ní mór nach bhfaigheadh aipeanna eile é: bog go háit é nach féidir leo a léamh.</string>
+    <string name="stealth_key_deleted">Tá a eochair shínithe ag Tsuyu anois agus scrios sé an comhad.</string>
+    <string name="stealth_key_delete">Tá a eochair shínithe ag Tsuyu anois. Scrios an comhad %1$s, ionas nach féidir le haon aip eile é a úsáid.</string>
     <string name="stealth_key_needed">Teastaíonn a eochair shínithe ón leagan i bhfolach chun é féin a nuashonrú. Roghnaigh an comhad %1$s a sábháladh in éineacht leis an APK.</string>
     <string name="stealth_key_mismatch">Ní hé an comhad seo eochair shínithe na haipe seo.</string>
     <string name="notification_channel_auth_errors">Earráidí fíordheimhnithe</string>
@@ -493,7 +476,7 @@
     <string name="access_log_shell">Orduithe shell</string>
     <string name="access_log_user_service">Seirbhís úsáideora</string>
     <string name="scopes_title">Rochtain cheadaithe</string>
-    <string name="scopes_note">Is féidir le haip a bhfuil cead aici orduithe blaoisce nó seirbhísí úsáideora a úsáid gach rud eile a dhéanamh freisin. Áirítear athrú airíonna córais mar ordú blaoisce. Ceadaítear iad a léamh i gcónaí.</string>
+    <string name="scopes_note">Is féidir le haip a bhfuil cead aici orduithe blaoisce nó seirbhísí úsáideora a úsáid gach rud eile a dhéanamh freisin. Le seirbhísí córais sroicheann sí an chuid is mó den chuid eile freisin. Áirítear athrú airíonna córais mar ordú blaoisce. Ceadaítear iad a léamh i gcónaí.</string>
     <string name="scope_binder">Seirbhísí córais</string>
     <string name="scope_packages">Aipeanna nó codanna díobh a reo, a cheilt, a chur ar fionraí agus a stopadh</string>
     <string name="scope_install">Aipeanna a shuiteáil agus a dhíshuiteáil</string>
@@ -527,7 +510,7 @@
     <string name="service_phone">Fón agus líonra móibíleach</string>
     <string name="service_sms">Teachtaireachtaí téacs</string>
     <string name="scopes_services_note">Fad a cheadaítear orduithe shell nó seirbhísí úsáideora, is féidir le haip an teorainn seo a sheachaint. Cas an dá cheann as más gá don teorainn seasamh. Mar sin féin, teastaíonn siad ó roinnt aipeanna chun oibriú.</string>
-    <string name="scopes_not_saved">Níorbh fhéidir an t-athrú a shábháil.</string>
+    <string name="scopes_not_saved">Níorbh fhéidir an t-athrú a shábháil. Seiceáil go bhfuil Tsuyu ag rith agus bain triail eile as.</string>
     <string name="scope_template">Teimpléad</string>
     <string name="scope_template_everything">Gach rud</string>
     <string name="scope_template_no_shell">Gan shell</string>
@@ -549,6 +532,7 @@
     <string name="usage_notification_one">Tá %1$s ag úsáid Tsuyu</string>
     <string name="usage_notification_many">Aipeanna atá ag úsáid Tsuyu: %1$d</string>
     <string name="settings_revoke_unused">Bain rochtain ó aipeanna nach n-úsáidtear</string>
+    <string name="settings_revoke_unused_summary">Ní áirítear ach an t-am a bhfuil Tsuyu ag rith.</string>
     <string name="settings_new_app_template">Teimpléad d\'aipeanna nua</string>
     <string name="revoke_unused_after_days">Tar éis %1$d lá</string>
     <string name="log_access_revoked_unused">%1$s: rochtain bainte, gan úsáid le fada</string>
@@ -569,7 +553,7 @@
     <string name="settings_backup_restore">Athchóirigh</string>
     <string name="backup_restore_offer">Fuarthas fillteán cúltaca ó roimhe seo. Athchóirigh?</string>
     <string name="backup_saved">Cúltaca sábháilte: %1$s</string>
-    <string name="backup_failed">Níorbh fhéidir an cúltaca a shábháil</string>
+    <string name="backup_failed">Níorbh fhéidir an cúltaca a shábháil. Seiceáil go bhfuil fillteán na gcúltacaí ann fós agus go bhfuil Tsuyu ag rith.</string>
     <string name="backup_none">Níor aimsíodh cúltaca bailí</string>
     <string name="backup_empty_folder">Níl aon chúltaca san fhillteán \"%1$s\". Roghnaigh an fillteán le do chúltacaí faoi Fillteán cúltaca.</string>
     <string name="backup_last">Cúltaca is déanaí: %1$s</string>
@@ -587,4 +571,5 @@
     <string name="notification_auth_signer_title">D\'athraigh an aip uathoibrithe</string>
     <string name="notification_auth_signer_message">Tá síniú difriúil ar an aip a sheol an intinn ná mar a bhí roimhe. Má tá muinín agat aisti, gin an comhartha arís faoi “Taispeáin intinní”.</string>
     <string name="covered_tap">Tá fuinneog aipe eile ag clúdach na fuinneoige seo. Dún í agus tapáil arís.</string>
+    <string name="covered_tap_list">Nó ceadaigh an aip sa liosta in Tsuyu.</string>
 </resources>

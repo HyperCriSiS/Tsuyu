@@ -19,7 +19,9 @@ object ShizukuSystemApis {
         }
     }
 
-    private val users = arrayListOf<UserInfoCompat>()
+    // Replaced and never changed: the lists read it on the main thread.
+    @Volatile
+    private var users = emptyList<UserInfoCompat>()
 
     private fun getUsers(): List<UserInfoCompat> {
         return if (!ShizukuStateMachine.isRunning()) {
@@ -37,13 +39,8 @@ object ShizukuSystemApis {
     }
 
     fun getUsers(useCache: Boolean = true): List<UserInfoCompat> {
-        synchronized(users) {
-            if (!useCache || users.isEmpty()) {
-                users.clear()
-                users.addAll(getUsers())
-            }
-            return users
-        }
+        if (!useCache || users.isEmpty()) users = getUsers()
+        return users
     }
 
     fun getUserInfo(userId: Int): UserInfoCompat {

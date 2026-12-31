@@ -1,5 +1,6 @@
 package moe.shizuku.manager.utils
 
+import android.net.Uri
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
@@ -62,6 +63,11 @@ sealed class SettingsPage(
         fragmentArg: String? = null
     ) : SettingsPage(action, fragmentArg) {
         override fun buildIntent(context: Context): Intent {
+            // Android 7 has no such page for other apps.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                return Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
             return super.buildIntent(context).apply {
                 putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
             }

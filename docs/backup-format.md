@@ -10,7 +10,7 @@ format is meant to be read and written by other backup tools as well.
 - Encoding: UTF-8, at most 4 MiB.
 - Tsuyu only lists, restores and deletes files with exactly these two name patterns. With "Keep backups"
   set to N it deletes its own oldest files beyond the newest N and never touches other files. The file of
-  the last restore stays until the second backup after it.
+  the last restore stays.
 
 ## Content
 
@@ -73,10 +73,12 @@ A file is treated as untrusted input:
 
 - Unknown keys are ignored. A setting with an unknown key, or with a value of the wrong type or out of range, such as
   a TCP port above 65535, is skipped. So is one that the device has no switch for, such as `app_lock` before Android 11.
+  Other numbers are taken as they are and limited where they are used.
 - The template for new apps counts only if it is there after the restore. Else the one of the device
   stays, if it is still there, or new apps get everything, which the user is told before confirming.
 - A grant is dropped if a value is missing or out of range: more than 512 services, scope bits that
-  are not known, a digest that is not 64 lowercase hex digits.
+  are not known, a digest that is not 64 lowercase hex digits. Tsuyu reads at most 1000 grants and 32 signers
+  per grant, and texts up to 200 characters. Of two grants for the same app and user the first counts.
 - A grant is restored only if the package is installed for that user and every certificate it is
   signed with now is listed in `signers`. Everything else is shown as skipped.
 - Nothing is granted before the user has confirmed the list of apps and their access. With "Confirm

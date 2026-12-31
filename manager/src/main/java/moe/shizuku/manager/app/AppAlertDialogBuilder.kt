@@ -1,12 +1,17 @@
 package moe.shizuku.manager.app
 
+import android.os.Build
 import android.content.Context
+import android.view.MotionEvent
 import android.view.ViewGroup
+import android.view.Window
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.shape.MaterialShapeDrawable
 import moe.shizuku.manager.R
+import moe.shizuku.manager.utils.isCovered
+import moe.shizuku.manager.utils.tellCoveredTap
 
 /**
  * Alert dialog with the border the cards have in the light theme. The Material dialog
@@ -33,6 +38,19 @@ class AppAlertDialogBuilder @JvmOverloads constructor(context: Context, wide: Bo
 
     override fun create(): AlertDialog = super.create().apply {
         val decor = window!!.decorView
+        // From Android 12 on the system itself keeps taps from going through the window of another app.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            decor.filterTouchesWhenObscured = true
+            val callback = window!!.callback
+            window!!.callback = object : Window.Callback by callback {
+                override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+                    if (decor.filterTouchesWhenObscured && event.actionMasked == MotionEvent.ACTION_DOWN && isCovered(event.flags, anywhere = false)) {
+                        tellCoveredTap(context)
+                    }
+                    return callback.dispatchTouchEvent(event)
+                }
+            }
+        }
         decor.addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
             val panel = findViewById<ViewGroup>(androidx.appcompat.R.id.buttonPanel)
             val buttons = panel?.getChildAt(0) ?: return@addOnLayoutChangeListener

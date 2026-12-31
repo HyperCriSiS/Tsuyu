@@ -96,7 +96,7 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
                 context.getString(R.string.home_status_service_version, user, BuildConfig.VERSION_NAME.removeSuffix("-tsuyu"))
             }
         } else {
-            context.getString(R.string.home_status_stopped_summary)
+            context.getString(if (canStart) R.string.home_status_stopped_summary else R.string.home_status_stopped_other_user)
         }
 
         val start = if (running) StartReason.current() else null
@@ -125,7 +125,7 @@ class ServerStatusViewHolder(private val binding: HomeServerStatusBinding, root:
         // Without root or Wireless debugging the device cannot start Tsuyu itself.
         binding.button2.isVisible = running && canStart &&
             (StartActions.isWirelessSupported() || EnvironmentUtils.isRooted())
-        binding.button3.isVisible = running
+        binding.button3.isVisible = running && canStart
 
         binding.method.isVisible = !running && canStart
         binding.method.setText(

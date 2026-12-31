@@ -1,5 +1,6 @@
 package moe.shizuku.manager.home
 
+import moe.shizuku.manager.ShizukuSettings
 import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.DialogInterface
@@ -82,7 +83,11 @@ class AdbDialogFragment : DialogFragment() {
         val context = requireContext().applicationContext
         // Not registered if there was a Wi-Fi from the start.
         runCatching { context.getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(wifi) }
-        wireless.execute { if (AdbStartWorker.turnsOffAfterSearch(found, wasOn)) SettingsHelper.setWireless(context, false) }
+        wireless.execute {
+            if (AdbStartWorker.turnsOffAfterSearch(found, wasOn)) SettingsHelper.setWireless(context, false)
+            // With a port, the start decides.
+            if (!found) ShizukuSettings.setWirelessOnForSearch(false)
+        }
     }
 
     private fun onDialogShow(dialog: AlertDialog) {
@@ -96,7 +101,10 @@ class AdbDialogFragment : DialogFragment() {
         val appContext = context.applicationContext
         wireless.execute {
             // As in the background: where Android hides the state, it counts as on only if it may stay on anywhere.
-            wasOn = SettingsHelper.isWirelessOn(appContext) ?: (TrustedWifi.mode() == TrustedWifi.Mode.ALWAYS)
+            // It may also be on from a search whose process ended before it could turn it off.
+            wasOn = (SettingsHelper.isWirelessOn(appContext) ?: (TrustedWifi.mode() == TrustedWifi.Mode.ALWAYS)) &&
+                !ShizukuSettings.getWirelessOnForSearch()
+            if (!wasOn) TrustedWifi.onSearch()
             SettingsHelper.setWireless(appContext, true)
         }
         if (!TrustedWifi.isOnWifi(appContext)) {

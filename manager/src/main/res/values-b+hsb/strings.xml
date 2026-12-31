@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s njeběži</string>
     <string name="home_status_service_version">Wersija %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Wersija %2$s, %1$s<br>Startujće znowa, zo byšće na wersiju %3$s aktualizował]]></string>
-    <string name="home_adb_title"><![CDATA[Z kompjutera startować]]></string>
-    <string name="home_adb_description"><![CDATA[Bjez roota so Tsuyu přez adb z kompjutera startuje. To je po kóždym znowastartowanju grata zaso trěbne. Hlejće <b><a href="%1$s">pomoc</a></b> za podrobnosće.]]></string>
     <string name="home_adb_button_view_help">Pomoc čitać</string>
     <string name="start_computer_steps"><![CDATA[1. Zapiń \"USB-wotstronjenje zmylkow\" w \"Wuwiwarske opcije\".<br>2. Zwjaž tutón grat z USB-kablom z kompjuterom a dowol kompjuter na tutej wobrazowce.<br>3. Wuwjedź tutu přikaznju w terminalu na kompjuteru. Trjeba <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Tute wokno so začini, hdyž Tsuyu běži.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopěrować</string>
     <string name="home_adb_dialog_view_command_button_send">Pósłać</string>
-    <string name="home_wireless_adb_title"><![CDATA[Z bjezdrótnym debugowanjom startować]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Wot Android 11 móže so Tsuyu přez bjezdrótne debugowanje direktnje na tutym graće startować, bjez kompjutera.<p>Čitajće prjedy přewodnik po kročelach.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Před Android 11 hodźi so bjezdrótne debugowanje jenož z kompjutera zapinyć.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Přewodnik po kročelach</string>
     <string name="dialog_adb_discovery">Pyta so bjezdrótne debugowanje</string>
     <string name="dialog_adb_discovery_message">Zapinće „Bjezdrótne debugowanje“ we „Wuwiwarskich opcijach“. Samo so wupina, hdyž so syć změni.\n\nWotkaz: Njewupinajće „Wuwiwarske opcije“ abo „USB-debugowanje“, hewak so Tsuyu zastaji.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jeli so pytanje njekónči, wupinajće „Bjezdrótne debugowanje“ a zapinće jo zaso.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Wočińće prjedy dźělenu wobrazowku.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android žada, zo dialog zwjazanja widźomny wostanje. Jenož dźělena wobrazowka pokazuje tutón nałožk a systemowy dialog runočasnje.</string>
     <string name="adb_error_key_store">Kluč za bjezdrótne debugowanje njeda so wutworić.\nKeyStore tutoho grata je snano wobškodźeny.</string>
-    <string name="adb_stopping_tcp">Port TCP so začinja</string>
-    <string name="adb_error_stop_tcp">ADB přez TCP njeda so zastajić</string>
+    <string name="adb_error_stop_tcp">TCP-port wot ADB njeda so začinić. Znjemóžńće a zmóžńće zaso USB-debugging, zo byšće jón začinił.</string>
     <string name="adb_pair_required">Zwjazajće prjedy.</string>
     <string name="enable">Zapinyć</string>
     <string name="development_settings">Wuwiwarske opcije</string>
     <string name="notification_settings">Nastajenja zdźělenkow</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu z gratom zwjazać</string>
     <string name="adb_pairing_tutorial_content_notification">Zdźělenka wot Tsuyu was přez zwjazanje wjedźe.</string>
     <string name="adb_pairing_tutorial_content_steps">„Wuwiwarske opcije“ wočińće a potom „USB-debugowanje“ a „Bjezdrótne debugowanje“ zapinće.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tłóčće na tekst „Bjezdrótne debugowanje“, potom na „Grat z kodom zwjazanja zwjazać“. Zapisajće kod w zdźělence.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Wróćće so k Tsuyu a startujće jo.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu trjeba přistup k lokalnej syći. Dowolnosć za syć to nastaja.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Někotre systemy (na přikład MIUI) blokuja přistup k syći za nałožki w pozadku, tež z słužbu w předku. Na tajkich systemach baterisku optimizaciju za Tsuyu wupinće.</string>
-    <string name="home_root_title"><![CDATA[Z rootom startować]]></string>
-    <string name="home_root_description"><![CDATA[Jeli Magisk wužiwaće, móžeće %1$s spytać. Ma so w přichodźe za wužiwarjow roota město Tsuyu wužiwać. Existowace nałožki trjebaja małe změny, zo bychu %2$s wužiwali.]]></string>
     <string name="home_root_button_start">Startować</string>
-    <string name="home_root_button_restart">Znowa startować</string>
     <string name="home_app_management_title">Zrjadowanje nałožkow</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tłóčće, zo byšće dowolene nałožki zrjadował]]></string>
     <string name="home_app_management_empty">Nałožki, kotrež dowolnosć Shizuku žadaja abo podawaja, so tu zjewja.</string>
     <string name="home_automation_title">Tsuyu z nałožkami awtomatizacije kontrolować</string>
     <string name="home_automation_description">Nałožki kaž Tasker a MacroDroid móža Tsuyu z Intentami awtomatisce startować, zastajeć a jeho status kontrolować.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Schować</string>
     <string name="stealth_unhide">Pokazać</string>
     <string name="settings_title">Nastajenja</string>
-    <string name="settings_behavior">Zadźerženje</string>
     <string name="settings_category_start">Start</string>
     <string name="settings_category_on_demand">Jenož při potrjebje wuwjesć</string>
     <string name="settings_category_on_demand_summary">Wobaj hromadźe dawatej Tsuyu jenož běžeć, doniž wubrana aplikacija jón trjeba.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Po 1 hodźinje</string>
     <string name="idle_stop_4h">Po 4 hodźinach</string>
     <string name="log_idle_stop">Po njeaktiwnosći zastajene</string>
+    <string name="log_access_lost">Tsuyu je swoju lisćinu přistupow nałožkow zhubił. Nałožki dyrbja znowa prašeć, a jich wobmjezowanja su preč.</string>
     <string name="settings_remind_after_boot">Po nowym startowanju na startowanje dopomnić</string>
     <string name="settings_remind_after_boot_summary_boot">„Při startowanju grata startować“ problemy sam zdźěla</string>
     <string name="notification_service_start_open_app">Wočińće Tsuyu, zo byšće jón startował</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Pytajće w ^1, hač je so zmylk hižo zdźělił.</string>
     <string name="bug_report_dialog_link_issues">eksistowacych zdźělenkach</string>
     <string name="bug_report_dialog_method">Jeli konto maće, zdźělće zmylk, prošu, na ^1.</string>
-    <string name="bug_report_dialog_method_2">Hewak móžeće e-mejl pósłać.</string>
-    <string name="bug_report_dialog_button_email">E-mejl</string>
     <string name="snackbar_invalid_port">Port dyrbi mjez 1 a 65535 być</string>
     <string name="snackbar_battery_optimization_home">Startowanje při startowanju grata a Watchdog trjebataj wupinjenu baterisku optimizaciju.</string>
     <string name="snackbar_battery_optimization_settings">Wupinće baterisku optimizaciju, zo byšće tutu funkciju wužiwał.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Aktualizować</string>
     <string name="check_for_updates">Za aktualizacijemi pytać</string>
     <string name="update_latest_installed">Najnowša wersija je hižo instalowana</string>
-    <string name="update_check_failed">Pytanje za aktualizacijemi njeje so poradźiło</string>
+    <string name="update_check_failed">Pytanje za aktualizacijemi njeje so poradźiło. Přepruwujće internetny zwisk a spytajće pozdźišo hišće raz.</string>
     <string name="update_downloading">Aktualizacija so sćahuje…</string>
-    <string name="update_download_failed">Aktualizacija njeda so sćahnyć</string>
+    <string name="update_download_failed">Aktualizacija njeda so sćahnyć. Přepruwujće internetny zwisk a swobodny składowak.</string>
     <string name="update_success">Aktualizacija instalowana</string>
     <string name="update_failed">Aktualizacija je so njeporadźiła</string>
-    <string name="toast_no_email_app">Žadyn e-mejlowy nałožk namakany</string>
     <string name="toast_shizuku_already_starting">Tsuyu so hižo w pozadku startuje</string>
     <string name="toast_accessibility_tv_only">Tuta słužba je jenož za telewizory myslena</string>
     <string name="toast_pairing_timeout">Čas za zwjazanje je přešoł</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Změny</string>
     <string name="about_dialog_button_close">Začinić</string>
     <string name="about_view_source_code"><![CDATA[Žórłowy kod na %s pokazać]]></string>
-    <string name="buy_me_a_coffee">Kofej kupić</string>
     <string name="start">Startować</string>
     <string name="stop">Zastajić</string>
-    <string name="action_stop">Tsuyu zastajić</string>
     <string name="dialog_stop_message">Tsuyu so zastaji.</string>
-    <string name="notification_channel_service_status">Status startowanja</string>
     <string name="notification_service_starting">Tsuyu so startuje…</string>
     <string name="notification_service_start_failed">Tsuyu njeje so startować móhło.</string>
     <string name="start_failed_no_binder">Słužba je so startowała, ale njeje w běhu jedneje mjeńšiny wotmołwiła. Spytajće hišće raz. Jeli so to kóždy raz stawa, pokazuje Diagnostika, što waš grat trjeba.</string>
     <string name="start_failed_no_binder_oppo">Słužba je so startowała, ale njeje wotmołwiła. ColorOS, OxygenOS a realme UI ju blokuja, doniž „Dohladowanje prawow znjemóžnić“ (ColorOS 17: \"Disable system optimization\") we wuwiwarskich opcijach zapinjene njeje. Zapinće to a startujće potom znowa.</string>
     <string name="start_failed_other">Diagnostika pokazuje, što faluje. Techniske podrobnosće su w logu.</string>
     <string name="notification_service_start_no_root">Přistup roota njeje so dał.</string>
-    <string name="notification_working">Dźěła…</string>
     <string name="notification_channel_adb_pairing">Zwjazanje bjezdrótneho debugowanja</string>
     <string name="notification_adb_pairing_input_paring_code">Kod zwjazanja zapisać</string>
     <string name="notification_adb_pairing_searching_for_service_title">Pyta so słužba zwjazanja</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Čaka so na přichodny pospyt</string>
     <string name="wadb_permission_error_notification_title">Dowolnosć feluje</string>
     <string name="wadb_permission_error_notification_content">Startowanje při startowanju grata trjeba dowolnosć WRITE_SECURE_SETTINGS. Tłóčće, zo byšće widźał, kak so da.</string>
-    <string name="wadb_notification_channel">Awtomatiske startowanje přez ADB</string>
     <string name="watchdog_running">Watchdog běži</string>
     <string name="watchdog_turn_off">Wupinyć</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu je so spadnyło</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog je Tsuyu znowa startował. Tłóčće, zo byšće widźał, kak so dalše spadnjenja wobeńdu.</string>
+    <string name="watchdog_paused_text">Tsuyu je so někotre razy po sebi skónčił, tohodla Watchdog pawzuje. Za 15 mjeńšin spyta znowa.</string>
+    <string name="watchdog_turned_off">Watchdog je wupinjeny</string>
+    <string name="watchdog_turn_on_again">Zaso zapinyć:</string>
+    <string name="watchdog_after_reboot">Po nowostarće</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Warnowanja wupinyć</string>
     <string name="success">Wuspěch</string>
     <string name="error">Zmylk</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Nastroje</string>
     <string name="home_status_stopped_summary">Nałožki, kotrež Tsuyu wužiwaja, fungujetej jenož, mjeztym zo Tsuyu běži.</string>
+    <string name="home_status_stopped_other_user">Startujće Tsuyu w hłownym profilu.</string>
     <string name="home_status_waiting_wifi">Čaka so na WLAN. Tsuyu startuje awtomatisce, hdyž je WLAN zwjazany.</string>
     <string name="home_status_boot_started">Při startowanju grata awtomatisce startowany, %1$s</string>
     <string name="home_status_started_update">Po aktualizaciji znowa startowany, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Zastajić</string>
     <string name="home_setup_title">Tsuyu nastajić</string>
     <string name="home_setup_summary">Jenož jónu trěbne.</string>
-    <string name="home_setup_dev_options">Wuwiwarske opcije zapinyć</string>
-    <string name="home_setup_dev_options_summary">Pod „Wo telefonje“ sydom króć na „Čisło wersije“ tłóčić.</string>
-    <string name="home_setup_dev_options_done">Wuwiwarske opcije su zapinjene</string>
     <string name="home_setup_pair">Z tutym gratom zwjazać</string>
     <string name="home_setup_pair_summary">Kod zwjazanja z bjezdrótneho debugowanja w zdźělence zapisać.</string>
     <string name="home_setup_start">Tsuyu startować</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Hotowy k startowanju</string>
     <string name="home_check_title_warning">Prjedy hač startujeće</string>
     <string name="home_check_root">Přistup roota je k dispoziciji</string>
-    <string name="home_check_dev_options_off">Wuwiwarske opcije su wupinjene</string>
     <string name="home_check_wifi">Z WLAN zwjazany</string>
     <string name="home_check_no_wifi">Njezwjazany z WLAN</string>
     <string name="home_check_no_wifi_summary">Bjezdrótne debugowanje trjeba syć WLAN.</string>
@@ -479,8 +460,10 @@
     <string name="settings_app_lock">Tsuyu zawrěć</string>
     <string name="settings_app_lock_summary">Za biometriju abo zawěru wobrazowki prašeć, hdyž so Tsuyu wočini, a zaso po jednej mjeńšinje w pozadku</string>
     <string name="settings_announce_state">Změny stawa wozjewić</string>
-    <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) nałožkam za awtomatizaciju pósłać</string>
-    <string name="stealth_key_saved">Podpisowy kluč je so pódla APK jako %1$s składował. Schowana wersija so před prěnjej aktualizaciju za tutej dataju praša. Njedźělće ju z nikim.</string>
+    <string name="settings_announce_state_summary">Broadcast %1$s z extra \"state\" (running, stopped, crashed) pósłać. Kóždy nałožk móže jón přijimować.</string>
+    <string name="stealth_key_saved">Podpisowy kluč je so pódla APK jako %1$s składował. Schowana wersija so před prěnjej aktualizaciju za tutej dataju praša a njemóže so bjez njeje aktualizować. Druhe nałožki ju njesmědźa dóstać: přesuńće ju na městno, kotrež njemóža čitać.</string>
+    <string name="stealth_key_deleted">Tsuyu ma nětko swój podpisowy kluč a je dataju zhašał.</string>
+    <string name="stealth_key_delete">Tsuyu ma nětko swój podpisowy kluč. Zhašejće dataju %1$s, zo by žadyn druhi nałožk ju wužiwać njemóhł.</string>
     <string name="stealth_key_needed">Schowana wersija trjeba swój podpisowy kluč, zo by so aktualizowała. Wubjerće dataju %1$s, kotraž je so hromadźe z APK składowała.</string>
     <string name="stealth_key_mismatch">Tuta dataja njeje podpisowy kluč tutoho nałožka.</string>
     <string name="notification_channel_auth_errors">Zmylki awtentifikacije</string>
@@ -492,7 +475,7 @@
     <string name="access_log_shell">Shell-přikazy</string>
     <string name="access_log_user_service">Wužiwarska słužba</string>
     <string name="scopes_title">Dowoleny přistup</string>
-    <string name="scopes_note">Nałožk, kotryž smě shell-přikazy abo wužiwarske słužby wužiwać, móže tež wšo druhe činić. Změnjenje systemowych kajkosćow płaći jako shell-přikaz. Jich čitanje je přeco dowolene.</string>
+    <string name="scopes_note">Nałožk, kotryž smě shell-přikazy abo wužiwarske słužby wužiwać, móže tež wšo druhe činić. Ze systemowymi słužbami docpěje tež najwjetši dźěl toho druheho. Změnjenje systemowych kajkosćow płaći jako shell-přikaz. Jich čitanje je přeco dowolene.</string>
     <string name="scope_binder">Systemowe słužby</string>
     <string name="scope_packages">Nałožki abo jich dźěle zamróžeć, schować, přetorhnyć a zastajić</string>
     <string name="scope_install">Nałožki instalować a deinstalować</string>
@@ -526,7 +509,7 @@
     <string name="service_phone">Telefon a mobilna syć</string>
     <string name="service_sms">SMS-powěsće</string>
     <string name="scopes_services_note">Doniž su shell-přikazy abo wužiwarske słužby dowolene, móže nałožk tute wobmjezowanje wobeńć. Wupińće wobě, jeli ma wobmjezowanje wěsće płaćić. Někotre nałožki pak je trjebaja, zo bychu fungowali.</string>
-    <string name="scopes_not_saved">Změna njeda so składować.</string>
+    <string name="scopes_not_saved">Změna njeda so składować. Přepruwujće, hač Tsuyu běži, a spytajće hišće raz.</string>
     <string name="scope_template">Předłoha</string>
     <string name="scope_template_everything">Wšitko</string>
     <string name="scope_template_no_shell">Bjez shell</string>
@@ -548,6 +531,7 @@
     <string name="usage_notification_one">%1$s wužiwa Tsuyu</string>
     <string name="usage_notification_many">Nałožki, kotrež Tsuyu wužiwaja: %1$d</string>
     <string name="settings_revoke_unused">Přistup njewužiwanym nałožkam zebrać</string>
+    <string name="settings_revoke_unused_summary">Liči jenož čas, w kotrymž Tsuyu běži.</string>
     <string name="settings_new_app_template">Předłoha za nowe nałožki</string>
     <string name="revoke_unused_after_days">Po %1$d dnjach</string>
     <string name="log_access_revoked_unused">%1$s: přistup zebrany, dołho njewužiwany</string>
@@ -568,7 +552,7 @@
     <string name="settings_backup_restore">Wobnowić</string>
     <string name="backup_restore_offer">Rjadowak za zawěsćenja z prjedawšeho časa je so namakał. Wobnowić?</string>
     <string name="backup_saved">Zawěsćenje składowane: %1$s</string>
-    <string name="backup_failed">Zawěsćenje njeda so składować</string>
+    <string name="backup_failed">Zawěsćenje njeda so składować. Přepruwujće, hač zawěsćenski rjadowak hišće eksistuje a hač Tsuyu běži.</string>
     <string name="backup_none">Žane płaćiwe zawěsćenje namakane</string>
     <string name="backup_empty_folder">Žane zawěsćenje w rjadowaku \"%1$s\". Wubjer rjadowak ze swojimi zawěsćenjemi pod Rjadowak za zawěsćenja.</string>
     <string name="backup_last">Poslednje zawěsćenje: %1$s</string>
@@ -586,4 +570,5 @@
     <string name="notification_auth_signer_title">Nałožk za awtomatizaciju je so změnił</string>
     <string name="notification_auth_signer_message">Nałožk, kotryž je Intent pósłał, je hinak podpisany hač prjedy. Jeli jemu dowěrjeće, wutworće Token znowa pod „Intenty pokazać“.</string>
     <string name="covered_tap">Wokno druheho nałoženja zakrywa tute wokno. Začińće jo a podótkńće so hišće raz.</string>
+    <string name="covered_tap_list">Abo dowolće nałoženje w lisćinje Tsuyu.</string>
 </resources>

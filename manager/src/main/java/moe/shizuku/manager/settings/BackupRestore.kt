@@ -1,5 +1,8 @@
 package moe.shizuku.manager.settings
 
+import android.icu.util.MeasureUnit
+import android.icu.util.Measure
+import android.icu.text.MeasureFormat
 import android.app.KeyguardManager
 import android.content.ComponentName
 import android.net.Uri
@@ -8,6 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -80,6 +84,10 @@ private val SECURITY_TITLES = mapOf(
     "activity_log" to R.string.settings_activity_log,
     ShizukuSettings.Keys.KEY_UPDATE_MODE to R.string.check_for_updates,
     "update_auto_install" to R.string.settings_update_auto_install,
+    ShizukuSettings.Keys.KEY_IDLE_STOP to R.string.settings_idle_stop,
+    "announce_state" to R.string.settings_announce_state,
+    "start_on_app" to R.string.settings_start_on_app,
+    "start_on_app_packages" to R.string.settings_start_on_app_apps,
 )
 
 // Nothing is restored before the user has seen which apps get which access.
@@ -113,7 +121,9 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
             list(R.string.backup_restore_changed, changes.filterValues { it !is Boolean } + templates) { key, new ->
                 ": " + when (new) {
                     0 -> activity.getString(R.string.off)
-                    is Int -> if (key != ShizukuSettings.Keys.KEY_UPDATE_MODE) activity.getString(R.string.revoke_unused_after_days, new)
+                    is Int -> if (key == ShizukuSettings.Keys.KEY_IDLE_STOP)
+                        MeasureFormat.getInstance(activity.resources.configuration.locales[0], MeasureFormat.FormatWidth.WIDE).format(Measure(new, MeasureUnit.MINUTE))
+                        else if (key != ShizukuSettings.Keys.KEY_UPDATE_MODE) activity.getString(R.string.revoke_unused_after_days, new)
                         else activity.getString(if (new == ShizukuSettings.UpdateMode.BETA) R.string.settings_update_beta else R.string.settings_update_stable)
                     is String -> ScopeTemplates.title(activity, new) ?: activity.getString(R.string.scope_template_everything)
                     else -> (new as Set<*>).joinToString { sanitizeLabel(it.toString()) }.ifEmpty { activity.getString(R.string.off) }
@@ -137,7 +147,8 @@ private fun confirmRestore(activity: FragmentActivity, name: String, file: Uri) 
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 activity.askBeforeRestore(plan.data.settings) {
-                    activity.lifecycleScope.launch {
+                    // Not in the scope of the screen: rebuilt meanwhile, it would leave the settings stored but not applied.
+                    CoroutineScope(Dispatchers.Main).launch {
                         val hadTcpMode = ShizukuSettings.getTcpMode()
                         val restored = withContext(Dispatchers.IO) { runCatching { Backup.apply(activity, plan, name) }.getOrDefault(emptyList()) }
                         restored.forEach { ActivityLog.add(ActivityLog.Event.ACCESS_GRANTED, UsageInsight.label(it.packageName)) }
@@ -172,10 +183,7 @@ private fun applySettings(activity: FragmentActivity, keys: Set<String>, tcpMode
     if (ShizukuSettings.Keys.KEY_WATCHDOG in keys) ShizukuSettings.setWatchdog(activity, ShizukuSettings.getWatchdog())
     // A backup does not carry the access that the switch gets.
     if (ShizukuSettings.getStartOnApp()) StartOnApp.allowUsageAccess(activity)
-    activity.packageManager.setComponentEnabled(
-        ComponentName(activity, BootReminderReceiver::class.java),
-        ShizukuSettings.getRemindAfterBoot() && !ShizukuSettings.getStartOnBoot(activity)
-    )
+    BootReminderReceiver.sync(activity)
     UpdateCheckWorker.schedule(activity)
     BackupWorker.schedule(activity)
     TrustedWifi.updateWatch(activity)
@@ -184,12 +192,12 @@ private fun applySettings(activity: FragmentActivity, keys: Set<String>, tcpMode
     LocaleDelegate.defaultLocale = ShizukuSettings.getLocale()
     fun redraw() {
         AppCompatDelegate.setDefaultNightMode(ShizukuSettings.getNightMode())
-        activity.recreate()
+        if (!activity.isDestroyed) activity.recreate()
     }
     if (!tcpModeTurnedOff) return redraw()
     // Also remembers the port that is open now, which the next start closes. The stored setting alone would leave it open.
     ShizukuSettings.setTcpMode(false)
-    if (EnvironmentUtils.getAdbTcpPort() <= 0) return redraw()
+    if (EnvironmentUtils.getAdbTcpPort() <= 0 || activity.isFinishing || activity.isDestroyed) return redraw()
     AppAlertDialogBuilder(activity)
         .setTitle(R.string.settings_restart_dialog_title)
         .setMessage(HtmlCompat.fromHtml(activity.getString(R.string.settings_restart_dialog_message) +

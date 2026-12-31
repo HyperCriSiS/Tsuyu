@@ -20,7 +20,8 @@ fun Context.showAccessibilityDialog() {
 
     val installer = packageManager.getInstallerPackageName(packageName)
     val isInstalledByPlayOrAdb = (installer == "com.android.vending") || (installer == null)
-    val hasAccessRestrictedSettings = isInstalledByPlayOrAdb || Build.VERSION.SDK_INT > Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+    // The restriction came with Android 13.
+    val hasAccessRestrictedSettings = isInstalledByPlayOrAdb || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || Build.VERSION.SDK_INT > Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 
     if (isAccessibilityEnabled()) {
         showNavigateDialog()
@@ -50,7 +51,7 @@ private fun Context.showPermissionDialog() {
                 permissionName,
                 styledPermissionCommand,
             ),
-        ).setPositiveButton("Continue") { _, _ -> showEnableDialog() }
+        ).setPositiveButton(android.R.string.ok) { _, _ -> showEnableDialog() }
         .setNegativeButton(android.R.string.cancel, null)
         .show()
 }

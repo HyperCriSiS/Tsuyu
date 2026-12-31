@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s không chạy</string>
     <string name="home_status_service_version">Phiên bản %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Phiên bản %2$s, %1$s<br>Khởi động lại để cập nhật lên phiên bản %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Khởi động bằng máy tính]]></string>
-    <string name="home_adb_description"><![CDATA[Nếu không có root, Tsuyu được khởi động bằng adb từ máy tính. Bạn cần làm lại sau mỗi lần khởi động lại thiết bị. Xem chi tiết trong <b><a href=\"%1$s\">phần trợ giúp</a></b>.]]></string>
     <string name="home_adb_button_view_help">Đọc trợ giúp</string>
     <string name="start_computer_steps"><![CDATA[1. Bật \"Gỡ lỗi USB\" trong \"Tùy chọn nhà phát triển\".<br>2. Kết nối thiết bị này với máy tính bằng cáp USB và cho phép máy tính trên màn hình này.<br>3. Chạy lệnh này trong terminal trên máy tính. Lệnh này cần <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Cửa sổ này sẽ đóng khi Tsuyu đã chạy.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Sao chép</string>
     <string name="home_adb_dialog_view_command_button_send">Gửi</string>
-    <string name="home_wireless_adb_title"><![CDATA[Khởi động bằng tính năng gỡ lỗi không dây]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Trên Android 11 trở lên, Tsuyu có thể khởi động bằng tính năng gỡ lỗi không dây ngay trên thiết bị này mà không cần máy tính.<p>Hãy đọc hướng dẫn từng bước trước.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Trước Android 11, chỉ có thể bật tính năng gỡ lỗi không dây từ máy tính.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Hướng dẫn từng bước</string>
     <string name="dialog_adb_discovery">Đang tìm tính năng gỡ lỗi không dây</string>
     <string name="dialog_adb_discovery_message">Hãy bật “Gỡ lỗi không dây” trong “Tùy chọn nhà phát triển”. Tính năng này tự tắt khi mạng thay đổi.\n\nLưu ý: Đừng tắt “Tùy chọn nhà phát triển” hoặc “Gỡ lỗi USB”, nếu không Tsuyu sẽ dừng.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Nếu quá trình tìm không kết thúc, hãy tắt rồi bật lại “Gỡ lỗi không dây”.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Hãy mở chế độ chia đôi màn hình trước.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android yêu cầu hộp thoại ghép nối luôn hiển thị. Chỉ chế độ chia đôi màn hình mới hiển thị cùng lúc ứng dụng này và hộp thoại của hệ thống.</string>
     <string name="adb_error_key_store">Không thể tạo khóa cho tính năng gỡ lỗi không dây.\nKeyStore của thiết bị này có thể bị hỏng.</string>
-    <string name="adb_stopping_tcp">Đang đóng cổng TCP</string>
-    <string name="adb_error_stop_tcp">Không thể dừng ADB qua TCP</string>
+    <string name="adb_error_stop_tcp">Không thể đóng cổng TCP của ADB. Hãy tắt rồi bật lại gỡ lỗi USB để đóng cổng.</string>
     <string name="adb_pair_required">Hãy ghép nối trước.</string>
     <string name="enable">Bật</string>
     <string name="development_settings">Tùy chọn nhà phát triển</string>
     <string name="notification_settings">Cài đặt thông báo</string>
-    <string name="adb_pairing_tutorial_title">Ghép nối Tsuyu với thiết bị của bạn</string>
     <string name="adb_pairing_tutorial_content_notification">Một thông báo từ Tsuyu sẽ hướng dẫn bạn ghép nối.</string>
     <string name="adb_pairing_tutorial_content_steps">Mở “Tùy chọn nhà phát triển”, rồi bật “Gỡ lỗi USB” và “Gỡ lỗi không dây”.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Nhấn vào dòng chữ “Gỡ lỗi không dây”, rồi nhấn “Ghép nối thiết bị bằng mã ghép nối”. Nhập mã trong thông báo.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Quay lại Tsuyu và khởi động ứng dụng.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu cần truy cập mạng cục bộ. Quyền mạng kiểm soát việc này.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Một số hệ thống (như MIUI) chặn truy cập mạng của ứng dụng chạy nền, kể cả khi có dịch vụ nền trước. Trên các hệ thống này, hãy tắt tối ưu hóa pin cho Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Khởi động bằng root]]></string>
-    <string name="home_root_description"><![CDATA[Nếu dùng Magisk, bạn có thể thử %1$s. Trong tương lai, nó sẽ thay thế Tsuyu cho người dùng root. Các ứng dụng hiện có cần chỉnh sửa nhỏ để dùng %2$s.]]></string>
     <string name="home_root_button_start">Khởi động</string>
-    <string name="home_root_button_restart">Khởi động lại</string>
     <string name="home_app_management_title">Quản lý ứng dụng</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Nhấn để quản lý các ứng dụng được cho phép]]></string>
     <string name="home_app_management_empty">Các ứng dụng yêu cầu hoặc khai báo quyền Shizuku sẽ hiện ở đây.</string>
     <string name="home_automation_title">Điều khiển Tsuyu bằng ứng dụng tự động hóa</string>
     <string name="home_automation_description">Các ứng dụng như Tasker và MacroDroid có thể tự động khởi động, dừng Tsuyu và kiểm tra trạng thái của nó bằng Intent.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Ẩn</string>
     <string name="stealth_unhide">Hiện</string>
     <string name="settings_title">Cài đặt</string>
-    <string name="settings_behavior">Hành vi</string>
     <string name="settings_category_start">Khởi động</string>
     <string name="settings_category_on_demand">Chỉ chạy khi cần</string>
     <string name="settings_category_on_demand_summary">Khi dùng cùng nhau, Tsuyu chỉ chạy khi một ứng dụng đã chọn cần đến.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Sau 1 giờ</string>
     <string name="idle_stop_4h">Sau 4 giờ</string>
     <string name="log_idle_stop">Đã dừng sau khi không hoạt động</string>
+    <string name="log_access_lost">Tsuyu đã mất danh sách quyền truy cập của ứng dụng. Các ứng dụng phải yêu cầu lại và các giới hạn của chúng đã mất.</string>
     <string name="settings_remind_after_boot">Nhắc tôi khởi động sau khi khởi động lại thiết bị</string>
     <string name="settings_remind_after_boot_summary_boot">“Khởi động cùng thiết bị” tự báo khi có sự cố</string>
     <string name="notification_service_start_open_app">Mở Tsuyu để khởi động</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Tìm trong ^1 để xem lỗi đã được báo cáo chưa.</string>
     <string name="bug_report_dialog_link_issues">các báo cáo hiện có</string>
     <string name="bug_report_dialog_method">Nếu có tài khoản, hãy báo lỗi trên ^1.</string>
-    <string name="bug_report_dialog_method_2">Nếu không, bạn có thể gửi email.</string>
-    <string name="bug_report_dialog_button_email">Email</string>
     <string name="snackbar_invalid_port">Cổng phải nằm trong khoảng từ 1 đến 65535</string>
     <string name="snackbar_battery_optimization_home">Khởi động cùng thiết bị và Watchdog cần tắt tối ưu hóa pin.</string>
     <string name="snackbar_battery_optimization_settings">Hãy tắt tối ưu hóa pin để dùng tính năng này.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Cập nhật</string>
     <string name="check_for_updates">Kiểm tra bản cập nhật</string>
     <string name="update_latest_installed">Đã cài phiên bản mới nhất</string>
-    <string name="update_check_failed">Không thể kiểm tra bản cập nhật</string>
+    <string name="update_check_failed">Không thể kiểm tra bản cập nhật. Hãy kiểm tra kết nối internet và thử lại sau.</string>
     <string name="update_downloading">Đang tải bản cập nhật…</string>
-    <string name="update_download_failed">Không thể tải bản cập nhật</string>
+    <string name="update_download_failed">Không thể tải bản cập nhật. Hãy kiểm tra kết nối internet và bộ nhớ trống.</string>
     <string name="update_success">Đã cài bản cập nhật</string>
     <string name="update_failed">Cập nhật không thành công</string>
-    <string name="toast_no_email_app">Không tìm thấy ứng dụng email</string>
     <string name="toast_shizuku_already_starting">Tsuyu đang khởi động ở chế độ nền</string>
     <string name="toast_accessibility_tv_only">Dịch vụ này chỉ dành cho TV</string>
     <string name="toast_pairing_timeout">Ghép nối đã hết thời gian chờ</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Nhật ký thay đổi</string>
     <string name="about_dialog_button_close">Đóng</string>
     <string name="about_view_source_code"><![CDATA[Xem mã nguồn tại %s]]></string>
-    <string name="buy_me_a_coffee">Mời tôi một ly cà phê</string>
     <string name="start">Khởi động</string>
     <string name="stop">Dừng</string>
-    <string name="action_stop">Dừng Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu sẽ dừng.</string>
-    <string name="notification_channel_service_status">Trạng thái khởi động</string>
     <string name="notification_service_starting">Tsuyu đang khởi động…</string>
     <string name="notification_service_start_failed">Tsuyu không thể khởi động.</string>
     <string name="start_failed_no_binder">Dịch vụ đã được khởi động nhưng không phản hồi trong vòng một phút. Hãy thử lại. Nếu lần nào cũng vậy, \"Chẩn đoán\" sẽ cho biết thiết bị của bạn cần gì.</string>
     <string name="start_failed_no_binder_oppo">Dịch vụ đã được khởi động nhưng không phản hồi. ColorOS, OxygenOS và realme UI chặn dịch vụ cho đến khi bật \"Tắt giám sát quyền\" (ColorOS 17: \"Disable system optimization\") trong \"Tùy chọn nhà phát triển\". Hãy bật tùy chọn này rồi khởi động lại.</string>
     <string name="start_failed_other">\"Chẩn đoán\" cho biết còn thiếu gì. Chi tiết kỹ thuật nằm trong Log.</string>
     <string name="notification_service_start_no_root">Chưa được cấp quyền truy cập root.</string>
-    <string name="notification_working">Đang xử lý…</string>
     <string name="notification_channel_adb_pairing">Ghép nối gỡ lỗi không dây</string>
     <string name="notification_adb_pairing_input_paring_code">Nhập mã ghép nối</string>
     <string name="notification_adb_pairing_searching_for_service_title">Đang tìm dịch vụ ghép nối</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Đang chờ lần thử tiếp theo</string>
     <string name="wadb_permission_error_notification_title">Thiếu quyền</string>
     <string name="wadb_permission_error_notification_content">Khởi động cùng thiết bị cần quyền WRITE_SECURE_SETTINGS. Nhấn để xem cách cấp quyền.</string>
-    <string name="wadb_notification_channel">Tự động khởi động qua ADB</string>
     <string name="watchdog_running">Watchdog đang chạy</string>
     <string name="watchdog_turn_off">Tắt</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu bị lỗi</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog đã khởi động lại Tsuyu. Nhấn để xem cách tránh lỗi tiếp theo.</string>
+    <string name="watchdog_paused_text">Tsuyu đã dừng nhiều lần liên tiếp nên Watchdog tạm dừng. Watchdog sẽ thử lại sau 15 phút.</string>
+    <string name="watchdog_turned_off">Đã tắt Watchdog</string>
+    <string name="watchdog_turn_on_again">Bật lại:</string>
+    <string name="watchdog_after_reboot">Sau khi khởi động lại</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Tắt cảnh báo</string>
     <string name="success">Thành công</string>
     <string name="error">Lỗi</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Công cụ</string>
     <string name="home_status_stopped_summary">Các ứng dụng dùng Tsuyu chỉ hoạt động khi Tsuyu đang chạy.</string>
+    <string name="home_status_stopped_other_user">Khởi động Tsuyu trong hồ sơ chính.</string>
     <string name="home_status_waiting_wifi">Đang chờ Wi-Fi. Tsuyu sẽ tự khởi động ngay khi có kết nối Wi-Fi.</string>
     <string name="home_status_boot_started">Tự động khởi động cùng thiết bị, %1$s</string>
     <string name="home_status_started_update">Đã khởi động lại sau khi cập nhật, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Dừng</string>
     <string name="home_setup_title">Thiết lập Tsuyu</string>
     <string name="home_setup_summary">Chỉ cần làm một lần.</string>
-    <string name="home_setup_dev_options">Bật tùy chọn nhà phát triển</string>
-    <string name="home_setup_dev_options_summary">Trong Giới thiệu về điện thoại, nhấn vào Số bản dựng bảy lần.</string>
-    <string name="home_setup_dev_options_done">Tùy chọn nhà phát triển đã bật</string>
     <string name="home_setup_pair">Ghép nối với thiết bị này</string>
     <string name="home_setup_pair_summary">Nhập mã ghép nối từ Gỡ lỗi không dây vào thông báo.</string>
     <string name="home_setup_start">Khởi động Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Sẵn sàng khởi động</string>
     <string name="home_check_title_warning">Trước khi bắt đầu</string>
     <string name="home_check_root">Có quyền truy cập root</string>
-    <string name="home_check_dev_options_off">Tùy chọn nhà phát triển đang tắt</string>
     <string name="home_check_wifi">Đã kết nối Wi-Fi</string>
     <string name="home_check_no_wifi">Chưa kết nối Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Gỡ lỗi không dây cần có mạng Wi-Fi.</string>
@@ -476,8 +457,10 @@
     <string name="settings_app_lock">Khóa Tsuyu</string>
     <string name="settings_app_lock_summary">Yêu cầu sinh trắc học hoặc khóa màn hình khi mở Tsuyu và yêu cầu lại sau một phút chạy trong nền</string>
     <string name="settings_announce_state">Thông báo thay đổi trạng thái</string>
-    <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed) đến các ứng dụng tự động hóa</string>
-    <string name="stealth_key_saved">Khóa ký đã được lưu bên cạnh APK với tên %1$s. Phiên bản ẩn sẽ yêu cầu tệp này trước lần cập nhật đầu tiên. Đừng chia sẻ tệp này.</string>
+    <string name="settings_announce_state_summary">Gửi broadcast %1$s kèm extra \"state\" (running, stopped, crashed). Ứng dụng nào cũng có thể nhận.</string>
+    <string name="stealth_key_saved">Khóa ký đã được lưu bên cạnh APK với tên %1$s. Phiên bản ẩn sẽ yêu cầu tệp này trước lần cập nhật đầu tiên và không thể tự cập nhật nếu thiếu nó. Ứng dụng khác không được có tệp này: hãy chuyển nó đến nơi chúng không đọc được.</string>
+    <string name="stealth_key_deleted">Tsuyu đã có khóa ký của mình và đã xóa tệp.</string>
+    <string name="stealth_key_delete">Tsuyu đã có khóa ký của mình. Hãy xóa tệp %1$s để không ứng dụng nào khác dùng được.</string>
     <string name="stealth_key_needed">Phiên bản ẩn cần khóa ký của nó để tự cập nhật. Hãy chọn tệp %1$s đã được lưu cùng với APK.</string>
     <string name="stealth_key_mismatch">Tệp này không phải là khóa ký của ứng dụng này.</string>
     <string name="notification_channel_auth_errors">Lỗi xác thực</string>
@@ -489,7 +472,7 @@
     <string name="access_log_shell">Lệnh shell</string>
     <string name="access_log_user_service">Dịch vụ người dùng</string>
     <string name="scopes_title">Quyền truy cập được phép</string>
-    <string name="scopes_note">Ứng dụng được dùng lệnh shell hoặc dịch vụ người dùng cũng có thể làm mọi việc khác. Thay đổi thuộc tính hệ thống được tính là lệnh shell. Việc đọc chúng luôn được cho phép.</string>
+    <string name="scopes_note">Ứng dụng được dùng lệnh shell hoặc dịch vụ người dùng cũng có thể làm mọi việc khác. Với dịch vụ hệ thống, ứng dụng cũng làm được phần lớn những việc còn lại. Thay đổi thuộc tính hệ thống được tính là lệnh shell. Việc đọc chúng luôn được cho phép.</string>
     <string name="scope_binder">Dịch vụ hệ thống</string>
     <string name="scope_packages">Đóng băng, ẩn, tạm ngưng và dừng ứng dụng hoặc các thành phần của ứng dụng</string>
     <string name="scope_install">Cài đặt và gỡ cài đặt ứng dụng</string>
@@ -523,7 +506,7 @@
     <string name="service_phone">Điện thoại và mạng di động</string>
     <string name="service_sms">Tin nhắn văn bản</string>
     <string name="scopes_services_note">Khi lệnh shell hoặc dịch vụ người dùng còn được cho phép, ứng dụng có thể vượt qua giới hạn này. Hãy tắt cả hai nếu giới hạn phải có hiệu lực. Tuy nhiên, một số ứng dụng cần chúng để hoạt động.</string>
-    <string name="scopes_not_saved">Không thể lưu thay đổi.</string>
+    <string name="scopes_not_saved">Không thể lưu thay đổi. Hãy kiểm tra xem Tsuyu đang chạy rồi thử lại.</string>
     <string name="scope_template">Mẫu</string>
     <string name="scope_template_everything">Tất cả</string>
     <string name="scope_template_no_shell">Không có shell</string>
@@ -545,6 +528,7 @@
     <string name="usage_notification_one">%1$s đang dùng Tsuyu</string>
     <string name="usage_notification_many">%1$d ứng dụng đang dùng Tsuyu</string>
     <string name="settings_revoke_unused">Thu hồi quyền truy cập của ứng dụng không dùng</string>
+    <string name="settings_revoke_unused_summary">Chỉ tính thời gian Tsuyu đang chạy.</string>
     <string name="settings_new_app_template">Mẫu cho ứng dụng mới</string>
     <string name="revoke_unused_after_days">Sau %1$d ngày</string>
     <string name="log_access_revoked_unused">%1$s: đã thu hồi quyền truy cập, lâu không dùng</string>
@@ -565,7 +549,7 @@
     <string name="settings_backup_restore">Khôi phục</string>
     <string name="backup_restore_offer">Đã tìm thấy một thư mục sao lưu từ trước. Khôi phục?</string>
     <string name="backup_saved">Đã lưu bản sao lưu: %1$s</string>
-    <string name="backup_failed">Không thể lưu bản sao lưu</string>
+    <string name="backup_failed">Không thể lưu bản sao lưu. Hãy kiểm tra xem thư mục sao lưu còn tồn tại và Tsuyu đang chạy.</string>
     <string name="backup_none">Không tìm thấy bản sao lưu hợp lệ</string>
     <string name="backup_empty_folder">Không có bản sao lưu nào trong thư mục \"%1$s\". Chọn thư mục chứa bản sao lưu của bạn trong Thư mục sao lưu.</string>
     <string name="backup_last">Bản sao lưu gần nhất: %1$s</string>
@@ -583,4 +567,5 @@
     <string name="notification_auth_signer_title">Ứng dụng tự động hóa đã thay đổi</string>
     <string name="notification_auth_signer_message">Ứng dụng gửi Intent được ký khác với trước đây. Nếu bạn tin tưởng ứng dụng này, hãy tạo lại Token tại “Xem Intent”.</string>
     <string name="covered_tap">Cửa sổ của ứng dụng khác đang che cửa sổ này. Hãy đóng cửa sổ đó rồi nhấn lại.</string>
+    <string name="covered_tap_list">Hoặc cho phép ứng dụng trong danh sách của Tsuyu.</string>
 </resources>

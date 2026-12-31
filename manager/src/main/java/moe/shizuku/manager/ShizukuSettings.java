@@ -16,6 +16,7 @@ import java.lang.annotation.Retention;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.Set;
+import moe.shizuku.manager.receiver.WatchdogReturnReceiver;
 import moe.shizuku.manager.service.WatchdogService;
 import moe.shizuku.manager.receiver.BootCompleteReceiver;
 import moe.shizuku.manager.receiver.ManualStartReceiver;
@@ -45,6 +46,7 @@ public class ShizukuSettings {
         public static final String KEY_SERVER_EXPECTED_BOOT = "server_expected_boot";
         // Not "close_tcp_port": that was a plain flag, which says nothing about which port to close.
         public static final String KEY_CLOSE_TCP_PORT = "close_tcp_port_at";
+        public static final String KEY_WIRELESS_ON_FOR_SEARCH = "wireless_on_for_search_boot";
         public static final String KEY_TCP_MODE = "tcp_mode";
         public static final String KEY_ADB_ROOT = "adb_root";
         public static final String KEY_TCP_PORT = "tcp_port";
@@ -356,6 +358,7 @@ public class ShizukuSettings {
     }
 
     public static void setWatchdog(Context context, boolean enable) {
+        WatchdogReturnReceiver.forget(context);
         if (enable) {
             WatchdogService.start(context);
         } else {
@@ -435,6 +438,17 @@ public class ShizukuSettings {
     static String tcpPortId(int port, int boot) {
         return port + ":" + boot;
     }
+
+    /** Whether a search for the port has turned wireless debugging on and has to turn it off again. Forgotten with a reboot. */
+    public static boolean getWirelessOnForSearch() {
+        return getLocalPreferences().getInt(Keys.KEY_WIRELESS_ON_FOR_SEARCH, NO_BOOT) == ShizukuStateMachine.INSTANCE.currentBoot();
+    }
+
+    public static void setWirelessOnForSearch(boolean on) {
+        getLocalPreferences().edit().putInt(Keys.KEY_WIRELESS_ON_FOR_SEARCH, on ? ShizukuStateMachine.INSTANCE.currentBoot() : NO_BOOT).apply();
+    }
+
+    private static final int NO_BOOT = -2;
 
     /** Whether the TCP port that is open now is the one that turning TCP mode off was to close. */
     public static boolean getCloseTcpPort() {

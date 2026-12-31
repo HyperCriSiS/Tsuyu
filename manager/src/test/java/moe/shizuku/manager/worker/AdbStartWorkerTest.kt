@@ -51,4 +51,22 @@ class AdbStartWorkerTest {
         assertFalse(AdbStartWorker.shouldRestart(listOf(ENQUEUED), serverRunning = true, force = false))
         assertTrue(AdbStartWorker.shouldRestart(listOf(ENQUEUED), serverRunning = true, force = true))
     }
+
+    @Test
+    fun aNewServerEndsWhatStillWaits() {
+        assertTrue(AdbStartWorker.isObsolete(listOf(ENQUEUED), force = true, isNew = true))
+        assertTrue(AdbStartWorker.isObsolete(listOf(BLOCKED), force = false, isNew = true))
+    }
+
+    @Test
+    fun theOldServerKeepsTheRestartThatIsToReplaceIt() {
+        assertFalse(AdbStartWorker.isObsolete(listOf(ENQUEUED), force = true, isNew = false))
+        assertTrue(AdbStartWorker.isObsolete(listOf(ENQUEUED), force = false, isNew = false))
+    }
+
+    @Test
+    fun aRunningStartEndsByItself() {
+        assertFalse(AdbStartWorker.isObsolete(listOf(RUNNING), force = false, isNew = true))
+        assertFalse(AdbStartWorker.isObsolete(emptyList(), force = false, isNew = true))
+    }
 }

@@ -26,6 +26,7 @@ import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.authorization.AuthorizationManager
 import moe.shizuku.manager.authorization.ScopeTemplate
 import moe.shizuku.manager.authorization.ScopeTemplates
+import moe.shizuku.manager.authorization.sanitizeLabel
 import rikka.shizuku.server.Scopes
 import java.io.IOException
 import java.security.MessageDigest
@@ -77,13 +78,14 @@ object Backup {
     private val SETS = setOf("start_on_app_packages", "trusted_networks")
 
     /**
-     * The settings that guard the access, show what apps do with it, open the device to the network or decide about
-     * updates. A restore names those it changes.
+     * The settings that guard the access, show what apps do with it, open the device to the network, decide about
+     * updates, or say when the service runs and who hears of it. A restore names those it changes.
      */
     internal val SECURITY = setOf(
         "confirm_grants", "app_lock", "block_requests", "access_log", "revoke_unused", "trusted_wifi_only", "trusted_networks",
         "tcp_mode", "adb_root", "keep_wireless_debugging", "auto_disable_usb_debugging", ScopeTemplates.KEY_NEW_APPS,
         "usage_indicator", "activity_log", "update_mode", "update_auto_install",
+        "idle_stop", "announce_state", "start_on_app", "start_on_app_packages",
     )
 
     // What counts while a setting was never changed. TCP mode, the log and the search for updates start turned on.
@@ -140,6 +142,10 @@ object Backup {
         key == UsageInsight.KEY_REVOKE_UNUSED -> (value as? Int)?.takeIf { it >= 0 }
         key in INTS -> value as? Int
         key == ShizukuSettings.Keys.KEY_TCP_PORT -> (value as? String)?.takeIf { it.toIntOrNull() in 1..65535 }
+        key == ScopeTemplates.KEY_NEW_APPS -> (value as? String)?.takeIf { it.length <= MAX_TEXT }?.let {
+            // The name is shown, and a saved template never has one that is not clean.
+            if (it.startsWith(ScopeTemplates.USER_PREFIX)) ScopeTemplates.USER_PREFIX + sanitizeLabel(it.removePrefix(ScopeTemplates.USER_PREFIX)) else it
+        }
         key in STRINGS -> (value as? String)?.takeIf { it.length <= MAX_TEXT }
         key in SETS -> (value as? Collection<*>)?.takeIf { set -> set.size <= MAX_GRANTS && set.all { it is String && it.length <= MAX_TEXT } }
             ?.map { it as String }?.toSet()

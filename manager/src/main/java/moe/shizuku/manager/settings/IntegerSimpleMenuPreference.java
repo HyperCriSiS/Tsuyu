@@ -219,7 +219,8 @@ public class IntegerSimpleMenuPreference extends Preference {
         if (mSummary == null) {
             return super.getSummary();
         } else {
-            return String.format(mSummary, entry == null ? "" : entry);
+            // A backup can bring a value that is not in the list. It counts, so it shows.
+            return String.format(mSummary, entry == null ? String.valueOf(getValue()) : entry);
         }
     }
 

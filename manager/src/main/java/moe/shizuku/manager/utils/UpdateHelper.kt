@@ -1,5 +1,8 @@
 package moe.shizuku.manager.utils
 
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.CoroutineScope
 import android.content.Context
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -108,12 +111,16 @@ object UpdateHelper {
     data class GitHubAsset(
         val name: String,
         val browser_download_url: String,
-        val digest: String
+        // Missing for some files. Only an APK that has one is offered.
+        val digest: String? = null
     )
 
     private lateinit var latestRelease: Release
 
-    suspend fun checkAndInstallUpdates() {
+    // Not the scope of a screen: built anew during the download, it would end the update without a word.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    fun checkAndInstallUpdates() = scope.launch {
         when (checkForUpdate()) {
             true -> install()
             false -> toast(R.string.update_latest_installed)
@@ -344,7 +351,7 @@ object UpdateHelper {
     }
 
     /** Checks again, because the offer may be old: another version or another channel may count by now. */
-    suspend fun update() {
+    fun update() = scope.launch {
         if (isUpdateAvailable()) install()
     }
 
@@ -372,7 +379,9 @@ object UpdateHelper {
             downloadApk()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
-            toast(R.string.update_download_failed)
+            ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, e.message.orEmpty())
+            // A file that is not the one of the release has nothing to do with the connection. The log has the reason.
+            toast(if (e is SecurityException) R.string.update_failed else R.string.update_download_failed)
             return
         }
 
@@ -457,7 +466,7 @@ object UpdateHelper {
                         version = version,
                         filename = asset.name,
                         url = asset.browser_download_url,
-                        digest = asset.digest
+                        digest = asset.digest ?: return@mapNotNull null
                     )
                 }.maxByOrNull { it.version }
                 ?.also { latestRelease = it }

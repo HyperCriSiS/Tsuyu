@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s man nchakun ta</string>
     <string name="home_status_service_version">Versión %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versión %2$s, %1$s<br>Tikirisaj chik richin nik\'ak\'arisäx pa versión %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Tikirisaj rik\'in jun kematz\'ib\']]></string>
-    <string name="home_adb_description"><![CDATA[Majun root, Tsuyu nikirisäx rik\'in adb pa jun kematz\'ib\'. Re\' nrajo\' chi nib\'än chik chi kijujun mul ruk\'ayisäx ri samajib\'äl. Chaqilaj ri <b><a href="%1$s">tob\'anïk</a></b> richin ye\'okisäx chik rutzijol.]]></string>
     <string name="home_adb_button_view_help">Tawilaj ri tob\'anïk</string>
     <string name="start_computer_steps"><![CDATA[1. Tatzija\' ri \"USB tzukuxïk\" pa \"Developer options\".<br>2. Taximon re okisaxel re\' rik\'in ri kematz\'ib\' rik\'in jun USB q\'aläm chuqa\' tiya\' q\'ij chi re ri kematz\'ib\' pa re ruwäch re\'.<br>3. Tab\'ana\' re taqoj re\' pa jun terminal pa ri kematz\'ib\'. Nrajo\' <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Re ventana re\' nitz\'apïx toq Tsuyu nisamäj.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Tikopiaj</string>
     <string name="home_adb_dialog_view_command_button_send">Titaq</string>
-    <string name="home_wireless_adb_title"><![CDATA[Tikirisaj rik\'in depuración inalámbrica]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Pa Android 11 chuqa\' k\'ak\'a\' chik, Tsuyu nikirisäx rik\'in depuración inalámbrica pa re samajib\'äl re\', majun kematz\'ib\'.<p>Nab\'ey tawilaj ri b\'ey chi rij.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Nab\'ey chi Android 11, depuración inalámbrica xa xe nitikirisäx rik\'in jun kematz\'ib\'.]]></string>
-    <string name="home_wireless_adb_view_guide_button">B\'ey jub\'a\' jub\'a\'</string>
     <string name="dialog_adb_discovery">Nitzukux depuración inalámbrica</string>
     <string name="dialog_adb_discovery_message">Tayaka\' ri «Depuración inalámbrica» pa «Opciones para desarrolladores». Rakän nichup rakän toq nijalon ri ch\'akulaj.\n\nTatz\'ët: Man tichupu\' ri «Opciones para desarrolladores» o ri «Depuración por USB», xa ta ke ri\' nitik\'is Tsuyu.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">We man nik\'is ta ri tzukuj, tachupu\' ri «Depuración inalámbrica» y tayaka\' chik.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Nab\'ey tajaq ri pantalla dividida.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android nrajo\' chi ri ventana richin junamaxik nitzu\'un. Xa xe ri pantalla dividida nuk\'üt re app re\' y ri ventana del sistema pa junan.</string>
     <string name="adb_error_key_store">Man nitikïr ta nib\'an jun ch\'akulaj tz\'aqat richin depuración inalámbrica.\nQa chi ri KeyStore re samajib\'äl re\' k\'o ruwäch.</string>
-    <string name="adb_stopping_tcp">Nitz\'apïx ri puerto TCP</string>
-    <string name="adb_error_stop_tcp">Man nitikïr ta nik\'isäx ADB pa TCP</string>
+    <string name="adb_error_stop_tcp">Man nitikïr ta nitz\'apïx ri TCP port richin ADB. Tachupu\' chuqa\' tatzija\' chik ri depuración USB richin nitz\'apïx.</string>
     <string name="adb_pair_required">Nab\'ey tajunamaj.</string>
     <string name="enable">Tiyaka\'</string>
     <string name="development_settings">Opciones para desarrolladores</string>
     <string name="notification_settings">Konfiguración de notificaciones</string>
-    <string name="adb_pairing_tutorial_title">Tijunamaj Tsuyu rik\'in ri samajib\'äl</string>
     <string name="adb_pairing_tutorial_content_notification">Jun rutzijol richin Tsuyu nuto\' awichin pa ri junamaxik.</string>
     <string name="adb_pairing_tutorial_content_steps">Tajaq ri «Opciones para desarrolladores», y tayaka\' ri «Depuración por USB» y ri «Depuración inalámbrica».</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tapitzij ri tzij «Depuración inalámbrica», chuqa\' «Vincular dispositivo con código de vinculación». Taya\' ri kodigo pa ri rutzijol.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Tatzolin pa Tsuyu y takirisaj.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu nrajo\' ri ch\'akulaj local. Ri permiso de red nuchajij re.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Jujun sistemas (achi\'el MIUI) nikitz\'apij ri ch\'akulaj chike ri app pa ri k\'o chi rij, achi\'el chi nik\'o jun servicio pa ri nab\'ey. Pa re taq sistema re\', tachupu\' ri optimización de batería richin Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Tikirisaj rik\'in root]]></string>
-    <string name="home_root_description"><![CDATA[We nawokisaj Magisk, nitikïr natojtob\'ej %1$s. Nitzukux chi nuk\'ex Tsuyu richin ri ajsamajel rik\'in root pa jun q\'ij. Ri app k\'o chik nikajo\' jub\'a\' jalajoj richin nikiwokisaj %2$s.]]></string>
     <string name="home_root_button_start">Tikirisaj</string>
-    <string name="home_root_button_restart">Tikirisaj chik</string>
     <string name="home_app_management_title">Rub\'anik ri app</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Tapitzij richin natzu\' ri app chi k\'o b\'ey chike]]></string>
     <string name="home_app_management_empty">Waral nikik\'üt ri app chi nikajo\' o nikik\'üt ri permiso Shizuku.</string>
     <string name="home_automation_title">Tichajij Tsuyu rik\'in app richin automatización</string>
     <string name="home_automation_description">Ri app achi\'el Tasker y MacroDroid nikitikïr nikikirisaj y nikik\'isa\' Tsuyu y nikitz\'ët ri rub\'anik rakän rik\'in intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Tamuqu\'</string>
     <string name="stealth_unhide">Tak\'üt</string>
     <string name="settings_title">Konfiguración</string>
-    <string name="settings_behavior">Rub\'anik</string>
     <string name="settings_category_start">Tikirisaj</string>
     <string name="settings_category_on_demand">Tisamäj xa xe toq nk\'atzin</string>
     <string name="settings_category_on_demand_summary">Junam, Tsuyu xa xe nisamäj toq jun cha\'on chokoy nrajo\'.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Chi rij 1 ramaj</string>
     <string name="idle_stop_4h">Chi rij 4 ramaj</string>
     <string name="log_idle_stop">Xk\'is ruma majun nokisäx ta</string>
+    <string name="log_access_lost">Tsuyu xusäch ri rucholajem okem kichin ri app. Ri app k\'o chi nikik\'utuj chik, chuqa\' ri kiq\'atoj xek\'is.</string>
     <string name="settings_remind_after_boot">Tanataj chwe richin ninkirisaj toq nitzij chik ri samajib\'äl</string>
     <string name="settings_remind_after_boot_summary_boot">«Tikirisaj toq nikirisäx ri samajib\'äl» nuya\' rutzijol ri k\'ayewal</string>
     <string name="notification_service_start_open_app">Tajaqa\' Tsuyu richin natikirisaj</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Tatzukuj pa ri ^1 richin natzu\' we ri sachoj xtzijox chik.</string>
     <string name="bug_report_dialog_link_issues">tzijonem k\'o chik</string>
     <string name="bug_report_dialog_method">We k\'o jun ataqoj, tatzijoj ri sachoj pa ^1.</string>
-    <string name="bug_report_dialog_method_2">We man ke ri\', nitikïr natäq jun correo electrónico.</string>
-    <string name="bug_report_dialog_button_email">Correo</string>
     <string name="snackbar_invalid_port">Ri puerto k\'o chi pa 1 xa pa 65535</string>
     <string name="snackbar_battery_optimization_home">Ri kirisaj toq nikirisäx ri samajib\'äl y Watchdog nikajo\' chi ri optimización de batería k\'o chupül.</string>
     <string name="snackbar_battery_optimization_settings">Tachupu\' ri optimización de batería richin nawokisaj re b\'anoj re\'.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Tik\'ak\'arisaj</string>
     <string name="check_for_updates">Tatzukuj k\'ak\'a\' b\'anoj</string>
     <string name="update_latest_installed">Ri k\'ak\'a\' chik versión k\'o chik pa ri samajib\'äl</string>
-    <string name="update_check_failed">Man xtikïr ta xtzukux ri k\'ak\'a\' b\'anoj</string>
+    <string name="update_check_failed">Man xtikïr ta xtzukux ri k\'ak\'a\' b\'anoj. Tanik\'oj ri okem pa internet chuqa\' tatojtob\'ej chik pa jun mej.</string>
     <string name="update_downloading">Nik\'am ri k\'ak\'a\' b\'anoj…</string>
-    <string name="update_download_failed">Man nitikïr ta nik\'amäx ri k\'ak\'a\' b\'anoj</string>
+    <string name="update_download_failed">Man nitikïr ta nik\'amäx ri k\'ak\'a\' b\'anoj. Tanik\'oj ri okem pa internet chuqa\' ri rajawaxik yakoj k\'o.</string>
     <string name="update_success">Xok ri k\'ak\'a\' b\'anoj</string>
     <string name="update_failed">Man xok ta ri k\'ak\'a\' b\'anoj</string>
-    <string name="toast_no_email_app">Majun app richin correo xrik\'ïx</string>
     <string name="toast_shizuku_already_starting">Tsuyu nikirisäx chik pa ri k\'o chi rij</string>
     <string name="toast_accessibility_tv_only">Re servicio re\' xa xe richin tele</string>
     <string name="toast_pairing_timeout">Xk\'is ri q\'ij richin junamaxik</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Changelog</string>
     <string name="about_dialog_button_close">Titz\'apij</string>
     <string name="about_view_source_code"><![CDATA[Tatzu\' ri código fuente pa %s]]></string>
-    <string name="buy_me_a_coffee">Tak\'ayij jun kafe chwe</string>
     <string name="start">Tikirisaj</string>
     <string name="stop">Tik\'isa\'</string>
-    <string name="action_stop">Tik\'isa\' Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu nik\'is.</string>
-    <string name="notification_channel_service_status">Rub\'anik ri kirisaj</string>
     <string name="notification_service_starting">Tsuyu nikirisäx…</string>
     <string name="notification_service_start_failed">Man xtikïr ta xkirisäx Tsuyu.</string>
     <string name="start_failed_no_binder">Xtikirisäx ri samaj, po man xtzolin ta tzij pa jun minuto. Tatojtob\'ej chik. We jantape\' nib\'anatäj re\', Retaqïk nuk\'üt achike nrajo\' ri awokisab\'al.</string>
     <string name="start_failed_no_binder_oppo">Xtikirisäx ri samaj, po man xtzolin ta tzij. ColorOS, OxygenOS chuqa\' realme UI nikiq\'ät k\'a toq «Disable permission monitoring» (ColorOS 17: \"Disable system optimization\") tzijïl pa Opciones para desarrolladores. Tatzija\', k\'a ri\' tatikirisaj chik.</string>
     <string name="start_failed_other">Retaqïk nuk\'üt achike najin ni\'ajo\'. Ri rutzijol tecnico k\'o pa ri Tz\'ib\'anïk.</string>
     <string name="notification_service_start_no_root">Man xya\' ta ri b\'ey richin root.</string>
-    <string name="notification_working">Nichakun…</string>
     <string name="notification_channel_adb_pairing">Junamaxik richin depuración inalámbrica</string>
     <string name="notification_adb_pairing_input_paring_code">Taya\' ri kodigo richin junamaxik</string>
     <string name="notification_adb_pairing_searching_for_service_title">Nitzukux ri samaj richin junamaxik</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Nijoyob\'a\' ri jun chik tojtob\'enïk</string>
     <string name="wadb_permission_error_notification_title">Man k\'o ta ri permiso</string>
     <string name="wadb_permission_error_notification_content">Ri kirisaj toq nikirisäx ri samajib\'äl nrajo\' ri permiso WRITE_SECURE_SETTINGS. Tapitzij richin natzu\' achike nab\'än richin naya\'.</string>
-    <string name="wadb_notification_channel">Kirisaj rakän rik\'in ADB</string>
     <string name="watchdog_running">Watchdog nichakun</string>
     <string name="watchdog_turn_off">Tachupu\'</string>
     <string name="watchdog_shizuku_crashed_title">Xk\'ayew Tsuyu</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog xukirisaj chik Tsuyu. Tapitzij richin natzu\' achike nab\'än richin man nik\'ayew ta chik.</string>
+    <string name="watchdog_paused_text">Tsuyu xtane\' k\'ïy mul cholaj, rumari\' ri Watchdog xuxlan. Xtutojtob\'ej chik pa 15 ch\'uti\'ramaj.</string>
+    <string name="watchdog_turned_off">Xchup ri Watchdog</string>
+    <string name="watchdog_turn_on_again">Titzij chik:</string>
+    <string name="watchdog_after_reboot">Toq xtitikirisäx chik</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Tachupu\' ri tzijonem</string>
     <string name="success">Ütz</string>
     <string name="error">Sachoj</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Tz\'ib\'anïk</string>
     <string name="tab_tools">Samajib\'äl</string>
     <string name="home_status_stopped_summary">Ri app chi nikiwokisaj Tsuyu xa xe nikichakun toq nichakun Tsuyu.</string>
+    <string name="home_status_stopped_other_user">Inicia Tsuyu en el perfil principal.</string>
     <string name="home_status_waiting_wifi">Niroyobej ri Wi-Fi. Tsuyu xtunichäp ruyon toq xtujunamäx rik\'in Wi-Fi.</string>
     <string name="home_status_boot_started">Xkirisäx rakän toq xkirisäx ri samajib\'äl, %1$s</string>
     <string name="home_status_started_update">Xkirisäx chik chi rij ri k\'ak\'arisanïk, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Tik\'isa\'</string>
     <string name="home_setup_title">Tab\'ana\' ri konfiguración richin Tsuyu</string>
     <string name="home_setup_summary">Xa xe jun mul nrajo\'.</string>
-    <string name="home_setup_dev_options">Tayaka\' ri opciones para desarrolladores</string>
-    <string name="home_setup_dev_options_summary">Pa Acerca del teléfono, tapitzij wuqub\' mul ri Número de compilación.</string>
-    <string name="home_setup_dev_options_done">Ri opciones para desarrolladores k\'o pa yakon</string>
     <string name="home_setup_pair">Tijunamaj rik\'in re samajib\'äl re\'</string>
     <string name="home_setup_pair_summary">Taya\' pa ri rutzijol ri kodigo richin depuración inalámbrica.</string>
     <string name="home_setup_start">Tikirisaj Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">K\'o chik richin nikirisäx</string>
     <string name="home_check_title_warning">Majani nichapäx</string>
     <string name="home_check_root">K\'o ri b\'ey richin root</string>
-    <string name="home_check_dev_options_off">Ri opciones para desarrolladores chupül</string>
     <string name="home_check_wifi">Junamatäl rik\'in Wi-Fi</string>
     <string name="home_check_no_wifi">Man junamatäl ta rik\'in Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Ri depuración inalámbrica nrajo\' jun ch\'akulaj Wi-Fi.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Titz\'apïx Tsuyu</string>
     <string name="settings_app_lock_summary">Tak\'utuj ri biometría o ri bloqueo de pantalla toq nijaq Tsuyu, chuqa\' chik toq xq\'ax jun ch\'uti ramaj</string>
     <string name="settings_announce_state">Taya\' rutzijol toq nijalatäj ri rub\'anikil</string>
-    <string name="settings_announce_state_summary">Tataqa\' ri broadcast %1$s rik\'in ri extra \"state\" (running, stopped, crashed) chi ke ri app richin automatización</string>
-    <string name="stealth_key_saved">Ri llave richin firma xyak chi naqaj ri APK rik\'in ri b\'i\'aj %1$s. Ri versión muqul nuk\'utuj re wuj re\' chuwäch ri nab\'ey k\'ak\'a\' b\'anoj. Man taya\' chi ke ch\'aqa\' chik.</string>
+    <string name="settings_announce_state_summary">Tataqa\' ri broadcast %1$s rik\'in ri extra \"state\" (running, stopped, crashed). Xab\'achike app nitikïr nuk\'ül.</string>
+    <string name="stealth_key_saved">Ri llave richin firma xyak chi naqaj ri APK rik\'in ri b\'i\'aj %1$s. Ri versión muqul nuk\'utuj re wuj re\' chuwäch ri nab\'ey k\'ak\'a\' b\'anoj chuqa\' man nitikïr ta nuk\'ëx ri\' we majun. Ri ch\'aqa\' chik app man tikirel ta nikïl: tasiloj pa jun k\'ojlib\'äl akuchi\' man nikitikïr ta nikisik\'ij.</string>
+    <string name="stealth_key_deleted">Wakami Tsuyu k\'o chik ri rullave richin firma chuqa\' xuyüj el ri wuj.</string>
+    <string name="stealth_key_delete">Wakami Tsuyu k\'o chik ri rullave richin firma. Tayuju\' el ri wuj %1$s, richin majun chik app nitikïr nrokisaj.</string>
     <string name="stealth_key_needed">Ri versión muqul nrajo\' ri llave richin firma richin nuk\'ak\'arisaj ri\'. Tacha\' ri wuj %1$s ri xyak rik\'in ri APK.</string>
     <string name="stealth_key_mismatch">Re wuj re\' man ja ta ri llave richin firma richin re app re\'.</string>
     <string name="notification_channel_auth_errors">Sachoj richin autenticación</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Taq taqoj shell</string>
     <string name="access_log_user_service">Samaj richin okisanel</string>
     <string name="scopes_title">Okem ya\'on q\'ij chi re</string>
-    <string name="scopes_note">Jun app ya\'on q\'ij chi re richin nukusaj taq taqoj shell o samaj richin okisanel, nitikïr nub\'än ronojel ri ch\'aqa\' chik. Ri kijalik taq rub\'anikil ri q\'inoj achi\'el jun taqoj shell. Ri kisik\'ixik jantape\' ya\'on q\'ij.</string>
+    <string name="scopes_note">Jun app ya\'on q\'ij chi re richin nukusaj taq taqoj shell o samaj richin okisanel, nitikïr nub\'än ronojel ri ch\'aqa\' chik. Rik\'in ri taq samaj richin ri q\'inoj chuqa\' nrïl q\'ij pa jalajöj chi ke ri ch\'aqa\' chik. Ri kijalik taq rub\'anikil ri q\'inoj achi\'el jun taqoj shell. Ri kisik\'ixik jantape\' ya\'on q\'ij.</string>
     <string name="scope_binder">Taq samaj richin ri q\'inoj</string>
     <string name="scope_packages">Tipab\'äx, tiqumuj, tiq\'at chuqa\' tiq\'at taq app o taq rachak</string>
     <string name="scope_install">Tinuk\' chuqa\' tichup taq app</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Oyonib\'äl chuqa\' ruk\'amaya\'l oyonib\'äl</string>
     <string name="service_sms">Taq rutzijol tz\'ib\'an</string>
     <string name="scopes_services_note">Toq ya\'on q\'ij chi ke ri taq taqoj shell o ri samaj richin okisanel, jun app nitikïr nuq\'äx pa ruwi\' re q\'atoj re\'. Tachupu\' chi e ka\'i\' we nawajo\' chi nisamäj ri q\'atoj. Po jujun app nik\'atzin chi ke richin yesamäj.</string>
-    <string name="scopes_not_saved">Man xtikïr ta xyak ri jaloj.</string>
+    <string name="scopes_not_saved">Man xtikïr ta xyak ri jaloj. Tanik\'oj chi nisamäj Tsuyu chuqa\' tatojtob\'ej chik.</string>
     <string name="scope_template">Kematz\'ib\'</string>
     <string name="scope_template_everything">Ronojel</string>
     <string name="scope_template_no_shell">Majun shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s nukusaj Tsuyu</string>
     <string name="usage_notification_many">Taq app nikikusaj Tsuyu: %1$d</string>
     <string name="settings_revoke_unused">Telesäx ri nok chi ke ri app man e okisan ta</string>
+    <string name="settings_revoke_unused_summary">Xa xe ri q\'ijul toq nisamäj Tsuyu najilatäx.</string>
     <string name="settings_new_app_template">Kematz\'ib\' kichin k\'ak\'a\' taq app</string>
     <string name="revoke_unused_after_days">Chi rij %1$d q\'ij</string>
     <string name="log_access_revoked_unused">%1$s: xeleso ri b\'ey chi nok, man okisan ta</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Titzolïx</string>
     <string name="backup_restore_offer">Xilitäj jun ruyakwuj ruwachib\'äl ojer. ¿Nitzolïx?</string>
     <string name="backup_saved">Xyak ri ruwachib\'äl: %1$s</string>
-    <string name="backup_failed">Man xtikïr ta xyak ri ruwachib\'äl</string>
+    <string name="backup_failed">Man xtikïr ta xyak ri ruwachib\'äl. Tanik\'oj chi ri ruyakwuj ri ruwachib\'äl k\'a k\'o na chuqa\' chi nisamäj Tsuyu.</string>
     <string name="backup_none">Majun ütz ruwachib\'äl xilitäj</string>
     <string name="backup_empty_folder">Majun ruwachib\'äl pa ri ruyakwuj \"%1$s\". Tacha\' ri ruyakwuj rik\'in ri ruwachib\'äl chi ruwäch Ruyakwuj ruwachib\'äl.</string>
     <string name="backup_last">Roma\' ruwachib\'äl: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Xjalatäj ri app richin automatización</string>
     <string name="notification_auth_signer_message">Ri app xutäq ri intent jun wi rufirma wakami. We nakuqub\'a\' ak\'u\'x chi rij, tab\'ana\' chik ri token pa «Tanaj ri intents».</string>
     <string name="covered_tap">Ri rutzuwäch jun chik chokoy nutz\'apij re re\'. Tatz\'apij chuqa\' tapitz\'a\' chik.</string>
+    <string name="covered_tap_list">O taya\' q\'ij chi re ri chokoy pa rucholajem Tsuyu.</string>
 </resources>

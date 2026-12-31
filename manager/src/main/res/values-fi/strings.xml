@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s ei ole käynnissä</string>
     <string name="home_status_service_version">Versio %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versio %2$s, %1$s<br>Käynnistä uudelleen päivittääksesi versioon %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Käynnistä tietokoneelta]]></string>
-    <string name="home_adb_description"><![CDATA[Ilman rootia Tsuyu käynnistetään adb:llä tietokoneelta. Tämä on tehtävä uudelleen aina laitteen uudelleenkäynnistyksen jälkeen. Lisätietoja on <b><a href="%1$s">ohjeessa</a></b>.]]></string>
     <string name="home_adb_button_view_help">Lue ohje</string>
     <string name="start_computer_steps"><![CDATA[1. Ota \"USB-virheenkorjaus\" käyttöön kohdassa \"Kehittäjäasetukset\".<br>2. Liitä tämä laite tietokoneeseen USB-kaapelilla ja salli tietokone tällä näytöllä.<br>3. Suorita tämä komento tietokoneen päätteessä. Se vaatii <a href=\"%2$s\">adb</a>-työkalun.<br><br><font face=\"monospace\">%1$s</font><br><br>Tämä ikkuna sulkeutuu, kun Tsuyu on käynnissä.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopioi</string>
     <string name="home_adb_dialog_view_command_button_send">Lähetä</string>
-    <string name="home_wireless_adb_title"><![CDATA[Käynnistä langattomalla vianetsinnällä]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11:ssä ja uudemmissa Tsuyun voi käynnistää langattomalla vianetsinnällä suoraan tällä laitteella ilman tietokonetta.<p>Lue ensin vaiheittainen opas.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Ennen Android 11:tä langattoman vianetsinnän voi ottaa käyttöön vain tietokoneelta.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Vaiheittainen opas</string>
     <string name="dialog_adb_discovery">Etsitään langatonta vianetsintää</string>
     <string name="dialog_adb_discovery_message">Ota \"Langaton vianetsintä\" käyttöön kohdassa \"Kehittäjäasetukset\". Se poistuu käytöstä itsestään, kun verkko vaihtuu.\n\nHuomautus: Älä poista käytöstä kohtia \"Kehittäjäasetukset\" tai \"USB-vianetsintä\", muuten Tsuyu pysähtyy.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Jos haku ei pääty, poista \"Langaton vianetsintä\" käytöstä ja ota se uudelleen käyttöön.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Avaa ensin jaettu näyttö.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android vaatii, että laiteparin muodostuksen ikkuna pysyy näkyvissä. Vain jaettu näyttö näyttää tämän sovelluksen ja järjestelmän ikkunan samaan aikaan.</string>
     <string name="adb_error_key_store">Avainta langattomalle vianetsinnälle ei voi luoda.\nTämän laitteen KeyStore voi olla rikki.</string>
-    <string name="adb_stopping_tcp">Suljetaan TCP-porttia</string>
-    <string name="adb_error_stop_tcp">ADB:tä TCP:n kautta ei voi pysäyttää</string>
+    <string name="adb_error_stop_tcp">ADB:n TCP-porttia ei voi sulkea. Sulje se poistamalla USB-virheenkorjaus käytöstä ja ottamalla se uudelleen käyttöön.</string>
     <string name="adb_pair_required">Muodosta ensin laitepari.</string>
     <string name="enable">Ota käyttöön</string>
     <string name="development_settings">Kehittäjäasetukset</string>
     <string name="notification_settings">Ilmoitusasetukset</string>
-    <string name="adb_pairing_tutorial_title">Muodosta Tsuyun ja laitteen laitepari</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyun ilmoitus opastaa laiteparin muodostuksessa.</string>
     <string name="adb_pairing_tutorial_content_steps">Avaa \"Kehittäjäasetukset\" ja ota käyttöön \"USB-vianetsintä\" ja \"Langaton vianetsintä\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Napauta tekstiä \"Langaton vianetsintä\" ja sitten \"Muodosta laitepari laiteparikoodilla\". Anna koodi ilmoituksessa.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Palaa Tsuyuun ja käynnistä se.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu tarvitsee pääsyn lähiverkkoon. Sitä ohjaa verkkolupa.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Jotkin järjestelmät (kuten MIUI) estävät taustasovellusten verkon käytön, vaikka käytössä olisi etualan palvelu. Poista näissä järjestelmissä akun optimointi käytöstä Tsuyulta.</string>
-    <string name="home_root_title"><![CDATA[Käynnistä rootilla]]></string>
-    <string name="home_root_description"><![CDATA[Jos käytät Magiskia, voit kokeilla %1$s. Sen on tarkoitus korvata Tsuyu root-käyttäjille tulevaisuudessa. Nykyiset sovellukset tarvitsevat pieniä muutoksia käyttääkseen %2$s.]]></string>
     <string name="home_root_button_start">Käynnistä</string>
-    <string name="home_root_button_restart">Käynnistä uudelleen</string>
     <string name="home_app_management_title">Sovellusten hallinta</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Napauta hallitaksesi sallittuja sovelluksia]]></string>
     <string name="home_app_management_empty">Tähän tulevat sovellukset, jotka pyytävät tai ilmoittavat Shizuku-lupaa.</string>
     <string name="home_automation_title">Ohjaa Tsuyua automaatiosovelluksilla</string>
     <string name="home_automation_description">Sovellukset kuten Tasker ja MacroDroid voivat käynnistää ja pysäyttää Tsuyun sekä tarkistaa sen tilan automaattisesti intenteillä.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Piilota</string>
     <string name="stealth_unhide">Näytä</string>
     <string name="settings_title">Asetukset</string>
-    <string name="settings_behavior">Toiminta</string>
     <string name="settings_category_start">Käynnistys</string>
     <string name="settings_category_on_demand">Suorita vain tarvittaessa</string>
     <string name="settings_category_on_demand_summary">Yhdessä Tsuyu on käynnissä vain, kun valittu sovellus tarvitsee sitä.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 tunnin kuluttua</string>
     <string name="idle_stop_4h">4 tunnin kuluttua</string>
     <string name="log_idle_stop">Pysäytetty käyttämättömyyden jälkeen</string>
+    <string name="log_access_lost">Tsuyu menetti luettelonsa sovellusten käyttöoikeuksista. Sovellusten on pyydettävä käyttöoikeutta uudelleen, ja niiden rajoitukset ovat poissa.</string>
     <string name="settings_remind_after_boot">Muistuta käynnistämisestä laitteen uudelleenkäynnistyksen jälkeen</string>
     <string name="settings_remind_after_boot_summary_boot">”Käynnistä laitteen käynnistyessä” ilmoittaa ongelmista itse</string>
     <string name="notification_service_start_open_app">Käynnistä Tsuyu avaamalla sovellus</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Etsi ^1 -luettelosta, onko virheestä jo ilmoitettu.</string>
     <string name="bug_report_dialog_link_issues">olemassa olevat ilmoitukset</string>
     <string name="bug_report_dialog_method">Jos sinulla on tili, ilmoita virheestä palvelussa ^1.</string>
-    <string name="bug_report_dialog_method_2">Muuten voit lähettää sähköpostia.</string>
-    <string name="bug_report_dialog_button_email">Sähköposti</string>
     <string name="snackbar_invalid_port">Portin on oltava väliltä 1-65535</string>
     <string name="snackbar_battery_optimization_home">Käynnistys laitteen käynnistyessä ja Watchdog vaativat, että akun optimointi on pois käytöstä.</string>
     <string name="snackbar_battery_optimization_settings">Poista akun optimointi käytöstä käyttääksesi tätä ominaisuutta.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Päivitä</string>
     <string name="check_for_updates">Tarkista päivitykset</string>
     <string name="update_latest_installed">Uusin versio on jo asennettu</string>
-    <string name="update_check_failed">Päivityksiä ei voitu tarkistaa</string>
+    <string name="update_check_failed">Päivityksiä ei voitu tarkistaa. Tarkista internetyhteys ja yritä myöhemmin uudelleen.</string>
     <string name="update_downloading">Ladataan päivitystä…</string>
-    <string name="update_download_failed">Päivitystä ei voi ladata</string>
+    <string name="update_download_failed">Päivitystä ei voi ladata. Tarkista internetyhteys ja vapaa tallennustila.</string>
     <string name="update_success">Päivitys asennettu</string>
     <string name="update_failed">Päivitys epäonnistui</string>
-    <string name="toast_no_email_app">Sähköpostisovellusta ei löytynyt</string>
     <string name="toast_shizuku_already_starting">Tsuyu on jo käynnistymässä taustalla</string>
     <string name="toast_accessibility_tv_only">Tämä palvelu on tarkoitettu vain televisioille</string>
     <string name="toast_pairing_timeout">Laiteparin muodostus aikakatkaistiin</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Muutosloki</string>
     <string name="about_dialog_button_close">Sulje</string>
     <string name="about_view_source_code"><![CDATA[Katso lähdekoodi osoitteessa %s]]></string>
-    <string name="buy_me_a_coffee">Tarjoa minulle kahvi</string>
     <string name="start">Käynnistä</string>
     <string name="stop">Pysäytä</string>
-    <string name="action_stop">Pysäytä Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu pysähtyy.</string>
-    <string name="notification_channel_service_status">Käynnistyksen tila</string>
     <string name="notification_service_starting">Tsuyu käynnistyy…</string>
     <string name="notification_service_start_failed">Tsuyu ei käynnistynyt.</string>
     <string name="start_failed_no_binder">Palvelu käynnistettiin, mutta se ei vastannut minuutin kuluessa. Yritä uudelleen. Jos näin käy joka kerta, Diagnostiikka näyttää, mitä laitteesi tarvitsee.</string>
     <string name="start_failed_no_binder_oppo">Palvelu käynnistettiin, mutta se ei vastannut. ColorOS, OxygenOS ja realme UI estävät sen, kunnes \"Poista käyttöoikeuksien valvonta käytöstä\" (ColorOS 17: \"Disable system optimization\") on päällä Kehittäjäasetuksissa. Ota se käyttöön ja käynnistä uudelleen.</string>
     <string name="start_failed_other">Diagnostiikka näyttää, mitä puuttuu. Tekniset tiedot ovat lokissa.</string>
     <string name="notification_service_start_no_root">Root-käyttöoikeutta ei myönnetty.</string>
-    <string name="notification_working">Työskennellään…</string>
     <string name="notification_channel_adb_pairing">Langattoman vianetsinnän laiteparin muodostus</string>
     <string name="notification_adb_pairing_input_paring_code">Anna laiteparikoodi</string>
     <string name="notification_adb_pairing_searching_for_service_title">Etsitään laiteparipalvelua</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Odotetaan seuraavaa yritystä</string>
     <string name="wadb_permission_error_notification_title">Lupa puuttuu</string>
     <string name="wadb_permission_error_notification_content">Käynnistys laitteen käynnistyessä tarvitsee luvan WRITE_SECURE_SETTINGS. Napauta nähdäksesi, miten se myönnetään.</string>
-    <string name="wadb_notification_channel">Automaattinen käynnistys ADB:n kautta</string>
     <string name="watchdog_running">Watchdog on käynnissä</string>
     <string name="watchdog_turn_off">Poista käytöstä</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu kaatui</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog käynnisti Tsuyun uudelleen. Napauta nähdäksesi, miten uudet kaatumiset estetään.</string>
+    <string name="watchdog_paused_text">Tsuyu pysähtyi useita kertoja peräkkäin, joten Watchdog keskeytyi. Se yrittää uudelleen 15 minuutin kuluttua.</string>
+    <string name="watchdog_turned_off">Watchdog poistettiin käytöstä</string>
+    <string name="watchdog_turn_on_again">Ota takaisin käyttöön:</string>
+    <string name="watchdog_after_reboot">Uudelleenkäynnistyksen jälkeen</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Poista ilmoitukset käytöstä</string>
     <string name="success">Onnistui</string>
     <string name="error">Virhe</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Loki</string>
     <string name="tab_tools">Työkalut</string>
     <string name="home_status_stopped_summary">Tsuyua käyttävät sovellukset toimivat vain, kun se on käynnissä.</string>
+    <string name="home_status_stopped_other_user">Käynnistä Tsuyu pääprofiilissa.</string>
     <string name="home_status_waiting_wifi">Odotetaan Wi-Fiä. Tsuyu käynnistyy automaattisesti heti, kun Wi-Fi-yhteys on muodostettu.</string>
     <string name="home_status_boot_started">Käynnistyi automaattisesti laitteen käynnistyessä, %1$s</string>
     <string name="home_status_started_update">Käynnistettiin uudelleen päivityksen jälkeen, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Pysäytä</string>
     <string name="home_setup_title">Määritä Tsuyu</string>
     <string name="home_setup_summary">Tarvitaan vain kerran.</string>
-    <string name="home_setup_dev_options">Ota kehittäjäasetukset käyttöön</string>
-    <string name="home_setup_dev_options_summary">Napauta kohdassa \"Tietoja puhelimesta\" seitsemän kertaa kohtaa \"Koontiversio\".</string>
-    <string name="home_setup_dev_options_done">Kehittäjäasetukset ovat käytössä</string>
     <string name="home_setup_pair">Muodosta laitepari tämän laitteen kanssa</string>
     <string name="home_setup_pair_summary">Anna ilmoituksessa langattoman vianetsinnän laiteparikoodi.</string>
     <string name="home_setup_start">Käynnistä Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Valmis käynnistettäväksi</string>
     <string name="home_check_title_warning">Ennen aloitusta</string>
     <string name="home_check_root">Root-käyttöoikeus on käytettävissä</string>
-    <string name="home_check_dev_options_off">Kehittäjäasetukset eivät ole käytössä</string>
     <string name="home_check_wifi">Yhdistetty Wi-Fiin</string>
     <string name="home_check_no_wifi">Ei yhteyttä Wi-Fiin</string>
     <string name="home_check_no_wifi_summary">Langaton vianetsintä tarvitsee Wi-Fi-verkon.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Lukitse Tsuyu</string>
     <string name="settings_app_lock_summary">Pyydä biometristä tunnistusta tai näytön lukitusta, kun Tsuyu avataan, ja uudelleen minuutin taustalla olon jälkeen</string>
     <string name="settings_announce_state">Ilmoita tilan muutoksista</string>
-    <string name="settings_announce_state_summary">Lähetä automaatiosovelluksille lähetys %1$s, jossa on lisätieto \"state\" (running, stopped, crashed)</string>
-    <string name="stealth_key_saved">Allekirjoitusavain tallennettiin APK:n viereen nimellä %1$s. Piilotettu versio pyytää tätä tiedostoa ennen ensimmäistä päivitystään. Älä jaa sitä.</string>
+    <string name="settings_announce_state_summary">Lähetä lähetys %1$s, jossa on lisätieto \"state\" (running, stopped, crashed). Mikä tahansa sovellus voi vastaanottaa sen.</string>
+    <string name="stealth_key_saved">Allekirjoitusavain tallennettiin APK:n viereen nimellä %1$s. Piilotettu versio pyytää tätä tiedostoa ennen ensimmäistä päivitystään eikä voi päivittyä ilman sitä. Muut sovellukset eivät saa saada sitä: siirrä se paikkaan, jota ne eivät voi lukea.</string>
+    <string name="stealth_key_deleted">Tsuyulla on nyt allekirjoitusavaimensa, ja se poisti tiedoston.</string>
+    <string name="stealth_key_delete">Tsuyulla on nyt allekirjoitusavaimensa. Poista tiedosto %1$s, jotta mikään muu sovellus ei voi käyttää sitä.</string>
     <string name="stealth_key_needed">Piilotettu versio tarvitsee allekirjoitusavaimensa päivittääkseen itsensä. Valitse tiedosto %1$s, joka tallennettiin APK:n kanssa.</string>
     <string name="stealth_key_mismatch">Tämä tiedosto ei ole tämän sovelluksen allekirjoitusavain.</string>
     <string name="notification_channel_auth_errors">Todennusvirheet</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell-komennot</string>
     <string name="access_log_user_service">Käyttäjäpalvelu</string>
     <string name="scopes_title">Sallittu käyttö</string>
-    <string name="scopes_note">Sovellus, joka saa käyttää komentotulkin komentoja tai käyttäjäpalveluja, voi tehdä myös kaiken muun. Järjestelmän ominaisuuksien muuttaminen lasketaan komentotulkin komennoksi. Niiden lukeminen on aina sallittua.</string>
+    <string name="scopes_note">Sovellus, joka saa käyttää komentotulkin komentoja tai käyttäjäpalveluja, voi tehdä myös kaiken muun. Järjestelmäpalvelujen avulla se pääsee käsiksi myös suurimpaan osaan muusta. Järjestelmän ominaisuuksien muuttaminen lasketaan komentotulkin komennoksi. Niiden lukeminen on aina sallittua.</string>
     <string name="scope_binder">Järjestelmäpalvelut</string>
     <string name="scope_packages">Sovellusten tai niiden osien jäädytys, piilotus, keskeytys ja pysäytys</string>
     <string name="scope_install">Sovellusten asennus ja poisto</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Puhelin ja mobiiliverkko</string>
     <string name="service_sms">Tekstiviestit</string>
     <string name="scopes_services_note">Niin kauan kuin Shell-komennot tai käyttäjäpalvelut ovat sallittuja, sovellus voi kiertää tämän rajoituksen. Poista molemmat käytöstä, jos rajoituksen on pidettävä. Jotkin sovellukset kuitenkin tarvitsevat niitä toimiakseen.</string>
-    <string name="scopes_not_saved">Muutosta ei voitu tallentaa.</string>
+    <string name="scopes_not_saved">Muutosta ei voitu tallentaa. Tarkista, että Tsuyu on käynnissä, ja yritä uudelleen.</string>
     <string name="scope_template">Malli</string>
     <string name="scope_template_everything">Kaikki</string>
     <string name="scope_template_no_shell">Ei shelliä</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s käyttää Tsuyua</string>
     <string name="usage_notification_many">%1$d sovellusta käyttää Tsuyua</string>
     <string name="settings_revoke_unused">Poista käyttöoikeus käyttämättömiltä sovelluksilta</string>
+    <string name="settings_revoke_unused_summary">Vain aika, jolloin Tsuyu on käynnissä, lasketaan.</string>
     <string name="settings_new_app_template">Malli uusille sovelluksille</string>
     <string name="revoke_unused_after_days">%1$d päivän jälkeen</string>
     <string name="log_access_revoked_unused">%1$s: käyttöoikeus poistettu, ei käytetty pitkään aikaan</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Palauta</string>
     <string name="backup_restore_offer">Aiempi varmuuskopiokansio löytyi. Palautetaanko?</string>
     <string name="backup_saved">Varmuuskopio tallennettu: %1$s</string>
-    <string name="backup_failed">Varmuuskopiota ei voitu tallentaa</string>
+    <string name="backup_failed">Varmuuskopiota ei voitu tallentaa. Tarkista, että varmuuskopiokansio on yhä olemassa ja että Tsuyu on käynnissä.</string>
     <string name="backup_none">Kelvollista varmuuskopiota ei löytynyt</string>
     <string name="backup_empty_folder">Kansiossa \"%1$s\" ei ole varmuuskopiota. Valitse varmuuskopioidesi kansio kohdassa Varmuuskopiokansio.</string>
     <string name="backup_last">Viimeisin varmuuskopio: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Automaatiosovellus on muuttunut</string>
     <string name="notification_auth_signer_message">Intentin lähettänyt sovellus on allekirjoitettu eri tavalla kuin aiemmin. Jos luotat siihen, luo token uudelleen kohdassa \"Näytä intentit\".</string>
     <string name="covered_tap">Toisen sovelluksen ikkuna peittää tämän. Sulje se ja napauta uudelleen.</string>
+    <string name="covered_tap_list">Tai salli sovellus Tsuyun luettelossa.</string>
 </resources>

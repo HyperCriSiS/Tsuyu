@@ -1,5 +1,6 @@
 package rikka.shizuku.server.ops;
 
+import android.os.Build;
 import android.os.IBinder;
 import android.os.ServiceManager;
 
@@ -79,6 +80,10 @@ public final class HiddenMethod {
 
     /** The binder as the hidden interface of that class name. */
     public static Object asInterface(String type, IBinder binder) throws Exception {
+        // Before Android 8 this one interface was written by hand and has no Stub.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O && type.equals("android.app.IActivityManager")) {
+            return Class.forName("android.app.ActivityManagerNative").getMethod("asInterface", IBinder.class).invoke(null, binder);
+        }
         return Class.forName(type + "$Stub").getMethod("asInterface", IBinder.class).invoke(null, binder);
     }
 

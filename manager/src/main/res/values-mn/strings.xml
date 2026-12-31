@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s ажиллахгүй байна</string>
     <string name="home_status_service_version">Хувилбар %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Хувилбар %2$s, %1$s<br>%3$s хувилбар руу шинэчлэхийн тулд дахин эхлүүлнэ үү]]></string>
-    <string name="home_adb_title"><![CDATA[Компьютерээр эхлүүлэх]]></string>
-    <string name="home_adb_description"><![CDATA[Root-гүй үед Tsuyu-г компьютероос adb-ээр эхлүүлнэ. Төхөөрөмжийг дахин асаах бүрд үүнийг давтах шаардлагатай. Дэлгэрэнгүйг <b><a href="%1$s">тусламж</a></b> хэсгээс үзнэ үү.]]></string>
     <string name="home_adb_button_view_help">Тусламж унших</string>
     <string name="start_computer_steps"><![CDATA[1. \"Хөгжүүлэгчийн сонголтууд\" дотор \"USB дебаг\"-ийг асаана уу.<br>2. Энэ төхөөрөмжийг USB кабелиар компьютерт холбож, энэ дэлгэц дээр компьютерийг зөвшөөрнө үү.<br>3. Компьютерийн терминалд энэ командыг ажиллуулна уу. Үүнд <a href=\"%2$s\">adb</a> хэрэгтэй.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu ажиллаж эхэлмэгц энэ цонх хаагдана.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Хуулах</string>
     <string name="home_adb_dialog_view_command_button_send">Илгээх</string>
-    <string name="home_wireless_adb_title"><![CDATA[Утасгүй дебагаар эхлүүлэх]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 болон түүнээс дээш хувилбарт Tsuyu-г компьютергүйгээр энэ төхөөрөмж дээр утасгүй дебагаар шууд эхлүүлж болно.<p>Эхлээд алхам алхмаар заавартай танилцана уу.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11-ээс өмнө утасгүй дебагийг зөвхөн компьютероос асааж болно.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Алхам алхмаар заавар</string>
     <string name="dialog_adb_discovery">Утасгүй дебаг хайж байна</string>
     <string name="dialog_adb_discovery_message">\"Хөгжүүлэгчийн сонголтууд\" дотор \"Утасгүй дебаг\"-ийг асаана уу. Сүлжээ солигдоход энэ нь өөрөө унтарна.\n\nАнхаар: \"Хөгжүүлэгчийн сонголтууд\" эсвэл \"USB дебаг\"-ийг бүү унтраа, эс бөгөөс Tsuyu зогсоно.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Хайлт дуусахгүй бол \"Утасгүй дебаг\"-ийг унтрааж дахин асаана уу.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Эхлээд дэлгэц хуваахыг нээнэ үү.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android хослуулах цонх харагдсан хэвээр байхыг шаарддаг. Зөвхөн дэлгэц хуваах горимд энэ апп болон системийн цонх зэрэг харагдана.</string>
     <string name="adb_error_key_store">Утасгүй дебагт зориулсан түлхүүр үүсгэж чадсангүй.\nЭнэ төхөөрөмжийн KeyStore эвдэрсэн байж магадгүй.</string>
-    <string name="adb_stopping_tcp">TCP портыг хааж байна</string>
-    <string name="adb_error_stop_tcp">TCP дээрх ADB-г зогсоож чадсангүй</string>
+    <string name="adb_error_stop_tcp">ADB-ийн TCP портыг хааж чадсангүй. Хаахын тулд USB дибаг хийхийг унтрааж, дахин асаана уу.</string>
     <string name="adb_pair_required">Эхлээд хослуулна уу.</string>
     <string name="enable">Асаах</string>
     <string name="development_settings">Хөгжүүлэгчийн сонголтууд</string>
     <string name="notification_settings">Мэдэгдлийн тохиргоо</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu-г төхөөрөмжтэйгээ хослуулах</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu-ийн мэдэгдэл таныг хослуулалтаар дамжуулан удирдана.</string>
     <string name="adb_pairing_tutorial_content_steps">\"Хөгжүүлэгчийн сонголтууд\"-ыг нээж, \"USB дебаг\" болон \"Утасгүй дебаг\"-ийг асаана уу.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">\"Утасгүй дебаг\" гэсэн текст дээр товшоод, \"Хослуулах кодоор төхөөрөмж хослуулах\"-ыг товшино уу. Кодыг мэдэгдэлд оруулна уу.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Tsuyu руу буцаж очоод эхлүүлнэ үү.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu-д дотоод сүлжээнд хандах эрх хэрэгтэй. Үүнийг сүлжээний зөвшөөрөл хянадаг.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Зарим систем (MIUI гэх мэт) нь урд талын үйлчилгээтэй байсан ч дэвсгэр дээрх аппуудын сүлжээний хандалтыг хаадаг. Ийм системд Tsuyu-ийн батерейны оновчлолыг унтраана уу.</string>
-    <string name="home_root_title"><![CDATA[Root-оор эхлүүлэх]]></string>
-    <string name="home_root_description"><![CDATA[Magisk ашигладаг бол %1$s-г туршиж үзэж болно. Энэ нь ирээдүйд root хэрэглэгчдийн Tsuyu-г орлох зорилготой. Одоо байгаа аппууд %2$s-г ашиглахын тулд бага зэрэг өөрчлөгдөх шаардлагатай.]]></string>
     <string name="home_root_button_start">Эхлүүлэх</string>
-    <string name="home_root_button_restart">Дахин эхлүүлэх</string>
     <string name="home_app_management_title">Аппын удирдлага</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Зөвшөөрөгдсөн аппуудыг удирдахын тулд товшино уу]]></string>
     <string name="home_app_management_empty">Shizuku-ийн зөвшөөрлийг хүсдэг эсвэл зарладаг аппууд энд харагдана.</string>
     <string name="home_automation_title">Tsuyu-г автоматжуулалтын аппуудаар удирдах</string>
     <string name="home_automation_description">Tasker, MacroDroid зэрэг аппууд intent ашиглан Tsuyu-г автоматаар эхлүүлж, зогсоож, төлвийг нь шалгаж чадна.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Нуух</string>
     <string name="stealth_unhide">Харуулах</string>
     <string name="settings_title">Тохиргоо</string>
-    <string name="settings_behavior">Ажиллагаа</string>
     <string name="settings_category_start">Эхлүүлэх</string>
     <string name="settings_category_on_demand">Зөвхөн шаардлагатай үед ажиллуулах</string>
     <string name="settings_category_on_demand_summary">Хамтдаа Tsuyu-г зөвхөн сонгосон аппад хэрэгтэй үед ажиллуулна.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 цагийн дараа</string>
     <string name="idle_stop_4h">4 цагийн дараа</string>
     <string name="log_idle_stop">Идэвхгүй байсны дараа зогслоо</string>
+    <string name="log_access_lost">Tsuyu аппуудын хандалтын жагсаалтаа алдсан. Аппууд дахин хүсэх шаардлагатай бөгөөд тэдгээрийн хязгаарлалтууд устсан.</string>
     <string name="settings_remind_after_boot">Дахин ассаны дараа эхлүүлэхийг сануулах</string>
     <string name="settings_remind_after_boot_summary_boot">“Асахад эхлүүлэх” асуудлыг өөрөө мэдэгддэг</string>
     <string name="notification_service_start_open_app">Эхлүүлэхийн тулд Tsuyu-г нээнэ үү</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Алдаа аль хэдийн мэдээлэгдсэн эсэхийг ^1 хайж шалгана уу.</string>
     <string name="bug_report_dialog_link_issues">одоо байгаа мэдээллүүдээс</string>
     <string name="bug_report_dialog_method">Хэрэв бүртгэлтэй бол алдааг ^1 дээр мэдээлнэ үү.</string>
-    <string name="bug_report_dialog_method_2">Үгүй бол имэйл илгээж болно.</string>
-    <string name="bug_report_dialog_button_email">Имэйл</string>
     <string name="snackbar_invalid_port">Порт 1-ээс 65535 хооронд байх ёстой</string>
     <string name="snackbar_battery_optimization_home">Асахад эхлүүлэх болон Watchdog нь батерейны оновчлолыг унтраахыг шаарддаг.</string>
     <string name="snackbar_battery_optimization_settings">Энэ онцлогийг ашиглахын тулд батерейны оновчлолыг унтраана уу.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Шинэчлэх</string>
     <string name="check_for_updates">Шинэчлэлт шалгах</string>
     <string name="update_latest_installed">Хамгийн сүүлийн хувилбар суулгасан байна</string>
-    <string name="update_check_failed">Шинэчлэлт шалгаж чадсангүй</string>
+    <string name="update_check_failed">Шинэчлэлт шалгаж чадсангүй. Интернэт холболтоо шалгаад дараа дахин оролдоно уу.</string>
     <string name="update_downloading">Шинэчлэлтийг татаж байна…</string>
-    <string name="update_download_failed">Шинэчлэлтийг татаж чадсангүй</string>
+    <string name="update_download_failed">Шинэчлэлтийг татаж чадсангүй. Интернэт холболт болон сул санах ойгоо шалгана уу.</string>
     <string name="update_success">Шинэчлэлт суулгагдлаа</string>
     <string name="update_failed">Шинэчлэлт амжилтгүй боллоо</string>
-    <string name="toast_no_email_app">Имэйл апп олдсонгүй</string>
     <string name="toast_shizuku_already_starting">Tsuyu дэвсгэр дээр аль хэдийн эхэлж байна</string>
     <string name="toast_accessibility_tv_only">Энэ үйлчилгээ зөвхөн телевизэд зориулагдсан</string>
     <string name="toast_pairing_timeout">Хослуулах хугацаа дууслаа</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Өөрчлөлтүүд</string>
     <string name="about_dialog_button_close">Хаах</string>
     <string name="about_view_source_code"><![CDATA[Эх кодыг %s дээр үзэх]]></string>
-    <string name="buy_me_a_coffee">Надад кофе авч өгөөрэй</string>
      <string name="start">Эхлүүлэх</string>
      <string name="stop">Зогсоох</string>
-    <string name="action_stop">Tsuyu-г зогсоох</string>
     <string name="dialog_stop_message">Tsuyu зогсоно.</string>
-    <string name="notification_channel_service_status">Эхлэх төлөв</string>
     <string name="notification_service_starting">Tsuyu эхэлж байна…</string>
     <string name="notification_service_start_failed">Tsuyu эхэлж чадсангүй.</string>
     <string name="start_failed_no_binder">Үйлчилгээ эхэлсэн боловч нэг минутын дотор хариу өгсөнгүй. Дахин оролдоно уу. Хэрэв энэ нь үргэлж давтагдвал \"Оношилгоо\" хэсэг танай төхөөрөмжид юу хэрэгтэйг харуулна.</string>
     <string name="start_failed_no_binder_oppo">Үйлчилгээ эхэлсэн боловч хариу өгсөнгүй. ColorOS, OxygenOS болон realme UI нь \"Хөгжүүлэгчийн сонголтууд\" дотор \"Зөвшөөрлийн хяналтыг идэвхгүй болгох\" (ColorOS 17: \"Disable system optimization\") асаагүй бол түүнийг хориглодог. Үүнийг асаагаад дахин эхлүүлнэ үү.</string>
     <string name="start_failed_other">\"Оношилгоо\" хэсэг юу дутуу байгааг харуулна. Техникийн дэлгэрэнгүй мэдээлэл логт байна.</string>
     <string name="notification_service_start_no_root">Root эрх олгогдсонгүй.</string>
-    <string name="notification_working">Ажиллаж байна…</string>
     <string name="notification_channel_adb_pairing">Утасгүй дебагийн хослуулалт</string>
     <string name="notification_adb_pairing_input_paring_code">Хослуулах кодоо оруулна уу</string>
     <string name="notification_adb_pairing_searching_for_service_title">Хослуулах үйлчилгээ хайж байна</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Дараагийн оролдлогыг хүлээж байна</string>
     <string name="wadb_permission_error_notification_title">Зөвшөөрөл дутуу байна</string>
     <string name="wadb_permission_error_notification_content">Асахад эхлүүлэх нь WRITE_SECURE_SETTINGS зөвшөөрлийг шаарддаг. Хэрхэн олгохыг харахын тулд товшино уу.</string>
-    <string name="wadb_notification_channel">ADB-ээр автоматаар эхлүүлэх</string>
     <string name="watchdog_running">Watchdog ажиллаж байна</string>
     <string name="watchdog_turn_off">Унтраах</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu гэнэт зогслоо</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog Tsuyu-г дахин эхлүүллээ. Дахин гэнэт зогсохоос сэргийлэх аргыг харахын тулд товшино уу.</string>
+    <string name="watchdog_paused_text">Tsuyu хэд хэдэн удаа дараалан зогссон тул Watchdog түр зогслоо. 15 минутын дараа дахин оролдоно.</string>
+    <string name="watchdog_turned_off">Watchdog унтарсан</string>
+    <string name="watchdog_turn_on_again">Дахин асаах:</string>
+    <string name="watchdog_after_reboot">Дахин эхлүүлсний дараа</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Сэрэмжлүүлгийг унтраах</string>
     <string name="success">Амжилттай</string>
     <string name="error">Алдаа</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Лог</string>
     <string name="tab_tools">Хэрэгсэл</string>
     <string name="home_status_stopped_summary">Tsuyu ашигладаг аппууд зөвхөн Tsuyu ажиллаж байх үед л ажиллана.</string>
+    <string name="home_status_stopped_other_user">Tsuyu-г үндсэн профайлд эхлүүлнэ үү.</string>
     <string name="home_status_waiting_wifi">Wi-Fi хүлээж байна. Wi-Fi холбогдмогц Tsuyu автоматаар эхэлнэ.</string>
     <string name="home_status_boot_started">Асахад автоматаар эхэлсэн, %1$s</string>
     <string name="home_status_started_update">Шинэчлэлтийн дараа дахин эхэлсэн, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Зогсоох</string>
     <string name="home_setup_title">Tsuyu-г тохируулах</string>
     <string name="home_setup_summary">Зөвхөн нэг удаа хэрэгтэй.</string>
-    <string name="home_setup_dev_options">Хөгжүүлэгчийн сонголтыг асаах</string>
-    <string name="home_setup_dev_options_summary">Утасны тухай хэсэгт Хийцийн дугаар дээр долоон удаа товшино уу.</string>
-    <string name="home_setup_dev_options_done">Хөгжүүлэгчийн сонголтууд асаалттай</string>
     <string name="home_setup_pair">Энэ төхөөрөмжтэй хослуулах</string>
     <string name="home_setup_pair_summary">Утасгүй дебагийн хослуулах кодыг мэдэгдэлд оруулна уу.</string>
     <string name="home_setup_start">Tsuyu-г эхлүүлэх</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Эхлүүлэхэд бэлэн</string>
     <string name="home_check_title_warning">Эхлүүлэхээс өмнө</string>
     <string name="home_check_root">Root эрх боломжтой</string>
-    <string name="home_check_dev_options_off">Хөгжүүлэгчийн сонголтууд унтраалттай</string>
     <string name="home_check_wifi">Wi-Fi-д холбогдсон</string>
     <string name="home_check_no_wifi">Wi-Fi-д холбогдоогүй</string>
     <string name="home_check_no_wifi_summary">Утасгүй дебагт Wi-Fi сүлжээ хэрэгтэй.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu-г түгжих</string>
     <string name="settings_app_lock_summary">Tsuyu нээгдэх үед болон ард нэг минут болсны дараа дахин биометр эсвэл дэлгэцийн түгжээг асууна</string>
     <string name="settings_announce_state">Төлөвийн өөрчлөлтийг зарлах</string>
-    <string name="settings_announce_state_summary">Автоматжуулалтын аппуудад \"state\" extra-тай (running, stopped, crashed) %1$s broadcast илгээнэ</string>
-    <string name="stealth_key_saved">Гарын үсгийн түлхүүрийг APK-ийн хажууд %1$s нэрээр хадгаллаа. Нуугдсан хувилбар анхны шинэчлэлтийнхээ өмнө энэ файлыг асууна. Үүнийг бусадтай бүү хуваалц.</string>
+    <string name="settings_announce_state_summary">\"state\" extra-тай (running, stopped, crashed) %1$s broadcast илгээнэ. Ямар ч апп үүнийг хүлээн авч чадна.</string>
+    <string name="stealth_key_saved">Гарын үсгийн түлхүүрийг APK-ийн хажууд %1$s нэрээр хадгаллаа. Нуугдсан хувилбар анхны шинэчлэлтийнхээ өмнө энэ файлыг асуух бөгөөд үүнгүйгээр өөрийгөө шинэчилж чадахгүй. Бусад апп үүнийг авах ёсгүй: тэдгээрийн уншиж чадахгүй газар зөөнө үү.</string>
+    <string name="stealth_key_deleted">Tsuyu одоо гарын үсгийн түлхүүртэй болж, файлыг устгалаа.</string>
+    <string name="stealth_key_delete">Tsuyu одоо гарын үсгийн түлхүүртэй болсон. Өөр апп ашиглаж чадахгүйн тулд %1$s файлыг устгана уу.</string>
     <string name="stealth_key_needed">Нуугдсан хувилбар өөрийгөө шинэчлэхийн тулд гарын үсгийн түлхүүрээ шаардана. APK-тай хамт хадгалсан %1$s файлыг сонгоно уу.</string>
     <string name="stealth_key_mismatch">Энэ файл нь энэ аппын гарын үсгийн түлхүүр биш байна.</string>
     <string name="notification_channel_auth_errors">Баталгаажуулалтын алдаа</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell тушаал</string>
     <string name="access_log_user_service">Хэрэглэгчийн үйлчилгээ</string>
     <string name="scopes_title">Зөвшөөрөгдсөн хандалт</string>
-    <string name="scopes_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээ ашиглаж чадах апп бусад бүх зүйлийг ч хийж чадна. Системийн шинж чанарыг өөрчлөх нь shell тушаалд тооцогдоно. Тэдгээрийг унших нь үргэлж зөвшөөрөгдөнө.</string>
+    <string name="scopes_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээ ашиглаж чадах апп бусад бүх зүйлийг ч хийж чадна. Системийн үйлчилгээгээр ч үлдсэн зүйлсийн ихэнхэд хүрч чадна. Системийн шинж чанарыг өөрчлөх нь shell тушаалд тооцогдоно. Тэдгээрийг унших нь үргэлж зөвшөөрөгдөнө.</string>
     <string name="scope_binder">Системийн үйлчилгээ</string>
     <string name="scope_packages">Апп эсвэл түүний хэсгийг хөлдөөх, нуух, түр зогсоох, зогсоох</string>
     <string name="scope_install">Апп суулгах ба устгах</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Утас ба мобайл сүлжээ</string>
     <string name="service_sms">Мессежүүд</string>
     <string name="scopes_services_note">Shell тушаал эсвэл хэрэглэгчийн үйлчилгээг зөвшөөрсөн үед апп энэ хязгаарлалтыг тойрч гарах боломжтой. Хязгаарлалт заавал үйлчлэх ёстой бол хоёуланг нь унтраана уу. Гэхдээ зарим апп ажиллахын тулд тэдгээрийг шаарддаг.</string>
-    <string name="scopes_not_saved">Өөрчлөлтийг хадгалж чадсангүй.</string>
+    <string name="scopes_not_saved">Өөрчлөлтийг хадгалж чадсангүй. Tsuyu ажиллаж байгаа эсэхийг шалгаад дахин оролдоно уу.</string>
     <string name="scope_template">Загвар</string>
     <string name="scope_template_everything">Бүгд</string>
     <string name="scope_template_no_shell">Shell-гүй</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s Tsuyu-г ашиглаж байна</string>
     <string name="usage_notification_many">%1$d апп Tsuyu-г ашиглаж байна</string>
     <string name="settings_revoke_unused">Ашиглаагүй аппын хандалтыг цуцлах</string>
+    <string name="settings_revoke_unused_summary">Зөвхөн Tsuyu ажиллаж байх хугацааг тооцно.</string>
     <string name="settings_new_app_template">Шинэ аппын загвар</string>
     <string name="revoke_unused_after_days">%1$d хоногийн дараа</string>
     <string name="log_access_revoked_unused">%1$s: удаан ашиглаагүй тул хандалтыг цуцалсан</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Сэргээх</string>
     <string name="backup_restore_offer">Өмнөх нөөцлөлтийн хавтас олдлоо. Сэргээх үү?</string>
     <string name="backup_saved">Нөөцлөлтийг хадгаллаа: %1$s</string>
-    <string name="backup_failed">Нөөцлөлтийг хадгалж чадсангүй</string>
+    <string name="backup_failed">Нөөцлөлтийг хадгалж чадсангүй. Нөөцлөлтийн хавтас хэвээр байгаа эсэх, Tsuyu ажиллаж байгаа эсэхийг шалгана уу.</string>
     <string name="backup_none">Хүчинтэй нөөцлөлт олдсонгүй</string>
     <string name="backup_empty_folder">\"%1$s\" хавтсанд нөөцлөлт алга. Нөөцлөлтүүдээ агуулсан хавтсаа Нөөцлөлтийн хавтас хэсгээс сонгоно уу.</string>
     <string name="backup_last">Сүүлийн нөөцлөлт: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Автоматжуулалтын апп өөрчлөгдсөн</string>
     <string name="notification_auth_signer_message">Intent илгээсэн апп өмнөхөөс өөрөөр гарын үсэг зурсан байна. Хэрэв та түүнд итгэж байвал \"Intent харах\" хэсэгт token-г дахин үүсгэнэ үү.</string>
     <string name="covered_tap">Өөр аппын цонх үүнийг халхалж байна. Түүнийг хаагаад дахин товшино уу.</string>
+    <string name="covered_tap_list">Эсвэл Tsuyu-ийн жагсаалтад аппыг зөвшөөрнө үү.</string>
 </resources>

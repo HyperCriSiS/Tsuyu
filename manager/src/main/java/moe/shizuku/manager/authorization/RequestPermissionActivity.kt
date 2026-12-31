@@ -1,5 +1,13 @@
 package moe.shizuku.manager.authorization
 
+import android.graphics.Rect
+import kotlinx.coroutines.CompletableDeferred
+import kotlin.concurrent.thread
+import java.util.concurrent.Executors
+import java.util.concurrent.ExecutorService
+import androidx.core.view.isInvisible
+import android.os.Looper
+import android.os.Handler
 import moe.shizuku.manager.utils.ActivityLog
 import android.app.Activity
 import android.app.Dialog
@@ -210,6 +218,9 @@ class RequestPermissionActivity : AppActivity() {
 
     private var dialog: Dialog? = null
 
+    // What the dialog of the first request shows is being read.
+    private var asking = false
+
     /** Closes the request of an app that is removed meanwhile. Android tells Tsuyu only of some apps, the server knows all. */
     private suspend fun watchRemovals() {
         while (true) {
@@ -230,9 +241,31 @@ class RequestPermissionActivity : AppActivity() {
             uidOf(packageName, Process.myUid()) != null
     }
 
-    /** @return false if the answer did not reach the server */
-    private fun setResult(request: Intent, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false): Boolean {
+    /**
+     * Off the main thread: a server that hangs must not freeze the dialog.
+     *
+     * @param prepare runs before, and turns the answer into a no if it fails
+     * @param done    gets on the main thread whether the answer reached the server as it was given
+     */
+    private fun setResult(
+        request: Intent, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false,
+        prepare: () -> Boolean = { true }, done: (Answer) -> Unit = {},
+    ) {
         requests.remove(request)
+        ANSWERS.execute {
+            val answer = when {
+                !prepare() -> Answer.NOT_PREPARED.also { send(request, allowed = false, onetime = true) }
+                send(request, allowed, onetime, expiresIn, configOnly) -> Answer.SENT
+                else -> Answer.NOT_SENT
+            }
+            Handler(Looper.getMainLooper()).post { done(answer) }
+        }
+    }
+
+    private enum class Answer { SENT, NOT_SENT, NOT_PREPARED }
+
+    /** @return false if the answer did not reach the server */
+    private fun send(request: Intent, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false): Boolean {
         val data = Bundle()
         data.putBoolean(REQUEST_PERMISSION_REPLY_ALLOWED, allowed)
         data.putBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME, onetime)
@@ -247,15 +280,8 @@ class RequestPermissionActivity : AppActivity() {
         }
     }
 
-    /**
-     * Where adb may not grant runtime permissions, explains that and offers "Allow anyway".
-     *
-     * @return true where adb can grant the runtime permission; otherwise one of the callbacks runs later
-     */
-    private fun checkSelfPermission(onDeny: () -> Unit, onAllowAnyway: () -> Unit): Boolean {
-        val permission = Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED
-        if (permission) return true
-
+    /** Explains that adb may not grant runtime permissions here and offers "Allow anyway". One of the callbacks runs later. */
+    private fun explainLimits(onDeny: () -> Unit, onAllowAnyway: () -> Unit) {
         var allowAnyway = false
         val dialog = AppAlertDialogBuilder(this)
                 .setIcon(R.drawable.ic_logo)
@@ -276,13 +302,12 @@ class RequestPermissionActivity : AppActivity() {
         } catch (ignored: Throwable) {
             onDeny()
         }
-        return false
     }
 
     /** Asks for the minutes of a custom grant. Nothing happens if the dialog is canceled or the input is no valid time. */
     private fun askMinutes(onChosen: (Int) -> Unit) {
         val pad = (24 * resources.displayMetrics.density).toInt()
-        val input = EditText(this).apply { inputType = InputType.TYPE_CLASS_NUMBER }
+        val input = EditText(this).apply { inputType = InputType.TYPE_CLASS_NUMBER; hint = "1-$MAX_CUSTOM_MINUTES" }
         val minutes = AppAlertDialogBuilder(this)
             .setTitle(R.string.grant_dialog_custom_title)
             .setView(FrameLayout(this).apply { setPadding(pad, pad / 2, pad, 0); addView(input) })
@@ -303,8 +328,7 @@ class RequestPermissionActivity : AppActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        // Before the first dialog there is only the intent.
-        if (dialog != null) outState.putParcelableArrayList("requests", ArrayList(requests))
+        outState.putParcelableArrayList("requests", ArrayList(requests + arriving))
     }
 
     /** Another request while one is on the screen. */
@@ -313,25 +337,43 @@ class RequestPermissionActivity : AppActivity() {
         receive(listOfNotNull(intent))
     }
 
+    /** Requests that still wait for the binder. */
+    private val arriving = mutableListOf<Intent>()
+
     private fun receive(arrived: List<Intent>) {
+        arriving += arrived
         // Not blocking: the binder this waits for is delivered on the main thread.
         lifecycleScope.launch {
-            if (withTimeoutOrNull(5000) { ShizukuStateMachine.asFlow().first { it == ShizukuStateMachine.State.RUNNING } } == null) {
+            val running = withTimeoutOrNull(5000) { ShizukuStateMachine.asFlow().first { it == ShizukuStateMachine.State.RUNNING } } != null
+            // An app that may call system services can start this dialog as shell, with any name and UID in it.
+            // Not on the main thread: with a new token this asks the server, which may hang.
+            val checked = CompletableDeferred<List<Intent>>()
+            if (running) thread { checked.complete(arrived.filter { UsageInsight.isFromServer(it.extras) }) }
+            val genuine = if (running) withTimeoutOrNull(READ_LIMIT_MS) { checked.await() } else null
+            if (!running) {
+                arriving -= arrived.toSet()
                 LOGGER.e("Binder not received in 5s")
             } else if (isFinishing) {
+                arriving -= arrived.toSet()
                 // Too late for this screen, so the request gets one of its own.
                 arrived.forEach(::startActivity)
+            } else if (genuine == null) {
+                arriving -= arrived.toSet()
+                tellNoAnswer()
             } else for (request in arrived) {
-                // An app that may call system services can start this dialog as shell, with any name and UID in it.
-                if (request.uid == -1 || request.pid == -1 || request.app == null || !UsageInsight.isFromServer(request.extras)) continue
+                arriving -= request
+                if (request.uid == -1 || request.pid == -1 || request.app == null || request !in genuine) continue
                 // An app that asks again keeps its dialog, which then answers the last request. The one before gets a no, but
                 // not if it has the same code and process: the app could not tell the answers apart.
                 val replaced = requests.addRequest(request) { it.uid } ?: continue
                 if (replaced.pid != request.pid || replaced.requestCode != request.requestCode) setResult(replaced, allowed = false, onetime = true)
             }
-            if (dialog == null) showNext()
+            if (dialog == null && !asking) showNext()
         }
     }
+
+    private fun tellNoAnswer() = Toast.makeText(applicationContext,
+        getString(R.string.home_status_service_not_running, getString(R.string.service_name)), Toast.LENGTH_LONG).show()
 
     /** Asks for the request that waits longest, or leaves. Without a server nobody takes an answer. */
     private fun showNext() {
@@ -352,20 +394,50 @@ class RequestPermissionActivity : AppActivity() {
 
         // "Block new requests": the server answers itself. Right after its start it may not know the setting yet.
         if (ShizukuSettings.getBlockRequests()) {
-            if (setResult(request, allowed = false, onetime = true)) ActivityLog.add(ActivityLog.Event.REQUEST_BLOCKED, label)
+            setResult(request, allowed = false, onetime = true) {
+                if (it == Answer.SENT) ActivityLog.add(ActivityLog.Event.REQUEST_BLOCKED, label)
+            }
             showNext()
             return
         }
 
-        val canGrant = checkSelfPermission(
+        // Read before the dialog shows, because its buttons must not move later, and off the main thread, because the
+        // server may hang. Then nobody takes an answer either.
+        asking = true
+        lifecycleScope.launch {
+            val read = CompletableDeferred<Pair<Boolean, AppDetails?>?>()
+            thread {
+                read.complete(runCatching {
+                    Pair(
+                        Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED,
+                        // Without the details of one app the others still get their answer.
+                        runCatching { readAppDetails(applicationContext, app.packageName, request.uid / 100000) }.getOrNull(),
+                    )
+                }.getOrNull())
+            }
+            val answer = withTimeoutOrNull(READ_LIMIT_MS) { read.await() }
+            asking = false
+            if (answer == null) {
+                tellNoAnswer()
+                finish()
+            }
+            // The app may be gone by now, or have asked again.
+            else if (requests.firstOrNull() !== request) showNext()
+            else ask(request, label, answer.first, answer.second)
+        }
+    }
+
+    private fun ask(request: Intent, label: String, canGrant: Boolean, details: AppDetails?) {
+        val packageName = request.app!!.packageName
+        if (canGrant) showRequest(request.uid, label, packageName, details, configOnly = false)
+        else explainLimits(
             onDeny = {
                 // Another app is first when this one was removed.
                 requests.firstOrNull()?.takeIf { it.uid == request.uid }?.let { setResult(it, allowed = false, onetime = true) }
                 showNext()
             },
-            onAllowAnyway = { showRequest(request.uid, label, app.packageName, configOnly = true) }
+            onAllowAnyway = { showRequest(request.uid, label, packageName, details, configOnly = true) }
         )
-        if (canGrant) showRequest(request.uid, label, app.packageName, configOnly = false)
     }
 
     override fun onDestroy() {
@@ -375,26 +447,27 @@ class RequestPermissionActivity : AppActivity() {
     }
 
     /** Where the app came from, how new it is and who signed it, so that an impostor stands out. */
-    private fun ConfirmationDialogBinding.showDetails(packageName: String, userId: Int) {
-        details.show(readAppDetails(this@RequestPermissionActivity, packageName, userId) ?: return)
+    private fun ConfirmationDialogBinding.showDetails(appDetails: AppDetails?) {
+        details.show(appDetails ?: return)
         title.updatePadding(bottom = (8 * resources.displayMetrics.density).toInt())
     }
 
     /** [configOnly]: "Allow all the time" is stored without the runtime permission. The limited grants never use it. */
-    private fun showRequest(uid: Int, label: String, packageName: String, configOnly: Boolean) {
+    private fun showRequest(uid: Int, label: String, packageName: String, details: AppDetails?, configOnly: Boolean) {
         // The log gets the answer only if it reached the server: a dead service has granted nothing.
         fun answer(event: ActivityLog.Event, detail: String, allowed: Boolean, onetime: Boolean, expiresIn: Long = 0, configOnly: Boolean = false) {
             // The screen lock can answer late, when the dialog of another app is on the screen or the screen has turned.
             val request = requests.firstOrNull()?.takeIf { it.uid == uid && !isDestroyed } ?: return
             // The template for new apps first, so the app never has more. If it can't be stored, the request is denied.
-            if (allowed && !ScopeTemplates.applyToNewApp(packageName, uid)) {
-                setResult(request, allowed = false, onetime = true)
-                Toast.makeText(this, R.string.scopes_not_saved, Toast.LENGTH_LONG).show()
-            } else if (setResult(request, allowed, onetime, expiresIn, configOnly)) {
-                if (allowed) ScopeTemplates.markKnown(packageName, uid)
-                ActivityLog.add(event, detail)
-            } else {
-                Toast.makeText(this, getString(R.string.home_status_service_not_running, getString(R.string.service_name)), Toast.LENGTH_LONG).show()
+            setResult(request, allowed, onetime, expiresIn, configOnly, prepare = { !allowed || ScopeTemplates.applyToNewApp(packageName, uid) }) {
+                when (it) {
+                    Answer.SENT -> {
+                        if (allowed) ScopeTemplates.markKnown(packageName, uid)
+                        ActivityLog.add(event, detail)
+                    }
+                    Answer.NOT_PREPARED -> Toast.makeText(applicationContext, getString(R.string.scopes_not_saved), Toast.LENGTH_LONG).show()
+                    Answer.NOT_SENT -> tellNoAnswer()
+                }
             }
             dialog?.dismiss()
         }
@@ -402,8 +475,16 @@ class RequestPermissionActivity : AppActivity() {
         fun View.onTap(action: () -> Unit) = setOnClickListener { if (guard.counts(SystemClock.uptimeMillis())) action() }
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
             // Only what gives access: denying always works.
+            // The hint has its place from the start, or it would push another answer under the finger.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) coveredHint.isInvisible = true
+            // The list only minds a window right over the switch, and some windows of other apps are always there.
+            coveredHint.text = "${getString(R.string.covered_tap)} ${getString(R.string.covered_tap_list)}"
             for (button in listOf(button1, buttonFiveMinutes, buttonCustom, buttonOneHour, buttonOneTime)) {
-                button.refuseCoveredTaps(anywhere = true) { coveredHint.isVisible = true }
+                button.refuseCoveredTaps(anywhere = true, tell = {
+                    coveredHint.isVisible = true
+                    // With large text it may be scrolled out of sight.
+                    coveredHint.requestRectangleOnScreen(Rect(0, 0, coveredHint.width, coveredHint.height))
+                }, free = { coveredHint.isInvisible = true })
             }
             button1.onTap {
                 confirmWithScreenLock(label) {
@@ -444,7 +525,7 @@ class RequestPermissionActivity : AppActivity() {
             }
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
                     TextUtils.htmlEncode(BidiFormatter.getInstance().unicodeWrap(label)), getString(R.string.permission_group_description)))
-            showDetails(packageName, uid / 100000)
+            showDetails(details)
         }
 
         val dialog = AppAlertDialogBuilder(this)
@@ -455,6 +536,8 @@ class RequestPermissionActivity : AppActivity() {
         this.dialog = dialog
         dialog.setCanceledOnTouchOutside(false)
         // Not from show() on: that runs before the window is drawn, or behind the lock screen.
+        // Denying works also below another window.
+        dialog.window?.decorView?.filterTouchesWhenObscured = false
         dialog.window?.decorView?.viewTreeObserver?.run {
             // Without the focus something may lie on top, so then a tap has to hit the dialog itself.
             binding.root.filterTouchesWhenObscured = true
@@ -470,5 +553,11 @@ class RequestPermissionActivity : AppActivity() {
         dialog.show()
         // The layout of the dialog refuses such taps as well, and would take them from the buttons, which say why.
         generateSequence(binding.root.parent as? View) { it.parent as? View }.forEach { it.filterTouchesWhenObscured = false }
+    }
+
+    private companion object {
+        /** One after another, as they were given. */
+        val ANSWERS: ExecutorService = Executors.newSingleThreadExecutor()
+        const val READ_LIMIT_MS = 5_000L
     }
 }

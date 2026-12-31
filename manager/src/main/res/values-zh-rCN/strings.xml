@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s 未运行</string>
     <string name="home_status_service_version">版本 %2$s，%1$s</string>
     <string name="home_status_service_version_update"><![CDATA[版本 %2$s，%1$s<br>重新启动即可更新到版本 %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[通过电脑启动]]></string>
-    <string name="home_adb_description"><![CDATA[没有 root 时，需要在电脑上通过 adb 启动 Tsuyu。每次设备重启后都需要重新操作。详情请查看<b><a href=\"%1$s\">帮助</a></b>。]]></string>
     <string name="home_adb_button_view_help">查看帮助</string>
     <string name="start_computer_steps"><![CDATA[1. 在\"开发者选项\"中开启\"USB 调试\"。<br>2. 用 USB 数据线将本设备连接到电脑，并在此屏幕上允许该电脑。<br>3. 在电脑的终端中运行此命令。需要 <a href=\"%2$s\">adb</a>。<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu 运行后，此窗口会关闭。]]></string>
     <string name="home_adb_dialog_view_command_copy_button">复制</string>
     <string name="home_adb_dialog_view_command_button_send">发送</string>
-    <string name="home_wireless_adb_title"><![CDATA[通过无线调试启动]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[在 Android 11 及更高版本上，无需电脑，直接在本机通过无线调试即可启动 Tsuyu。<p>请先阅读分步指南。]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 之前，只能在电脑上开启无线调试。]]></string>
-    <string name="home_wireless_adb_view_guide_button">分步指南</string>
     <string name="dialog_adb_discovery">正在查找无线调试</string>
     <string name="dialog_adb_discovery_message">请在“开发者选项”中开启“无线调试”。网络变化时，它会自动关闭。\n\n注意：请勿关闭“开发者选项”或“USB 调试”，否则 Tsuyu 会停止运行。</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">如果一直查找不到，请关闭“无线调试”后再重新开启。</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">请先开启分屏。</string>
     <string name="adb_pairing_requires_multi_window_reason">Android 要求配对对话框保持可见。只有分屏才能同时显示本应用和系统对话框。</string>
     <string name="adb_error_key_store">无法为无线调试创建密钥。\n此设备的 KeyStore 可能已损坏。</string>
-    <string name="adb_stopping_tcp">正在关闭 TCP 端口</string>
-    <string name="adb_error_stop_tcp">无法停止基于 TCP 的 ADB</string>
+    <string name="adb_error_stop_tcp">无法关闭 ADB 的 TCP 端口。请关闭再重新开启 USB 调试以关闭该端口。</string>
     <string name="adb_pair_required">请先配对。</string>
     <string name="enable">开启</string>
     <string name="development_settings">开发者选项</string>
     <string name="notification_settings">通知设置</string>
-    <string name="adb_pairing_tutorial_title">将 Tsuyu 与设备配对</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu 发出的通知会引导你完成配对。</string>
     <string name="adb_pairing_tutorial_content_steps">打开“开发者选项”，然后开启“USB 调试”和“无线调试”。</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">点按“无线调试”文字，再点按“使用配对码配对设备”，然后在通知中输入配对码。</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">返回 Tsuyu 并启动它。</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu 需要访问本地网络，这由网络权限控制。</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">部分系统（如 MIUI）即使有前台服务，也会阻止后台应用联网。在这类系统上，请关闭 Tsuyu 的电池优化。</string>
-    <string name="home_root_title"><![CDATA[通过 root 启动]]></string>
-    <string name="home_root_description"><![CDATA[如果你使用 Magisk，可以试试 %1$s。它将来会取代 Tsuyu，供 root 用户使用。现有应用需要做少量修改才能使用 %2$s。]]></string>
     <string name="home_root_button_start">启动</string>
-    <string name="home_root_button_restart">重新启动</string>
     <string name="home_app_management_title">应用管理</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[点按以管理已允许的应用]]></string>
     <string name="home_app_management_empty">请求或声明 Shizuku 权限的应用会显示在这里。</string>
     <string name="home_automation_title">用自动化应用控制 Tsuyu</string>
     <string name="home_automation_description">Tasker、MacroDroid 等应用可以通过 Intent 自动启动和停止 Tsuyu，并查询其状态。</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">隐藏</string>
     <string name="stealth_unhide">取消隐藏</string>
     <string name="settings_title">设置</string>
-    <string name="settings_behavior">行为</string>
     <string name="settings_category_start">启动</string>
     <string name="settings_category_on_demand">仅在需要时运行</string>
     <string name="settings_category_on_demand_summary">两者同时开启时，Tsuyu 只在所选应用需要时运行。</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 小时后</string>
     <string name="idle_stop_4h">4 小时后</string>
     <string name="log_idle_stop">闲置后已停止</string>
+    <string name="log_access_lost">Tsuyu 丢失了应用访问权限列表。应用需要重新申请，对它们设置的限制也已丢失。</string>
     <string name="settings_remind_after_boot">重启后提醒我启动</string>
     <string name="settings_remind_after_boot_summary_boot">“开机启动”会自行报告问题</string>
     <string name="notification_service_start_open_app">打开 Tsuyu 以启动</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">搜索^1，看看这个错误是否已被报告。</string>
     <string name="bug_report_dialog_link_issues">已有的问题</string>
     <string name="bug_report_dialog_method">如果你有账号，请在 ^1 上报告错误。</string>
-    <string name="bug_report_dialog_method_2">否则，你可以发送电子邮件。</string>
-    <string name="bug_report_dialog_button_email">电子邮件</string>
     <string name="snackbar_invalid_port">端口必须在 1 到 65535 之间</string>
     <string name="snackbar_battery_optimization_home">开机启动和 Watchdog 需要关闭电池优化。</string>
     <string name="snackbar_battery_optimization_settings">请关闭电池优化以使用此功能。</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">更新</string>
     <string name="check_for_updates">检查更新</string>
     <string name="update_latest_installed">已安装最新版本</string>
-    <string name="update_check_failed">无法检查更新</string>
+    <string name="update_check_failed">无法检查更新。请检查网络连接，稍后重试。</string>
     <string name="update_downloading">正在下载更新…</string>
-    <string name="update_download_failed">无法下载更新</string>
+    <string name="update_download_failed">无法下载更新。请检查网络连接和可用存储空间。</string>
     <string name="update_success">更新已安装</string>
     <string name="update_failed">更新失败</string>
-    <string name="toast_no_email_app">未找到电子邮件应用</string>
     <string name="toast_shizuku_already_starting">Tsuyu 正在后台启动</string>
     <string name="toast_accessibility_tv_only">此服务仅适用于电视</string>
     <string name="toast_pairing_timeout">配对超时</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">更新日志</string>
     <string name="about_dialog_button_close">关闭</string>
     <string name="about_view_source_code"><![CDATA[在 %s 查看源代码]]></string>
-    <string name="buy_me_a_coffee">请我喝杯咖啡</string>
     <string name="start">启动</string>
     <string name="stop">停止</string>
-    <string name="action_stop">停止 Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu 将停止运行。</string>
-    <string name="notification_channel_service_status">启动状态</string>
     <string name="notification_service_starting">Tsuyu 正在启动…</string>
     <string name="notification_service_start_failed">Tsuyu 无法启动。</string>
     <string name="start_failed_no_binder">服务已启动，但一分钟内没有响应。请重试。如果每次都这样，\"诊断\"会显示您的设备需要什么。</string>
     <string name="start_failed_no_binder_oppo">服务已启动，但没有响应。在\"开发者选项\"中开启\"禁止权限监控\" (ColorOS 17: \"Disable system optimization\")之前，ColorOS、OxygenOS 和 realme UI 会阻止该服务。请开启后重新启动。</string>
     <string name="start_failed_other">\"诊断\"会显示缺少什么。技术细节在日志中。</string>
     <string name="notification_service_start_no_root">未获得 root 权限。</string>
-    <string name="notification_working">正在处理…</string>
     <string name="notification_channel_adb_pairing">无线调试配对</string>
     <string name="notification_adb_pairing_input_paring_code">输入配对码</string>
     <string name="notification_adb_pairing_searching_for_service_title">正在查找配对服务</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">正在等待下一次尝试</string>
     <string name="wadb_permission_error_notification_title">缺少权限</string>
     <string name="wadb_permission_error_notification_content">开机启动需要 WRITE_SECURE_SETTINGS 权限。点按查看授权方法。</string>
-    <string name="wadb_notification_channel">通过 ADB 自动启动</string>
     <string name="watchdog_running">Watchdog 正在运行</string>
     <string name="watchdog_turn_off">关闭</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu 已崩溃</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog 已重新启动 Tsuyu。点按查看如何避免再次崩溃。</string>
+    <string name="watchdog_paused_text">Tsuyu 连续多次停止，因此 Watchdog 已暂停。它会在 15 分钟后重试。</string>
+    <string name="watchdog_turned_off">Watchdog 已关闭</string>
+    <string name="watchdog_turn_on_again">重新开启：</string>
+    <string name="watchdog_after_reboot">重启后</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">关闭提醒</string>
     <string name="success">成功</string>
     <string name="error">错误</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">日志</string>
     <string name="tab_tools">工具</string>
     <string name="home_status_stopped_summary">使用 Tsuyu 的应用只有在它运行时才能工作。</string>
+    <string name="home_status_stopped_other_user">请在主用户中启动 Tsuyu。</string>
     <string name="home_status_waiting_wifi">正在等待 WLAN。连接 WLAN 后，Tsuyu 会自动启动。</string>
     <string name="home_status_boot_started">开机时已自动启动，%1$s</string>
     <string name="home_status_started_update">更新后已重新启动，%1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">停止</string>
     <string name="home_setup_title">设置 Tsuyu</string>
     <string name="home_setup_summary">只需设置一次。</string>
-    <string name="home_setup_dev_options">开启开发者选项</string>
-    <string name="home_setup_dev_options_summary">在“关于手机”中，连续点按“版本号”七次。</string>
-    <string name="home_setup_dev_options_done">开发者选项已开启</string>
     <string name="home_setup_pair">与此设备配对</string>
     <string name="home_setup_pair_summary">在通知中输入无线调试里的配对码。</string>
     <string name="home_setup_start">启动 Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">已可以启动</string>
     <string name="home_check_title_warning">开始之前</string>
     <string name="home_check_root">已获得 root 权限</string>
-    <string name="home_check_dev_options_off">开发者选项已关闭</string>
     <string name="home_check_wifi">已连接 WLAN</string>
     <string name="home_check_no_wifi">未连接 WLAN</string>
     <string name="home_check_no_wifi_summary">无线调试需要 WLAN 网络。</string>
@@ -476,8 +457,10 @@
     <string name="settings_app_lock">锁定 Tsuyu</string>
     <string name="settings_app_lock_summary">打开 Tsuyu 时以及在后台停留一分钟后,要求进行生物识别或屏幕锁定验证</string>
     <string name="settings_announce_state">通告状态变化</string>
-    <string name="settings_announce_state_summary">向自动化应用发送广播 %1$s,附带 extra \"state\"(running、stopped、crashed)</string>
-    <string name="stealth_key_saved">签名密钥已保存在 APK 旁边，文件名为 %1$s。隐藏版本在首次更新前会要求提供此文件。请勿分享。</string>
+    <string name="settings_announce_state_summary">发送广播 %1$s，附带 extra \"state\"（running、stopped、crashed）。任何应用都能接收。</string>
+    <string name="stealth_key_saved">签名密钥已保存在 APK 旁边，文件名为 %1$s。隐藏版本在首次更新前会要求提供此文件，没有它就无法自行更新。不要让其他应用获得它：请将它移到其他应用无法读取的位置。</string>
+    <string name="stealth_key_deleted">Tsuyu 已取得签名密钥，并删除了该文件。</string>
+    <string name="stealth_key_delete">Tsuyu 已取得签名密钥。请删除文件 %1$s，以免其他应用使用它。</string>
     <string name="stealth_key_needed">隐藏版本需要其签名密钥才能自行更新。请选择与 APK 一起保存的文件 %1$s。</string>
     <string name="stealth_key_mismatch">此文件不是本应用的签名密钥。</string>
     <string name="notification_channel_auth_errors">身份验证错误</string>
@@ -489,7 +472,7 @@
     <string name="access_log_shell">Shell 命令</string>
     <string name="access_log_user_service">用户服务</string>
     <string name="scopes_title">允许的访问</string>
-    <string name="scopes_note">可以使用 Shell 命令或用户服务的应用也能做其他所有事情。更改系统属性算作 Shell 命令。读取系统属性始终允许。</string>
+    <string name="scopes_note">可以使用 Shell 命令或用户服务的应用也能做其他所有事情。通过系统服务，它也能做到其余的大部分事情。更改系统属性算作 Shell 命令。读取系统属性始终允许。</string>
     <string name="scope_binder">系统服务</string>
     <string name="scope_packages">冻结、隐藏、暂停和停止应用或其组件</string>
     <string name="scope_install">安装和卸载应用</string>
@@ -523,7 +506,7 @@
     <string name="service_phone">电话和移动网络</string>
     <string name="service_sms">短信</string>
     <string name="scopes_services_note">只要允许 Shell 命令或用户服务，应用就能绕过此限制。如果必须确保限制生效，请将两者都关闭。不过，有些应用需要它们才能运行。</string>
-    <string name="scopes_not_saved">无法保存更改。</string>
+    <string name="scopes_not_saved">无法保存更改。请检查 Tsuyu 是否正在运行，然后重试。</string>
     <string name="scope_template">模板</string>
     <string name="scope_template_everything">全部</string>
     <string name="scope_template_no_shell">无 Shell</string>
@@ -545,6 +528,7 @@
     <string name="usage_notification_one">%1$s 正在使用 Tsuyu</string>
     <string name="usage_notification_many">%1$d 个应用正在使用 Tsuyu</string>
     <string name="settings_revoke_unused">撤销未使用应用的访问</string>
+    <string name="settings_revoke_unused_summary">仅计算 Tsuyu 运行的时间。</string>
     <string name="settings_new_app_template">新应用的模板</string>
     <string name="revoke_unused_after_days">%1$d 天后</string>
     <string name="log_access_revoked_unused">%1$s：长期未使用，已撤销访问</string>
@@ -565,7 +549,7 @@
     <string name="settings_backup_restore">恢复</string>
     <string name="backup_restore_offer">找到了之前的备份文件夹。要恢复吗？</string>
     <string name="backup_saved">备份已保存：%1$s</string>
-    <string name="backup_failed">无法保存备份</string>
+    <string name="backup_failed">无法保存备份。请检查备份文件夹是否仍然存在，以及 Tsuyu 是否正在运行。</string>
     <string name="backup_none">未找到有效的备份</string>
     <string name="backup_empty_folder">文件夹 \"%1$s\" 中没有备份。请在“备份文件夹”下选择存放备份的文件夹。</string>
     <string name="backup_last">上次备份：%1$s</string>
@@ -583,4 +567,5 @@
     <string name="notification_auth_signer_title">自动化应用已变更</string>
     <string name="notification_auth_signer_message">发送 Intent 的应用签名与之前不同。如果信任该应用，请在“查看 Intent”中重新生成 Token。</string>
     <string name="covered_tap">其他应用的窗口遮挡了此窗口。请关闭它，然后重新点按。</string>
+    <string name="covered_tap_list">或者在 Tsuyu 的应用列表中允许该应用。</string>
 </resources>

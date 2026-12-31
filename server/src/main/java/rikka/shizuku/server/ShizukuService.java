@@ -5,6 +5,7 @@ import static android.Manifest.permission.WRITE_SECURE_SETTINGS;
 import static rikka.shizuku.ShizukuApiConstants.ATTACH_APPLICATION_API_VERSION;
 import static rikka.shizuku.ShizukuApiConstants.ATTACH_APPLICATION_PACKAGE_NAME;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_PERMISSION_GRANTED;
+import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_BINDER;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_PATCH_VERSION;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_SECONTEXT;
 import static rikka.shizuku.ShizukuApiConstants.BIND_APPLICATION_SERVER_UID;
@@ -410,6 +411,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         reply.putInt(BIND_APPLICATION_SERVER_VERSION, replyServerVersion);
         reply.putString(BIND_APPLICATION_SERVER_SECONTEXT, OsUtils.getSELinuxContext());
         reply.putInt(BIND_APPLICATION_SERVER_PATCH_VERSION, ShizukuApiConstants.SERVER_PATCH_VERSION);
+        // The caller may name the connection of another app, which then sees that this answer is not for its service.
+        reply.putBinder(BIND_APPLICATION_SERVER_BINDER, asBinder());
         if (!isManager) {
             reply.putBoolean(BIND_APPLICATION_PERMISSION_GRANTED, Objects.requireNonNull(clientRecord).allowed);
             reply.putBoolean(BIND_APPLICATION_SHOULD_SHOW_REQUEST_PERMISSION_RATIONALE, false);
@@ -760,6 +763,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
 
         configManager.update(uid, packages, mask, value);
+        if ((mask & ConfigManager.MASK_PERMISSION) != 0 && (value & ConfigManager.FLAG_ALLOWED) != 0) {
+            // A process that attached while this ran got the old answer.
+            synchronized (this) {
+                for (ClientRecord record : clientManager.findClients(uid)) {
+                    record.allowed = true;
+                }
+            }
+        }
         if ((mask & ConfigManager.MASK_PERMISSION) != 0 && (value & ConfigManager.FLAG_ALLOWED) == 0) {
             // Last: the access is over, whatever the processes of the app do now. One that attached while this ran
             // may still have got the old answer.
@@ -1028,12 +1039,12 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         return res;
     }
 
-    /** Neither the manager nor the server itself. */
     @Override
     protected boolean limitsCalls(int uid) {
         return isApp(uid);
     }
 
+    /** Neither the manager nor the server itself. */
     boolean isApp(int uid) {
         return uid != OsUtils.getUid() && UserHandleCompat.getAppId(uid) != managerAppId;
     }
@@ -1206,15 +1217,22 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 extras.putStringArrayList(ServerConstants.EXTRA_REVOKED, revoked);
                 sendUsageToManager(extras, () -> revokedToReport.addAll(revoked));
             }
-            if (configManager.grantsLost) {
-                configManager.grantsLost = false;
+            if (configManager.isGrantsLost() && !reportingGrantsLost) {
+                reportingGrantsLost = true;
                 Bundle extras = new Bundle();
                 extras.putBoolean(ServerConstants.EXTRA_GRANTS_LOST, true);
-                sendUsageToManager(extras, () -> configManager.grantsLost = true);
+                // Stored as told only once it is: this server may end before.
+                sendUsageToManager(extras, () -> {
+                    reportingGrantsLost = false;
+                    configManager.setGrantsLost(false);
+                }, () -> reportingGrantsLost = false);
             }
             handler.postDelayed(this, UnusedGrants.nextCheck(uptime));
         }
     };
+
+    /** Whether the message about lost access is on its way. Worker thread only. */
+    private boolean reportingGrantsLost;
 
     /** The UIDs the manager shows as using the server. Null to send them in any case. Worker thread only. */
     private List<Integer> shownUids = new ArrayList<>();
@@ -1281,8 +1299,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     /** @param failed runs on the worker thread if the manager did not get it */
     private static void sendUsageToManager(Bundle extras, @Nullable Runnable failed) {
+        sendUsageToManager(extras, null, failed);
+    }
+
+    /** Both callbacks run on the worker thread. */
+    private static void sendUsageToManager(Bundle extras, @Nullable Runnable sent, @Nullable Runnable failed) {
         AppCalls.run(REPORTS, () -> {
-            if (!sendUsageToManager(extras) && failed != null) HandlerKt.getWorkerHandler().post(failed);
+            Runnable then = sendUsageToManager(extras) ? sent : failed;
+            if (then != null) HandlerKt.getWorkerHandler().post(then);
         });
     }
 

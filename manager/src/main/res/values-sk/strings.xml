@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s nebeží</string>
     <string name="home_status_service_version">Verzia %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Verzia %2$s, %1$s<br>Ak chcete aktualizovať na verziu %3$s, spustite znova]]></string>
-    <string name="home_adb_title"><![CDATA[Spustenie z počítača]]></string>
-    <string name="home_adb_description"><![CDATA[Bez rootu sa Tsuyu spúšťa pomocou adb z počítača. Po každom reštarte zariadenia to treba urobiť znova. Podrobnosti nájdete v <b><a href="%1$s">pomocníkovi</a></b>.]]></string>
     <string name="home_adb_button_view_help">Čítať pomocníka</string>
     <string name="start_computer_steps"><![CDATA[1. Zapnite \"Ladenie cez USB\" v \"Možnostiach pre vývojárov\".<br>2. Pripojte toto zariadenie k počítaču káblom USB a na tejto obrazovke povoľte počítač.<br>3. Spustite tento príkaz v termináli na počítači. Vyžaduje <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Toto okno sa zavrie, keď bude Tsuyu spustené.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopírovať</string>
     <string name="home_adb_dialog_view_command_button_send">Odoslať</string>
-    <string name="home_wireless_adb_title"><![CDATA[Spustenie cez bezdrôtové ladenie]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[V Androide 11 a novšom možno Tsuyu spustiť cez bezdrôtové ladenie priamo v tomto zariadení, bez počítača.<p>Najprv si prečítajte podrobný návod.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Pred Androidom 11 sa dá bezdrôtové ladenie zapnúť iba z počítača.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Podrobný návod</string>
     <string name="dialog_adb_discovery">Hľadá sa bezdrôtové ladenie</string>
     <string name="dialog_adb_discovery_message">Zapnite v Možnostiach pre vývojárov položku „Bezdrôtové ladenie“. Pri zmene siete sa samo vypne.\n\nUpozornenie: Nevypínajte Možnosti pre vývojárov ani Ladenie cez USB, inak sa Tsuyu zastaví.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Ak sa hľadanie neskončí, vypnite bezdrôtové ladenie a znova ho zapnite.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Najprv otvorte rozdelenú obrazovku.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android vyžaduje, aby dialóg párovania zostal viditeľný. Túto aplikáciu aj systémový dialóg zobrazí naraz iba rozdelená obrazovka.</string>
     <string name="adb_error_key_store">Nepodarilo sa vytvoriť kľúč pre bezdrôtové ladenie.\nKeyStore tohto zariadenia je možno poškodený.</string>
-    <string name="adb_stopping_tcp">Zatvára sa port TCP</string>
-    <string name="adb_error_stop_tcp">ADB cez TCP sa nepodarilo zastaviť</string>
+    <string name="adb_error_stop_tcp">TCP port ADB sa nepodarilo zavrieť. Zavriete ho vypnutím a opätovným zapnutím ladenia cez USB.</string>
     <string name="adb_pair_required">Najprv spárujte zariadenie.</string>
     <string name="enable">Zapnúť</string>
     <string name="development_settings">Možnosti pre vývojárov</string>
     <string name="notification_settings">Nastavenia upozornení</string>
-    <string name="adb_pairing_tutorial_title">Spárovanie Tsuyu so zariadením</string>
     <string name="adb_pairing_tutorial_content_notification">Párovaním vás prevedie upozornenie od Tsuyu.</string>
     <string name="adb_pairing_tutorial_content_steps">Otvorte Možnosti pre vývojárov a zapnite Ladenie cez USB a Bezdrôtové ladenie.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Ťuknite na text „Bezdrôtové ladenie“ a potom na „Spárovať zariadenie pomocou párovacieho kódu“. Kód zadajte v upozornení.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Vráťte sa do Tsuyu a spustite ju.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu potrebuje prístup k lokálnej sieti. Riadi ho povolenie siete.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Niektoré systémy (napríklad MIUI) blokujú prístup k sieti aplikáciám na pozadí, aj keď majú službu v popredí. V takých systémoch vypnite pre Tsuyu optimalizáciu batérie.</string>
-    <string name="home_root_title"><![CDATA[Spustenie s rootom]]></string>
-    <string name="home_root_description"><![CDATA[Ak používate Magisk, môžete vyskúšať %1$s. Má v budúcnosti nahradiť Tsuyu pre používateľov s rootom. Existujúce aplikácie treba na použitie %2$s mierne upraviť.]]></string>
     <string name="home_root_button_start">Spustiť</string>
-    <string name="home_root_button_restart">Spustiť znova</string>
     <string name="home_app_management_title">Správa aplikácií</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Ťuknutím spravujete povolené aplikácie]]></string>
     <string name="home_app_management_empty">Tu sa zobrazia aplikácie, ktoré žiadajú o povolenie Shizuku alebo ho uvádzajú.</string>
     <string name="home_automation_title">Ovládanie Tsuyu pomocou aplikácií na automatizáciu</string>
     <string name="home_automation_description">Aplikácie ako Tasker a MacroDroid môžu Tsuyu automaticky spúšťať, zastavovať a zisťovať jeho stav pomocou intentov.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Skryť</string>
     <string name="stealth_unhide">Zobraziť</string>
     <string name="settings_title">Nastavenia</string>
-    <string name="settings_behavior">Správanie</string>
     <string name="settings_category_start">Spustenie</string>
     <string name="settings_category_on_demand">Spúšťať len v prípade potreby</string>
     <string name="settings_category_on_demand_summary">Obe spolu nechajú Tsuyu bežať len vtedy, keď ju vybraná aplikácia potrebuje.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Po 1 hodine</string>
     <string name="idle_stop_4h">Po 4 hodinách</string>
     <string name="log_idle_stop">Zastavené po nečinnosti</string>
+    <string name="log_access_lost">Tsuyu prišiel o zoznam prístupov aplikácií. Aplikácie musia znova požiadať a ich obmedzenia sú preč.</string>
     <string name="settings_remind_after_boot">Pripomenúť spustenie po reštarte zariadenia</string>
     <string name="settings_remind_after_boot_summary_boot">„Spustiť pri štarte zariadenia“ hlási problémy samo</string>
     <string name="notification_service_start_open_app">Otvorte Tsuyu a spustite ho</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Vyhľadajte medzi ^1, či už chyba nebola nahlásená.</string>
     <string name="bug_report_dialog_link_issues">existujúcimi hláseniami</string>
     <string name="bug_report_dialog_method">Ak máte účet, nahláste chybu na ^1.</string>
-    <string name="bug_report_dialog_method_2">Inak môžete poslať e-mail.</string>
-    <string name="bug_report_dialog_button_email">E-mail</string>
     <string name="snackbar_invalid_port">Port musí byť medzi 1 a 65535</string>
     <string name="snackbar_battery_optimization_home">Spustenie pri štarte zariadenia a Watchdog vyžadujú vypnutú optimalizáciu batérie.</string>
     <string name="snackbar_battery_optimization_settings">Ak chcete túto funkciu používať, vypnite optimalizáciu batérie.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Aktualizovať</string>
     <string name="check_for_updates">Skontrolovať aktualizácie</string>
     <string name="update_latest_installed">Najnovšia verzia je už nainštalovaná</string>
-    <string name="update_check_failed">Aktualizácie sa nepodarilo skontrolovať</string>
+    <string name="update_check_failed">Aktualizácie sa nepodarilo skontrolovať. Skontrolujte pripojenie k internetu a skúste to znova neskôr.</string>
     <string name="update_downloading">Sťahuje sa aktualizácia…</string>
-    <string name="update_download_failed">Aktualizáciu sa nepodarilo stiahnuť</string>
+    <string name="update_download_failed">Aktualizáciu sa nepodarilo stiahnuť. Skontrolujte pripojenie k internetu a voľné miesto v úložisku.</string>
     <string name="update_success">Aktualizácia je nainštalovaná</string>
     <string name="update_failed">Aktualizácia zlyhala</string>
-    <string name="toast_no_email_app">Nenašla sa žiadna aplikácia na e-maily</string>
     <string name="toast_shizuku_already_starting">Tsuyu sa už spúšťa na pozadí</string>
     <string name="toast_accessibility_tv_only">Táto služba je určená iba pre televízory</string>
     <string name="toast_pairing_timeout">Párovanie vypršalo</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Zoznam zmien</string>
     <string name="about_dialog_button_close">Zavrieť</string>
     <string name="about_view_source_code"><![CDATA[Zdrojový kód na %s]]></string>
-    <string name="buy_me_a_coffee">Kúpiť mi kávu</string>
     <string name="start">Spustiť</string>
     <string name="stop">Zastaviť</string>
-    <string name="action_stop">Zastaviť Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu sa zastaví.</string>
-    <string name="notification_channel_service_status">Stav spustenia</string>
     <string name="notification_service_starting">Tsuyu sa spúšťa…</string>
     <string name="notification_service_start_failed">Tsuyu sa nepodarilo spustiť.</string>
     <string name="start_failed_no_binder">Služba sa spustila, ale do minúty neodpovedala. Skúste to znova. Ak sa to stáva vždy, \"Diagnostika\" ukáže, čo vaše zariadenie potrebuje.</string>
     <string name="start_failed_no_binder_oppo">Služba sa spustila, ale neodpovedala. ColorOS, OxygenOS a realme UI ju blokujú, kým v \"Možnostiach pre vývojárov\" nezapnete \"Zakázať sledovanie povolení\" (ColorOS 17: \"Disable system optimization\"). Zapnite to a potom spustite znova.</string>
     <string name="start_failed_other">\"Diagnostika\" ukáže, čo chýba. Technické podrobnosti sú v logu.</string>
     <string name="notification_service_start_no_root">Prístup root nebol udelený.</string>
-    <string name="notification_working">Pracuje sa…</string>
     <string name="notification_channel_adb_pairing">Párovanie bezdrôtového ladenia</string>
     <string name="notification_adb_pairing_input_paring_code">Zadajte párovací kód</string>
     <string name="notification_adb_pairing_searching_for_service_title">Hľadá sa služba párovania</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Čaká sa na ďalší pokus</string>
     <string name="wadb_permission_error_notification_title">Chýba povolenie</string>
     <string name="wadb_permission_error_notification_content">Spustenie pri štarte zariadenia vyžaduje povolenie WRITE_SECURE_SETTINGS. Ťuknutím zobrazíte, ako ho udeliť.</string>
-    <string name="wadb_notification_channel">Automatické spustenie cez ADB</string>
     <string name="watchdog_running">Watchdog beží</string>
     <string name="watchdog_turn_off">Vypnúť</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu spadla</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog znova spustil Tsuyu. Ťuknutím zistíte, ako predísť ďalším pádom.</string>
+    <string name="watchdog_paused_text">Tsuyu sa niekoľkokrát za sebou zastavil, preto sa Watchdog pozastavil. O 15 minút to skúsi znova.</string>
+    <string name="watchdog_turned_off">Watchdog bol vypnutý</string>
+    <string name="watchdog_turn_on_again">Znova zapnúť:</string>
+    <string name="watchdog_after_reboot">Po reštarte</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Vypnúť upozornenia</string>
     <string name="success">Úspech</string>
     <string name="error">Chyba</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Nástroje</string>
     <string name="home_status_stopped_summary">Aplikácie, ktoré používajú Tsuyu, fungujú iba dovtedy, kým beží.</string>
+    <string name="home_status_stopped_other_user">Spustite Tsuyu v hlavnom profile.</string>
     <string name="home_status_waiting_wifi">Čaká sa na Wi-Fi. Tsuyu sa spustí automaticky, hneď ako sa pripojí Wi-Fi.</string>
     <string name="home_status_boot_started">Automaticky spustená pri štarte zariadenia, %1$s</string>
     <string name="home_status_started_update">Znova spustená po aktualizácii, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Zastaviť</string>
     <string name="home_setup_title">Nastavenie Tsuyu</string>
     <string name="home_setup_summary">Treba iba raz.</string>
-    <string name="home_setup_dev_options">Zapnúť možnosti pre vývojárov</string>
-    <string name="home_setup_dev_options_summary">V časti O telefóne ťuknite sedemkrát na Číslo zostavy.</string>
-    <string name="home_setup_dev_options_done">Možnosti pre vývojárov sú zapnuté</string>
     <string name="home_setup_pair">Spárovať s týmto zariadením</string>
     <string name="home_setup_pair_summary">Zadajte párovací kód z bezdrôtového ladenia v upozornení.</string>
     <string name="home_setup_start">Spustiť Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Pripravené na spustenie</string>
     <string name="home_check_title_warning">Skôr než začnete</string>
     <string name="home_check_root">Prístup root je k dispozícii</string>
-    <string name="home_check_dev_options_off">Možnosti pre vývojárov sú vypnuté</string>
     <string name="home_check_wifi">Pripojené k Wi-Fi</string>
     <string name="home_check_no_wifi">Nepripojené k Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Bezdrôtové ladenie vyžaduje sieť Wi-Fi.</string>
@@ -479,8 +460,10 @@
     <string name="settings_app_lock">Zamknúť Tsuyu</string>
     <string name="settings_app_lock_summary">Vyžadovať biometriu alebo zámku obrazovky pri otvorení Tsuyu a znova po jednej minúte na pozadí</string>
     <string name="settings_announce_state">Oznamovať zmeny stavu</string>
-    <string name="settings_announce_state_summary">Odosielať aplikáciám na automatizáciu broadcast %1$s s extra \"state\" (running, stopped, crashed)</string>
-    <string name="stealth_key_saved">Podpisový kľúč bol uložený vedľa APK ako %1$s. Skrytá verzia si tento súbor vyžiada pred prvou aktualizáciou. Nikomu ho nedávajte.</string>
+    <string name="settings_announce_state_summary">Odosielať broadcast %1$s s extra \"state\" (running, stopped, crashed). Môže ho prijať ktorákoľvek aplikácia.</string>
+    <string name="stealth_key_saved">Podpisový kľúč bol uložený vedľa APK ako %1$s. Skrytá verzia si tento súbor vyžiada pred prvou aktualizáciou a bez neho sa nemôže aktualizovať. Iné aplikácie ho nesmú získať: presuňte ho na miesto, ktoré nemôžu čítať.</string>
+    <string name="stealth_key_deleted">Tsuyu už má svoj podpisový kľúč a súbor vymazal.</string>
+    <string name="stealth_key_delete">Tsuyu už má svoj podpisový kľúč. Vymažte súbor %1$s, aby ho nemohla použiť žiadna iná aplikácia.</string>
     <string name="stealth_key_needed">Skrytá verzia potrebuje na aktualizáciu svoj podpisový kľúč. Vyberte súbor %1$s, ktorý bol uložený spolu s APK.</string>
     <string name="stealth_key_mismatch">Tento súbor nie je podpisový kľúč tejto aplikácie.</string>
     <string name="notification_channel_auth_errors">Chyby overenia</string>
@@ -492,7 +475,7 @@
     <string name="access_log_shell">Príkazy shellu</string>
     <string name="access_log_user_service">Používateľská služba</string>
     <string name="scopes_title">Povolený prístup</string>
-    <string name="scopes_note">Aplikácia, ktorá smie používať príkazy shellu alebo používateľské služby, môže robiť aj všetko ostatné. Zmena systémových vlastností sa počíta ako príkaz shellu. Ich čítanie je povolené vždy.</string>
+    <string name="scopes_note">Aplikácia, ktorá smie používať príkazy shellu alebo používateľské služby, môže robiť aj všetko ostatné. Aj so systémovými službami sa dostane k väčšine ostatného. Zmena systémových vlastností sa počíta ako príkaz shellu. Ich čítanie je povolené vždy.</string>
     <string name="scope_binder">Systémové služby</string>
     <string name="scope_packages">Zmraziť, skryť, pozastaviť a zastaviť aplikácie alebo ich časti</string>
     <string name="scope_install">Inštalovať a odinštalovať aplikácie</string>
@@ -526,7 +509,7 @@
     <string name="service_phone">Telefón a mobilná sieť</string>
     <string name="service_sms">SMS správy</string>
     <string name="scopes_services_note">Kým sú povolené príkazy shellu alebo používateľské služby, môže aplikácia toto obmedzenie obísť. Ak má obmedzenie spoľahlivo platiť, vypnite oboje. Niektoré aplikácie ich však potrebujú na svoje fungovanie.</string>
-    <string name="scopes_not_saved">Zmenu sa nepodarilo uložiť.</string>
+    <string name="scopes_not_saved">Zmenu sa nepodarilo uložiť. Skontrolujte, či Tsuyu beží, a skúste to znova.</string>
     <string name="scope_template">Šablóna</string>
     <string name="scope_template_everything">Všetko</string>
     <string name="scope_template_no_shell">Bez shellu</string>
@@ -548,6 +531,7 @@
     <string name="usage_notification_one">%1$s používa Tsuyu</string>
     <string name="usage_notification_many">Aplikácie používajúce Tsuyu: %1$d</string>
     <string name="settings_revoke_unused">Odobrať prístup nepoužívaným aplikáciám</string>
+    <string name="settings_revoke_unused_summary">Počíta sa len čas, keď Tsuyu beží.</string>
     <string name="settings_new_app_template">Šablóna pre nové aplikácie</string>
     <string name="revoke_unused_after_days">Po %1$d dňoch</string>
     <string name="log_access_revoked_unused">%1$s: prístup odobraný, dlho nepoužívané</string>
@@ -568,7 +552,7 @@
     <string name="settings_backup_restore">Obnoviť</string>
     <string name="backup_restore_offer">Našiel sa predchádzajúci priečinok so zálohami. Obnoviť?</string>
     <string name="backup_saved">Záloha uložená: %1$s</string>
-    <string name="backup_failed">Zálohu sa nepodarilo uložiť</string>
+    <string name="backup_failed">Zálohu sa nepodarilo uložiť. Skontrolujte, či priečinok na zálohy stále existuje a či Tsuyu beží.</string>
     <string name="backup_none">Nenašla sa žiadna platná záloha</string>
     <string name="backup_empty_folder">V priečinku \"%1$s\" nie je žiadna záloha. Vyberte priečinok so zálohami v časti Priečinok so zálohami.</string>
     <string name="backup_last">Posledná záloha: %1$s</string>
@@ -586,4 +570,5 @@
     <string name="notification_auth_signer_title">Automatizačná aplikácia sa zmenila</string>
     <string name="notification_auth_signer_message">Aplikácia, ktorá intent odoslala, je podpísaná inak než predtým. Ak jej dôverujete, vygenerujte token znova v časti „Zobraziť intenty“.</string>
     <string name="covered_tap">Okno inej aplikácie prekrýva toto okno. Zatvorte ho a klepnite znova.</string>
+    <string name="covered_tap_list">Alebo aplikáciu povoľte v zozname v Tsuyu.</string>
 </resources>

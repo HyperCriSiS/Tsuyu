@@ -1,5 +1,6 @@
 package moe.shizuku.manager.service
 
+import moe.shizuku.manager.utils.UserHandleCompat
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -52,7 +53,7 @@ class StateTileService : TileService() {
 
         /**
          * Starts ([start] true) or stops (false) the server; null toggles it. May block in a process younger than [BINDER_WAIT_MS].
-         * [openApp] runs when a start needs the app in the foreground.
+         * [openApp] runs when a start needs the app in the foreground, and in place of a stop that only the main user may ask for.
          */
         fun switchServer(context: Context, start: Boolean?, openApp: () -> Unit) {
             // Without the binder a running server would be restarted instead of stopped. Any other wait would let a
@@ -60,7 +61,7 @@ class StateTileService : TileService() {
             ShizukuStateMachine.awaitBinder(BINDER_WAIT_MS)
 
             when (switchFor(start, ShizukuStateMachine.get(), ShizukuStateMachine.isStopStuck())) {
-                Switch.STOP -> ShizukuStateMachine.stopByUser()
+                Switch.STOP -> if (UserHandleCompat.myUserId() == 0) ShizukuStateMachine.stopByUser() else openApp()
                 Switch.START -> if (ShizukuReceiverStarter.canStartInBackground(context)) {
                     ShizukuReceiverStarter.start(context)
                 } else openApp()

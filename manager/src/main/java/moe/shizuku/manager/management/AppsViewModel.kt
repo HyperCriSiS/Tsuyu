@@ -1,5 +1,6 @@
 package moe.shizuku.manager.management
 
+import java.util.concurrent.atomic.AtomicInteger
 import android.app.Application
 import android.content.Context
 import android.content.pm.PackageInfo
@@ -29,7 +30,11 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
     private val _grantedCount = MutableLiveData<Resource<Int>>()
     val grantedCount = _grantedCount as LiveData<Resource<Int>>
 
+    private val latest = AtomicInteger()
+
     fun load(onlyCount: Boolean = false) {
+        // An older load that takes longer must not bring its older state back.
+        val load = latest.incrementAndGet()
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val list: MutableList<PackageInfo> = ArrayList()
@@ -49,6 +54,7 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
                 AppsCache.save(cache.map { it.copy(lastUsed = UsageInsight.lastUse(it.uid)) })
                 // The lists show the names of other users, and must not ask the server for them. A profile may be new since.
                 ShizukuSystemApis.getUsers(useCache = false)
+                if (load != latest.get()) return@launch
                 if (!onlyCount) _packages.postValue(Resource.success(list))
                 _grantedCount.postValue(Resource.success(count))
             } catch (e: CancellationException) {

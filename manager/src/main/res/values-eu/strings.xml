@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s ez dago martxan</string>
     <string name="home_status_service_version">%2$s bertsioa, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[%2$s bertsioa, %1$s<br>Hasi berriro %3$s bertsiora eguneratzeko]]></string>
-    <string name="home_adb_title"><![CDATA[Hasi ordenagailu batetik]]></string>
-    <string name="home_adb_description"><![CDATA[Root gabe, Tsuyu adb bidez hasten da ordenagailu batetik. Gailua berrabiarazten den bakoitzean egin behar da berriro. Xehetasunak <b><a href="%1$s">laguntzan</a></b>.]]></string>
     <string name="home_adb_button_view_help">Irakurri laguntza</string>
     <string name="start_computer_steps"><![CDATA[1. Aktibatu \"USB arazketa\" \"Garatzaileentzako aukerak\" atalean.<br>2. Konektatu gailu hau ordenagailura USB kable batekin eta baimendu ordenagailua pantaila honetan.<br>3. Exekutatu komando hau ordenagailuko terminal batean. <a href=\"%2$s\">adb</a> behar du.<br><br><font face=\"monospace\">%1$s</font><br><br>Leiho hau Tsuyu martxan dagoenean ixten da.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopiatu</string>
     <string name="home_adb_dialog_view_command_button_send">Bidali</string>
-    <string name="home_wireless_adb_title"><![CDATA[Hasi hari gabeko arazketarekin]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 eta berriagoetan, Tsuyu gailu honetan bertan has daiteke hari gabeko arazketarekin, ordenagailurik gabe.<p>Irakurri lehenik urratsez urratseko gida.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 baino lehen, hari gabeko arazketa ordenagailu batetik soilik aktiba daiteke.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Urratsez urratseko gida</string>
     <string name="dialog_adb_discovery">Hari gabeko arazketa bilatzen</string>
     <string name="dialog_adb_discovery_message">Aktibatu \"Hari gabeko arazketa\" \"Garatzaileentzako aukerak\" atalean. Sarea aldatzean, bere kasa desaktibatzen da.\n\nOharra: ez desaktibatu \"Garatzaileentzako aukerak\" edo \"USB bidezko arazketa\", bestela Tsuyu geldituko da.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Bilaketa amaitzen ez bada, desaktibatu \"Hari gabeko arazketa\" eta aktibatu berriro.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Ireki lehenik pantaila zatitua.</string>
     <string name="adb_pairing_requires_multi_window_reason">Androidek eskatzen du parekatze-elkarrizketa-koadroa ikusgai egotea. Pantaila zatituak soilik erakusten ditu aplikazio hau eta sistemaren elkarrizketa-koadroa aldi berean.</string>
     <string name="adb_error_key_store">Ezin da gakorik sortu hari gabeko arazketarako.\nBaliteke gailu honen KeyStore hondatuta egotea.</string>
-    <string name="adb_stopping_tcp">TCP portua ixten</string>
-    <string name="adb_error_stop_tcp">Ezin da TCP bidezko ADB gelditu</string>
+    <string name="adb_error_stop_tcp">Ezin da ADBren TCP ataka itxi. Desaktibatu eta aktibatu berriro USB arazketa hura ixteko.</string>
     <string name="adb_pair_required">Parekatu lehenik.</string>
     <string name="enable">Aktibatu</string>
     <string name="development_settings">Garatzaileentzako aukerak</string>
     <string name="notification_settings">Jakinarazpen-ezarpenak</string>
-    <string name="adb_pairing_tutorial_title">Parekatu Tsuyu zure gailuarekin</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyuren jakinarazpen batek gidatzen zaitu parekatzean.</string>
     <string name="adb_pairing_tutorial_content_steps">Ireki \"Garatzaileentzako aukerak\" eta aktibatu \"USB bidezko arazketa\" eta \"Hari gabeko arazketa\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Sakatu \"Hari gabeko arazketa\" testua eta gero \"Parekatu gailua parekatze-kodearekin\". Idatzi kodea jakinarazpenean.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Itzuli Tsuyura eta hasi.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyuk sare lokalerako sarbidea behar du. Sare-baimenak kontrolatzen du hori.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Sistema batzuek (MIUI, adibidez) atzeko planoko aplikazioen sare-sarbidea blokeatzen dute, aurreko planoko zerbitzuarekin ere. Sistema horietan, desaktibatu Tsuyurentzako bateria-optimizazioa.</string>
-    <string name="home_root_title"><![CDATA[Hasi rootarekin]]></string>
-    <string name="home_root_description"><![CDATA[Magisk erabiltzen baduzu, %1$s proba dezakezu. Etorkizunean root-erabiltzaileentzat Tsuyuren ordezkoa izateko pentsatuta dago. Lehendik dauden aplikazioek aldaketa txikiak behar dituzte %2$s erabiltzeko.]]></string>
     <string name="home_root_button_start">Hasi</string>
-    <string name="home_root_button_restart">Berrabiarazi</string>
     <string name="home_app_management_title">Aplikazioen kudeaketa</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Sakatu baimendutako aplikazioak kudeatzeko]]></string>
     <string name="home_app_management_empty">Shizuku baimena eskatzen edo aitortzen duten aplikazioak hemen agertzen dira.</string>
     <string name="home_automation_title">Kontrolatu Tsuyu automatizazio-aplikazioekin</string>
     <string name="home_automation_description">Tasker eta MacroDroid bezalako aplikazioek Tsuyu automatikoki has eta gelditu dezakete, eta haren egoera egiaztatu, intent-ekin.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Ezkutatu</string>
     <string name="stealth_unhide">Erakutsi</string>
     <string name="settings_title">Ezarpenak</string>
-    <string name="settings_behavior">Portaera</string>
     <string name="settings_category_start">Abioa</string>
     <string name="settings_category_on_demand">Exekutatu behar denean soilik</string>
     <string name="settings_category_on_demand_summary">Biak batera, Tsuyuk aukeratutako aplikazio batek behar duen bitartean soilik funtzionatzen du.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Ordubeteren ondoren</string>
     <string name="idle_stop_4h">4 orduren ondoren</string>
     <string name="log_idle_stop">Jarduerarik gabe egon ondoren gelditu da</string>
+    <string name="log_access_lost">Tsuyuk aplikazioen sarbide-zerrenda galdu du. Aplikazioek berriro eskatu behar dute, eta haien mugak desagertu dira.</string>
     <string name="settings_remind_after_boot">Gogorarazi hasteko berrabiarazi ondoren</string>
     <string name="settings_remind_after_boot_summary_boot">«Hasi abiaraztean» aukerak berak jakinarazten ditu arazoak</string>
     <string name="notification_service_start_open_app">Ireki Tsuyu abiarazteko</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Bilatu ^1 atalean errorea jada jakinarazi den.</string>
     <string name="bug_report_dialog_link_issues">lehendik dauden txostenak</string>
     <string name="bug_report_dialog_method">Kontu bat baduzu, eman errorearen berri hemen: ^1.</string>
-    <string name="bug_report_dialog_method_2">Bestela, mezu elektroniko bat bidal dezakezu.</string>
-    <string name="bug_report_dialog_button_email">Posta elektronikoa</string>
     <string name="snackbar_invalid_port">Portua 1 eta 65535 artekoa izan behar da</string>
     <string name="snackbar_battery_optimization_home">Abiaraztean hasteak eta Watchdog-ak bateria-optimizazioa desaktibatuta egotea behar dute.</string>
     <string name="snackbar_battery_optimization_settings">Desaktibatu bateria-optimizazioa eginbide hau erabiltzeko.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Eguneratu</string>
     <string name="check_for_updates">Bilatu eguneratzeak</string>
     <string name="update_latest_installed">Azken bertsioa instalatuta dago jada</string>
-    <string name="update_check_failed">Ezin izan dira eguneratzeak bilatu</string>
+    <string name="update_check_failed">Ezin izan dira eguneratzeak bilatu. Egiaztatu internet-konexioa eta saiatu berriro geroago.</string>
     <string name="update_downloading">Eguneratzea deskargatzen…</string>
-    <string name="update_download_failed">Ezin da eguneratzea deskargatu</string>
+    <string name="update_download_failed">Ezin da eguneratzea deskargatu. Egiaztatu internet-konexioa eta biltegiratze librea.</string>
     <string name="update_success">Eguneratzea instalatu da</string>
     <string name="update_failed">Eguneratzeak huts egin du</string>
-    <string name="toast_no_email_app">Ez da posta elektronikoko aplikaziorik aurkitu</string>
     <string name="toast_shizuku_already_starting">Tsuyu hasten ari da jada atzeko planoan</string>
     <string name="toast_accessibility_tv_only">Zerbitzu hau telebistentzat soilik da</string>
     <string name="toast_pairing_timeout">Parekatzeko denbora agortu da</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Aldaketen erregistroa</string>
     <string name="about_dialog_button_close">Itxi</string>
     <string name="about_view_source_code"><![CDATA[Ikusi iturburu-kodea hemen: %s]]></string>
-    <string name="buy_me_a_coffee">Gonbidatu kafe bat</string>
     <string name="start">Hasi</string>
     <string name="stop">Gelditu</string>
-    <string name="action_stop">Gelditu Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu geldituko da.</string>
-    <string name="notification_channel_service_status">Hasierako egoera</string>
     <string name="notification_service_starting">Tsuyu hasten…</string>
     <string name="notification_service_start_failed">Tsuyu ezin izan da hasi.</string>
     <string name="start_failed_no_binder">Zerbitzua abiarazi da, baina ez du erantzun minutu batean. Saiatu berriro. Beti gertatzen bada, Diagnostikoa atalak zure gailuak zer behar duen erakusten du.</string>
     <string name="start_failed_no_binder_oppo">Zerbitzua abiarazi da, baina ez du erantzun. ColorOS, OxygenOS eta realme UI-k blokeatu egiten dute \"Garatzaileentzako aukerak\" atalean \"Desgaitu baimenen monitorizazioa\" (ColorOS 17: \"Disable system optimization\") aktibatu arte. Aktibatu eta abiarazi berriro.</string>
     <string name="start_failed_other">Diagnostikoa atalak zer falta den erakusten du. Xehetasun teknikoak erregistroan daude.</string>
     <string name="notification_service_start_no_root">Ez da root sarbiderik eman.</string>
-    <string name="notification_working">Lanean…</string>
     <string name="notification_channel_adb_pairing">Hari gabeko arazketaren parekatzea</string>
     <string name="notification_adb_pairing_input_paring_code">Idatzi parekatze-kodea</string>
     <string name="notification_adb_pairing_searching_for_service_title">Parekatze-zerbitzua bilatzen</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Hurrengo saiakeraren zain</string>
     <string name="wadb_permission_error_notification_title">Baimena falta da</string>
     <string name="wadb_permission_error_notification_content">Abiaraztean hasteak WRITE_SECURE_SETTINGS baimena behar du. Sakatu nola eman ikusteko.</string>
-    <string name="wadb_notification_channel">ADB bidezko hasiera automatikoa</string>
     <string name="watchdog_running">Watchdog martxan dago</string>
     <string name="watchdog_turn_off">Desaktibatu</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyuk huts egin du</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog-ak Tsuyu berrabiarazi du. Sakatu hutsegite gehiago saihesteko modua ikusteko.</string>
+    <string name="watchdog_paused_text">Tsuyu hainbat aldiz jarraian gelditu da, eta horregatik Watchdog pausatu egin da. 15 minutu barru saiatuko da berriro.</string>
+    <string name="watchdog_turned_off">Watchdog desaktibatu da</string>
+    <string name="watchdog_turn_on_again">Aktibatu berriro:</string>
+    <string name="watchdog_after_reboot">Berrabiarazi ondoren</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Desaktibatu alertak</string>
     <string name="success">Ondo</string>
     <string name="error">Errorea</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Erregistroa</string>
     <string name="tab_tools">Tresnak</string>
     <string name="home_status_stopped_summary">Tsuyu erabiltzen duten aplikazioek martxan dagoen bitartean soilik funtzionatzen dute.</string>
+    <string name="home_status_stopped_other_user">Abiarazi Tsuyu profil nagusian.</string>
     <string name="home_status_waiting_wifi">Wi-Fiaren zain. Tsuyu automatikoki abiaraziko da Wi-Fira konektatu bezain laster.</string>
     <string name="home_status_boot_started">Abiaraztean automatikoki hasi da, %1$s</string>
     <string name="home_status_started_update">Eguneratze baten ondoren berrabiarazi da, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Gelditu</string>
     <string name="home_setup_title">Konfiguratu Tsuyu</string>
     <string name="home_setup_summary">Behin bakarrik behar da.</string>
-    <string name="home_setup_dev_options">Aktibatu garatzaileentzako aukerak</string>
-    <string name="home_setup_dev_options_summary">\"Telefonoari buruz\" atalean, sakatu zazpi aldiz \"Konpilazio-zenbakia\".</string>
-    <string name="home_setup_dev_options_done">Garatzaileentzako aukerak aktibatuta daude</string>
     <string name="home_setup_pair">Parekatu gailu honekin</string>
     <string name="home_setup_pair_summary">Idatzi jakinarazpenean hari gabeko arazketaren parekatze-kodea.</string>
     <string name="home_setup_start">Hasi Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Hasteko prest</string>
     <string name="home_check_title_warning">Hasi aurretik</string>
     <string name="home_check_root">Root sarbidea eskuragarri dago</string>
-    <string name="home_check_dev_options_off">Garatzaileentzako aukerak desaktibatuta daude</string>
     <string name="home_check_wifi">Wi-Fira konektatuta</string>
     <string name="home_check_no_wifi">Ez dago Wi-Fira konektatuta</string>
     <string name="home_check_no_wifi_summary">Hari gabeko arazketak Wi-Fi sare bat behar du.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Blokeatu Tsuyu</string>
     <string name="settings_app_lock_summary">Eskatu biometria edo pantailaren blokeoa Tsuyu irekitzean, eta berriro minutu bat atzeko planoan egon ondoren</string>
     <string name="settings_announce_state">Iragarri egoera-aldaketak</string>
-    <string name="settings_announce_state_summary">Bidali %1$s igorpena \"state\" gehigarriarekin (running, stopped, crashed) automatizazio-aplikazioei</string>
-    <string name="stealth_key_saved">Sinadura-gakoa APKaren ondoan gorde da %1$s izenarekin. Ezkutuko bertsioak fitxategi hau eskatuko du lehen eguneratzearen aurretik. Ez partekatu.</string>
+    <string name="settings_announce_state_summary">Bidali %1$s igorpena \"state\" gehigarriarekin (running, stopped, crashed). Edozein aplikaziok jaso dezake.</string>
+    <string name="stealth_key_saved">Sinadura-gakoa APKaren ondoan gorde da %1$s izenarekin. Ezkutuko bertsioak fitxategi hau eskatuko du lehen eguneratzearen aurretik, eta ezin da hura gabe eguneratu. Beste aplikazioek ez dute eskuratu behar: eraman ezazu haiek irakurri ezin duten tokira.</string>
+    <string name="stealth_key_deleted">Tsuyuk badu orain bere sinadura-gakoa, eta fitxategia ezabatu du.</string>
+    <string name="stealth_key_delete">Tsuyuk badu orain bere sinadura-gakoa. Ezabatu %1$s fitxategia, beste aplikaziorik erabil ez dezan.</string>
     <string name="stealth_key_needed">Ezkutuko bertsioak bere sinadura-gakoa behar du eguneratzeko. Hautatu APKarekin batera gorde zen %1$s fitxategia.</string>
     <string name="stealth_key_mismatch">Fitxategi hau ez da aplikazio honen sinadura-gakoa.</string>
     <string name="notification_channel_auth_errors">Autentifikazio-erroreak</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell komandoak</string>
     <string name="access_log_user_service">Erabiltzaile-zerbitzua</string>
     <string name="scopes_title">Baimendutako sarbidea</string>
-    <string name="scopes_note">Shell komandoak edo erabiltzaile-zerbitzuak erabil ditzakeen aplikazio batek gainerako guztia ere egin dezake. Sistemaren propietateak aldatzea shell komandotzat hartzen da. Haiek irakurtzea beti dago baimenduta.</string>
+    <string name="scopes_note">Shell komandoak edo erabiltzaile-zerbitzuak erabil ditzakeen aplikazio batek gainerako guztia ere egin dezake. Sistema-zerbitzuekin ere gainerako gehienera iristen da. Sistemaren propietateak aldatzea shell komandotzat hartzen da. Haiek irakurtzea beti dago baimenduta.</string>
     <string name="scope_binder">Sistema-zerbitzuak</string>
     <string name="scope_packages">Aplikazioak edo haien atalak izoztu, ezkutatu, eten eta gelditu</string>
     <string name="scope_install">Aplikazioak instalatu eta desinstalatu</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Telefonoa eta sare mugikorra</string>
     <string name="service_sms">SMS mezuak</string>
     <string name="scopes_services_note">Shell komandoak edo erabiltzaile-zerbitzuak baimenduta dauden bitartean, aplikazio batek muga hau saihestu dezake. Desaktibatu biak, muga bete behar bada. Hala ere, aplikazio batzuek behar dituzte funtzionatzeko.</string>
-    <string name="scopes_not_saved">Ezin izan da aldaketa gorde.</string>
+    <string name="scopes_not_saved">Ezin izan da aldaketa gorde. Egiaztatu Tsuyu martxan dagoela eta saiatu berriro.</string>
     <string name="scope_template">Txantiloia</string>
     <string name="scope_template_everything">Dena</string>
     <string name="scope_template_no_shell">Shell gabe</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s Tsuyu erabiltzen ari da</string>
     <string name="usage_notification_many">%1$d aplikazio Tsuyu erabiltzen ari dira</string>
     <string name="settings_revoke_unused">Kendu sarbidea erabiltzen ez diren aplikazioei</string>
+    <string name="settings_revoke_unused_summary">Tsuyu martxan dagoen denbora bakarrik zenbatzen da.</string>
     <string name="settings_new_app_template">Aplikazio berrientzako txantiloia</string>
     <string name="revoke_unused_after_days">%1$d egunen ondoren</string>
     <string name="log_access_revoked_unused">%1$s: sarbidea kendu da, aspaldi ez da erabili</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Leheneratu</string>
     <string name="backup_restore_offer">Lehenagoko babeskopien karpeta bat aurkitu da. Leheneratu?</string>
     <string name="backup_saved">Babeskopia gorde da: %1$s</string>
-    <string name="backup_failed">Ezin izan da babeskopia gorde</string>
+    <string name="backup_failed">Ezin izan da babeskopia gorde. Egiaztatu babeskopien karpeta oraindik badagoela eta Tsuyu martxan dagoela.</string>
     <string name="backup_none">Ez da baliozko babeskopiarik aurkitu</string>
     <string name="backup_empty_folder">Ez dago babeskopiarik \"%1$s\" karpetan. Aukeratu zure babeskopiak dituen karpeta hemen: Babeskopien karpeta.</string>
     <string name="backup_last">Azken babeskopia: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Automatizazio-aplikazioa aldatu da</string>
     <string name="notification_auth_signer_message">Intent-a bidali duen aplikazioa lehen ez bezala sinatuta dago. Fidatzen bazara, sortu token-a berriro \"Ikusi intent-ak\" atalean.</string>
     <string name="covered_tap">Beste aplikazio baten leihoak hau estaltzen du. Itxi eta sakatu berriro.</string>
+    <string name="covered_tap_list">Edo baimendu aplikazioa Tsuyu-ren zerrendan.</string>
 </resources>

@@ -16,7 +16,6 @@
         android:name="android.permission.NEARBY_WIFI_DEVICES"
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="33" />
-    <!-- Needed to receive mDNS multicast for wireless ADB service discovery. -->
     <!-- Only for the optional "Start when a chosen app opens". The server grants it to the manager. -->
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
@@ -335,6 +334,7 @@
         <receiver android:name=".receiver.NotifAttemptReceiver" />
         <receiver android:name=".receiver.NotifCancelReceiver" />
         <receiver android:name=".receiver.NotifRestoreReceiver" />
+        <receiver android:name=".receiver.WatchdogReturnReceiver" />
         <receiver
             android:name=".receiver.WifiAvailableReceiver"
             android:exported="false" />

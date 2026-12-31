@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s işləmir</string>
     <string name="home_status_service_version">Versiya %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versiya %2$s, %1$s<br>%3$s versiyasına yeniləmək üçün yenidən başladın]]></string>
-    <string name="home_adb_title"><![CDATA[Kompüterə qoşulmaqla başlayın]]></string>
-    <string name="home_adb_description"><![CDATA[Root olmadan Tsuyu kompüterdən adb ilə başladılır. Bu, cihaz hər dəfə yenidən yükləndikdən sonra təkrar lazımdır. Ətraflı məlumat üçün <b><a href="%1$s">kömək</a></b> bölməsinə baxın.]]></string>
     <string name="home_adb_button_view_help">Köməyi oxu</string>
     <string name="start_computer_steps"><![CDATA[1. \"Developer seçimləri\" bölməsində \"USB sazlama\" funksiyasını aktiv edin.<br>2. Bu cihazı USB kabeli ilə kompüterə qoşun və bu ekranda kompüterə icazə verin.<br>3. Bu əmri kompüterdəki terminalda icra edin. Bunun üçün <a href=\"%2$s\">adb</a> lazımdır.<br><br><font face=\"monospace\">%1$s</font><br><br>Tsuyu işə düşən kimi bu pəncərə bağlanır.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopyala</string>
     <string name="home_adb_dialog_view_command_button_send">Göndər</string>
-    <string name="home_wireless_adb_title"><![CDATA[Simsiz sazlama ilə başladın]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 və daha yeni versiyalarda Tsuyu kompüter olmadan birbaşa bu cihazda simsiz sazlama ilə başlaya bilər.<p>Əvvəlcə addım-addım təlimata baxın.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11-dən əvvəl simsiz sazlamanı yalnız kompüterdən aktiv etmək olar.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Addım-addım təlimat</string>
     <string name="dialog_adb_discovery">Simsiz sazlama axtarılır</string>
     <string name="dialog_adb_discovery_message">\"Developer seçimləri\" bölməsində \"Simsiz sazlama\" funksiyasını aktiv edin. Şəbəkə dəyişəndə o, özü söndürülür.\n\nQeyd: \"Developer seçimləri\" və ya \"USB sazlaması\" funksiyasını söndürməyin, əks halda Tsuyu dayanacaq.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Axtarış bitmirsə, \"Simsiz sazlama\" funksiyasını söndürüb yenidən aktiv edin.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Əvvəlcə bölünmüş ekranı açın.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android cütləşdirmə dialoqunun görünən qalmasını tələb edir. Bu tətbiqi və sistem dialoqunu eyni anda yalnız bölünmüş ekran göstərir.</string>
     <string name="adb_error_key_store">Simsiz sazlama üçün açar yaratmaq mümkün olmadı.\nBu cihazın KeyStore komponenti xarab ola bilər.</string>
-    <string name="adb_stopping_tcp">TCP portu bağlanır</string>
-    <string name="adb_error_stop_tcp">TCP üzərindən ADB dayandırıla bilmir</string>
+    <string name="adb_error_stop_tcp">ADB-nin TCP portunu bağlamaq mümkün olmadı. Onu bağlamaq üçün USB sazlamasını söndürüb yenidən yandırın.</string>
     <string name="adb_pair_required">Əvvəlcə cütləşdirin.</string>
     <string name="enable">Aktiv et</string>
     <string name="development_settings">Developer seçimləri</string>
     <string name="notification_settings">Bildiriş ayarları</string>
-    <string name="adb_pairing_tutorial_title">Tsuyu tətbiqini cihazla cütləşdirin</string>
     <string name="adb_pairing_tutorial_content_notification">Tsuyu bildirişi cütləşdirmə zamanı sizə yol göstərir.</string>
     <string name="adb_pairing_tutorial_content_steps">\"Developer seçimləri\" bölməsini açın, sonra \"USB sazlaması\" və \"Simsiz sazlama\" funksiyalarını aktiv edin.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">\"Simsiz sazlama\" yazısına toxunun, sonra \"Cihazı cütləşdirmə kodu ilə cütləşdir\" seçiminə toxunun. Kodu bildirişdə daxil edin.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Tsuyu tətbiqinə qayıdın və onu başladın.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu yerli şəbəkəyə giriş tələb edir. Bunu şəbəkə icazəsi idarə edir.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Bəzi sistemlər (məsələn, MIUI) ön plan xidməti olsa belə, arxa plandakı tətbiqlərin şəbəkə girişini bloklayır. Belə sistemlərdə Tsuyu üçün batareya optimallaşdırmasını söndürün.</string>
-    <string name="home_root_title"><![CDATA[Root ilə başladın]]></string>
-    <string name="home_root_description"><![CDATA[Magisk istifadə edirsinizsə, %1$s tətbiqini sınaya bilərsiniz. O, gələcəkdə root istifadəçiləri üçün Tsuyu tətbiqini əvəz etmək üçün nəzərdə tutulub. Mövcud tətbiqlər %2$s istifadə etmək üçün kiçik dəyişikliklərə ehtiyac duyur.]]></string>
     <string name="home_root_button_start">Başlat</string>
-    <string name="home_root_button_restart">Yenidən başlat</string>
     <string name="home_app_management_title">Tətbiq idarəetməsi</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[İcazəli tətbiqləri idarə etmək üçün toxunun]]></string>
     <string name="home_app_management_empty">Shizuku icazəsini tələb edən və ya elan edən tətbiqlər burada görünür.</string>
     <string name="home_automation_title">Tsuyu tətbiqini avtomatlaşdırma tətbiqləri ilə idarə edin</string>
     <string name="home_automation_description">Tasker və MacroDroid kimi tətbiqlər Tsuyu tətbiqini intent ilə avtomatik başlada, dayandıra və statusunu yoxlaya bilər.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Gizlət</string>
     <string name="stealth_unhide">Göstər</string>
     <string name="settings_title">Ayarlar</string>
-    <string name="settings_behavior">İş rejimi</string>
     <string name="settings_category_start">Başlatma</string>
     <string name="settings_category_on_demand">Yalnız lazım olduqda işlət</string>
     <string name="settings_category_on_demand_summary">Birlikdə Tsuyu yalnız seçilmiş tətbiqin ehtiyacı olduqca işləyir.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">1 saatdan sonra</string>
     <string name="idle_stop_4h">4 saatdan sonra</string>
     <string name="log_idle_stop">Fəaliyyətsizlikdən sonra dayandı</string>
+    <string name="log_access_lost">Tsuyu tətbiqlərin giriş siyahısını itirdi. Tətbiqlər yenidən icazə istəməlidir və onların məhdudiyyətləri silinib.</string>
     <string name="settings_remind_after_boot">Yenidən yükləmədən sonra başlatmağı xatırlat</string>
     <string name="settings_remind_after_boot_summary_boot">“Yükləmə zamanı başlat” problemləri özü bildirir</string>
     <string name="notification_service_start_open_app">Başlatmaq üçün Tsuyu tətbiqini açın</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Xətanın əvvəl bildirilib-bildirilmədiyini yoxlamaq üçün ^1 axtarın.</string>
     <string name="bug_report_dialog_link_issues">mövcud məsələləri</string>
     <string name="bug_report_dialog_method">Hesabınız varsa, xətanı ^1 üzərində bildirin.</string>
-    <string name="bug_report_dialog_method_2">Əks halda e-poçt göndərə bilərsiniz.</string>
-    <string name="bug_report_dialog_button_email">E-poçt</string>
     <string name="snackbar_invalid_port">Port 1 ilə 65535 arasında olmalıdır</string>
     <string name="snackbar_battery_optimization_home">Yükləmə zamanı başlatma və Watchdog üçün batareya optimallaşdırması söndürülməlidir.</string>
     <string name="snackbar_battery_optimization_settings">Bu funksiyadan istifadə etmək üçün batareya optimallaşdırmasını söndürün.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Yenilə</string>
     <string name="check_for_updates">Yeniləmələri yoxla</string>
     <string name="update_latest_installed">Ən son versiya artıq quraşdırılıb</string>
-    <string name="update_check_failed">Yeniləmələri yoxlamaq mümkün olmadı</string>
+    <string name="update_check_failed">Yeniləmələri yoxlamaq mümkün olmadı. İnternet bağlantısını yoxlayın və sonra yenidən cəhd edin.</string>
     <string name="update_downloading">Yeniləmə endirilir…</string>
-    <string name="update_download_failed">Yeniləməni endirmək mümkün olmadı</string>
+    <string name="update_download_failed">Yeniləməni endirmək mümkün olmadı. İnternet bağlantısını və boş yaddaşı yoxlayın.</string>
     <string name="update_success">Yeniləmə quraşdırıldı</string>
     <string name="update_failed">Yeniləmə uğursuz oldu</string>
-    <string name="toast_no_email_app">E-poçt tətbiqi tapılmadı</string>
     <string name="toast_shizuku_already_starting">Tsuyu artıq arxa planda başlayır</string>
     <string name="toast_accessibility_tv_only">Bu xidmət yalnız televizorlar üçündür</string>
     <string name="toast_pairing_timeout">Cütləşdirmə vaxtı bitdi</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Dəyişikliklər</string>
     <string name="about_dialog_button_close">Bağla</string>
     <string name="about_view_source_code"><![CDATA[Mənbə koduna %s ünvanında baxın]]></string>
-    <string name="buy_me_a_coffee">Mənə kofe alın</string>
     <string name="start">Başlat</string>
     <string name="stop">Dayandır</string>
-    <string name="action_stop">Tsuyu tətbiqini dayandır</string>
     <string name="dialog_stop_message">Tsuyu dayanacaq.</string>
-    <string name="notification_channel_service_status">Başlatma statusu</string>
     <string name="notification_service_starting">Tsuyu başlayır…</string>
     <string name="notification_service_start_failed">Tsuyu başlaya bilmədi.</string>
     <string name="start_failed_no_binder">Xidmət başladıldı, lakin bir dəqiqə ərzində cavab vermədi. Yenidən cəhd edin. Bu hər dəfə baş verirsə, Diaqnostika cihazınıza nəyin lazım olduğunu göstərir.</string>
     <string name="start_failed_no_binder_oppo">Xidmət başladıldı, lakin cavab vermədi. \"Developer seçimləri\" bölməsində \"İcazə monitorinqini deaktiv et\" (ColorOS 17: \"Disable system optimization\") aktiv edilənə qədər ColorOS, OxygenOS və realme UI onu bloklayır. Onu aktiv edin, sonra yenidən başladın.</string>
     <string name="start_failed_other">Diaqnostika nəyin çatışmadığını göstərir. Texniki təfərrüatlar jurnaldadır.</string>
     <string name="notification_service_start_no_root">Root girişinə icazə verilmədi.</string>
-    <string name="notification_working">İşləyir…</string>
     <string name="notification_channel_adb_pairing">Simsiz sazlama cütləşdirməsi</string>
     <string name="notification_adb_pairing_input_paring_code">Cütləşdirmə kodunu daxil edin</string>
     <string name="notification_adb_pairing_searching_for_service_title">Cütləşdirmə xidməti axtarılır</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Növbəti cəhd gözlənilir</string>
     <string name="wadb_permission_error_notification_title">İcazə çatışmır</string>
     <string name="wadb_permission_error_notification_content">Yükləmə zamanı başlatma WRITE_SECURE_SETTINGS icazəsini tələb edir. Necə veriləcəyini görmək üçün toxunun.</string>
-    <string name="wadb_notification_channel">ADB ilə avtomatik başlatma</string>
     <string name="watchdog_running">Watchdog işləyir</string>
     <string name="watchdog_turn_off">Söndür</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu çökdü</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog Tsuyu tətbiqini yenidən başlatdı. Təkrar çökmələrin qarşısını almaq üçün toxunun.</string>
+    <string name="watchdog_paused_text">Tsuyu ard-arda bir neçə dəfə dayandı, buna görə Watchdog fasilə verdi. 15 dəqiqədən sonra yenidən cəhd edəcək.</string>
+    <string name="watchdog_turned_off">Watchdog söndürüldü</string>
+    <string name="watchdog_turn_on_again">Yenidən yandır:</string>
+    <string name="watchdog_after_reboot">Cihaz yenidən başladıqdan sonra</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Xəbərdarlıqları söndür</string>
     <string name="success">Uğurlu</string>
     <string name="error">Xəta</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Jurnal</string>
     <string name="tab_tools">Alətlər</string>
     <string name="home_status_stopped_summary">Tsuyu istifadə edən tətbiqlər yalnız o işləyərkən işləyir.</string>
+    <string name="home_status_stopped_other_user">Tsuyu-nu əsas profildə başladın.</string>
     <string name="home_status_waiting_wifi">Wi-Fi gözlənilir. Wi-Fi qoşulan kimi Tsuyu avtomatik başlayır.</string>
     <string name="home_status_boot_started">Yükləmə zamanı avtomatik başladı, %1$s</string>
     <string name="home_status_started_update">Yeniləmədən sonra yenidən başladıldı, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Dayandır</string>
     <string name="home_setup_title">Tsuyu qurulması</string>
     <string name="home_setup_summary">Yalnız bir dəfə lazımdır.</string>
-    <string name="home_setup_dev_options">Developer seçimlərini aktiv edin</string>
-    <string name="home_setup_dev_options_summary">\"Telefon haqqında\" bölməsində \"Quraşdırma nömrəsi\" yazısına yeddi dəfə toxunun.</string>
-    <string name="home_setup_dev_options_done">Developer seçimləri aktivdir</string>
     <string name="home_setup_pair">Bu cihazla cütləşdirin</string>
     <string name="home_setup_pair_summary">Simsiz sazlamadakı cütləşdirmə kodunu bildirişdə daxil edin.</string>
     <string name="home_setup_start">Tsuyu tətbiqini başladın</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Başlatmağa hazırdır</string>
     <string name="home_check_title_warning">Başlamazdan əvvəl</string>
     <string name="home_check_root">Root girişi mövcuddur</string>
-    <string name="home_check_dev_options_off">Developer seçimləri deaktivdir</string>
     <string name="home_check_wifi">Wi-Fi şəbəkəsinə qoşulub</string>
     <string name="home_check_no_wifi">Wi-Fi şəbəkəsinə qoşulmayıb</string>
     <string name="home_check_no_wifi_summary">Simsiz sazlama üçün Wi-Fi şəbəkəsi lazımdır.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Tsuyu-nu kilidlə</string>
     <string name="settings_app_lock_summary">Tsuyu açılanda və arxa fonda bir dəqiqədən sonra yenidən biometrik məlumat və ya ekran kilidi tələb et</string>
     <string name="settings_announce_state">Vəziyyət dəyişikliklərini bildir</string>
-    <string name="settings_announce_state_summary">Avtomatlaşdırma tətbiqlərinə \"state\" əlavəsi (running, stopped, crashed) ilə %1$s yayımını göndər</string>
-    <string name="stealth_key_saved">İmza açarı APK-nın yanında %1$s adı ilə saxlanıldı. Gizli versiya ilk yeniləmədən əvvəl bu faylı istəyəcək. Onu paylaşmayın.</string>
+    <string name="settings_announce_state_summary">\"state\" əlavəsi (running, stopped, crashed) ilə %1$s yayımını göndər. İstənilən tətbiq onu qəbul edə bilər.</string>
+    <string name="stealth_key_saved">İmza açarı APK-nın yanında %1$s adı ilə saxlanıldı. Gizli versiya ilk yeniləmədən əvvəl bu faylı istəyəcək və onsuz özünü yeniləyə bilməz. Başqa tətbiqlər onu əldə etməməlidir: onu onların oxuya bilmədiyi yerə köçürün.</string>
+    <string name="stealth_key_deleted">Tsuyu artıq imza açarını aldı və faylı sildi.</string>
+    <string name="stealth_key_delete">Tsuyu artıq imza açarını aldı. Başqa heç bir tətbiqin istifadə edə bilməməsi üçün %1$s faylını silin.</string>
     <string name="stealth_key_needed">Gizli versiyanın özünü yeniləməsi üçün imza açarı lazımdır. APK ilə birlikdə saxlanılmış %1$s faylını seçin.</string>
     <string name="stealth_key_mismatch">Bu fayl bu tətbiqin imza açarı deyil.</string>
     <string name="notification_channel_auth_errors">Kimlik doğrulama xətaları</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Shell əmrləri</string>
     <string name="access_log_user_service">İstifadəçi xidməti</string>
     <string name="scopes_title">İcazə verilən giriş</string>
-    <string name="scopes_note">Shell əmrlərindən və ya istifadəçi xidmətlərindən istifadə edə bilən tətbiq qalan hər şeyi də edə bilər. Sistem xüsusiyyətlərini dəyişmək shell əmri sayılır. Onları oxumağa həmişə icazə verilir.</string>
+    <string name="scopes_note">Shell əmrlərindən və ya istifadəçi xidmətlərindən istifadə edə bilən tətbiq qalan hər şeyi də edə bilər. Sistem xidmətləri ilə də qalanların çoxuna çata bilir. Sistem xüsusiyyətlərini dəyişmək shell əmri sayılır. Onları oxumağa həmişə icazə verilir.</string>
     <string name="scope_binder">Sistem xidmətləri</string>
     <string name="scope_packages">Tətbiqləri və ya hissələrini dondur, gizlət, dayandır və bağla</string>
     <string name="scope_install">Tətbiqləri quraşdır və sil</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Telefon və mobil şəbəkə</string>
     <string name="service_sms">SMS mesajları</string>
     <string name="scopes_services_note">Shell əmrlərinə və ya istifadəçi xidmətlərinə icazə verildiyi müddətdə tətbiq bu məhdudiyyətdən yan keçə bilər. Məhdudiyyət mütləq qüvvədə qalmalıdırsa, hər ikisini söndürün. Lakin bəzi tətbiqlərin işləməsi üçün onlar lazımdır.</string>
-    <string name="scopes_not_saved">Dəyişiklik saxlanıla bilmədi.</string>
+    <string name="scopes_not_saved">Dəyişiklik saxlanıla bilmədi. Tsuyu-nun işlədiyini yoxlayın və yenidən cəhd edin.</string>
     <string name="scope_template">Şablon</string>
     <string name="scope_template_everything">Hər şey</string>
     <string name="scope_template_no_shell">Shell olmadan</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">%1$s Tsuyu istifadə edir</string>
     <string name="usage_notification_many">%1$d tətbiq Tsuyu istifadə edir</string>
     <string name="settings_revoke_unused">İstifadə olunmayan tətbiqlərin girişini ləğv et</string>
+    <string name="settings_revoke_unused_summary">Yalnız Tsuyu-nun işlədiyi vaxt sayılır.</string>
     <string name="settings_new_app_template">Yeni tətbiqlər üçün şablon</string>
     <string name="revoke_unused_after_days">%1$d gündən sonra</string>
     <string name="log_access_revoked_unused">%1$s: giriş ləğv edildi, uzun müddət istifadə olunmayıb</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Bərpa et</string>
     <string name="backup_restore_offer">Əvvəlki ehtiyat nüsxə qovluğu tapıldı. Bərpa edilsin?</string>
     <string name="backup_saved">Ehtiyat nüsxə saxlanıldı: %1$s</string>
-    <string name="backup_failed">Ehtiyat nüsxəni saxlamaq mümkün olmadı</string>
+    <string name="backup_failed">Ehtiyat nüsxəni saxlamaq mümkün olmadı. Ehtiyat nüsxə qovluğunun hələ də mövcud olduğunu və Tsuyu-nun işlədiyini yoxlayın.</string>
     <string name="backup_none">Etibarlı ehtiyat nüsxə tapılmadı</string>
     <string name="backup_empty_folder">\"%1$s\" qovluğunda ehtiyat nüsxə yoxdur. Ehtiyat nüsxələrinizin olduğu qovluğu Ehtiyat nüsxə qovluğu bölməsində seçin.</string>
     <string name="backup_last">Son ehtiyat nüsxə: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Avtomatlaşdırma tətbiqi dəyişib</string>
     <string name="notification_auth_signer_message">Intenti göndərən tətbiq əvvəlkindən başqa cür imzalanıb. Ona etibar edirsinizsə, \"Intentlərə bax\" altında tokeni yenidən yaradın.</string>
     <string name="covered_tap">Başqa tətbiqin pəncərəsi bunun üstünü örtür. Onu bağlayın və yenidən toxunun.</string>
+    <string name="covered_tap_list">Və ya tətbiqə Tsuyu-nun tətbiq siyahısında icazə verin.</string>
 </resources>

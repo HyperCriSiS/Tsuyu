@@ -1,5 +1,8 @@
 package moe.shizuku.manager.service
 
+import moe.shizuku.manager.receiver.WatchdogReturnReceiver
+import moe.shizuku.manager.utils.DeathCause
+import moe.shizuku.manager.utils.RestartBrake
 import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationManager
@@ -17,6 +20,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
+import android.os.UserManager
 import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -30,6 +34,7 @@ import moe.shizuku.manager.utils.SettingsPage
 import moe.shizuku.manager.utils.ShizukuStateMachine
 import moe.shizuku.manager.utils.StartOnApp
 import moe.shizuku.manager.utils.StartReason
+import moe.shizuku.manager.utils.UserHandleCompat
 import moe.shizuku.manager.worker.AdbStartWorker
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
@@ -178,10 +183,29 @@ class WatchdogService : Service() {
     @Volatile
     private var recovering = false
 
+    private val brake = RestartBrake()
+    private var runningSince = 0L
+
     private val stateListener: (ShizukuStateMachine.State) -> Unit = {
         armAppOpenCheck()
         armLivenessCheck()
-        if (it == ShizukuStateMachine.State.CRASHED) {
+        if (it == ShizukuStateMachine.State.CRASHED) brake.onEnd(SystemClock.elapsedRealtime() - runningSince)
+        else if (it == ShizukuStateMachine.State.RUNNING) {
+            runningSince = SystemClock.elapsedRealtime()
+            cancelRetry(this)
+            if (StartReason.current()?.reason != StartReason.Reason.WATCHDOG) {
+                // It says that Tsuyu stays off.
+                if (brake.paused) getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID_CRASH)
+                brake.reset()
+            }
+        }
+        if (it == ShizukuStateMachine.State.CRASHED && brake.paused) {
+            recovering = false
+            // As after a stop on purpose, so that no later check starts it either.
+            ShizukuSettings.setServerExpectedBoot(-1)
+            armRetry()
+            showCrashNotification(paused = true)
+        } else if (it == ShizukuStateMachine.State.CRASHED) {
             recovering = true
             getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Tsuyu:crash")
                 .acquire(REPLACED_LIMIT_MS + 2_000)
@@ -190,6 +214,8 @@ class WatchdogService : Service() {
                 val limit = SystemClock.elapsedRealtime() + REPLACED_LIMIT_MS
                 while (ShizukuStateMachine.get() == ShizukuStateMachine.State.CRASHED && SystemClock.elapsedRealtime() < limit) Thread.sleep(100)
                 if (ShizukuStateMachine.get() == ShizukuStateMachine.State.CRASHED) {
+                    // A start would turn USB debugging on again, against the user.
+                    if (DeathCause.isTurnedOffByUser(applicationContext)) return@execute turnOffForUser()
                     ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
                 }
             }
@@ -197,6 +223,27 @@ class WatchdogService : Service() {
             recovering = false
             // Not when the user started it in the end.
             if (StartReason.current()?.reason == StartReason.Reason.WATCHDOG) showCrashNotification()
+        }
+    }
+
+    private fun armRetry() = getSystemService(AlarmManager::class.java).setAndAllowWhileIdle(
+        AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + RestartBrake.PAUSE_MS,
+        retryAlarm(this, PendingIntent.FLAG_UPDATE_CURRENT)!!
+    )
+
+    private fun retryAfterPause() {
+        val state = ShizukuStateMachine.get()
+        if (state == ShizukuStateMachine.State.RUNNING || state == ShizukuStateMachine.State.STOPPING) return
+        // First, as a start that fails need not end in a crash. A server that runs takes it back.
+        armRetry()
+        if (!ShizukuStateMachine.isDead()) return
+        brake.retry()
+        recovering = true
+        getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Tsuyu:retry").acquire(10_000)
+        worker.execute {
+            if (!AdbStartWorker.isPending(applicationContext)) {
+                ShizukuReceiverStarter.start(applicationContext, reason = StartReason.Reason.WATCHDOG)
+            }
         }
     }
 
@@ -224,6 +271,10 @@ class WatchdogService : Service() {
             probeLiveness()
             return START_STICKY
         }
+        if (intent?.action == ACTION_RETRY) {
+            retryAfterPause()
+            return START_STICKY
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(
                 NOTIFICATION_ID_WATCHDOG,
@@ -249,6 +300,7 @@ class WatchdogService : Service() {
         handler.removeCallbacks(appOpenCheck)
         handler.removeCallbacks(livenessCheck)
         getSystemService(AlarmManager::class.java).cancel(livenessAlarm())
+        cancelRetry(this)
         livenessRun++
         unregisterReceiver(screenReceiver)
         ShizukuStateMachine.removeListener(stateListener)
@@ -293,7 +345,14 @@ class WatchdogService : Service() {
             .build()
     }
 
-    private fun showCrashNotification() {
+    private fun turnOffForUser() {
+        recovering = false
+        ShizukuSettings.setServerExpectedBoot(-1)
+        ShizukuSettings.setWatchdog(applicationContext, false)
+        showTurnedOff(this)
+    }
+
+    private fun showCrashNotification(paused: Boolean = false) {
         val channelId = CRASH_CHANNEL_ID
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         ShizukuReceiverStarter.createChannel(this, channelId, "Crash Reports", NotificationManager.IMPORTANCE_DEFAULT)
@@ -306,9 +365,14 @@ class WatchdogService : Service() {
         val disableIntent = SettingsPage.Notifications.NotificationChannel.buildIntent(applicationContext)
         val disablePendingIntent = PendingIntent.getActivity(this, 0, disableIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
+        val text = getString(if (paused) R.string.watchdog_paused_text else R.string.watchdog_shizuku_crashed_text)
         val notification = NotificationCompat.Builder(this, channelId)
             .setContentTitle(getString(R.string.watchdog_shizuku_crashed_title))
-            .setContentText(getString(R.string.watchdog_shizuku_crashed_text))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            // The end of the restarts is news, one more restart is not.
+            .setOnlyAlertOnce(!paused)
+            .setSilent(paused && brake.retried)
             .setSmallIcon(R.drawable.ic_system_icon)
             .setContentIntent(learnMorePendingIntent)
             .setAutoCancel(true)
@@ -326,6 +390,7 @@ class WatchdogService : Service() {
         private const val LIVENESS_CHECK_MS = 5 * 60_000L
         private const val LIVENESS_TIMEOUT_MS = 20_000L
         private const val ACTION_LIVENESS = "ACTION_LIVENESS"
+        private const val ACTION_RETRY = "ACTION_RETRY"
         private const val NOTIFICATION_ID_WATCHDOG = 1001
         private const val NOTIFICATION_ID_CRASH = 1002
         const val CRASH_CHANNEL_ID = "crash_reports"
@@ -344,12 +409,70 @@ class WatchdogService : Service() {
 
         @JvmStatic
         fun start(context: Context) {
+            // The one of the main user looks after the service. Another user may have the setting from a backup.
+            if (UserHandleCompat.myUserId() > 0) return
+            // The server can start this process before the user is unlocked. The service cannot run then, and the process goes on after that.
+            if (!context.getSystemService(UserManager::class.java).isUserUnlocked) {
+                startOnceUnlocked(context.applicationContext)
+                return
+            }
             try {
                 ContextCompat.startForegroundService(context, Intent(context, WatchdogService::class.java))
             } catch (e: Exception) {
                 Log.e("ShizukuApplication", "Failed to start WatchdogService: ${e.message}" )
             }
         }
+
+        private fun startOnceUnlocked(context: Context) {
+            context.registerReceiver(object : BroadcastReceiver() {
+                override fun onReceive(c: Context, intent: Intent) {
+                    context.unregisterReceiver(this)
+                    if (ShizukuSettings.getWatchdog()) start(context)
+                }
+            }, IntentFilter(Intent.ACTION_USER_UNLOCKED))
+        }
+
+        private fun retryAlarm(context: Context, flag: Int): PendingIntent? = PendingIntent.getService(
+            context, 3, Intent(context, WatchdogService::class.java).setAction(ACTION_RETRY), flag or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        /** Whether the watchdog paused and was to try again. */
+        private fun cancelRetry(context: Context): Boolean {
+            val alarm = retryAlarm(context, PendingIntent.FLAG_NO_CREATE) ?: return false
+            context.getSystemService(AlarmManager::class.java).cancel(alarm)
+            alarm.cancel()
+            return true
+        }
+
+        /** A stop on purpose also ends the pause, and the notification that promises another try. */
+        fun onStopByUser(context: Context) {
+            if (cancelRetry(context)) context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID_CRASH)
+        }
+
+        /** [chosen] is when the watchdog comes back. Without it the notification asks for that. */
+        fun showTurnedOff(context: Context, chosen: String? = null) {
+            ShizukuReceiverStarter.createChannel(context, CRASH_CHANNEL_ID, "Crash Reports", NotificationManager.IMPORTANCE_DEFAULT)
+            val open = PendingIntent.getActivity(
+                context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            val again = context.getString(R.string.watchdog_turn_on_again)
+            val text = if (chosen != null) "$again $chosen" else context.getString(R.string.home_check_death_usb_debugging)
+            val notification = NotificationCompat.Builder(context, CRASH_CHANNEL_ID)
+                .setContentTitle(context.getString(R.string.watchdog_turned_off))
+                .setContentText(text)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(if (chosen != null) text else "$text\n\n$again"))
+                .setSmallIcon(R.drawable.ic_system_icon)
+                .setContentIntent(open)
+                .setOnlyAlertOnce(chosen != null)
+                .setAutoCancel(true)
+            if (chosen == null) for (minutes in WatchdogReturnReceiver.CHOICES) notification.addAction(
+                0, WatchdogReturnReceiver.label(context, minutes), WatchdogReturnReceiver.choose(context, minutes)
+            )
+            context.getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID_CRASH, notification.build())
+        }
+
+        fun cancelTurnedOff(context: Context) = context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID_CRASH)
 
         @JvmStatic
         fun stop(context: Context) {

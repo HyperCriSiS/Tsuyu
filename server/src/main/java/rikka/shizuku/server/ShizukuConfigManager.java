@@ -50,9 +50,6 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
 
     private static final long WRITE_DELAY = 10 * 1000;
 
-    /** Whether apps lost their access with the file, which the manager has not been told yet. Worker thread, once started. */
-    volatile boolean grantsLost;
-
     /** The time of the last look for unused grants, by both clocks. */
     private long checkedAt = System.currentTimeMillis();
     private long checkedElapsed = SystemClock.elapsedRealtime();
@@ -217,7 +214,7 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
                 int values = GrantSync.flags(stored, allowed, checkReliable, adopt);
                 if (allowed && (values & ConfigManager.FLAG_ALLOWED) == 0) {
                     // Without a file on a first start no app has the permission yet.
-                    grantsLost |= config.startedEmpty;
+                    config.grantsLost |= config.startedEmpty;
                     LOGGER.w("revoke the runtime permission of %s (uid %d): it was not granted in the manager", pi.packageName, uid);
                     try {
                         Android17Compat.revokeRuntimePermission(pi.packageName, PERMISSION, userId);
@@ -354,6 +351,16 @@ public class ShizukuConfigManager extends ConfigManager implements TimedGrants.S
         } catch (Throwable e) {
             return false;
         }
+    }
+
+    /** Whether apps lost their access with the file, which the manager has not been told yet. */
+    synchronized boolean isGrantsLost() {
+        return config.grantsLost;
+    }
+
+    synchronized void setGrantsLost(boolean lost) {
+        config.grantsLost = lost;
+        scheduleWriteLocked();
     }
 
     private void scheduleWriteLocked() {

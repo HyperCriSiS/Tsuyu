@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">%1$s nu rulează</string>
     <string name="home_status_service_version">Versiunea %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Versiunea %2$s, %1$s<br>Pornește din nou pentru a actualiza la versiunea %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Pornește de la un computer]]></string>
-    <string name="home_adb_description"><![CDATA[Fără root, Tsuyu se pornește cu adb de la un computer. Acest lucru este necesar din nou după fiecare repornire a dispozitivului. Vezi <b><a href="%1$s">ajutorul</a></b> pentru detalii.]]></string>
     <string name="home_adb_button_view_help">Citește ajutorul</string>
     <string name="start_computer_steps"><![CDATA[1. Activează \"Depanare USB\" în \"Opțiuni dezvoltator\".<br>2. Conectează acest dispozitiv la computer cu un cablu USB și permite computerul pe acest ecran.<br>3. Rulează această comandă într-un terminal pe computer. Are nevoie de <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Această fereastră se închide după ce Tsuyu pornește.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Copiază</string>
     <string name="home_adb_dialog_view_command_button_send">Trimite</string>
-    <string name="home_wireless_adb_title"><![CDATA[Pornește prin depanare wireless]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Pe Android 11 sau mai nou, Tsuyu poate porni prin depanare wireless direct pe acest dispozitiv, fără computer.<p>Citește mai întâi ghidul pas cu pas.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Înainte de Android 11, depanarea wireless poate fi activată doar de la un computer.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Ghid pas cu pas</string>
     <string name="dialog_adb_discovery">Se caută depanarea wireless</string>
     <string name="dialog_adb_discovery_message">Activează „Depanare wireless” în „Opțiuni pentru dezvoltatori”. Se dezactivează singură când se schimbă rețeaua.\n\nNotă: nu dezactiva „Opțiuni pentru dezvoltatori” sau „Depanare USB”, altfel Tsuyu se va opri.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Dacă nu se termină căutarea, dezactivează și reactivează „Depanare wireless”.</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Deschide mai întâi ecranul divizat.</string>
     <string name="adb_pairing_requires_multi_window_reason">Android cere ca fereastra de asociere să rămână vizibilă. Numai ecranul divizat afișează în același timp această aplicație și fereastra sistemului.</string>
     <string name="adb_error_key_store">Nu se poate crea o cheie pentru depanarea wireless.\nKeyStore de pe acest dispozitiv ar putea fi defect.</string>
-    <string name="adb_stopping_tcp">Se închide portul TCP</string>
-    <string name="adb_error_stop_tcp">Nu se poate opri ADB prin TCP</string>
+    <string name="adb_error_stop_tcp">Nu se poate închide portul TCP al ADB. Dezactivează și reactivează depanarea USB pentru a-l închide.</string>
     <string name="adb_pair_required">Asociază mai întâi dispozitivul.</string>
     <string name="enable">Activează</string>
     <string name="development_settings">Opțiuni pentru dezvoltatori</string>
     <string name="notification_settings">Setări pentru notificări</string>
-    <string name="adb_pairing_tutorial_title">Asociază Tsuyu cu dispozitivul</string>
     <string name="adb_pairing_tutorial_content_notification">O notificare de la Tsuyu te ghidează prin asociere.</string>
     <string name="adb_pairing_tutorial_content_steps">Deschide „Opțiuni pentru dezvoltatori”, apoi activează „Depanare USB” și „Depanare wireless”.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Atinge textul „Depanare wireless”, apoi „Asociază dispozitivul cu un cod de asociere”. Introdu codul în notificare.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Întoarce-te la Tsuyu și pornește-l.</string>
     <string name="adb_pairing_tutorial_content_network">Tsuyu are nevoie de acces la rețeaua locală. Permisiunea de rețea controlează acest lucru.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Unele sisteme (precum MIUI) blochează accesul la rețea pentru aplicațiile din fundal, chiar și cu un serviciu în prim-plan. Pe aceste sisteme, dezactivează optimizarea bateriei pentru Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Pornește cu root]]></string>
-    <string name="home_root_description"><![CDATA[Dacă folosești Magisk, poți încerca %1$s. Este menit să înlocuiască Tsuyu pentru utilizatorii root în viitor. Aplicațiile existente au nevoie de mici modificări pentru a folosi %2$s.]]></string>
     <string name="home_root_button_start">Pornește</string>
-    <string name="home_root_button_restart">Repornește</string>
     <string name="home_app_management_title">Gestionarea aplicațiilor</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Atinge pentru a gestiona aplicațiile permise]]></string>
     <string name="home_app_management_empty">Aici apar aplicațiile care solicită sau declară permisiunea Shizuku.</string>
     <string name="home_automation_title">Controlează Tsuyu cu aplicații de automatizare</string>
     <string name="home_automation_description">Aplicații precum Tasker și MacroDroid pot porni și opri Tsuyu și îi pot verifica starea automat cu intenții.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Ascunde</string>
     <string name="stealth_unhide">Afișează</string>
     <string name="settings_title">Setări</string>
-    <string name="settings_behavior">Comportament</string>
     <string name="settings_category_start">Pornire</string>
     <string name="settings_category_on_demand">Rulează doar când este nevoie</string>
     <string name="settings_category_on_demand_summary">Împreună, Tsuyu rulează doar cât timp o aplicație aleasă are nevoie de el.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">După 1 oră</string>
     <string name="idle_stop_4h">După 4 ore</string>
     <string name="log_idle_stop">Oprit după o perioadă de inactivitate</string>
+    <string name="log_access_lost">Tsuyu și-a pierdut lista cu accesul aplicațiilor. Aplicațiile trebuie să ceară din nou, iar limitele lor au dispărut.</string>
     <string name="settings_remind_after_boot">Amintește-mi să pornesc după repornire</string>
     <string name="settings_remind_after_boot_summary_boot">„Pornire la boot” raportează singură problemele</string>
     <string name="notification_service_start_open_app">Deschide Tsuyu pentru a-l porni</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Caută în ^1 pentru a vedea dacă eroarea a fost deja raportată.</string>
     <string name="bug_report_dialog_link_issues">raportările existente</string>
     <string name="bug_report_dialog_method">Dacă ai un cont, raportează eroarea pe ^1.</string>
-    <string name="bug_report_dialog_method_2">Altfel, poți trimite un e-mail.</string>
-    <string name="bug_report_dialog_button_email">E-mail</string>
     <string name="snackbar_invalid_port">Portul trebuie să fie între 1 și 65535</string>
     <string name="snackbar_battery_optimization_home">Pornirea la boot și Watchdog necesită dezactivarea optimizării bateriei.</string>
     <string name="snackbar_battery_optimization_settings">Dezactivează optimizarea bateriei pentru a folosi această funcție.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Actualizează</string>
     <string name="check_for_updates">Caută actualizări</string>
     <string name="update_latest_installed">Ultima versiune este deja instalată</string>
-    <string name="update_check_failed">Nu se pot căuta actualizări</string>
+    <string name="update_check_failed">Nu se pot căuta actualizări. Verifică conexiunea la internet și încearcă din nou mai târziu.</string>
     <string name="update_downloading">Se descarcă actualizarea…</string>
-    <string name="update_download_failed">Nu se poate descărca actualizarea</string>
+    <string name="update_download_failed">Nu se poate descărca actualizarea. Verifică conexiunea la internet și spațiul de stocare liber.</string>
     <string name="update_success">Actualizare instalată</string>
     <string name="update_failed">Actualizarea a eșuat</string>
-    <string name="toast_no_email_app">Nu s-a găsit nicio aplicație de e-mail</string>
     <string name="toast_shizuku_already_starting">Tsuyu pornește deja în fundal</string>
     <string name="toast_accessibility_tv_only">Acest serviciu este destinat doar televizoarelor</string>
     <string name="toast_pairing_timeout">Asocierea a expirat</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Jurnal de modificări</string>
     <string name="about_dialog_button_close">Închide</string>
     <string name="about_view_source_code"><![CDATA[Vezi codul sursă la %s]]></string>
-    <string name="buy_me_a_coffee">Cumpără-mi o cafea</string>
     <string name="start">Pornește</string>
     <string name="stop">Oprește</string>
-    <string name="action_stop">Oprește Tsuyu</string>
     <string name="dialog_stop_message">Tsuyu se va opri.</string>
-    <string name="notification_channel_service_status">Starea pornirii</string>
     <string name="notification_service_starting">Tsuyu pornește…</string>
     <string name="notification_service_start_failed">Tsuyu nu a putut porni.</string>
     <string name="start_failed_no_binder">Serviciul a fost pornit, dar nu a răspuns într-un minut. Încearcă din nou. Dacă se întâmplă de fiecare dată, \"Diagnosticare\" arată de ce are nevoie dispozitivul tău.</string>
     <string name="start_failed_no_binder_oppo">Serviciul a fost pornit, dar nu a răspuns. ColorOS, OxygenOS și realme UI îl blochează până când \"Dezactivează monitorizarea permisiunilor\" (ColorOS 17: \"Disable system optimization\") este activată în \"Opțiuni dezvoltator\". Activeaz-o, apoi pornește din nou.</string>
     <string name="start_failed_other">\"Diagnosticare\" arată ce lipsește. Detaliile tehnice sunt în jurnal.</string>
     <string name="notification_service_start_no_root">Accesul root nu a fost acordat.</string>
-    <string name="notification_working">Se lucrează…</string>
     <string name="notification_channel_adb_pairing">Asocierea depanării wireless</string>
     <string name="notification_adb_pairing_input_paring_code">Introdu codul de asociere</string>
     <string name="notification_adb_pairing_searching_for_service_title">Se caută serviciul de asociere</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Se așteaptă următoarea încercare</string>
     <string name="wadb_permission_error_notification_title">Lipsește o permisiune</string>
     <string name="wadb_permission_error_notification_content">Pornirea la boot necesită permisiunea WRITE_SECURE_SETTINGS. Atinge pentru a vedea cum se acordă.</string>
-    <string name="wadb_notification_channel">Pornire automată prin ADB</string>
     <string name="watchdog_running">Watchdog rulează</string>
     <string name="watchdog_turn_off">Dezactivează</string>
     <string name="watchdog_shizuku_crashed_title">Tsuyu s-a blocat</string>
     <string name="watchdog_shizuku_crashed_text">Watchdog a repornit Tsuyu. Atinge pentru a vedea cum eviți alte blocări.</string>
+    <string name="watchdog_paused_text">Tsuyu s-a oprit de mai multe ori la rând, așa că Watchdog a intrat în pauză. Va încerca din nou peste 15 minute.</string>
+    <string name="watchdog_turned_off">Watchdog a fost dezactivat</string>
+    <string name="watchdog_turn_on_again">Reactivează:</string>
+    <string name="watchdog_after_reboot">După repornire</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Dezactivează alertele</string>
     <string name="success">Succes</string>
     <string name="error">Eroare</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Jurnal</string>
     <string name="tab_tools">Instrumente</string>
     <string name="home_status_stopped_summary">Aplicațiile care folosesc Tsuyu funcționează doar cât timp rulează.</string>
+    <string name="home_status_stopped_other_user">Porniți Tsuyu în profilul principal.</string>
     <string name="home_status_waiting_wifi">Se așteaptă Wi-Fi. Tsuyu pornește automat imediat ce Wi-Fi este conectat.</string>
     <string name="home_status_boot_started">Pornit automat la boot, %1$s</string>
     <string name="home_status_started_update">Repornit după o actualizare, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Oprește</string>
     <string name="home_setup_title">Configurează Tsuyu</string>
     <string name="home_setup_summary">Este necesar o singură dată.</string>
-    <string name="home_setup_dev_options">Activează opțiunile pentru dezvoltatori</string>
-    <string name="home_setup_dev_options_summary">La „Despre telefon”, atinge de șapte ori „Număr versiune”.</string>
-    <string name="home_setup_dev_options_done">Opțiunile pentru dezvoltatori sunt activate</string>
     <string name="home_setup_pair">Asociază cu acest dispozitiv</string>
     <string name="home_setup_pair_summary">Introdu în notificare codul de asociere din depanarea wireless.</string>
     <string name="home_setup_start">Pornește Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Gata de pornire</string>
     <string name="home_check_title_warning">Înainte de pornire</string>
     <string name="home_check_root">Accesul root este disponibil</string>
-    <string name="home_check_dev_options_off">Opțiunile pentru dezvoltatori sunt dezactivate</string>
     <string name="home_check_wifi">Conectat la Wi-Fi</string>
     <string name="home_check_no_wifi">Neconectat la Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Depanarea wireless are nevoie de o rețea Wi-Fi.</string>
@@ -478,8 +459,10 @@
     <string name="settings_app_lock">Blochează Tsuyu</string>
     <string name="settings_app_lock_summary">Solicită date biometrice sau blocarea ecranului la deschiderea Tsuyu și din nou după un minut în fundal</string>
     <string name="settings_announce_state">Anunță schimbările de stare</string>
-    <string name="settings_announce_state_summary">Trimite difuzarea %1$s cu extra \"state\" (running, stopped, crashed) către aplicațiile de automatizare</string>
-    <string name="stealth_key_saved">Cheia de semnare a fost salvată lângă APK ca %1$s. Versiunea ascunsă cere acest fișier înainte de prima actualizare. Nu îl distribui.</string>
+    <string name="settings_announce_state_summary">Trimite difuzarea %1$s cu extra \"state\" (running, stopped, crashed). Orice aplicație o poate primi.</string>
+    <string name="stealth_key_saved">Cheia de semnare a fost salvată lângă APK ca %1$s. Versiunea ascunsă cere acest fișier înainte de prima actualizare și nu se poate actualiza fără el. Alte aplicații nu trebuie să îl obțină: mută-l într-un loc pe care nu îl pot citi.</string>
+    <string name="stealth_key_deleted">Tsuyu are acum cheia sa de semnare și a șters fișierul.</string>
+    <string name="stealth_key_delete">Tsuyu are acum cheia sa de semnare. Șterge fișierul %1$s, ca nicio altă aplicație să nu îl poată folosi.</string>
     <string name="stealth_key_needed">Versiunea ascunsă are nevoie de cheia ei de semnare ca să se actualizeze. Alege fișierul %1$s salvat împreună cu APK-ul.</string>
     <string name="stealth_key_mismatch">Acest fișier nu este cheia de semnare a acestei aplicații.</string>
     <string name="notification_channel_auth_errors">Erori de autentificare</string>
@@ -491,7 +474,7 @@
     <string name="access_log_shell">Comenzi shell</string>
     <string name="access_log_user_service">Serviciu de utilizator</string>
     <string name="scopes_title">Acces permis</string>
-    <string name="scopes_note">O aplicație care poate folosi comenzi shell sau servicii de utilizator poate face și orice altceva. Modificarea proprietăților de sistem contează drept comandă shell. Citirea lor este permisă întotdeauna.</string>
+    <string name="scopes_note">O aplicație care poate folosi comenzi shell sau servicii de utilizator poate face și orice altceva. Și cu serviciile de sistem ajunge la cea mai mare parte din rest. Modificarea proprietăților de sistem contează drept comandă shell. Citirea lor este permisă întotdeauna.</string>
     <string name="scope_binder">Servicii de sistem</string>
     <string name="scope_packages">Înghețarea, ascunderea, suspendarea și oprirea aplicațiilor sau a componentelor lor</string>
     <string name="scope_install">Instalarea și dezinstalarea aplicațiilor</string>
@@ -525,7 +508,7 @@
     <string name="service_phone">Telefon și rețea mobilă</string>
     <string name="service_sms">Mesaje text</string>
     <string name="scopes_services_note">Cât timp sunt permise comenzile shell sau serviciile de utilizator, o aplicație poate ocoli această limită. Dezactivați-le pe amândouă dacă limita trebuie respectată. Totuși, unele aplicații au nevoie de ele ca să funcționeze.</string>
-    <string name="scopes_not_saved">Modificarea nu a putut fi salvată.</string>
+    <string name="scopes_not_saved">Modificarea nu a putut fi salvată. Verifică dacă Tsuyu rulează și încearcă din nou.</string>
     <string name="scope_template">Șablon</string>
     <string name="scope_template_everything">Tot</string>
     <string name="scope_template_no_shell">Fără shell</string>
@@ -547,6 +530,7 @@
     <string name="usage_notification_one">%1$s folosește Tsuyu</string>
     <string name="usage_notification_many">Aplicații care folosesc Tsuyu: %1$d</string>
     <string name="settings_revoke_unused">Elimină accesul aplicațiilor nefolosite</string>
+    <string name="settings_revoke_unused_summary">Se ia în calcul doar timpul în care Tsuyu rulează.</string>
     <string name="settings_new_app_template">Șablon pentru aplicații noi</string>
     <string name="revoke_unused_after_days">După %1$d de zile</string>
     <string name="log_access_revoked_unused">%1$s: acces eliminat, nefolosit de mult timp</string>
@@ -567,7 +551,7 @@
     <string name="settings_backup_restore">Restaurează</string>
     <string name="backup_restore_offer">A fost găsit un dosar cu copii de rezervă de dinainte. Restaurezi?</string>
     <string name="backup_saved">Copie de rezervă salvată: %1$s</string>
-    <string name="backup_failed">Copia de rezervă nu a putut fi salvată</string>
+    <string name="backup_failed">Copia de rezervă nu a putut fi salvată. Verifică dacă dosarul de copii de rezervă încă există și dacă Tsuyu rulează.</string>
     <string name="backup_none">Nu s-a găsit nicio copie de rezervă validă</string>
     <string name="backup_empty_folder">Nu există nicio copie de rezervă în dosarul \"%1$s\". Alegeți dosarul cu copiile de rezervă la Dosar pentru copii de rezervă.</string>
     <string name="backup_last">Ultima copie de rezervă: %1$s</string>
@@ -585,4 +569,5 @@
     <string name="notification_auth_signer_title">Aplicația de automatizare s-a schimbat</string>
     <string name="notification_auth_signer_message">Aplicația care a trimis intenția este semnată diferit față de înainte. Dacă ai încredere în ea, generează din nou tokenul la „Afișează intențiile”.</string>
     <string name="covered_tap">Fereastra altei aplicații o acoperă pe aceasta. Închideți-o și atingeți din nou.</string>
+    <string name="covered_tap_list">Sau permiteți aplicația în lista din Tsuyu.</string>
 </resources>

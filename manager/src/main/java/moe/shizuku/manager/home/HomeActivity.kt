@@ -1,5 +1,8 @@
 package moe.shizuku.manager.home
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import android.provider.DocumentsContract
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -105,10 +108,20 @@ abstract class HomeActivity : AppBarActivity() {
     // A hidden copy signs its own updates and gets the key for that from the file saved while hiding.
     private val signingKeyImport = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@registerForActivityResult
-        if (runCatching { contentResolver.openInputStream(uri)!!.use(ApkSigner::importKey) }.isSuccess) {
-            lifecycleScope.launch { UpdateHelper.update() }
-        } else {
-            Toast.makeText(this, R.string.stealth_key_mismatch, Toast.LENGTH_LONG).show()
+        lifecycleScope.launch {
+            // The file may come from the network. Null if it is not the key of this app.
+            val deleted = withContext(Dispatchers.IO) {
+                if (runCatching { contentResolver.openInputStream(uri)!!.use(ApkSigner::importKey) }.isFailure) null
+                // Whoever reads the file can sign an update of this app.
+                else runCatching { DocumentsContract.deleteDocument(contentResolver, uri) }.getOrDefault(false)
+            }
+            val text = when (deleted) {
+                null -> getString(R.string.stealth_key_mismatch)
+                true -> getString(R.string.stealth_key_deleted)
+                false -> getString(R.string.stealth_key_delete, signingKeyFilename())
+            }
+            Toast.makeText(this@HomeActivity, text, Toast.LENGTH_LONG).show()
+            if (deleted != null) UpdateHelper.update()
         }
     }
 

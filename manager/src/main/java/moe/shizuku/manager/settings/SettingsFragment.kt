@@ -35,6 +35,7 @@ import androidx.recyclerview.widget.RecyclerView
 import moe.shizuku.manager.utils.StartReason
 import moe.shizuku.manager.app.AppAlertDialogBuilder
 import moe.shizuku.manager.app.AppBarActivity
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -244,7 +245,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         syncBootReminder()
         findPreference<Preference>(KEY_REMIND_AFTER_BOOT)!!.setOnPreferenceChangeListener { _, newValue ->
             val enable = newValue as Boolean
-            context.packageManager.setComponentEnabled(ComponentName(context, BootReminderReceiver::class.java), enable)
+            BootReminderReceiver.sync(context, enable)
             if (enable) {
                 ShizukuSettings.setBootHandled()
                 askForNotifications()
@@ -434,11 +435,14 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
 
         bootModePreference = findPreference(KEY_BOOT_MODE)!!
-        findPreference<IntegerSimpleMenuPreference>(UsageInsight.KEY_REVOKE_UNUSED)!!.entries = arrayOf<CharSequence>(
-            context.getString(R.string.off),
-            context.getString(R.string.revoke_unused_after_days, 30),
-            context.getString(R.string.revoke_unused_after_days, 90),
-        )
+        findPreference<IntegerSimpleMenuPreference>(UsageInsight.KEY_REVOKE_UNUSED)!!.apply {
+            entries = arrayOf<CharSequence>(
+                context.getString(R.string.off),
+                context.getString(R.string.revoke_unused_after_days, 30),
+                context.getString(R.string.revoke_unused_after_days, 90),
+            )
+            summary = "%s\n" + context.getString(R.string.settings_revoke_unused_summary)
+        }
 
         tcpPortPreference.apply {
             isVisible = tcpModePreference.isVisible && tcpModePreference.isChecked
@@ -457,7 +461,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
             setOnPreferenceChangeListener { _, newValue ->
                 val port = (newValue as? String)?.toIntOrNull()
-                if (port == null || port in 1..65535) {
+                // An empty field stands for the default, a number that is too large does not.
+                if (if (port == null) (newValue as? String).isNullOrEmpty() else port in 1..65535) {
                     val applyChange: () -> Unit = {
                         ShizukuSettings.setTcpPort(port)
                         text = port?.toString()
@@ -630,7 +635,12 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
         // In a work profile and for other users nothing starts by itself: Tsuyu there uses the service of the main user.
         if (UserHandleCompat.myUserId() > 0) {
-            for (key in listOf(KEY_START_ON_BOOT, KEY_REMIND_AFTER_BOOT, "category_reliability", KEY_START_ON_APP)) {
+            for (key in listOf(
+                KEY_START_ON_BOOT, KEY_REMIND_AFTER_BOOT, "category_reliability", "category_on_demand",
+                // These count for the whole device, or the server takes them only from the main user.
+                "category_connection", UsageInsight.KEY_REVOKE_UNUSED, UsageInsight.KEY_INDICATOR, UsageInsight.KEY_ACCESS_LOG,
+                KEY_RESTART_AFTER_UPDATE, KEY_BLOCK_REQUESTS,
+            )) {
                 findPreference<Preference>(key)!!.isVisible = false
             }
         }
@@ -659,9 +669,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             isEnabled = !startOnBoot
             summary = if (startOnBoot) context.getString(R.string.settings_remind_after_boot_summary_boot) else null
         }
-        context.packageManager.setComponentEnabled(
-            ComponentName(context, BootReminderReceiver::class.java), !startOnBoot && ShizukuSettings.getRemindAfterBoot()
-        )
+        BootReminderReceiver.sync(context)
     }
 
     private fun updateBackgroundState() {
@@ -686,6 +694,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
+        if (key == KEY_START_ON_APP || key == ShizukuSettings.Keys.KEY_WATCHDOG) BootReminderReceiver.sync(requireContext())
         when (key) {
             AppsCache.KEY_ENABLED -> if (!sharedPreferences.getBoolean(key, true)) AppsCache.clear()
             KEY_WATCHDOG -> watchdogPreference.isChecked = ShizukuSettings.isWatchdogRunning()
@@ -915,7 +924,8 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             .setTitle(android.R.string.dialog_alert_title)
             .setMessage(context.getString(R.string.settings_tcp_mode_dialog_close_port))
             .setPositiveButton(android.R.string.ok) { _, _ ->
-                lifecycleScope.launch {
+                // Not in the scope of the screen: rebuilt meanwhile, it would leave the port closed and the setting on.
+                CoroutineScope(Dispatchers.Main).launch {
                     tcpModePreference.apply {
                         isEnabled = false
                         summary = context.getString(R.string.settings_tcp_mode_closing_port)

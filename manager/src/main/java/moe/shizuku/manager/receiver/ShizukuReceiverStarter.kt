@@ -94,13 +94,14 @@ object ShizukuReceiverStarter {
         context: Context, forceStart: Boolean = false, prepareOnly: Boolean = false,
         reason: StartReason.Reason? = null, detail: String = ""
     ) {
-        if ((UserHandleCompat.myUserId() > 0 || ShizukuStateMachine.isRunning()) && !forceStart) return
+        // The service is the one of the main user, so only that one starts it, also after a restore of the settings.
+        if (UserHandleCompat.myUserId() > 0 || ShizukuStateMachine.isRunning() && !forceStart) return
         StartReason.onStart(reason, detail)
 
         val preferTcp = reason == StartReason.Reason.UPDATE && ShizukuSettings.getTcpMode()
         if (ShizukuSettings.getLastLaunchMode() == LaunchMethod.ROOT) {
             // A root start blocks until the binder of the server is here, and that arrives on the main thread.
-            if (Looper.myLooper() == Looper.getMainLooper()) thread { rootStart(context) } else rootStart(context)
+            if (Looper.myLooper() == Looper.getMainLooper()) thread { rootStart(context, reason) } else rootStart(context, reason)
         } else if ((preferTcp || Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.isTelevision() || EnvironmentUtils.getAdbTcpPort() > 0)
             && ShizukuSettings.getLastLaunchMode() == LaunchMethod.ADB) {
                 // Without the permission the worker uses what is on, and otherwise asks to turn wireless debugging on.
@@ -113,7 +114,7 @@ object ShizukuReceiverStarter {
                     showPermissionErrorNotification(context)
                 }
         } else {
-            bootFailed(context, "background start not supported", root = false)
+            bootFailed(context, "background start not supported", root = false, reason)
             Log.w(AppConstants.TAG, "Background start not supported")
         }
     }
@@ -203,11 +204,11 @@ object ShizukuReceiverStarter {
 
     /**
      * A boot start that ends without a worker to retry it says so. "Attempt now" repeats a root start;
-     * without root only the app itself can start the server, so it opens the app.
+     * without root only the app itself can start the server, so it opens the app. The same goes for the watchdog.
      */
-    private fun bootFailed(context: Context, detail: String, root: Boolean) {
+    private fun bootFailed(context: Context, detail: String, root: Boolean, reason: StartReason.Reason?) {
         UpdateRestart.onStartFailed()
-        if (!BootLog.add(BootLog.Event.FAILED, detail)) return
+        if (!BootLog.add(BootLog.Event.FAILED, detail) && reason != StartReason.Reason.WATCHDOG) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         createChannel(context, CHANNEL_ID, context.getString(R.string.wadb_notification_title), NotificationManager.IMPORTANCE_LOW)
         val open = PendingIntent.getActivity(
@@ -233,7 +234,7 @@ object ShizukuReceiverStarter {
 
     private val rootStarting = AtomicBoolean()
 
-    private fun rootStart(context: Context) {
+    private fun rootStart(context: Context, reason: StartReason.Reason?) {
         // One at a time: a second request while this one runs wants the same server, also after a stop in between.
         if (!rootStarting.compareAndSet(false, true)) {
             ShizukuStateMachine.keepNextServer()
@@ -241,16 +242,16 @@ object ShizukuReceiverStarter {
             return
         }
         try {
-            rootStartLocked(context)
+            rootStartLocked(context, reason)
         } finally {
             rootStarting.set(false)
         }
     }
 
-    private fun rootStartLocked(context: Context) {
+    private fun rootStartLocked(context: Context, reason: StartReason.Reason?) {
         val startId = ActivityLog.startId
         if (!Shell.getShell().isRoot) {
-            bootFailed(context, "no root", root = true)
+            bootFailed(context, "no root", root = true, reason)
             //NotificationHelper.notify(context, AppConstants.NOTIFICATION_ID_STATUS, AppConstants.NOTIFICATION_CHANNEL_STATUS, R.string.notification_service_start_no_root)
             Shell.getCachedShell()?.close()
             return
@@ -274,7 +275,7 @@ object ShizukuReceiverStarter {
                 else -> Unit
             }
         } catch (e: Exception) {
-            bootFailed(context, e.message ?: e.javaClass.simpleName, root = true)
+            bootFailed(context, e.message ?: e.javaClass.simpleName, root = true, reason)
             Log.e(AppConstants.TAG, "Failed to start Shizuku with root", e)
         } finally {
             EnvironmentUtils.closeRootShell()

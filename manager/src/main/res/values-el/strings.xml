@@ -4,16 +4,10 @@
     <string name="home_status_service_not_running">Το %1$s δεν εκτελείται</string>
     <string name="home_status_service_version">Έκδοση %2$s, %1$s</string>
     <string name="home_status_service_version_update"><![CDATA[Έκδοση %2$s, %1$s<br>Ξεκινήστε ξανά για ενημέρωση στην έκδοση %3$s]]></string>
-    <string name="home_adb_title"><![CDATA[Έναρξη μέσω υπολογιστή]]></string>
-    <string name="home_adb_description"><![CDATA[Χωρίς root, το Tsuyu ξεκινά με adb από έναν υπολογιστή. Αυτό χρειάζεται ξανά μετά από κάθε επανεκκίνηση της συσκευής. Δείτε τη <b><a href="%1$s">βοήθεια</a></b> για λεπτομέρειες.]]></string>
     <string name="home_adb_button_view_help">Ανάγνωση βοήθειας</string>
     <string name="start_computer_steps"><![CDATA[1. Ενεργοποιήστε τον \"Εντοπισμό σφαλμάτων USB\" στις \"Επιλογές προγραμματιστή\".<br>2. Συνδέστε αυτή τη συσκευή στον υπολογιστή με καλώδιο USB και επιτρέψτε τον υπολογιστή σε αυτή την οθόνη.<br>3. Εκτελέστε αυτή την εντολή σε ένα τερματικό στον υπολογιστή. Χρειάζεται το <a href=\"%2$s\">adb</a>.<br><br><font face=\"monospace\">%1$s</font><br><br>Αυτό το παράθυρο κλείνει μόλις τρέξει το Tsuyu.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Αντιγραφή</string>
     <string name="home_adb_dialog_view_command_button_send">Αποστολή</string>
-    <string name="home_wireless_adb_title"><![CDATA[Έναρξη μέσω ασύρματου εντοπισμού σφαλμάτων]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Από το Android 11 και μετά, το Tsuyu μπορεί να ξεκινήσει μέσω ασύρματου εντοπισμού σφαλμάτων απευθείας σε αυτή τη συσκευή, χωρίς υπολογιστή.<p>Διαβάστε πρώτα τον οδηγό βήμα προς βήμα.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Πριν από το Android 11, ο ασύρματος εντοπισμός σφαλμάτων μπορεί να ενεργοποιηθεί μόνο από υπολογιστή.]]></string>
-    <string name="home_wireless_adb_view_guide_button">Οδηγός βήμα προς βήμα</string>
     <string name="dialog_adb_discovery">Αναζήτηση ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="dialog_adb_discovery_message">Ενεργοποιήστε τον «Ασύρματο εντοπισμό σφαλμάτων» στις «Επιλογές προγραμματιστή». Απενεργοποιείται αυτόματα όταν αλλάζει το δίκτυο.\n\nΣημείωση: Μην απενεργοποιήσετε τις «Επιλογές προγραμματιστή» ή τον «Εντοπισμό σφαλμάτων USB», αλλιώς το Tsuyu θα σταματήσει.</string>
     <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Αν η αναζήτηση δεν ολοκληρωθεί, απενεργοποιήστε και ενεργοποιήστε ξανά τον «Ασύρματο εντοπισμό σφαλμάτων».</string>
@@ -36,13 +30,11 @@
     <string name="adb_pairing_requires_multi_window">Ανοίξτε πρώτα τον διαχωρισμό οθόνης.</string>
     <string name="adb_pairing_requires_multi_window_reason">Το Android απαιτεί να παραμένει ορατό το παράθυρο σύζευξης. Μόνο ο διαχωρισμός οθόνης εμφανίζει ταυτόχρονα αυτή την εφαρμογή και το παράθυρο του συστήματος.</string>
     <string name="adb_error_key_store">Δεν είναι δυνατή η δημιουργία κλειδιού για τον ασύρματο εντοπισμό σφαλμάτων.\nΤο KeyStore αυτής της συσκευής μπορεί να είναι κατεστραμμένο.</string>
-    <string name="adb_stopping_tcp">Κλείσιμο του TCP port</string>
-    <string name="adb_error_stop_tcp">Δεν είναι δυνατός ο τερματισμός του ADB μέσω TCP</string>
+    <string name="adb_error_stop_tcp">Δεν είναι δυνατό το κλείσιμο της θύρας TCP του ADB. Απενεργοποιήστε και ενεργοποιήστε ξανά τον εντοπισμό σφαλμάτων USB για να την κλείσετε.</string>
     <string name="adb_pair_required">Κάντε πρώτα σύζευξη.</string>
     <string name="enable">Ενεργοποίηση</string>
     <string name="development_settings">Επιλογές προγραμματιστή</string>
     <string name="notification_settings">Ρυθμίσεις ειδοποιήσεων</string>
-    <string name="adb_pairing_tutorial_title">Σύζευξη του Tsuyu με τη συσκευή σας</string>
     <string name="adb_pairing_tutorial_content_notification">Μια ειδοποίηση από το Tsuyu σας καθοδηγεί στη σύζευξη.</string>
     <string name="adb_pairing_tutorial_content_steps">Ανοίξτε τις «Επιλογές προγραμματιστή» και ενεργοποιήστε τον «Εντοπισμό σφαλμάτων USB» και τον «Ασύρματο εντοπισμό σφαλμάτων».</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Πατήστε το κείμενο «Ασύρματος εντοπισμός σφαλμάτων» και μετά «Σύζευξη συσκευής με κωδικό σύζευξης». Εισαγάγετε τον κωδικό στην ειδοποίηση.</string>
@@ -52,12 +44,8 @@
     <string name="adb_pairing_tutorial_content_finish">Επιστρέψτε στο Tsuyu και ξεκινήστε το.</string>
     <string name="adb_pairing_tutorial_content_network">Το Tsuyu χρειάζεται πρόσβαση στο τοπικό δίκτυο. Την ελέγχει η άδεια δικτύου.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Ορισμένα συστήματα (όπως το MIUI) αποκλείουν την πρόσβαση στο δίκτυο για εφαρμογές στο παρασκήνιο, ακόμη και με υπηρεσία προσκηνίου. Σε αυτά τα συστήματα, απενεργοποιήστε τη βελτιστοποίηση μπαταρίας για το Tsuyu.</string>
-    <string name="home_root_title"><![CDATA[Έναρξη με root]]></string>
-    <string name="home_root_description"><![CDATA[Αν χρησιμοποιείτε Magisk, μπορείτε να δοκιμάσετε το %1$s. Προορίζεται να αντικαταστήσει το Tsuyu για χρήστες root στο μέλλον. Οι υπάρχουσες εφαρμογές χρειάζονται μικρές αλλαγές για να χρησιμοποιούν το %2$s.]]></string>
     <string name="home_root_button_start">Έναρξη</string>
-    <string name="home_root_button_restart">Επανεκκίνηση</string>
     <string name="home_app_management_title">Διαχείριση εφαρμογών</string>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[Πατήστε για διαχείριση των επιτρεπόμενων εφαρμογών]]></string>
     <string name="home_app_management_empty">Εδώ εμφανίζονται οι εφαρμογές που ζητούν ή δηλώνουν την άδεια Shizuku.</string>
     <string name="home_automation_title">Έλεγχος του Tsuyu με εφαρμογές αυτοματισμού</string>
     <string name="home_automation_description">Εφαρμογές όπως το Tasker και το MacroDroid μπορούν να ξεκινούν και να σταματούν το Tsuyu και να ελέγχουν την κατάστασή του αυτόματα με intents.</string>
@@ -118,7 +106,6 @@
     <string name="stealth_hide">Απόκρυψη</string>
     <string name="stealth_unhide">Εμφάνιση</string>
     <string name="settings_title">Ρυθμίσεις</string>
-    <string name="settings_behavior">Συμπεριφορά</string>
     <string name="settings_category_start">Έναρξη</string>
     <string name="settings_category_on_demand">Εκτέλεση μόνο όταν χρειάζεται</string>
     <string name="settings_category_on_demand_summary">Μαζί, το Tsuyu εκτελείται μόνο όσο το χρειάζεται μια επιλεγμένη εφαρμογή.</string>
@@ -153,6 +140,7 @@
     <string name="idle_stop_1h">Μετά από 1 ώρα</string>
     <string name="idle_stop_4h">Μετά από 4 ώρες</string>
     <string name="log_idle_stop">Σταμάτησε λόγω αδράνειας</string>
+    <string name="log_access_lost">Το Tsuyu έχασε τη λίστα με τις προσβάσεις των εφαρμογών. Οι εφαρμογές πρέπει να ζητήσουν ξανά πρόσβαση και οι περιορισμοί τους χάθηκαν.</string>
     <string name="settings_remind_after_boot">Υπενθύμιση έναρξης μετά από επανεκκίνηση</string>
     <string name="settings_remind_after_boot_summary_boot">Η «Έναρξη κατά την εκκίνηση» αναφέρει η ίδια τα προβλήματα</string>
     <string name="notification_service_start_open_app">Ανοίξτε το Tsuyu για να το εκκινήσετε</string>
@@ -245,8 +233,6 @@
     <string name="bug_report_dialog_issues">Αναζητήστε στα ^1 αν το σφάλμα έχει ήδη αναφερθεί.</string>
     <string name="bug_report_dialog_link_issues">υπάρχοντα θέματα</string>
     <string name="bug_report_dialog_method">Αν έχετε λογαριασμό, αναφέρετε το σφάλμα στο ^1.</string>
-    <string name="bug_report_dialog_method_2">Διαφορετικά, μπορείτε να στείλετε email.</string>
-    <string name="bug_report_dialog_button_email">Email</string>
     <string name="snackbar_invalid_port">Το port πρέπει να είναι από 1 έως 65535</string>
     <string name="snackbar_battery_optimization_home">Η έναρξη κατά την εκκίνηση και το Watchdog απαιτούν απενεργοποιημένη βελτιστοποίηση μπαταρίας.</string>
     <string name="snackbar_battery_optimization_settings">Απενεργοποιήστε τη βελτιστοποίηση μπαταρίας για να χρησιμοποιήσετε αυτή τη λειτουργία.</string>
@@ -255,12 +241,11 @@
     <string name="snackbar_action_update">Ενημέρωση</string>
     <string name="check_for_updates">Έλεγχος για ενημερώσεις</string>
     <string name="update_latest_installed">Η τελευταία έκδοση είναι ήδη εγκατεστημένη</string>
-    <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις</string>
+    <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά αργότερα.</string>
     <string name="update_downloading">Λήψη ενημέρωσης…</string>
-    <string name="update_download_failed">Δεν ήταν δυνατή η λήψη της ενημέρωσης</string>
+    <string name="update_download_failed">Δεν ήταν δυνατή η λήψη της ενημέρωσης. Ελέγξτε τη σύνδεση στο διαδίκτυο και τον ελεύθερο χώρο αποθήκευσης.</string>
     <string name="update_success">Η ενημέρωση εγκαταστάθηκε</string>
     <string name="update_failed">Η ενημέρωση απέτυχε</string>
-    <string name="toast_no_email_app">Δεν βρέθηκε εφαρμογή email</string>
     <string name="toast_shizuku_already_starting">Το Tsuyu ξεκινά ήδη στο παρασκήνιο</string>
     <string name="toast_accessibility_tv_only">Αυτή η υπηρεσία προορίζεται μόνο για τηλεοράσεις</string>
     <string name="toast_pairing_timeout">Η σύζευξη έληξε</string>
@@ -272,19 +257,15 @@
     <string name="action_changelog">Αλλαγές</string>
     <string name="about_dialog_button_close">Κλείσιμο</string>
     <string name="about_view_source_code"><![CDATA[Προβολή πηγαίου κώδικα στο %s]]></string>
-    <string name="buy_me_a_coffee">Κεράστε μου έναν καφέ</string>
     <string name="start">Έναρξη</string>
     <string name="stop">Διακοπή</string>
-    <string name="action_stop">Διακοπή του Tsuyu</string>
     <string name="dialog_stop_message">Το Tsuyu θα σταματήσει.</string>
-    <string name="notification_channel_service_status">Κατάσταση έναρξης</string>
     <string name="notification_service_starting">Το Tsuyu ξεκινά…</string>
     <string name="notification_service_start_failed">Το Tsuyu δεν μπόρεσε να ξεκινήσει.</string>
     <string name="start_failed_no_binder">Η υπηρεσία ξεκίνησε, αλλά δεν απάντησε μέσα σε ένα λεπτό. Δοκιμάστε ξανά. Αν συμβαίνει κάθε φορά, τα Διαγνωστικά δείχνουν τι χρειάζεται η συσκευή σας.</string>
     <string name="start_failed_no_binder_oppo">Η υπηρεσία ξεκίνησε, αλλά δεν απάντησε. Τα ColorOS, OxygenOS και realme UI την αποκλείουν μέχρι να ενεργοποιηθεί η «Απενεργοποίηση παρακολούθησης αδειών» (ColorOS 17: \"Disable system optimization\") στις Επιλογές προγραμματιστή. Ενεργοποιήστε την και ξεκινήστε ξανά.</string>
     <string name="start_failed_other">Τα Διαγνωστικά δείχνουν τι λείπει. Οι τεχνικές λεπτομέρειες βρίσκονται στο Log.</string>
     <string name="notification_service_start_no_root">Δεν παραχωρήθηκε πρόσβαση root.</string>
-    <string name="notification_working">Σε εξέλιξη…</string>
     <string name="notification_channel_adb_pairing">Σύζευξη ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="notification_adb_pairing_input_paring_code">Εισαγωγή κωδικού σύζευξης</string>
     <string name="notification_adb_pairing_searching_for_service_title">Αναζήτηση υπηρεσίας σύζευξης</string>
@@ -321,11 +302,14 @@
     <string name="wadb_notification_retry">Αναμονή για την επόμενη προσπάθεια</string>
     <string name="wadb_permission_error_notification_title">Λείπει άδεια</string>
     <string name="wadb_permission_error_notification_content">Η έναρξη κατά την εκκίνηση χρειάζεται την άδεια WRITE_SECURE_SETTINGS. Πατήστε για να δείτε πώς να την παραχωρήσετε.</string>
-    <string name="wadb_notification_channel">Αυτόματη έναρξη μέσω ADB</string>
     <string name="watchdog_running">Το Watchdog εκτελείται</string>
     <string name="watchdog_turn_off">Απενεργοποίηση</string>
     <string name="watchdog_shizuku_crashed_title">Το Tsuyu κατέρρευσε</string>
     <string name="watchdog_shizuku_crashed_text">Το Watchdog επανεκκίνησε το Tsuyu. Πατήστε για να δείτε πώς να αποφύγετε περαιτέρω καταρρεύσεις.</string>
+    <string name="watchdog_paused_text">Το Tsuyu σταμάτησε αρκετές φορές στη σειρά, γι\' αυτό το Watchdog έκανε παύση. Θα δοκιμάσει ξανά σε 15 λεπτά.</string>
+    <string name="watchdog_turned_off">Το Watchdog απενεργοποιήθηκε</string>
+    <string name="watchdog_turn_on_again">Επανενεργοποίηση:</string>
+    <string name="watchdog_after_reboot">Μετά την επανεκκίνηση</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Απενεργοποίηση ειδοποιήσεων</string>
     <string name="success">Επιτυχία</string>
     <string name="error">Σφάλμα</string>
@@ -345,6 +329,7 @@
     <string name="tab_log">Log</string>
     <string name="tab_tools">Εργαλεία</string>
     <string name="home_status_stopped_summary">Οι εφαρμογές που χρησιμοποιούν το Tsuyu λειτουργούν μόνο όσο αυτό εκτελείται.</string>
+    <string name="home_status_stopped_other_user">Ξεκινήστε το Tsuyu στο κύριο προφίλ.</string>
     <string name="home_status_waiting_wifi">Αναμονή για Wi-Fi. Το Tsuyu ξεκινά αυτόματα μόλις συνδεθεί το Wi-Fi.</string>
     <string name="home_status_boot_started">Ξεκίνησε αυτόματα κατά την εκκίνηση, %1$s</string>
     <string name="home_status_started_update">Επανεκκινήθηκε μετά από ενημέρωση, %1$s</string>
@@ -359,9 +344,6 @@
     <string name="action_stop_short">Διακοπή</string>
     <string name="home_setup_title">Ρύθμιση του Tsuyu</string>
     <string name="home_setup_summary">Χρειάζεται μόνο μία φορά.</string>
-    <string name="home_setup_dev_options">Ενεργοποίηση επιλογών προγραμματιστή</string>
-    <string name="home_setup_dev_options_summary">Στο «Σχετικά με το τηλέφωνο», πατήστε επτά φορές τον «Αριθμό έκδοσης».</string>
-    <string name="home_setup_dev_options_done">Οι επιλογές προγραμματιστή είναι ενεργές</string>
     <string name="home_setup_pair">Σύζευξη με αυτή τη συσκευή</string>
     <string name="home_setup_pair_summary">Εισαγάγετε στην ειδοποίηση τον κωδικό σύζευξης από τον ασύρματο εντοπισμό σφαλμάτων.</string>
     <string name="home_setup_start">Έναρξη του Tsuyu</string>
@@ -369,7 +351,6 @@
     <string name="home_check_title">Έτοιμο για έναρξη</string>
     <string name="home_check_title_warning">Πριν ξεκινήσετε</string>
     <string name="home_check_root">Υπάρχει πρόσβαση root</string>
-    <string name="home_check_dev_options_off">Οι επιλογές προγραμματιστή είναι ανενεργές</string>
     <string name="home_check_wifi">Συνδεδεμένο σε Wi-Fi</string>
     <string name="home_check_no_wifi">Δεν υπάρχει σύνδεση Wi-Fi</string>
     <string name="home_check_no_wifi_summary">Ο ασύρματος εντοπισμός σφαλμάτων χρειάζεται δίκτυο Wi-Fi.</string>
@@ -477,8 +458,10 @@
     <string name="settings_app_lock">Κλείδωμα του Tsuyu</string>
     <string name="settings_app_lock_summary">Αίτημα για βιομετρικά ή κλείδωμα οθόνης όταν ανοίγει το Tsuyu και ξανά μετά από ένα λεπτό στο παρασκήνιο</string>
     <string name="settings_announce_state">Ανακοίνωση αλλαγών κατάστασης</string>
-    <string name="settings_announce_state_summary">Αποστολή του broadcast %1$s με το extra \"state\" (running, stopped, crashed) σε εφαρμογές αυτοματισμού</string>
-    <string name="stealth_key_saved">Το κλειδί υπογραφής αποθηκεύτηκε δίπλα στο APK ως %1$s. Η κρυφή έκδοση θα ζητήσει αυτό το αρχείο πριν από την πρώτη της ενημέρωση. Μην το μοιραστείτε.</string>
+    <string name="settings_announce_state_summary">Αποστολή του broadcast %1$s με το extra \"state\" (running, stopped, crashed). Οποιαδήποτε εφαρμογή μπορεί να το λάβει.</string>
+    <string name="stealth_key_saved">Το κλειδί υπογραφής αποθηκεύτηκε δίπλα στο APK ως %1$s. Η κρυφή έκδοση θα ζητήσει αυτό το αρχείο πριν από την πρώτη της ενημέρωση και δεν μπορεί να ενημερωθεί χωρίς αυτό. Άλλες εφαρμογές δεν πρέπει να το αποκτήσουν: μετακινήστε το σε μέρος που δεν μπορούν να διαβάσουν.</string>
+    <string name="stealth_key_deleted">Το Tsuyu έχει πλέον το κλειδί υπογραφής του και διέγραψε το αρχείο.</string>
+    <string name="stealth_key_delete">Το Tsuyu έχει πλέον το κλειδί υπογραφής του. Διαγράψτε το αρχείο %1$s, ώστε να μην μπορεί να το χρησιμοποιήσει άλλη εφαρμογή.</string>
     <string name="stealth_key_needed">Η κρυφή έκδοση χρειάζεται το κλειδί υπογραφής της για να ενημερωθεί. Επιλέξτε το αρχείο %1$s που αποθηκεύτηκε μαζί με το APK.</string>
     <string name="stealth_key_mismatch">Αυτό το αρχείο δεν είναι το κλειδί υπογραφής αυτής της εφαρμογής.</string>
     <string name="notification_channel_auth_errors">Σφάλματα ελέγχου ταυτότητας</string>
@@ -490,7 +473,7 @@
     <string name="access_log_shell">Εντολές shell</string>
     <string name="access_log_user_service">Υπηρεσία χρήστη</string>
     <string name="scopes_title">Επιτρεπόμενη πρόσβαση</string>
-    <string name="scopes_note">Μια εφαρμογή που μπορεί να χρησιμοποιεί εντολές κελύφους ή υπηρεσίες χρήστη μπορεί να κάνει και όλα τα υπόλοιπα. Η αλλαγή ιδιοτήτων συστήματος μετρά ως εντολή κελύφους. Η ανάγνωσή τους επιτρέπεται πάντα.</string>
+    <string name="scopes_note">Μια εφαρμογή που μπορεί να χρησιμοποιεί εντολές κελύφους ή υπηρεσίες χρήστη μπορεί να κάνει και όλα τα υπόλοιπα. Και με τις υπηρεσίες συστήματος φτάνει στα περισσότερα από τα υπόλοιπα. Η αλλαγή ιδιοτήτων συστήματος μετρά ως εντολή κελύφους. Η ανάγνωσή τους επιτρέπεται πάντα.</string>
     <string name="scope_binder">Υπηρεσίες συστήματος</string>
     <string name="scope_packages">Πάγωμα, απόκρυψη, αναστολή και διακοπή εφαρμογών ή των τμημάτων τους</string>
     <string name="scope_install">Εγκατάσταση και απεγκατάσταση εφαρμογών</string>
@@ -524,7 +507,7 @@
     <string name="service_phone">Τηλέφωνο και δίκτυο κινητής</string>
     <string name="service_sms">Μηνύματα SMS</string>
     <string name="scopes_services_note">Όσο επιτρέπονται εντολές shell ή υπηρεσίες χρήστη, μια εφαρμογή μπορεί να παρακάμψει αυτόν τον περιορισμό. Απενεργοποιήστε και τα δύο αν ο περιορισμός πρέπει να ισχύει οπωσδήποτε. Ωστόσο, ορισμένες εφαρμογές τα χρειάζονται για να λειτουργήσουν.</string>
-    <string name="scopes_not_saved">Δεν ήταν δυνατή η αποθήκευση της αλλαγής.</string>
+    <string name="scopes_not_saved">Δεν ήταν δυνατή η αποθήκευση της αλλαγής. Ελέγξτε ότι το Tsuyu εκτελείται και δοκιμάστε ξανά.</string>
     <string name="scope_template">Πρότυπο</string>
     <string name="scope_template_everything">Όλα</string>
     <string name="scope_template_no_shell">Χωρίς shell</string>
@@ -546,6 +529,7 @@
     <string name="usage_notification_one">Η εφαρμογή %1$s χρησιμοποιεί το Tsuyu</string>
     <string name="usage_notification_many">%1$d εφαρμογές χρησιμοποιούν το Tsuyu</string>
     <string name="settings_revoke_unused">Αφαίρεση πρόσβασης από αχρησιμοποίητες εφαρμογές</string>
+    <string name="settings_revoke_unused_summary">Μετρά μόνο ο χρόνος κατά τον οποίο εκτελείται το Tsuyu.</string>
     <string name="settings_new_app_template">Πρότυπο για νέες εφαρμογές</string>
     <string name="revoke_unused_after_days">Μετά από %1$d ημέρες</string>
     <string name="log_access_revoked_unused">%1$s: η πρόσβαση αφαιρέθηκε, δεν χρησιμοποιήθηκε για πολύ καιρό</string>
@@ -566,7 +550,7 @@
     <string name="settings_backup_restore">Επαναφορά</string>
     <string name="backup_restore_offer">Βρέθηκε φάκελος αντιγράφων ασφαλείας από παλιότερα. Επαναφορά;</string>
     <string name="backup_saved">Το αντίγραφο ασφαλείας αποθηκεύτηκε: %1$s</string>
-    <string name="backup_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
+    <string name="backup_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας. Ελέγξτε ότι ο φάκελος αντιγράφων υπάρχει ακόμα και ότι το Tsuyu εκτελείται.</string>
     <string name="backup_none">Δεν βρέθηκε έγκυρο αντίγραφο ασφαλείας</string>
     <string name="backup_empty_folder">Δεν υπάρχει αντίγραφο ασφαλείας στον φάκελο \"%1$s\". Επιλέξτε τον φάκελο με τα αντίγραφά σας στην ενότητα Φάκελος αντιγράφων ασφαλείας.</string>
     <string name="backup_last">Τελευταίο αντίγραφο ασφαλείας: %1$s</string>
@@ -584,4 +568,5 @@
     <string name="notification_auth_signer_title">Η εφαρμογή αυτοματισμού άλλαξε</string>
     <string name="notification_auth_signer_message">Η εφαρμογή που έστειλε το intent έχει διαφορετική υπογραφή από πριν. Αν την εμπιστεύεστε, δημιουργήστε ξανά το token στο «Προβολή intents».</string>
     <string name="covered_tap">Το παράθυρο άλλης εφαρμογής καλύπτει αυτό. Κλείστε το και πατήστε ξανά.</string>
+    <string name="covered_tap_list">Ή επιτρέψτε την εφαρμογή στη λίστα του Tsuyu.</string>
 </resources>
