@@ -17,7 +17,6 @@
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="33" />
     <!-- Needed to receive mDNS multicast for wireless ADB service discovery. -->
-    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <!-- Only for the optional "Start when a chosen app opens". The server grants it to the manager. -->
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"

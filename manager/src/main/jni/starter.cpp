@@ -13,7 +13,6 @@
 #include <string>
 #include <termios.h>
 #include <paths.h>
-#include "android.h"
 #include "misc.h"
 #include "selinux.h"
 #include "cgroup.h"
