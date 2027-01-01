@@ -172,6 +172,7 @@ Keep both files in the private folder of the terminal app, and export them again
 
 Tsuyu looks for a new version on its GitHub releases page when you open it, and in the background if you turn on **Search in the background** under **Settings**.
 
+- Before an update you see what is new, and choose whether to install it.
 - While Tsuyu runs, its own service installs the update. Android then neither asks for confirmation nor for the permission to install unknown apps. If your device does not let adb install apps, Android asks as usual.
 - If an update fails while Tsuyu is not running, start Tsuyu and try again. Its service installs updates the way adb does. Android allows that even if it refuses apps of unregistered developers, or if **Advanced Protection** is on.
 - **Install updates automatically** does the same without you, for updates found in the background.

@@ -32,6 +32,8 @@ import androidx.lifecycle.withStarted
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.AppBarLayout
 import moe.shizuku.manager.app.AppAlertDialogBuilder
+import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -46,6 +48,7 @@ import moe.shizuku.manager.databinding.AboutDialogBinding
 import moe.shizuku.manager.databinding.HomeActivityBinding
 import moe.shizuku.manager.home.showAccessibilityDialog
 import moe.shizuku.manager.ktx.toHtml
+import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import moe.shizuku.manager.management.AppsViewModel
 import moe.shizuku.manager.settings.SettingsFragment
@@ -174,25 +177,69 @@ abstract class HomeActivity : AppBarActivity() {
         val attempts = WhatsNew.attempts(version, prefs.getInt(WhatsNew.KEY_ATTEMPTS_VERSION, WhatsNew.NEVER), prefs.getInt(WhatsNew.KEY_ATTEMPTS, 0))
         val updated = packageManager.getPackageInfo(packageName, 0).let { it.lastUpdateTime > it.firstInstallTime }
         val action = WhatsNew.action(prefs.getInt(WhatsNew.KEY_SEEN, WhatsNew.NEVER), version, updated,
-            ShizukuSettings.getWhatsNew(), UpdateHelper.isCheckForUpdatesEnabled(), attempts)
+            ShizukuSettings.getWhatsNew(), UpdateHelper.isCheckForUpdatesEnabled(), attempts, UpdateHelper.hasReadNotes())
         if (action == WhatsNew.Action.MARK_SEEN) prefs.edit().putInt(WhatsNew.KEY_SEEN, version).apply()
         if (action != WhatsNew.Action.FETCH) return
         prefs.edit().putInt(WhatsNew.KEY_ATTEMPTS_VERSION, version).putInt(WhatsNew.KEY_ATTEMPTS, attempts + 1).apply()
         lifecycleScope.launch {
-            val notes = UpdateHelper.fetchReleaseNotes() ?: return@launch
+            val seen = prefs.getInt(WhatsNew.KEY_SEEN, WhatsNew.NEVER)
+            val notes = UpdateHelper.fetchReleaseNotes(since = if (seen == WhatsNew.NEVER) null else UpdateHelper.Version.ofCode(seen))
+                ?.takeIf { it.isNotEmpty() } ?: return@launch
             if (isFinishing) return@launch
             // The lock of Tsuyu may cover this screen. Then they wait until the user has passed it.
             lifecycle.withStarted {
-                prefs.edit().putInt(WhatsNew.KEY_SEEN, version).apply()
-                // Ends above the tabs. Their padding is the space for the navigation bar of Android, where no dialog reaches.
-                val tabs = binding.bottomNav.run { height - paddingBottom }
-                AppAlertDialogBuilder(this@HomeActivity, wide = true)
-                    .setBackgroundInsetBottom(tabs + resources.getDimensionPixelSize(R.dimen.margin_vertical))
-                    .setTitle(getString(R.string.whats_new_title, WhatsNew.displayVersion(BuildConfig.VERSION_NAME)))
-                    .setMessage(WhatsNew.toHtml(notes).toHtml())
-                    .setPositiveButton(R.string.about_dialog_button_close, null)
-                    .setNeutralButton(R.string.whats_new_full_notes) { _, _ ->
-                        CustomTabsHelper.launchUrlOrCopy(this@HomeActivity, "https://github.com/HyperCriSiS/Tsuyu/releases/tag/v${BuildConfig.VERSION_NAME}")
+                // A fast answer may come before the tabs have their height.
+                binding.bottomNav.doOnLayout { showNotes(notes, version) }
+            }
+        }
+    }
+
+    private fun showNotes(notes: String, version: Int) {
+        val dialog = notesDialog(WhatsNew.displayVersion(BuildConfig.VERSION_NAME), notes)
+            .setPositiveButton(R.string.about_dialog_button_close, null)
+            // Seen once closed, not once shown: Android may open the app again right after an update.
+            .setOnDismissListener { ShizukuSettings.getLocalPreferences().edit().putInt(WhatsNew.KEY_SEEN, version).apply() }
+            .show()
+        // It turns up on its own, where the user may be about to tap something. That tap must not close it.
+        val buttons = listOf(AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEUTRAL).map(dialog::getButton)
+        fun setLocked(locked: Boolean) {
+            dialog.setCancelable(!locked)
+            buttons.forEach { it.isClickable = !locked }
+        }
+        setLocked(true)
+        buttons[0].postDelayed({ setLocked(false) }, 1_000)
+    }
+
+    private fun notesDialog(version: String, notes: String): MaterialAlertDialogBuilder {
+        // Ends above the tabs. Their padding is the space for the navigation bar of Android, where no dialog reaches.
+        val tabs = binding.bottomNav.run { height - paddingBottom }
+        return AppAlertDialogBuilder(this, wide = true)
+            .setBackgroundInsetBottom(tabs + resources.getDimensionPixelSize(R.dimen.margin_vertical))
+            .setTitle(getString(R.string.whats_new_title, version))
+            .setMessage(WhatsNew.toHtml(notes).toHtml())
+            .setNeutralButton(R.string.whats_new_full_notes) { _, _ ->
+                CustomTabsHelper.launchUrlOrCopy(this, "https://github.com/HyperCriSiS/Tsuyu/releases/tag/v$version-tsuyu")
+            }
+    }
+
+    private var updateOffer: Job? = null
+
+    // Every update that the user starts shows first what it brings.
+    private fun offerUpdate() {
+        if (updateOffer?.isActive == true) return
+        updateOffer = lifecycleScope.launch {
+            val release = UpdateHelper.findUpdate() ?: return@launch
+            if (release.notes.isBlank()) {
+                UpdateHelper.installFound()
+                return@launch
+            }
+            // The lock of Tsuyu may cover this screen.
+            lifecycle.withStarted {
+                notesDialog(release.version.toString(), release.notes)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.snackbar_action_update) { _, _ ->
+                        UpdateHelper.setReadNotes(release.version)
+                        UpdateHelper.installFound()
                     }
                     .show()
             }
@@ -311,11 +358,7 @@ abstract class HomeActivity : AppBarActivity() {
                     msg = getString(R.string.snackbar_update_available),
                     duration = Snackbar.LENGTH_INDEFINITE,
                     actionText = getString(R.string.snackbar_action_update),
-                    action = {
-                        lifecycleScope.launch {
-                            UpdateHelper.update()
-                        }
-                    }
+                    action = { offerUpdate() }
                 )
                 UpdateHelper.updateLastPromptedVersion()
             }
@@ -380,7 +423,7 @@ abstract class HomeActivity : AppBarActivity() {
         intent.let {
             if (UpdateHelper.isRequest(it, EXTRA_SHOW_PAIRING_DIALOG)) showAccessibilityDialog()
 
-            if (UpdateHelper.isRequest(it)) lifecycleScope.launch { UpdateHelper.update() }
+            if (UpdateHelper.isRequest(it)) offerUpdate()
 
             if (UpdateHelper.isRequest(it, EXTRA_START_SERVICE_VIA_WADB)) {
                 val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -488,11 +531,7 @@ abstract class HomeActivity : AppBarActivity() {
                 )
                 binding.versionName.text = packageManager.getPackageInfo(packageName, 0).versionName
 
-                binding.btnUpdate.setOnClickListener {
-                    lifecycleScope.launch {
-                        UpdateHelper.checkAndInstallUpdates()
-                    }
-                }
+                binding.btnUpdate.setOnClickListener { offerUpdate() }
 
                 val dialog = AppAlertDialogBuilder(this)
                     .setView(binding.root)
