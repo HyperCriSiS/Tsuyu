@@ -24,7 +24,9 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 import moe.shizuku.manager.MainActivity
+import moe.shizuku.manager.home.WhatsNew
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -77,6 +79,9 @@ object UpdateHelper {
             fun isNewer(latest: Version?, current: Version?): Boolean? =
                 if (latest == null || current == null) null else latest > current
 
+            /** The version that build.gradle made this version code from. */
+            fun ofCode(code: Int) = Version(code / 100_000_000, code / 1_000_000 % 100, code / 10_000 % 100, beta = code % 10_000 < 5_000)
+
             fun parse(tag: String): Version? {
                 val regex = Regex("""(\d+)\.(\d+)\.(\d+)(?:\.r(\d+))?(-beta)?""")
                 val match = regex.find(tag) ?: return null
@@ -96,14 +101,16 @@ object UpdateHelper {
         val version: Version,
         val filename: String,
         val url: String,
-        val digest: String
+        val digest: String,
+        val notes: String
     )
 
     @Serializable
     data class GitHubRelease(
         val tag_name: String,
         val prerelease: Boolean,
-        val assets: List<GitHubAsset>
+        val assets: List<GitHubAsset>,
+        val body: String? = null
     ) {
         /** Tsuyu itself, by its file name: the release may carry another app too, which would not install over this one. */
         fun apk(): GitHubAsset? = assets.firstOrNull { it.name.startsWith("shizuku-") && it.name.endsWith(".apk") }
@@ -122,13 +129,25 @@ object UpdateHelper {
     // Not the scope of a screen: built anew during the download, it would end the update without a word.
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
-    fun checkAndInstallUpdates() = scope.launch {
+    /** The update to offer. Without one the user hears why. */
+    suspend fun findUpdate(): Release? {
         when (checkForUpdate()) {
-            true -> install()
+            true -> return latestRelease
             false -> toast(R.string.update_latest_installed)
             null -> toast(R.string.update_check_failed)
         }
+        return null
     }
+
+    /** Installs the last update that was found. */
+    fun installFound() = scope.launch { install() }
+
+    /** Whether the user has read the release notes of the installed version before the update. */
+    fun hasReadNotes(): Boolean =
+        ShizukuSettings.getLocalPreferences().getString(KEY_READ_NOTES, null) == Version.parse(getVersionName())?.toString()
+
+    fun setReadNotes(version: Version) =
+        ShizukuSettings.getLocalPreferences().edit().putString(KEY_READ_NOTES, version.toString()).apply()
 
     private fun toast(text: Int) = Toast.makeText(appContext, text, Toast.LENGTH_SHORT).show()
 
@@ -158,6 +177,7 @@ object UpdateHelper {
         return available == true
     }
 
+    private const val KEY_READ_NOTES = "whats_new_read"
     private const val EXTRA_UPDATE = "update"
     private const val KEY_REQUEST = "update_request"
 
@@ -256,8 +276,9 @@ object UpdateHelper {
         }
         val user = UserHandleCompat.myUserId()
         val install = "cmd package install -r -i ${app.packageName} --user $user -S ${apk.length()} <&3"
-        // Older Android ends what it finds of the app once more, just after the install.
-        val open = if (reopen) " && sleep 1 && am start --user $user -n ${app.packageName}/${MainActivity::class.java.name}" else ""
+        // Older Android ends what it finds of the app once more, just after the install. Newer Android opens the
+        // app again by itself, and a second screen would cover the first one with the release notes.
+        val open = if (reopen) " && sleep 1 && am start --activity-single-top --user $user -n ${app.packageName}/${MainActivity::class.java.name}" else ""
         val output = ServerShell.run("sh", "-c", "exec 3<&0; { $install$open; } 2>&1 & wait",
             input = apk, timeoutSeconds = SERVER_INSTALL_TIMEOUT)
         if (output == null) ActivityLog.add(ActivityLog.Event.UPDATE_FAILED, "no answer from the server")
@@ -370,6 +391,7 @@ object UpdateHelper {
     private fun isCanceled(reason: String?) = "ABORTED" in reason.orEmpty()
 
     /** Checks again, because the offer may be old: another version or another channel may count by now. */
+    /** Goes on with an update that the user has agreed to already. */
     fun update() = scope.launch {
         if (isUpdateAvailable()) install()
     }
@@ -428,68 +450,62 @@ object UpdateHelper {
         }
     }
 
-    @Serializable
-    private data class ReleaseNotes(val body: String? = null)
-
     /**
-     * The release notes of the installed version as Markdown. Null when GitHub has none for it or did not
-     * answer in time: the wait ends after [RELEASE_NOTES_TIMEOUT] whatever the network is doing.
+     * The release notes as Markdown that an update from version [since] to the installed one brought. Null when
+     * GitHub does not list the installed version or did not answer in time: the wait ends after
+     * [RELEASE_NOTES_TIMEOUT] whatever the network is doing.
      */
-    suspend fun fetchReleaseNotes(): String? = withTimeoutOrNull(RELEASE_NOTES_TIMEOUT) {
-        suspendCancellableCoroutine { cont ->
-            val url = "https://api.github.com/repos/HyperCriSiS/Tsuyu/releases/tags/v${BuildConfig.VERSION_NAME}"
-            val call = client.newCall(Request.Builder().url(url).build())
-            cont.invokeOnCancellation { call.cancel() }
-            call.enqueue(object : Callback {
-                override fun onFailure(call: Call, e: IOException) {
-                    if (cont.isActive) cont.resume(null)
-                }
-
-                override fun onResponse(call: Call, response: Response) {
-                    val notes = runCatching {
-                        response.use {
-                            if (it.isSuccessful) json.decodeFromString<ReleaseNotes>(it.body!!.string()).body else null
-                        }
-                    }.getOrNull()
-                    if (cont.isActive) cont.resume(notes?.takeIf(String::isNotBlank))
-                }
-            })
+    suspend fun fetchReleaseNotes(since: Version?): String? = withTimeoutOrNull(RELEASE_NOTES_TIMEOUT) {
+        try {
+            val installed = Version.parse(getVersionName()) ?: return@withTimeoutOrNull null
+            val notes = fetchReleases().filter { !it.prerelease || installed.beta || takesBetas() }
+                .mapNotNull { release -> Version.parse(release.tag_name)?.let { it to release.body.orEmpty() } }
+            if (notes.any { it.first == installed }) WhatsNew.collect(notes, since, installed) else null
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            null
         }
     }
 
     private const val RELEASE_NOTES_TIMEOUT = 5_000L
 
-    private suspend fun fetchLatestRelease(): Release? =
-        withContext(Dispatchers.IO) {
-            val url = "https://api.github.com/repos/HyperCriSiS/Tsuyu/releases"
-            val request = Request.Builder().url(url).build()
-            val response = client.newCall(request).execute()
-            val body = response.body?.string() ?: throw Exception("Couldn't fetch releases")
+    private fun takesBetas() = ShizukuSettings.getUpdateMode() == ShizukuSettings.UpdateMode.BETA
 
-            val releases = json.decodeFromString<List<GitHubRelease>>(body)
-            val filtered =
-                if (ShizukuSettings.getUpdateMode() == ShizukuSettings.UpdateMode.BETA) {
-                    releases
-                } else {
-                    releases.filter { !it.prerelease }
+    private suspend fun fetchReleases(): List<GitHubRelease> = suspendCancellableCoroutine { cont ->
+        val call = client.newCall(Request.Builder().url("https://api.github.com/repos/HyperCriSiS/Tsuyu/releases").build())
+        cont.invokeOnCancellation { call.cancel() }
+        call.enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {
+                if (cont.isActive) cont.resumeWithException(e)
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                val releases = runCatching {
+                    response.use { json.decodeFromString<List<GitHubRelease>>(it.body!!.string()) }
                 }
+                if (cont.isActive) cont.resumeWith(releases)
+            }
+        })
+    }
 
-            filtered
-                .mapNotNull { release ->
-                    val version =
-                        Version.parse(release.tag_name)
-                            ?: return@mapNotNull null
-                    val asset = release.apk() ?: return@mapNotNull null
-
-                    Release(
-                        version = version,
-                        filename = asset.name,
-                        url = asset.browser_download_url,
-                        digest = asset.digest ?: return@mapNotNull null
-                    )
-                }.maxByOrNull { it.version }
-                ?.also { latestRelease = it }
-        }
+    private suspend fun fetchLatestRelease(): Release? =
+        fetchReleases()
+            .filter { !it.prerelease || takesBetas() }
+            .mapNotNull { release ->
+                val asset = release.apk() ?: return@mapNotNull null
+                Release(
+                    version = Version.parse(release.tag_name) ?: return@mapNotNull null,
+                    filename = asset.name,
+                    url = asset.browser_download_url,
+                    digest = asset.digest ?: return@mapNotNull null,
+                    notes = release.body.orEmpty()
+                )
+            }.let { releases ->
+                val latest = releases.maxByOrNull { it.version } ?: return@let null
+                // All that the user gets with the update, not only the last step.
+                latest.copy(notes = WhatsNew.collect(releases.map { it.version to it.notes }, Version.parse(getVersionName()), latest.version))
+            }
+            ?.also { latestRelease = it }
 
     private suspend fun Release.download(): File =
         withContext(Dispatchers.IO) {

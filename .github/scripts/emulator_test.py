@@ -80,9 +80,10 @@ def nodes():
     found = dump()
     for title, button in ("What's new in", "close"), ("System UI isn", "wait"):
         if any(node[0].startswith(title) for node in found):
-            whats_new_shown |= button == "close"
+            # The notes before an update have no such button, and stay.
             close = next((node for node in found if node[0].lower() == button), None)
             if close:
+                whats_new_shown |= button == "close"
                 shell(f"input tap {close[1]} {close[2]}")
                 time.sleep(1.5)
             found = dump()
@@ -171,7 +172,8 @@ def wait_server(what, timeout=150):
 
 def open_tsuyu():
     shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; cmd statusbar collapse")
-    shell(f"am start -W -n {TSUYU}/moe.shizuku.manager.MainActivity")
+    # As its icon does: Android tells a start without them apart, and then opens a second screen.
+    shell(f"am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {TSUYU}/moe.shizuku.manager.MainActivity")
 
 
 def open_tab(tab, content):
@@ -1743,18 +1745,22 @@ ENDLESS = "/endless.apk"
 def update_server():
     """Stands in for GitHub and offers NEW as version 99. Tsuyu trusts it because the emulator lets root add a
     certificate, in the view of the system that new processes get. Gives a function that offers another version. With
-    the path ENDLESS its download never ends, and the event that the function returns tells when it was asked for."""
+    the path ENDLESS its download never ends, and the event that the function returns tells when it was asked for.
+    Notes are the release notes of the installed version."""
     host = "api.github.com"
     apk = Path(NEW).read_bytes()
     answers = {"/update.apk": apk}
     asked = threading.Event()
 
-    def offer(version, path="/update.apk"):
+    installed = version()
+
+    def offer(version, path="/update.apk", notes=None):
         # The first one is another app, which must not be taken for the update.
-        release = {"tag_name": f"v{version}-tsuyu", "prerelease": False, "assets": [
+        release = {"tag_name": f"v{version}-tsuyu", "prerelease": False, "body": f"Notes of {version}", "assets": [
             {"name": name, "browser_download_url": f"https://{host}{path}", "digest": "sha256:" + hashlib.sha256(apk).hexdigest()}
             for name, path in (("checker.apk", "/missing"), (f"shizuku-v{version}-tsuyu.apk", path))]}
-        answers["/repos/HyperCriSiS/Tsuyu/releases"] = json.dumps([release]).encode()
+        own = [{"tag_name": f"v{installed}", "prerelease": False, "body": notes, "assets": []}] if notes else []
+        answers["/repos/HyperCriSiS/Tsuyu/releases"] = json.dumps([release] + own).encode()
         return asked
 
     offer("99.0.0")
@@ -1824,6 +1830,7 @@ def advanced_protection():
         tap("More options")
         tap("About")
         tap("Check for updates")
+        tap("Update")
 
     if "set-protection-enabled" not in shell("cmd advanced_protection help"):
         print("  no Advanced Protection before Android 16")
@@ -1866,10 +1873,13 @@ def update_itself():
     def installed():
         return re.search(r"lastUpdateTime=(.*)", shell(f"dumpsys package {TSUYU}"))[1].strip()
 
+    global whats_new_shown
     pid = server()
     before = installed()
     with update_server() as offer:
         shell(f"am force-stop {TSUYU}")
+        # As if an older version had been here: it has not seen the release notes of this one.
+        shell(f"su 0 sed -i /whats_new_/d $(su 0 grep -l whats_new_ -r /data/user_de/0/{TSUYU}/shared_prefs /data/user/0/{TSUYU}/shared_prefs)", check=True)
         open_tab("Status", "Tsuyu is running")
         # The hint about it stays until it is answered. It must not lie over the tabs.
         wait("hint about the update", lambda: find("An update is available"), 30)
@@ -1879,19 +1889,38 @@ def update_itself():
             raise Failed("a tap on a tab installed the update")
         tap("More options")
         tap("About")
+        whats_new_shown = False
+        offer("99.0.0", notes="Notes")
         tap("Check for updates")
+        wait("release notes before the update", lambda: find("What's new in 99.0.0") and find("Notes of 99.0.0"), 20)
+        tap("Cancel")
+        time.sleep(5)
+        if installed() != before:
+            raise Failed("a canceled update was installed")
+        tap("Check for updates")
+        tap("Update")
         wait("installed update", lambda: installed() != before, 90)
-        # The app was open, so it opens again.
+        # The app was open, so it opens again, once, and shows the release notes.
+        wait("release notes after the update", lambda: nodes() and whats_new_shown, 30)
         wait("'running' after the update", lambda: find("Tsuyu is running"), 60)
-        # The notification opens the home screen with a secret, which installs at once. Other apps do not know it.
+        screens = shell("dumpsys activity activities | grep -cE '^ *\\* Hist .*" + TSUYU + "'").strip()
+        if screens != "1":
+            raise Failed(f"{screens} screens of Tsuyu after the update")
+        shell(f"am force-stop {TSUYU}")
+        whats_new_shown = False
+        open_tab("Status", "Tsuyu is running")
+        if whats_new_shown:
+            raise Failed("the release notes came back after they were closed")
+        # The notification opens the home screen with a secret, which offers the update. Other apps do not know it.
         # The flags are those of the notification: a new task, and the screen that is open already.
         request = f"am start -f 0x30000000 -n {TSUYU}/moe.shizuku.manager.MainActivity --es update"
         before = installed()
         shell(f"{request} wrong")
         time.sleep(15)
-        if installed() != before:
+        if installed() != before or find("Update"):
             raise Failed("every app can start an update")
         shell(f"{request} {request_secret()}")
+        tap("Update")
         wait("update from the notification", lambda: installed() != before, 90)
         wait("'running' after that update", lambda: find("Tsuyu is running"), 60)
 
@@ -2575,10 +2604,17 @@ def language_of_notifications():
         open_tab("Einstellungen", "Beim Booten starten")
 
     def choose(row, language):
-        # The heading of the group is the same word.
-        _, x, y, _ = [node for node in scroll_to(row)[1] if node[0] == row][-1]
+        def list_open():
+            """A tap while the page still moves only stops it."""
+            if not find("Settings" if row == "Language" else "Einstellungen"):
+                return True
+            # The heading of the group is the same word.
+            _, x, y, _ = [node for node in scroll_to(row)[1] if node[0] == row][-1]
+            shell(f"input tap {x} {y}; sleep 2")
+
+        wait("list of the languages", list_open, 30)
         # The list opens at the current language, so go to its top.
-        shell(f"input tap {x} {y}; sleep 2; input swipe 540 600 540 2000 200; input swipe 540 600 540 2000 200; sleep 1")
+        shell(f"input swipe 540 600 540 2000 200; input swipe 540 600 540 2000 200; sleep 1")
         # Each entry has its own name first, and then the one in the current language.
         entry = wait(language, lambda: next((node for node in nodes() if re.split(r"\W*\n", node[0].strip("\u200e\u200f"))[0] == language), None), 10)
         shell(f"input tap {entry[1]} {entry[2]}")
